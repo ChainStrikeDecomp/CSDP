@@ -1,0 +1,332 @@
+{
+    "assetName": "UIManager",
+    "collection": "b8e3f4828352ddb42a92fee327cd691b",
+    "pathId": "3",
+    "children": [
+        {
+            "assetName": "Camera",
+            "collection": "b8e3f4828352ddb42a92fee327cd691b",
+            "pathId": "1",
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "b8e3f4828352ddb42a92fee327cd691s",
+                    "pathId": "8",
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)",
+                        "m_RootOrder": "0"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "b8e3f4828352ddb42a92fee327cd691b",
+                    "pathId": "9",
+                    "propertyReprs": {
+                        "m_AllowDynamicResolution": "False",
+                        "m_AllowMSAA": "True",
+                        "m_BackGroundColor": "color(0.5, 0.5, 0.5, 1)",
+                        "m_ClearFlags": "3",
+                        "m_CullingMask": "dict(m_Bits = 32)",
+                        "m_Depth": "1",
+                        "m_Enabled": "1",
+                        "m_Far_clip_plane": "10",
+                        "m_Field_of_view": "60",
+                        "m_FocalLength": "50",
+                        "m_ForceIntoRT": "False",
+                        "m_GateFitMode": "2",
+                        "m_HDR": "False",
+                        "m_LensShift": "vec2(0, 0)",
+                        "m_Near_clip_plane": "-10",
+                        "m_NormalizedViewPortRect": "rect(0, 0, 1, 1)",
+                        "m_OcclusionCulling": "True",
+                        "m_Orthographic": "True",
+                        "m_Orthographic_size": "1",
+                        "m_ProjectionMatrixMode": "1",
+                        "m_RenderingPath": "-1",
+                        "m_SensorSize": "vec2(36, 24)",
+                        "m_StereoConvergence": "10",
+                        "m_StereoSeparation": "0.022",
+                        "m_TargetDisplay": "0",
+                        "m_TargetEye": "3",
+                        "m_TargetTexture": ""
+                    }
+                },
+                {
+                    "className": "UICamera",
+                    "collection": "b8e3f4828352ddb42a92fee327cd691b",
+                    "pathId": "12",
+                    "propertyReprs": {
+                        "eventType": "1",
+                        "eventsGoToColliders": "false",
+                        "eventReceiverMask": "-1",
+                        "processEventsIn": "0",
+                        "debug": "false",
+                        "useMouse": "false",
+                        "useTouch": "true",
+                        "allowMultiTouch": "false",
+                        "useKeyboard": "false",
+                        "useController": "false",
+                        "stickyTooltip": "true",
+                        "tooltipDelay": "1",
+                        "longPressTooltip": "false",
+                        "mouseDragThreshold": "4",
+                        "mouseClickThreshold": "10",
+                        "touchDragThreshold": "40",
+                        "touchClickThreshold": "40",
+                        "rangeDistance": "-1",
+                        "horizontalAxisName": "Horizontal",
+                        "verticalAxisName": "Vertical",
+                        "horizontalPanAxisName": "",
+                        "verticalPanAxisName": "",
+                        "scrollAxisName": "Mouse ScrollWheel",
+                        "commandClick": "true",
+                        "submitKey0": "13",
+                        "submitKey1": "330",
+                        "cancelKey0": "27",
+                        "cancelKey1": "331",
+                        "autoHideCursor": "true"
+                    }
+                },
+                {
+                    "className": "CameraShake",
+                    "collection": "b8e3f4828352ddb42a92fee327cd691b",
+                    "pathId": "11",
+                    "propertyReprs": {
+                        "m_Cameras": "",
+                        "m_ShakeType": "0",
+                        "m_NumberOfShakes": "2",
+                        "m_ShakeAmount": "vec2(1, 1, 1)",
+                        "m_RotationAmount": "vec2(1, 1, 1)",
+                        "m_Distance": "0.1",
+                        "m_Speed": "50",
+                        "m_Decay": "0.2",
+                        "m_UiShakeModifier": "1",
+                        "m_MultiplyByTimeScale": "true"
+                    }
+                }
+            ]
+        },
+        {
+            "assetName": "sprFullScreen",
+            "collection": "b8e3f4828352ddb42a92fee327cd691b",
+            "pathId": "4",
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "b8e3f4828352ddb42a92fee327cd691b",
+                    "pathId": "6",
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, 0, 0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(-0, -0, -0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)",
+                        "m_RootOrder": "1"
+                    }
+                },
+                {
+                    "className": "UISprite",
+                    "collection": "b8e3f4828352ddb42a92fee327cd691b",
+                    "pathId": "15",
+                    "propertyReprs": {
+                        "leftAnchor.target": "ref(b8e3f4828352ddb42a92fee327cd691b, 8, Camera)",
+                        "leftAnchor.relative": "0",
+                        "leftAnchor.absolute": "0",
+                        "rightAnchor.target": "ref(b8e3f4828352ddb42a92fee327cd691b, 8, Camera)",
+                        "rightAnchor.relative": "1",
+                        "rightAnchor.absolute": "0",
+                        "bottomAnchor.target": "ref(b8e3f4828352ddb42a92fee327cd691b, 8, Camera)",
+                        "bottomAnchor.relative": "0",
+                        "bottomAnchor.absolute": "0",
+                        "topAnchor.target": "ref(b8e3f4828352ddb42a92fee327cd691b, 8, Camera)",
+                        "topAnchor.relative": "1",
+                        "topAnchor.absolute": "0",
+                        "updateAnchors": "0",
+                        "mColor": "color(1, 1, 1, 1)",
+                        "mPivot": "4",
+                        "mWidth": "720",
+                        "mHeight": "1280",
+                        "mDepth": "0",
+                        "mMat": "asset(invalid)",
+                        "autoResizeBoxCollider": "false",
+                        "hideIfOffScreen": "false",
+                        "keepAspectRatio": "0",
+                        "aspectRatio": "0.5625",
+                        "mType": "0",
+                        "mFillDirection": "4",
+                        "mFillAmount": "1",
+                        "mInvert": "false",
+                        "mFlip": "0",
+                        "mApplyGradient": "false",
+                        "mGradientTop": "color(1, 1, 1, 1)",
+                        "mGradientBottom": "color(0.7, 0.7, 0.7, 1)",
+                        "centerType": "1",
+                        "leftType": "1",
+                        "rightType": "1",
+                        "bottomType": "1",
+                        "topType": "1",
+                        "mAtlas": "asset(invalid)",
+                        "mSpriteName": "10x10",
+                        "mFillCenter": "false"
+                    }
+                }
+            ]
+        },
+        {
+            "assetName": "sprDeviceScreen",
+            "collection": "b8e3f4828352ddb42a92fee327cd691b",
+            "pathId": "2",
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "b8e3f4828352ddb42a92fee327cd691b",
+                    "pathId": "5",
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, 0, 0)",
+                        "m_LocalPosition": "vec3(0, -15, 0)",
+                        "m_LocalRotation": "vec4(-0, -0, -0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)",
+                        "m_RootOrder": "2"
+                    }
+                },
+                {
+                    "className": "UISprite",
+                    "collection": "b8e3f4828352ddb42a92fee327cd691b",
+                    "pathId": "14",
+                    "propertyReprs": {
+                        "leftAnchor.target": "ref(b8e3f4828352ddb42a92fee327cd691b, 8, Camera)",
+                        "leftAnchor.relative": "0",
+                        "leftAnchor.absolute": "0",
+                        "rightAnchor.target": "ref(b8e3f4828352ddb42a92fee327cd691b, 8, Camera)",
+                        "rightAnchor.relative": "1",
+                        "rightAnchor.absolute": "0",
+                        "bottomAnchor.target": "ref(b8e3f4828352ddb42a92fee327cd691b, 8, Camera)",
+                        "bottomAnchor.relative": "0",
+                        "bottomAnchor.absolute": "38",
+                        "topAnchor.target": "ref(b8e3f4828352ddb42a92fee327cd691b, 8, Camera)",
+                        "topAnchor.relative": "1",
+                        "topAnchor.absolute": "-68",
+                        "updateAnchors": "0",
+                        "mColor": "color(1, 1, 1, 1)",
+                        "mPivot": "4",
+                        "mWidth": "720",
+                        "mHeight": "1174",
+                        "mDepth": "0",
+                        "mMat": "asset(invalid)",
+                        "autoResizeBoxCollider": "false",
+                        "hideIfOffScreen": "false",
+                        "keepAspectRatio": "0",
+                        "aspectRatio": "0.6132879",
+                        "mType": "0",
+                        "mFillDirection": "4",
+                        "mFillAmount": "1",
+                        "mInvert": "false",
+                        "mFlip": "0",
+                        "mApplyGradient": "false",
+                        "mGradientTop": "color(1, 1, 1, 1)",
+                        "mGradientBottom": "color(0.7, 0.7, 0.7, 1)",
+                        "centerType": "1",
+                        "leftType": "1",
+                        "rightType": "1",
+                        "bottomType": "1",
+                        "topType": "1",
+                        "mAtlas": "asset(invalid)",
+                        "mSpriteName": "10x10",
+                        "mFillCenter": "false"
+                    }
+                }
+            ]
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "b8e3f4828352ddb42a92fee327cd691b",
+            "pathId": "7",
+            "propertyReprs": {
+                "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                "m_LocalPosition": "vec3(0, 0, 0)",
+                "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                "m_LocalScale": "vec3(0.0015625, 0.0015625, 0.0015625)",
+                "m_RootOrder": "0"
+            }
+        },
+        {
+            "className": "UIRoot",
+            "collection": "b8e3f4828352ddb42a92fee327cd691b",
+            "pathId": "13",
+            "propertyReprs": {
+                "scalingStyle": "1",
+                "manualWidth": "720",
+                "manualHeight": "1280",
+                "minimumHeight": "320",
+                "maximumHeight": "1536",
+                "fitWidth": "false",
+                "fitHeight": "true",
+                "adjustByDPI": "false",
+                "shrinkPortraitUI": "false"
+            }
+        },
+        {
+            "className": "UIPanel",
+            "collection": "b8e3f4828352ddb42a92fee327cd691b",
+            "pathId": "16",
+            "propertyReprs": {
+                "leftAnchor.target": "ref(invalid)",
+                "leftAnchor.relative": "0",
+                "leftAnchor.absolute": "0",
+                "rightAnchor.target": "ref(invalid)",
+                "rightAnchor.relative": "1",
+                "rightAnchor.absolute": "0",
+                "bottomAnchor.target": "ref(invalid)",
+                "bottomAnchor.relative": "0",
+                "bottomAnchor.absolute": "0",
+                "topAnchor.target": "ref(invalid)",
+                "topAnchor.relative": "1",
+                "topAnchor.absolute": "0",
+                "updateAnchors": "1",
+                "showInPanelTool": "true",
+                "generateNormals": "false",
+                "generateUV2": "false",
+                "shadowMode": "0",
+                "widgetsAreStatic": "false",
+                "cullWhileDragging": "true",
+                "alwaysOnScreen": "false",
+                "anchorOffset": "false",
+                "softBorderPadding": "true",
+                "renderQueue": "0",
+                "startingRenderQueue": "3000",
+                "mClipTexture": "asset(invalid)",
+                "mAlpha": "1",
+                "mClipping": "0",
+                "mClipRange": "vec2(0, 0, 300, 200)",
+                "mClipSoftness": "vec2(4, 4)",
+                "mDepth": "0",
+                "mSortingOrder": "0",
+                "mSortingLayerName": "",
+                "mClipOffset": "vec2(0, 0)",
+                "useSortingOrder": "false"
+            }
+        },
+        {
+            "className": "Rigidbody",
+            "collection": "b8e3f4828352ddb42a92fee327cd691b",
+            "pathId": "10",
+            "propertyReprs": {
+                "m_AngularDrag": "0.05",
+                "m_CollisionDetection": "0",
+                "m_Constraints": "0",
+                "m_Drag": "0",
+                "m_Interpolate": "0",
+                "m_IsKinematic": "True",
+                "m_Mass": "1",
+                "m_UseGravity": "False"
+            }
+        }
+    ]
+}
