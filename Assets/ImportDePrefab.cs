@@ -6,6 +6,8 @@ using UnityEngine;
 using Newtonsoft.Json;
 using System.Reflection;
 using System.ComponentModel;
+using UnityEditor.VersionControl;
+using static UnityEngine.GraphicsBuffer;
 
 public class ImportDePrefab : EditorWindow
 {
@@ -13,6 +15,10 @@ public class ImportDePrefab : EditorWindow
     bool disableImportButton = true;
     List<string> dependencyText = new() { "Select input script." };
     Dictionary<string, string> assetMap = new();
+    Dictionary<string, TypeInfo> typeMap = new();
+
+    Dictionary<string, GameObject> createdObjectMap = new();
+    Dictionary<string, UnityEngine.Component> createdComponentMap = new();
 
     [MenuItem("Assets / DePrefab")]
     public static void ShowImportWindow()
@@ -56,12 +62,158 @@ public class ImportDePrefab : EditorWindow
         {
             assetsMapped.Add($"{asset.Key} = {asset.Value.Replace("\\", "/")}");
         }
+        foreach (var type in typeMap)
+        {
+            assetsMapped.Add($"MonoBehaviour {type.Key} = {type.Value.FullName}");
+        }
         EditorGUILayout.TextArea(string.Join('\n', assetsMapped));
         EditorGUI.EndDisabledGroup();
 
         EditorGUI.BeginDisabledGroup(disableImportButton);
-        GUILayout.Button("Rebuild");
+        if (GUILayout.Button("Rebuild") && !disableImportButton)
+        {
+            disableImportButton = true;
+            DoPrefabRebuild();
+        }
         EditorGUI.EndDisabledGroup();
+    }
+
+    private void DoPrefabRebuild()
+    {
+        // clean up any previous build.
+        foreach (var go in createdObjectMap)
+        {
+            GameObject.DestroyImmediate(go.Value);
+        }
+        createdComponentMap = new();
+        createdObjectMap = new();
+
+        // 1. recreate the GameObject structure inside the currently-open scene. tag all GOs with the collection and path ID to easily find them later.
+        var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabAsset>(File.ReadAllText(inputFile));
+        CreateGameObjectRecursive(inputAsset, null);
+
+        // 2. on each GO in the structure, add its components. if possible, tag the components with collection and path IDs.
+        CreateComponentsRecursive(inputAsset);
+
+        // 3. apply references and asset references before pulling down into prefab.
+        ApplyComponentReferencesRecursive(inputAsset);
+
+        // 4. pull the structure down into a prefab.
+        // 5. modify the prefab on-disk to apply the properties for each component.
+    }
+
+    private void ApplyComponentReferencesRecursive(SerializedPrefabAsset asset)
+    {
+        foreach (var component in asset.components)
+        {
+            var sourceComponent = createdComponentMap[$"{component.collection}:{component.pathId}"];
+            foreach (var property in component.propertyReprs)
+            {
+                if (property.Value.StartsWith("ref("))
+                {
+                    var propertyTargets = property.Value[4..^1].Split(',');
+                    // skip invalid.
+                    if (propertyTargets.Length == 1 && propertyTargets[0] == "invalid") continue;
+                    var targetID = $"{propertyTargets[0].Trim()}:{propertyTargets[1].Trim()}";
+
+                    // GameObject ref
+                    if (createdObjectMap.ContainsKey(targetID))
+                    {
+                        var targetType = RecursiveSetProperty(property.Key, sourceComponent, createdObjectMap[targetID]);
+                        Debug.Log($"Successfully linked Component {targetType.FullName} on GameObject {asset.assetName} with target GameObject {createdObjectMap[targetID].name}.");
+                    }
+
+                    // Component ref
+                    if (createdComponentMap.ContainsKey(targetID))
+                    {
+                        var targetType = RecursiveSetProperty(property.Key, sourceComponent, createdComponentMap[targetID]);
+                        Debug.Log($"Successfully linked Component {targetType.FullName} on GameObject {asset.assetName} with target Component {createdComponentMap[targetID].GetType().FullName} on GameObject {createdComponentMap[targetID].gameObject.name}.");
+                    }
+                }
+            }
+        }
+
+        foreach (var child in asset.children)
+        {
+            ApplyComponentReferencesRecursive(child);
+        }
+    }
+
+    private Type RecursiveSetProperty(string propertyName, object target, object value)
+    {
+        var currentProperty = propertyName.Split('.');
+
+        var targetType = target.GetType();
+        Debug.Log($"Target type is {targetType.FullName}, attempt to set key {currentProperty[0]}");
+
+        var memberInfo = targetType.GetField(currentProperty[0]);
+        Debug.Log($"Target property is {memberInfo.Name}");
+
+        if (currentProperty.Length > 1)
+        {
+            var subPropertyName = string.Join(".", currentProperty[1..]);
+            Debug.Log($"Total property name is {propertyName}, recursing to handle sub-property {subPropertyName} on next type {memberInfo.GetValue(target).GetType().FullName}");
+            RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);
+        } else
+        {
+            memberInfo.SetValue(target, value);
+        }
+        return targetType;
+    }
+
+    private void CreateComponentsRecursive(SerializedPrefabAsset asset)
+    {
+        var did = $"{asset.collection}:{asset.pathId}";
+        if (!createdObjectMap.ContainsKey(did))
+        {
+            throw new Exception($"No GameObject was created with ID {did}.");
+        }
+
+        foreach (var component in asset.components)
+        {
+            // GameObject gets a Transform for free, don't touch it here.
+            var cdid = $"{component.collection}:{component.pathId}";
+            if (component.className == "Transform")
+            {
+                createdComponentMap[cdid] = createdObjectMap[did].transform;
+                continue;
+            }
+
+            if (!typeMap.ContainsKey(component.className))
+            {
+                throw new Exception($"No Type was found with name {component.className}.");
+            }
+
+            var newComponent = createdObjectMap[did].AddComponent(typeMap[component.className]);
+            createdComponentMap[cdid] = newComponent;
+        }
+
+        foreach (var child in asset.children)
+        {
+            CreateComponentsRecursive(child);
+        }
+    }
+
+    private void CreateGameObjectRecursive(SerializedPrefabAsset asset, GameObject parent)
+    {
+        var did = $"{asset.collection}:{asset.pathId}";
+        if (createdObjectMap.ContainsKey(did))
+        {
+            throw new Exception($"A GameObject was already created with ID {did}.");
+        }
+
+        var gameObject = new GameObject
+        {
+            name = asset.assetName
+        };
+        createdObjectMap[did] = gameObject;
+
+        if (parent != null) gameObject.transform.parent = parent.transform;
+
+        foreach (var child in asset.children)
+        {
+            CreateGameObjectRecursive(child, gameObject);
+        }
     }
 
     private void CheckDependencies()
@@ -197,7 +349,7 @@ public class ImportDePrefab : EditorWindow
             if (maybeType == null)
                 dependencyText.Add($"Script reference to {component.className} was unresolved for object with name {current.assetName}.");
             else
-                assetMap[$"MonoBehaviour {component.className}"] = maybeType.FullName;
+                typeMap[component.className] = maybeType;
         }
 
         foreach (var child in current.children)
