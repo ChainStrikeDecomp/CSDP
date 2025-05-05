@@ -8,6 +8,7 @@ using System.Reflection;
 using System.ComponentModel;
 using UnityEditor.VersionControl;
 using static UnityEngine.GraphicsBuffer;
+using Unity.VisualScripting;
 
 public class ImportDePrefab : EditorWindow
 {
@@ -141,6 +142,115 @@ public class ImportDePrefab : EditorWindow
                     RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
                     Debug.Log($"Successfully set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}.");
                 }
+                else if (property.Value.StartsWith("int("))
+                {
+                    var propertyTarget = property.Value[4..^1];
+                    if (int.TryParse(propertyTarget, out var intValue))
+                    {
+                        RecursiveSetProperty(property.Key, sourceComponent, intValue);
+                    }
+                    else
+                    {
+                        Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTarget} to int.");
+                    }
+                }
+                else if (property.Value.StartsWith("float("))
+                {
+                    var propertyTarget = property.Value[6..^1];
+                    if (float.TryParse(propertyTarget, out var floatValue))
+                    {
+                        RecursiveSetProperty(property.Key, sourceComponent, floatValue);
+                    }
+                    else
+                    {
+                        Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTarget} to float.");
+                    }
+                }
+                else if (property.Value.StartsWith("bool("))
+                {
+                    var propertyTarget = property.Value[5..^1];
+                    if (bool.TryParse(propertyTarget, out var boolValue))
+                    {
+                        RecursiveSetProperty(property.Key, sourceComponent, boolValue);
+                    }
+                    else
+                    {
+                        Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTarget} to boolean.");
+                    }
+                }
+                else if (property.Value.StartsWith("string("))
+                {
+                    var propertyTarget = property.Value[7..^1];
+                    RecursiveSetProperty(property.Key, sourceComponent, propertyTarget);
+                }
+                else if (property.Value.StartsWith("vec2("))
+                {
+                    var propertyTargets = property.Value[5..^1].Split(',');
+                    if (float.TryParse(propertyTargets[0].Trim(), out var x) && float.TryParse(propertyTargets[1].Trim(), out var y))
+                    {
+                        RecursiveSetProperty(property.Key, sourceComponent, new Vector2(x, y));
+                    }
+                    else
+                    {
+                        Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTargets} to Vector2 values.");
+                    }
+                }
+                else if (property.Value.StartsWith("vec3("))
+                {
+                    var propertyTargets = property.Value[5..^1].Split(',');
+                    if (float.TryParse(propertyTargets[0].Trim(), out var x) && float.TryParse(propertyTargets[1].Trim(), out var y) && float.TryParse(propertyTargets[2].Trim(), out var z))
+                    {
+                        RecursiveSetProperty(property.Key, sourceComponent, new Vector3(x, y, z));
+                    }
+                    else
+                    {
+                        Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTargets} to Vector3 values.");
+                    }
+                }
+                else if (property.Value.StartsWith("vec4("))
+                {
+                    var propertyTargets = property.Value[5..^1].Split(',');
+                    if (float.TryParse(propertyTargets[0].Trim(), out var x) && float.TryParse(propertyTargets[1].Trim(), out var y) && float.TryParse(propertyTargets[2].Trim(), out var z) && float.TryParse(propertyTargets[3].Trim(), out var w))
+                    {
+                        RecursiveSetProperty(property.Key, sourceComponent, new Vector4(x, y, z, w));
+                    }
+                    else
+                    {
+                        Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTargets} to Vector4 values.");
+                    }
+                }
+                else if (property.Value.StartsWith("rect("))
+                {
+                    var propertyTargets = property.Value[5..^1].Split(',');
+                    if (float.TryParse(propertyTargets[0].Trim(), out var x) && float.TryParse(propertyTargets[1].Trim(), out var y) && float.TryParse(propertyTargets[2].Trim(), out var w) && float.TryParse(propertyTargets[3].Trim(), out var h))
+                    {
+                        RecursiveSetProperty(property.Key, sourceComponent, new Rect(x, y, w, h));
+                    }
+                    else
+                    {
+                        Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTargets} to Rect values.");
+                    }
+                }
+                else if (property.Value.StartsWith("color("))
+                {
+                    var propertyTargets = property.Value[6..^1].Split(',');
+                    if (float.TryParse(propertyTargets[0].Trim(), out var r) && float.TryParse(propertyTargets[1].Trim(), out var g) && float.TryParse(propertyTargets[2].Trim(), out var b) && float.TryParse(propertyTargets[3].Trim(), out var a))
+                    {
+                        RecursiveSetProperty(property.Key, sourceComponent, new Color(r, g, b, a));
+                    }
+                    else
+                    {
+                        Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTargets} to Color values.");
+                    }
+                }
+                else if (property.Value.Length == 0)
+                {
+                    Debug.LogWarning($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: provided value is empty.");
+                }
+                else
+                {
+                    Debug.LogWarning($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not identify datatype from value {property.Value}.");
+                }
             }
         }
 
@@ -152,24 +262,90 @@ public class ImportDePrefab : EditorWindow
 
     private Type RecursiveSetProperty(string propertyName, object target, object value)
     {
-        var currentProperty = propertyName.Split('.');
-
-        var targetType = target.GetType();
-        Debug.Log($"Target type is {targetType.FullName}, attempt to set key {currentProperty[0]}");
-
-        var memberInfo = targetType.GetField(currentProperty[0], BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
-        Debug.Log($"Target property is {memberInfo.Name}");
-
-        if (currentProperty.Length > 1)
+        try
         {
-            var subPropertyName = string.Join(".", currentProperty[1..]);
-            Debug.Log($"Total property name is {propertyName}, recursing to handle sub-property {subPropertyName} on next type {memberInfo.GetValue(target).GetType().FullName}");
-            RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);
-        } else
+            var currentProperty = propertyName.Split('.');
+
+            var targetType = target.GetType();
+            Debug.Log($"Target type is {targetType.FullName}, attempt to set key {currentProperty[0]}");
+
+            var memberInfo = targetType.GetField(currentProperty[0], BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+            Debug.Log($"Target property is {memberInfo.Name}");
+
+            if (currentProperty.Length > 1)
+            {
+                var subPropertyName = string.Join(".", currentProperty[1..]);
+                Debug.Log($"Total property name is {propertyName}, recursing to handle sub-property {subPropertyName} on next type {memberInfo.GetValue(target).GetType().FullName}");
+                RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);
+            }
+            else
+            {
+                memberInfo.SetValue(target, value);
+                Debug.Log($"Successfully set target property {memberInfo.Name} to new value {value}.");
+            }
+            return targetType;
+        } catch (Exception e)
         {
-            memberInfo.SetValue(target, value);
+            // attempt to set the value with SerializedObject instead.
+            if (target is UnityEngine.Object unityObject)
+            {
+                Debug.Log($"Could not set field {propertyName} via reflection, will try with SerializedObject instead.");
+                var serializedObject = new SerializedObject(unityObject);
+                serializedObject.Update();
+                var unityProperty = serializedObject.FindProperty(propertyName);
+                if (unityProperty != null)
+                {
+                    switch (unityProperty.type)
+                    {
+                        case "int":
+                        case "Enum":
+                        case "LayerMask":
+                            unityProperty.intValue = Convert.ToInt32(value);
+                            break;
+                        case "float":
+                            unityProperty.floatValue = Convert.ToSingle(value);
+                            break;
+                        case "bool":
+                            unityProperty.boolValue = Convert.ToBoolean(value); ;
+                            break;
+                        case "Vector2":
+                            unityProperty.vector2Value = (Vector2)value;
+                            break;
+                        case "Vector3":
+                            unityProperty.vector3Value = (Vector3)value;
+                            break;
+                        case "Vector4":
+                            unityProperty.vector4Value = (Vector4)value;
+                            break;
+                        case "Quaternion":
+                            if (value is Vector4 vec4Value)
+                                unityProperty.quaternionValue = new Quaternion(vec4Value.x, vec4Value.y, vec4Value.z, vec4Value.w);
+                            else
+                                Debug.LogWarning($"Could not construct Quaternion value from input value {value}.");
+                            break;
+                        case "Rect":
+                            unityProperty.rectValue = (Rect)value;
+                            break;
+                        case "Color":
+                            unityProperty.colorValue = (Color)value;
+                            break;
+                        case "string":
+                            unityProperty.stringValue = (string)value;
+                            break;
+                        default:
+                            Debug.LogWarning($"Did not understand type of field {propertyName}: {unityProperty.type}.");
+                            return null;
+                    }
+
+                    serializedObject.ApplyModifiedProperties();
+                    Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
+                } else
+                {
+                    Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
+                }
+            }
+            return null;
         }
-        return targetType;
     }
 
     private void CreateComponentsRecursive(SerializedPrefabAsset asset)
