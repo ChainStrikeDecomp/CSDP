@@ -95,20 +95,18 @@ public class ImportDePrefab : EditorWindow
         // 2. on each GO in the structure, add its components. if possible, tag the components with collection and path IDs.
         CreateComponentsRecursive(inputAsset);
 
-        // 3. apply references and asset references before pulling down into prefab.
-        ApplyComponentReferencesRecursive(inputAsset);
-
-        // 4. pull the structure down into a prefab.
-        // 5. modify the prefab on-disk to apply the properties for each component.
+        // 3. apply references and asset references as well as properties.
+        ApplyComponentPropertiesRecursive(inputAsset);
     }
 
-    private void ApplyComponentReferencesRecursive(SerializedPrefabAsset asset)
+    private void ApplyComponentPropertiesRecursive(SerializedPrefabAsset asset)
     {
         foreach (var component in asset.components)
         {
             var sourceComponent = createdComponentMap[$"{component.collection}:{component.pathId}"];
             foreach (var property in component.propertyReprs)
             {
+                // set a direct reference to a component or gameobject
                 if (property.Value.StartsWith("ref("))
                 {
                     var propertyTargets = property.Value[4..^1].Split(',');
@@ -130,12 +128,25 @@ public class ImportDePrefab : EditorWindow
                         Debug.Log($"Successfully linked Component {targetType.FullName} on GameObject {asset.assetName} with target Component {createdComponentMap[targetID].GetType().FullName} on GameObject {createdComponentMap[targetID].gameObject.name}.");
                     }
                 }
+                // set a direct reference to a resource
+                else if (property.Value.StartsWith("asset("))
+                {
+                    var propertyTarget = property.Value[6..^1];
+                    if (propertyTarget == "invalid") continue;
+
+                    var assetTarget = assetMap[propertyTarget][0..assetMap[propertyTarget].LastIndexOf('.')].Replace("\\", "/");
+
+                    if (assetTarget.StartsWith("Assets/Resources/")) assetTarget = assetTarget[17..];
+                    var assetLoaded = Resources.Load(assetTarget);
+                    RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
+                    Debug.Log($"Successfully set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}.");
+                }
             }
         }
 
         foreach (var child in asset.children)
         {
-            ApplyComponentReferencesRecursive(child);
+            ApplyComponentPropertiesRecursive(child);
         }
     }
 
@@ -146,7 +157,7 @@ public class ImportDePrefab : EditorWindow
         var targetType = target.GetType();
         Debug.Log($"Target type is {targetType.FullName}, attempt to set key {currentProperty[0]}");
 
-        var memberInfo = targetType.GetField(currentProperty[0]);
+        var memberInfo = targetType.GetField(currentProperty[0], BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
         Debug.Log($"Target property is {memberInfo.Name}");
 
         if (currentProperty.Length > 1)
@@ -292,6 +303,7 @@ public class ImportDePrefab : EditorWindow
 
     private bool FindAssetByFilename(string filename)
     {
+        // TODO: this MUST consider the type of the asset.
         if (assetMap.ContainsKey(filename)) return true;
 
         foreach (string file in Directory.EnumerateFiles("Assets/Resources", "*.*", SearchOption.AllDirectories))
@@ -364,6 +376,7 @@ public class ImportDePrefab : EditorWindow
         public string className;
         public string collection;
         public string pathId;
+        public bool builtin;
         public Dictionary<string, string> propertyReprs;
     }
 
