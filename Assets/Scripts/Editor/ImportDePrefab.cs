@@ -5,14 +5,11 @@ using UnityEditor;
 using UnityEngine;
 using Newtonsoft.Json;
 using System.Reflection;
-using System.ComponentModel;
-using UnityEditor.VersionControl;
-using static UnityEngine.GraphicsBuffer;
-using Unity.VisualScripting;
 
 public class ImportDePrefab : EditorWindow
 {
     string inputFile = "Select a file...";
+    UnityEngine.Object rootObject = null;
     bool disableImportButton = true;
     List<string> dependencyText = new() { "Select input script." };
     Dictionary<string, string> assetMap = new();
@@ -21,7 +18,7 @@ public class ImportDePrefab : EditorWindow
     Dictionary<string, GameObject> createdObjectMap = new();
     Dictionary<string, UnityEngine.Component> createdComponentMap = new();
 
-    [MenuItem("Assets / DePrefab")]
+    [MenuItem("Assets / DePrefab / Import Prefab")]
     public static void ShowImportWindow()
     {
         GetWindow(typeof(ImportDePrefab));
@@ -45,6 +42,12 @@ public class ImportDePrefab : EditorWindow
             CheckDependencies();
         }
 
+        EditorGUILayout.EndHorizontal();
+
+        GUILayout.Space(5);
+
+        EditorGUILayout.BeginHorizontal();
+        rootObject = EditorGUILayout.ObjectField("Select Root", rootObject, typeof(GameObject), true);
         EditorGUILayout.EndHorizontal();
 
         GUILayout.Space(10);
