@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using Newtonsoft.Json;
 using System.Reflection;
+using Unity.VisualScripting;
 
 public class ImportDePrefab : EditorWindow
 {
@@ -77,12 +78,12 @@ public class ImportDePrefab : EditorWindow
         if (GUILayout.Button("Rebuild") && !disableImportButton)
         {
             disableImportButton = true;
-            DoPrefabRebuild();
+            DoPrefabRebuild(rootObject as GameObject);
         }
         EditorGUI.EndDisabledGroup();
     }
 
-    private void DoPrefabRebuild()
+    private void DoPrefabRebuild(GameObject rootObject = null)
     {
         // clean up any previous build.
         foreach (var go in createdObjectMap)
@@ -94,7 +95,7 @@ public class ImportDePrefab : EditorWindow
 
         // 1. recreate the GameObject structure inside the currently-open scene. tag all GOs with the collection and path ID to easily find them later.
         var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabAsset>(File.ReadAllText(inputFile));
-        CreateGameObjectRecursive(inputAsset, null);
+        CreateGameObjectRecursive(inputAsset, rootObject);
 
         // 2. on each GO in the structure, add its components. if possible, tag the components with collection and path IDs.
         CreateComponentsRecursive(inputAsset);
@@ -135,7 +136,7 @@ public class ImportDePrefab : EditorWindow
                 // set a direct reference to a resource
                 else if (property.Value.StartsWith("asset("))
                 {
-                    var propertyTarget = property.Value[6..^1];
+                    var propertyTarget = property.Value[6..^1].Split(',')[0];
                     if (propertyTarget == "invalid") continue;
 
                     var assetTarget = assetMap[propertyTarget][0..assetMap[propertyTarget].LastIndexOf('.')].Replace("\\", "/");
@@ -143,6 +144,7 @@ public class ImportDePrefab : EditorWindow
                     if (assetTarget.StartsWith("Assets/Resources/")) assetTarget = assetTarget[17..];
                     var assetLoaded = Resources.Load(assetTarget);
                     RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
+
                     Debug.Log($"Successfully set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}.");
                 }
                 else if (property.Value.StartsWith("int("))
@@ -283,7 +285,15 @@ public class ImportDePrefab : EditorWindow
             }
             else
             {
-                memberInfo.SetValue(target, value);
+                if (value is GameObject goValue && typeof(Component).IsAssignableFrom(memberInfo.FieldType))
+                {
+                    var componentTarget = goValue.GetComponent(memberInfo.FieldType);
+                    memberInfo.SetValue(target, componentTarget);
+                }
+                else
+                {
+                    memberInfo.SetValue(target, value);
+                }    
                 Debug.Log($"Successfully set target property {memberInfo.Name} to new value {value}.");
             }
             return targetType;
@@ -480,12 +490,12 @@ public class ImportDePrefab : EditorWindow
         }
     }
 
-    private bool FindAssetByFilename(string filename)
+    private bool FindAssetByFilename(string filename, string extension = null)
     {
         // TODO: this MUST consider the type of the asset.
         if (assetMap.ContainsKey(filename)) return true;
 
-        foreach (string file in Directory.EnumerateFiles("Assets/Resources", "*.*", SearchOption.AllDirectories))
+        foreach (string file in Directory.EnumerateFiles("Assets/Resources", extension != null ? $"*{extension}" : "*.*", SearchOption.AllDirectories))
         {
             if (Path.GetFileNameWithoutExtension(file) == filename)
             {
@@ -504,11 +514,11 @@ public class ImportDePrefab : EditorWindow
             {
                 if (property.Value.StartsWith("asset("))
                 {
-                    var propertyValue = property.Value[6..^1];
-                    if (propertyValue != "invalid" && !FindAssetByFilename(propertyValue))
+                    var propertyValues = property.Value[6..^1].Split(',');
+                    if (propertyValues[0] != "invalid" && !FindAssetByFilename(propertyValues[0], propertyValues.Length > 1 ? $".{propertyValues[1].Trim()}" : null))
                         dependencyText.Add($"Asset reference to {property.Value} was unresolved for object with name {current.assetName}.");
                     else
-                        Debug.Log($"Asset reference to {propertyValue} on {current.assetName} exists.");
+                        Debug.Log($"Asset reference to {propertyValues[0]} on {current.assetName} exists.");
                 }
             }
         }

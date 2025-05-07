@@ -1,0 +1,233 @@
+{
+    "sceneName": "Start",
+    "objects": [
+        {
+            "assetName": "Camera",
+            "collection": "level0",
+            "pathId": "1",
+            "enabled": true,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "level0",
+                    "pathId": "6",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(180, 5.008956E-06, 180)",
+                        "m_LocalPosition": "vec3(0, 0, 1)",
+                        "m_LocalRotation": "vec4(0, 1, 0, -4.371139E-08)",
+                        "m_LocalScale": "vec3(1, 1, 1)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "level0",
+                    "pathId": "11",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_BackGroundColor": "color(0, 0, 0, 0)",
+                        "m_ClearFlags": "int(2)",
+                        "m_CullingMask": "dict(m_Bits = 4294967294)",
+                        "m_Depth": "int(0)",
+                        "m_Enabled": "int(1)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(60)",
+                        "m_FocalLength": "int(50)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_GateFitMode": "int(2)",
+                        "m_HDR": "bool(false)",
+                        "m_LensShift": "vec2(0, 0)",
+                        "near clip plane": "float(0.3)",
+                        "m_NormalizedViewPortRect": "rect(0, 0, 1, 1)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "int(5)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_SensorSize": "vec2(36, 24)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_TargetTexture": ""
+                    }
+                },
+                {
+                    "className": "FlareLayer",
+                    "collection": "level0",
+                    "pathId": "14",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "GUILayer",
+                    "collection": "level0",
+                    "pathId": "12",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "UIViewport",
+                    "collection": "level0",
+                    "pathId": "16",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "sourceCamera": "ref(invalid)",
+                        "topLeft": "ref(invalid)",
+                        "bottomRight": "ref(invalid)",
+                        "fullSize": "float(1)"
+                    }
+                }
+            ]
+        },
+        {
+            "assetName": "HockeyAppiOS",
+            "collection": "level0",
+            "pathId": "2",
+            "enabled": false,
+            "children": [
+                {
+                    "assetName": "HockeyAppAndroid",
+                    "collection": "level0",
+                    "pathId": "4",
+                    "enabled": false,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "level0",
+                            "pathId": "9",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalEulerAnglesHint": "vec3(0, 0, 0)",
+                                "m_LocalPosition": "vec3(0, 0, 0)",
+                                "m_LocalRotation": "vec4(-0, -0, -0, 1)",
+                                "m_LocalScale": "vec3(1, 1, 1)"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "level0",
+                    "pathId": "7",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)"
+                    }
+                }
+            ]
+        },
+        {
+            "assetName": "StartSceneController",
+            "collection": "level0",
+            "pathId": "3",
+            "enabled": true,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "level0",
+                    "pathId": "8",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)"
+                    }
+                },
+                {
+                    "className": "StartSceneController",
+                    "collection": "level0",
+                    "pathId": "18",
+                    "builtin": false,
+                    "propertyReprs": {}
+                },
+                {
+                    "className": "EditorGameOption",
+                    "collection": "level0",
+                    "pathId": "19",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "mServerType": "int(2)",
+                        "mIsValidTutorial": "bool(false)",
+                        "mTutorialCustomNumberMin": "int(0)",
+                        "mTutorialCustomNumberMax": "int(0)",
+                        "mTutorialDontClear": "bool(false)",
+                        "mUse3DMapTest": "bool(true)",
+                        "mIsBattleToolMode": "bool(false)",
+                        "mIsShowDevButton": "bool(true)",
+                        "mIsHiveDevelopment": "bool(true)",
+                        "mIsMemoryProfile": "bool(false)",
+                        "mIsEnableReporter": "bool(true)",
+                        "mIsMiniProfiler": "bool(false)",
+                        "mShowIngameCharUid": "bool(false)",
+                        "mUseCrashReport": "bool(true)",
+                        "mReplayFile": "asset(invalid)",
+                        "mReplayAI": "bool(false)",
+                        "mProtoBufRealTimePvp": "bool(true)",
+                        "mReplayRealTimePvpUserID": "string()",
+                        "mReplayRealTimePvpMatchKey": "string()",
+                        "mUseHive": "bool(true)",
+                        "mIsAbiMode": "bool(false)",
+                        "mIsShowLog": "bool(true)",
+                        "mArenaConnectType": "int(0)",
+                        "mIsDetailProfile": "bool(false)",
+                        "mDevicePerformanceType": "int(-1)",
+                        "mHockeyAppObject_Android": "ref(level0, 4, HockeyAppAndroid)",
+                        "mHockeyAppObject_iOS": "ref(level0, 2, HockeyAppiOS)",
+                        "mHockeyAppObject_iOS_Universal": "ref(level0, 5, HockeyAppiOS_Universal)",
+                        "mIsForceHttp": "bool(false)",
+                        "mIsValidHockeyApp": "bool(true)",
+                        "mIsIOSUniversal": "bool(false)",
+                        "mIsSeason2Story": "bool(false)",
+                        "mIsSeason2": "bool(false)",
+                        "mHiveServerZoneType": "int(2)",
+                        "mCDNPlatformForEditor": "int(1)",
+                        "mCDNServerTypeForEditor": "int(0)",
+                        "mCDNVersionForEditor": "string()",
+                        "mIsValidAccountSimulatorInEditor": "bool(false)",
+                        "mIsLoginChina": "bool(false)",
+                        "mServerAppVersion": "string(2.0.1)",
+                        "mIsForceGuildWar": "bool(false)",
+                        "mIsTempDungeonWeek": "bool(false)"
+                    }
+                }
+            ]
+        },
+        {
+            "assetName": "HockeyAppiOS_Universal",
+            "collection": "level0",
+            "pathId": "5",
+            "enabled": false,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "level0",
+                    "pathId": "10",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)"
+                    }
+                }
+            ]
+        }
+    ]
+}
