@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class StartSceneController : MonoBehaviour
 {
@@ -12,10 +14,11 @@ public class StartSceneController : MonoBehaviour
         AntiCheatManager this_01;
         HerculesManager pHVar4;
         UPSceneManager this_02;
+
         bVar1 = EditorGameOption.IsShowLog;
         if (bVar1)
         {
-            this_00 = (UPResourceManager)UPResourceManager.Instance;
+            this_00 = UPResourceManager.Instance;
             this_00.CreateReportObject();
         }
         bVar1 = EditorGameOption.IsValidHockeyApp;
@@ -29,14 +32,14 @@ public class StartSceneController : MonoBehaviour
                 UtilityClass.SetActiveSafe(pGVar2, true);
             }
         }
-        pOVar3 = (UnityEngine.Object)EditorGameOption.HockeyAppObject_Android;
+        pOVar3 = EditorGameOption.HockeyAppObject_Android;
         bVar1 = pOVar3 != null;
         if (bVar1)
         {
             pGVar2 = EditorGameOption.HockeyAppObject_Android;
             UtilityClass.SetActiveSafe(pGVar2, false);
         }
-        pOVar3 = (UnityEngine.Object)EditorGameOption.HockeyAppObject_iOS;
+        pOVar3 = EditorGameOption.HockeyAppObject_iOS;
         bVar1 = pOVar3 != null;
         if (bVar1)
         {
@@ -45,7 +48,7 @@ public class StartSceneController : MonoBehaviour
         }
         this_01 = AntiCheatManager.Instance;
         this_01.Init();
-        pHVar4 = (HerculesManager)HerculesManager.Instance;
+        pHVar4 = HerculesManager.Instance;
         pHVar4.Init();
         LocalPlayerData.Init();
         bVar1 = EditorGameOption.IsSeason2;
@@ -61,7 +64,7 @@ public class StartSceneController : MonoBehaviour
         {
             LogClass.SetForceShowLog(true);
         }
-        this_02 = (UPSceneManager)UPSceneManager.Instance;
+        this_02 = UPSceneManager.Instance;
         this_02.GameStart(false);
         return;
     }

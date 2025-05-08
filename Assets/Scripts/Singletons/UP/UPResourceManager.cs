@@ -51,7 +51,17 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         return;
     }
 
-    void Awake()
+    private void Release()
+    {
+
+    }
+
+    private new void OnDestroy()
+    {
+        Release();
+    }
+
+    private void Awake()
     {
         GameDefine.EDevicePerformanceType GVar1;
         Transform pUVar2;
