@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class StartSceneController : MonoBehaviour
 {
-    void Start()
+    public void Start()
     {
         bool bVar1;
         UPResourceManager this_00;
@@ -14,32 +14,31 @@ public class StartSceneController : MonoBehaviour
         AntiCheatManager this_01;
         HerculesManager pHVar4;
         UPSceneManager this_02;
-
         bVar1 = EditorGameOption.IsShowLog;
         if (bVar1)
         {
-            this_00 = UPResourceManager.Instance;
+            this_00 = (UPResourceManager)UPResourceManager.Instance;
             this_00.CreateReportObject();
         }
         bVar1 = EditorGameOption.IsValidHockeyApp;
         if (bVar1)
         {
             pOVar2 = EditorGameOption.HockeyAppObject_Android;
-            bVar1 = pOVar2 != null;
+            bVar1 = (UnityEngine.Object)pOVar2 != null;
             if (bVar1)
             {
                 pGVar2 = EditorGameOption.HockeyAppObject_Android;
                 UtilityClass.SetActiveSafe(pGVar2, true);
             }
         }
-        pOVar3 = EditorGameOption.HockeyAppObject_Android;
+        pOVar3 = (UnityEngine.Object)EditorGameOption.HockeyAppObject_Android;
         bVar1 = pOVar3 != null;
         if (bVar1)
         {
             pGVar2 = EditorGameOption.HockeyAppObject_Android;
             UtilityClass.SetActiveSafe(pGVar2, false);
         }
-        pOVar3 = EditorGameOption.HockeyAppObject_iOS;
+        pOVar3 = (UnityEngine.Object)EditorGameOption.HockeyAppObject_iOS;
         bVar1 = pOVar3 != null;
         if (bVar1)
         {

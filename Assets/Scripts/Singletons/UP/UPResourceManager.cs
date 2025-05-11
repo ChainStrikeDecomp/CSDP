@@ -1,7 +1,9 @@
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using UnityEngine;
 
 public class UPResourceManager : MonoSingletonT<UPResourceManager>
@@ -51,9 +53,272 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         return;
     }
 
-    private void Release()
+    public void CreateReportObject()
     {
+        bool bVar1;
+        UnityEngine.Object pOVar2;
+        pOVar2 = Resources.Load("GameData/Prefab/Reporter");
+        this.KDFAFKECJDA = pOVar2;
+        bVar1 = pOVar2 != null;
+        if (bVar1)
+        {
+            pOVar2 = this.KDFAFKECJDA;
+            UnityEngine.Object.Instantiate(pOVar2);
+            return;
+        }
+        return;
+    }
 
+    public void Release()
+    {
+        bool bVar1;
+        int iVar2;
+        EffectDataManager this_00;
+        PrefabInfo lVar4;
+        PrefabInfo lVar5;
+        int index;
+        UnityEngine.Object x;
+        List<GameObject> this_01;
+        KeyValuePair<System.String, UPResourceManager.PrefabInfo> auVar5;
+        KeyValuePair<System.String, UPResourceManager.PrefabInfo> KVar6;
+        KeyValuePair<System.String, UPResourceManager.MemoryInfo> auVar7;
+        KeyValuePair<System.String, UPResourceManager.MemoryInfo> local_d0;
+        Dictionary<string, MemoryInfo>.Enumerator local_c0;
+        KeyValuePair<System.String, UPResourceManager.PrefabInfo> local_98;
+        Dictionary<string, PrefabInfo>.Enumerator local_88;
+        x = this.KDFAFKECJDA;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.KDFAFKECJDA = null;
+        }
+        this_00 = EffectDataManager.Instance;
+        this_00.OnApplicationQuit();
+        local_88 = this.FCNLIDICKOI.GetEnumerator();
+        while (local_88.MoveNext())
+        {
+            index = 0;
+            while (true)
+            {
+                auVar5 = local_88.Current;
+                local_98 = auVar5;
+                lVar4 = local_98.Value;
+                iVar2 = lVar4.mListGameObject.Count;
+                KVar6 = local_88.Current;
+                local_98 = KVar6;
+                lVar5 = local_98.Value;
+                this_01 = lVar5.mListGameObject;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                this_01[index] = null;
+                index = (index) + (1);
+            }
+            this_01.Clear();
+        }
+        this.FCNLIDICKOI.Clear();
+        local_c0 = this.LOGKGNAINPC.GetEnumerator();
+        while (local_c0.MoveNext())
+        {
+            auVar7 = local_c0.Current;
+            local_d0 = auVar7;
+            local_d0.Value.mObject = null;
+        }
+        this.LOGKGNAINPC.Clear();
+        PHelper.UnloadLoadedBundles();
+        return;
+    }
+
+    public void ResetResource(bool BPBIJCNBOKF)
+    {
+        KeyValuePair<string, UPResourceManager.MemoryInfo> auVar3;
+        KeyValuePair<string, UPResourceManager.MemoryInfo> local_78;
+        Dictionary<string, UPResourceManager.MemoryInfo>.Enumerator local_68;
+        LogClass.DebugLog("Resource Memory Reset!!", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+        this.ResetResourceChildObject();
+        if (BPBIJCNBOKF)
+        {
+            local_68 = this.LOGKGNAINPC.GetEnumerator();
+            while (local_68.MoveNext())
+            {
+                auVar3 = local_68.Current;
+                local_78 = auVar3;
+                local_78.Value.mObject = null;
+            }
+            this.LOGKGNAINPC.Clear();
+            PHelper.UnloadLoadedBundles();
+        }
+        else
+        {
+            this.ReduceAssetsOnMemoryLifeTime();
+            this.CheckOverAssetsOnMemory();
+        }
+        GC.Collect();
+        Resources.UnloadUnusedAssets();
+        return;
+    }
+
+    public void CheckOverAssetsOnMemory()
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+
+        if ((this.JPJLONJGFEA) < (1))
+        {
+            return;
+        }
+        bVar1 = false;
+        iVar3 = 0;
+        while (true)
+        {
+            iVar2 = this.LOGKGNAINPC.Count;
+            if ((iVar2) < (this.BAKMDCDIAHP))
+            {
+                break;
+            }
+            this.ReduceAssetsOnMemoryLifeTime();
+            iVar3 = (iVar3) + (1);
+            bVar1 = true;
+            if ((this.JPJLONJGFEA) <= (iVar3))
+            {
+                GC.Collect();
+                Resources.UnloadUnusedAssets();
+                return;
+            }
+        }
+        if (!(bVar1))
+        {
+            return;
+        }
+        GC.Collect();
+        Resources.UnloadUnusedAssets();
+        return;
+    }
+
+    public void ReduceAssetsOnMemoryLifeTime()
+    {
+        int iVar1;
+        bool uVar2;
+        MemoryInfo lVar3;
+        MemoryInfo lVar4;
+        MemoryInfo lVar5;
+        MemoryInfo lVar6;
+        string pDVar4;
+        string key;
+        int index;
+        List<string> this_00;
+        Dictionary<string, MemoryInfo> this_01;
+        KeyValuePair<string, MemoryInfo> auVar4;
+        KeyValuePair<string, MemoryInfo> KVar3;
+        KeyValuePair<string, MemoryInfo> local_98;
+        Dictionary<string, MemoryInfo>.Enumerator local_88;
+
+        this.PEDNPJFIKAI.Clear();
+        local_88 = this.LOGKGNAINPC.GetEnumerator();
+        uVar2 = local_88.MoveNext();
+        while (uVar2)
+        {
+            auVar4 = local_88.Current;
+            local_98 = auVar4;
+            lVar3 = local_98.Value;
+            if ((lVar3) != (null))
+            {
+                KVar3 = local_88.Current;
+                local_98 = KVar3;
+                lVar4 = local_98.Value;
+                lVar4.mSceneChangeLifeTime = (lVar4.mSceneChangeLifeTime) + (-(1));
+                KVar3 = local_88.Current;
+                local_98 = KVar3;
+                lVar5 = local_98.Value;
+                if ((lVar5.mSceneChangeLifeTime) < (1))
+                {
+                    KVar3 = local_88.Current;
+                    local_98 = KVar3;
+                    lVar6 = local_98.Value;
+                    lVar6.mObject = null;
+                    this_00 = this.PEDNPJFIKAI;
+                    KVar3 = local_88.Current;
+                    local_98 = KVar3;
+                    pDVar4 = local_98.Key;
+                    this_00.Add(pDVar4);
+                }
+            }
+            uVar2 = local_88.MoveNext();
+        }
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.PEDNPJFIKAI.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            this_01 = this.LOGKGNAINPC;
+            key = this.PEDNPJFIKAI[index];
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            this_01.Remove(key);
+            index = (index) + (1);
+        }
+    }
+
+    public void ResetResourceChildObject()
+    {
+        int iVar1;
+        Transform this_02;
+        UnityEngine.Object obj;
+        PrefabInfo lVar3;
+        int iVar4;
+        List<GameObject> this_01;
+        KeyValuePair<string, PrefabInfo> auVar5;
+        KeyValuePair<string, PrefabInfo> KVar5;
+        KeyValuePair<string, PrefabInfo> local_98;
+        Dictionary<string, PrefabInfo>.Enumerator local_88;
+
+        iVar4 = 0;
+        while (true)
+        {
+            iVar1 = this.EOKFAOPJIBH.childCount;
+            if ((iVar1) <= (iVar4))
+            {
+                break;
+            }
+            this_02 = this.EOKFAOPJIBH.GetChild(iVar4);
+            obj = this_02.gameObject;
+            Destroy(obj);
+            iVar4 = (iVar4) + (1);
+        }
+        local_88 = this.FCNLIDICKOI.GetEnumerator();
+        do
+        {
+            if (!local_88.MoveNext())
+            {
+                this.FCNLIDICKOI.Clear();
+                return;
+            }
+            iVar4 = 0;
+            while (true)
+            {
+                auVar5 = local_88.Current;
+                local_98 = auVar5;
+                lVar3 = local_98.Value;
+                iVar1 = lVar3.mListGameObject.Count;
+                KVar5 = local_88.Current;
+                local_98 = KVar5;
+                this_01 = lVar3.mListGameObject;
+                if ((iVar1) <= (iVar4))
+                {
+                    break;
+                }
+                this_01[iVar4] = null;
+                iVar4 = (iVar4) + (1);
+            }
+            this_01.Clear();
+        } while (true);
     }
 
     private new void OnDestroy()

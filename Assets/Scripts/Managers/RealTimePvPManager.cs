@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class RealTimePvPManager : MonoBehaviour
+public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
 {
     public enum ArenaConnectType
     {
