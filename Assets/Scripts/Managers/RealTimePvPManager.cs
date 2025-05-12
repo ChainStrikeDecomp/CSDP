@@ -1,10 +1,57 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static GameDefine;
+using static UPSceneManager;
 
 public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
 {
+    private EREALTIMEPVP_STATE CMAHGBLPKCE;
+    private const int KDKCGNFBGMB = 5;
+    private const int BJDILFGMFEB = 4;
+    public int THREEGRADEBATTLE_GRADE;
+    private Dictionary<int, TCPRealTimePVPClient> PCFNFIBLOLH;
+    private List<GameDefine.PvPBattleCharacterInfoStr> PKJEBJLGLLB;
+    private List<GameDefine.PvPBattleCharacterInfoStr> GCHEKBPNNED;
+    private List<GameDefine.PvPBattleCharacterInfoStr> HMODHCFHBMO;
+    private int BIFEPFPMFGE;
+    private int PFKGJBLKNCN;
+    private ETURN_ORDER POLIMJIFNIF;
+    private bool NAKADMPHACE;
+    private float IEAKAELCGJO;
+    private int OOOBOLJFIBM;
+    private bool NAKJHHNEFDP;
+    private bool HGAFMNLDEPM;
+    private int PCKFFCLAMCM;
+    private bool FBIDNGJPBIN;
+    private string KBILDKMEKDO;
+    private int IBGFPGOKPNK;
+    private int CFCHJBIGBMB;
+    private float PGLLEGNGCDC;
+    private float GIMHJILHBKL;
+    private bool CGCKGHJFMJB;
+    private bool DBFNOLAGDNC;
+    private bool FDLIJPEIECP;
+    private GameDefine.RealTimeBattleRankObj KDPJEMCHICG;
+    private GameDefine.RealTimeBattleRankObj OPBBDHNLDMM;
+    private GameDefine.RealTimeBattleRankObj DGEOIKBJPPI;
+    private GameDefine.RealTimeBattleRankObj IPPOJLLKMHE;
+    private GameDefine.RealTimeBattleRankObj GPKKHGONEMF;
+    private GameDefine.FriendShipBattleInfo HMLMDAFHHGA;
+    private float KIFIFBKAEBA;
+    private float CMDLMKCNFEE;
+    private int LFJLJBMIHJA;
+    private int CBLKFPHGLPO;
+    private int PDBANPNNLFL;
+    private int NKNBKLGFELH;
+    private List<GameDefine.RealTimePvpOpenTimeInfo> GJPGNGAPKHO;
+    private UI_Ready_Arena DEEECHPNBAB;
+    private GameDefine.RealTimePvpRank _APMJBAAKFKE_k__BackingField;
+    private GameDefine.RealTimePvpRank _BFDFKLELOME_k__BackingField;
+    private int _AMAPHILEEOC_k__BackingField;
+
     public enum ArenaConnectType
     {
         PUBLIC_SERVER = 0,
@@ -13,7 +60,140 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         LOCAL_SERVER_AUTO = 3
     }
 
+    public enum EREALTIMEPVP_STATE
+    {
+        NONE = -1,
+        MATCHING = 0,
+        BATTLE = 1,
+        WATCHING = 2,
+        REPLAY = 3,
+        DEBUG_REPLAY = 4,
+        MAX = 5
+    }
+
+    public enum ETURN_ORDER
+    {
+        FIRST = 0,
+        SECOND = 1
+    }
+
+    public enum ETCP_SERVER_TYPE
+    {
+        MATCHING = 0,
+        BATTLE = 1,
+        MAX = 2
+    }
+
+    public enum EARRANGED_CHAR_TYPE
+    {
+        BASE = 0,
+        AUTO = 1,
+        LEADER = 2
+    }
+
     public void ShowRealTimePvpUI()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Disconnect(ETCP_SERVER_TYPE EODEHPPLFGM)
+    {
+        TCPRealTimePVPClient pTVar1 = PCFNFIBLOLH[(int)EODEHPPLFGM];
+        pTVar1.Disconnect();
+    }
+
+    public EREALTIMEPVP_STATE GetRealTimePvpState()
+    {
+        return CMAHGBLPKCE;
+    }
+
+    public void Init()
+    {
+        SceneType UVar1;
+        UPSceneManager this_00;
+        Dictionary<int, TCPRealTimePVPClient> this_01;
+        TCPRealTimePVPClient.Matching this_02;
+        TCPRealTimePVPClient.Battle this_03;
+        List<PvPBattleCharacterInfoStr> pLVar2;
+        List<RealTimePvpOpenTimeInfo> this_04;
+
+        this_00 = UPSceneManager.Instance;
+        UVar1 = this_00.LoadSceneCompleteType;
+        if ((UVar1) != (SceneType.BattleLoading))
+        {
+            if ((this.PCFNFIBLOLH) == (null))
+            {
+                this_01 = new();
+                this.PCFNFIBLOLH = this_01;
+                this_02 = new();
+                this_02.Init();
+                this.PCFNFIBLOLH.Add(0, this_02);
+                this_03 = new();
+                this_03.Init();
+                this.PCFNFIBLOLH.Add(1, this_03);
+            }
+            if ((this.PKJEBJLGLLB) == (null))
+            {
+                pLVar2 = new();
+                this.PKJEBJLGLLB = pLVar2;
+                pLVar2 = new();
+                this.GCHEKBPNNED = pLVar2;
+                pLVar2 = new();
+                this.HMODHCFHBMO = pLVar2;
+            }
+            if ((this.GJPGNGAPKHO) == (null))
+            {
+                this_04 = new();
+                this.GJPGNGAPKHO = this_04;
+            }
+            this.PKJEBJLGLLB.Clear();
+            this.GCHEKBPNNED.Clear();
+            this.HMODHCFHBMO.Clear();
+            this.PFKGJBLKNCN = -(1);
+            this.POLIMJIFNIF = ETURN_ORDER.SECOND;
+            this.CGCKGHJFMJB = false;
+            this.PGLLEGNGCDC = 0.0f;
+            this.GIMHJILHBKL = 0.0f;
+            this.KIFIFBKAEBA = 0.0f;
+            this.CMDLMKCNFEE = 0.0f;
+            this.LFJLJBMIHJA = 0;
+            this.CBLKFPHGLPO = 0;
+            this.NAKADMPHACE = false;
+            this.NAKJHHNEFDP = false;
+            this.HGAFMNLDEPM = false;
+            this.FBIDNGJPBIN = false;
+            this.CMAHGBLPKCE = EREALTIMEPVP_STATE.NONE;
+            this.BIFEPFPMFGE = -(1);
+            this.NKNBKLGFELH = -(1);
+            this.IEAKAELCGJO = 0.0f;
+            this.OOOBOLJFIBM = -(1);
+            this.PCKFFCLAMCM = -(1);
+            this.DEEECHPNBAB = null;
+        }
+        return;
+    }
+
+    public void Reset()
+    {
+        this.CancelMatching();
+        if ((this.CMAHGBLPKCE) != EREALTIMEPVP_STATE.MATCHING)
+        {
+            if ((this.CMAHGBLPKCE) != EREALTIMEPVP_STATE.BATTLE)
+            {
+                return;
+            }
+            this.Disconnect(ETCP_SERVER_TYPE.BATTLE);
+        }
+        this.Disconnect(ETCP_SERVER_TYPE.MATCHING);
+        return;
+    }
+
+    public void CancelMatching()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void MatchingUserDisConnected()
     {
         throw new NotImplementedException();
     }

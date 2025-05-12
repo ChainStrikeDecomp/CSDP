@@ -1,8 +1,10 @@
+using Newtonsoft.Json.Linq;
 using Patch;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -154,7 +156,7 @@ public class PCore : MonoSingletonT<PCore>
         string pSVar2;
         AssetBundle this_00;
         AssetBundleManifest pAVar3;
-        Object x;
+        UnityEngine.Object x;
 
         x = this.MLALJJFMGHC;
         bVar1 = x != null;
@@ -172,6 +174,86 @@ public class PCore : MonoSingletonT<PCore>
         this.mEvent.Invoke(Patch.Enum.State.Complete, this.IJODANMKBLJ, null, null, null, null, null);
         return;
     }
+
+    public Information GetValidPatchInfo()
+    {
+        SystemLanguage MHNIKAMKINO;
+        int iVar2;
+        GameInfo this_00;
+        string pSVar4;
+        object pOVar5;
+        SystemLanguage pSVar7;
+        TableManager this_01;
+        int iVar11;
+        GameDefine.VoiceControl GVar12;
+        Information auVar12;
+        GameDefine.eDOWNLOAD_VOICE auVar13;
+        Form auVar14;
+
+        this_00 = GameInfo.Instance;
+        pSVar4 = this_00.CurrentLanguage;
+        pOVar5 = System.Enum.Parse(typeof(SystemLanguage), pSVar4);
+        pSVar7 = (SystemLanguage)pOVar5;
+        MHNIKAMKINO = pSVar7;
+        this_01 = TableManager.Instance;
+        if ((this_01) != (null))
+        {
+            GVar12 = this_01.GetVoiceControl(MHNIKAMKINO);
+            if (GVar12.mDownload_voice == GameDefine.eDOWNLOAD_VOICE.NONE)
+            {
+                LocalPlayerData.SetData_2(LocalPlayerData.Type.DOWNLOAD_VOICE, GameDefine.eDOWNLOAD_VOICE.KOR.ToString());
+            }
+            auVar12 = new();
+            pSVar4 = LocalPlayerData.GetString(LocalPlayerData.Type.DOWNLOAD_VOICE);
+            pOVar5 = System.Enum.Parse(typeof(GameDefine.eDOWNLOAD_VOICE), pSVar4);
+            auVar13 = (GameDefine.eDOWNLOAD_VOICE) pOVar5;
+            if (auVar13 == GameDefine.eDOWNLOAD_VOICE.KOR)
+            {
+                iVar11 = 0;
+                while (true)
+                {
+                    iVar2 = this.BKNEEJLOMCN.Count;
+                    if ((iVar2) <= (iVar11))
+                    {
+                        break;
+                    }
+                    auVar14 = this.BKNEEJLOMCN[iVar11];
+                    auVar12.AddForm(auVar14);
+                    iVar11 = (iVar11) + (1);
+                }
+                iVar11 = 0;
+                while (true)
+                {
+                    iVar2 = this.JKMAGJPJNDP.Count;
+                    if ((iVar2) <= (iVar11))
+                    {
+                        break;
+                    }
+                    auVar14 = this.JKMAGJPJNDP[iVar11];
+                    auVar12.AddForm(auVar14);
+                    iVar11 = (iVar11) + (1);
+                }
+            }
+            else
+            {
+                iVar11 = 0;
+                while (true)
+                {
+                    iVar2 = this.BKNEEJLOMCN.Count;
+                    if ((iVar2) <= (iVar11))
+                    {
+                        break;
+                    }
+                    auVar14 = this.BKNEEJLOMCN[iVar11];
+                    auVar12.AddForm(auVar14);
+                    iVar11 = (iVar11) + (1);
+                }
+            }
+            return auVar12;
+        }
+        return null;
+    }
+
 
     public void StartPatch()
     {
@@ -533,5 +615,28 @@ public class PCore : MonoSingletonT<PCore>
         bVar1 = IBNNNEKJJJF.Contains("atlas_sg_");
         return bVar1;
     }
+
+    public void UnloadLoadedBundles(bool JEIHCEKBMOE)
+    {
+        bool uVar1;
+        AssetBundle this_00;
+        KeyValuePair<string, AssetBundle> auVar2;
+        KeyValuePair<string, AssetBundle> local_78;
+        Dictionary<string, AssetBundle>.Enumerator local_68;
+
+        local_68 = this.AMKMNMKLAKF.GetEnumerator();
+        uVar1 = local_68.MoveNext();
+        while (uVar1)
+        {
+            auVar2 = local_68.Current;
+            local_78 = auVar2;
+            this_00 = local_78.Value;
+            this_00.Unload(JEIHCEKBMOE);
+            uVar1 = local_68.MoveNext();
+        }
+        this.AMKMNMKLAKF.Clear();
+        return;
+    }
+
 
 }

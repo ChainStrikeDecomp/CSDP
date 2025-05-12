@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements.Experimental;
+using static GameDefine;
 using static UnityEngine.Application;
 
 public class UPSceneManager : MonoSingletonT<UPSceneManager>
@@ -176,13 +178,13 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         pUVar2 = UIManager.Instance;
         pUVar2.SetLanguage();
         pUVar2 = UIManager.Instance;
-        pUVar2.DeleteSubUI(UIManager.eSUB_UI.MessageBox);
+        pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_MessageBox);
         pUVar2 = UIManager.Instance;
-        pUVar2.DeleteSubUI(UIManager.eSUB_UI.MessageBox_HighDepth);
+        pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_MessageBox_HighDepth);
         pUVar2 = UIManager.Instance;
-        pUVar2.DeleteSubUI(UIManager.eSUB_UI.Loading_Server);
+        pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_Loading_Server);
         pUVar2 = UIManager.Instance;
-        pUVar2.DeleteSubUI(UIManager.eSUB_UI.Fading);
+        pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_Fading);
         this_02 = TableManager.Instance;
         bVar1 = this_02.IsBlockedFunctionControl("chat_auto_close_disable");
         if (!(bVar1))
@@ -290,6 +292,277 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         }
     }
 
+    public void ChangeScene(SceneType EGPPCBMDBIB, bool KAIGIGINLLJ, Action CEHDOIIFLBC)
+    {
+        SceneType iVar1;
+        LoadingTimeProfiler pLVar2;
+        object[] pGVar3;
+        string pSVar4;
+        string ppSVar5;
+
+        /*
+        this_00 = thunk_FUN_00c5ba84(UPSceneManager_c_DisplayClass56_0__TypeInfo);
+        this_00._ctor();
+        this_00[1].monitor = EGPPCBMDBIB;
+        this_00[1].klass = this;
+        this_00[2].klass = CEHDOIIFLBC;
+        */
+        pLVar2 = LoadingTimeProfiler.Instance;
+        pGVar3 = Array.Empty<object>();
+        pSVar4 = UtilityClass.StrFormat("--------------ChangeScene Start-------------", pGVar3);
+        pLVar2.ProfilingLoad(pSVar4);
+        pLVar2 = LoadingTimeProfiler.Instance;
+        pGVar3 = Array.Empty<object>();
+        pSVar4 = UtilityClass.StrFormat("--------------ChangeScene Start-------------", pGVar3);
+        pLVar2.ProfilingLoad(pSVar4);
+        pLVar2 = LoadingTimeProfiler.Instance;
+        pGVar3 = Array.Empty<object>();
+        pSVar4 = UtilityClass.StrFormat("--------------ChangeScene Total", pGVar3);
+        pLVar2.ProfilingLoad(pSVar4);
+        if ((UPSceneManager._GGMMLBIPFII_k__BackingField) == (false))
+        {
+            iVar1 = EGPPCBMDBIB;
+            if (((iVar1) == (this._HHHPCDLDNOP_k__BackingField)) && ((this._CGIJAEJGPLG_k__BackingField) != (false)))
+            {
+                ppSVar5 = "same scene";
+            }
+            else
+            {
+                if (((int)(iVar1) - (1U)) < (5))
+                {
+                    PreProcessor();
+                    this.SceneFadeOut(KAIGIGINLLJ, () => UPSceneManager_c_DisplayClass56_0__ChangeScene_b__0(iVar1, CEHDOIIFLBC));
+                    return;
+                }
+                ppSVar5 = "can not change the scene";
+            }
+        }
+        else
+        {
+            ppSVar5 = "It was duplicate requests for Scene-Change.";
+        }
+        LogClass.DebugLogWarning(ppSVar5, null);
+        return;
+    }
+
+    private void UPSceneManager_c_DisplayClass56_0__ChangeScene_b__0(SceneType targetType, Action this_02)
+    {
+        string MIKHKKCGIMP;
+        GameDefine.ESTAGE_TYPE GVar1;
+        EGRAPHIC_QUALITY_TYPE ADLPCDMADGD;
+        BattleCamera this_00;
+        GameInfo this_01;
+        RealTimePvPManager pRVar2;
+        SystemOption pSVar3;
+        IEnumerator routine;
+        UPSceneManager pUVar4;
+
+        if ((_HHHPCDLDNOP_k__BackingField) == (SceneType.Battle))
+        {
+            this_00 = BattleCamera.Instance;
+            this_00.Release();
+            BattleComponents.Release();
+            this_01 = GameInfo.Instance;
+            GVar1 = this_01.GetStageType();
+            if (GVar1 == GameDefine.ESTAGE_TYPE.REALTIME_PVP_STAGE)
+            {
+                pRVar2 = RealTimePvPManager.Instance;
+                pRVar2.Disconnect(RealTimePvPManager.ETCP_SERVER_TYPE.BATTLE);
+                pRVar2 = RealTimePvPManager.Instance;
+                pRVar2.Disconnect(RealTimePvPManager.ETCP_SERVER_TYPE.MATCHING);
+            }
+        }
+        pUVar4 = this;
+        pUVar4.DCLNBFFHNEK = pUVar4._HHHPCDLDNOP_k__BackingField;
+        this._HHHPCDLDNOP_k__BackingField = targetType;
+        if ((this.DCLNBFFHNEK) == SceneType.Title)
+        {
+            pSVar3 = SystemOption.Instance;
+            pSVar3.InitResolution_Once();
+            pSVar3 = SystemOption.Instance;
+            ADLPCDMADGD = (GameDefine.EGRAPHIC_QUALITY_TYPE) LocalPlayerData.GetInt(LocalPlayerData.Type.GRAPHIC_RESOLUTION);
+            pSVar3.ChangeGraphicResolution(ADLPCDMADGD, false);
+        }
+        MIKHKKCGIMP = "Change";
+        pUVar4 = this;
+        if ((this_02) == (null))
+        {
+            this_02 = () => UPSceneManager_c_DisplayClass56_0__ChangeScene_b__1(targetType, null);
+        }
+        routine = pUVar4.LoadSceneAsync(MIKHKKCGIMP, this_02);
+        pUVar4.StartCoroutine(routine);
+        return;
+    }
+
+    private void UPSceneManager_c_DisplayClass56_0__ChangeScene_b__1(SceneType targetType, Action this_02)
+    {
+        UPResourceManager this_00;
+        string MIKHKKCGIMP;
+        IEnumerator routine;
+        UPSceneManager this_01;
+
+        this_00 = UPResourceManager.Instance;
+        this_00.ResetResource(false);
+        this_01 = this;
+        MIKHKKCGIMP = targetType.ToString();
+        if ((this_02) == (null))
+        {
+            this_02 = () => UPSceneManager_c_DisplayClass56_0__ChangeScene_b__2(targetType, null);
+        }
+        routine = this_01.LoadSceneAsync(MIKHKKCGIMP, this_02);
+        this_01.StartCoroutine(routine);
+        return;
+    }
+
+    private void UPSceneManager_c_DisplayClass56_0__ChangeScene_b__2(SceneType targetType, Action postProcessing)
+    {
+        LoadingTimeProfiler this_00;
+        object[] BHHJNHCDMPF;
+        string BGJPPJGAGKJ;
+
+        this._KLKFKHIODIG_k__BackingField = targetType;
+        this.SceneChanged(targetType);
+        this_00 = LoadingTimeProfiler.Instance;
+        BHHJNHCDMPF = Array.Empty<object>();
+        BGJPPJGAGKJ = UtilityClass.StrFormat("--------------ChangeScene Total", BHHJNHCDMPF);
+        this_00.ProfilingLoad(BGJPPJGAGKJ);
+        if ((postProcessing) != (null))
+        {
+            postProcessing.Invoke();
+            return;
+        }
+        return;
+    }
+
+    private IEnumerator LoadSceneAsync(string MIKHKKCGIMP, Action CLMJEMIFADL)
+    {
+        byte bVar1;
+        bool bVar2;
+        int iVar3;
+        Action this_00;
+        LoadingTimeProfiler pLVar4;
+        StringBuilder this_01;
+        PushManager pPVar5;
+        long plVar6;
+        undefined4 puVar7;
+        string pSVar8;
+        AsyncOperation this_02;
+        string pSVar9;
+        UnityEngine.Object pOVar10;
+        UPSceneManager pUVar11;
+        int uStack_54;
+        string NNBKFDJHBCI;
+
+        uStack_54 = 0;
+        this_00 = null;
+        pSVar9 = MIKHKKCGIMP;
+        pUVar11 = this;
+        pSVar9 = UtilityClass.StrFormat("ChangeScene LoadSceneAsync: {0}", pSVar9);
+        NNBKFDJHBCI = pSVar9;
+        pLVar4 = LoadingTimeProfiler.Instance;
+        pLVar4.ProfilingLoad(NNBKFDJHBCI);
+        this_01 = new();
+        bVar2 = MIKHKKCGIMP.Equals("Lobby");
+        if (bVar2)
+        {
+            pPVar5 = UserInfo.Instance;
+            bVar2 = string.IsNullOrEmpty(pPVar5[0x2d].monitor);
+            if (bVar2)
+            {
+                this_01.Append(MIKHKKCGIMP);
+            }
+            else
+            {
+                pPVar5 = UserInfo.Instance;
+                iVar3 = pPVar5._INJAOHBDPNM_k__BackingField.Length;
+                if ((iVar3) < (2))
+                {
+                    this_01.Append(MIKHKKCGIMP);
+                }
+                else
+                {
+                    pSVar9 = MIKHKKCGIMP;
+                    pPVar5 = UserInfo.Instance;
+                    this_01.AppendFormat("{0}_{1}", pSVar9, pPVar5._INJAOHBDPNM_k__BackingField);
+                } 
+            }
+        }
+        else
+        {
+            this_01.Append(MIKHKKCGIMP);
+        }
+        bVar2 = EditorGameOption.IsLoadCdn;
+        if (bVar2)
+        {
+            pSVar9 = UPSceneManager.SceneType.Start.ToString();
+            pSVar8 = this_01.ToString();
+            iVar3 = pSVar9.CompareTo(pSVar8);
+            if ((iVar3) != (0))
+            {
+                pSVar9 = UPSceneManager.SceneType.Logo.ToString();
+                pSVar8 = this_01.ToString();
+                iVar3 = pSVar9.CompareTo(pSVar8);
+                if ((iVar3) != (0))
+                {
+                    pSVar9 = UPSceneManager.SceneType.Title.ToString();
+                    pSVar8 = this_01.ToString();
+                    iVar3 = pSVar9.CompareTo(pSVar8);
+                    if ((iVar3) != (0))
+                    {
+                        pSVar9 = UPSceneManager.SceneType.Lobby.ToString();
+                        pSVar8 = this_01.ToString();
+                        iVar3 = pSVar9.CompareTo(pSVar8);
+                        if ((iVar3) != (0))
+                        {
+                            pSVar9 = UPSceneManager.SceneType.BattleLoading.ToString();
+                            pSVar8 = this_01.ToString();
+                            iVar3 = pSVar9.CompareTo(pSVar8);
+                            if ((iVar3) != (0))
+                            {
+                                pSVar9 = this_01.ToString();
+                                bVar2 = pSVar9.Equals("Change");
+                                if (!(bVar2))
+                                {
+                                    pOVar10 = pUVar11.BCNHBBFEDCM;
+                                    bVar2 = pOVar10 != null;
+                                    if (bVar2)
+                                    {
+                                        pUVar11.BCNHBBFEDCM.Unload(true);
+                                        pUVar11.BCNHBBFEDCM = null;
+                                    }
+                                    pSVar9 = this_01.ToString();
+                                    pOVar10 = PHelper.LoadSceneAsset(pSVar9);
+                                    pUVar11.BCNHBBFEDCM = pOVar10 as AssetBundle;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        pSVar9 = this_01.ToString();
+        this_02 = SceneManager.LoadSceneAsync(pSVar9, LoadSceneMode.Single);
+        yield return this_02;
+        if ((this_02) == (null))
+        {
+            LogClass.DebugLogWarning("doesn't exist scene", null);
+            pLVar4 = LoadingTimeProfiler.Instance;
+            pLVar4.ProfilingLoad(NNBKFDJHBCI);
+        }
+
+        while (!this_02.isDone)
+        {
+            yield return null;
+        }
+        pLVar4 = LoadingTimeProfiler.Instance;
+        pLVar4.ProfilingLoad(NNBKFDJHBCI);
+        this_00 = CLMJEMIFADL;
+        if ((this_00) != (null))
+        {
+            this_00.Invoke();
+            this_00 = null;
+        }
+    }
 
     private void UnHandledException(object IDJJDIBNNDJ, UnhandledExceptionEventArgs DINFPBKKGJI)
     {

@@ -892,6 +892,54 @@ public class UIManager : MonoSingletonT<UIManager>
         return;
     }
 
+    public BaseSubUI CreateSubUI(eSUB_UI GMMBKHGAHLI)
+    {
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string pSVar3;
+        GameObject x;
+        BaseSubUI value;
+        eSUB_UI local_34;
+
+        local_34 = GMMBKHGAHLI;
+        if ((GMMBKHGAHLI) == (eSUB_UI.UI_Community_Chat))
+        {
+            pTVar2 = TableManager.Instance;
+            bVar1 = pTVar2.IsBlockedFunctionControl("lobby_Chat");
+            if (bVar1)
+            {
+                this_00 = CommonMessageBox.Instance;
+                pTVar2 = TableManager.Instance;
+                if ((pTVar2) != (null))
+                {
+                    pSVar3 = pTVar2.GetDescription("common_msg0052");
+                    if ((this_00) != (null))
+                    {
+                        this_00.ShowOk(pSVar3, "", "", null);
+                        return null;
+                    }
+                }
+            }
+        }
+        this.DeleteSubUI(GMMBKHGAHLI);
+        pSVar3 = GMMBKHGAHLI.ToString();
+        // wtf?
+        x = this.CreateUI(pSVar3, ((GMMBKHGAHLI) == (eSUB_UI.UI_Start_Server_Popup)) || ((((int)(GMMBKHGAHLI) | (2)) == (0x122)) || (((GMMBKHGAHLI) == (eSUB_UI.UI_Video)) || (((GMMBKHGAHLI) == (eSUB_UI.UI_Patch)) || (((GMMBKHGAHLI) == (eSUB_UI.UI_Indicator)) || (((int)(GMMBKHGAHLI) + (int)(~(eSUB_UI.UI_WorldBoss_Attack_RankPopup))) < (4)))))));
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            pSVar3 = GMMBKHGAHLI.ToString();
+            UtilityClass.DeviceTestLogger("Failed CreateSubUI", pSVar3);
+        }
+        value = x.GetComponent<BaseSubUI>();
+        if ((this.DOHCFJEIABM) != (null))
+        {
+            this.DOHCFJEIABM.Add(local_34, value);
+            return value;
+        }
+        return null;
+    }
 
     public BaseMainUI CreateMainUI(eMAIN_UI JJLNFJCBJMO)
     {
@@ -1154,6 +1202,60 @@ public class UIManager : MonoSingletonT<UIManager>
     public bool IsSingle(eSUB_UI KLLCEOGKDPF)
     {
         return Enum.IsDefined(typeof(eSINGLE_UI), KLLCEOGKDPF.ToString());
+    }
+
+    public BaseMainUI GetCurrentMainUI()
+    {
+        return this.AFHKBFHOKHK;
+    }
+
+    public void SetLanguage()
+    {
+        SystemLanguage SVar1;
+        bool bVar2;
+        GameInfo this_00;
+        string pSVar3;
+        object pOVar4;
+        UIFont pUVar6;
+        UIFont pUVar7;
+
+        this_00 = GameInfo.Instance;
+        pSVar3 = this_00.CurrentLanguage;
+        bVar2 = string.IsNullOrEmpty(pSVar3);
+        if (bVar2)
+        {
+            pSVar3 = UtilityClass.GetLanguageByDeviceLanguage();
+        }
+        pOVar4 = Enum.Parse(typeof(SystemLanguage), pSVar3);
+        SVar1 = (SystemLanguage)pOVar4;
+        this.BECNDJKBDEK = SVar1;
+        // TODO: this switch was weird and the cases are likely wrong.
+        switch (SVar1)
+        {
+            case SystemLanguage.French:
+            case SystemLanguage.Italian:
+            case SystemLanguage.Latvian:
+                pUVar6 = GetFont(this.mFontName_french_medium);
+                pSVar3 = this.mFontName_french_bold;
+                break;
+            default:
+                pUVar7 = null;
+                this.LLOKEKBDGBI = null;
+                this.BAKCBOPJPHM = pUVar7;
+                return;
+            case SystemLanguage.Japanese:
+                pUVar6 = GetFont(this.mFontName_japan_bold);
+                pSVar3 = this.mFontName_japan_bold;
+                break;
+            case SystemLanguage.Thai:
+                pUVar6 = GetFont(this.mFontName_thai_medium);
+                pSVar3 = this.mFontName_thai_bold;
+                break;
+        }
+        this.LLOKEKBDGBI = pUVar6;
+        pUVar7 = GetFont(pSVar3);
+        this.BAKCBOPJPHM = pUVar7;
+        return;
     }
 
     public BaseSubUI GetSubUI(eSUB_UI GMMBKHGAHLI)
