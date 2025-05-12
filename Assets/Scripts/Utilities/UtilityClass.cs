@@ -142,7 +142,10 @@ public static class UtilityClass
         return;
     }
 
-
+    public static void ResetShader(GameObject KPABBBGBLAP)
+    {
+        return;
+    }
 
     static UtilityClass()
     {

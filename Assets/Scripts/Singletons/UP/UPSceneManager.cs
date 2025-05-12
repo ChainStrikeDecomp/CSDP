@@ -16,7 +16,7 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
     private WaitForSeconds MNFMKJOMONH;
     private WaitForSeconds LHMCCDDIIOJ;
     private DateTime _HNINDLMLJOL_k__BackingField;
-    private SceneType _HHHPCDLDNOP_k__BackingField;
+    public SceneType _HHHPCDLDNOP_k__BackingField;
     private SceneType _KLKFKHIODIG_k__BackingField;
     private bool _ECKKCFMOKDH_k__BackingField;
     private bool _CGIJAEJGPLG_k__BackingField;
@@ -36,6 +36,82 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         BattleLoading = 5,
         Battle = 6,
         Max = 7
+    }
+
+    public static bool IsExclusive
+    {
+        get
+        {
+            if (_GGMMLBIPFII_k__BackingField == false)
+            {
+                if (_HPKEOEJELAN_k__BackingField == false)
+                {
+                    return _EEFMAEONFPK_k__BackingField != false;
+                }
+            }
+            return true;
+        }
+    }
+
+    public bool CanBackFunction
+    {
+        get
+        {
+            SceneType uVar1;
+            bool bVar3;
+            RealTimePvPManager.EREALTIMEPVP_STATE RVar4;
+            UIManager pUVar5;
+            UI_Fading this_00;
+            BaseSubUI x;
+            RealTimePvPManager this_01;
+
+            pUVar5 = UIManager.Instance;
+            this_00 = pUVar5.GetSubUI(UIManager.eSUB_UI.UI_Fading) as UI_Fading;
+            bVar3 = this_00 != null;
+            if (bVar3)
+            {
+                bVar3 = this_00.IsRunning;
+                if (bVar3)
+                {
+                    return false;
+                }
+            }
+            pUVar5 = UIManager.Instance;
+            x = pUVar5.GetSubUI(UIManager.eSUB_UI.UI_Block) as UI_Block;
+            bVar3 = x != null;
+            if (bVar3)
+            {
+                bVar3 = x.isActiveAndEnabled;
+                if (bVar3)
+                {
+                    return false;
+                }
+            }
+            bVar3 = UPSceneManager.IsExclusive;
+            if (bVar3)
+            {
+                return false;
+            }
+            this_01 = RealTimePvPManager.Instance;
+            if ((this_01) != (null))
+            {
+                RVar4 = this_01.GetRealTimePvpState();
+                uVar1 = this._HHHPCDLDNOP_k__BackingField;
+                if ((RVar4) == (RealTimePvPManager.EREALTIMEPVP_STATE.NONE))
+                {
+                    if ((uVar1) == (SceneType.Title))
+                    {
+                        return true;
+                    }
+                }
+                else if (uVar1 != SceneType.Battle)
+                {
+                    return false;
+                }
+                return (((int)uVar1) | (2)) == (6);
+            }
+            return false;
+        }
     }
 
     public void Awake()
@@ -70,7 +146,6 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         NetworkManager this_04;
         UPTutorialManager this_05;
         UPResourceManager this_06;
-        Action this_07;
         UnityEngine.Object x;
 
         if ((this._KLKFKHIODIG_k__BackingField) == SceneType.BattleLoading)
@@ -188,6 +263,33 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         }
         return;
     }
+
+    public void BeginFade(Action CLMJEMIFADL, float OJGPLCECPJI, bool AFDKOAIAINK, GameDefine.ELOADING_DESCRIPTION_TYPE JBJAIONCGEF)
+    {
+        bool bVar2;
+        UIManager pUVar3;
+        UI_Fading this_00;
+        float fVar4;
+
+        UPSceneManager._EEFMAEONFPK_k__BackingField = true;
+        fVar4 = RealTime.time;
+        this.MMECLOILOIJ = fVar4;
+        pUVar3 = UIManager.Instance;
+        this_00 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Fading) as UI_Fading;
+        bVar2 = this_00 == null;
+        if (bVar2)
+        {
+            pUVar3 = UIManager.Instance;
+            this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Fading) as UI_Fading;
+        }
+
+        if (this_00 != null)
+        {
+            this_00.BeginFade(UI_Fading.eDIRECTION.FORWARD, OJGPLCECPJI, AFDKOAIAINK, JBJAIONCGEF, CLMJEMIFADL);
+            return;
+        }
+    }
+
 
     private void UnHandledException(object IDJJDIBNNDJ, UnhandledExceptionEventArgs DINFPBKKGJI)
     {

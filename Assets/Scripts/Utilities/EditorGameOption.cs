@@ -772,13 +772,13 @@ public class EditorGameOption : MonoBehaviour
         UPResourceManager pUVar2;
         UnityEngine.Object pOVar3;
         BattleToolManager this_00;
-        Material this_01;
+        GameObject this_01;
         UIManager this_02;
 
         if ((EditorGameOption._ABPKAEIBDDM_k__BackingField) != (false))
         {
             pUVar2 = UPResourceManager.Instance;
-            pOVar3 = pUVar2.LoadResource_5("GameData/Prefab/Canvas", null, 1, null, UPSoundManager.Type.None);
+            pOVar3 = pUVar2.LoadResource<UnityEngine.Object>("GameData/Prefab/Canvas", null, 1, null, UPSoundManager.Type.None);
             bVar1 = pOVar3;
             if (bVar1)
             {
@@ -793,8 +793,8 @@ public class EditorGameOption : MonoBehaviour
             this_00.Init();
         }
         pUVar2 = UPResourceManager.Instance;
-        this_01 = pUVar2.LoadResource_2("Remain/UI/Prefab/UIManager", null, 1, null, UPSoundManager.Type.None);
-        this_02 = this_01.AddComponent_36();
+        this_01 = pUVar2.LoadResource<GameObject>("Remain/UI/Prefab/UIManager", null, 1, null, UPSoundManager.Type.None);
+        this_02 = this_01.AddComponent<UIManager>();
         if ((this_02) != (null))
         {
             this_02.Init();

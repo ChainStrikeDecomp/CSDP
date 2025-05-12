@@ -69,6 +69,173 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         return;
     }
 
+    public T LoadResource<T>(string HCHAAJELBLG, UnityEngine.Object MOAJPKNKHGK = null, int MCEKLEHKBAF = -1, string JJJKABBKKNJ = null, UPSoundManager.Type OODOEANJMEG = UPSoundManager.Type.None)
+        where T : UnityEngine.Object
+    {
+        bool bVar1;
+        T pOVar2;
+        string message;
+
+        bVar1 = string.IsNullOrEmpty(HCHAAJELBLG);
+        if (!(bVar1))
+        {
+            pOVar2 = this.GetAssetOnMemory(HCHAAJELBLG, MOAJPKNKHGK, OODOEANJMEG) as T;
+            if ((pOVar2) == (null))
+            {
+                message = UtilityClass.StrFormat("object can't not casting to [{0}]", HCHAAJELBLG);
+                LogClass.DebugLogWarning(message, null);
+            }
+            else
+            {
+                return GetInstantiateObject(HCHAAJELBLG, pOVar2, MCEKLEHKBAF, JJJKABBKKNJ);
+            }
+        }
+        return null;
+    }
+
+    public UnityEngine.Object GetAssetOnMemory(string HCHAAJELBLG, UnityEngine.Object MOAJPKNKHGK, UPSoundManager.Type OODOEANJMEG)
+    {
+        bool bVar1;
+        int b;
+        int iVar2;
+        MemoryInfo pUVar3;
+        MemoryInfo pUVar4;
+        string message;
+
+        bVar1 = this.LOGKGNAINPC.ContainsKey(HCHAAJELBLG);
+        if (bVar1)
+        {
+            pUVar3 = this.LOGKGNAINPC[HCHAAJELBLG];
+            pUVar4 = this.LOGKGNAINPC[HCHAAJELBLG];
+            iVar2 = pUVar4.mSceneChangeLifeTime;
+            b = this.GetMemoryLifeTimeMax();
+            iVar2 = Mathf.Max(iVar2, b);
+            pUVar3.mSceneChangeLifeTime = iVar2;
+            pUVar3 = this.LOGKGNAINPC[HCHAAJELBLG];
+            MOAJPKNKHGK = pUVar3.mObject;
+        }
+        else
+        {
+            bVar1 = MOAJPKNKHGK == null;
+            if (bVar1)
+            {
+                MOAJPKNKHGK = PHelper.LoadAsset(HCHAAJELBLG);
+                bVar1 = MOAJPKNKHGK == null;
+                if (bVar1)
+                {
+                    MOAJPKNKHGK = Resources.Load(HCHAAJELBLG);
+                }
+            }
+            bVar1 = MOAJPKNKHGK == null;
+            if (bVar1)
+            {
+                message = UtilityClass.StrFormat("Don't Exist Asset [{0}]", HCHAAJELBLG);
+                LogClass.DebugLogWarning(message, null);
+                MOAJPKNKHGK = null;
+            }
+            else
+            {
+                pUVar3 = new();
+                pUVar3.mObject = MOAJPKNKHGK;
+                iVar2 = this.GetMemoryLifeTimeMax();
+                pUVar3.mSceneChangeLifeTime = iVar2;
+                pUVar3.mEnumSoundType = OODOEANJMEG;
+                this.LOGKGNAINPC.Add(HCHAAJELBLG, pUVar3);
+            }
+        }
+        return MOAJPKNKHGK;
+    }
+
+    private T GetInstantiateObject<T>(string HCHAAJELBLG, T BGPFPBHEKJL, int MCEKLEHKBAF, string JJJKABBKKNJ)
+        where T : UnityEngine.Object
+    {
+        bool bVar1;
+        int iVar2;
+        PrefabInfo pUVar3;
+        GameObject pGVar6;
+        Transform pTVar7;
+        GameObject pDVar8;
+        List<GameObject> pLVar12;
+
+        T pOVar4 = Instantiate(BGPFPBHEKJL);
+
+        if ((MCEKLEHKBAF) < (1))
+        {
+            pGVar6 = pOVar4 as GameObject;
+            pTVar7 = pGVar6.transform;
+            pTVar7.parent = this.EOKFAOPJIBH;
+        }
+        else
+        {
+            bVar1 = string.IsNullOrEmpty(JJJKABBKKNJ);
+            if (!(bVar1))
+            {
+                HCHAAJELBLG = UtilityClass.StrFormat("{0}{1}", HCHAAJELBLG, JJJKABBKKNJ);
+            }
+            bVar1 = this.FCNLIDICKOI.ContainsKey(HCHAAJELBLG);
+            if (!(bVar1))
+            {
+                pGVar6 = pOVar4 as GameObject;
+                pTVar7 = pGVar6.transform;
+                pTVar7.parent = this.EOKFAOPJIBH;
+                pUVar3 = new();
+                pLVar12 = pUVar3.mListGameObject;
+                pDVar8 = pOVar4 as GameObject;
+                pLVar12.Add(pDVar8);
+                this.FCNLIDICKOI.Add(HCHAAJELBLG, pUVar3);
+                pGVar6 = pOVar4 as GameObject;
+                UtilityClass.ResetShader(pGVar6);
+                return pOVar4;
+            }
+            pUVar3 = this.FCNLIDICKOI[HCHAAJELBLG];
+            iVar2 = pUVar3.mListGameObject.Count;
+            if ((iVar2) < (MCEKLEHKBAF))
+            {
+                pGVar6 = pOVar4 as GameObject;
+                pTVar7 = pGVar6.transform;
+                pTVar7.parent = this.EOKFAOPJIBH;
+                pLVar12 = pUVar3.mListGameObject;
+                pDVar8 = pOVar4 as GameObject;
+                pLVar12.Add(pDVar8);
+                iVar2 = pUVar3.mListGameObject.Count;
+                pUVar3.mPrefabIndex = (iVar2) + (-(1));
+                pGVar6 = pOVar4 as GameObject;
+                UtilityClass.ResetShader(pGVar6);
+                return pOVar4;
+            }
+            iVar2 = 0;
+            if (((pUVar3.mPrefabIndex) + (1)) < (MCEKLEHKBAF))
+            {
+                iVar2 = (pUVar3.mPrefabIndex) + (1);
+            }
+            pUVar3.mPrefabIndex = iVar2;
+            pDVar8 = pUVar3.mListGameObject[iVar2];
+        }
+        pGVar6 = pOVar4 as GameObject;
+        UtilityClass.ResetShader(pGVar6);
+        return pOVar4;
+    }
+
+    public int GetMemoryLifeTimeMax()
+    {
+        UPSceneManager pAVar1;
+        UPSceneManager pAVar2;
+        int piVar1;
+
+        pAVar1 = UPSceneManager.Instance;
+        if ((pAVar1._HHHPCDLDNOP_k__BackingField) != UPSceneManager.SceneType.Battle)
+        {
+            pAVar2 = UPSceneManager.Instance;
+            if ((pAVar2._HHHPCDLDNOP_k__BackingField) != UPSceneManager.SceneType.BattleLoading)
+            {
+                piVar1 = this.IHJNAFGJOEK;
+                return piVar1;
+            }
+        }
+        piVar1 = this.JPJLONJGFEA;
+        return piVar1;
+    }
+
     public void Release()
     {
         bool bVar1;
@@ -319,6 +486,14 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
             }
             this_01.Clear();
         } while (true);
+    }
+
+    public void ClearMemoryAndResource()
+    {
+        this.LOGKGNAINPC.Clear();
+        GC.Collect();
+        Resources.UnloadUnusedAssets();
+        return;
     }
 
     private new void OnDestroy()
