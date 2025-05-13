@@ -146,14 +146,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         float fVar11;
         Queue<HttpData>.Enumerator local_88;
         int local_87;
-        undefined8 uStack_80;
-        HttpData local_78;
-        undefined8 local_70;
-        undefined8 uStack_68;
-        HttpData local_60;
 
-        local_60 = null;
-        local_70 = 0;
         if (((this.ODCMLPPKNCD) == (null)) && (BMFGGHICFHL))
         {
             pSVar4 = BMNGCPCMGPJ.API_Name;
@@ -163,7 +156,6 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         {
             if (!(BMFGGHICFHL))
             {
-            LAB_0238852c:
                 if ((DEIHIEHAEBC) != (null))
                 {
                     pDVar7 = Delegate.Combine(BMNGCPCMGPJ.OnReceiveDataEvent, DEIHIEHAEBC) as Action<Dictionary<string, object>>;
@@ -249,7 +241,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                     UtilityClass.DeviceTestLogger(pSVar4, "");
                     return false;
                 }
-                this_00 = local_70.Current;
+                this_00 = local_88.Current;
                 pSVar4 = this_00.API_Name;
                 pSVar6 = BMNGCPCMGPJ.API_Name;
                 iVar3 = pSVar4.CompareTo(pSVar6);

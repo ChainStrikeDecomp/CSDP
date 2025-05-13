@@ -1,0 +1,202 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CommonMessageBox : SingletonT<CommonMessageBox>
+{
+    private UI_MessageBox EDFGNHCDMDO;
+    private string MJHCDKEAFDE;
+    private string GJCMKLHPBAD;
+    private MessageBoxID PFKJHHNKLDD;
+
+    public enum DepthDefine
+    {
+        Over_Tutorial = 1010,
+        Top = 2000,
+        High_Top = 3000
+    }
+
+    public enum MessageBoxID
+    {
+        None = 0,
+        Battle_001 = 10,
+        GuildWar_001 = 20
+    }
+
+    public bool IsActivated
+    {
+        get
+        {
+            bool bVar1;
+            UI_MessageBox x;
+
+            x = this.EDFGNHCDMDO;
+            bVar1 = x == null;
+            if (bVar1)
+            {
+                return false;
+            }
+            bVar1 = this.EDFGNHCDMDO.isActiveAndEnabled;
+            return bVar1;
+        }
+    }
+
+    public CommonMessageBox SetDepthOnce(CommonMessageBox.DepthDefine MPFFGBMJENO)
+    {
+        bool bVar1;
+        UI_MessageBox x;
+
+        x = this.EDFGNHCDMDO;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.EDFGNHCDMDO.SetUIDepth(MPFFGBMJENO);
+        }
+        return this;
+    }
+
+    public CommonMessageBox ShowOk(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, Action<Action> CLMJEMIFADL)
+    {
+        Vector3 AOBHAHKJLNJ;
+        bool bVar1;
+        UPSceneManager this_00;
+        UI_MessageBox pUVar3;
+
+        this_00 = UPSceneManager.Instance;
+        this_00.EndFade(null, 0.5f);
+        this.LoadResource();
+        this.Hide();
+        this.PFKJHHNKLDD = 0;
+        pUVar3 = this.EDFGNHCDMDO;
+        bVar1 = pUVar3 != null;
+        if (bVar1)
+        {
+            this.EDFGNHCDMDO.SetIcon(GameDefine.EGAME_GOODS_TYPE.NONE);
+            this.EDFGNHCDMDO.Show_OK(AHFAENKFOJE, NIALLLEJJJA, AACDGMKJPIM, this.MJHCDKEAFDE, CLMJEMIFADL);
+            pUVar3 = this.EDFGNHCDMDO;
+            AOBHAHKJLNJ = new(0, 30, 0);
+            pUVar3.SetBodyPos(AOBHAHKJLNJ);
+        }
+        this.DefaultText_YesNo();
+        return this;
+    }
+
+    public void DefaultText_YesNo()
+    {
+        TableManager pTVar1;
+        string MOEGCBPHBAM;
+        string DNPCLAAMBEK;
+
+        pTVar1 = TableManager.Instance;
+        MOEGCBPHBAM = pTVar1.GetDescription("common0001");
+        pTVar1 = TableManager.Instance;
+        DNPCLAAMBEK = pTVar1.GetDescription("common0008");
+        this.SetText_YesNo(MOEGCBPHBAM, DNPCLAAMBEK);
+        return;
+    }
+
+    public void Hide()
+    {
+        bool bVar1;
+        UI_MessageBox x;
+
+        x = this.EDFGNHCDMDO;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.EDFGNHCDMDO.Hide();
+            return;
+        }
+        return;
+    }
+
+    public void LoadResource()
+    {
+        bool bVar2;
+        UIManager this_00;
+        UI_MessageBox pUVar5;
+
+        pUVar5 = this.EDFGNHCDMDO;
+        bVar2 = pUVar5 == null;
+        if (bVar2)
+        {
+            this_00 = UIManager.Instance;
+            pUVar5 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_MessageBox);
+            this.EDFGNHCDMDO = pUVar5 as UI_MessageBox;
+            pUVar5.Hide();
+            bVar2 = string.IsNullOrEmpty(this.MJHCDKEAFDE);
+            if (!(bVar2))
+            {
+                bVar2 = string.IsNullOrEmpty(this.GJCMKLHPBAD);
+                if (!(bVar2))
+                {
+                    return;
+                }
+            }
+            this.DefaultText_YesNo();
+        }
+        return;
+    }
+
+    public void SetText_YesNo(string MOEGCBPHBAM, string DNPCLAAMBEK)
+    {
+        bool bVar1;
+        this.MJHCDKEAFDE = MOEGCBPHBAM;
+        bVar1 = string.IsNullOrEmpty(MOEGCBPHBAM);
+        if (bVar1)
+        {
+            this.MJHCDKEAFDE = "OK";
+        }
+        this.GJCMKLHPBAD = DNPCLAAMBEK;
+        bVar1 = string.IsNullOrEmpty(DNPCLAAMBEK);
+        if (bVar1)
+        {
+            this.GJCMKLHPBAD = "Cancel";
+        }
+        return;
+    }
+
+    public CommonMessageBox ShowYesNo_1(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, string KFMOFADCKDD, string LCNLOPPLHPI, Action<Action> CLMJEMIFADL)
+    {
+        TableManager pTVar1;
+        string MOEGCBPHBAM;
+        string DNPCLAAMBEK;
+        CommonMessageBox pCVar2;
+
+        pTVar1 = TableManager.Instance;
+        MOEGCBPHBAM = pTVar1.GetDescription(KFMOFADCKDD);
+        pTVar1 = TableManager.Instance;
+        DNPCLAAMBEK = pTVar1.GetDescription(LCNLOPPLHPI);
+        this.SetText_YesNo(MOEGCBPHBAM, DNPCLAAMBEK);
+        pCVar2 = this.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, CLMJEMIFADL);
+        return pCVar2;
+    }
+
+    public CommonMessageBox ShowYesNo(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, Action<Action> CLMJEMIFADL)
+    {
+        Vector3 AOBHAHKJLNJ;
+        bool bVar1;
+        UPSceneManager this_00;
+        UI_MessageBox pUVar3;
+
+        this_00 = UPSceneManager.Instance;
+        this_00.EndFade(null, 0.5f);
+        this.LoadResource();
+        this.Hide();
+        this.PFKJHHNKLDD = 0;
+        pUVar3 = this.EDFGNHCDMDO;
+        bVar1 = pUVar3 != null;
+        if (bVar1)
+        {
+            this.EDFGNHCDMDO.SetIcon(GameDefine.EGAME_GOODS_TYPE.NONE);
+            this.EDFGNHCDMDO.Show_YesNo(AHFAENKFOJE, NIALLLEJJJA, AACDGMKJPIM, this.MJHCDKEAFDE, this.GJCMKLHPBAD, CLMJEMIFADL);
+            pUVar3 = this.EDFGNHCDMDO;
+            AOBHAHKJLNJ = new(0, 30, 0);
+            pUVar3.SetBodyPos(AOBHAHKJLNJ);
+        }
+        this.DefaultText_YesNo();
+        return this;
+    }
+
+}

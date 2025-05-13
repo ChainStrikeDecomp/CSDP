@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using static GameDefine;
 
@@ -1275,6 +1276,19 @@ public class UIManager : MonoSingletonT<UIManager>
         return pBVar2;
     }
 
+    public UIFont GetFont(string IBNNNEKJJJF)
+    {
+        UPResourceManager this_00;
+        string HCHAAJELBLG;
+        GameObject this_01;
+        UIFont pUVar1;
+
+        this_00 = UPResourceManager.Instance;
+        HCHAAJELBLG = UtilityClass.StrFormat("Remain/UI/font/{0}", IBNNNEKJJJF);
+        this_01 = this_00.LoadResource<GameObject>(HCHAAJELBLG, null, -(1), null, UPSoundManager.Type.None);
+        pUVar1 = this_01.GetComponent<UIFont>();
+        return pUVar1;
+    }
 
     public UIManager()
     {

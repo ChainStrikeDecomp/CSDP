@@ -116,6 +116,18 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         }
     }
 
+    public SceneType CurrentSceneType
+    {
+        get => this._HHHPCDLDNOP_k__BackingField;
+        set => this._HHHPCDLDNOP_k__BackingField = value;
+    }
+
+    public SceneType LoadSceneCompleteType
+    {
+        get => _KLKFKHIODIG_k__BackingField;
+        set => _KLKFKHIODIG_k__BackingField = value;
+    }
+
     public void Awake()
     {
         GameObject this_00;
@@ -217,9 +229,38 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         this.BeginFade(() =>
         {
             UPSceneManager.Instance.ChangeScene(UPSceneManager.SceneType.Title, false, null);
-        }, 0.1, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+        }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
         return;
     }
+
+    public void EndFade(Action CLMJEMIFADL, float OJGPLCECPJI)
+    {
+        bool bVar2;
+        UIManager pUVar3;
+        UI_Fading this_00;
+
+        pUVar3 = UIManager.Instance;
+        this_00 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Fading) as UI_Fading;
+        bVar2 = this_00 == null;
+        if (bVar2)
+        {
+            pUVar3 = UIManager.Instance;
+            this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Fading) as UI_Fading;
+            if ((this_00) != (null))
+            {
+                this_00.BeginFade(UI_Fading.eDIRECTION.BACKWARD, OJGPLCECPJI, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE, CLMJEMIFADL);
+                UPSceneManager._EEFMAEONFPK_k__BackingField = false;
+                return;
+            }
+        }
+        else if (this_00 != null)
+        {
+            this_00.BeginFade(UI_Fading.eDIRECTION.BACKWARD, OJGPLCECPJI, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE, CLMJEMIFADL);
+            UPSceneManager._EEFMAEONFPK_k__BackingField = false;
+            return;
+        }
+    }
+
 
     private void LogMessageHandler(string JHKCJFBIDOI, string KGLABNIDGKH, LogType OMFLOJFMKNO)
     {
@@ -434,6 +475,93 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         return;
     }
 
+    public void SceneChanged(SceneType BJFMBAICGCD)
+    {
+        string IPJKHGDPJFJ;
+        string IBCMBJBAJOD;
+        string MOBPMGIGFHI;
+        SceneType iStack_38;
+        SceneType iStack_34;
+
+        iStack_34 = this.DCLNBFFHNEK;
+        IPJKHGDPJFJ = iStack_34.ToString();
+        iStack_38 = this._HHHPCDLDNOP_k__BackingField;
+        IBCMBJBAJOD = iStack_38.ToString();
+        MOBPMGIGFHI = UtilityClass.StrFormat("scene changed : {0} -> {1}", IPJKHGDPJFJ, IBCMBJBAJOD);
+        UtilityClass.DeviceTestLogger("SceneChanged", MOBPMGIGFHI);
+        if ((BJFMBAICGCD) != (SceneType.Battle))
+        {
+            this.SceneFadeIn(null);
+        }
+        return;
+    }
+
+    public void SceneFadeIn(Action CLMJEMIFADL)
+    {
+        bool bVar1;
+        IEnumerator routine;
+        Fading x;
+
+        x = this.MEPPHPJJEOP;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            routine = this.SceneFade(-(1), CLMJEMIFADL);
+            this.StartCoroutine(routine);
+            return;
+        }
+        if ((CLMJEMIFADL) != (null))
+        {
+            CLMJEMIFADL.Invoke();
+            return;
+        }
+        return;
+    }
+
+    private IEnumerator SceneFade(int KBCLLICLCPN, Action CLMJEMIFADL)
+    {
+        Action this_00;
+        WaitForSeconds pWVar1;
+        UPSceneManager pUVar2;
+
+        pUVar2 = this;
+        pUVar2.MEPPHPJJEOP.BegineFade(KBCLLICLCPN, 0.1f);
+        pWVar1 = pUVar2.MNFMKJOMONH;
+        yield return pWVar1;
+
+        this_00 = CLMJEMIFADL;
+        if ((this_00) != (null))
+        {
+            this_00.Invoke();
+        }
+    }
+
+    public void SceneFadeOut(bool CLKCOHPNPNC, Action CLMJEMIFADL)
+    {
+        bool bVar1;
+        IEnumerator routine;
+        Fading x;
+
+        if (CLKCOHPNPNC)
+        {
+            x = this.MEPPHPJJEOP;
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                routine = this.SceneFade(1, CLMJEMIFADL);
+                this.StartCoroutine(routine);
+                return;
+            }
+        }
+        if ((CLMJEMIFADL) != (null))
+        {
+            CLMJEMIFADL.Invoke();
+            return;
+        }
+        return;
+    }
+
+
     private IEnumerator LoadSceneAsync(string MIKHKKCGIMP, Action CLMJEMIFADL)
     {
         byte bVar1;
@@ -444,13 +572,11 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         StringBuilder this_01;
         PushManager pPVar5;
         long plVar6;
-        undefined4 puVar7;
         string pSVar8;
         AsyncOperation this_02;
         string pSVar9;
         UnityEngine.Object pOVar10;
         UPSceneManager pUVar11;
-        int uStack_54;
         string NNBKFDJHBCI;
 
         uStack_54 = 0;

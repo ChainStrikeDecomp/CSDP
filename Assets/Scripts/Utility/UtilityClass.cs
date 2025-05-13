@@ -147,6 +147,19 @@ public static class UtilityClass
         return;
     }
 
+    public static bool IsShowLog()
+    {
+        bool bVar1;
+        bVar1 = Debug.isDebugBuild;
+        if (bVar1)
+        {
+            return true;
+        }
+        bVar1 = EditorGameOption.IsShowLog;
+        return bVar1;
+    }
+
+
     static UtilityClass()
     {
         StringBuilder sb = new();

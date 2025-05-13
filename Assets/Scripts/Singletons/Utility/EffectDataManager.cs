@@ -43,4 +43,40 @@ public class EffectDataManager : SingletonT<EffectDataManager>
             pDVar2.InactiveShow_DuringLifeTime = false;
         }
     }
+
+    public void AddEffectData(EffectData LHKCNNPNOPL)
+    {
+        this.OLOFHJLHGEM.Add(LHKCNNPNOPL);
+        return;
+    }
+
+    public void DeleteEffectData(EffectData LHKCNNPNOPL)
+    {
+        int iVar1;
+        EffectData pDVar2;
+        bool uVar3;
+        int index;
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.OLOFHJLHGEM.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            pDVar2 = this.OLOFHJLHGEM[index];
+            if ((pDVar2) == (null))
+            {
+                break;
+            }
+            uVar3 = pDVar2.Equals(LHKCNNPNOPL);
+            if (uVar3)
+            {
+                this.OLOFHJLHGEM.RemoveAt(index);
+                return;
+            }
+            index = (index) + (1);
+        }
+    }
+
 }

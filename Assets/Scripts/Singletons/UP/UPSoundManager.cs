@@ -51,6 +51,72 @@ public class UPSoundManager : MonoSingletonT<UPSoundManager>
         return;
     }
 
+    public void Init()
+    {
+        UPSoundManager.Type IVar1;
+        Dictionary<Type, List<AudioSource>> pDVar2;
+        Transform[] pTVar3;
+        GameObject pGVar4;
+        string name;
+        Transform pTVar7;
+        Transform value;
+        List<AudioSource> pLVar8;
+        AudioSource item;
+        int iVar11;
+        int iVar13;
+        float fVar14;
+        UPSoundManager.Type local_64;
+
+        local_64 = UPSoundManager.Type.None;
+        if ((this._EEAKCFEMJNG_k__BackingField) == (false))
+        {
+            pDVar2 = new();
+            this.FLLIHNPKMPI = pDVar2;
+            pTVar3 = new Transform[5];
+            this.JEKONGIHMLB = pTVar3;
+            pGVar4 = this.gameObject;
+            pGVar4.AddComponent<AudioListener>();
+            local_64 = UPSoundManager.Type.Bg;
+            do
+            {
+                name = local_64.ToString();
+                pGVar4 = new(name);
+                pTVar7 = pGVar4.transform;
+                value = this.transform;
+                pTVar7.parent = value;
+                IVar1 = local_64;
+                pDVar2 = this.FLLIHNPKMPI;
+                pLVar8 = new();
+                pDVar2[IVar1] = pLVar8;
+                iVar13 = 0;
+                iVar11 = 0x14;
+                if ((local_64) != UPSoundManager.Type.Fx)
+                {
+                    iVar11 = 1;
+                }
+                do
+                {
+                    item = pGVar4.AddComponent<AudioSource>();
+                    item.playOnAwake = false;
+                    pLVar8 = this.FLLIHNPKMPI[local_64];
+                    pLVar8.Add(item);
+                    IVar1 = local_64;
+                    iVar13 = (iVar13) + (1);
+                } while ((iVar13) < (iVar11));
+                pTVar3 = this.JEKONGIHMLB;
+                pTVar7 = pGVar4.transform;
+                pTVar3[(int)local_64] = pTVar7;
+                local_64 = (local_64) + (1);
+            } while ((local_64) < UPSoundManager.Type.Max);
+            this._EEAKCFEMJNG_k__BackingField = true;
+        }
+        fVar14 = LocalPlayerData.GetFloat(LocalPlayerData.Type.VOLUME_FX);
+        SoundHelper.SetVolumeFx(fVar14);
+        fVar14 = LocalPlayerData.GetFloat(LocalPlayerData.Type.VOLUME_BG);
+        SoundHelper.SetVolumeBg(fVar14);
+        return;
+    }
+
     public void Awake()
     {
         UnityEngine.Object target;

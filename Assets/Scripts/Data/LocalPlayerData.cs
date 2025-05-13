@@ -215,7 +215,6 @@ public class LocalPlayerData
         return;
     }
 
-
     public static String Load(Type OMFLOJFMKNO)
     {
         bool bVar1;

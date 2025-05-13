@@ -11,20 +11,30 @@ namespace Patch
     {
         public List<Form> files;
 
+        public Form this[int index]
+        {
+            get { return files[index]; }
+        }
+
+        public int Count
+        {
+            get { return files.Count; }
+        }
+
         public void AddForm(Form NJMKJFAGHOM)
         {
             this.files.Add(NJMKJFAGHOM);
             return;
         }
 
-        public Information DeserializeFromFile(string BDNEBCDDBPH)
+        public static Information DeserializeFromFile(string BDNEBCDDBPH)
         {
             FileStream this_fs;
             BinaryFormatter this_00;
             Information pIVar2;
 
             this_fs = new(BDNEBCDDBPH, FileMode.Open);
-            if ((this) == (null))
+            if ((this_fs) == (null))
             {
                 return null;
             }

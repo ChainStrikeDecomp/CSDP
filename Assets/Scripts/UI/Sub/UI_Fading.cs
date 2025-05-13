@@ -70,7 +70,7 @@ public class UI_Fading : BaseSubUI
     public void BeginFade(UI_Fading.eDIRECTION GFOIJOCPIHG, float OJGPLCECPJI, bool AFDKOAIAINK, GameDefine.ELOADING_DESCRIPTION_TYPE JBJAIONCGEF, Action CLMJEMIFADL)
     {
         bool bVar2;
-        uint uVar3;
+        int uVar3;
         RandomClass pRVar4;
         TableManager this_00;
         string ppSVar6;

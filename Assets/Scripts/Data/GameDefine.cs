@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
-public class GameDefine : MonoBehaviour
+public class GameDefine
 {
     public const string DEFAULT_APP_VERSION = "1.0.0";
     public const int GAMEINDEX_ANDROID = 2829;

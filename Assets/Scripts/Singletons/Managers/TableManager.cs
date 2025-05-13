@@ -876,4 +876,42 @@ public class TableManager : MonoSingletonT<TableManager>
         }
         return bVar1;
     }
+
+    public GameDefine.VoiceControl GetVoiceControl(SystemLanguage MHNIKAMKINO)
+    {
+        bool bVar1;
+        GameDefine.VoiceControl GVar2;
+        bVar1 = this.POACPKFHKEI.ContainsKey(MHNIKAMKINO);
+        if (bVar1)
+        {
+            GVar2 = this.POACPKFHKEI[MHNIKAMKINO];
+        }
+        else
+        {
+            GVar2.mDownload_voice = eDOWNLOAD_VOICE.KOR;
+            GVar2.mLanguage = SystemLanguage.Unknown;
+            GVar2.mSeparate_voice = eSEPARATE_VOICE.USE;
+        }
+        return GVar2;
+    }
+
+    public GameDefine.GameTableDataStr GetGameInfo(int NBFKAKBLABM, int OMFLOJFMKNO)
+    {
+        bool bVar1;
+        GameDefine.GameTableStr GVar2;
+        GameDefine.GameTableDataStr GVar3;
+        bVar1 = this.HJLJJLKDBJJ.ContainsKey(NBFKAKBLABM);
+        if (bVar1)
+        {
+            GVar2 = this.HJLJJLKDBJJ[NBFKAKBLABM];
+            GVar3 = GVar2.mDict_DataByType[OMFLOJFMKNO];
+        }
+        else
+        {
+            GVar3 = new();
+        }
+        return GVar3;
+    }
+
+
 }

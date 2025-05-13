@@ -1,0 +1,1158 @@
+using Kino;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Windows.WebCam;
+using static EventDelegate;
+using static GameDefine;
+
+public class BattleCamera : MonoSingletonT<BattleCamera>
+{
+    public readonly Vector3 mInitRotation;
+    private readonly string BDCJHIGNLBM;
+    private readonly string KNFEODOGKGF;
+    private Transform CGAPJBPGKGO;
+    private CameraShake DCPOOPPJIAE;
+    private Camera BAMKKGJFNJE;
+    private Camera GOAHOHDKBLB;
+    private GameObject LGMEMPDDHLL;
+    private Vector3 JIKPKLJCJCH;
+    private Vector3 EHGKFKJIGDG;
+    private Transform FCDLMHNDHGO;
+    private Transform GPICDGDIBDH;
+    private Vector2 PFEDCMEJBFF;
+    private Vector2 OFMAHHFLNOP;
+    private Vector3 EIABCHLKMKN;
+    private Vector3 ACFCKNABAJM;
+    private TweenTransform NEBJGNMBDDK;
+    private Dictionary<int, GameDefine.CameraShakeAssetData> AGHJMKLDHPM;
+    private Bloom ECEFEMFHPML;
+    private TweenFOV IFDJAEKANBK;
+    public float mLastKillInterpolationTime;
+    private bool OIKECJAIEJO;
+    private bool GNIABFHNKOG;
+    private Vector3 KEIAEFOPMNP;
+    private float GPPDCAOMAPI;
+    public bool mCurFrameExcuteFlict;
+    public List<CameraParameterStr> mParams;
+    private Dictionary<GameDefine.ESTAGE_TYPE, CameraParameterStr> OOJHBADHOKK;
+    private bool _HNNMOHKAPBG_k__BackingField;
+
+    public enum TargetType
+    {
+        INIT_MOVE = 0,
+        CENTER_ZOOM = 1,
+        MOVE_TO_TILE = 2,
+        PAWN_ZOOM = 3,
+        PAWN_FOLLOW = 4,
+        VIEW_TRANSITION_TOP = 5,
+        VIEW_TRANSITION_NORMAL = 6
+    }
+
+    [Serializable]
+    public struct InnerCameraParamInt
+    {
+        public bool mIsOverride;
+        public int mValue;
+    }
+
+    [Serializable]
+    public struct InnerCameraParamFloat
+    {
+        public bool mIsOverride;
+        public float mValue;
+    }
+
+    [Serializable]
+    public struct InnerCameraParamVector3
+    {
+        public bool mIsOverride;
+        public Vector3 mValue;
+    }
+
+    [Serializable]
+    public struct CameraParameterStr
+    {
+        public GameDefine.ESTAGE_TYPE mStageType;
+        public InnerCameraParamInt mDungeonIntroFovFrom;
+        public InnerCameraParamInt mDungeonIntroFovTo;
+        public InnerCameraParamFloat mDungeonIntroFirstFade_Time;
+        public InnerCameraParamFloat mDungeonIntroFirstFade_Alpha;
+        public InnerCameraParamFloat mDungeonIntroSecondFade_Time;
+        public InnerCameraParamFloat mDungeonIntroEnd_Time;
+        public InnerCameraParamVector3 mInitLookAt_Normal;
+        public InnerCameraParamVector3 mInitPosition_Normal;
+        public InnerCameraParamVector3 mInitLookAtToTopView_Normal;
+        public InnerCameraParamVector3 mInitPositionToTopView_Normal;
+        public InnerCameraParamVector3 mInitLookAt_Boss;
+        public InnerCameraParamVector3 mInitPosition_Boss;
+        public InnerCameraParamVector3 mInitLookAtToTopView_Boss;
+        public InnerCameraParamVector3 mInitPositionToTopView_Boss;
+        public InnerCameraParamFloat mPhaseChangeSpell;
+    }
+
+    public int DungeonIntroFovFrom
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr auStack_138;
+            CameraParameterStr auStack_138_1;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            auStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(auStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                auStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[auStack_138.mStage_type];
+                if (BStack_1f8.mDungeonIntroFovFrom.mIsOverride)
+                {
+                    return BStack_1f8.mDungeonIntroFovFrom.mValue;
+                }
+            }
+            auStack_138_1 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            BStack_1f8.mDungeonIntroFovFrom = auStack_138_1.mDungeonIntroFovFrom;
+            return BStack_1f8.mDungeonIntroFovFrom.mValue;
+        }
+    }
+
+    public int DungeonIntroFovTo
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr auStack_138;
+            CameraParameterStr auStack_138_1;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            auStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(auStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                auStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[auStack_138.mStage_type];
+                if ((BStack_1f8.mDungeonIntroFovTo.mIsOverride))
+                {
+                    return BStack_1f8.mDungeonIntroFovTo.mValue;
+                }
+            }
+            auStack_138_1 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            BStack_1f8.mDungeonIntroFovTo = auStack_138_1.mDungeonIntroFovTo;
+            return BStack_1f8.mDungeonIntroFovTo.mValue;
+        }
+    }
+
+    public Vector3 StandardLookAt
+    {
+        get
+        {
+            bool bVar1;
+            Vector3 VVar2;
+            bVar1 = this.IsTopView;
+            if (!(bVar1))
+            {
+                if ((this.GNIABFHNKOG) != (false))
+                {
+                    VVar2 = this.InitLookAt_Boss;
+                    return VVar2;
+                }
+                VVar2 = this.InitLookAt_Normal;
+                return VVar2;
+            }
+            if ((this.GNIABFHNKOG) != (false))
+            {
+                VVar2 = this.InitLookAtToTopView_Boss;
+                return VVar2;
+            }
+            VVar2 = this.InitLookAtToTopView_Normal;
+            return VVar2;
+        }
+    }
+
+    public Vector3 StandardPosition
+    {
+        get
+        {
+            bool bVar1;
+            Vector3 VVar2;
+            bVar1 = this.IsTopView;
+            if (!(bVar1))
+            {
+                if ((this.GNIABFHNKOG) != (false))
+                {
+                    VVar2 = this.InitPosition_Boss;
+                    return VVar2;
+                }
+                VVar2 = this.InitPosition_Normal;
+                return VVar2;
+            }
+            if ((this.GNIABFHNKOG) != (false))
+            {
+                VVar2 = this.InitPositionToTopView_Boss;
+                return VVar2;
+            }
+            VVar2 = this.InitPositionToTopView_Normal;
+            return VVar2;
+        }
+    }
+
+    public bool IsTopView
+    {
+        get
+        {
+            bool bVar1;
+            GameDefine.ESTAGE_TYPE GVar2;
+            GameInfo this_00;
+
+            this_00 = GameInfo.Instance;
+            GVar2 = this_00.GetStageType();
+            if (GVar2 == ESTAGE_TYPE.GUILD_WAR_BOSS)
+            {
+                return this.OIKECJAIEJO;
+            }
+            bVar1 = LocalPlayerData.GetBool(LocalPlayerData.Type.GAME_TOP_VIEW);
+            return bVar1;
+        }
+    }
+
+    public Vector3 InitLookAtToTopView_Boss
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr GStack_138;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                GStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mInitLookAtToTopView_Boss.mIsOverride)
+                {
+                    return BStack_1f8.mInitLookAtToTopView_Boss.mValue;
+                }
+            }
+            BStack_1f8 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            return BStack_1f8.mInitLookAtToTopView_Boss.mValue;
+        }
+    }
+
+    public Vector3 InitLookAtToTopView_Normal
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr GStack_138;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                GStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mInitLookAtToTopView_Normal.mIsOverride)
+                {
+                    return BStack_1f8.mInitLookAtToTopView_Normal.mValue;
+                }
+            }
+            BStack_1f8 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            return BStack_1f8.mInitLookAtToTopView_Normal.mValue;
+        }
+    }
+
+    public Vector3 InitLookAt_Boss
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr GStack_138;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                GStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mInitLookAt_Boss.mIsOverride)
+                {
+                    return BStack_1f8.mInitLookAt_Boss.mValue;
+                }
+            }
+            BStack_1f8 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            return BStack_1f8.mInitLookAt_Boss.mValue;
+        }
+    }
+
+    public Vector3 InitLookAt_Normal
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr GStack_138;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                GStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mInitLookAt_Normal.mIsOverride)
+                {
+                    return BStack_1f8.mInitLookAt_Normal.mValue;
+                }
+            }
+            BStack_1f8 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            return BStack_1f8.mInitLookAt_Normal.mValue;
+        }
+    }
+
+    public Vector3 InitPositionToTopView_Boss
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr GStack_138;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                GStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mInitPositionToTopView_Boss.mIsOverride)
+                {
+                    return BStack_1f8.mInitPositionToTopView_Boss.mValue;
+                }
+            }
+            BStack_1f8 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            return BStack_1f8.mInitPositionToTopView_Boss.mValue;
+        }
+    }
+
+    public Vector3 InitPositionToTopView_Normal
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr GStack_138;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                GStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mInitPositionToTopView_Normal.mIsOverride)
+                {
+                    return BStack_1f8.mInitPositionToTopView_Normal.mValue;
+                }
+            }
+            BStack_1f8 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            return BStack_1f8.mInitPositionToTopView_Normal.mValue;
+        }
+    }
+
+    public Vector3 InitPosition_Boss
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr GStack_138;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                GStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mInitPosition_Boss.mIsOverride)
+                {
+                    return BStack_1f8.mInitPosition_Boss.mValue;
+                }
+            }
+            BStack_1f8 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            return BStack_1f8.mInitPosition_Boss.mValue;
+        }
+    }
+
+    public Vector3 InitPosition_Normal
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr GStack_138;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                GStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mInitPosition_Normal.mIsOverride)
+                {
+                    return BStack_1f8.mInitPosition_Normal.mValue;
+                }
+            }
+            BStack_1f8 = this.OOJHBADHOKK[ESTAGE_TYPE.NONE];
+            return BStack_1f8.mInitPosition_Normal.mValue;
+        }
+    }
+
+    public TweenTransform TweenTrans
+    {
+        get
+        {
+            GameObject KPABBBGBLAP;
+            Transform ELLGKJNGLGF;
+            TweenTransform pTVar2;
+
+            pTVar2 = this.NEBJGNMBDDK;
+            if (pTVar2 == null)
+            {
+                KPABBBGBLAP = gameObject;
+                ELLGKJNGLGF = transform;
+                pTVar2 = TweenTransform.Begin(KPABBBGBLAP, 1.0f, ELLGKJNGLGF);
+                NEBJGNMBDDK = pTVar2;
+            }
+            return pTVar2;
+        }
+    }
+
+    public void OnLeftMouse(Vector3 AOBHAHKJLNJ)
+    {
+        int iVar2;
+        GameDefine.ESTAGE_TYPE GVar3;
+        UserInfo this_00;
+        GameInfo this_01;
+        float fVar4;
+        float fVar5;
+        float uVar6;
+        float fVar7;
+        Vector3 VVar8;
+        float fStack_44;
+
+        fVar5 = AOBHAHKJLNJ.z;
+        uVar6 = AOBHAHKJLNJ.y;
+        fVar4 = AOBHAHKJLNJ.x;
+        VVar8.y = uVar6;
+        VVar8.x = fVar4;
+        VVar8.z = fVar5;
+        fStack_44 = VVar8.magnitude;
+        if (!float.IsNaN(fStack_44))
+        {
+            iVar2 = Screen.height;
+            fVar4 = this.KEIAEFOPMNP.y;
+            this_00 = UserInfo.Instance;
+            fVar5 = this_00.Drag_Check_Gap;
+            if ((fVar5) < ((iVar2) - (fVar4)))
+            {
+                this_01 = GameInfo.Instance;
+                GVar3 = this_01.GetStageType();
+                if (GVar3 != ESTAGE_TYPE.GUILD_WAR_BOSS)
+                {
+                    fVar4 = (AOBHAHKJLNJ.y) - (this.KEIAEFOPMNP.y);
+                    fVar5 = Time.realtimeSinceStartup;
+                    fVar7 = this.GPPDCAOMAPI;
+                    UIUtilityClass.CheckFlickMotion((fVar5) - (fVar7), Mathf.Abs(fVar4), () => BattleCamera_c_DisplayClass119_0__OnLeftMouse_b__0(fVar4));
+                }
+            }
+        }
+        return;
+    }
+
+    public void OnLeftMouseDown(Vector3 AOBHAHKJLNJ)
+    {
+        bool bVar1;
+        UPTutorialManager this_00;
+        float fVar2;
+
+        this_00 = UPTutorialManager.Instance;
+        bVar1 = this_00.IsRunning;
+        if (!(bVar1))
+        {
+            this.KEIAEFOPMNP.x = AOBHAHKJLNJ.x;
+            this.KEIAEFOPMNP.y = AOBHAHKJLNJ.y;
+            this.KEIAEFOPMNP.z = AOBHAHKJLNJ.z;
+            fVar2 = Time.realtimeSinceStartup;
+            this.GPPDCAOMAPI = fVar2;
+        }
+        return;
+    }
+
+
+    public void Update()
+    {
+        bool bVar1;
+        Vector3 VVar3;
+        Vector3 VVar4;
+
+        bVar1 = UtilityClass.GetMouseButtonDown();
+        if (bVar1)
+        {
+            bVar1 = UICamera.isOverUI;
+            if (!(bVar1))
+            {
+                VVar3 = UtilityClass.GetMousePosition();
+                this.OnLeftMouseDown(VVar3);
+                return;
+            }
+        }
+        else
+        {
+            bVar1 = UtilityClass.GetMouseButton();
+            if (bVar1)
+            {
+                bVar1 = UICamera.isOverUI;
+                if (!(bVar1))
+                {
+                    VVar4 = UtilityClass.GetMousePosition();
+                    this.OnLeftMouse(VVar4);
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public void LateUpdate()
+    {
+        bool bVar1;
+        int LAGADCPBHJG;
+        BattlePartyManager pBVar2;
+        BattlePawn this_00;
+        Transform pTVar3;
+        Transform pTVar4;
+        UnityEngine.Object x;
+        GameObject this_01;
+        float uVar1;
+        float uVar9;
+        float uVar10;
+        float fVar11;
+        float fVar12;
+        float fVar13;
+        Vector3 VVar14;
+        Vector3 value;
+        Vector3 VVar15;
+        Vector3 euler;
+        Vector3 value_00;
+        Vector3 euler_00;
+        Quaternion QVar16;
+        Quaternion QStack_70;
+
+        QStack_70 = new();
+        if ((this._HNNMOHKAPBG_k__BackingField) != (false))
+        {
+            pBVar2 = BattlePartyManager.Instance;
+            LAGADCPBHJG = pBVar2.GetCurrentTurnActionPawnUID();
+            if ((LAGADCPBHJG) < (1))
+            {
+                this._HNNMOHKAPBG_k__BackingField = false;
+            }
+            else
+            {
+                pBVar2 = BattlePartyManager.Instance;
+                this_00 = pBVar2.GetPawnByUID(LAGADCPBHJG, false);
+                VVar14 = this_00.GetCurrentPosition();
+                fVar13 = this.EIABCHLKMKN.x;
+                fVar12 = this.EIABCHLKMKN.y;
+                fVar11 = this.EIABCHLKMKN.z;
+                VVar15 = this.EIABCHLKMKN;
+                fVar11 = VVar14.z;
+                fVar12 = VVar14.y;
+                fVar13 = VVar14.x;
+                uVar10 = fVar11;
+                uVar9 = fVar12;
+                uVar1 = fVar13;
+                VVar14 -= VVar15;
+                this.EIABCHLKMKN.x = VVar14.x;
+                this.EIABCHLKMKN.y = VVar14.y;
+                this.EIABCHLKMKN.z = VVar14.z;
+                VVar15.x = fVar13;
+                VVar15.y = fVar12;
+                VVar15.z = fVar11;
+                VVar14.x = uVar1;
+                VVar14.y = uVar9;
+                VVar14.z = uVar10;
+                this.ApplyDestination(BattleCamera.TargetType.PAWN_FOLLOW, VVar15, VVar14, 1.0f, UPTweenHelper.EasingType.EaseOut);
+            }
+        }
+        x = this.LGMEMPDDHLL;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            pTVar3 = this.CGAPJBPGKGO.transform;
+            VVar14 = pTVar3.localPosition;
+            VVar15 = this.JIKPKLJCJCH;
+            uVar1 = VVar14.z;
+            uVar10 = VVar14.y;
+            uVar9 = VVar14.x;
+            VVar14 -= VVar15;
+            value.x = uVar9;
+            value.y = uVar10;
+            value.z = uVar1;
+            pTVar3.localPosition = (value);
+            pTVar3 = this.CGAPJBPGKGO.transform;
+            pTVar4 = this.CGAPJBPGKGO.transform;
+            QVar16 = pTVar4.localRotation;
+            QStack_70 = QVar16;
+            VVar15 = QStack_70.eulerAngles;
+            uVar1 = VVar15.z;
+            uVar10 = VVar15.y;
+            uVar9 = VVar15.x;
+            VVar15 -= this.EHGKFKJIGDG;
+            euler.x = uVar9;
+            euler.y = uVar10;
+            euler.z = uVar1;
+            QVar16 = Quaternion.Euler(euler);
+            pTVar3.localRotation = (QVar16);
+            pTVar3 = this.LGMEMPDDHLL.transform;
+            VVar15 = pTVar3.localPosition;
+            this_01 = this.LGMEMPDDHLL;
+            this.JIKPKLJCJCH.x = VVar15.x;
+            this.JIKPKLJCJCH.y = VVar15.y;
+            this.JIKPKLJCJCH.z = VVar15.z;
+            pTVar3 = this_01.transform;
+            QVar16 = pTVar3.localRotation;
+            QStack_70 = QVar16;
+            VVar15 = QStack_70.eulerAngles;
+            pTVar3 = this.CGAPJBPGKGO;
+            this.EHGKFKJIGDG.x = VVar15.x;
+            this.EHGKFKJIGDG.y = VVar15.y;
+            this.EHGKFKJIGDG.z = VVar15.z;
+            pTVar3 = pTVar3.transform;
+            VVar15 = pTVar3.localPosition;
+            pTVar4 = this.LGMEMPDDHLL.transform;
+            VVar14 = pTVar4.localPosition;
+            uVar1 = VVar15.z;
+            uVar10 = VVar15.y;
+            uVar9 = VVar15.x;
+            VVar15 += VVar14;
+            value_00.x = uVar9;
+            value_00.y = uVar10;
+            value_00.z = uVar1;
+            pTVar3.localPosition = (value_00);
+            pTVar3 = this.CGAPJBPGKGO.transform;
+            pTVar4 = this.CGAPJBPGKGO.transform;
+            QVar16 = pTVar4.localRotation;
+            QStack_70 = QVar16;
+            VVar15 = QStack_70.eulerAngles;
+            pTVar4 = this.LGMEMPDDHLL.transform;
+            QVar16 = pTVar4.localRotation;
+            QStack_70 = QVar16;
+            VVar14 = QStack_70.eulerAngles;
+            uVar1 = VVar15.z;
+            uVar10 = VVar15.y;
+            uVar9 = VVar15.x;
+            VVar15 += VVar14;
+            euler_00.x = uVar9;
+            euler_00.y = uVar10;
+            euler_00.z = uVar1;
+            QVar16 = Quaternion.Euler(euler_00);
+            pTVar3.localRotation = (QVar16);
+        }
+        this.mCurFrameExcuteFlict = false;
+        return;
+    }
+
+    public void Awake()
+    {
+        ESTAGE_TYPE bVar1;
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        UnityEngine.Object target;
+        Transform pTVar5;
+        CameraShake pCVar6;
+        Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar7;
+        TweenFOV pTVar8;
+        AnimationCurve pAVar9;
+        UI_Summon_Select_CharacterDirection_Slot_SkillIcon pUVar10;
+        int index;
+        float pfVar12;
+        float fVar13;
+        Vector3 VVar14;
+        CameraParameterStr BStack_2c0;
+        CameraParameterStr BStack_200;
+        CameraParameterStr BStack_140;
+
+        target = this.gameObject;
+        DontDestroyOnLoad(target);
+        pTVar5 = this.transform;
+        this.CGAPJBPGKGO = pTVar5;
+        pTVar5 = this.transform;
+        bVar2 = pTVar5 != null;
+        if (bVar2)
+        {
+            pTVar5 = this.transform;
+            pCVar6 = pTVar5.GetComponentInChildren<CameraShake>();
+            this.DCPOOPPJIAE = pCVar6;
+        }
+        if ((this.mParams) != (null))
+        {
+            pDVar7 = new();
+            this.OOJHBADHOKK = pDVar7;
+            index = 0;
+            while (true)
+            {
+                iVar3 = this.mParams.Count;
+                if ((iVar3) <= (index))
+                {
+                    break;
+                }
+                BStack_140 = this.mParams[index];
+                pDVar7 = this.OOJHBADHOKK;
+                BStack_200 = this.mParams[index];
+                bVar1 = BStack_200.mStageType;
+                BStack_2c0 = this.mParams[index];
+                pDVar7.Add(bVar1, BStack_140);
+                BStack_140 = this.mParams[index];
+                if ((BStack_140.mStageType) == ESTAGE_TYPE.WORLD_BOSS)
+                {
+                    pDVar7 = this.OOJHBADHOKK;
+                    BStack_200 = this.mParams[index];
+                    pDVar7.Add(ESTAGE_TYPE.WORLD_BOSS_ATTACK, BStack_140);
+                }
+                index = (index) + (1);
+            }
+        }
+        pTVar8 = this.GetComponent<TweenFOV>();
+        this.IFDJAEKANBK = pTVar8;
+        bVar2 = pTVar8 != null;
+        if (!(bVar2))
+        {
+            pTVar5 = this.CGAPJBPGKGO;
+            bVar2 = pTVar5 != null;
+            if (bVar2)
+            {
+                pTVar5 = this.CGAPJBPGKGO.Find("IgnoreBlurCamera");
+                pUVar10 = pTVar5.GetComponent<Camera>();
+                this.BAMKKGJFNJE = pUVar10;
+                pTVar5 = this.CGAPJBPGKGO.Find("DecoCamera");
+                pUVar10 = pTVar5.GetComponent<Camera>();
+                pTVar5 = this.CGAPJBPGKGO;
+                this.GOAHOHDKBLB = pUVar10;
+                VVar14 = this.StandardPosition;
+                pTVar5.localPosition = (VVar14);
+                pTVar5 = this.CGAPJBPGKGO;
+                VVar14 = this.StandardLookAt;
+                pTVar5.LookAt(VVar14);
+            }
+            return;
+        }
+        pTVar8 = this.IFDJAEKANBK;
+        iVar3 = this.DungeonIntroFovFrom;
+        pTVar8.from = iVar3;
+        pTVar8 = this.IFDJAEKANBK;
+        iVar3 = this.DungeonIntroFovTo;
+        pTVar8.to = iVar3;
+        iVar3 = Screen.height;
+        iVar4 = Screen.width;
+        fVar13 = (iVar3) / (iVar4);
+        if ((fVar13) < (1.33332f) || (1.33334) < (fVar13))
+        {
+            if ((fVar13) <= (1.77f))
+            {
+                pTVar5 = this.CGAPJBPGKGO;
+                bVar2 = pTVar5 != null;
+                if (bVar2)
+                {
+                    pTVar5 = this.CGAPJBPGKGO.Find("IgnoreBlurCamera");
+                    pUVar10 = pTVar5.GetComponent<Camera>();
+                    this.BAMKKGJFNJE = pUVar10;
+                    pTVar5 = this.CGAPJBPGKGO.Find("DecoCamera");
+                    pUVar10 = pTVar5.GetComponent<Camera>();
+                    pTVar5 = this.CGAPJBPGKGO;
+                    this.GOAHOHDKBLB = pUVar10;
+                    VVar14 = this.StandardPosition;
+                    pTVar5.localPosition = (VVar14);
+                    pTVar5 = this.CGAPJBPGKGO;
+                    VVar14 = this.StandardLookAt;
+                    pTVar5.LookAt(VVar14);
+                }
+                return;
+            }
+            pTVar8 = this.IFDJAEKANBK;
+            iVar3 = Screen.height;
+            iVar4 = Screen.width;
+            pTVar8.from = (((iVar3) / (iVar4)) * (this.IFDJAEKANBK.from)) / (1.77f);
+            pTVar8 = this.IFDJAEKANBK;
+            iVar3 = Screen.height;
+            iVar4 = Screen.width;
+            pTVar8.to = (((iVar3) / (iVar4)) * (this.IFDJAEKANBK.to)) / (1.77f);
+        }
+        else
+        {
+            pfVar12 = this.IFDJAEKANBK.from;
+            pfVar12 = (pfVar12) + (-(2.0f));
+        }
+        this.IFDJAEKANBK.duration = 1.2f;
+        pTVar8 = this.IFDJAEKANBK;
+        pAVar9 = UPTweenHelper.Get(UPTweenHelper.EasingType.EaseOut);
+        pTVar8.animationCurve = pAVar9;
+        pTVar5 = this.CGAPJBPGKGO;
+        bVar2 = pTVar5 != null;
+        if (bVar2)
+        {
+            pTVar5 = this.CGAPJBPGKGO.Find("IgnoreBlurCamera");
+            pUVar10 = pTVar5.GetComponent<Camera>();
+            this.BAMKKGJFNJE = pUVar10;
+            pTVar5 = this.CGAPJBPGKGO.Find("DecoCamera");
+            pUVar10 = pTVar5.GetComponent<Camera>();
+            pTVar5 = this.CGAPJBPGKGO;
+            this.GOAHOHDKBLB = pUVar10;
+            VVar14 = this.StandardPosition;
+            pTVar5.localPosition = (VVar14);
+            pTVar5 = this.CGAPJBPGKGO;
+            VVar14 = this.StandardLookAt;
+            pTVar5.LookAt(VVar14);
+        }
+        return;
+    }
+
+    public void OnDrawGizmos()
+    {
+        bool bVar1;
+        Transform pTVar2;
+        Vector3 VVar3;
+        Vector3 other;
+        Vector3 VVar4;
+        Color CVar5;
+        Vector3 uStack_70;
+
+        pTVar2 = this.CGAPJBPGKGO;
+        bVar1 = pTVar2 != null;
+        if (bVar1)
+        {
+            CVar5 = Color.green;
+            Gizmos.color = (CVar5);
+            VVar3 = this.CGAPJBPGKGO.position;
+            uStack_70 = new();
+            other = new(0.4f, 0.4f, 0.4f);
+            uStack_70 = other;
+            VVar4.z = uStack_70.z;
+            VVar4.x = uStack_70.x;
+            VVar4.y = uStack_70.y;
+            Gizmos.DrawCube(VVar3, VVar4);
+            VVar4 = this.CGAPJBPGKGO.position;
+            VVar3 = this.StandardLookAt;
+            Gizmos.DrawLine(VVar4, VVar3);
+            CVar5 = Color.white;
+            Gizmos.color = (CVar5);
+            VVar4 = this.CGAPJBPGKGO.position;
+            pTVar2 = this.CGAPJBPGKGO;
+            VVar3 = Vector3.forward;
+            VVar3 = pTVar2.InverseTransformDirection(VVar3);
+            Gizmos.DrawLine(VVar4, VVar3);
+            CVar5 = Color.black;
+            Gizmos.color = (CVar5);
+            pTVar2 = this.FCDLMHNDHGO;
+            bVar1 = pTVar2 != null;
+            if (bVar1)
+            {
+                VVar4 = this.FCDLMHNDHGO.position;
+                Gizmos.DrawSphere(VVar4, 0.2f);
+            }
+            CVar5 = Color.yellow;
+            Gizmos.color = (CVar5);
+            pTVar2 = this.GPICDGDIBDH;
+            bVar1 = pTVar2 != null;
+            if (bVar1)
+            {
+                VVar4 = this.GPICDGDIBDH.position;
+                Gizmos.DrawSphere(VVar4, 0.2f);
+            }
+            CVar5 = Color.white;
+            Gizmos.color = (CVar5);
+        }
+        return;
+    }
+
+    public new void OnDestroy()
+    {
+        if ((this.OOJHBADHOKK) != (null))
+        {
+            this.OOJHBADHOKK.Clear();
+            this.OOJHBADHOKK = null;
+        }
+        return;
+    }
+
+    public void ApplyDestination(BattleCamera.TargetType OMFLOJFMKNO, Vector3 OBINPDIHABL, Vector3 OPJNNAHODAA, float ILGMIIKMHBL, UPTweenHelper.EasingType IFADMMDOCOM)
+    {
+        bool bVar1;
+        Transform pTVar2;
+        TimeController this_00;
+        Transform pTVar3;
+        float fVar5;
+        float fVar6;
+        undefined4 extraout_var;
+        undefined4 uVar8;
+        float fVar9;
+        undefined4 uVar11;
+        float fVar12;
+        float uVar13;
+        float fVar15;
+        Vector3 VVar16;
+        Vector3 VVar17;
+        Vector3 VVar18;
+        Quaternion value;
+        Vector3 local_90;
+        float uVar7;
+        float uVar10;
+
+
+        fVar12 = OBINPDIHABL.z;
+        fVar9 = OBINPDIHABL.y;
+        uVar10 = fVar9;
+        fVar5 = OBINPDIHABL.x;
+        uVar7 = fVar5;
+        pTVar2 = this.transform;
+        bVar1 = pTVar2 == null;
+        if (bVar1)
+        {
+            return;
+        }
+        pTVar2 = this.GPICDGDIBDH;
+        bVar1 = pTVar2 == null;
+        if (bVar1)
+        {
+            return;
+        }
+        this_00 = TimeController.Instance;
+        fVar6 = this_00.GetCurrentGameSpeed();
+        pTVar2 = this.FCDLMHNDHGO;
+        uVar11 = 0;
+        fVar15 = 1.0f;
+        if ((fVar6) != (0.0))
+        {
+            fVar15 = fVar6;
+        }
+        uVar8 = extraout_var;
+        pTVar3 = this.transform;
+        VVar16 = pTVar3.localPosition;
+        pTVar2.localPosition = (VVar16);
+        pTVar3 = this.FCDLMHNDHGO;
+        pTVar2 = this.transform;
+        value = pTVar2.localRotation;
+        pTVar3.localRotation = (value);
+        if ((BattleCamera.TargetType.VIEW_TRANSITION_NORMAL) < (OMFLOJFMKNO))
+        {
+            LogClass.DebugLog("Not Find Camera Dest Info.", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+            return;
+        }
+        switch (OMFLOJFMKNO)
+        {
+            case BattleCamera.TargetType.INIT_MOVE:
+                this._HNNMOHKAPBG_k__BackingField = false;
+                VVar16 = Vector3.zero;
+                pTVar2 = this.GPICDGDIBDH;
+                this.ACFCKNABAJM.x = VVar16.x;
+                this.ACFCKNABAJM.y = VVar16.y;
+                this.ACFCKNABAJM.z = VVar16.z;
+                VVar16 = this.StandardPosition;
+                pTVar2.localPosition = (VVar16);
+                pTVar2 = this.GPICDGDIBDH;
+                VVar16 = this.StandardLookAt;
+                pTVar2.LookAt(VVar16);
+                this.Play(this.GPICDGDIBDH, (ILGMIIKMHBL) / (fVar15), IFADMMDOCOM, null);
+                return;
+            default:
+                pTVar2 = this.GPICDGDIBDH;
+                uVar13 = fVar12;
+                break;
+            case BattleCamera.TargetType.MOVE_TO_TILE:
+                this.GPICDGDIBDH.localPosition = (OBINPDIHABL);
+                VVar16 = this.StandardPosition;
+                OBINPDIHABL -= VVar16;
+                this.ACFCKNABAJM.x = fVar5;
+                this.ACFCKNABAJM.y = fVar9;
+                this.ACFCKNABAJM.z = fVar12;
+                this.Play(this.GPICDGDIBDH, (ILGMIIKMHBL) / (fVar15), IFADMMDOCOM, null);
+                return;
+            case BattleCamera.TargetType.PAWN_FOLLOW:
+                pTVar2 = this.GPICDGDIBDH;
+                VVar16 = pTVar2.localPosition;
+                VVar17 = this.GPICDGDIBDH.localPosition;
+                VVar18 = this.GPICDGDIBDH.localPosition;
+                VVar17.x = (fVar5) + (VVar16.x);
+                VVar17.z = (fVar12) + (VVar18.z);
+                local_90 = VVar17;
+                uVar13 = local_90.z;
+                break;
+            case BattleCamera.TargetType.VIEW_TRANSITION_TOP:
+            case BattleCamera.TargetType.VIEW_TRANSITION_NORMAL:
+                pTVar2 = this.GPICDGDIBDH;
+                VVar16 = this.StandardPosition;
+                pTVar2.localPosition = (VVar16);
+                pTVar2 = this.GPICDGDIBDH;
+                VVar16 = this.StandardLookAt;
+                pTVar2.LookAt(VVar16);
+                pTVar2 = this.GPICDGDIBDH;
+                VVar17 = pTVar2.localPosition;
+                VVar16 = this.ACFCKNABAJM;
+                uVar13 = VVar17.z;
+                uVar10 = VVar17.y;
+                uVar7 = VVar17.x;
+                VVar17 += VVar16;
+                break;
+        }
+        VVar16.x = uVar7;
+        VVar16.y = uVar10;
+        VVar16.z = uVar13;
+        pTVar2.localPosition = (VVar16);
+        this.Play(this.GPICDGDIBDH, (ILGMIIKMHBL) / (fVar15), IFADMMDOCOM, null);
+        return;
+    }
+
+    public void Play(Transform JKGLKJNPHNO, float ILGMIIKMHBL, UPTweenHelper.EasingType IFADMMDOCOM, Callback CLMJEMIFADL)
+    {
+        TweenTransform pTVar1;
+        AnimationCurve pAVar2;
+
+        pTVar1 = this.TweenTrans;
+        pTVar1.duration = ILGMIIKMHBL;
+        pTVar1 = this.TweenTrans;
+        pAVar2 = UPTweenHelper.Get(IFADMMDOCOM);
+        pTVar1.animationCurve = pAVar2;
+        pTVar1 = this.TweenTrans;
+        pTVar1.from = this.FCDLMHNDHGO;
+        pTVar1 = this.TweenTrans;
+        pTVar1.to = JKGLKJNPHNO;
+        pTVar1 = this.TweenTrans;
+        pTVar1.ignoreTimeScale = false;
+        pTVar1 = this.TweenTrans;
+        if ((pTVar1) != (null))
+        {
+            if ((CLMJEMIFADL) == (null))
+            {
+                pTVar1.onFinished.Clear();
+            }
+            else
+            {
+                pTVar1.AddOnFinished(CLMJEMIFADL);
+            }
+            pTVar1 = this.TweenTrans;
+            pTVar1.ResetToBeginning();
+            pTVar1 = this.TweenTrans;
+            pTVar1.PlayForward();
+            return;
+        }
+    }
+
+    public BattleCamera()
+    {
+        Dictionary<int, CameraShakeAssetData> this_00;
+        List<CameraParameterStr> this_01;
+        Vector3 VVar1;
+        Vector2 VVar2;
+
+        VVar1 = Vector3.zero;
+        this.mInitRotation.x = VVar1.x;
+        this.mInitRotation.y = VVar1.y;
+        this.mInitRotation.z = VVar1.z;
+        this.BDCJHIGNLBM = "BattleCamera_Position_Current";
+        this.KNFEODOGKGF = "BattleCamera_Position_Target";
+        VVar1 = Vector3.zero;
+        this.JIKPKLJCJCH.x = VVar1.x;
+        this.JIKPKLJCJCH.y = VVar1.y;
+        this.JIKPKLJCJCH.z = VVar1.z;
+        VVar1 = Vector3.zero;
+        this.EHGKFKJIGDG.x = VVar1.x;
+        this.EHGKFKJIGDG.y = VVar1.y;
+        this.EHGKFKJIGDG.z = VVar1.z;
+        VVar2 = Vector2.zero;
+        this.PFEDCMEJBFF = VVar2;
+        VVar2 = Vector2.zero;
+        this.OFMAHHFLNOP = VVar2;
+        VVar1 = Vector3.zero;
+        this.EIABCHLKMKN.x = VVar1.x;
+        this.EIABCHLKMKN.y = VVar1.y;
+        this.EIABCHLKMKN.z = VVar1.z;
+        VVar1 = Vector3.zero;
+        this.ACFCKNABAJM.x = VVar1.x;
+        this.ACFCKNABAJM.y = VVar1.y;
+        this.ACFCKNABAJM.z = VVar1.z;
+        this_00 = new();
+        this.AGHJMKLDHPM = this_00;
+        this.mLastKillInterpolationTime = 0.1f;
+        VVar1 = Vector3.zero;
+        this.KEIAEFOPMNP.x = VVar1.x;
+        this.KEIAEFOPMNP.y = VVar1.y;
+        this.KEIAEFOPMNP.z = VVar1.z;
+        this_01 = new();
+        this.mParams = this_01;
+        return;
+    }
+}

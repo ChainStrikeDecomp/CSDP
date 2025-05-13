@@ -8,8 +8,12 @@ public class SystemOption : MonoSingletonT<SystemOption>
 {
     private int KJCNIHHDHIO; // 0x18
     private int GMAHONKCOJD; // 0x1C
-    private int GNKMINHLNOA; // 0x20
+    private EGRAPHIC_QUALITY_TYPE GNKMINHLNOA; // 0x20
     private bool OOBCKFINHJL; // 0x24
+
+    private Delegate_OnEnableBloom OnEnableBloom;
+
+    public delegate void Delegate_OnEnableBloom(bool IDHCILCCKBE);
 
     public void Init()
     {
@@ -36,6 +40,60 @@ public class SystemOption : MonoSingletonT<SystemOption>
         }
         return;
     }
+
+    public void InitResolution_Once()
+    {
+        int iVar1;
+        if (((this.KJCNIHHDHIO) == (0)) || ((this.GMAHONKCOJD) == (0)))
+        {
+            iVar1 = Screen.width;
+            this.KJCNIHHDHIO = iVar1;
+            iVar1 = Screen.height;
+            this.GMAHONKCOJD = iVar1;
+        }
+        return;
+    }
+
+    public void SetScreenResolution(EGRAPHIC_QUALITY_TYPE EODEHPPLFGM)
+    {
+        int iVar1;
+        int height;
+        int iVar2;
+        bool bVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+
+        iVar2 = this.GMAHONKCOJD;
+        if (((EODEHPPLFGM) == EGRAPHIC_QUALITY_TYPE.NONE))
+        {
+            iVar6 = this.KJCNIHHDHIO;
+            bVar3 = iVar2 < 0x780;
+            iVar1 = (iVar2) + (-(0x780));
+            iVar5 = 0x780;
+        }
+        else
+        {
+            iVar6 = this.KJCNIHHDHIO;
+            bVar3 = iVar2 < 0x500;
+            iVar1 = (iVar2) + (-(0x500));
+            iVar5 = 0x500;
+        }
+        height = iVar2;
+        if (((iVar1) < (0)) == (bVar3))
+        {
+            height = iVar5;
+        }
+        iVar4 = Mathf.FloorToInt(((height) / (iVar2)) * (iVar6));
+        iVar6 = this.KJCNIHHDHIO;
+        if ((iVar4) <= (this.KJCNIHHDHIO))
+        {
+            iVar6 = iVar4;
+        }
+        Screen.SetResolution(iVar6, height, true);
+        return;
+    }
+
 
     public void SetGraphicQuality(EGRAPHIC_QUALITY_TYPE EODEHPPLFGM)
     {
@@ -148,6 +206,78 @@ public class SystemOption : MonoSingletonT<SystemOption>
         return;
     }
 
+    public void ChangeGraphicResolution(EGRAPHIC_QUALITY_TYPE ADLPCDMADGD, bool NEGGNPDOLKN)
+    {
+        IEnumerator routine;
+        routine = this.ChangeGraphicResolution_Inner(ADLPCDMADGD, NEGGNPDOLKN);
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    private IEnumerator ChangeGraphicResolution_Inner(EGRAPHIC_QUALITY_TYPE ADLPCDMADGD, bool NEGGNPDOLKN)
+    {
+        bool bVar1;
+        TableManager this_01;
+        UPSceneManager this_02;
+        SystemOption pSVar2;
+
+        pSVar2 = this;
+        this_01 = TableManager.Instance;
+        bVar1 = this_01.IsBlockedFunctionControl("option_Resolution");
+        if (bVar1)
+        {
+            ADLPCDMADGD = EGRAPHIC_QUALITY_TYPE.LOW;
+        }
+        if (((pSVar2.GNKMINHLNOA) != ADLPCDMADGD) && (NEGGNPDOLKN != false))
+        {
+            this_02 = UPSceneManager.Instance;
+            this_02.BeginFade(() => SystemOption_c_DisplayClass20_0__ChangeGraphicResolution_Inner_b__0(ADLPCDMADGD, NEGGNPDOLKN), 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+        }
+        yield return null;
+    }
+
+    private void SystemOption_c_DisplayClass20_0__ChangeGraphicResolution_Inner_b__0(EGRAPHIC_QUALITY_TYPE ADLPCDMADGD, bool NEGGNPDOLKN)
+    {
+        EGRAPHIC_QUALITY_TYPE HHHAAPFAKPI;
+        SystemOption this_00;
+        UPSceneManager this_01;
+
+        HHHAAPFAKPI = ADLPCDMADGD;
+        LocalPlayerData.SetData_3(LocalPlayerData.Type.GRAPHIC_RESOLUTION, (int) HHHAAPFAKPI);
+        this_00 = SystemOption.Instance;
+        this_00.SetScreenResolution(ADLPCDMADGD);
+        if (NEGGNPDOLKN == (false))
+        {
+            return;
+        }
+        this_01 = UPSceneManager.Instance;
+        this_01.EndFade(null, 0.1f);
+    }
+
+    public void SetTargetFrame(bool EDINCBBDHJH)
+    {
+        if (EDINCBBDHJH)
+        {
+            Application.targetFrameRate = 0x3c;
+            return;
+        }
+        Application.targetFrameRate = 0x1e;
+        return;
+    }
+
+
+    public void SetEnableBloom(bool IDHCILCCKBE)
+    {
+        this.OOBCKFINHJL = IDHCILCCKBE;
+        if ((this.OnEnableBloom) != (null))
+        {
+            this.OnEnableBloom.Invoke(IDHCILCCKBE);
+            return;
+        }
+        return;
+    }
+
+
     public void Awake()
     {
         GameObject pGVar1;
@@ -159,7 +289,7 @@ public class SystemOption : MonoSingletonT<SystemOption>
 
     public SystemOption()
     {
-        this.GNKMINHLNOA = -1;
+        this.GNKMINHLNOA = EGRAPHIC_QUALITY_TYPE.NONE;
         return;
     }
 }
