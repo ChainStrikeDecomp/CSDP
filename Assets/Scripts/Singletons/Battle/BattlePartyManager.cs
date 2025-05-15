@@ -49,6 +49,20 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
 
     public int GetCurrentTurnActionPawnUID() => PKGNIGMOKFK;
 
+    public void SetForcePlayerInputOffForTutorial(bool KBLDNBODPJO)
+    {
+        object IPJKHGDPJFJ;
+        string message;
+        bool local_24;
+        local_24 = KBLDNBODPJO;
+        this.KEFHOFMDMMP = KBLDNBODPJO;
+        IPJKHGDPJFJ = local_24.ToString();
+        message = UtilityClass.StrFormat("SetForcePlayerInputOffForTutorial : {0}", IPJKHGDPJFJ);
+        LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+        return;
+    }
+
+
     public List<BattlePawn> GetAllRoundAllPawnList(bool ABIOPGBEPPF)
     {
         int iVar1;

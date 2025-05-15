@@ -157,7 +157,7 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         return;
     }
 
-    public CommonMessageBox ShowYesNo_1(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, string KFMOFADCKDD, string LCNLOPPLHPI, Action<Action> CLMJEMIFADL)
+    public CommonMessageBox ShowYesNo_1(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, string KFMOFADCKDD, string LCNLOPPLHPI, Action<UI_MessageBox.Action> CLMJEMIFADL)
     {
         TableManager pTVar1;
         string MOEGCBPHBAM;
@@ -173,7 +173,7 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         return pCVar2;
     }
 
-    public CommonMessageBox ShowYesNo(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, Action<Action> CLMJEMIFADL)
+    public CommonMessageBox ShowYesNo(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, Action<UI_MessageBox.Action> CLMJEMIFADL)
     {
         Vector3 AOBHAHKJLNJ;
         bool bVar1;

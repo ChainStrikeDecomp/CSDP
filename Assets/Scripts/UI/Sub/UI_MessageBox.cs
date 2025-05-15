@@ -1,3 +1,4 @@
+using Story;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -298,7 +299,6 @@ public class UI_MessageBox : BaseSubUI
         return;
     }
 
-
     public void HideAllButtons()
     {
         GameObject pGVar1;
@@ -405,6 +405,17 @@ public class UI_MessageBox : BaseSubUI
         iVar3 = this_02.PanelDepth;
         MPFFGBMJENO = (CommonMessageBox.DepthDefine)((iVar3) + (10));
         pUVar4.depth = (int)(MPFFGBMJENO);
+        return;
+    }
+
+    public override void CustomBackFunction()
+    {
+        if ((this.ENOKKJGCEJJ) == EType.TWO_SELECT)
+        {
+            this.OnClicked_Select1();
+            return;
+        }
+        this.OnClicked_OKorNO();
         return;
     }
 

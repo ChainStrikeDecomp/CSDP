@@ -100,6 +100,8 @@ public class BaseSubUI : MonoBehaviour
     }
 
     public virtual void CustomBackFunction() { }
+    public virtual void BeginTutorial() { }
+    public virtual void EndTutorial() { }
 
     public BaseSubUI()
     {

@@ -1,0 +1,65 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace Tutorial
+{
+    public class Flag
+    {
+        private static bool _HGLBDMNPKPO_k__BackingField;
+        private static bool _LEHCAACJOFG_k__BackingField;
+        private static bool _KJEEILMGLGL_k__BackingField;
+        private static bool _JEPAPJDNPFN_k__BackingField;
+        private static bool _BKAPCNDHCLF_k__BackingField;
+        private static bool _AFGDBEOOIAF_k__BackingField;
+        private static GameDefine.EBATTLE_RESULT_TYPE _OHCDLDJMDFL_k__BackingField;
+        private static bool _AMEIDMLJPNI_k__BackingField;
+        private static bool _EFNADKFDPBN_k__BackingField;
+        private static bool _BKMCLHGGIBM_k__BackingField;
+        private static int _CJBAGJNPJBO_k__BackingField;
+        private static bool _BGIEKKHOBEF_k__BackingField;
+        private static GameDefine.ChapterType _JHIMBBJNAKN_k__BackingField;
+        private static bool _ONHJBFHPGBH_k__BackingField;
+        private static bool _GDFILIPCOFJ_k__BackingField;
+        private static bool _CIBKHPKMKJI_k__BackingField;
+        private static int _AOPABBLKOOF_k__BackingField;
+        private static bool _AENGGCBGEOD_k__BackingField;
+        private static bool _KOICNFONOCC_k__BackingField;
+        private static bool _MGGKGBMBEBJ_k__BackingField;
+        private static bool _AMFMMBNKAPB_k__BackingField;
+        private static bool _PMHDFJMAKCL_k__BackingField;
+        private static bool _HDNPFBPHOII_k__BackingField;
+        private static bool _KFGMFFKJAPJ_k__BackingField;
+
+        public static int NextTutorialID { get => _CJBAGJNPJBO_k__BackingField; set => _CJBAGJNPJBO_k__BackingField = value; }
+        public static bool IsOpenning { get => _EFNADKFDPBN_k__BackingField; set => _EFNADKFDPBN_k__BackingField = value; }
+        public static bool IsStepSuccess { get => _BKMCLHGGIBM_k__BackingField; set => _BKMCLHGGIBM_k__BackingField = value; }
+
+        public static void Init()
+        {
+            Flag._HGLBDMNPKPO_k__BackingField = false;
+            Flag._LEHCAACJOFG_k__BackingField = false;
+            Flag._KJEEILMGLGL_k__BackingField = false;
+            Flag._BKAPCNDHCLF_k__BackingField = false;
+            Flag._JEPAPJDNPFN_k__BackingField = false;
+            Flag._AFGDBEOOIAF_k__BackingField = false;
+            Flag._AMEIDMLJPNI_k__BackingField = false;
+            _BKMCLHGGIBM_k__BackingField = true;
+            _JHIMBBJNAKN_k__BackingField = 0;
+            _GDFILIPCOFJ_k__BackingField = false;
+            _ONHJBFHPGBH_k__BackingField = false;
+            _CIBKHPKMKJI_k__BackingField = false;
+            _AENGGCBGEOD_k__BackingField = false;
+            _KOICNFONOCC_k__BackingField = false;
+            _MGGKGBMBEBJ_k__BackingField = false;
+            _AMFMMBNKAPB_k__BackingField = false;
+            _PMHDFJMAKCL_k__BackingField = false;
+            if ((_KFGMFFKJAPJ_k__BackingField) == (false))
+            {
+                _OHCDLDJMDFL_k__BackingField = 0;
+            }
+            return;
+        }
+
+    }
+}

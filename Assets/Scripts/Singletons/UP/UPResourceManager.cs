@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 
 public class UPResourceManager : MonoSingletonT<UPResourceManager>
@@ -51,6 +52,275 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         pLVar1 = new List<UnityEngine.Font>();
         DJPGCBIPLGK = pLVar1;
         return;
+    }
+
+    public bool CheckResetRebuildFont(Font CJJNMJHGPGH)
+    {
+        bool bVar1;
+        int iVar2;
+        Material pMVar3;
+        Texture pTVar4;
+
+        pMVar3 = CJJNMJHGPGH.material;
+        pTVar4 = pMVar3.mainTexture;
+        iVar2 = pTVar4.width;
+        if ((iVar2) < (0x400))
+        {
+            pMVar3 = CJJNMJHGPGH.material;
+            pTVar4 = pMVar3.mainTexture;
+            iVar2 = pTVar4.width;
+            if ((iVar2) == (0x200))
+            {
+                pMVar3 = CJJNMJHGPGH.material;
+                pTVar4 = pMVar3.mainTexture;
+                iVar2 = pTVar4.height;
+                if ((iVar2) == (0x200))
+                {
+                    bVar1 = false;
+                    return bVar1;
+                }
+            }
+            bVar1 = true;
+        }
+        else
+        {
+            pMVar3 = CJJNMJHGPGH.material;
+            pTVar4 = pMVar3.mainTexture;
+            iVar2 = pTVar4.height;
+            if ((iVar2) < (0x400))
+            {
+                pMVar3 = CJJNMJHGPGH.material;
+                pTVar4 = pMVar3.mainTexture;
+                iVar2 = pTVar4.width;
+                if ((iVar2) == (0x200))
+                {
+                    pMVar3 = CJJNMJHGPGH.material;
+                    pTVar4 = pMVar3.mainTexture;
+                    iVar2 = pTVar4.height;
+                    if ((iVar2) == (0x200))
+                    {
+                        bVar1 = false;
+                        return bVar1;
+                    }
+                }
+                bVar1 = true;
+                return bVar1;
+            }
+            bVar1 = false;
+        }
+        return bVar1;
+    }
+
+    public void AddRebuildFont(UILabel CAEALONCJBN)
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager this_00;
+        Font pDVar3;
+        Font y;
+        Action<Transform> this_01;
+        int index;
+        List<Font> this_02;
+
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("FontTest1");
+        if (!(bVar1))
+        {
+            index = 0;
+            do
+            {
+                iVar2 = this.DJPGCBIPLGK.Count;
+                this_02 = this.DJPGCBIPLGK;
+                if ((iVar2) <= (index))
+                {
+                    pDVar3 = CAEALONCJBN.trueTypeFont;
+                    this_02.Add(pDVar3);
+                    Font.textureRebuilt += OnFontChanged;
+                    return;
+                }
+                pDVar3 = this_02[index];
+                y = CAEALONCJBN.trueTypeFont;
+                bVar1 = pDVar3 == y;
+                index = (index) + (1);
+            } while (!(bVar1));
+        }
+        return;
+    }
+
+    private void OnFontChanged(Font CJJNMJHGPGH)
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager this_00;
+        Font x;
+        IEnumerator routine;
+        int index;
+
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("FontTest1");
+        if (!(bVar1))
+        {
+            index = 0;
+            while (true)
+            {
+                iVar2 = this.DJPGCBIPLGK.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                x = this.DJPGCBIPLGK[index];
+                bVar1 = x == CJJNMJHGPGH;
+                index = (index) + (1);
+                if (bVar1)
+                {
+                    routine = this.CoroutineResetRebuildFont(CJJNMJHGPGH, 0.1f);
+                    this.StartCoroutine(routine);
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public IEnumerator CoroutineResetRebuildFont(Font CJJNMJHGPGH, float APFMADDGKDO = 0.1f)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+        UPResourceManager __4__this = this;
+        Font font = CJJNMJHGPGH;
+        float fDeleyTime = APFMADDGKDO;
+
+        int iVar1;
+        ushort uVar2;
+        bool bVar3;
+        int iVar4;
+        Material pMVar5;
+        Texture pTVar6;
+        WaitForSecondsRealtime this_00;
+        UPResourceManager this_01;
+        string characters;
+        int iVar7;
+        Font this_02;
+        int iVar8;
+        UPResourceManager pUVar9;
+        int iVar10;
+        float time;
+        char auStack_64;
+
+        ushort OOGGGHPCPNJ;
+        int FCCKBONDCBH;
+        int CNABMHNCBAJ;
+        int AMABIIFDOLD;
+        int HAKKBGGDGEG;
+
+        DKPPOLODFOJ = -(1);
+        OOGGGHPCPNJ = 0xac00;
+        AMABIIFDOLD = 0;
+        HAKKBGGDGEG = 0;
+        FCCKBONDCBH = 0;
+        CNABMHNCBAJ = 0;
+
+        while (true)
+        {
+            this_01 = this;
+            auStack_64 = '\0';
+            iVar4 = DKPPOLODFOJ;
+            pUVar9 = __4__this;
+            if ((iVar4) == (2))
+            {
+                DKPPOLODFOJ = -(1);
+                bVar3 = this_01.CheckResetRebuildFont(font);
+                iVar4 = HAKKBGGDGEG + 1;
+                HAKKBGGDGEG = iVar4;
+                if ((!(bVar3)) || 99 < iVar4)
+                {
+                    yield break;
+                }
+            }
+            else
+            {
+                if ((iVar4) != (1))
+                {
+                    if ((iVar4) != (0))
+                    {
+                        yield break;
+                    }
+                    DKPPOLODFOJ = -(1);
+                    pMVar5 = font.material;
+                    pTVar6 = pMVar5.mainTexture;
+                    iVar4 = pTVar6.width;
+                    if ((0x3ff) < (iVar4))
+                    {
+                        pMVar5 = font.material;
+                        pTVar6 = pMVar5.mainTexture;
+                        iVar4 = pTVar6.height;
+                        if ((0x3ff) < (iVar4))
+                        {
+                            yield break;
+                        }
+                    }
+                    time = fDeleyTime;
+                    this_00 = new(time);
+                    HNDLHAEMIJF = this_00;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF;
+                    continue;
+                }
+                DKPPOLODFOJ = -(1);
+                OOGGGHPCPNJ = 0xac00;
+                AMABIIFDOLD = 0;
+                HAKKBGGDGEG = 0;
+                FCCKBONDCBH = 0;
+                CNABMHNCBAJ = 0;
+            }
+
+            bVar3 = this_01.CheckResetRebuildFont(font);
+            if (bVar3)
+            {
+                iVar7 = FCCKBONDCBH;
+                iVar8 = CNABMHNCBAJ;
+                iVar4 = 0;
+                iVar10 = 0;
+                do
+                {
+                    uVar2 = OOGGGHPCPNJ;
+                    iVar1 = AMABIIFDOLD;
+                    auStack_64 = Convert.ToChar((iVar1) + ((uVar2) + (((iVar8) + ((iVar7) * (0x15))) * (0x1c))));
+                    bVar3 = font.GetCharacterInfo(auStack_64, out CharacterInfo auStack_a8);
+                    if (!(bVar3))
+                    {
+                        this_02 = font;
+                        characters = auStack_64.ToString();
+                        this_02.RequestCharactersInTexture(characters, 300);
+                        iVar4 = (iVar4) + (1);
+                    }
+                    iVar7 = (FCCKBONDCBH) + (1);
+                    FCCKBONDCBH = iVar7;
+                    if ((iVar7) < (0x14))
+                    {
+                        iVar8 = CNABMHNCBAJ;
+                    }
+                    else
+                    {
+                        iVar7 = 0;
+                        iVar8 = (CNABMHNCBAJ) + (1);
+                        FCCKBONDCBH = 0;
+                        CNABMHNCBAJ = iVar8;
+                    }
+                    if ((0x13) < (iVar8))
+                    {
+                        iVar8 = 0;
+                        CNABMHNCBAJ = 0;
+                        AMABIIFDOLD = (AMABIIFDOLD) + (1);
+                    }
+                    bVar3 = iVar10 < 99;
+                    iVar10 = iVar10 + 1;
+                } while (((iVar4) != (3)) && bVar3);
+            }
+            HNDLHAEMIJF = null;
+            DKPPOLODFOJ = 2;
+            yield return HNDLHAEMIJF;
+        }
     }
 
     public void CreateReportObject()

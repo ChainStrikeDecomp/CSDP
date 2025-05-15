@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Tutorial;
 using Unity.VisualScripting;
 using UnityEngine;
 using static GameDefine;
@@ -420,6 +421,80 @@ public class UIManager : MonoSingletonT<UIManager>
     {
         get => _JPDDJGCDDDN_k__BackingField;
         set => _JPDDJGCDDDN_k__BackingField = value;
+    }
+
+    public void BeginTutorial()
+    {
+        bool bVar1;
+        bool uVar2;
+        BaseSubUI plVar3;
+        BaseMainUI pBVar3;
+        KeyValuePair<eSUB_UI, BaseSubUI> auVar5;
+        KeyValuePair<eSUB_UI, BaseSubUI> auStack_68;
+        Dictionary<eSUB_UI, BaseSubUI>.Enumerator auStack_58;
+
+        pBVar3 = this.AFHKBFHOKHK;
+        bVar1 = pBVar3 != null;
+        if (bVar1)
+        {
+            pBVar3 = this.AFHKBFHOKHK;
+            pBVar3.BeginTutorial();
+        }
+        auStack_58 = this.DOHCFJEIABM.GetEnumerator();
+        uVar2 = auStack_58.MoveNext();
+        while (true)
+        {
+            if (!uVar2)
+            {
+                return;
+            }
+            auVar5 = auStack_58.Current;
+            auStack_68 = auVar5;
+            plVar3 = auStack_68.Value;
+            if ((plVar3) == (null))
+            {
+                break;
+            }
+            plVar3.BeginTutorial();
+            uVar2 = auStack_58.MoveNext();
+        }
+    }
+
+    public void EndTutorial()
+    {
+        bool bVar1;
+        bool uVar2;
+        BaseSubUI plVar3;
+        BaseMainUI pBVar3;
+        KeyValuePair<eSUB_UI, BaseSubUI> auVar5;
+        KeyValuePair<eSUB_UI, BaseSubUI> local_68;
+        Dictionary<eSUB_UI, BaseSubUI>.Enumerator local_58;
+
+        pBVar3 = this.AFHKBFHOKHK;
+        bVar1 = pBVar3 != null;
+        if (bVar1)
+        {
+            pBVar3 = this.AFHKBFHOKHK;
+            pBVar3.EndTutorial();
+        }
+        local_58 = this.DOHCFJEIABM.GetEnumerator();
+        uVar2 = local_58.MoveNext();
+        while (true)
+        {
+            if (!uVar2)
+            {
+                return;
+            }
+            auVar5 = local_58.Current;
+            local_68 = auVar5;
+            plVar3 = local_68.Value;
+            if ((plVar3) == (null))
+            {
+                break;
+            }
+            plVar3.EndTutorial();
+            uVar2 = local_58.MoveNext();
+        }
     }
 
     public void SetFovForMoreRatio(Camera ABNFLBGGMOM)
@@ -1232,7 +1307,7 @@ public class UIManager : MonoSingletonT<UIManager>
 
     public bool IsSingle(eSUB_UI KLLCEOGKDPF)
     {
-        return Enum.IsDefined(typeof(eSINGLE_UI), KLLCEOGKDPF.ToString());
+        return System.Enum.IsDefined(typeof(eSINGLE_UI), KLLCEOGKDPF.ToString());
     }
 
     public BaseMainUI GetCurrentMainUI()
@@ -1257,7 +1332,7 @@ public class UIManager : MonoSingletonT<UIManager>
         {
             pSVar3 = UtilityClass.GetLanguageByDeviceLanguage();
         }
-        pOVar4 = Enum.Parse(typeof(SystemLanguage), pSVar3);
+        pOVar4 = System.Enum.Parse(typeof(SystemLanguage), pSVar3);
         SVar1 = (SystemLanguage)pOVar4;
         this.BECNDJKBDEK = SVar1;
         // TODO: this switch was weird and the cases are likely wrong.
