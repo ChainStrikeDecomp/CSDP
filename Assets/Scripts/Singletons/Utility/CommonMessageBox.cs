@@ -56,7 +56,7 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         return this;
     }
 
-    public CommonMessageBox ShowOk(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, Action<Action> CLMJEMIFADL)
+    public CommonMessageBox ShowOk(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, Action<UI_MessageBox.Action> CLMJEMIFADL)
     {
         Vector3 AOBHAHKJLNJ;
         bool bVar1;
@@ -122,8 +122,8 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         if (bVar2)
         {
             this_00 = UIManager.Instance;
-            pUVar5 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_MessageBox);
-            this.EDFGNHCDMDO = pUVar5 as UI_MessageBox;
+            pUVar5 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_MessageBox) as UI_MessageBox;
+            this.EDFGNHCDMDO = pUVar5;
             pUVar5.Hide();
             bVar2 = string.IsNullOrEmpty(this.MJHCDKEAFDE);
             if (!(bVar2))

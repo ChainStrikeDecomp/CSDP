@@ -221,6 +221,27 @@ public class UIUtilityClass
         return;
     }
 
+    public static void CheckFlickMotion(float NBBDCCHOLEN, float JLJFNKBLPKK, Action CLMJEMIFADL)
+    {
+        UserInfo pUVar1;
+        float fVar2;
+
+        pUVar1 = UserInfo.Instance;
+        fVar2 = pUVar1.Drag_Check_Tick;
+        if ((NBBDCCHOLEN) <= (fVar2))
+        {
+            pUVar1 = UserInfo.Instance;
+            fVar2 = pUVar1.Drag_Check_MoveAmount;
+            if (((CLMJEMIFADL) != (null)) && ((fVar2) <= (JLJFNKBLPKK)))
+            {
+                CLMJEMIFADL.Invoke();
+                return;
+            }
+        }
+        return;
+    }
+
+
     static UIUtilityClass()
     {
         UIUtilityClass.KENFCJPGHAG = "ui_common_star";

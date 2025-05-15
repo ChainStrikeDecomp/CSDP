@@ -74,6 +74,24 @@ public class UserInfo : SingletonT<UserInfo>
     private bool _EIDEIJACPPD_k__BackingField;
     private string _INJAOHBDPNM_k__BackingField;
 
+    public float Drag_Check_Gap
+    {
+        get => _BMCHGMPFGOK_k__BackingField;
+        set => _BMCHGMPFGOK_k__BackingField = value;
+    }
+
+    public float Drag_Check_Tick
+    {
+        get => _PHDMBFKJNNI_k__BackingField;
+        set => _PHDMBFKJNNI_k__BackingField = value;
+    }
+
+    public float Drag_Check_MoveAmount
+    {
+        get => _FHOCKGCPBMO_k__BackingField;
+        set => _FHOCKGCPBMO_k__BackingField = value;
+    }
+
     public void Init()
     {
         TableManager pTVar1;

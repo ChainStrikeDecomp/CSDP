@@ -1,0 +1,710 @@
+using Newtonsoft.Json.Linq;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
+{
+    private Dictionary<int, List<int>> JOLJKDCDGGA;
+    private BattleParty HJLFDPCPHNE;
+    private BattleParty PEHHOGGPEND;
+    private Dictionary<int, BattleParty> APIHALDILAG;
+    private Dictionary<int, BattleParty> DIHDFGPMGMG;
+    private Dictionary<int, BattleParty> MMBMMGCMMEA;
+    private Dictionary<int, BattleParty> LAIMNCMCEOJ;
+    private Dictionary<int, BattlePawn> NMLKKAGPBGP;
+    private Dictionary<int, Dictionary<int, BattlePawn>> PHBAHNDBBNJ;
+    private Dictionary<int, BattlePawn> CEEDLJABCOK;
+    private Dictionary<int, BattlePawn> ODJKLGIGLEK;
+    private int HOEBIAOEJDA;
+    private int LMAFFNKCHEI;
+    private int MJIOLGAAKOJ;
+    private int EENHKNBIABD;
+    private int GEAIHIFBFFK;
+    private List<Vector2> OKNOEBAJFOH;
+    private Transform[] GJNHPNODNAN;
+    private SkinnedMeshRenderer[] AOHAPNMEEDF;
+    private GameObject[] AJCLNMOAAIC;
+    private int JHKLKHGHPKE;
+    private readonly Color[] EFHCHNDHINL;
+    private int PBDNAGIAENM;
+    private int KFCKIPINCKF;
+    private int MGCMPNNPOAP;
+    private int PKGNIGMOKFK;
+    private List<int> DNGLLKILLDO;
+    private bool OCMHGMJKNJK;
+    private Projectile EFFEBKHGIAE;
+    private Projectile NCFNGGLHKAD;
+    private EffectData ENCODMADMHK;
+    private bool LFOOHHLPLNH;
+    private GameDefine.DamageScreenFlashStr PPACKEFFNNK;
+    private GameObject EHHBDMFKIIJ;
+    private Camera[] BDJPHIEDMBN;
+    private ActionCameraData[] HPGPOJDLBGG;
+    private Dictionary<sbyte, int> BGFIHJKKGGH;
+    private Animator FKKBIEBNFME;
+    private bool KEFHOFMDMMP;
+
+    public int GetCurrentTurnActionPawnUID() => PKGNIGMOKFK;
+
+    public List<BattlePawn> GetAllRoundAllPawnList(bool ABIOPGBEPPF)
+    {
+        int iVar1;
+        List<BattlePawn> KKKFKFCOAOM;
+        bool uVar2;
+        BattlePawn pDVar3;
+        BattlePawn pBVar3;
+        BattlePawnStatus pBVar4;
+        SearchData item;
+        KeyValuePair<int, BattlePawn> auVar6;
+        KeyValuePair<int, BattlePawn> KVar5;
+        KeyValuePair<int, BattlePawn> local_78;
+        Dictionary<int, BattlePawn>.Enumerator local_68;
+
+        local_68 = this.NMLKKAGPBGP.GetEnumerator();
+        KKKFKFCOAOM = new();
+        uVar2 = local_68.MoveNext();
+        if (ABIOPGBEPPF)
+        {
+            while (uVar2)
+            {
+                auVar6 = local_68.Current;
+                local_78 = auVar6;
+                pDVar3 = local_78.Value;
+                KKKFKFCOAOM.Add(pDVar3);
+                uVar2 = local_68.MoveNext();
+            }
+        }
+        else
+        {
+            while (uVar2)
+            {
+                KVar5 = local_68.Current;
+                local_78 = KVar5;
+                pBVar3 = local_78.Value;
+                pBVar4 = pBVar3.GetStatus();
+                if ((pBVar4) != (null))
+                {
+                    KVar5 = local_68.Current;
+                    local_78 = KVar5;
+                    pBVar3 = local_78.Value;
+                    pBVar4 = pBVar3.GetStatus();
+                    iVar1 = pBVar4.GetHPValue_Current();
+                    if ((0) < (iVar1))
+                    {
+                        KVar5 = local_68.Current;
+                        local_78 = KVar5;
+                        item = local_78.Value;
+                        KKKFKFCOAOM.Add(item);
+                    }
+                }
+                uVar2 = local_68.MoveNext();
+            }
+        }
+        BattleUtility.SortPawnList_RealTimePvp(KKKFKFCOAOM);
+        return KKKFKFCOAOM;
+    }
+
+
+    public BattlePawn GetPawnByUID(int LAGADCPBHJG, bool AHAPFCNOCKE)
+    {
+        KeyValuePair<int, Dictionary<int, BattlePawn>> KVar1;
+        bool bVar2;
+        Dictionary<int, BattlePawn> this_00;
+        BattlePawn pBVar3;
+        Dictionary<int, BattlePawn> this_01;
+        KeyValuePair<int, Dictionary<int, BattlePawn>> auVar3;
+        KeyValuePair<int, Dictionary<int, BattlePawn>> local_78;
+        Dictionary<int, Dictionary<int, BattlePawn>>.Enumerator local_68;
+
+        bVar2 = this.CEEDLJABCOK.ContainsKey(LAGADCPBHJG);
+        if (bVar2)
+        {
+            if (AHAPFCNOCKE)
+            {
+                this_01 = this.CEEDLJABCOK;
+                if (this_01 != null)
+                {
+                    pBVar3 = this_01[LAGADCPBHJG];
+                    return pBVar3;
+                }
+            }
+            local_68 = this.PHBAHNDBBNJ.GetEnumerator();
+            local_68.MoveNext();
+            local_78 = local_68.Current;
+            this_00 = local_78.Value;
+            bVar2 = this_00.ContainsKey(LAGADCPBHJG);
+            KVar1 = local_78;
+            if (bVar2)
+            {
+                auVar3 = local_68.Current;
+                local_78 = auVar3;
+                this_01 = local_78.Value;
+                if (this_01 != null)
+                {
+                    pBVar3 = this_01[LAGADCPBHJG];
+                    return pBVar3;
+                }
+            }
+        }
+        bVar2 = this.NMLKKAGPBGP.ContainsKey(LAGADCPBHJG);
+        if (!(bVar2))
+        {
+            return null;
+        }
+        this_01 = this.NMLKKAGPBGP;
+        if (this_01 != null)
+        {
+            pBVar3 = this_01[LAGADCPBHJG];
+            return pBVar3;
+        }
+        return null;
+    }
+
+
+    public void Awake()
+    {
+        Dictionary<int, BattleParty> pDVar1;
+        Dictionary<int, List<int>> this_00;
+        Dictionary<int, BattlePawn> pDVar2;
+        Dictionary<int, Dictionary<int, BattlePawn>> this_01;
+        List<Vector2> this_02;
+        List<int> this_03;
+
+        this.HJLFDPCPHNE = null;
+        this.PEHHOGGPEND = null;
+        pDVar1 = new();
+        this.APIHALDILAG = pDVar1;
+        pDVar1 = new();
+        this.DIHDFGPMGMG = pDVar1;
+        pDVar1 = new();
+        this.MMBMMGCMMEA = pDVar1;
+        pDVar1 = new();
+        this.LAIMNCMCEOJ = pDVar1;
+        this_00 = new();
+        this.JOLJKDCDGGA = this_00;
+        pDVar2 = new();
+        this.NMLKKAGPBGP = pDVar2;
+        this_01 = new();
+        this.PHBAHNDBBNJ = this_01;
+        pDVar2 = new();
+        this.CEEDLJABCOK = pDVar2;
+        pDVar2 = new();
+        this.ODJKLGIGLEK = pDVar2;
+        this_02 = new();
+        this.OKNOEBAJFOH = this_02;
+        this.JHKLKHGHPKE = 0;
+        this.GEAIHIFBFFK = 0;
+        this.FKKBIEBNFME = null;
+        this.OCMHGMJKNJK = false;
+        this.PBDNAGIAENM = 0;
+        this.KFCKIPINCKF = 0;
+        this.MGCMPNNPOAP = 0;
+        this.PKGNIGMOKFK = 0;
+        this_03 = new();
+        this.DNGLLKILLDO = this_03;
+        this.EHHBDMFKIIJ = null;
+        this.KEFHOFMDMMP = false;
+        this.NCFNGGLHKAD = null;
+        this.ENCODMADMHK = null;
+        this.LFOOHHLPLNH = false;
+        this.EFFEBKHGIAE = null;
+        return;
+    }
+
+    public void Update()
+    {
+        bool uVar1;
+        BattleParty auVar3;
+        KeyValuePair<int, BattleParty> KVar2;
+        KeyValuePair<int, BattleParty> auStack_68;
+        Dictionary<int, BattleParty>.Enumerator auStack_58;
+
+        if ((this.LAIMNCMCEOJ) != (null))
+        {
+            auStack_58 = this.LAIMNCMCEOJ.GetEnumerator();
+            uVar1 = auStack_58.MoveNext();
+            while (uVar1)
+            {
+                KVar2 = auStack_58.Current;
+                auStack_68 = KVar2;
+                auVar3 = auStack_68.Value;
+                auVar3.OnUpdate();
+                uVar1 = auStack_58.MoveNext();
+            }
+        }
+        return;
+    }
+
+    public void LateUpdate()
+    {
+        Vector3 value;
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        Transform pTVar3;
+        GameObject this_00;
+        Transform pTVar5;
+        GameInfo this_01;
+        UIManager this_02;
+        UnityEngine.Object pOVar7;
+        Camera[] pCVar8;
+        ActionCameraData[] pAVar9;
+        uint uVar10;
+        float uVar11;
+        float uVar12;
+        float uVar13;
+        Vector3 value_00;
+        Vector3 VVar14;
+        Quaternion value_01;
+        Vector3 VStack_a0;
+        Vector3 VStack_90;
+
+        pOVar7 = this.EHHBDMFKIIJ;
+        bVar1 = pOVar7 != null;
+        if (bVar1)
+        {
+            pTVar3 = this.EHHBDMFKIIJ.transform;
+            VStack_90 = new();
+            VVar14.z = VStack_90.z;
+            VVar14.x = VStack_90.x;
+            VVar14.y = VStack_90.y;
+            pTVar3.localPosition = (VVar14);
+            pTVar3 = this.EHHBDMFKIIJ.transform;
+            VStack_a0 = new();
+            value.y = VStack_a0.y;
+            value.x = VStack_a0.x;
+            value.z = VStack_a0.z;
+            uVar13 = VStack_a0.z;
+            uVar12 = VStack_a0.y;
+            uVar11 = VStack_a0.x;
+            pTVar3.localEulerAngles = (value);
+            pTVar3 = this.EHHBDMFKIIJ.transform;
+            VVar14 = Vector3.one;
+            value_00.x = uVar11;
+            value_00.y = uVar12;
+            value_00.z = uVar13;
+            pTVar3.localScale = (value_00);
+        }
+        pOVar7 = this.FKKBIEBNFME;
+        bVar1 = pOVar7 != null;
+        if (bVar1)
+        {
+            pOVar7 = this.FKKBIEBNFME.runtimeAnimatorController;
+            bVar1 = pOVar7 != null;
+            if ((bVar1) && BDJPHIEDMBN != null)
+            {
+                uVar10 = 0;
+                while (true)
+                {
+                    if ((BDJPHIEDMBN.Length) <= (uVar10))
+                    {
+                        break;
+                    }
+                    pCVar8 = this.BDJPHIEDMBN;
+                    this_00 = pCVar8[uVar10].gameObject;
+                    bVar1 = this_00.activeSelf;
+                    if (bVar1)
+                    {
+                        pAVar9 = this.HPGPOJDLBGG;
+                        if ((pAVar9[uVar10].UseWorldCoordinate) != (false))
+                        {
+                            pCVar8 = this.BDJPHIEDMBN;
+                            pTVar3 = pCVar8[uVar10].transform;
+                            pCVar8 = this.BDJPHIEDMBN;
+                            pTVar5 = pCVar8[uVar10].transform;
+                            VVar14 = pTVar5.localPosition;
+                            pTVar3.position = (VVar14);
+                            pCVar8 = this.BDJPHIEDMBN;
+                            pTVar3 = pCVar8[uVar10].transform;
+                            pCVar8 = this.BDJPHIEDMBN;
+                            pTVar5 = pCVar8[uVar10].transform;
+                            value_01 = pTVar5.localRotation;
+                            pTVar3.rotation = (value_01);
+                        }
+                        this_01 = GameInfo.Instance;
+                        GVar2 = this_01.GetStageType();
+                        if (GVar2 != GameDefine.ESTAGE_TYPE.GUILD_WAR_BOSS)
+                        {
+                            this_02 = UIManager.Instance;
+                            pCVar8 = this.BDJPHIEDMBN;
+                            this_02.SetFovForMoreRatio(pCVar8[uVar10]);
+                        }
+                    }
+                    pCVar8 = this.BDJPHIEDMBN;
+                    uVar10 = (uVar10) + (1);
+                }
+            }
+        }
+        return;
+    }
+
+    public new void OnDestroy()
+    {
+        bool bVar3;
+        int iVar4;
+        bool uVar6;
+        BattlePawn pOVar5;
+        Dictionary<int, BattlePawn> this_00;
+        UnityEngine.Object pOVar7;
+        BattleParty lVar7;
+        int uVar5;
+        BattleParty this_01;
+        BattleParty lVar8;
+        BattleParty lVar9;
+        BattleParty lVar10;
+        List<int> this_02;
+        Transform this_03;
+        GameObject this_04;
+        Dictionary<int, BattlePawn> pDVar9;
+        Dictionary<int, BattleParty> pDVar10;
+        Transform[] pTVar12;
+        SkinnedMeshRenderer[] pSVar13;
+        long lVar14;
+        KeyValuePair<int, BattlePawn> auVar13;
+        KeyValuePair<int, BattlePawn> KVar15;
+        KeyValuePair<int, Dictionary<int, BattlePawn>> auVar15;
+        KeyValuePair<int, BattleParty> auVar16;
+        KeyValuePair<int, BattleParty> KVar16;
+        KeyValuePair<int, List<int>> auVar17;
+        Dictionary<int, BattlePawn>.Enumerator auStack_278;
+        KeyValuePair<int, List<int>> auStack_250;
+        Dictionary<int, BattlePawn>.Enumerator pDStack_1b0;
+        KeyValuePair<int, BattleParty> auStack_180;
+        Dictionary<int, BattlePawn>.Enumerator pDStack_140;
+        KeyValuePair<int, Dictionary<int, BattlePawn>> auStack_110;
+        Dictionary<int, BattlePawn>.Enumerator pDStack_100;
+        Dictionary<int, BattlePawn>.Enumerator pDStack_d0;
+        KeyValuePair<int, BattlePawn> auStack_a0;
+        Dictionary<int, BattlePawn>.Enumerator pDStack_90;
+        Dictionary<int, Dictionary<int, BattlePawn>>.Enumerator auStack_278_1;
+        Dictionary<int, Dictionary<int, BattlePawn>>.Enumerator pDStack_d0_1;
+        Dictionary<int, BattleParty>.Enumerator auStack_278_2;
+        Dictionary<int, BattleParty>.Enumerator pDStack_170_2;
+        Dictionary<int, BattleParty>.Enumerator pDStack_1b0_2;
+        Dictionary<int, BattleParty>.Enumerator pDStack_1e0_2;
+        Dictionary<int, BattleParty>.Enumerator pDStack_210_2;
+        Dictionary<int, List<int>>.Enumerator auStack_278_3;
+        Dictionary<int, List<int>>.Enumerator pDStack_240_3;
+
+        if ((this.NMLKKAGPBGP) != (null))
+        {
+            auStack_278 = this.NMLKKAGPBGP.GetEnumerator();
+            pDStack_90 = auStack_278;
+            uVar6 = pDStack_90.MoveNext();
+            while (uVar6)
+            {
+                auVar13 = pDStack_90.Current;
+                auStack_a0 = auVar13;
+                pOVar5 = auStack_a0.Value;
+                bVar3 = pOVar5 != null;
+                if (bVar3)
+                {
+                    pDVar9 = this.NMLKKAGPBGP;
+                    KVar15 = pDStack_90.Current;
+                    auStack_a0 = KVar15;
+                    iVar4 = auStack_a0.Key;
+                    pDVar9[iVar4] = null;
+                    auStack_278 = this.NMLKKAGPBGP.GetEnumerator();
+                    pDStack_90 = auStack_278;
+                }
+                uVar6 = pDStack_90.MoveNext();
+            }
+            this.NMLKKAGPBGP.Clear();
+        }
+        if ((this.PHBAHNDBBNJ) != (null))
+        {
+            auStack_278_1 = this.PHBAHNDBBNJ.GetEnumerator();
+            pDStack_d0_1 = auStack_278_1;
+            uVar6 = pDStack_d0.MoveNext();
+            while (uVar6)
+            {
+                auVar15 = pDStack_d0_1.Current;
+                auStack_110 = auVar15;
+                this_00 = auStack_110.Value;
+                auStack_278 = this_00.GetEnumerator();
+                pDStack_100 = auStack_278;
+                while (true)
+                {
+                    uVar6 = pDStack_100.MoveNext();
+                    if (!uVar6)
+                    {
+                        break;
+                    }
+                    KVar15 = pDStack_100.Current;
+                    auStack_a0 = KVar15;
+                    pOVar7 = auStack_a0.Value;
+                    bVar3 = pOVar7 != null;
+                    if (bVar3)
+                    {
+                        KVar15 = pDStack_100.Current;
+                        auStack_a0 = KVar15;
+                        iVar4 = auStack_a0.Key;
+                        this_00[iVar4] = null;
+                        auStack_278 = this_00.GetEnumerator();
+                        pDStack_100 = auStack_278;
+                    }
+                }
+                this_00.Clear();
+                uVar6 = pDStack_d0_1.MoveNext();
+            }
+            this.PHBAHNDBBNJ.Clear();
+        }
+        if ((this.CEEDLJABCOK) != (null))
+        {
+            auStack_278 = this.CEEDLJABCOK.GetEnumerator();
+            pDStack_140 = auStack_278;
+            uVar6 = pDStack_140.MoveNext();
+            while (uVar6)
+            {
+                KVar15 = pDStack_140.Current;
+                auStack_a0 = KVar15;
+                pOVar7 = auStack_a0.Value;
+                bVar3 = pOVar7 != null;
+                if (bVar3)
+                {
+                    pDVar9 = this.CEEDLJABCOK;
+                    KVar15 = pDStack_140.Current;
+                    auStack_a0 = KVar15;
+                    iVar4 = auStack_a0.Key;
+                    pDVar9[iVar4] = null;
+                    auStack_278 = this.CEEDLJABCOK.GetEnumerator();
+                    pDStack_140 = auStack_278;
+                }
+                uVar6 = pDStack_140.MoveNext();
+            }
+            this.CEEDLJABCOK.Clear();
+        }
+        if ((this.LAIMNCMCEOJ) != (null))
+        {
+            auStack_278_2 = this.LAIMNCMCEOJ.GetEnumerator();
+            pDStack_170_2 = auStack_278_2;
+            uVar6 = pDStack_170_2.MoveNext();
+            while (uVar6)
+            {
+                auVar16 = pDStack_170_2.Current;
+                auStack_180 = auVar16;
+                lVar7 = auStack_180.Value;
+                if ((lVar7) != (null))
+                {
+                    pDVar10 = this.LAIMNCMCEOJ;
+                    KVar16 = pDStack_170_2.Current;
+                    auStack_180 = KVar16;
+                    uVar5 = auStack_180.Key;
+                    this_01 = pDVar10[uVar5];
+                    this_01.OnDestroy();
+                    pDVar10 = this.LAIMNCMCEOJ;
+                    KVar16 = pDStack_170_2.Current;
+                    auStack_180 = KVar16;
+                    iVar4 = auStack_180.Key;
+                    pDVar10[iVar4] = null;
+                    auStack_278_2 = this.LAIMNCMCEOJ.GetEnumerator();
+                    pDStack_170_2 = auStack_278_2;
+                }
+                uVar6 = pDStack_170_2.MoveNext();
+            }
+            this.LAIMNCMCEOJ.Clear();
+        }
+        if ((this.ODJKLGIGLEK) != (null))
+        {
+            this.ODJKLGIGLEK.Clear();
+        }
+        this.HJLFDPCPHNE = null;
+        this.PEHHOGGPEND = null;
+        if ((this.APIHALDILAG) != (null))
+        {
+            auStack_278_2 = this.APIHALDILAG.GetEnumerator();
+            pDStack_1b0_2 = auStack_278_2;
+            uVar6 = pDStack_1b0.MoveNext();
+            while (uVar6)
+            {
+                KVar16 = pDStack_1b0_2.Current;
+                auStack_180 = KVar16;
+                lVar8 = auStack_180.Value;
+                if ((lVar8) != (null))
+                {
+                    pDVar10 = this.APIHALDILAG;
+                    KVar16 = pDStack_1b0_2.Current;
+                    auStack_180 = KVar16;
+                    iVar4 = auStack_180.Key;
+                    pDVar10[iVar4] = null;
+                    auStack_278_2 = this.APIHALDILAG.GetEnumerator();
+                    pDStack_1b0_2 = auStack_278_2;
+                }
+                uVar6 = pDStack_1b0_2.MoveNext();
+            }
+            this.APIHALDILAG.Clear();
+        }
+        if ((this.DIHDFGPMGMG) != (null))
+        {
+            auStack_278_2 = this.DIHDFGPMGMG.GetEnumerator();
+            pDStack_1e0_2 = auStack_278_2;
+            uVar6 = pDStack_1e0_2.MoveNext();
+            while (uVar6)
+            {
+                KVar16 = pDStack_1e0_2.Current;
+                auStack_180 = KVar16;
+                lVar9 = auStack_180.Value;
+                if ((lVar9) != (null))
+                {
+                    pDVar10 = this.DIHDFGPMGMG;
+                    KVar16 = pDStack_1e0_2.Current;
+                    auStack_180 = KVar16;
+                    iVar4 = auStack_180.Key;
+                    pDVar10[iVar4] = null;
+                    auStack_278_2 = this.DIHDFGPMGMG.GetEnumerator();
+                    pDStack_1e0_2 = auStack_278_2;
+                }
+                uVar6 = pDStack_1e0_2.MoveNext();
+            }
+            this.DIHDFGPMGMG.Clear();
+        }
+        if ((this.MMBMMGCMMEA) != (null))
+        {
+            auStack_278_2 = this.MMBMMGCMMEA.GetEnumerator();
+            pDStack_210_2 = auStack_278_2;
+            uVar6 = pDStack_210_2.MoveNext();
+            while (uVar6)
+            {
+                KVar16 = pDStack_210_2.Current;
+                auStack_180 = KVar16;
+                lVar10 = auStack_180.Value;
+                if ((lVar10) != (null))
+                {
+                    pDVar10 = this.MMBMMGCMMEA;
+                    KVar16 = pDStack_210_2.Current;
+                    auStack_180 = KVar16;
+                    iVar4 = auStack_180.Key;
+                    pDVar10[iVar4] = null;
+                    auStack_278_2 = this.MMBMMGCMMEA.GetEnumerator();
+                    pDStack_210_2 = auStack_278_2;
+                }
+                uVar6 = pDStack_210_2.MoveNext();
+            }
+            this.MMBMMGCMMEA.Clear();
+        }
+        if ((this.JOLJKDCDGGA) != (null))
+        {
+            auStack_278_3 = this.JOLJKDCDGGA.GetEnumerator();
+            pDStack_240_3 = auStack_278_3;
+            uVar6 = pDStack_240_3.MoveNext();
+            while (uVar6)
+            {
+                auVar17 = pDStack_240_3.Current;
+                auStack_250 = auVar17;
+                this_02 = auStack_250.Value;
+                this_02.Clear();
+                uVar6 = pDStack_240_3.MoveNext();
+            }
+            this.JOLJKDCDGGA.Clear();
+        }
+        uVar5 = 0;
+        while (true)
+        {
+            if ((this.GJNHPNODNAN.Length) <= (uVar5))
+            {
+                uVar5 = 0;
+                while (true)
+                {
+                    if ((this.AOHAPNMEEDF.Length) <= (uVar5))
+                    {
+                        this.OKNOEBAJFOH.Clear();
+                        this.DNGLLKILLDO.Clear();
+                        this.NCFNGGLHKAD = null;
+                        this.ENCODMADMHK = null;
+                        this.EFFEBKHGIAE = null;
+                        this.BGFIHJKKGGH.Clear();
+                        this.ResetSpecialCameraParent();
+                        this.FKKBIEBNFME = null;
+                        pOVar7 = this.EHHBDMFKIIJ;
+                        bVar3 = pOVar7 != null;
+                        if (bVar3)
+                        {
+                            this_04 = this.EHHBDMFKIIJ;
+                            this_03 = this_04.transform;
+                            this_03.parent = (null);
+                            this.BDJPHIEDMBN = null;
+                            this.HPGPOJDLBGG = null;
+                            this.EHHBDMFKIIJ = null;
+                        }
+                        return;
+                    }
+                    pSVar13 = this.AOHAPNMEEDF;
+                    lVar14 = uVar5;
+                    if ((pSVar13.Length) <= (uVar5))
+                    {
+                        break;
+                    }
+                    uVar5 = (uVar5) + (1);
+                    pSVar13[lVar14] = null;
+                }
+            }
+            pTVar12 = this.GJNHPNODNAN;
+            lVar14 = uVar5;
+            if ((pTVar12.Length) <= (uVar5))
+            {
+                break;
+            }
+            uVar5 = (uVar5) + (1);
+            pTVar12[lVar14] = null;
+        }
+    }
+
+    public void ResetSpecialCameraParent()
+    {
+        throw new NotImplementedException();
+    }
+
+    public BattlePartyManager()
+    {
+        Transform[] pTVar1;
+        SkinnedMeshRenderer[] pSVar2;
+        GameObject[] pGVar3;
+        Color[] pCVar4;
+        Dictionary<sbyte, int> this_00;
+        Color CStack_90;
+        Color CStack_80;
+        Color CStack_70;
+        Color CStack_60;
+        Color CStack_50;
+
+        pTVar1 = new Transform[25];
+        this.GJNHPNODNAN = pTVar1;
+        pSVar2 = new SkinnedMeshRenderer[25];
+        this.AOHAPNMEEDF = pSVar2;
+        pGVar3 = new GameObject[25];
+        this.AJCLNMOAAIC = pGVar3;
+        pCVar4 = new Color[5];
+        CStack_50 = new Color(0.0f, 1.0f, 1.0f);
+        pCVar4[0].r = CStack_50.r;
+        pCVar4[0].g = CStack_50.g;
+        pCVar4[0].b = CStack_50.b;
+        pCVar4[0].a = CStack_50.a;
+        CStack_60 = new Color(0.9f, 0.0f, 1.0f);
+        pCVar4[1].r = CStack_60.r;
+        pCVar4[1].g = CStack_60.g;
+        pCVar4[1].b = CStack_60.b;
+        pCVar4[1].a = CStack_60.a;
+        CStack_70 = new Color(1.0f, 0.0f, 0.0f);
+        pCVar4[2].r = CStack_70.r;
+        pCVar4[2].g = CStack_70.g;
+        pCVar4[2].b = CStack_70.b;
+        pCVar4[2].a = CStack_70.a;
+        CStack_80 = new Color(1.0f, 1.0f, 0.0f);
+        pCVar4[3].r = CStack_80.r;
+        pCVar4[3].g = CStack_80.g;
+        pCVar4[3].b = CStack_80.b;
+        pCVar4[3].a = CStack_80.a;
+        CStack_90 = new Color(0.0f, 1.0f, 0.0f);
+        pCVar4[4].r = CStack_90.r;
+        pCVar4[4].g = CStack_90.g;
+        pCVar4[4].b = CStack_90.b;
+        pCVar4[4].a = CStack_90.a;
+        this.EFHCHNDHINL = pCVar4;
+        this_00 = new();
+        this.BGFIHJKKGGH = this_00;
+        return;
+    }
+
+}

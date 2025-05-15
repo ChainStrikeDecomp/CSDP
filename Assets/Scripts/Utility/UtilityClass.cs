@@ -159,6 +159,82 @@ public static class UtilityClass
         return bVar1;
     }
 
+    public static bool GetMouseButtonDown()
+    {
+        int iVar1;
+        TouchPhase iVar2;
+        Touch TStack_a0;
+        Touch auStack_58;
+
+        iVar1 = Input.touchCount;
+        if ((0) < (iVar1))
+        {
+            TStack_a0 = Input.GetTouch(0);
+            auStack_58 = TStack_a0;
+            iVar2 = auStack_58.phase;
+            if ((iVar2) == TouchPhase.Began)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static bool GetMouseButton()
+    {
+        int iVar1;
+        TouchPhase iVar2;
+        Touch TStack_a0;
+        Touch auStack_58;
+
+        iVar1 = Input.touchCount;
+        if ((0) < (iVar1))
+        {
+            TStack_a0 = Input.GetTouch(0);
+            auStack_58 = TStack_a0;
+            iVar2 = auStack_58.phase;
+            if ((iVar2) == TouchPhase.Moved)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static Vector3 GetMousePosition()
+    {
+        int iVar1;
+        float fVar2;
+        Vector2 v;
+        Vector3 VVar5;
+        Touch TStack_c0;
+        Touch auStack_78;
+        float fVar3;
+        float fVar4;
+
+        iVar1 = Input.touchCount;
+        if ((iVar1) < (1))
+        {
+            VVar5 = Vector3.zero;
+            fVar4 = VVar5.z;
+            fVar3 = VVar5.y;
+            fVar2 = VVar5.x;
+        }
+        else
+        {
+            TStack_c0 = Input.GetTouch(0);
+            auStack_78 = TStack_c0;
+            v = auStack_78.position;
+            VVar5 = v;
+            fVar4 = VVar5.z;
+            fVar3 = VVar5.y;
+            fVar2 = VVar5.x;
+        }
+        VVar5.y = fVar3;
+        VVar5.x = fVar2;
+        VVar5.z = fVar4;
+        return VVar5;
+    }
 
     static UtilityClass()
     {

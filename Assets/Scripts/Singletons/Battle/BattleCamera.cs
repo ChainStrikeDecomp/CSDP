@@ -490,6 +490,12 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         }
     }
 
+    public void Release()
+    {
+        AGHJMKLDHPM.Clear();
+        Destroy(this.gameObject);
+    }
+
     public void OnLeftMouse(Vector3 AOBHAHKJLNJ)
     {
         int iVar2;
@@ -525,11 +531,56 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
                     fVar4 = (AOBHAHKJLNJ.y) - (this.KEIAEFOPMNP.y);
                     fVar5 = Time.realtimeSinceStartup;
                     fVar7 = this.GPPDCAOMAPI;
-                    UIUtilityClass.CheckFlickMotion((fVar5) - (fVar7), Mathf.Abs(fVar4), () => BattleCamera_c_DisplayClass119_0__OnLeftMouse_b__0(fVar4));
+                    UIUtilityClass.CheckFlickMotion((fVar5) - (fVar7), Mathf.Abs(fVar4), () =>
+                    {
+                        mCurFrameExcuteFlict = TransformView(fVar4 < 0.0f);
+                    });
                 }
             }
         }
         return;
+    }
+
+    public Transform GetTransform() => CGAPJBPGKGO;
+
+    public bool TransformView(bool PMBBIECNAAL)
+    {
+        bool uVar1;
+        string ppSVar2;
+        bool bVar3;
+        string pSVar5;
+        string IPJKHGDPJFJ;
+        int uStack_48;
+        float uStack_44;
+
+        bVar3 = this.IsTopView;
+        pSVar5 = "{0}_{1}_{2}";
+        bVar3 = (bVar3) != (PMBBIECNAAL);
+        if (bVar3)
+        {
+            ppSVar2 = "cameraviewtop";
+            if (!(PMBBIECNAAL))
+            {
+                ppSVar2 = "cameraviewnormal";
+            }
+            IPJKHGDPJFJ = ppSVar2;
+            uStack_44 = 100f;
+            uVar1 = PMBBIECNAAL;
+            if (!(PMBBIECNAAL))
+            {
+                uVar1 = bVar3;
+            }
+            bVar3 = uVar1;
+            uStack_48 = PMBBIECNAAL ? 1 : 0;
+            pSVar5 = UtilityClass.StrFormat(pSVar5, IPJKHGDPJFJ, uStack_44, uStack_48);
+            this.PlayAnimation(pSVar5);
+        }
+        return bVar3;
+    }
+
+    public void PlayAnimation(string MOIMOPLJOOJ)
+    {
+        throw new NotImplementedException();
     }
 
     public void OnLeftMouseDown(Vector3 AOBHAHKJLNJ)
@@ -957,10 +1008,7 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         Transform pTVar3;
         float fVar5;
         float fVar6;
-        undefined4 extraout_var;
-        undefined4 uVar8;
         float fVar9;
-        undefined4 uVar11;
         float fVar12;
         float uVar13;
         float fVar15;
@@ -993,13 +1041,11 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         this_00 = TimeController.Instance;
         fVar6 = this_00.GetCurrentGameSpeed();
         pTVar2 = this.FCDLMHNDHGO;
-        uVar11 = 0;
         fVar15 = 1.0f;
         if ((fVar6) != (0.0))
         {
             fVar15 = fVar6;
         }
-        uVar8 = extraout_var;
         pTVar3 = this.transform;
         VVar16 = pTVar3.localPosition;
         pTVar2.localPosition = (VVar16);

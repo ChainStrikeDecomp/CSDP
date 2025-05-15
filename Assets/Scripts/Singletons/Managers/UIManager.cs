@@ -422,6 +422,36 @@ public class UIManager : MonoSingletonT<UIManager>
         set => _JPDDJGCDDDN_k__BackingField = value;
     }
 
+    public void SetFovForMoreRatio(Camera ABNFLBGGMOM)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        float fVar4;
+        bVar1 = ABNFLBGGMOM != null;
+        if (bVar1)
+        {
+            iVar2 = Screen.height;
+            iVar3 = Screen.width;
+            if ((1.8) < ((iVar2) / (iVar3)))
+            {
+                bVar1 = ABNFLBGGMOM.orthographic;
+                iVar2 = Screen.height;
+                iVar3 = Screen.width;
+                if (!(bVar1))
+                {
+                    fVar4 = ABNFLBGGMOM.fieldOfView;
+                    ABNFLBGGMOM.fieldOfView = ((((iVar2) / (iVar3)) * (fVar4)) / (1.77f));
+                    return;
+                }
+                fVar4 = ABNFLBGGMOM.orthographicSize;
+                ABNFLBGGMOM.orthographicSize = ((((iVar2) / (iVar3)) * (fVar4)) / (1.77f));
+                return;
+            }
+        }
+        return;
+    }
+
     public void Init()
     {
         bool bVar1;

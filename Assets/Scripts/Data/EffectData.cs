@@ -849,7 +849,6 @@ public class EffectData : MonoBehaviour
                 bVar1 = pTVar5 == null;
                 if (bVar1)
                 {
-                    pSVar7 = "root";
                     pTVar5 = this.HFPOFOKKJBH.Find("root");
                 }
                 VVar28_1 = Vector3.zero;
