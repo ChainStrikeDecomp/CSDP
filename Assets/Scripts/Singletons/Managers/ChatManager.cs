@@ -1,0 +1,174 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Runtime.CompilerServices;
+using System;
+using UnityEngine;
+using System.Collections;
+using System.Linq;
+
+public class ChatManager : MonoSingletonT<ChatManager>
+{
+    public const int PINGFAILED_RECONNECT_LIMIT = 3;
+    public const int PINGSUCCESS_INITIALIZE_COUNT = 6;
+    public const int CHAT_ACQUIRE_CHAR_GRADE = 5;
+    public const int CHAT_EVOLUTION_CHAR_GRADE = 5;
+    public const int CHAT_MAKE_ITEM_LEGEND = 4;
+    public const int CHAT_ENCHANT_ITEM_GRADE = 15;
+    public const int GET_USERINFO_COUNT_MAX = 100;
+    public const int CHAT_OBJECT_MAX = 50;
+    private int MGHNOINFHGE;
+    private long JOGMCOHGNON;
+    private int KCODIHEFHPB;
+    private int BBPFGHKIIJK;
+    private int KFKPBDBNEDG;
+    private int AMGHMBMKLIA;
+    private long BPBMBIBLEDL;
+    private TCPDefine.ChatServerInfoStr NPKIENNJJDE;
+    private float KNNPMEMLDMF;
+    private BinaryReader GIKMGBFMIIM;
+    private TCPChatClient CJDKBBEHMPP;
+    private List<HistoryStr> DPILPBMGPOH;
+    private NetworkReachability NBHJNBMGHPM;
+    private Dictionary<long, int> JHFGBCJIJLL;
+    private Action<List<TCPDefine.UserChatInfo>> IMKKGHMOJCE;
+    private float JCLLMKIDJEM;
+    private IEnumerator DCLAGNHPHIF;
+    private IEnumerator LOACONEHGNL;
+    public TCPDefine.CHAT_TYPE mChatTabType;
+    private Action NCKKHMBCJEL;
+    private float BFJOOHINOCO;
+    private List<TCPDefine.UserChatInfo> IDJCGAOCLPF;
+    private bool CKBHIJHKPOO;
+    private List<long> MPBPFHKHCHO;
+    private List<long> FGGGFONMJLO;
+    private List<GameObject> BFLMAANJMBN;
+    private WaitForSeconds KCOEGDNPFJE;
+    private WWW LKJPCJAMNKC;
+    private Dictionary<long, List<MessageInfo>> GPEJMJEMAJF;
+    private Dictionary<long, WhisperTimeStamp> AJPMPBHBDLC;
+    private Dictionary<long, bool> EKGPKBJOIPC;
+    private List<GuildMessageInfo> GNKDBDPNBGH;
+    private IEnumerator EJIAAAMNIEO;
+    private Queue<ICommonChatWebPacket> ELFMMBCFMGH;
+    private Action MLGGBJFANOP;
+    private float IAPGLLJEPLF;
+    private string KEPBIBAPLMB;
+    private float LABBEOJFELA;
+    private bool _KKAMMBONPBI_k__BackingField;
+    private WaitForSecondsRealtime OGHGGILHAJN;
+
+    public void CloseMainUI()
+    {
+        bool bVar2;
+        UIManager this_00;
+        UI_Community_Chat this_01;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Community_Chat) as UI_Community_Chat;
+        bVar2 = this_01 != null;
+        if (!(bVar2))
+        {
+            return;
+        }
+        this_01.Stop_AllCoroutines();
+        this_01.Close();
+        return;
+    }
+
+    public void Awake()
+    {
+        GameObject target;
+        WaitForSecondsRealtime this_00;
+        target = this.gameObject;
+        DontDestroyOnLoad(target);
+        this_00 = new(300.0f);
+        this.OGHGGILHAJN = this_00;
+        this.StartCoroutine("GMSNoticeCheckCoroutine");
+        return;
+    }
+
+    public new void OnDestroy()
+    {
+        bool bVar1;
+        BinaryReader pBVar2;
+        TCPChatClient x;
+
+        this._KKAMMBONPBI_k__BackingField = false;
+        x = this.CJDKBBEHMPP;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.CJDKBBEHMPP.DisConnect();
+            this.CJDKBBEHMPP = null;
+        }
+        pBVar2 = this.GIKMGBFMIIM;
+        if ((pBVar2) != (null))
+        {
+            pBVar2.Close();
+            this.GIKMGBFMIIM = null;
+        }
+        if ((this.DCLAGNHPHIF) != (null))
+        {
+            this.StopCoroutine(this.DCLAGNHPHIF);
+            this.DCLAGNHPHIF = null;
+        }
+        if ((this.EJIAAAMNIEO) != (null))
+        {
+            this.ELFMMBCFMGH.Clear();
+            this.StopCoroutine(this.EJIAAAMNIEO);
+            this.EJIAAAMNIEO = null;
+        }
+        return;
+    }
+
+    public void Update()
+    {
+        UIManager this_00;
+        CommonMessageBox this_01;
+        TableManager this_02;
+        string NIALLLEJJJA;
+        float fVar1;
+
+        if ((this.IMKKGHMOJCE) != (null))
+        {
+            fVar1 = Time.realtimeSinceStartup;
+            if ((10.0) < ((fVar1) - (this.JCLLMKIDJEM)))
+            {
+                this_00 = UIManager.Instance;
+                this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Indicator);
+                this_01 = CommonMessageBox.Instance;
+                this_02 = TableManager.Instance;
+                NIALLLEJJJA = this_02.GetDescription("common_msg0019");
+                this_01.ShowOk(NIALLLEJJJA, "", "", null);
+                this.IMKKGHMOJCE = null;
+            }
+        }
+        return;
+    }
+
+    internal void OpenMainUI()
+    {
+        throw new NotImplementedException();
+    }
+
+    public ChatManager()
+    {
+        List<HistoryStr> this_00;
+        Dictionary<long, int> this_01;
+        List<UserChatInfo> this_02;
+        List<long> pLVar1;
+
+        this_00 = new();
+        this.DPILPBMGPOH = this_00;
+        this_01 = new();
+        this.JHFGBCJIJLL = this_01;
+        this.mChatTabType = TCPDefine.CHAT_TYPE.NORMAL;
+        this_02 = new();
+        this.IDJCGAOCLPF = this_02;
+        pLVar1 = new();
+        this.MPBPFHKHCHO = pLVar1;
+        pLVar1 = new();
+        this.FGGGFONMJLO = pLVar1;
+        return;
+    }
+}

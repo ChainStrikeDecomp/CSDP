@@ -1,11 +1,9 @@
-using Newtonsoft.Json.Linq;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using static GameDefine;
 
 public class UPResourceManager : MonoSingletonT<UPResourceManager>
 {
@@ -110,6 +108,7 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         }
         return bVar1;
     }
+
 
     public void AddRebuildFont(UILabel CAEALONCJBN)
     {
@@ -427,13 +426,17 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         GameObject pDVar8;
         List<GameObject> pLVar12;
 
-        T pOVar4 = Instantiate(BGPFPBHEKJL);
+        T pOVar4 = null;
 
         if ((MCEKLEHKBAF) < (1))
         {
-            pGVar6 = pOVar4 as GameObject;
-            pTVar7 = pGVar6.transform;
-            pTVar7.parent = this.EOKFAOPJIBH;
+            pOVar4 = Instantiate(BGPFPBHEKJL);
+            if (isChild(pOVar4))
+            {
+                pGVar6 = pOVar4 as GameObject;
+                pTVar7 = pGVar6.transform;
+                pTVar7.parent = this.EOKFAOPJIBH;
+            }
         }
         else
         {
@@ -445,6 +448,7 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
             bVar1 = this.FCNLIDICKOI.ContainsKey(HCHAAJELBLG);
             if (!(bVar1))
             {
+                pOVar4 = Instantiate(BGPFPBHEKJL);
                 pGVar6 = pOVar4 as GameObject;
                 pTVar7 = pGVar6.transform;
                 pTVar7.parent = this.EOKFAOPJIBH;
@@ -461,6 +465,7 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
             iVar2 = pUVar3.mListGameObject.Count;
             if ((iVar2) < (MCEKLEHKBAF))
             {
+                pOVar4 = Instantiate(BGPFPBHEKJL);
                 pGVar6 = pOVar4 as GameObject;
                 pTVar7 = pGVar6.transform;
                 pTVar7.parent = this.EOKFAOPJIBH;
@@ -481,9 +486,52 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
             pUVar3.mPrefabIndex = iVar2;
             pDVar8 = pUVar3.mListGameObject[iVar2];
         }
-        pGVar6 = pOVar4 as GameObject;
-        UtilityClass.ResetShader(pGVar6);
+        UtilityClass.ResetShader(pOVar4 as GameObject);
         return pOVar4;
+    }
+
+    public bool isChild<T>(T BGPFPBHEKJL)
+    {
+        int iVar1;
+        ScriptableObject lVar2;
+        GameObject uVar3;
+        bool uVar4;
+        GameObject pGVar4;
+
+        if ((BGPFPBHEKJL) == (null))
+        {
+            LogClass.DebugLogError("obj is null", null);
+        }
+        else
+        {
+            lVar2 = BGPFPBHEKJL as ScriptableObject;
+            if (lVar2 == null)
+            {
+                uVar3 = BGPFPBHEKJL as GameObject;
+                if ((uVar3) == null)
+                {
+                    return false;
+                }
+                pGVar4 = BGPFPBHEKJL as GameObject;
+                iVar1 = pGVar4.layer;
+                if ((iVar1) != (5))
+                {
+                    pGVar4 = BGPFPBHEKJL as GameObject;
+                    iVar1 = pGVar4.layer;
+                    uVar4 = (iVar1) != (14);
+                    return uVar4;
+                }
+            }
+        }
+        uVar4 = false;
+        return uVar4;
+    }
+
+
+    public T LoadResourceLimit<T>(string HCHAAJELBLG, UnityEngine.Object MOAJPKNKHGK = null, int MCEKLEHKBAF = 5, string JJJKABBKKNJ = null)
+        where T : UnityEngine.Object
+    {
+        return LoadResource<T>(HCHAAJELBLG, MOAJPKNKHGK, MCEKLEHKBAF, JJJKABBKKNJ, UPSoundManager.Type.None);
     }
 
     public int GetMemoryLifeTimeMax()
@@ -764,6 +812,142 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         GC.Collect();
         Resources.UnloadUnusedAssets();
         return;
+    }
+
+    public T LoadComponentLimit<T>(string HCHAAJELBLG, int MCEKLEHKBAF = 5, string JJJKABBKKNJ = null)
+        where T : Component
+    {
+        return LoadComponent<T>(HCHAAJELBLG, MCEKLEHKBAF, JJJKABBKKNJ);
+    }
+
+    public T LoadComponent<T>(string HCHAAJELBLG, int MCEKLEHKBAF = -1, string JJJKABBKKNJ = null)
+        where T : Component
+    {
+        return LoadComponent<T>(HCHAAJELBLG, null, MCEKLEHKBAF, JJJKABBKKNJ);
+    }
+
+    public T LoadComponent<T>(string HCHAAJELBLG, UnityEngine.Object MOAJPKNKHGK, int MCEKLEHKBAF = -1, string JJJKABBKKNJ = null)
+        where T : Component
+    {
+        bool bVar1;
+        GameObject x;
+        T pOVar2;
+
+        x = this.LoadResource<GameObject>(HCHAAJELBLG, MOAJPKNKHGK, MCEKLEHKBAF, JJJKABBKKNJ, UPSoundManager.Type.None);
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            return null;
+        }
+        pOVar2 = x.GetComponent<T>();
+        return pOVar2;
+    }
+
+    public T LoadResourceSound<T>(string HCHAAJELBLG, UPSoundManager.Type OODOEANJMEG)
+        where T : UnityEngine.Object
+    {
+        return LoadResource<T>(HCHAAJELBLG, null, 0, null, OODOEANJMEG);
+    }
+
+    public void PreLoadBattlePawnResource_SaveData()
+    {
+        EDevicePerformanceType GVar1;
+        int iVar2;
+        int LGHLBLDKGKP;
+        List<int> pLVar3;
+        UserInfo this_00;
+
+        GVar1 = DeviceInfo.GetDeviceMemoryType();
+        if ((GameDefine.EDevicePerformanceType.Low) < (GVar1))
+        {
+            pLVar3 = this.IKGNCODFAMO;
+            if ((pLVar3) == (null))
+            {
+                this_00 = UserInfo.Instance;
+                pLVar3 = this_00.LoadPreLoadChar();
+                this.IKGNCODFAMO = pLVar3;
+            }
+            iVar2 = pLVar3.Count;
+            if ((iVar2) != (0))
+            {
+                pLVar3 = this.IKGNCODFAMO;
+                iVar2 = pLVar3.Count;
+                LGHLBLDKGKP = pLVar3[(iVar2) + (-(1))];
+                if ((0) < (LGHLBLDKGKP))
+                {
+                    PreLoadBattlePawnResource(LGHLBLDKGKP);
+                }
+                pLVar3 = this.IKGNCODFAMO;
+                if ((pLVar3) != (null))
+                {
+                    iVar2 = pLVar3.Count;
+                    pLVar3.RemoveAt((iVar2) + (-(1)));
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    private void PreLoadBattlePawnResource(int LGHLBLDKGKP)
+    {
+        bool bVar1;
+        int BNIBFABJFMI;
+        UPSceneManager pAVar2;
+        UPSceneManager pAVar3;
+        TableManager pTVar2;
+        string BGJPPJGAGKJ;
+        LoadingTimeProfiler pLVar6;
+        UPResourceManager this_03;
+        GameObject pOVar7;
+        BattlePawn this_04;
+        Stage this_02;
+        CharRscTableStr GStack_2d0;
+        CharacterTableStr GStack_248;
+        CharRscTableStr auStack_190;
+        CharacterTableStr auStack_108;
+
+        auStack_108 = new();
+        auStack_190 = new();
+        if ((0) < (LGHLBLDKGKP))
+        {
+            pAVar2 = UPSceneManager.Instance;
+            if ((pAVar2._HHHPCDLDNOP_k__BackingField) != UPSceneManager.SceneType.Battle)
+            {
+                pAVar3 = UPSceneManager.Instance;
+                if ((pAVar3._HHHPCDLDNOP_k__BackingField) != UPSceneManager.SceneType.BattleLoading)
+                {
+                    pTVar2 = TableManager.Instance;
+                    GStack_248 = pTVar2.GetCharacterTable(LGHLBLDKGKP);
+                    auStack_108 = GStack_248;
+                    BNIBFABJFMI = GStack_248.mResourceTableID;
+                    pTVar2 = TableManager.Instance;
+                    GStack_2d0 = pTVar2.GetCharResourceTable(BNIBFABJFMI);
+                    auStack_190 = GStack_2d0;
+                    BGJPPJGAGKJ = UtilityClass.StrFormat("PreLoadBattlePawnResource: {0}", auStack_108.mCharNameStr);
+                    pLVar6 = LoadingTimeProfiler.Instance;
+                    pLVar6.ProfilingLoad(BGJPPJGAGKJ);
+                    this_03 = UPResourceManager.Instance;
+                    pOVar7 = this_03.LoadResource<GameObject>(auStack_190.mPrefabNameStr, null, -(1), null, UPSoundManager.Type.None);
+                    bVar1 = pOVar7 == null;
+                    if (!(bVar1))
+                    {
+                        this_04 = pOVar7.AddComponent<BattlePawn>();
+                        bVar1 = this_04 == null;
+                        if (!(bVar1))
+                        {
+                            this_04.PreLoadResource(LGHLBLDKGKP);
+                            Destroy(pOVar7);
+                            this_02 = Stage.Instance;
+                            pOVar7 = this_02.gameObject;
+                            Destroy(pOVar7);
+                        }
+                    }
+                    pLVar6 = LoadingTimeProfiler.Instance;
+                    pLVar6.ProfilingLoad(BGJPPJGAGKJ);
+                }
+            }
+        }
     }
 
     private new void OnDestroy()

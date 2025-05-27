@@ -16,6 +16,8 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
     private int _JOPDAGONPBP_k__BackingField;
     private int _PLLHELAKEAM_k__BackingField;
 
+    public static int SystemDelayValue { get => _DMJJDNOFCDN_k__BackingField; set => _DMJJDNOFCDN_k__BackingField = value; }
+
     public bool IsRunning
     {
         get => IsReady && AAJDGFMBEOC.IsActive;
@@ -24,6 +26,18 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
     public bool IsReady
     {
         get => AAJDGFMBEOC != null;
+    }
+
+    public void SetBlock(bool ADKDOLJJAHD)
+    {
+        bool bVar1;
+        bVar1 = this.IsReady;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this.AAJDGFMBEOC.SetBlock(ADKDOLJJAHD);
+        return;
     }
 
     private void Update()
@@ -212,6 +226,16 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         pUVar9.Run(pCVar4);
         pSStack_80.Dispose();
         return;
+    }
+
+    private void SettingPresetBatchDataForStage112()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SettingPresetBatchDataForStage111()
+    {
+        throw new NotImplementedException();
     }
 
     private new void OnDestroy()

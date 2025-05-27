@@ -913,5 +913,82 @@ public class TableManager : MonoSingletonT<TableManager>
         return GVar3;
     }
 
+    public GameDefine.SoundStr GetSoundTable(string HCPBCOOIEFM)
+    {
+        bool bVar1;
+        bVar1 = this.JOCPLLLPCBI.ContainsKey(HCPBCOOIEFM);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.JOCPLLLPCBI[HCPBCOOIEFM];
+    }
+
+    public GameDefine.DescriptionImageTableStr GetDescriptionImageStr(string DACPJPKFMAG)
+    {
+        bool bVar1;
+        GameDefine.DescriptionImageTableStr GVar2;
+
+        bVar1 = this.BBBHOIMIKIO.ContainsKey(DACPJPKFMAG);
+        if (bVar1)
+        {
+            GVar2 = this.BBBHOIMIKIO[DACPJPKFMAG];
+        }
+        else
+        {
+            GVar2 = new();
+        }
+        return GVar2;
+    }
+
+    public GameDefine.CharacterTableStr GetCharacterTable(int KLNBJIGCNCJ)
+    {
+        bool bVar1;
+        object arg1;
+        string message;
+        int local_34;
+        bVar1 = this.mCharacterTableDictionary.ContainsKey(KLNBJIGCNCJ);
+        if (!(bVar1))
+        {
+            local_34 = KLNBJIGCNCJ;
+            arg1 = local_34.ToString();
+            message = string.Concat("Not Exist Character (ID:", arg1, ") in CharacterTable");
+            LogClass.DebugLogError(message, null);
+            return new();
+        }
+        return this.mCharacterTableDictionary[KLNBJIGCNCJ];
+    }
+
+    public GameDefine.CharRscTableStr GetCharResourceTable(int BNIBFABJFMI)
+    {
+        bool bVar1;
+        object arg1;
+        string message;
+        int local_34;
+        bVar1 = this.mCharacterResourceTableDictionary.ContainsKey(BNIBFABJFMI);
+        if (!(bVar1))
+        {
+            local_34 = BNIBFABJFMI;
+            arg1 = local_34.ToString();
+            message = string.Concat("Not Exist CHAR_RSC (ID:", arg1, ") in CHAR_RSC Table");
+            LogClass.DebugLogError(message, null);
+            return new();
+        }
+        return this.mCharacterResourceTableDictionary[BNIBFABJFMI];
+    }
+
+    public GameDefine.MapTableStr GetMapTableByRound(int LILCPCEJMAP)
+    {
+        int key;
+        GameInfo this_00;
+        GameDefine.RoundTableStr GStack_160;
+        StageStr GStack_138;
+
+        this_00 = GameInfo.Instance;
+        GStack_138 = this_00.CurrentStage;
+        key = GStack_138.mRoundTableIDList[LILCPCEJMAP];
+        GStack_160 = this.COIPCJNHPKE[key];
+        return this.LDCOGEFIAMP[GStack_160.mMapTableID];
+    }
 
 }

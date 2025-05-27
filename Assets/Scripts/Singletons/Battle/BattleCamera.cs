@@ -789,7 +789,7 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar7;
         TweenFOV pTVar8;
         AnimationCurve pAVar9;
-        UI_Summon_Select_CharacterDirection_Slot_SkillIcon pUVar10;
+        Camera pUVar10;
         int index;
         float pfVar12;
         float fVar13;

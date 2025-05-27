@@ -70,6 +70,11 @@ namespace Patch
             }
             return;
         }
+
+        public string GetCDNPath()
+        {
+            return string.Format("{0}/{1}/{2}", Patch.Path.CDN_VERSION_INDEX_PATH, mVersion, mName);
+        }
     }
 }
 

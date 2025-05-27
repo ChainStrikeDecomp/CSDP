@@ -13,7 +13,7 @@ public class UserInfo : SingletonT<UserInfo>
     private Dictionary<int, GameDefine.BattlePawnStatStr> LBDGDKCBKPH;
     private Dictionary<int, int> PBGIILNFMJF;
     private Dictionary<int, GameDefine.ItemObj> EKHHMPLDNCC;
-    private GameDefine.UserInfoObj ALLJPPADCJC;
+    public GameDefine.UserInfoObj ALLJPPADCJC;
     private GameDefine.UserInfoObj BBAJDKOKOEO;
     private GameDefine.RealTimePvpBattleInfo AEKCMBMGJEF;
     private int KOCDBMKMPLI;
@@ -72,7 +72,7 @@ public class UserInfo : SingletonT<UserInfo>
     private float _PHDMBFKJNNI_k__BackingField;
     private float _FHOCKGCPBMO_k__BackingField;
     private bool _EIDEIJACPPD_k__BackingField;
-    private string _INJAOHBDPNM_k__BackingField;
+    public string _INJAOHBDPNM_k__BackingField;
 
     public float Drag_Check_Gap
     {
@@ -266,4 +266,21 @@ public class UserInfo : SingletonT<UserInfo>
         this.mEventGoodsType = 1;
         return;
     }
+
+    public List<int> LoadPreLoadChar()
+    {
+        bool bVar1;
+        PreLoadCharData this_00;
+        string value;
+
+        this_00.mPreLoadCharDatas = new();
+        value = LocalPlayerData.GetString(LocalPlayerData.Type.SLOT_BATCH_CHAR_PRELOADING);
+        bVar1 = string.IsNullOrEmpty(value);
+        if (!(bVar1))
+        {
+            this_00 = JsonUtility.FromJson<GameDefine.PreLoadCharData>(value);
+        }
+        return this_00.mPreLoadCharDatas;
+    }
+
 }

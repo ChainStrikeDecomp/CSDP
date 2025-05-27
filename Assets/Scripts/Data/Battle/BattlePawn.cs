@@ -262,6 +262,10 @@ public class BattlePawn : Pawn
         return null;
     }
 
+    internal void PreLoadResource(int LGHLBLDKGKP)
+    {
+        throw new NotImplementedException();
+    }
 
     public BattlePawn()
     {

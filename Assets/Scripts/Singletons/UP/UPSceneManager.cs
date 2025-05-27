@@ -1,3 +1,4 @@
+using Goto;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -295,7 +296,7 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
                 AHFAENKFOJE = pTVar3.GetDescription("common0003");
                 this_01.ShowOk(pSVar2, AACDGMKJPIM, AHFAENKFOJE, (PIMCCONDLBI) =>
                 {
-                    if ((PIMCCONDLBI) != (UI_MessageBox_Action__Enum_OKorNO))
+                    if ((PIMCCONDLBI) != (UI_MessageBox.Action.OKorNO))
                     {
                         return;
                     }
@@ -385,6 +386,24 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         LogClass.DebugLogWarning(ppSVar5, null);
         return;
     }
+
+    public void PreProcessor()
+    {
+        bool bVar1;
+        UPTutorialManager pUVar2;
+
+        UPSceneManager._GGMMLBIPFII_k__BackingField = true;
+        pUVar2 = UPTutorialManager.Instance;
+        bVar1 = pUVar2.IsRunning;
+        if (!(bVar1))
+        {
+            return;
+        }
+        pUVar2 = UPTutorialManager.Instance;
+        pUVar2.SetBlock(true);
+        return;
+    }
+
 
     private void UPSceneManager_c_DisplayClass56_0__ChangeScene_b__0(SceneType targetType, Action this_02)
     {
@@ -564,14 +583,12 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
 
     private IEnumerator LoadSceneAsync(string MIKHKKCGIMP, Action CLMJEMIFADL)
     {
-        byte bVar1;
         bool bVar2;
         int iVar3;
         Action this_00;
         LoadingTimeProfiler pLVar4;
         StringBuilder this_01;
-        PushManager pPVar5;
-        long plVar6;
+        UserInfo pPVar5;
         string pSVar8;
         AsyncOperation this_02;
         string pSVar9;
@@ -579,7 +596,6 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         UPSceneManager pUVar11;
         string NNBKFDJHBCI;
 
-        uStack_54 = 0;
         this_00 = null;
         pSVar9 = MIKHKKCGIMP;
         pUVar11 = this;
@@ -592,7 +608,7 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         if (bVar2)
         {
             pPVar5 = UserInfo.Instance;
-            bVar2 = string.IsNullOrEmpty(pPVar5[0x2d].monitor);
+            bVar2 = string.IsNullOrEmpty(pPVar5._INJAOHBDPNM_k__BackingField);
             if (bVar2)
             {
                 this_01.Append(MIKHKKCGIMP);

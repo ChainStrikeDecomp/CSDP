@@ -1,0 +1,109 @@
+using UnityEngine;
+
+public class TimeController : MonoSingletonT<TimeController>
+{
+    private const string HHNGKMEHNPH = "key_GameSpeed";
+    private const float JGIPFEECEIF = 10f;
+    private const float MLALIOMBCJB = 0.3f;
+    private float[] ODCEFGJAEJD;
+    private GameDefine.EGAME_SPEED GIFKKLOKOIJ;
+    private float ONCKOLBDBCM;
+    private float CLNLKKFFEAB;
+    private bool KHFAPLJOENG;
+    private bool CNJFHHJJKHC;
+    private float LEGINCDCEIL;
+    private bool OACGMMMCHIP;
+    private bool NBFHIAPAPKF;
+
+    public void Awake()
+    {
+        this.KHFAPLJOENG = false;
+        this.CNJFHHJJKHC = false;
+        this.LEGINCDCEIL = 0.0f;
+        this.OACGMMMCHIP = false;
+        this.NBFHIAPAPKF = false;
+        return;
+    }
+
+    public new void OnDestroy()
+    {
+        this.ONCKOLBDBCM = 1.0f;
+        this.ApplyGameSpeed();
+        return;
+    }
+
+    public TimeController()
+    {
+        float[] array;
+        array = new float[3] { 1.2f, 1.7f, 3f };
+        this.ODCEFGJAEJD = array;
+        this.ONCKOLBDBCM = 1.0f;
+        this.CLNLKKFFEAB = 1.0f;
+        return;
+    }
+
+    public void ApplyGameSpeed()
+    {
+        float fVar1;
+        Time.timeScale = this.ONCKOLBDBCM;
+        fVar1 = Time.timeScale;
+        Time.fixedDeltaTime = (fVar1) * (0.02f);
+        return;
+    }
+
+    public float GetCurrentGameSpeed()
+    {
+        GameDefine.ESTAGE_TYPE GVar1;
+        GameInfo this_00;
+        float[] pSVar3;
+        float fVar4;
+        float fVar5;
+
+        pSVar3 = this.ODCEFGJAEJD;
+        fVar5 = pSVar3[(int)this.GIFKKLOKOIJ];
+        this_00 = GameInfo.Instance;
+        GVar1 = this_00.GetStageType();
+        if (GVar1 == GameDefine.ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            pSVar3 = this.ODCEFGJAEJD;
+            fVar5 = pSVar3[1];
+        }
+        if ((this.OACGMMMCHIP) == (false))
+        {
+            fVar4 = (fVar5) * (0.3f);
+            if ((this.NBFHIAPAPKF) == (false))
+            {
+                fVar4 = fVar5;
+            }
+        }
+        else
+        {
+            fVar4 = 10.0f;
+        }
+        return (fVar4) * (this.CLNLKKFFEAB);
+    }
+
+    public void NotifyGameStop(bool FMJCFGCIJNH, float GCJMCGHGPNC)
+    {
+        float fVar1;
+
+        if (FMJCFGCIJNH)
+        {
+            this.ONCKOLBDBCM = GCJMCGHGPNC;
+            this.LEGINCDCEIL = GCJMCGHGPNC;
+        }
+        else
+        {
+            if ((this.KHFAPLJOENG) != (false))
+            {
+                this.CNJFHHJJKHC = FMJCFGCIJNH;
+                return;
+            }
+            fVar1 = this.GetCurrentGameSpeed();
+            this.ONCKOLBDBCM = fVar1;
+        }
+        this.ApplyGameSpeed();
+        this.CNJFHHJJKHC = FMJCFGCIJNH;
+        return;
+    }
+}

@@ -1,3 +1,4 @@
+using Goto;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections;
@@ -423,6 +424,13 @@ public class UIManager : MonoSingletonT<UIManager>
         set => _JPDDJGCDDDN_k__BackingField = value;
     }
 
+    public UIManager.eMAIN_UI GetCurrentMainUiType()
+    {
+        eMAIN_UI IVar1;
+        IVar1 = this.AMOOAOLDOJM.Peek();
+        return IVar1;
+    }
+
     public void BeginTutorial()
     {
         bool bVar1;
@@ -661,7 +669,7 @@ public class UIManager : MonoSingletonT<UIManager>
         CommonMessageBox pCVar6;
         BaseSubUI pOVar12;
         BaseSubUI this_01;
-        Type pTVar7;
+        System.Type pTVar7;
         Behaviour this_03;
         bool uVar10;
         UnityEngine.Object x;
@@ -826,7 +834,13 @@ public class UIManager : MonoSingletonT<UIManager>
                     pSVar15 = String.Empty;
                     LCNLOPPLHPI = "common0012";
                     KFMOFADCKDD = "common0011";
-                    pCVar6.ShowYesNo_1(pSVar5, pSVar15, pSVar15, KFMOFADCKDD, LCNLOPPLHPI, UIManager_c__Back_b__70_0);
+                    pCVar6.ShowYesNo_1(pSVar5, pSVar15, pSVar15, KFMOFADCKDD, LCNLOPPLHPI, (action) =>
+                    {
+                        if (action == UI_MessageBox.Action.Yes) 
+                        {
+                            if (!Application.isEditor) Application.Quit();
+                        }
+                    });
                     this._HICMGPIINFN_k__BackingField = false;
                     return;
                 }
@@ -952,14 +966,11 @@ public class UIManager : MonoSingletonT<UIManager>
 
     public void GoPrevMainUI()
     {
-        byte bVar1;
         bool bVar2;
         int iVar3;
         eMAIN_UI JJLNFJCBJMO;
-        object this_00;
         UPSceneManager this_01;
-        Action this_02;
-        UI_Shop this_03;
+        BaseMainUI this_03;
         RealTimePvPManager this_04;
         PvPManager this_05;
 
@@ -976,7 +987,7 @@ public class UIManager : MonoSingletonT<UIManager>
                     case eMAIN_UI.UI_Summon:
                     case eMAIN_UI.UI_Cronous:
                         this_01 = UPSceneManager.Instance;
-                        this_01.BeginFade(UIManager_c_DisplayClass49_0__GoPrevMainUI_b__0, 0.1, false, ELOADING_DESCRIPTION_TYPE.NONE);
+                        this_01.BeginFade(() => CreateMainUI(JJLNFJCBJMO), 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
                         return;
                     case eMAIN_UI.UI_Arena:
                         this_04 = RealTimePvPManager.Instance;
@@ -1115,7 +1126,7 @@ public class UIManager : MonoSingletonT<UIManager>
         GameObject x;
         Transform this_01;
         GameObject this_02;
-        Type componentType;
+        System.Type componentType;
         Transform value;
 
         pSVar2 = UtilityClass.StrFormat("UI/Prefab/{0}", NPFEHFHMOEK);
@@ -1138,10 +1149,10 @@ public class UIManager : MonoSingletonT<UIManager>
             this_01.localPosition = Vector3.zero;
             this_01.localScale = Vector3.one;
             this_02 = this_01.gameObject;
-            componentType = Type.GetType($"{NPFEHFHMOEK}, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null");
+            componentType = System.Type.GetType($"{NPFEHFHMOEK}, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null");
             if ((componentType) == (null))
             {
-                componentType = Type.GetType(NPFEHFHMOEK);
+                componentType = System.Type.GetType(NPFEHFHMOEK);
             }
             this_02.AddComponent(componentType);
             this.SetOtherFont(this_01);
@@ -1414,4 +1425,14 @@ public class UIManager : MonoSingletonT<UIManager>
         this.mFontName_thai_bold = "Garuda-Bold_A";
         return;
     }
+
+    public bool IsMoreThanDefaultRatio()
+    {
+        int iVar1;
+        int iVar2;
+        iVar1 = Screen.height;
+        iVar2 = Screen.width;
+        return (1.8) < ((iVar1) / (iVar2));
+    }
+
 }

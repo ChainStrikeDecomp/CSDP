@@ -79,7 +79,7 @@ public class BaseMainUI : MonoBehaviour
     public virtual void BeginTutorial() { }
     public virtual void EndTutorial() { }
 
-    private void Awake()
+    public void Awake()
     {
         InitResolution();
     }

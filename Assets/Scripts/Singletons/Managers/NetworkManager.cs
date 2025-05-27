@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static GameDefine;
 using static UPSceneManager;
 
 public class NetworkManager : MonoSingletonT<NetworkManager>
@@ -54,6 +55,55 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         STAGING = 3,
         SERVICE = 4,
         QA2 = 5
+    }
+
+    public GameDefine.EGAME_SERVER GameServerType 
+    { 
+        get
+        {
+            bool bVar1;
+            EGAME_SERVER GVar2;
+
+            bVar1 = IsValidGameServer;
+            if (!(bVar1))
+            {
+                GameServerType = GameDefine.EGAME_SERVER.NONE;
+            }
+            GVar2 = (EGAME_SERVER) LocalPlayerData.GetInt(LocalPlayerData.Type.GAME_SERVER);
+            return GVar2;
+        }
+
+        set
+        {
+            LocalPlayerData.SetData_3(LocalPlayerData.Type.GAME_SERVER, (int)value);
+        }
+    }
+
+    public bool IsValidGameServer
+    {
+        get
+        {
+            bool bVar1;
+            ServerType NVar2;
+            NVar2 = EditorGameOption.ServerType;
+            if (NVar2 == NetworkManager.ServerType.SERVICE || NVar2 == NetworkManager.ServerType.STAGING || NVar2 == NetworkManager.ServerType.QA)
+            {
+                bVar1 = true;
+            }
+            else
+            {
+                NVar2 = EditorGameOption.ServerType;
+                bVar1 = (NVar2) == (NetworkManager.ServerType.QA2);
+            }
+            return bVar1;
+        }
+    }
+
+    public string CurrentServerURL { get => this._JCLBMIOMBGI_k__BackingField; }
+
+    public Crypto GetDefaultCrypto()
+    {
+        return this.IGLFLMBDIBK;
     }
 
     public void Release()
@@ -127,7 +177,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
             return;
         }
         this_02 = TimeController.Instance;
-        this_02.NotifyGameStop(true, 0.0);
+        this_02.NotifyGameStop(true, 0.0f);
         return;
     }
 

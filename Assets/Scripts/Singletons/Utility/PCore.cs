@@ -150,6 +150,11 @@ public class PCore : MonoSingletonT<PCore>
         return;
     }
 
+    private void PCore__CheckPatch_b__21_0(Dictionary<string, object> dictionary)
+    {
+        throw new NotImplementedException();
+    }
+
     public void PrepareGameDataToUseAssetBundleFiles()
     {
         bool bVar1;
@@ -638,5 +643,8 @@ public class PCore : MonoSingletonT<PCore>
         return;
     }
 
-
+    public bool IsDownloaderError()
+    {
+        return this.KJLLHFMBOAF;
+    }
 }

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
+using UnityEngine;
 using static GameDefine;
 using static LogClass;
 
@@ -53,7 +54,7 @@ public class GameInfo : SingletonT<GameInfo>
     public int mTempDungeonWeek_Week;
     private bool _CPNNIIHEEDC_k__BackingField;
     private int _HMCLHDJAPNL_k__BackingField;
-    private ToMove.ActionPack _HPMOHFIFFGE_k__BackingField;
+    private Goto.ToMove.ActionPack _HPMOHFIFFGE_k__BackingField;
     private bool _GJEJIJGEPEO_k__BackingField;
     private bool _PLDABEGHEIK_k__BackingField;
     private bool _PMKIJEIJJKL_k__BackingField;
@@ -129,6 +130,41 @@ public class GameInfo : SingletonT<GameInfo>
         }
     }
 
+    public string NetworkConnectionState
+    {
+        get
+        {
+            NetworkReachability NVar1;
+            string ppSVar2;
+            NVar1 = Application.internetReachability;
+            if ((NVar1) == (NetworkReachability.ReachableViaCarrierDataNetwork))
+            {
+                ppSVar2 = "3G or LTE";
+            }
+            else
+            {
+                NVar1 = Application.internetReachability;
+                ppSVar2 = "wifi";
+                if ((NVar1) != (NetworkReachability.ReachableViaLocalAreaNetwork))
+                {
+                    ppSVar2 = "not reachable";
+                }
+            }
+            return ppSVar2;
+        }
+    }
+
+    public void RollbackScreenSleepTime()
+    {
+        if ((this.EEKMMINLDKK) != (false))
+        {
+            Screen.sleepTimeout = 1;
+            return;
+        }
+        Screen.sleepTimeout = -(1);
+        return;
+    }
+
     public bool IsVibration
     {
         get => LMACBPPCGLG;
@@ -137,6 +173,11 @@ public class GameInfo : SingletonT<GameInfo>
             LMACBPPCGLG = value;
             LocalPlayerData.SetData_2(LocalPlayerData.Type.VIBRATE, value ? "1" : "0");
         }
+    }
+
+    public string CDN_BASE_URL
+    {
+        get => _JEIHKBKMKAE_k__BackingField;
     }
 
     public GameDefine.StageStr CurrentStage

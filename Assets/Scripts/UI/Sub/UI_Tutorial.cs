@@ -490,6 +490,13 @@ public class UI_Tutorial : BaseSubUI
         return;
     }
 
+    public void Clear()
+    {
+        this.Finished();
+        this.Init();
+        return;
+    }
+
     public void SetBlock(bool ADKDOLJJAHD)
     {
         bool bVar2;

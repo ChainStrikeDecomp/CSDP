@@ -272,4 +272,95 @@ public class UIUtilityClass
         UIUtilityClass.WORLD_BOSS_ATTACK_COMMON_EQUIP = 0x271a;
         return;
     }
+
+    public static UISprite SetTextImageSprite(Transform OHJPMCMDAFE)
+    {
+        bool bVar1;
+        UISprite AFGHGGHIJIN;
+
+        bVar1 = OHJPMCMDAFE != null;
+        AFGHGGHIJIN = null;
+        if (bVar1)
+        {
+            AFGHGGHIJIN = OHJPMCMDAFE.GetComponent<UISprite>();
+            UIUtilityClass.SetTextImageSprite(AFGHGGHIJIN);
+        }
+        return AFGHGGHIJIN;
+    }
+
+    public static UISprite SetTextImageSprite(UISprite AFGHGGHIJIN)
+    {
+        bool bVar2;
+        UIAtlas pIVar3;
+        TableManager this_01;
+        string pSVar4;
+        UIAtlas this_00;
+        char[] separator;
+        string[] pSVar6;
+        UIAtlas LNENGBAHBKI;
+        string value;
+        GameDefine.DescriptionImageTableStr GVar7;
+        string method_00;
+
+        bVar2 = AFGHGGHIJIN != null;
+        if (!(bVar2))
+        {
+            return AFGHGGHIJIN;
+        }
+        pIVar3 = AFGHGGHIJIN.atlas;
+        if ((pIVar3) == (null))
+        {
+            return AFGHGGHIJIN;
+        }
+        this_01 = TableManager.Instance;
+        pSVar4 = AFGHGGHIJIN.spriteName;
+        GVar7 = this_01.GetDescriptionImageStr(pSVar4);
+        value = GVar7.mSpriteName;
+        pSVar4 = GVar7.mAtlasPath;
+        this_00 = AFGHGGHIJIN.atlas;
+        method_00 = null;
+        if ((this_00) != (null))
+        {
+            method_00 = this_00.name;
+        }
+        bVar2 = string.IsNullOrEmpty(pSVar4);
+        if (!(bVar2))
+        {
+            bVar2 = pSVar4.Equals(method_00);
+            if (!(bVar2))
+            {
+                separator = new char[1];
+                separator[0] = '/';
+                pSVar6 = pSVar4.Split(separator);
+                bVar2 = pSVar6[0].Equals(method_00);
+                if (!(bVar2))
+                {
+                    LNENGBAHBKI = UIUtilityClass.LoadAtlas(pSVar4);
+                    AFGHGGHIJIN.atlas = LNENGBAHBKI;
+                }
+            }
+        }
+        bVar2 = string.IsNullOrEmpty(value);
+        if (!(bVar2))
+        {
+            pSVar4 = AFGHGGHIJIN.spriteName;
+            bVar2 = value.Equals(pSVar4);
+            if (!(bVar2))
+            {
+                AFGHGGHIJIN.spriteName = value;
+                AFGHGGHIJIN.MakePixelPerfect();
+            }
+        }
+        return AFGHGGHIJIN;
+    }
+
+    public static UIAtlas LoadAtlas(string IKJABLBJKOG)
+    {
+        UPResourceManager this_00;
+        UIAtlas pUVar1;
+
+        this_00 = UPResourceManager.Instance;
+        pUVar1 = this_00.LoadComponentLimit<UIAtlas>(IKJABLBJKOG, 1, null);
+        return pUVar1;
+    }
 }

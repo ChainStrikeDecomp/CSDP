@@ -24,6 +24,24 @@ public static class UtilityClass
         return;
     }
 
+    public static void CalculateSize(GameObject BGPFPBHEKJL, out float FKHHKNCMDPK, out float FGGFCJMLKGM)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        UIRoot this_00;
+
+        this_00 = NGUITools.FindInParents<UIRoot>(BGPFPBHEKJL);
+        iVar1 = this_00.activeHeight;
+        iVar2 = Screen.height;
+        iVar3 = Screen.width;
+        FKHHKNCMDPK = ((iVar1) / (iVar2)) * (iVar3);
+        iVar3 = Screen.height;
+        FGGFCJMLKGM = ((iVar1) / (iVar2)) * (iVar3);
+        return;
+    }
+
+
     public static String GetLanguageByDeviceLanguage()
     {
         SystemLanguage SVar1;
