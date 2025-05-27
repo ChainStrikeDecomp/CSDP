@@ -34,6 +34,7 @@ namespace Tutorial
         public static int NextTutorialID { get => _CJBAGJNPJBO_k__BackingField; set => _CJBAGJNPJBO_k__BackingField = value; }
         public static bool IsOpenning { get => _EFNADKFDPBN_k__BackingField; set => _EFNADKFDPBN_k__BackingField = value; }
         public static bool IsStepSuccess { get => _BKMCLHGGIBM_k__BackingField; set => _BKMCLHGGIBM_k__BackingField = value; }
+        public static bool IsBattleStartTurn { get => _BKAPCNDHCLF_k__BackingField; set => _BKAPCNDHCLF_k__BackingField = value; }
 
         public static void Init()
         {

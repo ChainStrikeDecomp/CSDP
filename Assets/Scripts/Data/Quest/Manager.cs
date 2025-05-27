@@ -1,3 +1,5 @@
+using Quest.Enum;
+using Quest.Struct;
 using System.Collections.Generic;
 
 namespace Quest

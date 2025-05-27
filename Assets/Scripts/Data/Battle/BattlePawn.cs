@@ -271,4 +271,19 @@ public class BattlePawn : Pawn
     {
         this.BDLEMGECBOO = new();
     }
+
+    public BattlePawnResource GetResourceInfo()
+    {
+        BattlePawnResource pBVar2;
+        WeakReference pWVar3;
+
+        pWVar3 = this.GAJMFDHFLNB;
+        if ((pWVar3) != (null))
+        {
+            pBVar2 = pWVar3.Target as BattlePawnResource;
+            return pBVar2;
+        }
+        return null;
+    }
+
 }

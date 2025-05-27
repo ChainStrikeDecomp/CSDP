@@ -57,6 +57,51 @@ public class ChatManager : MonoSingletonT<ChatManager>
     private bool _KKAMMBONPBI_k__BackingField;
     private WaitForSecondsRealtime OGHGGILHAJN;
 
+    public struct HistoryStr
+    {
+        public TCPDefine.CHAT_TYPE type;
+        public TCPDefine.CHAT_ACQUIRE_TYPE acquireType;
+        public string nickname;
+        public string label1;
+        public string label2;
+        public string itemName;
+        public string charName;
+        public int objectGrade;
+        public bool isObjectAwaken;
+        public GameDefine.ELEGEND_CHAR_TYPE legendType;
+        public Action objectAction;
+        public long userID;
+        public long whisperID;
+        public GameDefine.CharacterObj charObj;
+        public GameDefine.EquipmentObj equipObj;
+        public long guildUID;
+        public GameDefine.GuildInfoObj guildInfoObj;
+        public int guildWarDay;
+        public long guildWarOpponentUserID;
+        public string guildWarOpponentUserNickname;
+    }
+
+    public struct MessageInfo
+    {
+        public long type;
+        public long timestamp;
+        public string chat_msg;
+    }
+
+    public struct GuildMessageInfo
+    {
+        public string chat_date;
+        public string chat_msg;
+    }
+
+    public struct WhisperTimeStamp
+    {
+        public long message_count;
+        public long read_timestamp;
+        public long last_timestamp;
+        public long del_timestamp;
+    }
+
     public void CloseMainUI()
     {
         bool bVar2;
