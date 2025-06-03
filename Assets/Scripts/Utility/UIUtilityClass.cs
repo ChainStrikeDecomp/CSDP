@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static EventDelegate;
+using static GameDefine;
 using static UIRect;
 
 public class UIUtilityClass
@@ -363,4 +366,224 @@ public class UIUtilityClass
         pUVar1 = this_00.LoadComponentLimit<UIAtlas>(IKJABLBJKOG, 1, null);
         return pUVar1;
     }
+
+    public static float CalcUserLevelPercent(float IMDELPKHBKF, float EGHCAGIMICJ, bool MIKHMANCDAB)
+    {
+        bool bVar1;
+        TableManager this_00;
+        float fVar2;
+
+        fVar2 = 0.0f;
+        if ((EGHCAGIMICJ) != (0.0))
+        {
+            fVar2 = (IMDELPKHBKF) / (EGHCAGIMICJ);
+        }
+        if (MIKHMANCDAB)
+        {
+            this_00 = TableManager.Instance;
+            bVar1 = this_00.IsBlockedFunctionControl("201_7_5");
+            if (!(bVar1))
+            {
+                if (fVar2 == 1.0f)
+                {
+                    fVar2 = 0.995f;
+                    if (IMDELPKHBKF == EGHCAGIMICJ)
+                    {
+                        fVar2 = 1.0f;
+                    }
+                }
+            }
+        }
+        return fVar2;
+    }
+
+    public static void SetHelpButton(Transform CJHIHJKMNKJ, int MONNNIMCBIJ)
+    {
+        bool bVar1;
+        UIButton x;
+        List<EventDelegate> GKMEFHBPPKM;
+
+        bVar1 = CJHIHJKMNKJ == null;
+        if (!(bVar1))
+        {
+            x = CJHIHJKMNKJ.GetComponent<UIButton>();
+            bVar1 = x == null;
+            if (!(bVar1))
+            {
+                GKMEFHBPPKM = x.onClick;
+                EventDelegate.Set(GKMEFHBPPKM, () =>
+                {
+                    UIManager this_00;
+                    UI_Settings_Help this_01;
+
+                    this_00 = UIManager.Instance;
+                    this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Settings_Help) as UI_Settings_Help;
+                    this_01.Init(MONNNIMCBIJ, false, null);
+                });
+                return;
+            }
+        }
+        return;
+    }
+
+    public static void SetPlayableRival(GameObject IHDCCOJMFME)
+    {
+        long lVar1;
+        bool bVar2;
+        int iVar3;
+        List<StageStr> this_01;
+        GameInfo pGVar4;
+        TableManager this_00;
+        DateTime t1;
+        DateTime t2;
+        int index;
+        int iVar6;
+        GameDefine.GameTableDataStr GVar7;
+        StageStr local_288;
+        DungeonStageObj GStack_190;
+        StageStr local_158;
+
+        this_01 = UIUtilityClass.GetRivalStages();
+        index = 0;
+        iVar6 = 0;
+        while (true)
+        {
+            iVar3 = this_01.Count;
+            if ((iVar3) <= (index))
+            {
+                UtilityClass.SetActiveSafe(IHDCCOJMFME, (0) < (iVar6));
+                return;
+            }
+            pGVar4 = GameInfo.Instance;
+            local_158 = this_01[index];
+            GStack_190 = pGVar4.GetStageInProgress(local_158.mID);
+            lVar1 = GStack_190.mEndTime;
+            this_00 = TableManager.Instance;
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            local_288 = this_01[index];
+            GVar7 = this_00.GetGameInfo(0x31128, local_288.mID);
+            t1 = ServerTimeInfo.TempTimestampToDateTime((lVar1) + (GVar7.mValue01));
+            t2 = ServerTimeInfo.TempGetServerTime();
+            bVar2 = t1 < t2;
+            if (bVar2)
+            {
+                pGVar4 = GameInfo.Instance;
+                local_158 = this_01[index];
+                bVar2 = pGVar4.IsClearedStage(local_158.mOpen_condition, true);
+                iVar6 = (iVar6) + (bVar2 ? 1 : 0);
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public static List<GameDefine.StageStr> GetRivalStages()
+    {
+        bool bVar7;
+        int iVar8;
+        TableManager pTVar9;
+        ChapterStr[] pGVar10;
+        List<StageStr> pLVar11;
+        List<StageStr> pLVar13;
+        GameInfo this_01;
+        int iVar16;
+        uint uVar17;
+        StageStr GStack_350;
+        StageStr auStack_254;
+
+        auStack_254 = new();
+        pTVar9 = TableManager.Instance;
+        pGVar10 = pTVar9.GetChapters(GameDefine.ChapterType.Rival);
+        pLVar11 = new();
+        uVar17 = 0;
+        while (true)
+        {
+            if ((pGVar10.Length) <= (uVar17))
+            {
+                break;
+            }
+            pTVar9 = TableManager.Instance;
+            pLVar13 = pTVar9.GetStageList(pGVar10[uVar17].mID);
+            pLVar11.AddRange(pLVar13);
+            uVar17 = (uVar17) + (1);
+        }
+        pLVar13 = new();
+        iVar16 = 0;
+        while (true)
+        {
+            iVar8 = pLVar11.Count;
+            if ((iVar8) <= (iVar16))
+            {
+                break;
+            }
+            auStack_254 = pLVar11[iVar16];
+            if (auStack_254.mStage_type == ESTAGE_TYPE.RIVAL)
+            {
+                GStack_350 = pLVar11[iVar16];
+                pLVar13.Add(GStack_350);
+            }
+            iVar16 = (iVar16) + (1);
+        }
+        pLVar13.Sort((x, y) =>
+        {
+            if (x.mID < y.mID) return -1;
+            return y.mID < x.mID ? 1 : 0;
+        });
+        pLVar11 = new();
+        iVar16 = 0;
+        while (true)
+        {
+            iVar8 = pLVar13.Count;
+            if ((iVar8) <= (iVar16))
+            {
+                break;
+            }
+            auStack_254 = pLVar13[iVar16];
+            if (auStack_254.mNext_stage == 0)
+            {
+                GStack_350 = pLVar13[iVar16];
+                pLVar11.Add(GStack_350);
+            }
+            iVar16 = (iVar16) + (1);
+        }
+        pLVar13 = new();
+        iVar16 = 0;
+        do
+        {
+            iVar8 = pLVar11.Count;
+            if ((iVar8) <= (iVar16))
+            {
+                return pLVar13;
+            }
+            auStack_254 = pLVar11[iVar16];
+            while (true)
+            {
+                this_01 = GameInfo.Instance;
+                bVar7 = this_01.IsClearedStage(auStack_254.mOpen_condition, true);
+                if (bVar7)
+                {
+                    GStack_350 = auStack_254;
+                    pLVar13.Add(auStack_254);
+                    iVar16 = (iVar16) + (1);
+                    break;
+                }
+                if (auStack_254.mPrev_stage == (0))
+                {
+                    pLVar13.Add(auStack_254);
+                    iVar16 = (iVar16) + (1);
+                    break;
+                }
+                pTVar9 = TableManager.Instance;
+                auStack_254 = pTVar9.GetStage_1(auStack_254.mPrev_stage);
+            }
+        } while (true);
+    }
+
+    public static string GetRemainTimeShortText(TimeSpan ILCBCFCLFLA)
+    {
+        throw new NotImplementedException();
+    }
+
 }

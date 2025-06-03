@@ -200,7 +200,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
     {
         List<HistoryStr> this_00;
         Dictionary<long, int> this_01;
-        List<UserChatInfo> this_02;
+        List<TCPDefine.UserChatInfo> this_02;
         List<long> pLVar1;
 
         this_00 = new();

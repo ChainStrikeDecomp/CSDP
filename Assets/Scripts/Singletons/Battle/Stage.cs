@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static GameDefine;
@@ -89,4 +90,19 @@ public class Stage : MonoSingletonT<Stage>
         this_01 = new();
         this.CHGIPELDMDA = this_01;
     }
+
+    public int GetCurrentStageLimitTurnCount()
+    {
+        TableManager this_00;
+        GameInfo this_01;
+        StageStr GStack_220;
+        StageStr local_128;
+
+        this_00 = TableManager.Instance;
+        this_01 = GameInfo.Instance;
+        local_128 = this_01.CurrentStage;
+        GStack_220 = this_00.GetStage_1(local_128.mID);
+        return GStack_220.mLimitTurnCount;
+    }
+
 }

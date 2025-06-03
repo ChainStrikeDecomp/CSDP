@@ -57,6 +57,18 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         QA2 = 5
     }
 
+    public static string SessionKey
+    {
+        get
+        {
+            string pSVar1;
+            ObscuredString value;
+            value = NetworkManager.ACGONNBJCEM;
+            pSVar1 = value;
+            return pSVar1;
+        }
+    }
+
     public GameDefine.EGAME_SERVER GameServerType 
     { 
         get

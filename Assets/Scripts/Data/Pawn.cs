@@ -103,6 +103,26 @@ public class Pawn : MonoBehaviour
         throw new NotImplementedException();
     }
 
+    public virtual bool IsCrossFade()
+    {
+        throw new NotImplementedException();
+    }
+
+    public virtual bool IsEndPlayAnimation(GameDefine.EPAWN_ANIMATION_TYPE DKCINHCHMBM)
+    {
+        throw new NotImplementedException();
+    }
+
+    public virtual void OnReceiveAnimEvent(string DOHKEPLHLIO)
+    {
+        throw new NotImplementedException();
+    }
+
+    public virtual void SetAnimationID()
+    {
+        throw new NotImplementedException();
+    }
+
     public void OnDestroy()
     {
         PawnResource pPVar1;

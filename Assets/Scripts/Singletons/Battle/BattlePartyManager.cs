@@ -71,7 +71,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         BattlePawn pDVar3;
         BattlePawn pBVar3;
         BattlePawnStatus pBVar4;
-        SearchData item;
+        BattlePawn item;
         KeyValuePair<int, BattlePawn> auVar6;
         KeyValuePair<int, BattlePawn> KVar5;
         KeyValuePair<int, BattlePawn> local_78;

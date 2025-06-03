@@ -74,6 +74,11 @@ public class UserInfo : SingletonT<UserInfo>
     private bool _EIDEIJACPPD_k__BackingField;
     public string _INJAOHBDPNM_k__BackingField;
 
+    public GameDefine.UserInfoObj UserInfoObj
+    {
+        get => this.ALLJPPADCJC;
+    }
+
     public float Drag_Check_Gap
     {
         get => _BMCHGMPFGOK_k__BackingField;
@@ -91,6 +96,11 @@ public class UserInfo : SingletonT<UserInfo>
         get => _FHOCKGCPBMO_k__BackingField;
         set => _FHOCKGCPBMO_k__BackingField = value;
     }
+
+    public GameDefine.UserGoodsObj Goods { get => _JDNDEJEMJON_k__BackingField; }
+    public string mBG_SkinPatternStr { get => _INJAOHBDPNM_k__BackingField; }
+    public GameDefine.NexusObj mNexusObj { get => _GEJLMHPBGFE_k__BackingField; }
+    public GameDefine.UserInfoObj VisitUserInfoObj { get => BBAJDKOKOEO; }
 
     public void Init()
     {
@@ -283,4 +293,91 @@ public class UserInfo : SingletonT<UserInfo>
         return this_00.mPreLoadCharDatas;
     }
 
+    internal int GetRepresentativeCharResourceTableID_ByCharUID(int IBLKAODCBPD)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsAbleToAttack()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsAbleToJoinUltimateEvolution()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsDoingVisit()
+    {
+        throw new NotImplementedException();
+    }
+
+    public List<GameDefine.GmsHotTimeEventObj> GetGmsHotTimeEvents(GameDefine.GmsHotTimeEventObj.eEVENT_TYPE ALHMLDMIHHA)
+    {
+        List<GmsHotTimeEventObj> pLVar1;
+
+        pLVar1 = this.IAHLOHJOPAJ;
+        pLVar1 = pLVar1.FindAll((CACHONLFJEH) => CACHONLFJEH.mEvent_type == ALHMLDMIHHA);
+        return pLVar1;
+    }
+
+    public List<GameDefine.UserBoosterObj> GetUserBooster(GameDefine.UserBoosterObj.eBOOST_TYPE OMFLOJFMKNO)
+    {
+        List<UserBoosterObj> pLVar1;
+
+        pLVar1 = this.mUserBoosterObjList;
+        pLVar1 = pLVar1.FindAll((CACHONLFJEH) => CACHONLFJEH.mBoosterType == OMFLOJFMKNO);
+        return pLVar1;
+    }
+
+    public bool CheckSummonOfferWallTime(SummonInfoStr KDKDABOMHEC)
+    {
+        int iVar1;
+        bool bVar2;
+        long iVar3;
+        DateTime t1;
+        DateTime t2;
+
+        if ((KDKDABOMHEC.mOfferwallHour) < (1))
+        {
+            bVar2 = false;
+        }
+        else
+        {
+            bVar2 = this.FNOOCEBAHHM.ContainsKey(KDKDABOMHEC.mId);
+            if (bVar2)
+            {
+                iVar3 = this.FNOOCEBAHHM[KDKDABOMHEC.mId];
+                iVar1 = KDKDABOMHEC.mOfferwallHour;
+                t1 = ServerTimeInfo.TempTimestampToDateTime((iVar3) + (iVar1));
+                t2 = ServerTimeInfo.TempGetServerTime();
+                bVar2 = t1 < t2;
+                return bVar2;
+            }
+            bVar2 = true;
+        }
+        return bVar2;
+    }
+
+    public TimeSpan GetRemainSummonOfferWallTime(SummonInfoStr KDKDABOMHEC)
+    {
+        int iVar1;
+        bool bVar2;
+        long iVar3;
+        TimeSpan TVar4;
+
+        if ((0) < (KDKDABOMHEC.mOfferwallHour))
+        {
+            bVar2 = this.FNOOCEBAHHM.ContainsKey(KDKDABOMHEC.mId);
+            if (bVar2)
+            {
+                iVar3 = this.FNOOCEBAHHM[KDKDABOMHEC.mId];
+                iVar1 = KDKDABOMHEC.mOfferwallHour;
+                TVar4 = ServerTimeInfo.TempGetRemainTimeSpan((iVar3) + (iVar1));
+                return TVar4;
+            }
+        }
+        return TimeSpan.Zero;
+    }
 }

@@ -79,4 +79,8 @@ public class EffectDataManager : SingletonT<EffectDataManager>
         }
     }
 
+    internal void DeleteMapData(MapData mapData)
+    {
+        throw new NotImplementedException();
+    }
 }

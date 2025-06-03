@@ -29,19 +29,7 @@ public class PCore : MonoSingletonT<PCore>
 
     public delegate void PatchEventReceiver(Patch.Enum.State BCNHBNINJPN, object KMMBCADGIMN = null, object EEODNPGKBDI = null, object ODICDFOPJHL = null, object DIEIMAPCLDP = null, object KEDHDPLMHFG = null, object KHAOBCDNMPF = null);
 
-    private event PatchEventReceiver BGOCKDHIHLA
-    {
-        add
-        {
-            this.mEvent += value;
-            return;
-        }
-        remove
-        {
-            this.mEvent -= value;
-            return;
-        }
-    }
+    private event PatchEventReceiver BGOCKDHIHLA;
 
     public void Awake()
     {

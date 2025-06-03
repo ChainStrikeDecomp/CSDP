@@ -4,6 +4,8 @@ using System.Text;
 using UnityEngine;
 using static GameDefine.LobbyIconOrder;
 using static GameDefine;
+using Newtonsoft.Json.Linq;
+using System.Linq;
 
 public class TableManager : MonoSingletonT<TableManager>
 {
@@ -989,6 +991,176 @@ public class TableManager : MonoSingletonT<TableManager>
         key = GStack_138.mRoundTableIDList[LILCPCEJMAP];
         GStack_160 = this.COIPCJNHPKE[key];
         return this.LDCOGEFIAMP[GStack_160.mMapTableID];
+    }
+
+    public GameDefine.RoundTableStr GetRoundTable(StageStr KGLIBNHAPHA, int LILCPCEJMAP)
+    {
+        bool bVar1;
+        int iVar2;
+        string pSVar3;
+        int local_34;
+
+        local_34 = LILCPCEJMAP;
+        if ((((KGLIBNHAPHA.mRoundTableIDList) != (null)) && ((-(1)) < (LILCPCEJMAP))) && KGLIBNHAPHA.mRoundTableIDList.Count > LILCPCEJMAP)
+        {
+            iVar2 = KGLIBNHAPHA.mRoundTableIDList[LILCPCEJMAP];
+            bVar1 = this.COIPCJNHPKE.ContainsKey(iVar2);
+            if (bVar1)
+            {
+                return this.COIPCJNHPKE[iVar2];
+            }
+        }
+        pSVar3 = local_34.ToString();
+        UtilityClass.DeviceTestLogger("Could not find round table! RoundIndex", pSVar3);
+        pSVar3 = local_34.ToString();
+        UtilityClass.DeviceTestLogger("Could not find round table! RoundID", pSVar3);
+        return new();
+    }
+
+    public GameDefine.MapTableStr GetMapTable(int OKONKKACMDM)
+    {
+        return this.LDCOGEFIAMP[OKONKKACMDM];
+    }
+
+    public StageStr GetStage_1(int DKFIDMMMPEN)
+    {
+        bool bVar1;
+        bVar1 = this.CBMFHOBBPGI.ContainsKey(DKFIDMMMPEN);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.CBMFHOBBPGI[DKFIDMMMPEN];
+    }
+
+    public GameDefine.UserExpStr GetUserLevel(int ABHFMFJJJKM)
+    {
+        bool bVar1;
+        bVar1 = this.LMCOJOGDICK.ContainsKey(ABHFMFJJJKM);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.LMCOJOGDICK[ABHFMFJJJKM];
+    }
+
+    public ChapterStr GetChapter(ChapterType OMFLOJFMKNO, ChapterIndex LEOPLJIKEPI, ComplexType GEEGHNBBNDO)
+    {
+        ChapterIndex iVar1;
+        ComplexType iVar2;
+        bool uVar3;
+        ChapterType local_2dc;
+        ChapterStr auStack_2d8;
+        KeyValuePair<int, ChapterStr> local_250;
+        Dictionary<int, ChapterStr>.Enumerator auStack_1a8;
+        ComplexType local_6c;
+        ChapterIndex local_68;
+        ChapterType local_64;
+
+        local_6c = GEEGHNBBNDO;
+        local_68 = LEOPLJIKEPI;
+        local_64 = OMFLOJFMKNO;
+        auStack_1a8 = this.EEIMKBHNDOD.GetEnumerator();
+        uVar3 = auStack_1a8.MoveNext();
+        do
+        {
+            if (!uVar3)
+            {
+                return new();
+            }
+            local_250 = auStack_1a8.Current;
+            auStack_2d8 = local_250.Value;
+            iVar2 = auStack_2d8.mGrade;
+            iVar1 = (ChapterIndex) auStack_2d8.mChapter_button;
+            local_2dc = auStack_2d8.mType;
+            if (local_64 == local_2dc)
+            {
+                if (local_68 == iVar1)
+                {
+                    if (local_6c == iVar2)
+                    {
+                        local_250 = auStack_1a8.Current;
+                        return local_250.Value;
+                    }
+                }
+            }
+            uVar3 = auStack_1a8.MoveNext();
+        } while (true);
+    }
+
+    public string GetDescription_Chapter(ChapterType EODEHPPLFGM, ChapterIndex GKMBPABFCML, ComplexType JFJENMNBEAN)
+    {
+        ChapterStr GStack_98;
+        GStack_98 = this.GetChapter(EODEHPPLFGM, GKMBPABFCML, JFJENMNBEAN);
+        return GStack_98.mChapter_NameStr;
+    }
+
+    public GameDefine.ChapterStr[] GetChapters(ChapterType OMFLOJFMKNO)
+    {
+        List<ChapterStr> this_00;
+        bool uVar1;
+        ChapterStr[] pGVar2;
+        Dictionary<int, ChapterStr>.Enumerator DStack_2b8;
+        KeyValuePair<int, ChapterStr> auStack_210;
+        ChapterStr GStack_d8;
+
+        this_00 = new();
+        DStack_2b8 = this.EEIMKBHNDOD.GetEnumerator();
+        uVar1 = DStack_2b8.MoveNext();
+        while (uVar1)
+        {
+            auStack_210 = DStack_2b8.Current;
+            GStack_d8 = auStack_210.Value;
+            if ((GStack_d8.mType) == (OMFLOJFMKNO))
+            {
+                this_00.Add(GStack_d8);
+            }
+            uVar1 = DStack_2b8.MoveNext();
+        }
+        pGVar2 = this_00.ToArray();
+        return pGVar2;
+    }
+
+    public List<GameDefine.StageStr> GetStageList(int BIAOMOGDAED)
+    {
+        List<StageStr> this_00;
+        bool uVar2;
+        Dictionary<int, StageStr>.Enumerator DStack_478;
+        KeyValuePair<int, StageStr> auStack_360;
+        StageStr GStack_148;
+
+        if (((this.JBDIBIBPAAF) == (null)) || !JBDIBIBPAAF.ContainsKey(BIAOMOGDAED))
+        {
+            this_00 = new();
+            DStack_478 = this.CBMFHOBBPGI.GetEnumerator();
+            uVar2 = DStack_478.MoveNext();
+            while (uVar2)
+            {
+                auStack_360 = DStack_478.Current;
+                GStack_148 = auStack_360.Value;
+                if ((GStack_148.mChapter_id) == (BIAOMOGDAED))
+                {
+                    this_00.Add(GStack_148);
+                }
+                uVar2 = DStack_478.MoveNext();
+            }
+        }
+        else
+        {
+            this_00 = this.JBDIBIBPAAF[BIAOMOGDAED];
+        }
+        return this_00;
+    }
+
+    public GameDefine.CommonRscStr GetCommonRscInfo(int JCCKOJJLIHL)
+    {
+        bool bVar1;
+        bVar1 = this.KNEBPFLHHMC.ContainsKey(JCCKOJJLIHL);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.KNEBPFLHHMC[JCCKOJJLIHL];
     }
 
 }

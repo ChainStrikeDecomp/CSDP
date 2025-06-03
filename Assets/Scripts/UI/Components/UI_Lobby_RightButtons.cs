@@ -1,0 +1,243 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using static GameDefine;
+
+public class UI_Lobby_RightButtons : MonoBehaviour
+{
+    private UIScrollView IHNKHGMGELB;
+    private UIGrid AIMFLHEKDOC;
+    private UIProgressBar MPJIMOAOEAM;
+    private int GMBCEGOAKKP;
+    private int HGOCAEAFDLF;
+    private List<GameObject> ODBFHJPMAAP;
+    private List<IconOrder> MDGBAMHGHIL;
+    private Transform NJMAPOCMEAD;
+    private Special KOGOAMGJBFL;
+    private SpecialLogin AABPGEECJJG;
+    private Hot_Exp KKGEPOLCFKJ;
+    private Hot_Gold NGFGHGDEHAJ;
+    private Hot_Shoe GAEECLNIAMC;
+    private Hot_Equip HDDKOGPNNOJ;
+    private Boost_Exp EADCLNLACOJ;
+    private Gpgs KIGADEMIMCO;
+    private GuardianMission IAEBDBPKOMC;
+    private WorldBossAttack HCPPFOKCELC;
+    private Coroutine FJIPPLDFCJA;
+    private readonly int FOOADKAPMHP;
+
+    public class Special : MonoBehaviour
+    {
+        private GameObject PEHAIJOKMCH;
+        private UIButton AFLAPIBNIEB;
+    }
+
+    public class SpecialLogin : MonoBehaviour
+    {
+        private GameObject ENEKFMAFFDB;
+        private UIButton AFLAPIBNIEB;
+    }
+
+    public class Hot_Exp : MonoBehaviour
+    {
+        private bool _MPDDKINAHAG_k__BackingField;
+        private UIButton AFLAPIBNIEB;
+        private UILabel DFFBJPFIEDJ;
+        private List<GameDefine.GmsHotTimeEventObj> EEJCCNIPFBJ;
+        private UILabel OKECODHKCIO;
+        private UISprite KHMNBGHIMDF;
+        private IconOrder PJJLJMCNPNN;
+
+        public void SetData(List<GameDefine.GmsHotTimeEventObj> HDOCPFKHJJF)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class Hot_Gold : MonoBehaviour
+    {
+        private bool _MPDDKINAHAG_k__BackingField;
+        private UIButton AFLAPIBNIEB;
+        private UILabel DFFBJPFIEDJ;
+        private List<GameDefine.GmsHotTimeEventObj> EEJCCNIPFBJ;
+        private UILabel OKECODHKCIO;
+        private UISprite KHMNBGHIMDF;
+        private IconOrder PJJLJMCNPNN;
+
+        public void SetData(List<GameDefine.GmsHotTimeEventObj> HDOCPFKHJJF)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class Hot_Shoe : MonoBehaviour
+    {
+        private bool _MPDDKINAHAG_k__BackingField;
+        private UIButton AFLAPIBNIEB;
+        private UILabel DFFBJPFIEDJ;
+        private List<GameDefine.GmsHotTimeEventObj> EEJCCNIPFBJ;
+        private UILabel OKECODHKCIO;
+        private UISprite KHMNBGHIMDF;
+        private IconOrder PJJLJMCNPNN;
+
+        public void SetData(List<GameDefine.GmsHotTimeEventObj> HDOCPFKHJJF)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class Hot_Equip : MonoBehaviour
+    {
+        private bool _MPDDKINAHAG_k__BackingField;
+        private UIButton AFLAPIBNIEB;
+        private UILabel DFFBJPFIEDJ;
+        private UILabel OKECODHKCIO;
+        private IconOrder PJJLJMCNPNN;
+
+        public void SetData(List<GameDefine.GmsHotTimeEventObj> HDOCPFKHJJF)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class Gpgs : MonoBehaviour
+    {
+        private GameObject LFBCJKKPJGL;
+        private bool _JBNIPBKPCLM_k__BackingField;
+    }
+
+    public class Boost_Exp : MonoBehaviour
+    {
+        private bool _MPDDKINAHAG_k__BackingField;
+        private UIButton AFLAPIBNIEB;
+        private UILabel DFFBJPFIEDJ;
+        private UISprite KHMNBGHIMDF;
+        private IconOrder PJJLJMCNPNN;
+        private UILabel OKECODHKCIO;
+
+        public void SetData(List<GameDefine.UserBoosterObj> KNKPPNNFKLB)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
+    public class IconOrder : MonoBehaviour
+    {
+        public GameDefine.LobbyIconOrder mIconValue;
+    }
+
+    public class GuardianMission : MonoBehaviour
+    {
+        private GameObject PNCCOKDMHEJ;
+        private UILabel INEJCLDLMMF;
+        private UISprite ADPGKHJFOIO;
+        private GameObject EIHBECNPLHF;
+        private IconOrder PJJLJMCNPNN;
+        private WaitForSeconds MGKEPHIOJBG;
+    }
+
+    public class WorldBossAttack : MonoBehaviour
+    {
+        private UILabel INEJCLDLMMF;
+        private UISprite ADPGKHJFOIO;
+        private GameObject EIHBECNPLHF;
+        private IconOrder PJJLJMCNPNN;
+        private WaitForSeconds MGKEPHIOJBG;
+        private List<GameObject> DMMFELOBPHN;
+    }
+
+    public void Update()
+    {
+        UserInfo pUVar1;
+        List<GmsHotTimeEventObj> pLVar2;
+        List<GameDefine.UserBoosterObj> pMVar3;
+        Hot_Exp this_00;
+        Hot_Gold this_01;
+        Hot_Shoe this_02;
+        Hot_Equip this_03;
+        Boost_Exp this_04;
+
+        this_00 = this.KKGEPOLCFKJ;
+        pUVar1 = UserInfo.Instance;
+        pLVar2 = pUVar1.GetGmsHotTimeEvents(GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.EXP);
+        this_00.SetData(pLVar2);
+        this_01 = this.NGFGHGDEHAJ;
+        pUVar1 = UserInfo.Instance;
+        pLVar2 = pUVar1.GetGmsHotTimeEvents(GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.GOLD);
+        this_01.SetData(pLVar2);
+        this_02 = this.GAEECLNIAMC;
+        pUVar1 = UserInfo.Instance;
+        pLVar2 = pUVar1.GetGmsHotTimeEvents(GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.FREE_STAMINA);
+        this_02.SetData(pLVar2);
+        this_03 = this.HDDKOGPNNOJ;
+        pUVar1 = UserInfo.Instance;
+        pLVar2 = pUVar1.GetGmsHotTimeEvents(GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.EQUIP);
+        this_03.SetData(pLVar2);
+        this_04 = this.EADCLNLACOJ;
+        pUVar1 = UserInfo.Instance;
+        pMVar3 = pUVar1.GetUserBooster(GameDefine.UserBoosterObj.eBOOST_TYPE.EXP);
+        this_04.SetData(pMVar3);
+        this.CheckPosition();
+        return;
+    }
+
+    private void CheckPosition()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ClickBoost_Exp()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsOpenedHot_Equip()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ClickHot_Equip()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsOpenBoost_Exp()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ClickHot_Shoe()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsOpenedHot_Shoe()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ClickHot_Gold()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsOpenedHot_Gold()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ClickHot_Exp()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsOpenedHot_Exp()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Init(Action OHCCBEDEIME)
+    {
+        throw new NotImplementedException();
+    }
+}

@@ -1,0 +1,2255 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Tutorial;
+using UnityEngine;
+using static EventDelegate;
+using static GameDefine;
+
+public class UI_Lobby : BaseMainUI
+{
+    private GameObject CEPKIDGLBCN;
+    private GameObject OINJGHEAODC;
+    private GameObject LBDOLOKLPEP;
+    private GameObject BLLCOELDBFO;
+    private GameObject COHHJIILCON;
+    private GameObject FGEDFOMJJGD;
+    private GameObject NELPNOHAGDB;
+    private GameObject JNCMMLHICOF;
+    private GameObject LIJBKGEJJBP;
+    private GameObject KOOELBAHECK;
+    private GameObject MBMBFCEJKDK;
+    private GameObject NPKIGFILGFK;
+    private Transform[] AJFKKECBIFJ;
+    private UIButton[] KNFNMJPEEAH;
+    private List<ViewPawn> GIGPELOBEEF;
+    private List<UITweener> JBADLGFEKCK;
+    private float EDNNNNDNCPC;
+    private UIPanel LPGKDMNBDCJ;
+    private UIPanel HKNEEFLJMGL;
+    private Camera HCKFIMDOPAG;
+    private Camera LOGCCNHEFNH;
+    private Camera EOIEBFKAKAN;
+    private Camera FBDEAEPEIBF;
+    private List<ButtonPositionInfo> AKNMGFOLEBK;
+    private List<UISprite> KBINOMBIPDF;
+    private UI_Lobby_BackGroundCameraScroll GBFBPPKBNHO;
+    private UIScrollView FDHDKFEKNLE;
+    private UI_Lobby_Chapter MOHEOPJHGLC;
+    private UI_Lobby_BackGround FANEEJGAMAC;
+    private UI_Lobby_Object OOJLADBJHOL;
+    private UIButton NHFHOFODOOA;
+    private UIButton EELPIMNJPJB;
+    private UIButton ANMOAOKEKKJ;
+    private UI_TopInfo HEFEKHLDEBK;
+    private UIButton HGGJCNDIKMC;
+    private UIButton EFDMIDFMKML;
+    private UILabel BKKNDGGBGLK;
+    private UILabel NNBKMHPLKLA;
+    private bool NGNHHMKFMBI;
+    private Vector3 KEIAEFOPMNP;
+    private float GPPDCAOMAPI;
+    private bool CHPNBBJJFCF;
+    private Animator JILFADICGGE;
+    private Dictionary<ECAMERA_STATE, int> EHDOPGELKAO;
+    private static ECAMERA_STATE JNHHAHGGEHA;
+    private static float GEDCALLKAAJ;
+    private WaitForSeconds DGKACMPJOCH;
+    private WaitForSeconds FGNOIKNKPHH;
+    private UILabel KHHIHBKEFNE;
+    private UILabel EGGJLJCHEFA;
+    private UILabel AENODMPMPAD;
+    private UILabel CPAAIEJBGDK;
+    private UILabel HMMFDCHJLIL;
+    private UILabel FJGNJODCDNL;
+    private UILabel HEGEJIOPIMN;
+    private UILabel IPJLNCMHJJN;
+    private UILabel ODGJHANDDDG;
+    private List<UIButton> JGGOHPAKBPG;
+    private List<UILabel> KJGGKGDFGDE;
+    private List<GameObject> HNIJCMLNLMD;
+    private List<GameObject> MNKHPMGADML;
+    private List<UIButton> FLILEHHCOHP;
+    private List<UILabel> IHDBONANKKN;
+    private GameObject DNHPACCCNNI;
+    private GameObject MGDNOMHOLCH;
+    private TweenAlpha ODHBHHFPJMN;
+    private TweenScale PNMBMFKJLHJ;
+    private TweenScale ELHKDNDFILL;
+    private bool ADIINOANBGL;
+    private bool ODHILFPAKHP;
+    private TweenAlpha NHLELAAKFOD;
+    private TweenRotation GGMFMJAMDHB;
+    private TweenScale LGKNACCPMJE;
+    private TweenAlpha NOHOOHHOBFC;
+    private TweenRotation DMBEPADLCOC;
+    private TweenScale CCABBIAPPNA;
+    private UIButton DLKMIHAPBFA;
+    private UIButton IJCPEGGIHBN;
+    private UI_Lobby_QuestBar NKILEHJBEDI;
+    private GameObject GDOECNAGGFK;
+    private UI_Lobby_RightButtons GMEIIKOGMFO;
+    private bool FEEMAHMHBHB;
+    private bool PEBLNNGJNIM;
+    private GameObject FEGDKBDAPII;
+    private GameObject DDHDLMNLHIJ;
+    private GameObject HGKOFICMBNI;
+    private BoxCollider LJBMMAPGGNA;
+    private readonly int NPCIEIPAICK;
+    private bool NGFBMKINGCE;
+    private GameObject IKPJPBIMPLO;
+    private GameObject KBDNFGHPPHO;
+    private Dictionary<MENU_TYPE, bool> OKCIHCHMAPN;
+    public int nTempsss;
+    private UIButton[] GMFAJJAPHBJ;
+    private UIGrid GDMNEIDDGOF;
+    private UIButton JJDIPEAOGPL;
+    private UILabel BDHOJFNGJJA;
+    private GameObject PLCFNBKIIJN;
+    private WaitForSeconds MGKEPHIOJBG;
+
+    public struct ButtonPositionInfo
+    {
+        public Transform mTfButton;
+        public Transform mTfPostion;
+        public BoxCollider mBoxCollider;
+    }
+
+    public enum ECAMERA_STATE
+    {
+        MAIN = 0,
+        MAIN_TO_CONTENTS = 1,
+        CONTENTS = 2,
+        CONTENTS_TO_MAIN = 3
+    }
+
+    public enum MENU_TYPE
+    {
+        LOBBY_BATCH = 0,
+        REFINERY = 1,
+        COMBINATION = 2,
+        SPECIAL_MISSION = 3,
+        CHALLENGE = 4,
+        COMMUNITY = 5,
+        EQUIPMENT = 6,
+        COLLECTION = 7,
+        QUEST = 8,
+        NEXUS = 9,
+        GUILD_WAR = 10,
+        DIMENSION_SHIFT = 11,
+        UNIQUE_SHOP = 12,
+        COSTUME_SHOP = 13,
+        EXPEDITION = 14,
+        ENUM_COUNT = 15
+    }
+
+    public enum NOTICE_TYPE
+    {
+        NOTICE = 0,
+        EVENT = 1,
+        OFFICIAL_CAFE = 2,
+        TWITTER_CAFE = 3,
+        ENUM_COUNT = 3
+    }
+
+    public void OnEnable()
+    {
+        HiveV4Info.SetEngagementReady(true);
+        return;
+    }
+
+    public void Start()
+    {
+        bool bVar2;
+        int PLMGPGEFEIJ;
+        LoadingTimeProfiler pLVar3;
+        Camera this_00;
+        UserInfo pUVar4;
+        UserInfo pUVar5;
+        UPTutorialManager this_01;
+        IWhisperBadge this_02;
+        UI_Lobby.ECAMERA_STATE DJGCFHHJPLL;
+        UI_Lobby.ECAMERA_STATE iVar8;
+        IWhisperBadge pIVar13;
+        GameObject DFHNONAEDNG;
+        GameObject FJPKOIIGKJP;
+        GameDefine.UserInfoObj GStack_128;
+
+        pLVar3 = LoadingTimeProfiler.Instance;
+        pLVar3.ProfilingLoad("UI_Lobby Start");
+        iVar8 = UI_Lobby.JNHHAHGGEHA;
+        if ((iVar8) != ECAMERA_STATE.MAIN)
+        {
+            if ((iVar8) != ECAMERA_STATE.CONTENTS_TO_MAIN)
+            {
+                this_00 = this.LOGCCNHEFNH.GetComponent<Camera>();
+                this_00.fieldOfView = 65.0f;
+                DJGCFHHJPLL = UI_Lobby.ECAMERA_STATE.CONTENTS;
+            } else
+            {
+                DJGCFHHJPLL = UI_Lobby.ECAMERA_STATE.MAIN;
+            }
+        } else
+        {
+            DJGCFHHJPLL = UI_Lobby.ECAMERA_STATE.MAIN;
+        }
+        this.PlayCameraAnimation(DJGCFHHJPLL);
+        pUVar4 = UserInfo.Instance;
+        bVar2 = pUVar4.IsDoingVisit();
+        if (bVar2)
+        {
+            pUVar4 = UserInfo.Instance;
+            pUVar5 = UserInfo.Instance;
+            GStack_128 = pUVar5.VisitUserInfoObj;
+        }
+        else
+        {
+            pUVar4 = UserInfo.Instance;
+            pUVar5 = UserInfo.Instance;
+            GStack_128 = pUVar5.UserInfoObj;
+        }
+        PLMGPGEFEIJ = pUVar4.GetRepresentativeCharResourceTableID_ByCharUID(GStack_128.mRepresentative);
+        this.UpdateProfileImage(PLMGPGEFEIJ);
+        this_01 = UPTutorialManager.Instance;
+        this_01.Check();
+        this.RefreshLobbyInfo();
+        this.RefreshArenaInfo();
+        this.RequestOneShotItems();
+        bVar2 = Flag.IsOpenning;
+        if (!(bVar2))
+        {
+            HiveV4Info.CheckAndRunPurchaseInAppStoreForiOS();
+        }
+        pIVar13 = this.mIWhisper;
+        if (pIVar13 != null)
+        {
+            pIVar13.Unsubscribe();
+            this.mIWhisper = null;
+        }
+        pUVar4 = UserInfo.Instance;
+        bVar2 = pUVar4.IsDoingVisit();
+        DFHNONAEDNG = this.NELPNOHAGDB;
+        if (bVar2)
+        {
+            this_02 = new SubscribeWhisperBadge(DFHNONAEDNG);
+        }
+        else
+        {
+            FJPKOIIGKJP = this.JNCMMLHICOF;
+            this_02 = new SubscribeWhisperBadgeTypeSec(DFHNONAEDNG, FJPKOIIGKJP);
+        }
+        this.mIWhisper = this_02;
+        pLVar3 = LoadingTimeProfiler.Instance;
+        pLVar3.ProfilingLoad("UI_Lobby Start");
+        return;
+    }
+
+    private void UpdateProfileImage(int PLMGPGEFEIJ)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void RequestOneShotItems()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void RefreshArenaInfo()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void RefreshLobbyInfo()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void PlayCameraAnimation(ECAMERA_STATE DJGCFHHJPLL)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void OnDestroy()
+    {
+        IWhisperBadge pIVar6;
+
+        this.StopAllCoroutines();
+        pIVar6 = this.mIWhisper;
+        this.KBDNFGHPPHO = null;
+        if ((pIVar6) != (null))
+        {
+            pIVar6.Unsubscribe();
+            this.mIWhisper = null;
+        }
+        return;
+    }
+
+    public void Update()
+    {
+        Transform this_00;
+        Vector3 VVar1;
+
+        this_00 = this.FDHDKFEKNLE.transform;
+        VVar1 = this_00.localPosition;
+        UI_Lobby.GEDCALLKAAJ = VVar1.x;
+        this.UpdateFlick();
+        this.UpdateCameraAnimation();
+        return;
+    }
+
+    private void UpdateCameraAnimation()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void UpdateFlick()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void LateUpdate()
+    {
+        BoxCollider pBVar1;
+        int iVar2;
+        UIManager pUVar3;
+        UIWidget pUVar4;
+        int iVar5;
+        Camera this_00;
+        Camera this_01;
+        Vector3 VVar12;
+        Vector3 value;
+        Vector2 VStack_f0;
+        ButtonPositionInfo UStack_e8;
+        Vector2 VStack_d0;
+        ButtonPositionInfo UStack_c8;
+        ButtonPositionInfo UStack_b0;
+        ButtonPositionInfo UStack_98;
+
+        pUVar3 = UIManager.Instance;
+        pUVar3.SetFovForMoreRatio(this.LOGCCNHEFNH);
+        pUVar3 = UIManager.Instance;
+        pUVar3.SetFovForMoreRatio(this.EOIEBFKAKAN);
+        pUVar3 = UIManager.Instance;
+        pUVar3.SetFovForMoreRatio(this.FBDEAEPEIBF);
+        iVar5 = 0;
+        while (true)
+        {
+            iVar2 = this.AKNMGFOLEBK.Count;
+            if ((iVar2) <= (iVar5))
+            {
+                iVar5 = 0;
+                while (true)
+                {
+                    iVar2 = this.KBINOMBIPDF.Count;
+                    if ((iVar2) <= (iVar5))
+                    {
+                        return;
+                    }
+                    pUVar4 = this.KBINOMBIPDF[iVar5];
+                    if ((pUVar4) == (null))
+                    {
+                        break;
+                    }
+                    iVar2 = pUVar4.width;
+                    if ((iVar2) < (0x8c))
+                    {
+                        pUVar4 = this.KBINOMBIPDF[iVar5];
+                        pUVar4.width = 0x8c;
+                    }
+                    iVar5 = (iVar5) + (1);
+                }
+            }
+            this_00 = this.HCKFIMDOPAG;
+            this_01 = this.LOGCCNHEFNH;
+            UStack_98 = this.AKNMGFOLEBK[iVar5];
+            VVar12 = UStack_98.mTfPostion.position;
+            VVar12 = this_01.WorldToViewportPoint(VVar12);
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            VVar12 = this_00.ViewportToWorldPoint(VVar12);
+            UStack_b0 = this.AKNMGFOLEBK[iVar5];
+            value = VVar12;
+            UStack_b0.mTfButton.position = value;
+            UStack_c8 = this.AKNMGFOLEBK[iVar5];
+            pBVar1 = UStack_c8.mBoxCollider;
+            VStack_d0 = new(140.0f, 190.0f);
+            VVar12 = VStack_d0;
+            pBVar1.size = VVar12;
+            UStack_e8 = this.AKNMGFOLEBK[iVar5];
+            pBVar1 = UStack_e8.mBoxCollider;
+            VStack_f0 = new(0.0f, 75.0f);
+            VVar12 = VStack_f0;
+            pBVar1.center = VVar12;
+            iVar5 = (iVar5) + (1);
+        }
+    }
+
+    public UI_Lobby()
+    {
+        Transform[] pTVar1;
+        UIButton[] pUVar2;
+        List<ViewPawn> this_00;
+        List<UITweener> this_01;
+        List<ButtonPositionInfo> this_02;
+        List<UISprite> this_03;
+        WaitForSeconds pWVar3;
+        Dictionary<MENU_TYPE, bool> this_04;
+        Vector3 VVar4;
+
+        pTVar1 = new Transform[5];
+        this.AJFKKECBIFJ = pTVar1;
+        pUVar2 = new UIButton[5];
+        this.KNFNMJPEEAH = pUVar2;
+        this_00 = new();
+        this.GIGPELOBEEF = this_00;
+        this_01 = new();
+        this.JBADLGFEKCK = this_01;
+        this.EDNNNNDNCPC = 0.28f;
+        this_02 = new();
+        this.AKNMGFOLEBK = this_02;
+        this_03 = new();
+        this.KBINOMBIPDF = this_03;
+        VVar4 = Vector3.zero;
+        this.KEIAEFOPMNP.x = VVar4.x;
+        this.KEIAEFOPMNP.y = VVar4.y;
+        this.KEIAEFOPMNP.z = VVar4.z;
+        pWVar3 = new(0.3f);
+        this.DGKACMPJOCH = pWVar3;
+        pWVar3 = new(10.0f);
+        this.FGNOIKNKPHH = pWVar3;
+        this.NPCIEIPAICK = 0x77;
+        this_04 = new();
+        this.OKCIHCHMAPN = this_04;
+        pUVar2 = new UIButton[5];
+        this.GMFAJJAPHBJ = pUVar2;
+        pWVar3 = new(1.0f);
+        this.MGKEPHIOJBG = pWVar3;
+    }
+
+    public new void Awake()
+    {
+        bool bVar6;
+        EDevicePerformanceType GVar7;
+        EGAME_SERVER GVar9;
+        int iVar8;
+        LoadingTimeProfiler pLVar10;
+        UPResourceManager pUVar11;
+        RealTimePvPManager pRVar12;
+        List<RealTimePvpOpenTimeInfo> this_00;
+        Transform pTVar13;
+        UIPanel pUVar14;
+        UI_Lobby_Chapter pUVar15;
+        UIScrollView pUVar16;
+        StringBuilder this_01;
+        UserInfo pUVar17;
+        string pSVar18;
+        GameObject pMVar19;
+        GameObject pGVar20;
+        Transform pTVar21;
+        UI_Lobby_BackGround pUVar22;
+        UILabel pUVar23;
+        TableManager pTVar24;
+        object pOVar25;
+        UIProgressBar pUVar26;
+        UIButton pUVar27;
+        TweenAlpha pUVar28_TweenAlpha;
+        Camera pUVar28_Camera;
+        UILabel pUVar28_Label;
+        UISprite pUVar28_Sprite;
+        UIEventTrigger pUVar28_Trigger;
+        UIGrid pUVar28_Grid;
+        UIButton pUVar28_Button;
+        BoxCollider pUVar28_BoxCollider;
+        UIButton pUVar29;
+        UIManager pUVar30;
+        UI_ChatBar this_02;
+        UIScrollView.OnDragNotification pUVar32;
+        UISprite pUVar33;
+        UnityEngine.Object x;
+        UserGoodsObj pGVar34;
+        List<UIButton> pLVar35;
+        List<UILabel> pLVar36;
+        List<GameObject> pLVar37;
+        TweenAlpha pTVar38;
+        TweenScale pTVar39;
+        UI_Lobby_Object pTVar39_LobbyObject;
+        UIButton pDVar40_Button;
+        GameObject pDVar40_GameObject;
+        NetworkManager this_04;
+        GameInfo pGVar43;
+        GameDefine.ELANGUAGE_TYPE piVar44;
+        UICamera this_07;
+        UI_Lobby_BackGroundCameraScroll this_08;
+        Animator pUVar45;
+        Dictionary<ECAMERA_STATE, int> pDVar46;
+        TweenRotation pTVar47;
+        UI_Lobby_QuestBar this_09;
+        UI_Lobby_RightButtons this_10;
+        UILabel CAEALONCJBN;
+        long plVar48;
+        string pSVar49;
+        UI_TopInfo this_12;
+        UserInfo pPVar51;
+        IEnumerator pMVar52;
+        string ppSVar54;
+        List<EventDelegate> pLVar57;
+        UIButton[] pUVar58;
+        int uVar59;
+        Dictionary<MENU_TYPE, bool> this_13;
+        UIScrollView.OnDragNotification pUVar60;
+        List<UISprite> pLVar61;
+        List<UITweener> pLVar62;
+        Collider this_14;
+        Transform[] pTVar63;
+        int iVar65;
+        float fVar66;
+        int uVar4;
+        Quaternion value_02;
+        GameTableDataStr GVar70;
+        Vector3 VVar71;
+        ChapterStr GStack_fb8;
+        ChapterStr GStack_f30;
+        ChapterStr GStack_ea8;
+        ChapterStr GStack_e20;
+        ChapterStr GStack_d98;
+        ChapterStr GStack_d10;
+        ChapterStr GStack_c88;
+        ChapterStr GStack_c00;
+        ChapterStr auStack_b78;
+        ChapterStr GStack_af0;
+        ChapterStr auStack_a68;
+        ButtonPositionInfo auStack_9e0;
+        ChapterStr auStack_9e0_Chapter;
+        ChapterStr GStack_958;
+        ChapterStr aVStack_8d0;
+        ChapterStr GStack_848;
+        ChapterStr GStack_7c0;
+        ButtonPositionInfo auStack_738;
+        ChapterStr auStack_738_Chapter;
+        ChapterStr GStack_6b0;
+        ChapterStr aGStack_628;
+        ChapterStr auStack_5a0;
+        UserInfoObj auStack_5a0_UserInfo;
+        UserExpStr auStack_5a0_UserExp;
+        CharacterTableStr auStack_5a0_Character;
+        ChapterStr auStack_4d0;
+        ChapterStr auStack_448;
+        ChapterStr auStack_3c0;
+        ChapterStr auStack_338;
+        ChapterStr auStack_2b0;
+        ChapterStr auStack_228;
+        ChapterStr auStack_1a0;
+        ChapterStr auStack_118;
+        Vector3 VStack_90;
+        int iVar1;
+        int iVar5;
+        Vector3 value;
+
+        VStack_90 = new();
+        auStack_118 = new();
+        auStack_1a0 = new();
+        auStack_228 = new();
+        auStack_2b0 = new();
+        auStack_338 = new();
+        auStack_3c0 = new();
+        auStack_448 = new();
+        auStack_4d0 = new();
+        pLVar10 = LoadingTimeProfiler.Instance;
+        pLVar10.ProfilingLoad("UI_Lobby Awake");
+        SoundHelper.Play("bg_main", 0.0f);
+        pUVar11 = UPResourceManager.Instance;
+        pUVar11.ResetResourceChildObject();
+        GVar7 = DeviceInfo.GetDeviceMemoryType();
+        if ((GVar7) < (GameDefine.EDevicePerformanceType.Normal))
+        {
+            pUVar11 = UPResourceManager.Instance;
+            pUVar11.ClearMemoryAndResource();
+        }
+        this.Awake();
+        pRVar12 = RealTimePvPManager.Instance;
+        this_00 = pRVar12.GetListOpenTimeInfo();
+        iVar8 = this_00.Count;
+        this.NGNHHMKFMBI = (iVar8) < (1);
+        pTVar13 = this.transform;
+        pUVar14 = pTVar13.GetComponent<UIPanel>();
+        this.LPGKDMNBDCJ = pUVar14;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents");
+        pUVar14 = pTVar13.GetComponent<UIPanel>();
+        this.HKNEEFLJMGL = pUVar14;
+        pUVar15 = new();
+        this.MOHEOPJHGLC = pUVar15;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents");
+        pUVar16 = pTVar13.GetComponent<UIScrollView>();
+        this.FDHDKFEKNLE = pUVar16;
+        this_01 = new();
+        pUVar17 = UserInfo.Instance;
+        pSVar18 = pUVar17.mBG_SkinPatternStr;
+        bVar6 = string.IsNullOrEmpty(pSVar18);
+        if (bVar6)
+        {
+            this_01.Append("BG/Prefab/bg_lobby/bg_lobby");
+        }
+        else
+        {
+            pUVar17 = UserInfo.Instance;
+            pSVar18 = pUVar17.mBG_SkinPatternStr;
+            iVar8 = pSVar18.Length;
+            if ((iVar8) < (2))
+            {
+                this_01.Append("BG/Prefab/bg_lobby/bg_lobby");
+            }
+            else
+            {
+                pUVar17 = UserInfo.Instance;
+                pSVar18 = pUVar17.mBG_SkinPatternStr;
+                this_01.AppendFormat("{0}_{1}", "BG/Prefab/bg_lobby/bg_lobby", pSVar18);
+            }
+        }
+        pUVar11 = UPResourceManager.Instance;
+        pSVar18 = this_01.ToString();
+        pMVar19 = pUVar11.LoadResource<GameObject>(pSVar18, null, -(1), null, UPSoundManager.Type.None);
+        this.KBDNFGHPPHO = pMVar19;
+        pTVar13 = pMVar19.transform;
+        pGVar20 = this.gameObject;
+        pTVar21 = pGVar20.transform;
+        pTVar13.parent = pTVar21;
+        pTVar13 = this.KBDNFGHPPHO.transform;
+        VVar71 = Vector3.one;
+        VVar71 *= 640.0f;
+        pTVar13.localScale = VVar71;
+        pTVar13 = this.KBDNFGHPPHO.transform;
+        VVar71 = Vector3.zero;
+        pTVar13.localPosition = VVar71;
+        pUVar22 = this.KBDNFGHPPHO.GetComponent<UI_Lobby_BackGround>();
+        this.FANEEJGAMAC = pUVar22;
+        pTVar13 = this.FDHDKFEKNLE.transform;
+        pUVar22.Init(pTVar13);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main");
+        pGVar20 = pTVar13.gameObject;
+        this.LIJBKGEJJBP = pGVar20;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents");
+        pGVar20 = pTVar13.gameObject;
+        this.KOOELBAHECK = pGVar20;
+        pTVar13 = this.KBDNFGHPPHO.transform;
+        pTVar13 = pTVar13.Find("lobby_3d_main");
+        pGVar20 = pTVar13.gameObject;
+        this.MBMBFCEJKDK = pGVar20;
+        pTVar13 = this.KBDNFGHPPHO.transform;
+        pTVar13 = pTVar13.Find("lobby_3d_contents");
+        pGVar20 = pTVar13.gameObject;
+        this.NPKIGFILGFK = pGVar20;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Tutorial");
+        pGVar20 = pTVar13.gameObject;
+        this.GDOECNAGGFK = pGVar20;
+        UtilityClass.SetActiveSafe(pGVar20, false);
+        pUVar17 = UserInfo.Instance;
+        auStack_5a0_UserInfo = pUVar17.UserInfoObj;
+        iVar8 = auStack_5a0_UserInfo.mLevel;
+        pSVar18 = auStack_5a0_UserInfo.mGameNickName;
+        iVar65 = auStack_5a0_UserInfo.mExp;
+        pUVar17 = UserInfo.Instance;
+        bVar6 = pUVar17.IsDoingVisit();
+        if (bVar6)
+        {
+            pUVar17 = UserInfo.Instance;
+            auStack_5a0_UserInfo = pUVar17.VisitUserInfoObj;
+            pSVar18 = auStack_5a0_UserInfo.mGameNickName;
+            iVar65 = auStack_5a0_UserInfo.mExp;
+            iVar8 = auStack_5a0_UserInfo.mLevel;
+        }
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/UI_Profile/Label_Name");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pUVar23.text = pSVar18;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/UI_Profile/Label_Name/Label_Level");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        auStack_5a0_UserExp = pTVar24.GetUserLevel(iVar8);
+        iVar5 = auStack_5a0_UserExp.mMax_level;
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription("common0027");
+        pOVar25 = iVar5.ToString();
+        pSVar18 = UtilityClass.StrFormat(pSVar18, pOVar25);
+        pUVar23.text = pSVar18;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/UI_Profile/Levelbar/Gauge");
+        pUVar26 = pTVar13.GetComponent<UIProgressBar>();
+        fVar66 = UIUtilityClass.CalcUserLevelPercent(iVar65, auStack_5a0_UserExp.mExp, true);
+        pUVar26.value = fVar66;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/UI_Profile/Levelbar/Label_Exp");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        if ((iVar8) < (iVar5))
+        {
+            fVar66 = pUVar26.value;
+            fVar66 = Mathf.Max(((fVar66) * (100.0f)) + (-(0.05f)), 0.0f);
+            pOVar25 = fVar66.ToString();
+            pSVar18 = UtilityClass.StrFormat("{0}%", pOVar25);
+            pUVar23.text = pSVar18;
+        }
+        else
+        {
+            pTVar24 = TableManager.Instance;
+            pSVar18 = pTVar24.GetDescription("common0024");
+            pUVar23.text = pSVar18;
+            pUVar26.value = 1.0f;
+        }
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/UI_Profile/Frame");
+        pUVar27 = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar27.onClick;
+        EventDelegate.Set(pLVar57, ClickProfile);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/UI_Profile/Frame");
+        pUVar28_BoxCollider = pTVar13.GetComponent<BoxCollider>();
+        this.LJBMMAPGGNA = pUVar28_BoxCollider;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/UI_Profile/Frame/Setting");
+        pGVar20 = pTVar13.gameObject;
+        pUVar17 = UserInfo.Instance;
+        bVar6 = pUVar17.IsDoingVisit();
+        UtilityClass.SetActiveSafe(pGVar20, !bVar6);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/DBReset/Btn_DBReset");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pGVar20 = pUVar28_Button.gameObject;
+        UtilityClass.SetActiveSafe(pGVar20, false);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/Group_Btn_System/Btn_Chat");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        this.NHFHOFODOOA = pUVar29;
+        pLVar57 = pUVar29.onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            ChatManager.Instance.OpenMainUI();
+            ClickBackground();
+        });
+        pTVar13 = this.NHFHOFODOOA.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.EGGJLJCHEFA = pUVar23;
+        pGVar20 = pUVar23.gameObject;
+        pGVar20.SetActive(false);
+        pTVar13 = this.NHFHOFODOOA.transform;
+        pTVar13 = pTVar13.Find("Badge");
+        pGVar20 = pTVar13.gameObject;
+        this.NELPNOHAGDB = pGVar20;
+        UtilityClass.SetActiveSafe(pGVar20, false);
+        pUVar30 = UIManager.Instance;
+        this_02 = pUVar30.CreateSubUI(UIManager.eSUB_UI.UI_ChatBar) as UI_ChatBar;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Btn_Chat");
+        this_02.Init_1(pTVar13, UI_ChatBar.eCHAT_TYPE.TYPE_A);
+        pGVar20 = this.NHFHOFODOOA.gameObject;
+        UtilityClass.SetActiveSafe(pGVar20, true);
+        this.InitLeftButton();
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/Group_Btn_System/Btn_Notice");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, ClickNotice);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.KHHIHBKEFNE = pUVar23;
+        pGVar20 = pUVar23.gameObject;
+        pGVar20.SetActive(false);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Badge");
+        pGVar20 = pTVar13.gameObject;
+        this.CEPKIDGLBCN = pGVar20;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/Group_Btn_System/Btn_Post");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, ClickPost);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.AENODMPMPAD = pUVar23;
+        pGVar20 = pUVar23.gameObject;
+        pGVar20.SetActive(false);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Badge");
+        pGVar20 = pTVar13.gameObject;
+        this.OINJGHEAODC = pGVar20;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/Group_Btn_System/Btn_Profiler");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, ClickProfiler);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/Group_Btn_Right/Scrollview/Grid/Btn_Arena");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        this.EFDMIDFMKML = pUVar29;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/Group_Btn_Right/Scrollview/Grid/Btn_Arena/Remain/Label_Time");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.NNBKMHPLKLA = pUVar23;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/Group_Btn_Right/Scrollview/Grid/Btn_Arena/Label_Beta");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription("arena_0200");
+        pUVar23.text = pSVar18;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Arena/Remain/Label_Time");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.BKKNDGGBGLK = pUVar23;
+        pTVar24 = TableManager.Instance;
+        auStack_5a0 = pTVar24.GetChapter(GameDefine.ChapterType.RealTime_PVP, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        if ((this.NGNHHMKFMBI) == (false))
+        {
+            pRVar12 = RealTimePvPManager.Instance;
+            bVar6 = pRVar12.IsArenaOpen();
+            pGVar20 = this.NNBKMHPLKLA.gameObject;
+            bVar6 = true;
+        }
+        else
+        {
+            pGVar20 = this.NNBKMHPLKLA.gameObject;
+            bVar6 = false;
+        }
+        UtilityClass.SetActiveSafe(pGVar20, bVar6);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/Group_Btn_Right/Scrollview/Grid");
+        pUVar28_Grid = pTVar13.GetComponent<UIGrid>();
+        pUVar28_Grid.Reposition();
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Menu");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, ClickMenu);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.CPAAIEJBGDK = pUVar23;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Badge");
+        pGVar20 = pTVar13.gameObject;
+        this.LBDOLOKLPEP = pGVar20;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Menu/Panel/Box");
+        pUVar28_Trigger = pTVar13.GetComponent<UIEventTrigger>();
+        pLVar57 = pUVar28_Trigger.onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            bool bVar1;
+            if ((this.ADIINOANBGL) != (false))
+            {
+                this.ODHBHHFPJMN.PlayReverse();
+                this.PNMBMFKJLHJ.PlayReverse();
+                this.NHLELAAKFOD.PlayReverse();
+                this.GGMFMJAMDHB.PlayReverse();
+                this.LGKNACCPMJE.PlayReverse();
+                this.NOHOOHHOBFC.PlayReverse();
+                this.DMBEPADLCOC.PlayReverse();
+                this.CCABBIAPPNA.PlayReverse();
+            }
+            if ((this.ODHILFPAKHP) != (false))
+            {
+                this.ELHKDNDFILL.PlayReverse();
+            }
+            bVar1 = this.GMEIIKOGMFO.IsOpenedHot_Exp();
+            if (bVar1)
+            {
+                this.GMEIIKOGMFO.ClickHot_Exp();
+            }
+            bVar1 = this.GMEIIKOGMFO.IsOpenedHot_Gold();
+            if (bVar1)
+            {
+                this.GMEIIKOGMFO.ClickHot_Gold();
+            }
+            bVar1 = this.GMEIIKOGMFO.IsOpenedHot_Shoe();
+            if (bVar1)
+            {
+                this.GMEIIKOGMFO.ClickHot_Shoe();
+            }
+            if ((this.GMEIIKOGMFO) != (null))
+            {
+                bVar1 = this.GMEIIKOGMFO.IsOpenBoost_Exp();
+                if (bVar1)
+                {
+                    this.GMEIIKOGMFO.ClickBoost_Exp();
+                }
+                if ((this.GMEIIKOGMFO) != (null))
+                {
+                    bVar1 = this.GMEIIKOGMFO.IsOpenedHot_Equip();
+                    if (bVar1)
+                    {
+                        this.GMEIIKOGMFO.ClickHot_Equip();
+                    }
+                    return;
+                }
+            }
+        });
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Character");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, ClickGotoCharacter);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.HMMFDCHJLIL = pUVar23;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Summon");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, ClickSummon);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.FJGNJODCDNL = pUVar23;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Summon/Badge");
+        pGVar20 = pTVar13.gameObject;
+        this.BLLCOELDBFO = pGVar20;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Shop");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () => ClickShop(UI_Cheat.eTAB.TAB0, false, true));
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.HEGEJIOPIMN = pUVar23;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Shop/Badge");
+        pGVar20 = pTVar13.gameObject;
+        this.COHHJIILCON = pGVar20;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/Group_Btn_Goods/Btn_Goods4/Badge");
+        pGVar20 = pTVar13.gameObject;
+        this.FGEDFOMJJGD = pGVar20;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Adventure");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () => PlayCameraAnimation(ECAMERA_STATE.MAIN_TO_CONTENTS));
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pUVar58 = this.KNFNMJPEEAH;
+        this.IPJLNCMHJJN = pUVar23;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Center/Group_Character/Btn_Character0");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        pUVar58[0] = pUVar29;
+        pUVar58 = this.KNFNMJPEEAH;
+        pLVar57 = pUVar58[0].onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            PlayCharacterAnimation(0);
+            ClickBackground();
+        });
+        pUVar58 = this.KNFNMJPEEAH;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Center/Group_Character/Btn_Character1");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        pUVar58[1] = pUVar29;
+        pUVar58 = this.KNFNMJPEEAH;
+        pLVar57 = pUVar58[1].onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            CheckDeletePawn1st();
+            ClickBackground();
+        });
+        pUVar58 = this.KNFNMJPEEAH;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Center/Group_Character/Btn_Character2");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        pUVar58[2] = pUVar29;
+        pUVar58 = this.KNFNMJPEEAH;
+        pLVar57 = pUVar58[2].onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            PlayCharacterAnimation(2);
+            ClickBackground();
+        });
+        pUVar58 = this.KNFNMJPEEAH;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Center/Group_Character/Btn_Character3");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        pUVar58[3] = pUVar29;
+        pUVar58 = this.KNFNMJPEEAH;
+        pLVar57 = pUVar58[3].onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            PlayCharacterAnimation(0);
+            ClickBackground();
+        });
+        pUVar58 = this.KNFNMJPEEAH;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Center/Group_Character/Btn_Character4");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        pUVar58[4] = pUVar29;
+        pUVar58 = this.KNFNMJPEEAH;
+        pLVar57 = pUVar58[4].onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            PlayCharacterAnimation(1);
+            ClickBackground();
+        });
+        uVar59 = 0;
+        do
+        {
+            pTVar63 = this.AJFKKECBIFJ;
+            pTVar13 = this.KBDNFGHPPHO.transform;
+            pOVar25 = uVar59.ToString();
+            pSVar18 = UtilityClass.StrFormat("lobby_3d_main/main_position{0}", pOVar25);
+            pTVar13 = pTVar13.Find(pSVar18);
+            uVar4 = (uVar59) + (1);
+            pTVar63[uVar59] = pTVar13;
+            uVar59 = uVar4;
+        } while ((uVar4) != (5));
+        pUVar16 = this.FDHDKFEKNLE;
+        pUVar60 = pUVar16.onDragStarted;
+        pUVar16.onDragStarted += () => { };
+        pUVar16 = this.FDHDKFEKNLE;
+        pUVar60 = pUVar16.onStoppedMoving;
+        pUVar16.onStoppedMoving += () => { };
+        VStack_90 = new(UI_Lobby.GEDCALLKAAJ, 0, 0);
+        pTVar13 = this.FDHDKFEKNLE.transform;
+        value.y = VStack_90.y;
+        value.x = VStack_90.x;
+        value.z = VStack_90.z;
+        pTVar13.localPosition = value;
+        pUVar14 = this.FDHDKFEKNLE.GetComponent<UIPanel>();
+        pUVar14.clipOffset = new(-(VStack_90.x), VStack_90.y);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Arena");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        this.HGGJCNDIKMC = pUVar29;
+        pUVar28_Sprite = pUVar29.GetComponent<UISprite>();
+        pLVar61.Add(pUVar28_Sprite);
+        pLVar57 = this.HGGJCNDIKMC.onClick;
+        EventDelegate.Set(pLVar57, () => ClickChapter(GameDefine.ChapterType.RealTime_PVP, false, true));
+        pTVar13 = this.HGGJCNDIKMC.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.RealTime_PVP, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        pUVar23.text = pSVar18;
+        pTVar24 = TableManager.Instance;
+        auStack_5a0 = pTVar24.GetChapter(GameDefine.ChapterType.RealTime_PVP, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        auStack_118 = auStack_5a0;
+        pTVar13 = this.HGGJCNDIKMC.transform;
+        pTVar13 = pTVar13.Find("Locked");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        aGStack_628 = auStack_118;
+        GStack_6b0 = aGStack_628;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_6b0);
+        UtilityClass.SetActiveSafe(pGVar20, !bVar6);
+        pTVar13 = this.HGGJCNDIKMC.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_Arena_Position");
+        auStack_738.mBoxCollider = this.HGGJCNDIKMC.GetComponent<BoxCollider>();
+        auStack_738.mTfButton = pTVar13;
+        auStack_738.mTfPostion = pTVar21;
+        this.AKNMGFOLEBK.Add(auStack_738);
+        pUVar15 = this.MOHEOPJHGLC;
+        auStack_738_Chapter = auStack_118;
+        GStack_7c0 = auStack_738_Chapter;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_7c0);
+        pTVar13 = this.HGGJCNDIKMC.transform;
+        pTVar13 = pTVar13.Find("Badge");
+        pGVar20 = pTVar13.gameObject;
+        if (bVar6)
+        {
+            bVar6 = true;
+        }
+        else
+        {
+            bVar6 = false;
+        }
+        UtilityClass.SetActiveSafe(pGVar20, bVar6);
+        if ((this.NGNHHMKFMBI) != (false))
+        {
+            pGVar20 = this.HGGJCNDIKMC.gameObject;
+            UtilityClass.SetActiveSafe(pGVar20, false);
+        }
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Equipment");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () => ClickChapter(GameDefine.ChapterType.Equipment, false, true));
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.Equipment, GameDefine.ChapterIndex.Chapter1, GameDefine.ComplexType.NONE);
+        pUVar23.text = pSVar18;
+        pTVar24 = TableManager.Instance;
+        auStack_5a0 = pTVar24.GetChapter(GameDefine.ChapterType.Equipment, GameDefine.ChapterIndex.Chapter1, GameDefine.ComplexType.NONE);
+        auStack_1a0 = auStack_5a0;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Locked");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        aGStack_628 = auStack_1a0;
+        GStack_848 = aGStack_628;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_848);
+        UtilityClass.SetActiveSafe(pGVar20, !bVar6);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_Equipment_Position");
+        pUVar28_BoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_738.mTfButton = pTVar13;
+        auStack_738.mTfPostion = pTVar21;
+        auStack_738.mBoxCollider = pUVar28_BoxCollider;
+        this.AKNMGFOLEBK.Add(auStack_738);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Pvp");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () => ClickChapter(GameDefine.ChapterType.PVP, false, true));
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.PVP, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        pUVar23.text = pSVar18;
+        pTVar24 = TableManager.Instance;
+        auStack_738_Chapter = pTVar24.GetChapter(GameDefine.ChapterType.PVP, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        auStack_228 = auStack_738_Chapter;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Locked");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        aVStack_8d0 = auStack_228;
+        GStack_958 = aVStack_8d0;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_958);
+        UtilityClass.SetActiveSafe(pGVar20, !bVar6);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_Pvp_Position");
+        auStack_9e0.mBoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_9e0.mTfButton = pTVar13;
+        auStack_9e0.mTfPostion = pTVar21;
+        this.AKNMGFOLEBK.Add(auStack_9e0);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Badge");
+        pGVar20 = pTVar13.gameObject;
+        UIUtilityClass.SetPlayableRival(pGVar20);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Evolution");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () => ClickChapter(GameDefine.ChapterType.Evolution_Material, false, true));
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.Evolution_Material, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        pUVar23.text = pSVar18;
+        pTVar24 = TableManager.Instance;
+        auStack_9e0_Chapter = pTVar24.GetChapter(GameDefine.ChapterType.Evolution_Material, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        auStack_2b0 = auStack_9e0_Chapter;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Locked");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        auStack_a68 = auStack_2b0;
+        GStack_af0 = auStack_a68;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_af0);
+        UtilityClass.SetActiveSafe(pGVar20, !bVar6);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Badge");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        auStack_b78 = auStack_2b0;
+        GStack_c00 = auStack_b78;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_c00);
+        if (bVar6)
+        {
+            pUVar17 = UserInfo.Instance;
+            bVar6 = pUVar17.IsAbleToJoinUltimateEvolution();
+        }
+        else
+        {
+            bVar6 = false;
+        }
+        UtilityClass.SetActiveSafe(pGVar20, bVar6);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_Evolution_Position");
+        auStack_9e0 = new();
+        auStack_9e0.mBoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_9e0.mTfButton = pTVar13;
+        auStack_9e0.mTfPostion = pTVar21;
+        this.AKNMGFOLEBK.Add(auStack_9e0);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_NormalBattle");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            if (LocalPlayerData.mSeason2)
+            {
+                SelectSeason();
+                return;
+            }
+            ClickChapter(GameDefine.ChapterType.NormalBattle, false, true);
+        });
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription("lobby_0006");
+        pUVar23.text = pSVar18;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_NormalBattle_Position");
+        pUVar28_BoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_9e0.mTfButton = pTVar13;
+        auStack_9e0.mTfPostion = pTVar21;
+        auStack_9e0.mBoxCollider = pUVar28_BoxCollider;
+        this.AKNMGFOLEBK.Add(auStack_9e0);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Cronous");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () => ClickChapter(GameDefine.ChapterType.Cronous, false, true));
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.Cronous, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NORMAL);
+        pUVar23.text = pSVar18;
+        pTVar24 = TableManager.Instance;
+        auStack_5a0 = pTVar24.GetChapter(GameDefine.ChapterType.Cronous, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NORMAL);
+        auStack_338 = auStack_5a0;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Locked");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        aGStack_628 = auStack_338;
+        GStack_c88 = aGStack_628;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_c88);
+        UtilityClass.SetActiveSafe(pGVar20, !bVar6);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_Cronous_Position");
+        pUVar28_BoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_738.mTfButton = pTVar13;
+        auStack_738.mTfPostion = pTVar21;
+        auStack_738.mBoxCollider = pUVar28_BoxCollider;
+        this.AKNMGFOLEBK.Add(auStack_738);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Awaken");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () => ClickChapter(GameDefine.ChapterType.Awaken_Material, false, true));
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.Awaken_Material, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        pUVar23.text = pSVar18;
+        pTVar24 = TableManager.Instance;
+        auStack_738_Chapter = pTVar24.GetChapter(GameDefine.ChapterType.Awaken_Material, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        auStack_3c0 = auStack_738_Chapter;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Locked");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        aVStack_8d0 = auStack_3c0;
+        GStack_d10 = aVStack_8d0;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_d10);
+        UtilityClass.SetActiveSafe(pGVar20, !bVar6);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Awaken/Badge");
+        pGVar20 = pTVar13.gameObject;
+        iVar8 = UtilityClass.GetCountAbleToEnterLimitedDungeon(GameDefine.ChapterType.Awaken_Material);
+        if ((iVar8) < (1))
+        {
+            bVar6 = false;
+        }
+        else
+        {
+            pUVar15 = this.MOHEOPJHGLC;
+            auStack_5a0 = auStack_3c0;
+            GStack_d98 = auStack_5a0;
+            bVar6 = pUVar15.IsOpen_Contents(GStack_d98);
+        }
+        UtilityClass.SetActiveSafe(pGVar20, bVar6);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_Awaken_Position");
+        pUVar28_BoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_9e0.mTfButton = pTVar13;
+        auStack_9e0.mTfPostion = pTVar21;
+        auStack_9e0.mBoxCollider = pUVar28_BoxCollider;
+        this.AKNMGFOLEBK.Add(auStack_9e0);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Guild");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, ClickGuildWar);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.GuildWarStone, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        pUVar23.text = pSVar18;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Badge");
+        pGVar20 = pTVar13.gameObject;
+        pUVar17 = UserInfo.Instance;
+        bVar6 = pUVar17.IsAbleToAttack();
+        UtilityClass.SetActiveSafe(pGVar20, bVar6);
+        pGVar20 = pUVar28_Button.gameObject;
+        pGVar20.SetActive(true);
+        x = GameObject.Find("bg_Guild_icon");
+        bVar6 = x != null;
+        if (bVar6)
+        {
+            pGVar20 = GameObject.Find("bg_Guild_icon");
+            pGVar20.SetActive(true);
+        }
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_Guild_Position");
+        pUVar28_BoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_9e0.mTfButton = pTVar13;
+        auStack_9e0.mTfPostion = pTVar21;
+        auStack_9e0.mBoxCollider = pUVar28_BoxCollider;
+        this.AKNMGFOLEBK.Add(auStack_9e0);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Chronicle");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () => ClickChapter(GameDefine.ChapterType.None, false, true));
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.None, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        pUVar23.text = pSVar18;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_Chronicle_Position");
+        pUVar28_BoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_9e0.mTfButton = pTVar13;
+        auStack_9e0.mTfPostion = pTVar21;
+        auStack_9e0.mBoxCollider = pUVar28_BoxCollider;
+        this.AKNMGFOLEBK.Add(auStack_9e0);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Weekly");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            bool bVar1;
+            TableManager pTVar2;
+            CommonMessageBox this_00;
+            string NIALLLEJJJA;
+
+            pTVar2 = TableManager.Instance;
+            bVar1 = pTVar2.IsBlockedFunctionControl("Week_Dungeon_Hide");
+            if (bVar1)
+            {
+                return;
+            }
+            pTVar2 = TableManager.Instance;
+            bVar1 = pTVar2.IsBlockedFunctionControl("Week_Dungeon");
+            if (!(bVar1))
+            {
+                this.ClickChapter(GameDefine.ChapterType.Week, false, true);
+                return;
+            }
+            this_00 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("server_msg0029");
+            this_00.ShowOk(NIALLLEJJJA, "", "", null);
+            return;
+        });
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.Week, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        pUVar23.text = pSVar18;
+        pTVar24 = TableManager.Instance;
+        bVar6 = pTVar24.IsBlockedFunctionControl("Week_Dungeon_Hide");
+        if (bVar6)
+        {
+            pGVar20 = pUVar28_Button.gameObject;
+            UtilityClass.SetActiveSafe(pGVar20, false);
+        }
+        pTVar24 = TableManager.Instance;
+        auStack_5a0 = pTVar24.GetChapter(GameDefine.ChapterType.Week, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        auStack_448 = auStack_5a0;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Locked");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        aGStack_628 = auStack_448;
+        GStack_e20 = aGStack_628;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_e20);
+        UtilityClass.SetActiveSafe(pGVar20, !bVar6);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Weekly/Badge");
+        pGVar20 = pTVar13.gameObject;
+        iVar8 = UtilityClass.GetCountAbleToEnterLimitedDungeon(GameDefine.ChapterType.Week);
+        if ((iVar8) < (1))
+        {
+            bVar6 = false;
+        }
+        else
+        {
+            pUVar15 = this.MOHEOPJHGLC;
+            auStack_5a0 = auStack_448;
+            GStack_ea8 = auStack_5a0;
+            bVar6 = pUVar15.IsOpen_Contents(GStack_ea8);
+        }
+        UtilityClass.SetActiveSafe(pGVar20, bVar6);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_Weekly_Position");
+        pUVar28_BoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_9e0.mTfButton = pTVar13;
+        auStack_9e0.mTfPostion = pTVar21;
+        auStack_9e0.mBoxCollider = pUVar28_BoxCollider;
+        this.AKNMGFOLEBK.Add(auStack_9e0);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_WorldBoss");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar61 = this.KBINOMBIPDF;
+        pUVar33 = pUVar28_Button.GetComponent<UISprite>();
+        pLVar61.Add(pUVar33);
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, () =>
+        {
+            NetworkManager this_00;
+            HttpData_GetWorldBossMain BMNGCPCMGPJ;
+
+            this_00 = NetworkManager.Instance;
+            BMNGCPCMGPJ = new();
+            this_00.SendPacket<HttpData_GetWorldBossMain>(BMNGCPCMGPJ, (KPKFOPLHEJN) =>
+            {
+                WorldBossManager.Instance.mDicWorldBossMainRecv = KPKFOPLHEJN;
+                WorldBossManager.Instance.mVisit = false;
+                ClickChapter(ChapterType.World_Boss, false, true);
+            }, true);
+            return;
+        });
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription_Chapter(GameDefine.ChapterType.World_Boss, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        pUVar23.text = pSVar18;
+        pTVar24 = TableManager.Instance;
+        auStack_5a0 = pTVar24.GetChapter(GameDefine.ChapterType.World_Boss, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        auStack_4d0 = auStack_5a0;
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Locked");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        aGStack_628 = auStack_4d0;
+        GStack_f30 = aGStack_628;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_f30);
+        UtilityClass.SetActiveSafe(pGVar20, !bVar6);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Badge");
+        pGVar20 = pTVar13.gameObject;
+        pUVar15 = this.MOHEOPJHGLC;
+        auStack_738_Chapter = auStack_4d0;
+        GStack_fb8 = auStack_738_Chapter;
+        bVar6 = pUVar15.IsOpen_Contents(GStack_fb8);
+        if (bVar6)
+        {
+            pUVar17 = UserInfo.Instance;
+            pGVar34 = pUVar17.Goods;
+            bVar6 = (0) < (pGVar34.mEnergyOfDimensionTotal);
+        }
+        else
+        {
+            bVar6 = false;
+        }
+        pGVar20.SetActive(bVar6);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("lobby_3d_contents/group_3d_contents/Btn_WorldBoss_Position");
+        pUVar28_BoxCollider = pUVar28_Button.GetComponent<BoxCollider>();
+        auStack_9e0.mTfButton = pTVar13;
+        auStack_9e0.mTfPostion = pTVar21;
+        auStack_9e0.mBoxCollider = pUVar28_BoxCollider;
+        this.AKNMGFOLEBK.Add(auStack_9e0);
+        pLVar35 = new();
+        this.JGGOHPAKBPG = pLVar35;
+        pLVar36 = new();
+        this.KJGGKGDFGDE = pLVar36;
+        pLVar37 = new();
+        this.HNIJCMLNLMD = pLVar37;
+        pLVar37 = new();
+        this.MNKHPMGADML = pLVar37;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Menu/Panel");
+        pGVar20 = pTVar13.gameObject;
+        this.MGDNOMHOLCH = pGVar20;
+        pTVar13 = pGVar20.transform;
+        pTVar13 = pTVar13.Find("Box");
+        pTVar38 = pTVar13.GetComponent<TweenAlpha>();
+        this.ODHBHHFPJMN = pTVar38;
+        pTVar39 = pTVar38.GetComponent<TweenScale>();
+        this.PNMBMFKJLHJ = pTVar39;
+        pLVar57 = pTVar39.onFinished;
+        EventDelegate.Set(pLVar57, BottomMenuTweenEndFunc);
+        pTVar13 = this.MGDNOMHOLCH.transform;
+        pTVar13 = pTVar13.Find("Box/Grid");
+        pTVar13 = pTVar13.transform;
+        iVar65 = 0;
+        while (true)
+        {
+            iVar8 = pTVar13.childCount;
+            if ((iVar8) <= (iVar65))
+            {
+                break;
+            }
+            pLVar35 = this.JGGOHPAKBPG;
+            pOVar25 = (iVar65) + (1);
+            pSVar18 = UtilityClass.StrFormat("Btn_{0}", pOVar25);
+            pTVar21 = pTVar13.Find(pSVar18);
+            pUVar28_Button = pTVar21.GetComponent<UIButton>();
+            pLVar35.Add(pUVar28_Button);
+            pDVar40_Button = this.JGGOHPAKBPG[iVar65];
+            pLVar57 = pDVar40_Button.onClick;
+            EventDelegate.Set(pLVar57, () => ClickMenuList((MENU_TYPE) iVar65));
+            pLVar36 = this.KJGGKGDFGDE;
+            pDVar40_Button = this.JGGOHPAKBPG[iVar65];
+            pTVar21 = pDVar40_Button.transform;
+            pTVar21 = pTVar21.Find("Label");
+            pUVar28_Label = pTVar21.GetComponent<UILabel>();
+            pLVar36.Add(pUVar28_Label);
+            pLVar37 = this.HNIJCMLNLMD;
+            pDVar40_Button = this.JGGOHPAKBPG[iVar65];
+            pTVar21 = pDVar40_Button.transform;
+            pTVar21 = pTVar21.Find("Badge");
+            pDVar40_GameObject = pTVar21.gameObject;
+            pLVar37.Add(pDVar40_GameObject);
+            pLVar37 = this.MNKHPMGADML;
+            pDVar40_Button = this.JGGOHPAKBPG[iVar65];
+            pTVar21 = pDVar40_Button.transform;
+            pTVar21 = pTVar21.Find("Locked");
+            pDVar40_GameObject = pTVar21.gameObject;
+            pLVar37.Add(pDVar40_GameObject);
+            iVar65 = (iVar65) + (1);
+        }
+        this.MGDNOMHOLCH.SetActive(false);
+        pDVar40_GameObject = this.MNKHPMGADML[0xb];
+        bVar6 = this.GetDimensionShiftLock(false);
+        pDVar40_GameObject.gameObject.SetActive(bVar6);
+        pLVar35 = new();
+        this.FLILEHHCOHP = pLVar35;
+        pLVar36 = new();
+        this.IHDBONANKKN = pLVar36;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/Group_Btn_System/Btn_Notice/Panel");
+        pGVar20 = pTVar13.gameObject;
+        this.DNHPACCCNNI = pGVar20;
+        this_04 = NetworkManager.Instance;
+        GVar9 = this_04.GameServerType;
+        if (GVar9 == EGAME_SERVER.JAPAN)
+        {
+            pUVar17 = UserInfo.Instance;
+            auStack_5a0_UserInfo = pUVar17.UserInfoObj;
+            bVar6 = auStack_5a0_UserInfo.mLanguage.Equals("JP");
+            if (bVar6)
+            {
+                pGVar43 = GameInfo.Instance;
+                pSVar18 = pGVar43.CurrentLanguage;
+                pOVar25 = System.Enum.Parse(typeof(GameDefine.ELANGUAGE_TYPE), pSVar18);
+                piVar44 = (GameDefine.ELANGUAGE_TYPE) pOVar25;
+                if ((piVar44) == GameDefine.ELANGUAGE_TYPE.Japanese)
+                {
+                    this.NGFBMKINGCE = true;
+                }
+            }
+        }
+        bVar6 = this.NGFBMKINGCE;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top/Group_Btn_System/Btn_Notice/Panel/Box");
+        pGVar20 = pTVar13.gameObject;
+        if ((bVar6) == (false))
+        {
+            pGVar20.SetActive(true);
+            pTVar13 = this.transform;
+            pTVar13 = pTVar13.Find("Group_Main/UI_Top/Group_Btn_System/Btn_Notice/Panel/Box_Jpn");
+            pGVar20 = pTVar13.gameObject;
+            pGVar20.SetActive(false);
+            pTVar13 = this.DNHPACCCNNI.transform;
+            pTVar13 = pTVar13.Find("Box");
+            pTVar13 = pTVar13.transform;
+            pTVar39 = pTVar13.GetComponent<TweenScale>();
+            this.ELHKDNDFILL = pTVar39;
+            pLVar57 = pTVar39.onFinished;
+            EventDelegate.Set(pLVar57, TopNoticeEndFunc);
+            iVar65 = 0;
+            do
+            {
+                pLVar35 = this.FLILEHHCOHP;
+                pOVar25 = (iVar65) + (1);
+                pSVar18 = UtilityClass.StrFormat("Btn_{0}", pOVar25);
+                pTVar21 = pTVar13.Find(pSVar18);
+                pUVar28_Button = pTVar21.GetComponent<UIButton>();
+                pLVar35.Add(pUVar28_Button);
+                pDVar40_Button = this.FLILEHHCOHP[iVar65];
+                pLVar57 = pDVar40_Button.onClick;
+                EventDelegate.Set(pLVar57, () => ClickNoticeList((NOTICE_TYPE)iVar65));
+                pLVar36 = this.IHDBONANKKN;
+                pDVar40_Button = this.FLILEHHCOHP[iVar65];
+                pTVar21 = pDVar40_Button.transform;
+                pTVar21 = pTVar21.Find("Label");
+                pUVar28_Label = pTVar21.GetComponent<UILabel>();
+                pLVar36.Add(pUVar28_Label);
+                iVar65 = (iVar65) + (1);
+            } while ((iVar65) != (3));
+            pGVar43 = GameInfo.Instance;
+            pSVar18 = pGVar43.CurrentLanguage;
+            pOVar25 = System.Enum.Parse(typeof(GameDefine.ELANGUAGE_TYPE), pSVar18);
+            piVar44 = (GameDefine.ELANGUAGE_TYPE) pOVar25;
+            iVar65 = (int)piVar44;
+            if (((piVar44) != GameDefine.ELANGUAGE_TYPE.Korean) && ((piVar44) != GameDefine.ELANGUAGE_TYPE.Russian))
+            {
+                if ((piVar44) == GameDefine.ELANGUAGE_TYPE.Japanese)
+                {
+                    pUVar29 = this.FLILEHHCOHP[2];
+                    ppSVar54 = "ui_btn_main_notice_5";
+                }
+                else
+                {
+                    pUVar29 = this.FLILEHHCOHP[2];
+                    ppSVar54 = "ui_btn_main_notice_4";
+                }
+                pUVar29.normalSprite = ppSVar54;
+            }
+            pDVar40_Button = this.FLILEHHCOHP[2];
+            pTVar13 = pDVar40_Button.transform;
+            pTVar13 = pTVar13.Find("Background");
+            pUVar28_Sprite = pTVar13.GetComponent<UISprite>();
+            pUVar28_Sprite.MakePixelPerfect();
+        }
+        else
+        {
+            pGVar20.SetActive(false);
+            pTVar13 = this.transform;
+            pTVar13 = pTVar13.Find("Group_Main/UI_Top/Group_Btn_System/Btn_Notice/Panel/Box_Jpn");
+            pGVar20 = pTVar13.gameObject;
+            pGVar20.SetActive(true);
+            pTVar13 = this.DNHPACCCNNI.transform;
+            pTVar13 = pTVar13.Find("Box_Jpn");
+            pTVar13 = pTVar13.transform;
+            pTVar39 = pTVar13.GetComponent<TweenScale>();
+            this.ELHKDNDFILL = pTVar39;
+            pLVar57 = pTVar39.onFinished;
+            EventDelegate.Set(pLVar57, TopNoticeEndFunc);
+            iVar65 = 0;
+            do
+            {
+                pLVar35 = this.FLILEHHCOHP;
+                iVar1 = (iVar65) + (1);
+                pOVar25 = iVar1;
+                pSVar18 = UtilityClass.StrFormat("Box_Jpn_Btn_{0}", pOVar25);
+                pTVar21 = pTVar13.Find(pSVar18);
+                pUVar28_Button = pTVar21.GetComponent<UIButton>();
+                pLVar35.Add(pUVar28_Button);
+                pDVar40_Button = this.FLILEHHCOHP[iVar65];
+                pLVar57 = pDVar40_Button.onClick;
+                EventDelegate.Set(pLVar57, () =>
+                {
+                    if (iVar65 > 0)
+                        ClickNoticeList((NOTICE_TYPE) (iVar65 + 1));
+                    else
+                        ClickNoticeList((NOTICE_TYPE)iVar65);
+                });
+                pLVar36 = this.IHDBONANKKN;
+                pDVar40_Button = this.FLILEHHCOHP[iVar65];
+                pTVar21 = pDVar40_Button.transform;
+                pTVar21 = pTVar21.Find("Label");
+                pUVar28_Label = pTVar21.GetComponent<UILabel>();
+                pLVar36.Add(pUVar28_Label);
+                iVar65 = iVar1;
+            } while ((iVar1) != (3));
+            pTVar13 = this.transform;
+            pTVar13 = pTVar13.Find("Group_Main/UI_Top/Group_Btn_System/Btn_Event_Jpn");
+            pUVar28_Button = pTVar13.GetComponent<UIButton>();
+            pLVar57 = pUVar28_Button.onClick;
+            EventDelegate.Set(pLVar57, () => ClickNoticeList(NOTICE_TYPE.EVENT));
+            pGVar20 = pUVar28_Button.gameObject;
+            pGVar20.SetActive(true);
+        }
+        this.DNHPACCCNNI.SetActive(false);
+        iVar65 = 0;
+        while (true)
+        {
+            iVar8 = this.AKNMGFOLEBK.Count;
+            if ((iVar8) <= (iVar65))
+            {
+                break;
+            }
+            auStack_738 = this.AKNMGFOLEBK[iVar65];
+            pGVar20 = auStack_738.mBoxCollider.gameObject;
+            UtilityClass.SetActiveSafe(pGVar20, false);
+            iVar65 = (iVar65) + (1);
+        }
+        pLVar62 = this.JBADLGFEKCK;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/Group_Btn_Goods");
+        pUVar28_TweenAlpha = pTVar13.GetComponent<TweenAlpha>();
+        pLVar62.Add(pUVar28_TweenAlpha);
+        pLVar62 = this.JBADLGFEKCK;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/Group_Btn_Right");
+        pUVar28_TweenAlpha = pTVar13.GetComponent<TweenAlpha>();
+        pLVar62.Add(pUVar28_TweenAlpha);
+        pLVar62 = this.JBADLGFEKCK;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Top");
+        pUVar28_TweenAlpha = pTVar13.GetComponent<TweenAlpha>();
+        pLVar62.Add(pUVar28_TweenAlpha);
+        pLVar62 = this.JBADLGFEKCK;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom");
+        pUVar28_TweenAlpha = pTVar13.GetComponent<TweenAlpha>();
+        pLVar62.Add(pUVar28_TweenAlpha);
+        pUVar30 = UIManager.Instance;
+        this_07 = pUVar30.mUiCamera;
+        pUVar28_Camera = this_07.GetComponent<Camera>();
+        this.HCKFIMDOPAG = pUVar28_Camera;
+        pTVar13 = this.KBDNFGHPPHO.transform;
+        pTVar13 = pTVar13.Find("CameraLobbyBackGround/CameraBackGround");
+        pUVar28_Camera = pTVar13.GetComponent<Camera>();
+        this.LOGCCNHEFNH = pUVar28_Camera;
+        pTVar13 = pUVar28_Camera.transform;
+        pTVar13 = pTVar13.Find("IgnoreBlurCamera");
+        pUVar28_Camera = pTVar13.GetComponent<Camera>();
+        this.EOIEBFKAKAN = pUVar28_Camera;
+        pTVar13 = pUVar28_Camera.transform;
+        pTVar13 = pTVar13.Find("RenderTextureCamera");
+        pUVar28_Camera = pTVar13.GetComponent<Camera>();
+        this.FBDEAEPEIBF = pUVar28_Camera;
+        pGVar20 = this.LOGCCNHEFNH.gameObject;
+        this_08 = pGVar20.AddComponent<UI_Lobby_BackGroundCameraScroll>();
+        this.GBFBPPKBNHO = this_08;
+        this_08.Init(this);
+        pUVar45 = this.KBDNFGHPPHO.GetComponent<Animator>();
+        this.JILFADICGGE = pUVar45;
+        pDVar46 = new();
+        this.EHDOPGELKAO = pDVar46;
+        iVar8 = Animator.StringToHash("Base Layer.main");
+        pDVar46.Add(ECAMERA_STATE.MAIN, iVar8);
+        pDVar46 = this.EHDOPGELKAO;
+        iVar8 = Animator.StringToHash("Base Layer.main_to_contents");
+        pDVar46.Add(ECAMERA_STATE.MAIN_TO_CONTENTS, iVar8);
+        pDVar46 = this.EHDOPGELKAO;
+        iVar8 = Animator.StringToHash("Base Layer.contents");
+        pDVar46.Add(ECAMERA_STATE.CONTENTS, iVar8);
+        pDVar46 = this.EHDOPGELKAO;
+        iVar8 = Animator.StringToHash("Base Layer.contents_to_main");
+        pDVar46.Add(ECAMERA_STATE.CONTENTS_TO_MAIN, iVar8);
+        pTVar13 = this.transform;
+        pTVar39_LobbyObject = pTVar13.GetComponentInChildren<UI_Lobby_Object>();
+        this.OOJLADBJHOL = pTVar39_LobbyObject;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Visit/Btn_Visit_Exit");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, ClickVisitExit);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription("battleresult_0033");
+        pUVar23.text = pSVar18;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Visit/Btn_Visit_Character");
+        pUVar28_Button = pTVar13.GetComponent<UIButton>();
+        pLVar57 = pUVar28_Button.onClick;
+        EventDelegate.Set(pLVar57, ClickGotoCharacter);
+        pTVar13 = pUVar28_Button.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        pTVar24 = TableManager.Instance;
+        pSVar18 = pTVar24.GetDescription("common0018");
+        pUVar23.text = pSVar18;
+        pUVar17 = UserInfo.Instance;
+        bVar6 = pUVar17.IsDoingVisit();
+        if (bVar6)
+        {
+            this.OOJLADBJHOL.DoVisit();
+        }
+        this_14 = this.LJBMMAPGGNA;
+        pUVar17 = UserInfo.Instance;
+        bVar6 = pUVar17.IsDoingVisit();
+        this_14.enabled = !bVar6;
+        pSVar18 = "Object/Prefab/bg_mainlobby_nexus01";
+        pTVar24 = TableManager.Instance;
+        pUVar17 = UserInfo.Instance;
+        auStack_5a0_Character = pTVar24.GetCharacterTable(pUVar17.mNexusObj.mId);
+        switch (auStack_5a0_Character.mGrade)
+        {
+            case 2:
+                ppSVar54 = "Object/Prefab/bg_mainlobby_nexus02";
+                pSVar49 = ppSVar54;
+                break;
+            case 3:
+                ppSVar54 = "Object/Prefab/bg_mainlobby_nexus03";
+                pSVar49 = ppSVar54;
+                break;
+            case 4:
+                ppSVar54 = "Object/Prefab/bg_mainlobby_nexus04";
+                pSVar49 = ppSVar54;
+                break;
+            case 5:
+                ppSVar54 = "Object/Prefab/bg_mainlobby_nexus05";
+                pSVar49 = ppSVar54;
+                break;
+            default:
+                pSVar49 = "Object/Prefab/bg_mainlobby_nexus06";
+                if (auStack_5a0_Character.mGrade != 6)
+                {
+                    pSVar49 = pSVar18;
+                }
+                break;
+        }
+
+        pUVar11 = UPResourceManager.Instance;
+        pMVar19 = pUVar11.LoadResource<GameObject>(pSVar49, null, -(1), null, UPSoundManager.Type.None);
+        pTVar13 = pMVar19.transform;
+        pTVar21 = this.KBDNFGHPPHO.transform;
+        pTVar21 = pTVar21.Find("bg_island/nexus_position");
+        pTVar13.parent = pTVar21;
+        pTVar13 = pMVar19.transform;
+        VVar71 = Vector3.zero;
+        pTVar13.localPosition = VVar71;
+        pTVar13 = pMVar19.transform;
+        VVar71 = Vector3.zero;
+        value_02 = Quaternion.Euler(VVar71);
+        pTVar13.localRotation = value_02;
+        pTVar13 = pMVar19.transform;
+        VVar71 = Vector3.one;
+        pTVar13.localScale = VVar71;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Panel/Btn_Background");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        this.DLKMIHAPBFA = pUVar29;
+        pLVar57 = pUVar29.onClick;
+        EventDelegate.Set(pLVar57, ClickBackground);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Btn_Home");
+        pUVar29 = pTVar13.GetComponent<UIButton>();
+        this.IJCPEGGIHBN = pUVar29;
+        pLVar57 = pUVar29.onClick;
+        EventDelegate.Set(pLVar57, () => PlayCameraAnimation(ECAMERA_STATE.CONTENTS_TO_MAIN));
+        pTVar13 = this.IJCPEGGIHBN.transform;
+        pTVar13 = pTVar13.Find("Label");
+        pUVar23 = pTVar13.GetComponent<UILabel>();
+        this.ODGJHANDDDG = pUVar23;
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/UI_Bottom/Btn_Menu/Background");
+        pTVar21 = pTVar13.Find("hamburger");
+        pTVar38 = pTVar21.GetComponent<TweenAlpha>();
+        this.NHLELAAKFOD = pTVar38;
+        pTVar21 = pTVar13.Find("hamburger");
+        pTVar47 = pTVar21.GetComponent<TweenRotation>();
+        this.GGMFMJAMDHB = pTVar47;
+        pTVar21 = pTVar13.Find("hamburger");
+        pTVar39 = pTVar21.GetComponent<TweenScale>();
+        this.LGKNACCPMJE = pTVar39;
+        pTVar21 = pTVar13.Find("X");
+        pTVar38 = pTVar21.GetComponent<TweenAlpha>();
+        this.NOHOOHHOBFC = pTVar38;
+        pTVar21 = pTVar13.Find("X");
+        pTVar47 = pTVar21.GetComponent<TweenRotation>();
+        this.DMBEPADLCOC = pTVar47;
+        pTVar13 = pTVar13.Find("X");
+        pTVar39 = pTVar13.GetComponent<TweenScale>();
+        this.CCABBIAPPNA = pTVar39;
+        this.NHLELAAKFOD.PlayReverse();
+        this.GGMFMJAMDHB.PlayReverse();
+        this.LGKNACCPMJE.PlayReverse();
+        this.NOHOOHHOBFC.PlayReverse();
+        this.DMBEPADLCOC.PlayReverse();
+        this.CCABBIAPPNA.PlayReverse();
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Questbar");
+        pGVar20 = pTVar13.gameObject;
+        this_09 = pGVar20.AddComponent<UI_Lobby_QuestBar>();
+        this.NKILEHJBEDI = this_09;
+        pTVar13 = this.transform;
+        this_09.Init(pTVar13);
+        pUVar17 = UserInfo.Instance;
+        bVar6 = pUVar17.IsDoingVisit();
+        if (bVar6)
+        {
+            this.NKILEHJBEDI.SetState(UI_Lobby_QuestBar.eSTATE.DISABLE);
+        }
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Main/Group_Btn_Right");
+        pGVar20 = pTVar13.gameObject;
+        this_10 = pGVar20.AddComponent<UI_Lobby_RightButtons>();
+        this.GMEIIKOGMFO = this_10;
+        this_10.Init(ClickBackground);
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Indicator");
+        pGVar20 = pTVar13.gameObject;
+        this.FEGDKBDAPII = pGVar20;
+        pTVar13 = pGVar20.transform;
+        pTVar13 = pTVar13.Find("To_Battle");
+        pGVar20 = pTVar13.gameObject;
+        this.DDHDLMNLHIJ = pGVar20;
+        pTVar13 = this.FEGDKBDAPII.transform;
+        pTVar13 = pTVar13.Find("To_Lobby");
+        pGVar20 = pTVar13.gameObject;
+        this.HGKOFICMBNI = pGVar20;
+        this.FEGDKBDAPII.SetActive(false);
+        pGVar20 = this.DDHDLMNLHIJ.gameObject;
+        pGVar20.SetActive(false);
+        pGVar20 = this.HGKOFICMBNI.gameObject;
+        pMVar52 = null;
+        pGVar20.SetActive(false);
+        this.SetMainLabel();
+        pTVar24 = TableManager.Instance;
+        GVar70 = pTVar24.GetGameInfo(0xc3501, 0);
+        pUVar17 = UserInfo.Instance;
+        auStack_5a0_UserInfo = pUVar17.UserInfoObj;
+        if ((auStack_5a0_UserInfo.mLevel) < (GVar70.mValue01))
+        {
+            pDVar40_GameObject = this.MNKHPMGADML[2];
+            pGVar20 = pDVar40_GameObject.gameObject;
+            pGVar20.SetActive(true);
+        }
+        pTVar13 = this.transform;
+        pTVar13 = pTVar13.Find("Group_Font_Test/Label_Bold");
+        if ((pTVar13) != (null))
+        {
+            pGVar20 = pTVar13.gameObject;
+            pUVar23 = pGVar20.GetComponent<UILabel>();
+            pTVar13 = this.transform;
+            pTVar13 = pTVar13.Find("Group_Font_Test/Label_Medium");
+            pGVar20 = pTVar13.gameObject;
+            CAEALONCJBN = pGVar20.GetComponent<UILabel>();
+            pUVar11 = UPResourceManager.Instance;
+            pUVar11.AddRebuildFont(pUVar23);
+            pUVar11 = UPResourceManager.Instance;
+            pUVar11.ResetRebuildFont(pUVar23);
+            pGVar43 = GameInfo.Instance;
+            pSVar18 = pGVar43.CurrentLanguage;
+            pSVar49 = GameDefine.ELANGUAGE_TYPE.Japanese.ToString();
+            bVar6 = pSVar18 != pSVar49;
+            if (bVar6)
+            {
+                pUVar11 = UPResourceManager.Instance;
+                pUVar11.ResetRebuildFont(CAEALONCJBN);
+                pUVar11 = UPResourceManager.Instance;
+                pUVar11.AddRebuildFont(CAEALONCJBN);
+            }
+            pUVar17 = UserInfo.Instance;
+            bVar6 = pUVar17.IsDoingVisit();
+            if (!(bVar6))
+            {
+                pUVar30 = UIManager.Instance;
+                this_12 = pUVar30.CreateSubUI(UIManager.eSUB_UI.UI_TopInfo) as UI_TopInfo;
+                this.HEFEKHLDEBK = this_12;
+                this_12.ShowLobbyType();
+            }
+            this.FEEMAHMHBHB = false;
+            this.PEBLNNGJNIM = false;
+            pTVar13 = this.transform;
+            pTVar13 = pTVar13.Find("Btn_chat");
+            pUVar29 = pTVar13.GetComponent<UIButton>();
+            this.EELPIMNJPJB = pUVar29;
+            pTVar13 = this.transform;
+            pTVar13 = pTVar13.Find("Btn_chat");
+            pGVar20 = pTVar13.gameObject;
+            pGVar20.SetActive(false);
+            pLVar57 = this.EELPIMNJPJB.onClick;
+            EventDelegate.Set(pLVar57, () =>
+            {
+                ChatManager.Instance.OpenMainUI();
+            });
+            pTVar13 = this.EELPIMNJPJB.transform;
+            pTVar13 = pTVar13.Find("Background/Badge");
+            pGVar20 = pTVar13.gameObject;
+            this.JNCMMLHICOF = pGVar20;
+            UtilityClass.SetActiveSafe(pGVar20, false);
+            pTVar13 = this.transform;
+            pTVar13 = pTVar13.Find("Btn_Chat_Goodwill");
+            pUVar29 = pTVar13.GetComponent<UIButton>();
+            this.ANMOAOKEKKJ = pUVar29;
+            pLVar57 = pUVar29.onClick;
+            EventDelegate.Set(pLVar57, () =>
+            {
+                ChatManager.Instance.OpenMainUI();
+            });
+            pUVar17 = UserInfo.Instance;
+            bVar6 = pUVar17.IsDoingVisit();
+            if (bVar6)
+            {
+                pGVar20 = this.EELPIMNJPJB.gameObject;
+                pGVar20.SetActive(false);
+                pTVar13 = this.ANMOAOKEKKJ.transform;
+                this_02.Init_1(pTVar13, UI_ChatBar.eCHAT_TYPE.TYPE_A);
+                pTVar13 = this.ANMOAOKEKKJ.transform;
+                pTVar13 = pTVar13.Find("Badge");
+                pGVar20 = pTVar13.gameObject;
+                this.NELPNOHAGDB = pGVar20;
+                UtilityClass.SetActiveSafe(pGVar20, false);
+            }
+            else
+            {
+                pGVar20 = this.ANMOAOKEKKJ.gameObject;
+                pGVar20.SetActive(false);
+            }
+            pTVar13 = this.transform;
+            pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Guild/Locked");
+            pGVar20 = pTVar13.gameObject;
+            this.IKPJPBIMPLO = pGVar20;
+            pTVar13 = this.transform;
+            pTVar13 = pTVar13.Find("Group_Main/UI_Banner");
+            pLVar62 = this.JBADLGFEKCK;
+            if ((pTVar13) != (null))
+            {
+                pTVar21 = pTVar13.Find("Group_EventBanner");
+                pUVar28_TweenAlpha = pTVar21.GetComponent<TweenAlpha>();
+                pLVar62.Add(pUVar28_TweenAlpha);
+                pGVar20 = pTVar13.gameObject;
+                pGVar20.SetActive(false);
+                pTVar24 = TableManager.Instance;
+                bVar6 = pTVar24.IsBlockedFunctionControl("LobbyEventBanner");
+                if (bVar6)
+                {
+                    pGVar43 = GameInfo.Instance;
+                    bVar6 = pGVar43.IsClearedStage(0x70, true);
+                    if (bVar6)
+                    {
+                        this.StartCoroutine("GroupBtnGoodsPosition");
+                        pTVar21 = pTVar13.Find("Group_EventBanner");
+                        pGVar20 = pTVar21.gameObject;
+                        pGVar20.AddComponent<UI_Lobby_Event_Banner>();
+                        pTVar13.gameObject.SetActive(true);
+                    }
+                }
+                pMVar52 = this.RefreshNexus(pMVar19);
+                this.StartCoroutine(pMVar52);
+                this.RefreshPawns();
+                pMVar52 = this.PlayCharacterAnimation_1();
+                this.StartCoroutine(pMVar52);
+                this.UpdateLocalUIBadges();
+                this_13 = this.OKCIHCHMAPN;
+                pPVar51 = UserInfo.Instance;
+                this_13[UI_Lobby.MENU_TYPE.EXPEDITION] = (0) < (pPVar51.mExpeditionRewardCount);
+                pDVar40_GameObject = this.HNIJCMLNLMD[0xe];
+                bVar6 = this.OKCIHCHMAPN[UI_Lobby.MENU_TYPE.EXPEDITION];
+                UtilityClass.SetActiveSafe(pDVar40_GameObject, bVar6);
+                pTVar13 = this.transform;
+                pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Equipment/Btn_Help");
+                UIUtilityClass.SetHelpButton(pTVar13, 0x290a4);
+                pTVar13 = this.transform;
+                pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Evolution/Btn_Help");
+                UIUtilityClass.SetHelpButton(pTVar13, 0x29108);
+                pTVar13 = this.transform;
+                pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Cronous/Btn_Help");
+                UIUtilityClass.SetHelpButton(pTVar13, 0x291d0);
+                pTVar13 = this.transform;
+                if ((pTVar13) != (null))
+                {
+                    pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Awaken/Btn_Help");
+                    UIUtilityClass.SetHelpButton(pTVar13, 0x2916c);
+                    pTVar13 = this.transform;
+                    pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Weekly/Btn_Help");
+                    UIUtilityClass.SetHelpButton(pTVar13, 0x29234);
+                    pTVar13 = this.transform;
+                    if ((pTVar13) != (null))
+                    {
+                        pTVar13 = pTVar13.Find("Group_Contents/Scroll_Contents/Grid/Group_Page0/Btn_Arena/Btn_Help");
+                        UIUtilityClass.SetHelpButton(pTVar13, 0x29874);
+                        pLVar10 = LoadingTimeProfiler.Instance;
+                        if ((pLVar10) != (null))
+                        {
+                            pLVar10.ProfilingLoad("UI_Lobby Awake");
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private void SelectSeason()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void PlayCharacterAnimation(int FGNBLEPEEJI)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetMainLabel()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void UpdateLocalUIBadges()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void RefreshPawns()
+    {
+        throw new NotImplementedException();
+    }
+
+    private IEnumerator RefreshNexus(GameObject LFLEGOAPJNH)
+    {
+        throw new NotImplementedException();
+    }
+
+    private IEnumerator PlayCharacterAnimation_1()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void InitLeftButton()
+    {
+        throw new NotImplementedException();
+    }
+
+    private bool GetDimensionShiftLock(bool HDGGKDFNOHH = false)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void RefreshPawnBottomShadow()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickGotoCharacter()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickMenu()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickNotice()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickPost()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickProfile()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickProfiler()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickSummon()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickBackground()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickGuildWar()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickNoticeList(NOTICE_TYPE DLDFJOJNCJD)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickShop(UI_Cheat.eTAB OJONMFMKKMO, bool EGFCNMKDFLB = false, bool PACBHGPDICK = true)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickVisitExit()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickChapter(GameDefine.ChapterType EODEHPPLFGM, bool CAAEMJPJKCJ = false, bool NEGGNPDOLKN = true)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void BottomMenuTweenEndFunc()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void TopNoticeEndFunc()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void CheckDeletePawn1st()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickMenuList(MENU_TYPE KCKNAKMIEIK)
+    {
+        throw new NotImplementedException();
+    }
+}

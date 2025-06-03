@@ -1,3 +1,5 @@
+using Quest.Enum;
+
 namespace Quest.Struct
 {
     public class CountSet

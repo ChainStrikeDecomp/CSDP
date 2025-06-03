@@ -990,4 +990,9 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         ResetResource(true);
         return;
     }
+
+    internal void ResetRebuildFont(UILabel CAEALONCJBN)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -254,6 +254,11 @@ public static class UtilityClass
         return VVar5;
     }
 
+    internal static int GetCountAbleToEnterLimitedDungeon(GameDefine.ChapterType DFJLOANLGCJ)
+    {
+        throw new NotImplementedException();
+    }
+
     static UtilityClass()
     {
         StringBuilder sb = new();

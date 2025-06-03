@@ -112,8 +112,8 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         SceneType UVar1;
         UPSceneManager this_00;
         Dictionary<int, TCPRealTimePVPClient> this_01;
-        TCPRealTimePVPClient.Matching this_02;
-        TCPRealTimePVPClient.Battle this_03;
+        TCPRealTimePVPClient_Matching this_02;
+        TCPRealTimePVPClient_Battle this_03;
         List<PvPBattleCharacterInfoStr> pLVar2;
         List<RealTimePvpOpenTimeInfo> this_04;
 
@@ -196,5 +196,41 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     public void MatchingUserDisConnected()
     {
         throw new NotImplementedException();
+    }
+
+    public List<GameDefine.RealTimePvpOpenTimeInfo> GetListOpenTimeInfo()
+    {
+        return this.GJPGNGAPKHO;
+    }
+
+    public bool IsArenaOpen()
+    {
+        int iVar1;
+        int iVar2;
+        RealTimePvpOpenTimeInfo GVar3;
+        int index;
+        DateTime local_48;
+
+        local_48 = ServerTimeInfo.GetServerCurrentTime(false);
+        iVar1 = local_48.Hour; // probably not correct btw.
+        index = 0;
+        do
+        {
+            iVar2 = this.GJPGNGAPKHO.Count;
+            if ((iVar2) <= (index))
+            {
+                return false;
+            }
+            GVar3 = this.GJPGNGAPKHO[index];
+            if ((GVar3.mStartTime) <= (iVar1))
+            {
+                GVar3 = this.GJPGNGAPKHO[index];
+                if ((iVar1) < (GVar3.mEntTime))
+                {
+                    return true;
+                }
+            }
+            index = (index) + (1);
+        } while (true);
     }
 }

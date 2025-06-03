@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class UI_Lobby_QuestBar : MonoBehaviour
@@ -23,5 +24,15 @@ public class UI_Lobby_QuestBar : MonoBehaviour
     static UI_Lobby_QuestBar()
     {
         QuestBarState = eSTATE.OPEN;
+    }
+
+    internal void Init(Transform EEEDHJHDAME)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void SetState(eSTATE IINBFAGPPKF)
+    {
+        throw new NotImplementedException();
     }
 }

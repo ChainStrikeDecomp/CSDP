@@ -5,7 +5,7 @@ using UnityEngine;
 
 public static class PHelper
 {
-    public static void CheckPatch(PatchEventReceiver KPPBJBBGNJO)
+    public static void CheckPatch(PCore.PatchEventReceiver KPPBJBBGNJO)
     {
         PCore this_00;
         this_00 = PCore.Instance;

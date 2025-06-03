@@ -1,3 +1,5 @@
+using System;
+
 namespace Goto
 {
     public class ToMove : SingletonT<ToMove>
@@ -26,6 +28,26 @@ namespace Goto
             ToMove._FCJPNGBHKLG_k__BackingField = false;
             return;
         }
+
+        public static ActionPack GetData()
+        {
+            ToMove pPVar2;
+            ActionPack pIVar3;
+
+            if ((ToMove._HDPHDCOGCID_k__BackingField) == (false))
+            {
+                pPVar2 = ToMove.Instance;
+                pIVar3 = pPVar2.HAJFLIPGIGM;
+            }
+            else
+            {
+                pPVar2 = ToMove.Instance;
+                pIVar3 = pPVar2.HAJFLIPGIGM;
+                ToMove.Clear();
+            }
+            return pIVar3;
+        }
+
 
     }
 }

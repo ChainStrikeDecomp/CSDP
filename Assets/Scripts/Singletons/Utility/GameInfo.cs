@@ -186,6 +186,11 @@ public class GameInfo : SingletonT<GameInfo>
         set => _IFIBMNKBJKJ_k__BackingField = value;
     }
 
+    public GameDefine.ChapterStr CurrentChapter
+    {
+        get => ENAGKEIJEAF;
+    }
+
     public GameDefine.ESTAGE_TYPE GetStageType()
     {
         return this._IFIBMNKBJKJ_k__BackingField.mStage_type;
@@ -421,6 +426,21 @@ public class GameInfo : SingletonT<GameInfo>
         return;
     }
 
+    public GameDefine.MapTableStr GetMapTableByRound(int NMAOPELFPDP)
+    {
+        TableManager pTVar1;
+        StageStr GStack_258;
+        GameDefine.RoundTableStr GStack_160;
+        StageStr auStack_138;
+
+        pTVar1 = TableManager.Instance;
+        auStack_138 = this._IFIBMNKBJKJ_k__BackingField;
+        GStack_258 = auStack_138;
+        GStack_160 = pTVar1.GetRoundTable(GStack_258, NMAOPELFPDP);
+        pTVar1 = TableManager.Instance;
+        return pTVar1.GetMapTable(GStack_160.mMapTableID);
+    }
+
 
     public GameInfo()
     {
@@ -488,6 +508,41 @@ public class GameInfo : SingletonT<GameInfo>
         this_13 = new();
         this.MFCAHDGJIBG = this_13;
         return;
+    }
+
+    public bool IsClearedStage(int DKFIDMMMPEN, bool BCKEKBJANNF)
+    {
+        bool bVar1;
+        DungeonStageObj GStack_68;
+        if ((DKFIDMMMPEN) == (0))
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            bVar1 = this.EEPHANMAIAA.ContainsKey(DKFIDMMMPEN);
+            if (bVar1)
+            {
+                GStack_68 = this.EEPHANMAIAA[DKFIDMMMPEN];
+                bVar1 = (GStack_68.mRank) != (0);
+            }
+            else
+            {
+                bVar1 = false;
+            }
+        }
+        return bVar1;
+    }
+
+    public DungeonStageObj GetStageInProgress(int DKFIDMMMPEN)
+    {
+        bool bVar1;
+        bVar1 = this.EEPHANMAIAA.ContainsKey(DKFIDMMMPEN);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.EEPHANMAIAA[DKFIDMMMPEN];
     }
 
 }

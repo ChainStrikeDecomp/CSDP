@@ -6193,4 +6193,47 @@ public class GameDefine
         public int mAgainSummonCount;
         public bool mIsBornCombinationing;
     }
+
+    static GameDefine()
+    {
+        string pSVar2;
+        Color CStack_50;
+        Color CStack_40;
+
+        CStack_40 = new(1.0f, 1.0f, 1.0f);
+        BRIGHTNESS_NORMAL = CStack_40;
+        CStack_50 = new(0.5f, 0.5f, 0.5f);
+        BRIGHTNESS_HALF = CStack_50;
+        RESOURCE_NAME_MISSION_ITEM_EFFECT1 = "Fx/Prefab/Common/e_common_item";
+        RESOURCE_NAME_MISSION_ITEM_EFFECT2 = "Fx/Prefab/Common/e_common_itemloot";
+        RESOURCE_NAME_BOTTOM_SHADOW = "Fx/Prefab/Common/e_common_shadow";
+        RESOURCE_NAME_CAHNGE_AP_PROJECTILE_PLAYER = "Projectile/common_skill_change_ap_player";
+        RESOURCE_NAME_CAHNGE_AP_PROJECTILE_ENEMY = "Projectile/common_skill_change_ap_enemy";
+        GUILD_EMBLEM_SYMBOL_NUMBER = 10;
+        GUILD_EMBLEM_SYMBOL_COLOR_NUMBER = 10;
+        GUILD_EMBLEM_FRAME_NUMBER = 10;
+        GUILD_EMBLEM_FRAME_COLOR_NUMBER = 10;
+        ANIM_EVENT_WP_DISSOLVE_VALUE = "wp_dissolve_value";
+        ANIM_EVENT_HACKLE_TILE = "hackle_tile";
+        ANIM_EVENT_JUMP_TILE = "jump_tile";
+        ANIM_EVENT_JUMP_TILE_1 = "jump_tile1";
+        ANIM_EVENT_JUMP_TILE_2 = "jump_tile2";
+        MAP_EFFECT_TRANSFORM_NAME = "bg_fx";
+        EFFECT_CRITICAL_SCREEN_EFFECT = "Skilldata/ScreenFlashEffect/c_s_critical_screen_effect";
+        EFFECT_COMBINATION_SCREEN_EFFECT = "Skilldata/ScreenFlashEffect/c_s_combination_";
+        TWEEN_COLOR_TINT = "Direction/Prefab/tween_tintcolor";
+        TEXTURE_FREEZE_STATE = "Char/Texture/c_t_ice00";
+        pSVar2 = "Fx/Texture/e_t_ice_normal_1";
+        TEXTURE_FREEZE_BUMPMAP = "Fx/Texture/e_t_ice_normal_1";
+        TEXTURE_STONE_STATE = "Char/Texture/c_t_stone00";
+        TEXTURE_STONE_BUMPMAP = pSVar2;
+        ADDITIONAL_EFFECT_CAMERA = "Camera/AdditionalEffectCamera";
+        TILE_COLOR_GREEN = new(0, 0, 0);
+        TILE_COLOR_BLACK = new(0, 0, 0);
+        TILE_COLOR_RED = new(0, 0, 0);
+        TILE_COLOR_BLUE = new(0, 0, 0);
+        TILE_COLOR_ORANGE = new(0, 0, 0);
+        TILE_COLOR_SKY_BLUE = new(0, 0, 0);
+        return;
+    }
 }

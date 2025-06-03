@@ -1067,7 +1067,7 @@ public class UIManager : MonoSingletonT<UIManager>
         string pSVar4;
         BaseMainUI pBVar5;
         GameObject pOVar6;
-        UI_WorldMap_Parameter pUVar9;
+        BaseMainUI pUVar9;
         UPResourceManager this_01;
         eMAIN_UI local_34;
 
