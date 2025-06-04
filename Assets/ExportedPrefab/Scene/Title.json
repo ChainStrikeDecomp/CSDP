@@ -1,0 +1,107 @@
+{
+    "sceneName": "Title",
+    "objects": [
+        {
+            "assetName": "TitleSceneController",
+            "collection": "level2",
+            "pathId": "1",
+            "enabled": true,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "level2",
+                    "pathId": "3",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)"
+                    }
+                },
+                {
+                    "className": "TitleSceneController",
+                    "collection": "level2",
+                    "pathId": "10",
+                    "builtin": false,
+                    "propertyReprs": {}
+                }
+            ]
+        },
+        {
+            "assetName": "Camera",
+            "collection": "level2",
+            "pathId": "2",
+            "enabled": true,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "level2",
+                    "pathId": "4",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                        "m_LocalPosition": "vec3(2.63, 0, 0)",
+                        "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "level2",
+                    "pathId": "5",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_BackGroundColor": "color(0, 0, 0, 0.019607844)",
+                        "m_ClearFlags": "int(1)",
+                        "m_CullingMask": "dict(m_Bits = 1)",
+                        "m_Depth": "int(0)",
+                        "m_Enabled": "int(1)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(60)",
+                        "m_FocalLength": "int(50)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_GateFitMode": "int(2)",
+                        "m_HDR": "bool(false)",
+                        "m_LensShift": "vec2(0, 0)",
+                        "near clip plane": "float(0.3)",
+                        "m_NormalizedViewPortRect": "rect(0, 0, 1, 1)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "int(5)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_SensorSize": "vec2(36, 24)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_TargetTexture": ""
+                    }
+                },
+                {
+                    "className": "FlareLayer",
+                    "collection": "level2",
+                    "pathId": "8",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "GUILayer",
+                    "collection": "level2",
+                    "pathId": "6",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                }
+            ]
+        }
+    ]
+}

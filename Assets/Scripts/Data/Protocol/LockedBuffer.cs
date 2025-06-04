@@ -40,4 +40,15 @@ public class LockedBuffer
         return iVar1;
     }
 
+    public void Clear()
+    {
+        bool abStack_24 = false;
+        Monitor.Enter(KOBFLENCOMD, ref abStack_24);
+        EEMPANPDDMP = 0;
+        if (abStack_24)
+        {
+            Monitor.Exit(KOBFLENCOMD);
+        }
+    }
+
 }

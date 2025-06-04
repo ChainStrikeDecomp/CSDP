@@ -1,7 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using static GameDefine;
 
@@ -14,6 +11,15 @@ public class DeviceInfo
     {
         get
         {
+#if UNITY_EDITOR
+            if ((DeviceInfo.HLKCOFKOKAO) == (0))
+            {
+                HLKCOFKOKAO = SystemInfo.systemMemorySize;
+            }
+            return HLKCOFKOKAO;
+#elif UNITY_IOS
+            throw new NotImplementedException();
+#elif UNITY_ANDROID
             int iVar1;
             if ((DeviceInfo.HLKCOFKOKAO) == (0))
             {
@@ -21,6 +27,7 @@ public class DeviceInfo
                 DeviceInfo.HLKCOFKOKAO = iVar1;
             }
             return DeviceInfo.HLKCOFKOKAO;
+#endif
         }
     }
 

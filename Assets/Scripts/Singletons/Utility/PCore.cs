@@ -635,4 +635,12 @@ public class PCore : MonoSingletonT<PCore>
     {
         return this.KJLLHFMBOAF;
     }
+
+    public PCore()
+    {
+        this.NNLCFFFJBGG = new();
+        this.IKFCIABKJLJ = new();
+        this.AMKMNMKLAKF = new();
+        this.IJODANMKBLJ = String.Empty;
+    }
 }

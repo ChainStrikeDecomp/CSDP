@@ -267,77 +267,66 @@ public class UPSoundManager : MonoSingletonT<UPSoundManager>
         List<AudioSource> this_00;
         AudioSource this_01;
         UnityEngine.Object pOVar4;
-        uint uVar6;
-        Transform[] pTVar7;
         int index;
-        KeyValuePair<Type, List<UnityEngine.AudioSource>> auVar9;
-        Dictionary<Type, List<UnityEngine.AudioSource>>.Enumerator auStack_c8;
-        KeyValuePair<Type, List<UnityEngine.AudioSource>> auStack_a0;
-        Dictionary<Type, List<UnityEngine.AudioSource>>.Enumerator pDStack_90;
+        KeyValuePair<Type, List<AudioSource>> auVar9;
+        Dictionary<Type, List<AudioSource>>.Enumerator auStack_c8;
+        KeyValuePair<Type, List<AudioSource>> auStack_a0;
+        Dictionary<Type, List<AudioSource>>.Enumerator pDStack_90;
 
-        if ((this.FLLIHNPKMPI) != (null))
+        if ((this.FLLIHNPKMPI) == (null))
         {
-            auStack_c8 = this.FLLIHNPKMPI.GetEnumerator();
-            pDStack_90 = auStack_c8;
+            return;
+        }
+        auStack_c8 = this.FLLIHNPKMPI.GetEnumerator();
+        pDStack_90 = auStack_c8;
+        while (true)
+        {
             uVar3 = pDStack_90.MoveNext();
-            while (uVar3)
+            if (!uVar3)
             {
-                auVar9 = pDStack_90.Current;
-                auStack_a0 = auVar9;
-                this_00 = auStack_a0.Value;
-                iVar2 = this_00.Count;
-                if ((0) < (iVar2))
+                pDStack_90.Dispose();
+                return;
+            }
+            auVar9 = pDStack_90.Current;
+            auStack_a0 = auVar9;
+            this_00 = auStack_a0.Value;
+            iVar2 = this_00.Count;
+            if ((0) < (iVar2))
+            {
+                index = 0;
+                do
                 {
-                    index = 0;
-                    do
+                    this_01 = this_00[index];
+                    bVar1 = this_01 != null;
+                    if (bVar1)
                     {
-                        this_01 = this_00[index];
+                        this_01.Stop();
                         bVar1 = this_01 != null;
                         if (bVar1)
                         {
-                            this_01.Stop();
-                            bVar1 = this_01 != null;
+                            pOVar4 = this_01.gameObject;
+                            bVar1 = pOVar4 != null;
                             if (bVar1)
                             {
                                 pOVar4 = this_01.gameObject;
-                                bVar1 = pOVar4 != null;
-                                if (bVar1)
-                                {
-                                    pOVar4 = this_01.gameObject;
-                                    Destroy(pOVar4);
-                                }
+                                Destroy(pOVar4);
                             }
                         }
-                        index = (index) + (1);
-                    } while ((index) < (iVar2));
-                }
-                this_00.Clear();
-            }
-            this.FLLIHNPKMPI.Clear();
-            pTVar7 = this.JEKONGIHMLB;
-            if ((pTVar7) != (null))
-            {
-                uVar6 = 0;
-                while (true)
-                {
-                    if (((int)pTVar7.Length) <= ((int)uVar6))
-                    {
-                        break;
                     }
-                    pTVar7 = this.JEKONGIHMLB;
-                    pTVar7[(int)uVar6] = null;
-                    pTVar7 = this.JEKONGIHMLB;
-                    uVar6 = (uVar6) + (1);
-                }
+                    index = (index) + (1);
+                } while ((index) < (iVar2));
             }
-            this.HCKKBEOGAJF.Clear();
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.Clear();
         }
-        return;
     }
 
-    private void SceneLoaded(Scene arg0, LoadSceneMode arg1)
+
+    private void SceneLoaded(Scene JLNHJOIDLFH, LoadSceneMode IJHHNJPDEMH)
     {
-        throw new NotImplementedException();
     }
 
     public AudioSource Play(GameDefine.SoundStr HFPOOEEPABJ)

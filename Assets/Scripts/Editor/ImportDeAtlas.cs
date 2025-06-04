@@ -152,7 +152,7 @@ public class ImportDeAtlas : EditorWindow
                 }
                 else if (property.Value.StartsWith("color("))
                 {
-                    string[] colorValues = property.Value[8..^1].Split(',');
+                    string[] colorValues = property.Value[6..^1].Split(',');
                     newMaterial.SetColor(property.Key, new Color(float.Parse(colorValues[0].Trim()), float.Parse(colorValues[1].Trim()), float.Parse(colorValues[2].Trim()), float.Parse(colorValues[3].Trim())));
                 }
                 else

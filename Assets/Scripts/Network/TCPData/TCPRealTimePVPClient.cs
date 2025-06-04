@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Sockets;
+using System.Threading;
 
 public class TCPRealTimePVPClient : UnityEngine.Object
 {
@@ -61,7 +63,56 @@ public class TCPRealTimePVPClient : UnityEngine.Object
 
     public virtual void Init()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        Dictionary<string, TcpReceive> this_00;
+        Dictionary<string, ProtoReceive> this_01;
+        List<TCPRealTimePVPData> pLVar2;
+        List<ReceiveMessageInfo> this_02;
+        List<ProtoBufInfo> this_03;
+        List<Dictionary<string, object>> this_04;
+        LockedQueue<object> this_05;
+        byte[] pBVar3;
+        int iVar4;
+
+        this_00 = new();
+        this.DDJMKFEDEPG = this_00;
+        this_01 = new();
+        this.JFKALDCDDPB = this_01;
+        pLVar2 = new();
+        this.CKHAGBNGNCP = pLVar2;
+        pLVar2 = new();
+        this.EHOGLKFPPAC = pLVar2;
+        this_02 = new();
+        this.NABJJFKINBE = this_02;
+        this_03 = new();
+        this.AKCLDFAEJNP = this_03;
+        this_04 = new();
+        this.OIGALFCLMBK = this_04;
+        bVar1 = EditorGameOption.IsShowLog;
+        if (bVar1)
+        {
+            this_05 = new();
+            this.ANBJIOCIJAH = this_05;
+        }
+        Interlocked.Exchange(ref this.KHGLHAHCALJ, 3);
+        this.OMDGGKGCKKI.Clear();
+        this.NOBPPILNMHP = 0.0f;
+        this.IKPLLHNOJBP = 0;
+        bVar1 = EditorGameOption.IsReplayMode;
+        if (bVar1)
+        {
+            iVar4 = 4;
+            this.JFKHOOIMNEP = 4;
+        }
+        else
+        {
+            iVar4 = this.JFKHOOIMNEP;
+        }
+        pBVar3 = new byte[iVar4];
+        this.DKIGNOGGGAL = pBVar3;
+        this.EDGCFKEPJNP.Init();
+        this.InitProtoFunction();
+        return;
     }
 
     public virtual void OnApplicationQuit()
@@ -148,5 +199,152 @@ public class TCPRealTimePVPClient : UnityEngine.Object
         NotifyTurnEnd = "NotifyTurnEnd";
         NotifyBattleGiveUp = "NotifyBattleGiveUp";
         SetNextCurrentSkillPatternIndex = "SetNextCurrentSkillPatternIndex";
+    }
+
+    public void InitProtoFunction()
+    {
+        Dictionary<string, ProtoReceive> this_00;
+
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoLoginRep"] = ProtoLoginRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoMatchStartRep"] = ProtoMatchStartRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoMatchStopRep"] = ProtoMatchStopRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoRandomSeedReq"] = ProtoRandomSeedReq;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoRandomSeedRep"] = ProtoRandomSeedRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoGameStart"] = ProtoGameStart;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoCharacterInfoReq"] = ProtoCharacterInfoReq;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoCharacterInfoRep"] = ProtoCharacterInfoRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoDungeonLoadingCompleteReq"] = ProtoDungeonLoadingCompleteReq;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoLeaveBattleUser"] = ProtoLeaveBattleUser;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoNotifyBattleDecideEndReq"] = ProtoNotifyBattleDecideEndReq;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoNotifyBattleDecideEndRep"] = ProtoNotifyBattleDecideEndRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoNotifyMoveDecideEndReq"] = ProtoNotifyMoveDecideEndReq;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoNotifyMoveDecideEndRep"] = ProtoNotifyMoveDecideEndRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoNotifyTurnEndReq"] = ProtoNotifyTurnEndReq;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoNotifyTurnEndRep"] = ProtoNotifyTurnEndRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoNotifyBattleGiveUpReq"] = ProtoNotifyBattleGiveUpReq;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoNotifyBattleGiveUpRep"] = ProtoNotifyBattleGiveUpRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoCheckDataRep"] = ProtoCheckDataRep;
+        this_00 = this.JFKALDCDDPB;
+        this_00["ProtoBattleEndRep"] = ProtoBattleEndRep;
+        return;
+    }
+
+    private void ProtoBattleEndRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoCheckDataRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoNotifyBattleGiveUpRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoNotifyBattleGiveUpReq(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoNotifyTurnEndRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoNotifyTurnEndReq(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoNotifyMoveDecideEndRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoNotifyMoveDecideEndReq(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoNotifyBattleDecideEndRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoNotifyBattleDecideEndReq(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoLeaveBattleUser(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoDungeonLoadingCompleteReq(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoCharacterInfoRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoCharacterInfoReq(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoGameStart(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoRandomSeedRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoRandomSeedReq(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoMatchStopRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoMatchStartRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void ProtoLoginRep(byte[] DAAGHJBNAKD)
+    {
+        throw new NotImplementedException();
     }
 }

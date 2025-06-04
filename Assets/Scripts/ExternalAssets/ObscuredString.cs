@@ -5,7 +5,7 @@
  */
 public class ObscuredString
 {
-    private string value;
+    private string value = "";
 
     public ObscuredString(string value)
     {

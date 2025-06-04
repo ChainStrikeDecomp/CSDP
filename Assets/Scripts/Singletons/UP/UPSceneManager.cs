@@ -690,6 +690,7 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
             LogClass.DebugLogWarning("doesn't exist scene", null);
             pLVar4 = LoadingTimeProfiler.Instance;
             pLVar4.ProfilingLoad(NNBKFDJHBCI);
+            yield break;
         }
 
         while (!this_02.isDone)

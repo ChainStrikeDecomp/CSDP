@@ -30,6 +30,11 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
     {
         public int mPrefabIndex;
         public List<GameObject> mListGameObject;
+
+        public PrefabInfo()
+        {
+            mListGameObject = new();
+        }
     }
 
     public UPResourceManager()

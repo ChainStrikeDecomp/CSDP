@@ -793,7 +793,7 @@ public class EditorGameOption : MonoBehaviour
             this_00.Init();
         }
         pUVar2 = UPResourceManager.Instance;
-        this_01 = pUVar2.LoadResource<GameObject>("Remain/UI/Prefab/UIManager", null, 1, null, UPSoundManager.Type.None);
+        this_01 = pUVar2.LoadResource<GameObject>("Remain/UI/Prefab/UIManager", null, -1, null, UPSoundManager.Type.None);
         this_02 = this_01.AddComponent<UIManager>();
         if ((this_02) != (null))
         {

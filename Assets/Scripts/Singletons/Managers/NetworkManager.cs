@@ -42,7 +42,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
     private Crypto EDGCFKEPJNP;
     private Crypto IGLFLMBDIBK;
     private WWW LKJPCJAMNKC;
-    private ObscuredString _JCLBMIOMBGI_k__BackingField;
+    private ObscuredString _JCLBMIOMBGI_k__BackingField = new("");
     private static int _NDFNDFFCLMB_k__BackingField;
     private ObscuredInt _NKEIEJOBOIB_k__BackingField;
     private int DBFOLKNEPPM;

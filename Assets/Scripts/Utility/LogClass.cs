@@ -131,18 +131,13 @@ public static class LogClass
         object plVar6;
         string str0;
         object pOVar8;
-        int piVar9;
         object[] args;
-        long lVar11;
         bool uVar12;
-        uint puVar14;
         uint uVar15;
         int iVar16;
         string[] pSVar17;
         string pSVar18;
-        EDEBUG_CATEGORY local_6c;
 
-        local_6c = 0;
         if ((LogClass.mIsForceShowLog) == (false))
         {
             bVar1 = Debug.isDebugBuild;
@@ -151,11 +146,11 @@ public static class LogClass
                 return;
             }
         }
-        pOVar2 = (string)message.ToString();
+        pOVar2 = message.ToString();
         pSVar17 = LogClass.DebugColors;
         pSVar18 = pSVar17[0];
         array = Enum.GetValues(typeof(EDEBUG_CATEGORY));
-        pIVar3 = (IEnumerator<EDEBUG_CATEGORY>) array.GetEnumerator();
+        pIVar3 = ((IEnumerable<EDEBUG_CATEGORY>)array).GetEnumerator();
         uVar15 = 0;
         do
         {

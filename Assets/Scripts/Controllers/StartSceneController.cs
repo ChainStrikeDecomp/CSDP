@@ -14,6 +14,8 @@ public class StartSceneController : MonoBehaviour
         AntiCheatManager this_01;
         HerculesManager pHVar4;
         UPSceneManager this_02;
+        // TEMP REMOVE LATER
+        Application.targetFrameRate = 60;
         bVar1 = EditorGameOption.IsShowLog;
         if (bVar1)
         {
