@@ -101,6 +101,8 @@ public class UserInfo : SingletonT<UserInfo>
     public string mBG_SkinPatternStr { get => _INJAOHBDPNM_k__BackingField; }
     public GameDefine.NexusObj mNexusObj { get => _GEJLMHPBGFE_k__BackingField; }
     public GameDefine.UserInfoObj VisitUserInfoObj { get => BBAJDKOKOEO; }
+    public GameDefine.FriendRepresentativeObj mFriendRepObj { get => _JCMNDPAGFHA_k__BackingField; set => _JCMNDPAGFHA_k__BackingField = value; }
+    public GameDefine.GuildUserObj mGuildUserInfo { get => _LCKJGNHCJFK_k__BackingField; }
 
     public void Init()
     {
@@ -381,5 +383,149 @@ public class UserInfo : SingletonT<UserInfo>
             }
         }
         return TimeSpan.Zero;
+    }
+
+    public void ParseUserData(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        UserGoodsObj pGVar1;
+        PushManager this_00;
+
+        if ((GDCDAPAAKAG) == (null))
+        {
+            return;
+        }
+        pGVar1 = ServerObjectParser.ParseUserGoodsObj(GDCDAPAAKAG);
+        this._JDNDEJEMJON_k__BackingField = pGVar1;
+        pGVar1.mGoldTotal = (pGVar1.mGoldFree) + (pGVar1.mGold);
+        pGVar1 = this._JDNDEJEMJON_k__BackingField;
+        pGVar1.mElyonTotal = (pGVar1.mElyonFree) + (pGVar1.mElyon);
+        pGVar1 = this._JDNDEJEMJON_k__BackingField;
+        pGVar1.mEnergyOfDimensionTotal = (pGVar1.mEnergyOfDimensionFree) + (pGVar1.mEnergyOfDimension);
+        this_00 = PushManager.Instance;
+        this_00.UpdateLocalPush();
+        return;
+    }
+
+    public void SetDungeonEnterLimit(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        int index;
+        Dictionary<int, DungeonEnterLimitLogObj> this_01;
+        GameDefine.DungeonEnterLimitLogObj local_90;
+        GameDefine.DungeonEnterLimitLogObj local_78;
+
+        bVar2 = LKOBEGMOCCD.ContainsKey("dungeon_enter_limit_list");
+        if (!(bVar2))
+        {
+            return;
+        }
+        this.DJFMOIHOJAA.Clear();
+        this_00 = LKOBEGMOCCD["dungeon_enter_limit_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            LKOBEGMOCCD_00 = this_00[index] as Dictionary<string, object>;
+            local_90 = ServerObjectParser.ParseDungeonEnterLimitLogObj(LKOBEGMOCCD_00);
+            this_01 = this.DJFMOIHOJAA;
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            local_78 = local_90;
+            this_01.Add(local_90.mId, local_78);
+            index = (index) + (1);
+        }
+    }
+
+    public void SetShopObjList(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        TableManager this_01;
+        int index;
+        List<ShopObj> this_02;
+        ShopObj local_80;
+
+        if ((LKOBEGMOCCD) == (null))
+        {
+            return;
+        }
+        bVar2 = LKOBEGMOCCD.ContainsKey("shop_list");
+        if (!(bVar2))
+        {
+            return;
+        }
+        this.AICOJFDDNCJ.Clear();
+        this_00 = LKOBEGMOCCD["shop_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            LKOBEGMOCCD_00 = this_00[index] as Dictionary<string, object>;
+            local_80 = ServerObjectParser.ParseShopObj(LKOBEGMOCCD_00);
+            iVar3 = local_80.mId;
+            this_01 = TableManager.Instance;
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            bVar2 = this_01.IsBlockShopTable(iVar3);
+            if (!(bVar2))
+            {
+                this_02 = this.AICOJFDDNCJ;
+                local_80.mId = iVar3;
+                this_02.Add(local_80);
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public void SetGuildInfo(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        ChatManager this_00;
+        List<BattleDeckObj> this_01;
+        long lVar4;
+        GuildUserObj GStack_130;
+        GuildUserObj auStack_b8;
+
+        if ((LKOBEGMOCCD) != (null))
+        {
+            bVar2 = LKOBEGMOCCD.ContainsKey("guild_user");
+            if (bVar2)
+            {
+                lVar4 = this._LCKJGNHCJFK_k__BackingField.mGuildUID;
+                LKOBEGMOCCD_00 = LKOBEGMOCCD["guild_user"] as Dictionary<string, object>;
+                GStack_130 = ServerObjectParser.ParseGuildUserObj(LKOBEGMOCCD_00);
+                this._LCKJGNHCJFK_k__BackingField = GStack_130;
+                if ((0) < (lVar4))
+                {
+                    auStack_b8 = this._LCKJGNHCJFK_k__BackingField;
+                    if (auStack_b8.mGuildUID != 0)
+                    {
+                        this_00 = ChatManager.Instance;
+                        this_00.LeaveGuildChatChannel();
+                        this_01 = new();
+                        this.ResetBattleDeck(this_01, GameDefine.DECK_TYPE.GUILD_BATTLE);
+                    }
+                }
+            }
+            return;
+        }
     }
 }

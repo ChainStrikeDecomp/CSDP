@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Unity.VisualScripting;
 using UnityEngine;
 using static GameDefine;
 using static LogClass;
+using static UPResourceManager;
 
 public class GameInfo : SingletonT<GameInfo>
 {
@@ -153,6 +155,8 @@ public class GameInfo : SingletonT<GameInfo>
             return ppSVar2;
         }
     }
+
+    public GameDefine.ChapterGroup CurrentChapterGroup { get => _HKEMDKMPFJG_k__BackingField; set => _HKEMDKMPFJG_k__BackingField = value; }
 
     public void RollbackScreenSleepTime()
     {
@@ -543,6 +547,402 @@ public class GameInfo : SingletonT<GameInfo>
             return new();
         }
         return this.EEPHANMAIAA[DKFIDMMMPEN];
+    }
+
+    public void RemoveMyPartyMemberAll()
+    {
+        bool bVar1;
+        int iVar2;
+        int key;
+
+        iVar2 = this.GetMyPartyMemberCount();
+        if ((0) < (iVar2))
+        {
+            key = 0;
+            do
+            {
+                bVar1 = this.FPHOCPOPAIN.ContainsKey(key);
+                if (bVar1)
+                {
+                    this.FPHOCPOPAIN.Remove(key);
+                    this.NJANELKCABE.Remove(key);
+                }
+                key = (key) + (1);
+                iVar2 = this.GetMyPartyMemberCount();
+            } while ((key) < (iVar2));
+        }
+        return;
+    }
+
+    public int GetMyPartyMemberCount()
+    {
+        int iVar1;
+
+        iVar1 = this.FPHOCPOPAIN.Count;
+        return iVar1;
+    }
+
+    public void DeleteMyPartySlotPos()
+    {
+        this.FPHOCPOPAIN.Clear();
+        this.NJANELKCABE.Clear();
+        return;
+    }
+
+    public void InitGMSNoticeObj()
+    {
+        NetworkManager this_00;
+        HttpData_GmsNoticeFix BMNGCPCMGPJ;
+
+        this_00 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new();
+        this_00.SendPacket<HttpData_GmsNoticeFix>(BMNGCPCMGPJ, (KPKFOPLHEJN) =>
+        {
+            bool bVar2;
+            Dictionary<string, object> pDVar3;
+
+            bVar2 = KPKFOPLHEJN.ContainsKey("gms_notice_fix");
+            if (bVar2)
+            {
+                pDVar3 = KPKFOPLHEJN["gms_notice_fix"] as Dictionary<string, object>;
+                this.SetGMSNotice_ChatFix(pDVar3);
+            }
+            else
+            {
+                this.RemoveGMSNotice_ChatFix();
+            }
+            bVar2 = KPKFOPLHEJN.ContainsKey("gms_notice_display");
+            if (!(bVar2))
+            {
+                this.RemoveGMSNotice_DisplayFix();
+                return;
+            }
+            pDVar3 = KPKFOPLHEJN["gms_notice_display"] as Dictionary<string, object>;
+            this.SetGMSNotice_DisplayFix(pDVar3);
+            return;
+        }, true);
+        return;
+    }
+
+    public void RemoveGMSNotice_ChatFix()
+    {
+        bool bVar2;
+        UIManager this_00;
+        UI_Community_Chat this_01;
+
+        this.mGMSChatFixObj = new();
+        this_00 = UIManager.Instance;
+        this_01 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Community_Chat) as UI_Community_Chat;
+        bVar2 = this_01.IsActive();
+        if (bVar2)
+        {
+            this_01.AddNoticeChat(this.mGMSChatFixObj.mMessage);
+        }
+        return;
+    }
+
+    public void RemoveGMSNotice_DisplayFix()
+    {
+        bool bVar2;
+        UIManager this_00;
+        UI_GMSNotice this_01;
+        GameDefine.GmsNoticeObj local_a0;
+
+        this.mGMSDisplayFixObj = new();
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_GMSNotice) as UI_GMSNotice;
+        bVar2 = this_01 != null;
+        if (bVar2)
+        {
+            local_a0 = this.mGMSDisplayFixObj;
+            this_01.Set(local_a0);
+        }
+        return;
+    }
+
+    public void SetGMSNotice_ChatFix(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        UIManager this_00;
+        UI_Community_Chat this_01;
+        GameDefine.GmsNoticeObj auStack_68;
+
+        auStack_68 = ServerObjectParser.ParseGmsNoticeObj(LKOBEGMOCCD);
+        this.mGMSChatFixObj = auStack_68;
+        this_00 = UIManager.Instance;
+        this_01 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Community_Chat) as UI_Community_Chat;
+        bVar2 = this_01.IsActive();
+        if (bVar2)
+        {
+            this_01.AddNoticeChat(this.mGMSChatFixObj.mMessage);
+        }
+        return;
+    }
+
+    public void SetGMSNotice_DisplayFix(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        UIManager this_00;
+        UI_GMSNotice this_01;
+        GameDefine.GmsNoticeObj GStack_b0;
+        GameDefine.GmsNoticeObj auStack_70;
+
+        auStack_70 = ServerObjectParser.ParseGmsNoticeObj(LKOBEGMOCCD);
+        this.mGMSDisplayFixObj = auStack_70;
+        bVar2 = string.IsNullOrEmpty(this.mGMSDisplayFixObj.mMessage);
+        if (!(bVar2))
+        {
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_GMSNotice) as UI_GMSNotice;
+            GStack_b0 = this.mGMSDisplayFixObj;
+            this_01.Set(GStack_b0);
+        }
+        return;
+    }
+
+    public void UpdateStageClearedInformation()
+    {
+        UserInfo pUVar1;
+        NetworkManager this_00;
+        HttpData_GetStageClearList this_01;
+        Action<Transform> this_02;
+        UserInfoObj GStack_108;
+
+        this.EEPHANMAIAA.Clear();
+        pUVar1 = UserInfo.Instance;
+        GStack_108 = pUVar1.UserInfoObj;
+        if ((GStack_108.mUserId) != (0))
+        {
+            this_00 = NetworkManager.Instance;
+            pUVar1 = UserInfo.Instance;
+            GStack_108 = pUVar1.UserInfoObj;
+            this_01 = new(GStack_108.mUserId, 0);
+            this_00.SendPacket<HttpData_GetStageClearList>(this_01, (IHDIMAPMCNH) => {
+                bool bVar3;
+                int iVar4;
+                ComplexType GVar5;
+                List<object> this_00;
+                Dictionary<string, object> GDCDAPAAKAG;
+                TableManager pTVar6;
+                object value;
+                CommonMessageBox pCVar7;
+                UIManager this_01;
+                UI_Lobby this_02;
+                GameDefine.ChapterGroup method_00;
+                int index;
+                DungeonStageObj GStack_98;
+
+                if (((IHDIMAPMCNH) == (null)) || !IHDIMAPMCNH.ContainsKey("stage_clear_list"))
+                {
+                    pCVar7 = CommonMessageBox.Instance;
+                    if ((pCVar7) != (null))
+                    {
+                        pCVar7.ShowDebug("HttpData_GetStageClearList did not contain stage clear results.", "");
+                        return;
+                    }
+                }
+                this_00 = IHDIMAPMCNH["stage_clear_list"] as List<object>;
+                if ((this_00) != (null))
+                {
+                    if (0 < this_00.Count)
+                    {
+                        index = 0;
+                        do
+                        {
+                            GDCDAPAAKAG = this_00[index] as Dictionary<string, object>;
+                            if ((GDCDAPAAKAG) != (null))
+                            {
+                                GStack_98 = ServerObjectParser.ParseDungeonStageObj(GDCDAPAAKAG);
+                                iVar4 = GStack_98.mStageId;
+                                bVar3 = this.EEPHANMAIAA.ContainsKey(GStack_98.mStageId);
+                                if (!(bVar3))
+                                {
+                                    GStack_98.mStageId = iVar4;
+                                    this.EEPHANMAIAA.Add(iVar4, GStack_98);
+                                }
+                            }
+                            index = (index) + (1);
+                            iVar4 = this_00.Count;
+                        } while ((index) < (iVar4));
+                    }
+                }
+                if ((LocalPlayerData.mSeason2) == (false))
+                {
+                    pTVar6 = TableManager.Instance;
+                    bVar3 = pTVar6.IsBlockedFunctionControl("season2map");
+                    if (!(bVar3))
+                    {
+                        pTVar6 = TableManager.Instance;
+                        method_00 = this._HKEMDKMPFJG_k__BackingField;
+                    } else
+                    {
+                        pTVar6 = TableManager.Instance;
+                        method_00 = GameDefine.ChapterGroup.NONE;
+                    }
+                }
+                else
+                {
+                    pTVar6 = TableManager.Instance;
+                    method_00 = this._HKEMDKMPFJG_k__BackingField;
+                }
+                iVar4 = pTVar6.GetChapterMaxCount(method_00);
+                this._PDMNLHDPPEN_k__BackingField = iVar4;
+                GVar5 = this.GetLastestComplex();
+                this._KMEFIDBPIJO_k__BackingField = GVar5;
+                bVar3 = IHDIMAPMCNH.ContainsKey("is_open_awaken_dungeon");
+                if (bVar3)
+                {
+                    value = IHDIMAPMCNH["is_open_awaken_dungeon"];
+                    bVar3 = Convert.ToBoolean(value);
+                    this.mIsOpenAwakenDungeon = bVar3;
+                }
+                else
+                {
+                    pCVar7 = CommonMessageBox.Instance;
+                    pCVar7.ShowDebug("HttpData_GetStageClearList Error", "is_open_awaken_dungeon not present in results.");
+                }
+                this_01 = UIManager.Instance;
+                this_02 = this_01.GetCurrentMainUI() as UI_Lobby;
+                bVar3 = this_02 != null;
+                if (bVar3)
+                {
+                    this_02.RefreshStageClearInfo();
+                }
+                bVar3 = this.IsClearedStage(0x79, false);
+                if (!(bVar3))
+                {
+                    LocalPlayerData.SetData_1(LocalPlayerData.Type.SPECIAL_MISSION_PVP_OPENED, false);
+                }
+                return;
+            }, false);
+        }
+        return;
+    }
+
+    public GameDefine.ComplexType GetLastestComplex()
+    {
+        ComplexType GVar1;
+        ComplexType GVar2;
+        int BIAOMOGDAED;
+        int FMBGLMGDABJ;
+        bool uVar3;
+        TableManager pTVar4;
+        ChapterStr auStack_4a0;
+        StageStr GStack_418;
+        StageStr GStack_320;
+        DungeonStageObj auStack_228;
+        Dictionary<int, DungeonStageObj>.Enumerator auStack_b8;
+        Dictionary<int, DungeonStageObj>.Enumerator GStack_320_1;
+        KeyValuePair<int, DungeonStageObj> auStack_4a0_1;
+        StageStr uStack_1f0_1;
+        ChapterStr GStack_320_2;
+
+        GStack_320_1 = this.EEPHANMAIAA.GetEnumerator();
+        auStack_b8 = GStack_320_1;
+        uVar3 = auStack_b8.MoveNext();
+        GVar2 = GameDefine.ComplexType.NORMAL;
+        do
+        {
+            if (!uVar3)
+            {
+                return GVar2;
+            }
+            pTVar4 = TableManager.Instance;
+            auStack_4a0_1 = auStack_b8.Current;
+            auStack_228 = auStack_4a0_1.Value;
+            GStack_320 = pTVar4.GetStage_1(auStack_228.mStageId);
+            uStack_1f0_1 = GStack_320;
+            pTVar4 = TableManager.Instance;
+            GStack_418 = pTVar4.GetStage_1(uStack_1f0_1.mNext_stage);
+            FMBGLMGDABJ = GStack_418.mChapter_id;
+            if ((GStack_418.mID) < (1))
+            {
+                pTVar4 = TableManager.Instance;
+                auStack_4a0 = pTVar4.GetChapter(GameDefine.ChapterType.NormalBattle, this._PDMNLHDPPEN_k__BackingField, GameDefine.ComplexType.HELL);
+                BIAOMOGDAED = auStack_4a0.mID;
+                pTVar4 = TableManager.Instance;
+                GStack_320 = pTVar4.GetStage(BIAOMOGDAED, GameDefine.StageIndex.Stage9);
+                GStack_418 = GStack_320;
+                // TODO: ??
+                if (GStack_418.mNext_stage == 0)
+                {
+                    return GameDefine.ComplexType.HELL;
+                }
+            }
+            pTVar4 = TableManager.Instance;
+            GStack_320_2 = pTVar4.GetChapter_1(FMBGLMGDABJ);
+            GVar1 = GStack_320_2.mGrade;
+            if ((GStack_320_2.mGrade) <= (GVar2))
+            {
+                GVar1 = GVar2;
+            }
+            uVar3 = auStack_b8.MoveNext();
+            GVar2 = GVar1;
+        } while (true);
+    }
+
+    public void SetGuildRequestList(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        List<GuildInfoObj> pLVar3;
+        GuildInfoObj GStack_c0;
+
+        if ((this.mGuildRequestList) == (null))
+        {
+            pLVar3 = new();
+            this.mGuildRequestList = pLVar3;
+        }
+        else
+        {
+            this.mGuildRequestList.Clear();
+        }
+        bVar2 = LKOBEGMOCCD.ContainsKey("request_join_guild_obj");
+        if (bVar2)
+        {
+            LKOBEGMOCCD_00 = LKOBEGMOCCD["request_join_guild_obj"] as Dictionary<string, object>;
+            if ((LKOBEGMOCCD_00) != (null))
+            {
+                pLVar3 = this.mGuildRequestList;
+                GStack_c0 = ServerObjectParser.ParseGuildInfoObj(LKOBEGMOCCD_00);
+                pLVar3.Add(GStack_c0);
+            }
+        }
+        return;
+    }
+
+    public void SetGuildRecommendList(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar2;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        List<GuildInfoObj> this_02;
+        int index;
+        GuildInfoObj GStack_f0;
+        GuildInfoObj GStack_a8;
+
+        this.mGuildRecommendList.Clear();
+        this_00 = LKOBEGMOCCD["recommend_guild_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar2 = this_00.Count;
+            this_02 = this.mGuildRecommendList;
+            if ((iVar2) <= (index))
+            {
+                this_02.Sort(GameInfo_c__SetGuildRecommendList_b__235_0);
+                return;
+            }
+            LKOBEGMOCCD_00 = this_00[index] as Dictionary<string, object>;
+            GStack_f0 = ServerObjectParser.ParseGuildInfoObj(LKOBEGMOCCD_00);
+            if ((this_02) == (null))
+            {
+                break;
+            }
+            GStack_a8 = GStack_f0;
+            this_02.Add(GStack_a8);
+            index = (index) + (1);
+        }
     }
 
 }

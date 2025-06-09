@@ -78,6 +78,7 @@ public class BaseMainUI : MonoBehaviour
     public virtual void CustomBackFunction() { }
     public virtual void BeginTutorial() { }
     public virtual void EndTutorial() { }
+    public virtual void UpdateTarget() { }
 
     public void Awake()
     {

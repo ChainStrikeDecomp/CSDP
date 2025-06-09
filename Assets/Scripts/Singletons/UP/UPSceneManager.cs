@@ -1,4 +1,5 @@
 using Goto;
+using hive;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -128,6 +129,14 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         get => _KLKFKHIODIG_k__BackingField;
         set => _KLKFKHIODIG_k__BackingField = value;
     }
+
+    public bool IsReboot
+    {
+        get => _LOADCGBLDIO_k__BackingField;
+        set => _LOADCGBLDIO_k__BackingField = value;
+    }
+
+    public bool IsStartedFirstScene { get => _CGIJAEJGPLG_k__BackingField; }
 
     public void Awake()
     {
@@ -741,4 +750,19 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         UPSceneManager._GGMMLBIPFII_k__BackingField = false;
         return;
     }
+
+    public void onAuthV4SetProviderChangedListener(ResultAPI NOOCCCJJMLB, ProviderInfo IKAPKNLFCHK)
+    {
+        string MOBPMGIGFHI;
+
+        MOBPMGIGFHI = NOOCCCJJMLB.toString();
+        UtilityClass.DeviceTestLogger("Attempt to set provider list", MOBPMGIGFHI);
+        if ((IKAPKNLFCHK) != (null))
+        {
+            HiveV4Info.ShowUISelectProvider(() => { });
+            return;
+        }
+        return;
+    }
+
 }

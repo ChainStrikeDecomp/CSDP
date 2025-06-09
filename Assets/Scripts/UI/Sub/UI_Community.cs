@@ -205,4 +205,415 @@ public class UI_Community : BaseSubUI
         this.LBNEBPECGBO = eGUILD_JOIN_TYPE.APPLY;
         this.LEMGFPIELOK = eGUILD_JOIN_TYPE.APPLY;
     }
+
+    public void SetGuildToggle()
+    {
+        UIToggle[] pUVar2;
+
+        pUVar2 = this.AFLFIPOJLAL;
+        pUVar2[1].Set(true, true);
+        this.ToggleTopGuild();
+        return;
+    }
+
+    public void ToggleTopGuild()
+    {
+        int BEHCDJMPLOH;
+        bool bVar1;
+        UserInfo pUVar2;
+        NetworkManager this_00;
+        HttpData_GetRecommendGuildInfo this_01;
+        Action<Transform> this_02;
+        GameObject pGVar4;
+        UIGrid pUVar5;
+        GameObject[] pGVar6;
+        UIToggle[] pUVar7;
+        GameDefine.GuildUserObj GStack_c8;
+
+        pUVar2 = UserInfo.Instance;
+        GStack_c8 = pUVar2.mGuildUserInfo;
+        pUVar7 = this.AFLFIPOJLAL;
+        pGVar4 = this.DFNFNIJOFAJ;
+        bVar1 = pUVar7[1].value;
+        UtilityClass.SetActiveSafe(pGVar4, bVar1);
+        pUVar7 = this.AFLFIPOJLAL;
+        pGVar4 = this.DGOJPNCMNIG;
+        bVar1 = pUVar7[0].value;
+        UtilityClass.SetActiveSafe(pGVar4, bVar1);
+        pUVar7 = this.AFLFIPOJLAL;
+        bVar1 = pUVar7[1].value;
+        if (bVar1)
+        {
+            pGVar4 = this.DGOJPNCMNIG;
+            UtilityClass.SetActiveSafe(pGVar4, false);
+            UtilityClass.SetActiveSafe(this.JFLNGBGNJPD, false);
+            UtilityClass.SetActiveSafe(this.EDOEFPLHJFC, false);
+            pUVar7 = this.MEEODJAKBBB;
+            pGVar4 = pUVar7[3].gameObject;
+            if ((GStack_c8.mGuildUID) == (0))
+            {
+                bVar1 = true;
+            }
+            else
+            {
+                pUVar2 = UserInfo.Instance;
+                GStack_c8 = pUVar2.mGuildUserInfo;
+                bVar1 = (GStack_c8.mGrade) != (3);
+            }
+            UtilityClass.SetActiveSafe(pGVar4, bVar1);
+            this.IPFINIBDGCB.repositionNow = true;
+            pUVar5 = this.IPFINIBDGCB;
+            pUVar5.Reposition();
+            pGVar6 = this.JIGHLHDOEPK;
+            UtilityClass.SetActiveSafe(pGVar6[0], (GStack_c8.mGuildUID) == (0));
+            pGVar6 = this.JIGHLHDOEPK;
+            UtilityClass.SetActiveSafe(pGVar6[1], (GStack_c8.mGuildUID) != (0));
+            pUVar7 = this.MEEODJAKBBB;
+            if ((GStack_c8.mGuildUID) == (0))
+            {
+                pUVar7[0].Set(true, true);
+                this_00 = NetworkManager.Instance;
+                BEHCDJMPLOH = this._DHALHOEJPIE_k__BackingField;
+                this_01 = new(BEHCDJMPLOH);
+                this_00.SendPacket<HttpData_GetRecommendGuildInfo>(this_01, (KPKFOPLHEJN) =>
+                {
+                    bool bVar1;
+                    GameInfo pGVar2;
+                    UserInfo this_00;
+                    UPSceneManager this_01;
+
+                    pGVar2 = GameInfo.Instance;
+                    pGVar2.SetGuildRequestList(KPKFOPLHEJN);
+                    pGVar2 = GameInfo.Instance;
+                    pGVar2.SetGuildRecommendList(KPKFOPLHEJN);
+                    this_00 = UserInfo.Instance;
+                    this_00.GuildJoinCheckAndShow(KPKFOPLHEJN);
+                    if ((this.CMPEDCFMDKB) == (false))
+                    {
+                        bVar1 = this != null;
+                        if (bVar1)
+                        {
+                            this.ToggleGuildSearch();
+                        }
+                    }
+                    this.CMPEDCFMDKB = false;
+                    this_01 = UPSceneManager.Instance;
+                    this_01.EndFade(null, 0.5f);
+                    return;
+                }, false);
+            }
+            else
+            {
+                pUVar7[2].Set(true, true);
+                if ((this.CMPEDCFMDKB) == (false))
+                {
+                    this.ToggleGuildInfo();
+                }
+                this.CMPEDCFMDKB = false;
+            }
+            this.WithdrawSetting();
+        }
+        return;
+    }
+
+    public void ToggleGuildInfo()
+    {
+        bool bVar1;
+        UIToggle[] pUVar3;
+
+        pUVar3 = this.MEEODJAKBBB;
+        bVar1 = pUVar3[2].value;
+        if (bVar1)
+        {
+            this.SendGetGuildInfo(() =>
+            {
+                int iVar1;
+                UPSceneManager this_00;
+
+                this.SetGuildView(UI_Community.GuildTabType.Info);
+                this.SetGuildInfoView();
+                iVar1 = this.GHKIFDPPMCA.mJoinType;
+                this.LEMGFPIELOK = iVar1;
+                this.BACIKMFMFOA.value = (iVar1) == (1);
+                this.FEGHKHPFEEC.value = (this.GHKIFDPPMCA.mJoinType) == (2);
+                this_00 = UPSceneManager.Instance;
+                this_00.EndFade(null, 0.5f);
+                return;
+            });
+            return;
+        }
+        return;
+    }
+
+    public void SendGetGuildInfo(Action DJGAFAIEFOB)
+    {
+        NetworkManager this_01;
+        UserInfo this_02;
+        HttpData_GetGuildInfo this_03;
+        GameDefine.GuildUserObj GStack_a8;
+
+        this_01 = NetworkManager.Instance;
+        this_02 = UserInfo.Instance;
+        GStack_a8 = this_02.mGuildUserInfo;
+        this_03 = new(GStack_a8.mGuildUID);
+        this_01.SendPacket<HttpData_GetGuildInfo>(this_03, UI_Community_c_DisplayClass163_0__SendGetGuildInfo_b__0, false);
+        return;
+    }
+
+    public void SetGuildInfoView()
+    {
+        string ppSVar1;
+        int iVar2;
+        bool bVar3;
+        GameObject pGVar4;
+        UserInfo pUVar5;
+        object IBCMBJBAJOD;
+        object FJIFEIABLFE;
+        TableManager pTVar6;
+        UserInfo pPVar7;
+        UIButton x;
+        UILabel pUVar9;
+        string pSVar10;
+        List<GameDefine.GuildUserObj> this_00;
+        GameDefine.GuildUserObj iStack_160;
+        GameDefine.GuildUserObj iStack_e8;
+        int iStack_160_1;
+        int iStack_e8_1;
+        GameDefine.GuildAttendanceObj GStack_70;
+
+        GStack_70 = new();
+        x = this.ADAKPBPNFMD;
+        bVar3 = x == null;
+        if (!(bVar3))
+        {
+            pGVar4 = this.ADAKPBPNFMD.gameObject;
+            pUVar5 = UserInfo.Instance;
+            iStack_e8 = pUVar5.mGuildUserInfo;
+            iVar2 = iStack_e8.mGrade;
+            UtilityClass.SetActiveSafe(pGVar4, (iVar2) == (1));
+            pGVar4 = this.IKLBKIJPKGI.gameObject;
+            pUVar5 = UserInfo.Instance;
+            iStack_160 = pUVar5.mGuildUserInfo;
+            if ((iStack_160.mGrade) == (1))
+            {
+                bVar3 = true;
+            }
+            else
+            {
+                pUVar5 = UserInfo.Instance;
+                iStack_e8 = pUVar5.mGuildUserInfo;
+                bVar3 = (iStack_e8.mGrade) == (2);
+            }
+            UtilityClass.SetActiveSafe(pGVar4, bVar3);
+            this.KCCIFKADEKC.Set(this.GHKIFDPPMCA.mEmblem);
+            pUVar9 = this.CCBCGCDLMCC;
+            pSVar10 = this.GHKIFDPPMCA.mName;
+            iStack_e8_1 = this.GHKIFDPPMCA.mMemberCount;
+            IBCMBJBAJOD = iStack_e8_1.ToString();
+            iStack_160_1 = this.GHKIFDPPMCA.mMaxMember;
+            FJIFEIABLFE = iStack_160_1.ToString();
+            pSVar10 = UtilityClass.StrFormat("{0}({1}/{2})", pSVar10, IBCMBJBAJOD, FJIFEIABLFE);
+            pUVar9.text = pSVar10;
+            pUVar9 = this.NJKNPEDHPDN;
+            this_00 = this.IHHKEJKJMKA;
+            pSVar10 = "{0}";
+            iStack_e8 = this_00.Find(UI_Community_c__SetGuildInfoView_b__173_0);
+            pSVar10 = UtilityClass.StrFormat(pSVar10, iStack_e8.mNickname);
+            pUVar9.text = pSVar10;
+            this.AILCAAAPKAC.text = this.GHKIFDPPMCA.mIntro;
+            this.FKLCIANKGHO.text = this.GHKIFDPPMCA.mNotice;
+            pUVar5 = UserInfo.Instance;
+            GStack_70 = pUVar5.mGuildAttendanceObj;
+            pUVar9 = this.KPCDMMJCAMI;
+            pSVar10 = GStack_70.mYesterdayAttendCount.ToString();
+            pUVar9.text = pSVar10;
+            pUVar9 = this.MIFDMOJOKDA;
+            pSVar10 = GStack_70.mTodayAttendCount.ToString();
+            pUVar9.text = pSVar10;
+            UtilityClass.SetActiveSafe(this.ABIKPOIHMIH, (GStack_70.mIsAttend) != (false));
+            pUVar9 = this.EAIOMHDOBDM;
+            pTVar6 = TableManager.Instance;
+            ppSVar1 = "guild_attendance_05";
+            if ((GStack_70.mIsAttend) == (false))
+            {
+                ppSVar1 = "guild_attendance_04";
+            }
+            pSVar10 = pTVar6.GetDescription(ppSVar1);
+            pUVar9.text = pSVar10;
+            pGVar4 = this.JNKNNLEHOMA;
+            bVar3 = GStack_70.mIsReward;
+            UtilityClass.SetActiveSafe(pGVar4, (bVar3) == (false));
+            pUVar9 = this.AJOBBKGJPEB;
+            pTVar6 = TableManager.Instance;
+            ppSVar1 = "guild_attendance_06";
+            if ((GStack_70.mIsReward) == (false))
+            {
+                ppSVar1 = "guild_attendance_07";
+            }
+            pSVar10 = pTVar6.GetDescription(ppSVar1);
+            pUVar9.text = pSVar10;
+            this.JMHDBJEFJAN.SetActive((GStack_70.mIsAttend) == (false));
+            this.DLFAFCBBIGG.SetActive((GStack_70.mIsReward) != (false));
+            this.EMHPFANCDHN.SetActive(((GStack_70.mIsReward) != (false)) || ((GStack_70.mIsAttend) == (false)));
+            pPVar7 = UserInfo.Instance;
+            this.SetTopGuildBadge(pPVar7.GuildRequestCount);
+        }
+        return;
+    }
+
+    public void SetGuildView(UI_Community.GuildTabType JAGNGAEKOCK)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.KIAPMAJPLID;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, ((JAGNGAEKOCK) == (UI_Community.GuildTabType.SearchAfter)) || ((JAGNGAEKOCK) == (UI_Community.GuildTabType.SearchBefore)));
+        UtilityClass.SetActiveSafe(this.CAADPLLLGFH, (JAGNGAEKOCK) == (UI_Community.GuildTabType.Receive));
+        UtilityClass.SetActiveSafe(this.PMJGGAFHGED, (JAGNGAEKOCK) == (UI_Community.GuildTabType.Member));
+        UtilityClass.SetActiveSafe(this.MCMIFAKPBGC, (JAGNGAEKOCK) == (UI_Community.GuildTabType.Make));
+        UtilityClass.SetActiveSafe(this.JHPDDCGDPJJ, (JAGNGAEKOCK) == (UI_Community.GuildTabType.Info));
+        return;
+    }
+
+    public void SetTopGuildBadge(int EGJJPBMJMIB)
+    {
+        int iVar1;
+        bool bVar2;
+        UserInfo pPVar3;
+        UI_Community_Badge UVar3;
+        UIToggle[] pUVar5;
+
+        pPVar3 = UserInfo.Instance;
+        iVar1 = pPVar3.GuildAttend;
+        UVar3 = this.AAFHGEOMINI[2];
+        if (((EGJJPBMJMIB) < (1)) && ((iVar1) < (1)))
+        {
+            bVar2 = false;
+        }
+        else
+        {
+            pUVar5 = this.AFLFIPOJLAL;
+            bVar2 = pUVar5[1].value;
+            bVar2 = !bVar2;
+        }
+        UtilityClass.SetActiveSafe(UVar3.mGoCheck, bVar2);
+        UVar3 = this.AAFHGEOMINI[3];
+        if (((EGJJPBMJMIB) < (1)) && ((iVar1) < (1)))
+        {
+            bVar2 = false;
+        }
+        else
+        {
+            pUVar5 = this.AFLFIPOJLAL;
+            bVar2 = pUVar5[1].value;
+        }
+        UtilityClass.SetActiveSafe(UVar3.mGoCheck, bVar2);
+        return;
+    }
+
+    public void ToggleGuildSearch()
+    {
+        bool bVar1;
+        int iVar2;
+        GameInfo pPVar4;
+        GameObject[] pGVar4;
+        UIToggle[] pUVar5;
+
+        pGVar4 = this.JIGHLHDOEPK;
+        bVar1 = pGVar4[0].activeSelf;
+        if (bVar1)
+        {
+            pUVar5 = this.MEEODJAKBBB;
+            bVar1 = pUVar5[0].value;
+            if (bVar1)
+            {
+                this.SetGuildView(UI_Community.GuildTabType.SearchBefore);
+                pPVar4 = GameInfo.Instance;
+                iVar2 = pPVar4.mGuildRecommendList.Count;
+                this.OJJIMNJFOIB.UpdateSlotDatas((iVar2) + (4));
+                return;
+            }
+        }
+        pGVar4 = this.JIGHLHDOEPK;
+        bVar1 = pGVar4[1].activeSelf;
+        if (bVar1)
+        {
+            pUVar5 = this.MEEODJAKBBB;
+            bVar1 = pUVar5[5].value;
+            if (bVar1)
+            {
+                this.SetGuildView(UI_Community.GuildTabType.SearchAfter);
+                this.OJJIMNJFOIB.UpdateSlotDatas(1);
+                this.SendChangeJoinType();
+                return;
+            }
+        }
+        return;
+    }
+
+    public void SendChangeJoinType()
+    {
+        UI_Community.eGUILD_JOIN_TYPE GAOCIMLCNBO;
+        UserInfo pUVar1;
+        NetworkManager this_00;
+        string MLOMMMGEHGH;
+        string LPLAMHIKCFK;
+        HttpData_SetGuildInfo this_01;
+        string IBNNNEKJJJF;
+        GameDefine.GuildUserObj GStack_c8;
+
+        pUVar1 = UserInfo.Instance;
+        GStack_c8 = pUVar1.mGuildUserInfo;
+        if ((GStack_c8.mGuildUID) != (0))
+        {
+            pUVar1 = UserInfo.Instance;
+            GStack_c8 = pUVar1.mGuildUserInfo;
+            if ((((GStack_c8.mGrade) != (3)) && ((this.LEMGFPIELOK) != (0))) && ((this.LEMGFPIELOK) != (this.GHKIFDPPMCA.mJoinType)))
+            {
+                this_00 = NetworkManager.Instance;
+                IBNNNEKJJJF = this.GHKIFDPPMCA.mName;
+                MLOMMMGEHGH = this.AILCAAAPKAC.text;
+                LPLAMHIKCFK = this.FKLCIANKGHO.text;
+                GAOCIMLCNBO = this.LEMGFPIELOK;
+                this_01 = new(IBNNNEKJJJF, MLOMMMGEHGH, LPLAMHIKCFK, GAOCIMLCNBO);
+                this_00.SendPacket<HttpData_SetGuildInfo>(this_01, UI_Community__SendChangeJoinType_b__196_0, false);
+            }
+        }
+        return;
+    }
+
+    public void WithdrawSetting()
+    {
+        ushort uVar1;
+        UserInfo pUVar2;
+        Transform pTVar3;
+        UILabel this_00;
+        TableManager this_01;
+        string LNENGBAHBKI;
+        string ppSVar4;
+        GameObject this_02;
+        GameDefine.GuildUserObj GStack_130;
+        GameDefine.GuildUserObj GStack_b8;
+
+        this_02 = this.KGLDBLIGHNE;
+        pUVar2 = UserInfo.Instance;
+        GStack_b8 = pUVar2.mGuildUserInfo;
+        this_02.SetActive((GStack_b8.mGuildWithdrawReservation) != (false));
+        pTVar3 = this.OADMKPDPMFN.transform;
+        pTVar3 = pTVar3.Find("Label");
+        this_00 = pTVar3.GetComponent<UILabel>();
+        pUVar2 = UserInfo.Instance;
+        GStack_130 = pUVar2.mGuildUserInfo;
+        if ((GStack_130.mGuildWithdrawReservation) == (false))
+        {
+            this_01 = TableManager.Instance;
+            ppSVar4 = "guild_member_23";
+        }
+        else
+        {
+            this_01 = TableManager.Instance;
+            ppSVar4 = "guild_info_03_5";
+        }
+        LNENGBAHBKI = this_01.GetDescription(ppSVar4);
+        this_00.text = LNENGBAHBKI;
+        return;
+    }
 }

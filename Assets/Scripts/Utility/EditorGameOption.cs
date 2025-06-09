@@ -46,7 +46,7 @@ public class EditorGameOption : MonoBehaviour
     public bool mIsForceGuildWar;
     public bool mIsTempDungeonWeek;
 
-    private static NetworkManager.ServerType _JMNGHHPFDNC_k__BackingField;
+    public static NetworkManager.ServerType _JMNGHHPFDNC_k__BackingField;
     private static bool _OFLECHNGCFH_k__BackingField;
     private static bool _EKPNMLCKLKL_k__BackingField;
     private static bool _LAHMBCNDGDK_k__BackingField;

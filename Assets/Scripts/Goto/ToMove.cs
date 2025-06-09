@@ -1,4 +1,5 @@
 using System;
+using static UPSceneManager;
 
 namespace Goto
 {
@@ -16,6 +17,8 @@ namespace Goto
             public int mValue1;
             public int mValue2;
         }
+
+        public static bool IsRunning { get => _KJGFPCJKOAM_k__BackingField; }
 
         public static void Clear()
         {
@@ -48,6 +51,41 @@ namespace Goto
             return pIVar3;
         }
 
+        public static void Excute(Type OMFLOJFMKNO, bool IDKLHBJGALF, int IGAGNHKLIIK, int MCMPKOODPEA)
+        {
+            SceneType UVar2;
+            ToMove pPVar4;
+            UPSceneManager pUVar3;
 
+            ToMove._KJGFPCJKOAM_k__BackingField = true;
+            pPVar4 = ToMove.Instance;
+            pPVar4.HAJFLIPGIGM.mValue2 = MCMPKOODPEA;
+            pPVar4.HAJFLIPGIGM.mType = OMFLOJFMKNO;
+            pPVar4.HAJFLIPGIGM.mValue1 = IGAGNHKLIIK;
+            ToMove._HDPHDCOGCID_k__BackingField = IDKLHBJGALF;
+            pUVar3 = UPSceneManager.Instance;
+            if ((pUVar3) != (null))
+            {
+                UVar2 = pUVar3.CurrentSceneType;
+                if ((UVar2) == (UPSceneManager.SceneType.Battle))
+                {
+                    pUVar3 = UPSceneManager.Instance;
+                    pUVar3.ChangeScene(UPSceneManager.SceneType.Lobby, false, null);
+                    return;
+                }
+                pUVar3 = UPSceneManager.Instance;
+                if ((pUVar3) != (null))
+                {
+                    UVar2 = pUVar3.CurrentSceneType;
+                    if ((UVar2) != (UPSceneManager.SceneType.Lobby))
+                    {
+                        return;
+                    }
+                    pUVar3 = UPSceneManager.Instance;
+                    pUVar3.BeginFade(ToMove_c__Excute_b__22_0, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                    return;
+                }
+            }
+        }
     }
 }

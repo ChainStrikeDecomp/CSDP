@@ -1,4 +1,5 @@
 using Quest.Enum;
+using System;
 
 namespace Quest.Struct
 {
@@ -9,5 +10,14 @@ namespace Quest.Struct
         public int mCondType;
         public int mCondValue; 
         public WorkType mWorkType;
+
+        public CountSet(int DACPJPKFMAG, int LNENGBAHBKI, int GIPDKOCDANE, int BMANPJIDLIO, WorkType BJNMJLJEPAF)
+        {
+            mValue = LNENGBAHBKI;
+            mID = DACPJPKFMAG;
+            mCondType = GIPDKOCDANE;
+            mCondValue = BMANPJIDLIO;
+            mWorkType = BJNMJLJEPAF;
+        }
     }
 }

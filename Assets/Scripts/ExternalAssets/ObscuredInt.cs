@@ -14,4 +14,14 @@ public class ObscuredInt
 
     public static implicit operator ObscuredInt(int source) => new(source);
     public static implicit operator int(ObscuredInt source) => source.value;
+
+    public static ObscuredInt operator ++(ObscuredInt source)
+    {
+        return new(source.value + 1);
+    }
+
+    public static ObscuredInt operator --(ObscuredInt source)
+    {
+        return new(source.value - 1);
+    }
 }

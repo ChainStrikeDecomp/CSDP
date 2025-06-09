@@ -5,6 +5,8 @@ using System;
 using UnityEngine;
 using System.Collections;
 using System.Linq;
+using static GameDefine;
+using System.Net;
 
 public class ChatManager : MonoSingletonT<ChatManager>
 {
@@ -102,6 +104,21 @@ public class ChatManager : MonoSingletonT<ChatManager>
         public long del_timestamp;
     }
 
+    public bool IsAlived
+    {
+        get
+        {
+            if (CJDKBBEHMPP != null)
+            {
+                if (CJDKBBEHMPP.IsConnected)
+                {
+                    return _KKAMMBONPBI_k__BackingField;
+                }
+            }
+            return false;
+        }
+    }
+
     public void CloseMainUI()
     {
         bool bVar2;
@@ -196,6 +213,90 @@ public class ChatManager : MonoSingletonT<ChatManager>
         throw new NotImplementedException();
     }
 
+    internal void ClearHistory()
+    {
+        this.DPILPBMGPOH.Clear();
+        return;
+    }
+
+    public void Init()
+    {
+        UIManager this_00;
+        UserInfo pUVar1;
+        NetworkManager this_01;
+        HttpData_GetChatServerInfo this_02;
+        UserInfoObj local_1d0;
+        UserInfoObj auStack_108;
+
+        this.BFLMAANJMBN.Clear();
+        this_00 = UIManager.Instance;
+        this_00.SubscribeWhisperBadgeInMainUI();
+        if (((this.NPKIENNJJDE.mResult) == (100)) || ((this.NPKIENNJJDE.mWaitSeconds) < (1)))
+        {
+            this.Clear();
+            pUVar1 = UserInfo.Instance;
+            local_1d0 = pUVar1.UserInfoObj;
+            auStack_108 = local_1d0;
+
+            if (auStack_108.mChannel != null)
+            {
+                pUVar1 = UserInfo.Instance;
+                local_1d0 = pUVar1.UserInfoObj;
+                if ((0) < (local_1d0.mUserId))
+                {
+                    this_01 = NetworkManager.Instance;
+                    pUVar1 = UserInfo.Instance;
+                    local_1d0 = pUVar1.UserInfoObj;
+                    this_02 = new(local_1d0.mUserId);
+                    this_01.SendPacket<HttpData_GetChatServerInfo>(this_02, () =>
+                    {
+                        // ChatManager__Init_b__63_0
+                        throw new NotImplementedException();
+                    }, false);
+                }
+            }
+        }
+        else
+        {
+            LogClass.DebugLog("ChatManager Init result was not successful", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+        }
+        return;
+    }
+
+    public void Clear()
+    {
+        bool bVar1;
+        BinaryReader pBVar2;
+        TCPChatClient x;
+
+        this._KKAMMBONPBI_k__BackingField = false;
+        x = this.CJDKBBEHMPP;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.CJDKBBEHMPP.DisConnect();
+            this.CJDKBBEHMPP = null;
+        }
+        pBVar2 = this.GIKMGBFMIIM;
+        if ((pBVar2) != (null))
+        {
+            pBVar2.Close();
+            this.GIKMGBFMIIM = null;
+        }
+        if ((this.DCLAGNHPHIF) != (null))
+        {
+            this.StopCoroutine(this.DCLAGNHPHIF);
+            this.DCLAGNHPHIF = null;
+        }
+        if ((this.EJIAAAMNIEO) != (null))
+        {
+            this.ELFMMBCFMGH.Clear();
+            this.StopCoroutine(this.EJIAAAMNIEO);
+            this.EJIAAAMNIEO = null;
+        }
+        return;
+    }
+
     public ChatManager()
     {
         List<HistoryStr> this_00;
@@ -214,6 +315,80 @@ public class ChatManager : MonoSingletonT<ChatManager>
         this.MPBPFHKHCHO = pLVar1;
         pLVar1 = new();
         this.FGGGFONMJLO = pLVar1;
+        return;
+    }
+
+    public void LeaveGuildChatChannel()
+    {
+        this.SendChangeGuild(0);
+        return;
+    }
+
+    public void SendChangeGuild(int AJCAHKJMNJA)
+    {
+        bool bVar1;
+        int iVar2;
+        long FFKGAOKGKID;
+        long FFKGAOKGKID_00;
+        TCPChatClient x;
+
+        x = this.CJDKBBEHMPP;
+        bVar1 = x == null;
+        if ((bVar1) || !IsAlived)
+        {
+            this.NCKKHMBCJEL = ChatManager_c_DisplayClass84_0__SendChangeGuild_b__0;
+            this.ReConnect(true);
+            return;
+        }
+        this.AMGHMBMKLIA = AJCAHKJMNJA;
+        iVar2 = AJCAHKJMNJA;
+        iVar2 = IPAddress.HostToNetworkOrder(iVar2);
+        FFKGAOKGKID = IPAddress.HostToNetworkOrder(this.JOGMCOHGNON);
+        FFKGAOKGKID_00 = IPAddress.HostToNetworkOrder(this.BPBMBIBLEDL);
+        this.CJDKBBEHMPP.BeginPack(TCPDefine.PACKET_ID.GUILD_NUM_CHANGE_REQ);
+        this.CJDKBBEHMPP.PackInt64(FFKGAOKGKID);
+        this.CJDKBBEHMPP.PackInt64(FFKGAOKGKID_00);
+        this.CJDKBBEHMPP.PackInt32(iVar2);
+        this.CJDKBBEHMPP.EndPack();
+        this.SendPacket();
+        return;
+    }
+
+    public void ReConnect(bool NMPELCKAGDH)
+    {
+        if ((this.DCLAGNHPHIF) != (null))
+        {
+            this.StopCoroutine(this.DCLAGNHPHIF);
+            this.DCLAGNHPHIF = null;
+        }
+        if ((this.EJIAAAMNIEO) != (null))
+        {
+            this.StopCoroutine(this.EJIAAAMNIEO);
+            this.EJIAAAMNIEO = null;
+        }
+        this.Init();
+        return;
+    }
+
+    public void SendPacket()
+    {
+        bool bVar1;
+        TCPChatClient x;
+
+        x = this.CJDKBBEHMPP;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            bVar1 = this.CJDKBBEHMPP.IsConnected;
+            if (bVar1)
+            {
+                this.CJDKBBEHMPP.SendPacket();
+                return;
+            }
+        }
+        LogClass.DebugLog("ChatManager :: SendPacket (mTcpClient is null!)", LogClass.EDEBUG_CATEGORY.DEBUG_TCP, 0, null);
+        MakeDisconnectAlarm();
+        this.ReConnect(true);
         return;
     }
 }

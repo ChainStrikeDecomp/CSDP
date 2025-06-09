@@ -818,4 +818,9 @@ public class EventDelegate
 		}
 		return false;
 	}
+
+    internal static void Set(List<EventDelegate> pLVar5, object onClick_OtherLogin)
+    {
+        throw new System.NotImplementedException();
+    }
 }

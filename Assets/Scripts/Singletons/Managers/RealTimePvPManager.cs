@@ -233,4 +233,41 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
             index = (index) + (1);
         } while (true);
     }
+
+    public void SetOpenTimeList(List<object> EPMMNJCLKLD)
+    {
+        RealTimePvpOpenTimeInfo item;
+        int iVar2;
+        int iVar3;
+        List<object> this_00;
+        object pDVar4;
+        int index;
+
+        this.GJPGNGAPKHO.Clear();
+        if (EPMMNJCLKLD != null)
+        {
+            iVar2 = EPMMNJCLKLD.Count;
+            if (iVar2 != 0 && 0 < iVar2)
+            {
+                index = 0;
+                do
+                {
+                    this_00 = EPMMNJCLKLD[index] as List<object>;
+                    pDVar4 = this_00[0];
+                    iVar2 = Convert.ToInt32(pDVar4);
+                    pDVar4 = this_00[1];
+                    iVar3 = Convert.ToInt32(pDVar4);
+                    if ((iVar2) != (-(1)))
+                    {
+                        item.mEntTime = iVar3;
+                        item.mStartTime = iVar2;
+                        this.GJPGNGAPKHO.Add(item);
+                    }
+                    index = (index) + (1);
+                    iVar2 = EPMMNJCLKLD.Count;
+                } while ((index) < (iVar2));
+            }
+        }
+        return;
+    }
 }

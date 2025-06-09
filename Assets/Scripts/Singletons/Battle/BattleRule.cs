@@ -547,4 +547,15 @@ public class BattleRule : MonoSingletonT<BattleRule>
         pWVar1 = new(1.0f);
         this.FBBLEOMADCM = pWVar1;
     }
+
+    public void NotifyEnd_BattleResult()
+    {
+        if ((this.LKMMLKABHEH) <= (0.0))
+        {
+            this.SetState(EBATTLE_RULE_STATE.GameEnd);
+            return;
+        }
+        this.MHGKEHIOKCN = EBATTLE_RULE_STATE.GameEnd;
+        return;
+    }
 }

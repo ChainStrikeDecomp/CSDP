@@ -66,4 +66,56 @@ public static class ServerTimeInfo
         return TimeSpan.FromTicks(INDNKFEEBAG - iVar1);
     }
 
+    public static void SetServerTime(long NIFEPNMEMNN)
+    {
+        DateTime DVar1;
+        DateTime DVar2;
+        TimeSpan TVar3;
+        TimeSpan TVar4;
+
+        DVar1 = DateTime.UnixEpoch.AddTicks(NIFEPNMEMNN);
+        DVar2 = DateTime.Now;
+        TVar3 = DVar1 - DVar2;
+        TVar4 = TVar3;
+        ServerTimeInfo.OIHDNFABNGA = TVar3;
+        ServerTimeInfo.UpdateMidNight();
+        DVar1 = DateTime.UnixEpoch.AddHours(9).AddTicks(NIFEPNMEMNN);
+        DVar2 = DateTime.Now;
+        TVar4 = DVar1 - DVar2;
+        ServerTimeInfo.GNBLEHGBEBK = TVar4;
+        return;
+    }
+
+    public static void UpdateMidNight()
+    {
+        DateTime local_38;
+        DateTime local_28;
+
+        local_28 = ServerTimeInfo.GetServerCurrentTime(true);
+        local_38 = new DateTime(local_28.Year, local_28.Month, local_28.Day, 0, 0, 0);
+        EKEJEBFNIDK = local_38;
+        EKEJEBFNIDK = EKEJEBFNIDK.AddDays(1);
+        return;
+    }
+
+    public static DateTime GetDateTimeMidNightInToday()
+    {
+        return ServerTimeInfo.EKEJEBFNIDK;
+    }
+
+    public static DateTime GetTimeStamp(long POLJIIDCPPP, bool FCOKCOJANOI)
+    {
+        DateTime local_38;
+        DateTime local_28;
+
+        local_28 = DateTime.UnixEpoch;
+        local_38 = local_28.AddTicks(POLJIIDCPPP);
+        if (FCOKCOJANOI)
+        {
+            local_38 = local_38.AddTicks(PKPEGAKJAJP);
+        }
+
+        return local_38;
+    }
+
 }

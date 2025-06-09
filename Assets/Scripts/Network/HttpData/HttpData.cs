@@ -27,6 +27,11 @@ public class HttpData
         }
     }
 
+    public bool IsRetryPacket { get => _GPGBMIAKJKO_k__BackingField; }
+    public bool IsShowIndicator { get => _DGOCCPECIKK_k__BackingField; }
+    public float TimeOutSecond { get => _GLMDKPJJBOO_k__BackingField; }
+    public bool IsUpdateUI { get => _FEEFEHOCOBK_k__BackingField; }
+
     public string ToJson()
     {
         return Json.Serialize(GKKBDGHNDAL);
@@ -108,5 +113,47 @@ public class HttpData
     static HttpData()
     {
         BHNDLJFGJGM = -(1);
+    }
+
+    public Dictionary<string, object> JsonToData(string IHAILAEAGNN)
+    {
+        Dictionary<string, object> pDVar2;
+        pDVar2 = Json.Deserialize(IHAILAEAGNN) as Dictionary<string, object>;
+        return pDVar2;
+    }
+
+    public void SetHeaderValue<T>(string LHMIFGOPIPP, T LNENGBAHBKI)
+    {
+        this.GPGCBFFNLCO[LHMIFGOPIPP] = LNENGBAHBKI;
+        return;
+    }
+
+    public String ToJsonHeader()
+    {
+        string pSVar1;
+        pSVar1 = Json.Serialize(this.GPGCBFFNLCO);
+        return pSVar1;
+    }
+
+    public bool IsAbleResend()
+    {
+        int iVar1;
+        TableManager this_00;
+        GameDefine.GameTableDataStr GVar3;
+
+        if ((HttpData.BHNDLJFGJGM) < (0))
+        {
+            this_00 = TableManager.Instance;
+            GVar3 = this_00.GetGameInfo(0xdbba1, 0);
+            HttpData.BHNDLJFGJGM = GVar3.mValue01;
+        }
+        iVar1 = this.ODIFKDAMDOO;
+        return (iVar1) < (HttpData.BHNDLJFGJGM);
+    }
+
+    public void OnResended()
+    {
+        this.ODIFKDAMDOO = (this.ODIFKDAMDOO) + (1);
+        return;
     }
 }

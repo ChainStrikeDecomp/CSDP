@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
+using static NetworkManager;
 
 public static class UtilityClass
 {
@@ -255,6 +256,57 @@ public static class UtilityClass
     }
 
     internal static int GetCountAbleToEnterLimitedDungeon(GameDefine.ChapterType DFJLOANLGCJ)
+    {
+        throw new NotImplementedException();
+    }
+
+    public static string StrFormatErrorCode(string BCLIJBDDECA, int IPJKHGDPJFJ)
+    {
+        bool bVar1;
+        ServerType NVar2;
+        int iVar3;
+        string pSVar4;
+        object arg1;
+        StringBuilder pSVar6;
+        int local_38;
+        int local_34;
+        int piVar5;
+
+        bVar1 = string.IsNullOrEmpty(BCLIJBDDECA);
+        if (bVar1)
+        {
+            pSVar4 = String.Empty;
+        }
+        else
+        {
+            NVar2 = EditorGameOption.ServerType;
+            if (NVar2 == NetworkManager.ServerType.DEV || NVar2 == NetworkManager.ServerType.QA || NVar2 == NetworkManager.ServerType.QA2 || NVar2 == NetworkManager.ServerType.STAGING)
+            {
+                pSVar6 = UtilityClass.BFOLCBLBLGH;
+                iVar3 = pSVar6.Length;
+                pSVar6.Remove(0, iVar3);
+                pSVar6 = UtilityClass.BFOLCBLBLGH;
+                local_34 = IPJKHGDPJFJ;
+                piVar5 = local_34;
+            }
+            else
+            {
+                pSVar6 = UtilityClass.BFOLCBLBLGH;
+                iVar3 = pSVar6.Length;
+                pSVar6.Remove(0, iVar3);
+                pSVar6 = UtilityClass.BFOLCBLBLGH;
+                local_38 = IPJKHGDPJFJ;
+                piVar5 = local_38;
+            }
+            arg1 = piVar5.ToString();
+            pSVar6.AppendFormat("{0}\n({1})", BCLIJBDDECA, arg1);
+            pSVar6 = UtilityClass.BFOLCBLBLGH;
+            pSVar4 = pSVar6.ToString();
+        }
+        return pSVar4;
+    }
+
+    internal static void Decompress(byte[] nIALLLEJJJA, byte[] pBStack_38)
     {
         throw new NotImplementedException();
     }

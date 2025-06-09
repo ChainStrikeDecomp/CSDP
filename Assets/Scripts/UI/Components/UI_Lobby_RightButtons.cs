@@ -240,4 +240,56 @@ public class UI_Lobby_RightButtons : MonoBehaviour
     {
         throw new NotImplementedException();
     }
+
+    public void SetEventDungeon()
+    {
+        bool bVar1;
+        int iVar2;
+        UserInfo this_00;
+        Transform pTVar3;
+        GameObject BGPFPBHEKJL;
+        GameObject BGPFPBHEKJL_00;
+        TableManager pTVar4;
+        GameInfo this_01;
+        GameDefine.GameTableDataStr GVar6;
+
+        this_00 = UserInfo.Instance;
+        bVar1 = this_00.IsDoingVisit();
+        if (bVar1)
+        {
+            return;
+        }
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Scrollview/Grid/Btn_Eventdungeon");
+        BGPFPBHEKJL = pTVar3.gameObject;
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Scrollview/Grid/Btn_Eventdungeon/Badge");
+        BGPFPBHEKJL_00 = pTVar3.gameObject;
+        pTVar4 = TableManager.Instance;
+        bVar1 = pTVar4.IsBlockedFunctionControl("Event_Dungeon_Hide");
+        if (bVar1)
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            this_01 = GameInfo.Instance;
+            pTVar4 = TableManager.Instance;
+            GVar6 = pTVar4.GetGameInfo(0xc3691, 0);
+            bVar1 = this_01.IsClearedStage(GVar6.mValue01, true);
+        }
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, bVar1);
+        if ((bVar1) == (false))
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            iVar2 = UtilityClass.GetCountAbleToEnterLimitedDungeon(GameDefine.ChapterType.Event);
+            bVar1 = (0) < (iVar2);
+        }
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL_00, bVar1);
+        return;
+    }
+
 }

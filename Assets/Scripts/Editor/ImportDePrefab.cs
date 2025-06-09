@@ -6,6 +6,7 @@ using UnityEngine;
 using Newtonsoft.Json;
 using System.Reflection;
 using Unity.VisualScripting;
+using System.Linq;
 
 public class ImportDePrefab : EditorWindow
 {
@@ -142,8 +143,36 @@ public class ImportDePrefab : EditorWindow
                     var assetTarget = assetMap[propertyTarget][0..assetMap[propertyTarget].LastIndexOf('.')].Replace("\\", "/");
 
                     if (assetTarget.StartsWith("Assets/Resources/")) assetTarget = assetTarget[17..];
-                    var assetLoaded = Resources.Load(assetTarget);
-                    RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
+
+                    // if a specific asset type was provided, we need to handle the type explicitly.
+                    // this is for cases where e.g. 2 assets with the same name but different extensions exist (e.g. font.otf and font.prefab)
+                    var explicitType = "";
+                    if (property.Value[6..^1].Split(',').Length > 1)
+                    {
+                        explicitType = property.Value[6..^1].Split(',')[1].Trim();
+                    }
+                    switch(explicitType)
+                    {
+                        case "prefab":
+                            {
+                                var assetLoaded = Resources.Load<GameObject>(assetTarget);
+                                RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
+                            }
+                            break;
+                        case "":
+                            {
+                                var assetLoaded = Resources.Load(assetTarget);
+                                RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
+                            }
+                            break;
+                        default:
+                            {
+                                Debug.LogWarning($"Using default path to load asset with explicit type {explicitType}");
+                                var assetLoaded = Resources.Load(assetTarget);
+                                RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
+                            }
+                            break;
+                    }
 
                     Debug.Log($"Successfully set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}.");
                 }
@@ -285,6 +314,10 @@ public class ImportDePrefab : EditorWindow
             }
             else
             {
+                if (memberInfo.Name == "mFont")
+                {
+                    Debug.Log("temp");
+                }
                 if (value is GameObject goValue && typeof(Component).IsAssignableFrom(memberInfo.FieldType))
                 {
                     var componentTarget = goValue.GetComponent(memberInfo.FieldType);

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public static class SoundHelper
@@ -196,4 +197,27 @@ public static class SoundHelper
         return null;
     }
 
+    public static void PlayDirect(UPSoundManager.Type OMFLOJFMKNO, string GFFFOMGMHHB, bool AGJJOGIAPPD)
+    {
+        bool bVar1;
+        TableManager this_02;
+        List<string> this_00;
+        UPSoundManager this_01;
+        GameDefine.SoundStr auStack_80;
+
+        this_02 = TableManager.Instance;
+        bVar1 = this_02.IsBlockedFunctionControl("sound");
+        if (!(bVar1))
+        {
+            this_00 = new();
+            this_00.Add(GFFFOMGMHHB);
+            this_01 = UPSoundManager.Instance;
+            auStack_80 = new();
+            auStack_80.mType = OMFLOJFMKNO;
+            auStack_80.mListFileName = this_00;
+            auStack_80.mLoop = AGJJOGIAPPD;
+            this_01.Play(auStack_80);
+        }
+        return;
+    }
 }

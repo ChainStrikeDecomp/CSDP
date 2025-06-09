@@ -475,4 +475,31 @@ public class UI_Community_Chat : BaseSubUI
         this_01 = new(1.0f);
         this.KDMFJOENAKA = this_01;
     }
+
+    public void AddNoticeChat(string NNAHIDHNOAG)
+    {
+        this.KHHIHBKEFNE.text = NNAHIDHNOAG;
+        return;
+    }
+
+    public bool IsActive()
+    {
+        bool bVar1;
+        Transform x;
+        UnityEngine.Object x_00;
+
+        x = this.JJMOAMBLDHO;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            x_00 = this.JNBBENINIGL;
+            bVar1 = x_00 != null;
+            if (bVar1)
+            {
+                bVar1 = this.JNBBENINIGL.activeSelf;
+                return bVar1;
+            }
+        }
+        return false;
+    }
 }

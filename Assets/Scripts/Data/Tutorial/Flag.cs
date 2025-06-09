@@ -35,6 +35,8 @@ namespace Tutorial
         public static bool IsOpenning { get => _EFNADKFDPBN_k__BackingField; set => _EFNADKFDPBN_k__BackingField = value; }
         public static bool IsStepSuccess { get => _BKMCLHGGIBM_k__BackingField; set => _BKMCLHGGIBM_k__BackingField = value; }
         public static bool IsBattleStartTurn { get => _BKAPCNDHCLF_k__BackingField; set => _BKAPCNDHCLF_k__BackingField = value; }
+        public static bool IsGameLogined { get => _JEPAPJDNPFN_k__BackingField; set => _JEPAPJDNPFN_k__BackingField = value; }
+        public static GameDefine.EBATTLE_RESULT_TYPE EnumBattleResult { get => _OHCDLDJMDFL_k__BackingField; set => _OHCDLDJMDFL_k__BackingField = value; }
 
         public static void Init()
         {

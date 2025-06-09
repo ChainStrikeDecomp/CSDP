@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class UI_GuildEmblem : MonoBehaviour
@@ -201,5 +202,88 @@ public class UI_GuildEmblem : MonoBehaviour
         this.PDKKJLDGLAN = pUVar3;
         pUVar4 = new Frame[GameDefine.GUILD_EMBLEM_FRAME_NUMBER];
         this.BNOCKNLHLCI = pUVar4;
+    }
+
+    public void Set(GameDefine.GuildEmblemObj ANOKFBIHBDN)
+    {
+        this.Set_1(ANOKFBIHBDN.mSymbol, ANOKFBIHBDN.mSymbolColor, ANOKFBIHBDN.mFrame, ANOKFBIHBDN.mFrameColor);
+        return;
+    }
+
+    public void Set_1(int EGEKENCFFHB, int JPFKNANMDCP, int JNCIKPDGEGH, int HEFDCHKAKPJ)
+    {
+        int uVar1;
+        bool bVar2;
+        GameObject pGVar3;
+        UISprite[] pUVar5;
+        Frame[] pUVar6;
+        int uVar7;
+
+        pGVar3 = this.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, true);
+        uVar7 = 0;
+        this.MGAHPLNAENI = EGEKENCFFHB;
+        this.PBAEAKDHEBN = JPFKNANMDCP;
+        this.OEOOABPMJDC = JNCIKPDGEGH;
+        this.MHKHEDMGLNP = HEFDCHKAKPJ;
+        while (true)
+        {
+            if ((this.PDKKJLDGLAN.Length) <= (uVar7))
+            {
+                break;
+            }
+            pUVar5 = this.PDKKJLDGLAN;
+            pGVar3 = pUVar5[uVar7].gameObject;
+            uVar1 = this.MGAHPLNAENI;
+            bVar2 = (uVar7) == (uVar1);
+            UtilityClass.SetActiveSafe(pGVar3, bVar2);
+            uVar7 = (uVar7) + (1);
+        }
+        uVar7 = 0;
+        while (true)
+        {
+            if ((this.BNOCKNLHLCI.Length) <= (uVar7))
+            {
+                this.SetSymbolColor();
+                this.SetFrameColor();
+                return;
+            }
+            pUVar6 = this.BNOCKNLHLCI;
+            if ((pUVar6.Length) <= (uVar7))
+            {
+                break;
+            }
+            pGVar3 = pUVar6[uVar7].mGo;
+            uVar1 = this.OEOOABPMJDC;
+            bVar2 = (uVar7) == (uVar1);
+            UtilityClass.SetActiveSafe(pGVar3, bVar2);
+            uVar7 = (uVar7) + (1);
+        }
+    }
+
+    public void SetFrameColor()
+    {
+        Frame[] pUVar2;
+        UISprite[] pUVar3;
+        Color[] pCVar4;
+        pUVar2 = this.BNOCKNLHLCI;
+        pUVar3 = pUVar2[this.OEOOABPMJDC].mSpBack;
+        pCVar4 = this.GECENFFKNGI;
+        pUVar3[0].color = pCVar4[this.MHKHEDMGLNP];
+        pUVar2 = this.BNOCKNLHLCI;
+        pUVar3 = pUVar2[this.OEOOABPMJDC].mSpBack;
+        pCVar4 = this.IAPMFADCGKA;
+        pUVar3[1].color = pCVar4[this.MHKHEDMGLNP];
+        return;
+    }
+
+    public void SetSymbolColor()
+    {
+        UISprite[] pUVar2;
+        Color[] pCVar3;
+        pUVar2 = this.PDKKJLDGLAN;
+        pCVar3 = this.FPKFOLLMNPC;
+        pUVar2[this.MGAHPLNAENI].color = pCVar3[this.PBAEAKDHEBN];
+        return;
     }
 }

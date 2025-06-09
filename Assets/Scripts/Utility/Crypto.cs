@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -27,11 +28,16 @@ public class Crypto
         }
         else
         {
+#if UNITY_EDITOR
+            // skip encryption for local development.
+            return HHHAAPFAKPI;
+#else
             using var memoryStream = new MemoryStream();
             using var cryptoStream = new CryptoStream(memoryStream, FIMOLODBLKI.CreateEncryptor(FIMOLODBLKI.Key, FIMOLODBLKI.IV), CryptoStreamMode.Write);
             cryptoStream.Write(HHHAAPFAKPI, 0, HHHAAPFAKPI.Length);
             cryptoStream.FlushFinalBlock();
             return memoryStream.ToArray();
+#endif
         }
         return null;
     }
@@ -87,4 +93,47 @@ public class Crypto
         }
     }
 
+    public byte[] AES128Decrypt(byte[] HHHAAPFAKPI)
+    {
+#if UNITY_EDITOR
+        // disable encryption for development
+        return HHHAAPFAKPI;
+#else
+        byte[] uVar3;
+        byte[] uVar4;
+        ICryptoTransform transform;
+        MemoryStream this_00;
+        CryptoStream this_01;
+        byte[] pBVar6;
+        string ppSVar8;
+        RijndaelManaged pRVar13;
+        RijndaelManaged pRVar14;
+
+        if ((this.FEPOINKICAO) == (false))
+        {
+            ppSVar8 = "System is not initialized.";
+        }
+        else
+        {
+            if (((HHHAAPFAKPI) != (null)) && ((HHHAAPFAKPI.Length) != (0)))
+            {
+                pRVar13 = this.FIMOLODBLKI;
+                uVar3 = pRVar13.Key;
+                pRVar14 = this.FIMOLODBLKI;
+                uVar4 = pRVar14.IV;
+                transform = pRVar13.CreateDecryptor(uVar3, uVar4);
+                this_00 = new();
+                this_01 = new(this_00, transform, CryptoStreamMode.Write);
+                this_01.Write(HHHAAPFAKPI, 0, HHHAAPFAKPI.Length);
+                this_01.Dispose();
+                pBVar6 = this_00.ToArray();
+                this_00.Dispose();
+                return pBVar6;
+            }
+            ppSVar8 = "wrong byte-data parameter for decrypt!";
+        }
+        LogClass.DebugLogWarning(ppSVar8, null);
+        return null;
+#endif
+    }
 }

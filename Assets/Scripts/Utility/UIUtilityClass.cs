@@ -1,10 +1,13 @@
+using Goto;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Tutorial;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
+using static Goto.ToMove;
 using static UIRect;
 
 public class UIUtilityClass
@@ -584,6 +587,78 @@ public class UIUtilityClass
     public static string GetRemainTimeShortText(TimeSpan ILCBCFCLFLA)
     {
         throw new NotImplementedException();
+    }
+
+    public static void SetSprite(string BGJPPJGAGKJ, UISprite AFGHGGHIJIN)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        char[] separator;
+        string[] pSVar3;
+        UIAtlas LNENGBAHBKI;
+        string IKJABLBJKOG;
+
+        bVar1 = AFGHGGHIJIN != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        bVar1 = string.IsNullOrEmpty(BGJPPJGAGKJ);
+        if (!(bVar1))
+        {
+            bVar1 = BGJPPJGAGKJ.Equals("0");
+            if (!(bVar1))
+            {
+                separator = new char[1];
+                separator[0] = '#';
+                pSVar3 = BGJPPJGAGKJ.Split(separator);
+                if ((1) < (pSVar3.Length))
+                {
+                    IKJABLBJKOG = pSVar3[0];
+                    LNENGBAHBKI = UIUtilityClass.LoadAtlas(IKJABLBJKOG);
+                    AFGHGGHIJIN.atlas = LNENGBAHBKI;
+                    AFGHGGHIJIN.spriteName = pSVar3[1];
+                }
+                BGPFPBHEKJL = AFGHGGHIJIN.gameObject;
+                bVar1 = true;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, bVar1);
+                return;
+            }
+        }
+        BGPFPBHEKJL = AFGHGGHIJIN.gameObject;
+        bVar1 = false;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, bVar1);
+        return;
+    }
+
+    public static void GotoScene(ActionPack HOEKIKJFBFP, bool LIJDJPINDEC, bool AFDKOAIAINK, GameDefine.ELOADING_DESCRIPTION_TYPE JBJAIONCGEF)
+    {
+        bool bVar1;
+        BattleRule this_00;
+        UPTutorialManager this_01;
+        UPSceneManager this_02;
+
+        bVar1 = ToMove.IsRunning;
+        if (bVar1)
+        {
+            return;
+        }
+        this_00 = BattleRule.Instance;
+        this_00.NotifyEnd_BattleResult();
+        Flag.EnumBattleResult = GameDefine.EBATTLE_RESULT_TYPE.NONE;
+        this_01 = UPTutorialManager.Instance;
+        bVar1 = this_01.IsRunning;
+        if (bVar1)
+        {
+            ToMove.Excute(HOEKIKJFBFP.mType, LIJDJPINDEC, HOEKIKJFBFP.mValue1, HOEKIKJFBFP.mValue2);
+            return;
+        }
+        this_02 = UPSceneManager.Instance;
+        this_02.BeginFade(() =>
+        {
+            ToMove.Excute(HOEKIKJFBFP.mType, LIJDJPINDEC, HOEKIKJFBFP.mValue1, HOEKIKJFBFP.mValue2);
+        }, 0.1f, AFDKOAIAINK, JBJAIONCGEF);
+        return;
     }
 
 }

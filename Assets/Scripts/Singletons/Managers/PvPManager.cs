@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using static GameDefine;
 using static UIManager;
 
 public class PvPManager : MonoSingletonT<PvPManager>
@@ -55,5 +57,40 @@ public class PvPManager : MonoSingletonT<PvPManager>
     private void PvPManager__ShowPvpUI_b__37_0(Dictionary<string, object> dictionary)
     {
         throw new NotImplementedException();
+    }
+
+    public void SetSeasons(List<object> NPCGMCIPLPE)
+    {
+        int iVar2;
+        List<SeasonObj> this_00;
+        object pDVar3;
+        Dictionary<string, object> LKOBEGMOCCD;
+        int index;
+        SeasonObj GStack_80;
+
+        this_00 = new();
+        this.FECJONMKAJJ = this_00;
+        index = 0;
+        while (true)
+        {
+            iVar2 = NPCGMCIPLPE.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            pDVar3 = NPCGMCIPLPE[index];
+            if ((pDVar3) != (null))
+            {
+                LKOBEGMOCCD = NPCGMCIPLPE[index] as Dictionary<string, object>;
+                GStack_80 = ServerObjectParser.ParseSeasonObj(LKOBEGMOCCD);
+                if ((GStack_80.mId) == (2))
+                {
+                    GStack_80.mId = 2;
+                    this.FECJONMKAJJ.Add(GStack_80);
+                }
+            }
+            index = (index) + (1);
+        }
+        return;
     }
 }

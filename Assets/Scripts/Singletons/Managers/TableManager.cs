@@ -1163,4 +1163,262 @@ public class TableManager : MonoSingletonT<TableManager>
         return this.KNEBPFLHHMC[JCCKOJJLIHL];
     }
 
+    public GameDefine.DeviceScreenTableDataStr GetDeviceScreenTableInfo(string NGKILFGLBPF)
+    {
+        bool bVar1;
+        Dictionary<string, DeviceScreenTableDataStr> this_00;
+
+        bVar1 = this.CIIHELJHFFA.ContainsKey(NGKILFGLBPF);
+        this_00 = this.CIIHELJHFFA;
+        if (!(bVar1))
+        {
+            bVar1 = this_00.ContainsKey("androidDefault");
+            if (!(bVar1))
+            {
+                return new();
+            }
+            this_00 = this.CIIHELJHFFA;
+            NGKILFGLBPF = "androidDefault";
+        }
+        return this_00[NGKILFGLBPF];
+    }
+
+    public GameDefine.EGAME_SERVER GetGameServerTypeByCounteryCode(string ILJAGCFPJKN)
+    {
+        bool bVar1;
+        bVar1 = this.mCountryServerDictionary.ContainsKey(ILJAGCFPJKN);
+        if (!(bVar1))
+        {
+            return GameDefine.EGAME_SERVER.GLOBAL;
+        }
+        return this.mCountryServerDictionary[ILJAGCFPJKN];
+    }
+
+    public int GetChapterMaxCount(GameDefine.ChapterGroup HKOKDPMCGKH)
+    {
+        bool bVar1;
+        int iVar2;
+        bVar1 = this.BHDNNPJONON.ContainsKey(HKOKDPMCGKH);
+        if (!(bVar1))
+        {
+            return 1;
+        }
+        iVar2 = this.BHDNNPJONON[HKOKDPMCGKH];
+        return iVar2;
+    }
+
+    public ChapterStr GetChapter_1(int FMBGLMGDABJ)
+    {
+        bool bVar1;
+        bVar1 = this.EEIMKBHNDOD.ContainsKey(FMBGLMGDABJ);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.EEIMKBHNDOD[FMBGLMGDABJ];
+    }
+
+    public StageStr GetStage(int BIAOMOGDAED, StageIndex AGIPMJPHLMJ)
+    {
+        bool uVar1;
+        object[] args;
+        object pOVar4;
+        string message;
+        StageStr local_478;
+        Dictionary<int, StageStr>.Enumerator local_380;
+        KeyValuePair<int, StageStr> local_380_1;
+        KeyValuePair<int, StageStr> auStack_268;
+        Dictionary<int, StageStr>.Enumerator auStack_168;
+
+        local_380 = this.CBMFHOBBPGI.GetEnumerator();
+        auStack_168 = local_380;
+        uVar1 = auStack_168.MoveNext();
+        while (uVar1)
+        {
+            local_380_1 = auStack_168.Current;
+            auStack_268 = local_380_1;
+            local_478 = auStack_268.Value;
+            if ((local_478.mChapter_id) == (BIAOMOGDAED))
+            {
+                local_380_1 = auStack_168.Current;
+                auStack_268 = local_380_1;
+                local_478 = auStack_268.Value;
+                if (((StageIndex) local_478.mStage_button) == (AGIPMJPHLMJ))
+                {
+                    local_380_1 = auStack_168.Current;
+                    auStack_268 = local_380_1;
+                    return auStack_268.Value;
+                }
+            }
+            uVar1 = auStack_168.MoveNext();
+        }
+        args = new object[4];
+        args[0] = "TableManager GetStage no stage found. chapterID = ";
+        pOVar4 = BIAOMOGDAED.ToString();
+        args[1] = pOVar4;
+        args[2] = ", stageIndex = ";
+        pOVar4 = AGIPMJPHLMJ.ToString();
+        if ((3) < (args.Length))
+        {
+            args[3] = pOVar4;
+            message = string.Concat(args);
+            LogClass.DebugLogError(message, null);
+            return new();
+        }
+        return new();
+    }
+
+    public TrainingMissionStr GetTrainingMission(int DACPJPKFMAG)
+    {
+        List<TrainingMissionStr> this_02;
+        this_02 = this.PODCKFOCBDD;
+        return this_02.Find((x) => x.mId == DACPJPKFMAG);
+    }
+
+    public List<TrainingMissionStr> GetTrainingMissionTable(int LFHPMMLDFAN)
+    {
+        List<TrainingMissionStr> pLVar1;
+        pLVar1 = this.PODCKFOCBDD;
+        pLVar1 = pLVar1.FindAll((x) => x.mConditionMode == LFHPMMLDFAN);
+        return pLVar1;
+    }
+
+    public bool IsBlockShopTable(int EJKBEAJPKCJ)
+    {
+        bool bVar1;
+        string item;
+        FunctionControlStr GStack_50;
+        int local_34;
+
+        local_34 = EJKBEAJPKCJ;
+        bVar1 = this.IsBlockedFunctionControl("BlockShopTable");
+        if (bVar1)
+        {
+            GStack_50 = this.CBODMJPCIHG["BlockShopTable"];
+            if ((GStack_50.mListControlString) != (null))
+            {
+                GStack_50 = this.CBODMJPCIHG["BlockShopTable"];
+                item = local_34.ToString();
+                bVar1 = GStack_50.mListControlString.Contains(item);
+                if (bVar1)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public CharRscTableStr GetCharRscTable(int EEMBMICGNJJ)
+    {
+        bool bVar1;
+        int iVar2;
+        object arg1;
+        string message;
+        string ppSVar3;
+        string ppSVar4;
+        Dictionary<int, CharRscTableStr> pDVar5;
+        CharacterTableStr local_1c0;
+        CharacterTableStr auStack_108;
+
+        bVar1 = this.mCharacterTableDictionary.ContainsKey(EEMBMICGNJJ);
+        if (bVar1)
+        {
+            pDVar5 = this.mCharacterResourceTableDictionary;
+            local_1c0 = this.mCharacterTableDictionary[EEMBMICGNJJ];
+            auStack_108 = local_1c0;
+            iVar2 = auStack_108._mResourceTableID_k__BackingField;
+            bVar1 = pDVar5.ContainsKey(iVar2);
+            if (bVar1)
+            {
+                pDVar5 = this.mCharacterResourceTableDictionary;
+                local_1c0 = this.mCharacterTableDictionary[EEMBMICGNJJ];
+                auStack_108 = local_1c0;
+                if ((pDVar5) != (null))
+                {
+                    return pDVar5[iVar2];
+                }
+            }
+            local_1c0 = this.mCharacterTableDictionary[EEMBMICGNJJ];
+            auStack_108 = local_1c0;
+            arg1 = auStack_108._mResourceTableID_k__BackingField.ToString();
+            ppSVar3 = "Not Exist CHAR_RSC (ID:";
+            ppSVar4 = ") in CHAR_RSC Table(GetCharRscTable Func)";
+        }
+        else
+        {
+            arg1 = EEMBMICGNJJ.ToString();
+            ppSVar3 = "Not Exist Character (ID:";
+            ppSVar4 = ") in Character Table(GetCharRscTable Func)";
+        }
+        message = string.Concat(ppSVar3, arg1, ppSVar4);
+        LogClass.DebugLogError(message, null);
+        return new();
+    }
+
+    public GameDefine.PlacementTableStr GetPlacementTable(StageStr KGLIBNHAPHA, int NIAOLDPKEHA)
+    {
+        bool bVar1;
+        int iVar2;
+        object pOVar3;
+        object FJIFEIABLFE;
+        object pOVar4;
+        string pSVar5 = "";
+        GameDefine.PlacementTableStr GVar6;
+        GameDefine.RoundTableStr local_68;
+        int local_38;
+        int local_34;
+
+        if (((KGLIBNHAPHA.mRoundTableIDList) == (null)))
+        {
+            iVar2 = KGLIBNHAPHA.mRoundTableIDList.Count;
+            if (iVar2 <= NIAOLDPKEHA)
+            {
+                pOVar4 = KGLIBNHAPHA.mID.ToString();
+                local_34 = NIAOLDPKEHA;
+                pOVar3 = local_34.ToString();
+                pSVar5 = UtilityClass.StrFormat("[GetPlacementTable] Stage_TableID({0}), Ref_Round_Index({1})  ", pOVar4, pOVar3);
+            }
+        }
+        else
+        {
+            iVar2 = KGLIBNHAPHA.mRoundTableIDList.Count;
+            if ((NIAOLDPKEHA) < (iVar2))
+            {
+                iVar2 = KGLIBNHAPHA.mRoundTableIDList[NIAOLDPKEHA];
+                bVar1 = this.COIPCJNHPKE.ContainsKey(iVar2);
+                if (bVar1)
+                {
+                    local_68 = this.COIPCJNHPKE[iVar2];
+                    bVar1 = this.MMJLINNLMFC.ContainsKey(local_68.mPlacementTableID);
+                    if (bVar1)
+                    {
+                        if ((this.MMJLINNLMFC) != (null))
+                        {
+                            GVar6 = this.MMJLINNLMFC[local_68.mPlacementTableID];
+                            return GVar6;
+                        }
+                    }
+                    pOVar4 = local_68.mPlacementTableID.ToString();
+                    pSVar5 = string.Concat("Not Exist Placement Table ID ", pOVar4);
+                    LogClass.DebugLogError(pSVar5, null);
+                    return new();
+                }
+                pOVar4 = KGLIBNHAPHA.mID.ToString();
+                local_34 = NIAOLDPKEHA;
+                pOVar3 = local_34.ToString();
+                pSVar5 = UtilityClass.StrFormat("[GetPlacementTable] Stage_TableID({0}), Ref_Round_Index({1})  ", pOVar4, pOVar3);
+                LogClass.DebugLogWarning(pSVar5, null);
+                return new();
+            }
+            pOVar4 = KGLIBNHAPHA.mID.ToString();
+            local_34 = KGLIBNHAPHA.mRoundTableIDList.Count;
+            pOVar3 = local_34.ToString();
+            local_38 = NIAOLDPKEHA;
+            FJIFEIABLFE = local_38.ToString();
+            pSVar5 = UtilityClass.StrFormat("[GetPlacementTable] Stage_TableID({0}), Round_List_Count({1}), Ref_Round_Index({2})  ", pOVar4, pOVar3, FJIFEIABLFE);
+        }
+        LogClass.DebugLogWarning(pSVar5, null);
+        return new();
+    }
 }

@@ -3163,8 +3163,7 @@ public class GameDefine
         public short mCharacterGroupUID;
         public int mID;
         public int mCharacterTableID_Upgrade;
-        [CompilerGenerated]
-        private int _mResourceTableID_k__BackingField;
+        public int _mResourceTableID_k__BackingField;
         public int mColor1Type;
         public int mColor2Type;
         public int mLeaderSkillTableID;
@@ -3188,7 +3187,7 @@ public class GameDefine
         public int mCombination;
         public int mStatTableID;
 
-        public int mResourceTableID { [CompilerGenerated] /* 0x00E09340-0x00E09350 */ get; [CompilerGenerated] /* 0x00E09350-0x00E09360 */ set; }
+        public int mResourceTableID { get => _mResourceTableID_k__BackingField; set => _mResourceTableID_k__BackingField = value; }
     }
 
     [Serializable]

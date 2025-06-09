@@ -1,5 +1,8 @@
 
+using hive;
 using System;
+using System.Collections.Generic;
+using UnityEngine;
 
 /**
  * This class is a PLACEHOLDER. DO NOT ATTEMPT TO DECOMP THIS CLASS.
@@ -8,6 +11,13 @@ using System;
  */
 public static class HiveV4Info
 {
+    public static bool IsIP_China { get => false; }
+    public static bool IsShowIDPList { get; set; }
+    public static bool IsBlockCreateGuestUser { get; set; }
+    public static bool IsGuestUser { get; set; }
+    public static bool HasIDPList { get; set; }
+    public static bool IsChangedGameServer { get; set; }
+
     public enum CONTENTS_KEY
     {
         MoreGame = 1,
@@ -53,4 +63,33 @@ public static class HiveV4Info
     public static void SetEngagementReady(bool JHFOKMNKFHA) { }
 
     internal static void CheckAndRunPurchaseInAppStoreForiOS() { }
+
+    internal static void SetEngagementListener() { }
+
+    internal static void Init() { }
+
+    internal static void SetProviderList(List<AuthV4.ProviderType> lBOEAHJPDGD) { }
+
+    internal static void ShowUISelectProvider(Action value)
+    {
+        value();
+    }
+
+    internal static void StartSetting() { }
+
+    internal static void SetHiveLanguage() { }
+
+    internal static void SetHiveServerInfo(NetworkManager.ServerType LFEDPDGKNNK) { }
+
+    internal static bool SetPlayerInfo(AuthV4.PlayerInfo PHCIOFDAIAM) { return true; }
+
+    internal static void CheckValidMarketAccount(RuntimePlatform FPLGEJNOGJI, Action<bool> callback)
+    {
+        callback(true);
+    }
+
+    internal static void InitMarket(Action callback, bool v)
+    {
+        callback();
+    }
 }

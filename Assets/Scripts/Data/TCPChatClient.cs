@@ -23,6 +23,18 @@ public class TCPChatClient : MonoBehaviour
     private IPAddress GDMFDEPNDII;
     private bool _CPJFEBFEEMN_k__BackingField;
 
+    public bool IsConnected
+    {
+        get
+        {
+            if (CJDKBBEHMPP != null)
+            {
+                return CJDKBBEHMPP.Connected;
+            }
+            return false;
+        }
+    }
+
     public void DisConnect()
     {
         throw new NotImplementedException();
@@ -136,5 +148,115 @@ public class TCPChatClient : MonoBehaviour
     private void OnUpdateLogQueue()
     {
         throw new NotImplementedException();
+    }
+
+    public void BeginPack(TCPDefine.PACKET_ID LDNGEAKKJFC)
+    {
+        short uVar3;
+        MemoryStream plVar4;
+        BinaryWriter pBVar5;
+
+        if (((this.CJDKBBEHMPP) == (null)) || !CJDKBBEHMPP.Connected)
+        {
+            return;
+        }
+        pBVar5 = this.HGLHPJJMGCD;
+        plVar4 = pBVar5.BaseStream as MemoryStream;
+        plVar4.SetLength(0);
+        pBVar5 = this.HGLHPJJMGCD;
+        if ((pBVar5) != (null))
+        {
+            pBVar5.Seek(0, 0);
+            pBVar5 = this.HGLHPJJMGCD;
+            pBVar5.Write(0);
+            pBVar5 = this.HGLHPJJMGCD;
+            uVar3 = IPAddress.HostToNetworkOrder((short) LDNGEAKKJFC);
+            if ((pBVar5) != (null))
+            {
+                pBVar5.Write(uVar3);
+                return;
+            }
+        }
+    }
+
+    public void EndPack()
+    {
+        short host;
+        short uVar3;
+        MemoryStream plVar4;
+        BinaryWriter pBVar5;
+        if (((this.CJDKBBEHMPP) == (null)) || !CJDKBBEHMPP.Connected)
+        {
+            return;
+        }
+        pBVar5 = this.HGLHPJJMGCD;
+        plVar4 = pBVar5.BaseStream as MemoryStream;
+        pBVar5 = this.HGLHPJJMGCD;
+        pBVar5.Seek(0, 0);
+        pBVar5 = this.HGLHPJJMGCD;
+        if ((plVar4) != (null))
+        {
+            host = (short) plVar4.Length;
+            uVar3 = IPAddress.HostToNetworkOrder(host);
+            if ((pBVar5) != (null))
+            {
+                pBVar5.Write(uVar3);
+                return;
+            }
+        }
+    }
+
+    public void PackInt64(long FFKGAOKGKID)
+    {
+        BinaryWriter pBVar1;
+        pBVar1 = this.HGLHPJJMGCD;
+        pBVar1.Write(FFKGAOKGKID);
+        return;
+    }
+
+    public void PackInt32(int FFKGAOKGKID)
+    {
+        BinaryWriter pBVar1;
+        pBVar1 = this.HGLHPJJMGCD;
+        pBVar1.Write(FFKGAOKGKID);
+        return;
+    }
+
+    public void SendPacket()
+    {
+        NetworkStream pNVar3;
+        MemoryStream plVar4;
+        byte[] uVar5;
+        long uVar6;
+        BinaryWriter pBVar7;
+
+        if (((this.CJDKBBEHMPP) == (null)) || !CJDKBBEHMPP.Connected)
+        {
+            return;
+        }
+        pNVar3 = this.CJDKBBEHMPP.GetStream();
+        pBVar7 = this.HGLHPJJMGCD;
+        if ((pBVar7) != (null))
+        {
+            plVar4 = pBVar7.BaseStream as MemoryStream;
+            if ((plVar4) != (null))
+            {
+                uVar5 = plVar4.GetBuffer();
+                uVar6 = plVar4.Length;
+                if ((pNVar3) != (null))
+                {
+                    pNVar3.BeginWrite(uVar5, 0, (int) uVar6, OnSendCallback, uVar5);
+                    return;
+                }
+            }
+        }
+    }
+
+    private void OnSendCallback(IAsyncResult NOOCCCJJMLB)
+    {
+        if (CJDKBBEHMPP != null && CJDKBBEHMPP.Connected)
+        {
+            CJDKBBEHMPP.GetStream().EndWrite(NOOCCCJJMLB);
+        }
     }
 }

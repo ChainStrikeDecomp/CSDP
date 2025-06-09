@@ -1000,4 +1000,19 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
     {
         throw new NotImplementedException();
     }
+
+    public bool PreloadResource(string HCHAAJELBLG)
+    {
+        bool bVar2;
+        UnityEngine.Object x;
+
+        bVar2 = string.IsNullOrEmpty(HCHAAJELBLG);
+        if (bVar2)
+        {
+            return false;
+        }
+        x = this.GetAssetOnMemory(HCHAAJELBLG, null, UPSoundManager.Type.None);
+        bVar2 = x != null;
+        return bVar2;
+    }
 }

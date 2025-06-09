@@ -199,4 +199,35 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         return this;
     }
 
+    public CommonMessageBox ShowDebug(string NIALLLEJJJA, string AACDGMKJPIM)
+    {
+        bool bVar1;
+        CommonMessageBox this_00;
+        UtilityClass.DeviceTestLogger(NIALLLEJJJA, AACDGMKJPIM);
+        bVar1 = Application.isEditor;
+        if (bVar1)
+        {
+            if ((EditorGameOption._JMNGHHPFDNC_k__BackingField) == NetworkManager.ServerType.DEV)
+            {
+                this_00 = this.ShowOk(NIALLLEJJJA, AACDGMKJPIM, "Client Debug Message", null);
+                this_00.DefaultText_YesNo();
+            }
+        }
+        return this;
+    }
+
+    public void Init()
+    {
+        TableManager pTVar1;
+        string MOEGCBPHBAM;
+        string DNPCLAAMBEK;
+
+        pTVar1 = TableManager.Instance;
+        MOEGCBPHBAM = pTVar1.GetDescription("common0001");
+        pTVar1 = TableManager.Instance;
+        DNPCLAAMBEK = pTVar1.GetDescription("common0008");
+        this.SetText_YesNo(MOEGCBPHBAM, DNPCLAAMBEK);
+        return;
+    }
+
 }

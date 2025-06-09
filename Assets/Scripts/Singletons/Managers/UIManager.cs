@@ -8,6 +8,7 @@ using Tutorial;
 using Unity.VisualScripting;
 using UnityEngine;
 using static GameDefine;
+using static UIRect;
 
 public class UIManager : MonoSingletonT<UIManager>
 {
@@ -1433,6 +1434,186 @@ public class UIManager : MonoSingletonT<UIManager>
         iVar1 = Screen.height;
         iVar2 = Screen.width;
         return (1.8) < ((iVar1) / (iVar2));
+    }
+
+    public void SettingDeviceScreen()
+    {
+        bool bVar1;
+        int iVar2;
+        string pSVar3;
+        TableManager this_00;
+        char[] separator;
+        string[] pSVar5;
+        IEnumerator routine;
+        UISprite x;
+        AnchorPoint pUVar6;
+        GameDefine.DeviceScreenTableDataStr auStack_50;
+
+        pSVar3 = SystemInfo.deviceModel;
+        this_00 = TableManager.Instance;
+        auStack_50 = this_00.GetDeviceScreenTableInfo(pSVar3);
+        this._NBOJKCIKEON_k__BackingField = auStack_50;
+        x = this.mSpDeviceScreen;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            pSVar3 = this._NBOJKCIKEON_k__BackingField.mControlString;
+            separator = new char[1];
+            separator[0] = '/';
+            pSVar5 = pSVar3.Split(separator);
+            pUVar6 = this.mSpDeviceScreen.leftAnchor;
+            iVar2 = int.Parse(pSVar5[1]);
+            pUVar6.Set(0.0f, iVar2);
+            pUVar6 = this.mSpDeviceScreen.rightAnchor;
+            iVar2 = int.Parse(pSVar5[2]);
+            pUVar6.Set(1.0f, iVar2);
+            pUVar6 = this.mSpDeviceScreen.bottomAnchor;
+            iVar2 = int.Parse(pSVar5[3]);
+            pUVar6.Set(0.0f, iVar2);
+            pUVar6 = this.mSpDeviceScreen.topAnchor;
+            iVar2 = int.Parse(pSVar5[4]);
+            pUVar6.Set(1.0f, iVar2);
+        }
+        routine = this.CoroutineUpdateFullScreenSize();
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    private IEnumerator CoroutineUpdateFullScreenSize()
+    {
+        bool bVar3;
+        GameObject pGVar4;
+        Transform pTVar5;
+        Transform pTVar6;
+        UISprite pUVar7;
+        UIManager pUVar8;
+        Vector3 VVar9;
+        Vector3 VStack_40;
+        Vector3 value;
+        object HNDLHAEMIJF = null;
+        int DKPPOLODFOJ = 0;
+
+        pUVar8 = this;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar7 = pUVar8.mSpFullScreen;
+                bVar3 = pUVar7 != null;
+                if (bVar3)
+                {
+                    pGVar4 = pUVar8.mSpFullScreen.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar4, false);
+                    if ((pUVar8._NBOJKCIKEON_k__BackingField.mNotch) != (false))
+                    {
+                        pTVar5 = pUVar8.mSpFullScreen.transform;
+                        pTVar6 = pUVar8.mSpFullScreen.transform;
+                        VVar9 = pTVar6.localPosition;
+                        VStack_40 = new(0, VVar9.y, 0);
+                        value = VStack_40;
+                        pTVar5.localPosition = VVar9;
+                    }
+                }
+                pUVar7 = pUVar8.mSpDeviceScreen;
+                bVar3 = pUVar7 != null;
+                if (bVar3)
+                {
+                    pGVar4 = pUVar8.mSpDeviceScreen.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar4, false);
+                    if ((pUVar8._NBOJKCIKEON_k__BackingField.mNotch) != (false))
+                    {
+                        pTVar5 = pUVar8.mSpDeviceScreen.transform;
+                        pTVar6 = pUVar8.mSpDeviceScreen.transform;
+                        VVar9 = pTVar6.localPosition;
+                        VStack_40 = new(0, VVar9.y, 0);
+                        value = VStack_40;
+                        pTVar5.localPosition = value;
+                    }
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar7 = pUVar8.mSpFullScreen;
+                bVar3 = pUVar7 != null;
+                if (bVar3)
+                {
+                    pGVar4 = pUVar8.mSpFullScreen.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar4, true);
+                }
+                pUVar7 = pUVar8.mSpDeviceScreen;
+                bVar3 = pUVar7 != null;
+                if (bVar3)
+                {
+                    pGVar4 = pUVar8.mSpDeviceScreen.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar4, true);
+                }
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            yield break;
+        }
+    }
+
+    public bool IsExistSubUI(eSUB_UI GMMBKHGAHLI)
+    {
+        bool bVar1;
+        bVar1 = this.DOHCFJEIABM.ContainsKey(GMMBKHGAHLI);
+        return bVar1;
+    }
+
+    public void SubscribeWhisperBadgeInMainUI()
+    {
+        IWhisperBadge pIVar6;
+
+        if ((this.AFHKBFHOKHK.mIWhisper) == (null))
+        {
+            return;
+        }
+        pIVar6 = this.AFHKBFHOKHK.mIWhisper;
+        pIVar6.Subscribe();
+        return;
+    }
+
+    public void UpdateContents()
+    {
+        bool bVar1;
+        bool uVar2;
+        UnityEngine.Object x;
+        BaseSubUI plVar3;
+        BaseMainUI pBVar4;
+        KeyValuePair<eSUB_UI, BaseSubUI> auVar5;
+        KeyValuePair<eSUB_UI, BaseSubUI> KVar5;
+        KeyValuePair<eSUB_UI, BaseSubUI> auStack_78;
+        Dictionary<eSUB_UI, BaseSubUI>.Enumerator auStack_68;
+
+        pBVar4 = this.AFHKBFHOKHK;
+        pBVar4.UpdateTarget();
+        auStack_68 = this.DOHCFJEIABM.GetEnumerator();
+        uVar2 = auStack_68.MoveNext();
+        do
+        {
+            if (!uVar2)
+            {
+                return;
+            }
+            auVar5 = auStack_68.Current;
+            auStack_78 = auVar5;
+            x = auStack_78.Value;
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                KVar5 = auStack_68.Current;
+                auStack_78 = KVar5;
+                plVar3 = auStack_78.Value;
+                plVar3.UpdateTarget();
+            }
+            uVar2 = auStack_68.MoveNext();
+        } while (true);
     }
 
 }
