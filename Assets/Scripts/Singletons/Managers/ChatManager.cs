@@ -336,7 +336,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
         bVar1 = x == null;
         if ((bVar1) || !IsAlived)
         {
-            this.NCKKHMBCJEL = ChatManager_c_DisplayClass84_0__SendChangeGuild_b__0;
+            this.NCKKHMBCJEL = () => SendChangeGuild(AJCAHKJMNJA);
             this.ReConnect(true);
             return;
         }
@@ -390,5 +390,10 @@ public class ChatManager : MonoSingletonT<ChatManager>
         MakeDisconnectAlarm();
         this.ReConnect(true);
         return;
+    }
+
+    internal void EnterGuildChatChannel()
+    {
+        throw new NotImplementedException();
     }
 }

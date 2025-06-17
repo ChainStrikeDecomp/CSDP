@@ -2398,4 +2398,8 @@ public class UI_Lobby : BaseMainUI
         return;
     }
 
+    internal void GuildLockSetting()
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -136,4 +136,30 @@ public class Crypto
         return null;
 #endif
     }
+
+    public void SetKey(string LHMIFGOPIPP)
+    {
+        Encoding pEVar1;
+        byte[] uVar2;
+        RijndaelManaged pRVar3;
+
+        pRVar3 = this.FIMOLODBLKI;
+        pEVar1 = Encoding.UTF8;
+        uVar2 = pEVar1.GetBytes(LHMIFGOPIPP);
+        pRVar3.Key = uVar2;
+        return;
+    }
+
+    public void SetIv(string AOJPLDNMAGN)
+    {
+        Encoding pEVar1;
+        byte[] uVar2;
+        RijndaelManaged pRVar3;
+
+        pRVar3 = this.FIMOLODBLKI;
+        pEVar1 = Encoding.UTF8;
+        uVar2 = pEVar1.GetBytes(AOJPLDNMAGN);
+        pRVar3.IV = (uVar2);
+        return;
+    }
 }

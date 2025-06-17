@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
+using static GameDefine;
 using static NetworkManager;
 
 public static class UtilityClass
@@ -317,4 +318,725 @@ public static class UtilityClass
         UtilityClass.BFOLCBLBLGH = sb;
         return;
     }
+
+    public static GameDefine.BattlePawnStatStr GetStat_Total(int ODPHBOANMFA, int ABHFMFJJJKM, int ODIBFCIBNMM, List<GameDefine.EquipmentObj> NAHAAJADCNH, GameDefine.ECHARACTER_STAT_TYPE FMDDJCAMENP, int GEKMACMCMKK, GameDefine.EquipmentCostumeStr CDFDNGMFLDD, int KDOKMHPKKFB)
+    {
+        GameDefine.BattlePawnStatStr GStack_a90;
+        GameDefine.BattlePawnStatStr GStack_9f0;
+        GameDefine.BattlePawnStatStr GStack_950;
+        GameDefine.BattlePawnStatStr GStack_8b0;
+        GameDefine.BattlePawnStatStr GStack_810;
+        GameDefine.BattlePawnStatStr GStack_770;
+        GameDefine.BattlePawnStatStr GStack_6d0;
+        GameDefine.BattlePawnStatStr GStack_630;
+        GameDefine.BattlePawnStatStr GStack_590;
+        GameDefine.BattlePawnStatStr GStack_4f0;
+        GameDefine.BattlePawnStatStr GStack_450;
+        GameDefine.EquipmentCostumeStr local_3b0;
+        GameDefine.BattlePawnStatStr GStack_380;
+        GameDefine.BattlePawnStatStr GStack_2e0;
+        GameDefine.BattlePawnStatStr GStack_240;
+        GameDefine.BattlePawnStatStr GStack_1a0;
+        GameDefine.BattlePawnStatStr GStack_100;
+
+        GStack_100 = new();
+        GStack_1a0 = new();
+        GStack_240 = new();
+        GStack_2e0 = new();
+        GStack_380 = UtilityClass.GetStat_Normal(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, KDOKMHPKKFB);
+        GStack_100 = UtilityClass.GetStat_Equip(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, NAHAAJADCNH, KDOKMHPKKFB);
+        GStack_1a0 = UtilityClass.GetStat_Set(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, NAHAAJADCNH, KDOKMHPKKFB);
+        GStack_240 = UtilityClass.GetStat_Collection(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, FMDDJCAMENP, GEKMACMCMKK, KDOKMHPKKFB);
+        local_3b0 = CDFDNGMFLDD;
+        GStack_2e0 = UtilityClass.GetStat_Costume(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, local_3b0, KDOKMHPKKFB);
+        GStack_590 = GStack_100;
+        GStack_4f0 = GStack_380;
+        GStack_450 = GStack_4f0 + GStack_590;
+        GStack_770 = GStack_1a0;
+        GStack_6d0 = GStack_450;
+        GStack_630 = GStack_6d0 + GStack_770;
+        GStack_950 = GStack_240;
+        GStack_8b0 = GStack_630;
+        GStack_810 = GStack_8b0 + GStack_950;
+        GStack_a90 = GStack_2e0;
+        GStack_9f0 = GStack_810;
+        return GStack_9f0 + GStack_a90;
+    }
+
+    public static GameDefine.BattlePawnStatStr GetStat_Collection(int ODPHBOANMFA, int ABHFMFJJJKM, int ODIBFCIBNMM, GameDefine.ECHARACTER_STAT_TYPE FMDDJCAMENP, int GEKMACMCMKK, int KDOKMHPKKFB)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        TableManager this_01;
+        TableManager this_00;
+        ObscuredInt OVar4;
+        ObscuredInt OVar5;
+        ObscuredInt OVar6;
+        ObscuredInt OVar7;
+        ObscuredInt OVar8;
+        ObscuredInt OVar9;
+        ObscuredInt OVar10;
+        ObscuredInt OVar11;
+        ObscuredInt OVar12;
+        ObscuredInt OVar13;
+        GameDefine.CharacterTableStr GStack_1b8;
+        GameDefine.BattlePawnStatStr local_100;
+
+        local_100 = UtilityClass.GetStat_Normal(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, KDOKMHPKKFB);
+        OVar4 = 0;
+        OVar5 = 0;
+        OVar6 = 0;
+        OVar7 = 0;
+        OVar8 = 0;
+        OVar9 = 0;
+        OVar10 = 0;
+        OVar11 = 0;
+        OVar12 = 0;
+        OVar13 = 0;
+        this_01 = TableManager.Instance;
+        this_00 = TableManager.Instance;
+        GStack_1b8 = this_00.GetCharacterTable(ODPHBOANMFA);
+        iVar1 = this_01.GetCollectEffectAddStatPercent(GStack_1b8.mCharacterStatType, FMDDJCAMENP, GEKMACMCMKK);
+        switch (FMDDJCAMENP)
+        {
+            case GameDefine.ECHARACTER_STAT_TYPE.HP:
+                OVar7 = local_100.mHPValue;
+                iVar2 = OVar7;
+                iVar3 = Mathf.FloorToInt(10.0f);
+                iVar1 = Mathf.FloorToInt(((iVar2) * ((iVar1) * (iVar3))) * (0.001f));
+                OVar7 = iVar1;
+                break;
+            case GameDefine.ECHARACTER_STAT_TYPE.ATTACK:
+                OVar4 = local_100.mAttackValue;
+                iVar2 = (OVar4);
+                iVar3 = Mathf.FloorToInt(10.0f);
+                iVar1 = Mathf.FloorToInt(((iVar2) * ((iVar1) * (iVar3))) * (0.001f));
+                OVar4 = (iVar1);
+                break;
+            case GameDefine.ECHARACTER_STAT_TYPE.DEFENSE:
+                OVar5 = local_100.mDefenseValue;
+                iVar2 = (OVar5);
+                iVar3 = Mathf.FloorToInt(10.0f);
+                iVar1 = Mathf.FloorToInt(((iVar2) * ((iVar1) * (iVar3))) * (0.001f));
+                OVar5 = (iVar1);
+                break;
+            case GameDefine.ECHARACTER_STAT_TYPE.SUPPORT:
+                iVar2 = (local_100.mCoopAttackValue);
+                iVar3 = Mathf.FloorToInt(10.0f);
+                iVar1 = Mathf.FloorToInt(((iVar2) * ((iVar1) * (iVar3))) * (0.001f));
+                OVar6 = (iVar1);
+                break;
+        }
+
+        return new()
+        {
+            mAttackValue = OVar4,
+            mDefenseValue = OVar5,
+            mHPValue = OVar7,
+            mCoopAttackValue = OVar6,
+            mCriticalRate = OVar8,
+            mCriticalDamageRate = OVar9,
+            mCriticalDefenseRate = OVar10,
+            mCriticalDamageDecreaseRate = OVar11,
+            mSpellHitRate = OVar12,
+            mSpellResistanceRate = OVar13
+        };
+    }
+
+    public static BattlePawnStatStr GetStat_Costume(int ODPHBOANMFA, int ABHFMFJJJKM, int ODIBFCIBNMM, EquipmentCostumeStr CDFDNGMFLDD, int KDOKMHPKKFB)
+    {
+        GameDefine.EEQUIPMENT_STAT_TYPE uVar1;
+        int iVar2;
+        int iVar3;
+        ObscuredInt OVar5;
+        ObscuredInt OVar6;
+        ObscuredInt OVar7;
+        ObscuredInt OVar8;
+        BattlePawnStatStr local_160;
+
+        if (0 < CDFDNGMFLDD.mTableID)
+        {
+            return new();
+        }
+        local_160 = UtilityClass.GetStat_Normal(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, KDOKMHPKKFB);
+        uVar1 = CDFDNGMFLDD.mMainOptionType;
+        if (CDFDNGMFLDD.mTableID < 1)
+        {
+            iVar2 = 0;
+        } else
+        {
+            iVar2 = TableManager.Instance.GetEquipmentCostumeTable(CDFDNGMFLDD.mTableID).mMainOptionValue;
+        }
+        if ((6) < (((int)uVar1) - (2)))
+        {
+            return new();
+        }
+        OVar5 = 0;
+        OVar7 = 0;
+        OVar6 = 0;
+        OVar8 = 0;
+
+        switch (uVar1)
+        {
+            case EEQUIPMENT_STAT_TYPE.ATTACK_RATE:
+                OVar5 = local_160.mAttackValue;
+                iVar3 = (OVar5);
+                iVar2 = BattleUtility.CalculatePercent(iVar3, iVar2);
+                OVar5 = (iVar2);
+                OVar6 = 0;
+                OVar7 = 0;
+                OVar8 = 0;
+                break;
+            case EEQUIPMENT_STAT_TYPE.DEFENSE_RATE:
+                iVar3 = (local_160.mDefenseValue);
+                iVar2 = BattleUtility.CalculatePercent(iVar3, iVar2);
+                OVar6 = (iVar2);
+                OVar5 = 0;
+                OVar7 = 0;
+                OVar8 = 0;
+                break;
+            case EEQUIPMENT_STAT_TYPE.HP_RATE:
+                iVar3 = (local_160.mHPValue);
+                iVar2 = BattleUtility.CalculatePercent(iVar3, iVar2);
+                OVar7 = (iVar2);
+                OVar5 = 0;
+                OVar6 = 0;
+                OVar8 = 0;
+                break;
+            case EEQUIPMENT_STAT_TYPE.COOPATTACK_RATE:
+                iVar3 = (local_160.mCoopAttackValue);
+                iVar2 = BattleUtility.CalculatePercent(iVar3, iVar2);
+                OVar8 = (iVar2);
+                OVar5 = 0;
+                OVar6 = 0;
+                OVar7 = 0;
+                break;
+        }
+
+        return new()
+        {
+            mAttackValue = OVar5,
+            mDefenseValue = OVar6,
+            mHPValue = OVar7,
+            mCoopAttackValue = OVar8
+        };
+    }
+
+    public static BattlePawnStatStr GetStat_Equip(int ODPHBOANMFA, int ABHFMFJJJKM, int ODIBFCIBNMM, List<EquipmentObj> LGEMALEACMM, int KDOKMHPKKFB)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        Dictionary<EEQUIPMENT_STAT_TYPE, int> this_00;
+        int uVar5;
+        int uVar6;
+        ObscuredInt OVar7;
+        ObscuredInt OVar8;
+        ObscuredInt OVar9;
+        ObscuredInt OVar10;
+        ObscuredInt OVar11;
+        ObscuredInt OVar12;
+        ObscuredInt OVar13;
+        ObscuredInt OVar14;
+        BattlePawnStatStr local_130;
+
+        local_130 = UtilityClass.GetStat_Normal(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, KDOKMHPKKFB);
+        this_00 = UtilityClass.GetEquipsStat(LGEMALEACMM);
+        iVar1 = this_00[EEQUIPMENT_STAT_TYPE.ATTACK];
+        iVar2 = (local_130.mAttackValue);
+        iVar3 = this_00[EEQUIPMENT_STAT_TYPE.ATTACK_RATE];
+        iVar4 = Mathf.FloorToInt(10.0f);
+        iVar2 = Mathf.FloorToInt(((iVar3) * ((iVar2) * (iVar4))) * (0.001f));
+        OVar7 = ((iVar2) + (iVar1));
+        uVar5 = OVar7;
+        iVar1 = this_00[EEQUIPMENT_STAT_TYPE.DEFENSE];
+        iVar2 = (local_130.mDefenseValue);
+        iVar3 = this_00[EEQUIPMENT_STAT_TYPE.DEFENSE_RATE];
+        iVar4 = Mathf.FloorToInt(10.0f);
+        iVar2 = Mathf.FloorToInt(((iVar3) * ((iVar2) * (iVar4))) * (0.001f));
+        OVar8 = ((iVar2) + (iVar1));
+        iVar1 = this_00[EEQUIPMENT_STAT_TYPE.COOPATTACK];
+        OVar9 = local_130.mCoopAttackValue;
+        iVar2 = (OVar9);
+        iVar3 = this_00[EEQUIPMENT_STAT_TYPE.COOPATTACK_RATE];
+        iVar4 = Mathf.FloorToInt(10.0f);
+        iVar2 = Mathf.FloorToInt(((iVar3) * ((iVar2) * (iVar4))) * (0.001f));
+        OVar9 = ((iVar2) + (iVar1));
+        iVar1 = this_00[EEQUIPMENT_STAT_TYPE.HP];
+        OVar10 = local_130.mHPValue;
+        iVar2 = (OVar10);
+        iVar3 = this_00[EEQUIPMENT_STAT_TYPE.HP_RATE];
+        iVar4 = Mathf.FloorToInt(10.0f);
+        iVar2 = Mathf.FloorToInt(((iVar3) * ((iVar2) * (iVar4))) * (0.001f));
+        OVar10 = ((iVar2) + (iVar1));
+        iVar1 = this_00[EEQUIPMENT_STAT_TYPE.CRITICAL_HIT_RATE];
+        OVar11 = (iVar1);
+        uVar6 = OVar11;
+        iVar1 = this_00[EEQUIPMENT_STAT_TYPE.CRITICAL_DAMAGE_RATE];
+        OVar12 = (iVar1);
+        iVar1 = this_00[EEQUIPMENT_STAT_TYPE.SPELL_HIT_RATE];
+        OVar13 = (iVar1);
+        iVar1 = this_00[EEQUIPMENT_STAT_TYPE.SPELL_RESISTANCE_RATE];
+        OVar14 = (iVar1);
+
+        return new()
+        {
+            mCriticalRate = OVar11,
+            mCriticalDamageRate = OVar12,
+            mAttackValue = OVar7,
+            mSpellHitRate = OVar13,
+            mCriticalDefenseRate = 0,
+            mCriticalDamageDecreaseRate = 0,
+            mSpellResistanceRate = OVar14,
+            mDefenseValue = OVar8,
+            mHPValue = OVar10,
+            mCoopAttackValue = OVar9
+        };
+    }
+
+    public static Dictionary<EEQUIPMENT_STAT_TYPE, int> GetEquipsStat(List<EquipmentObj> ODLIMNHCPFK)
+    {
+        EEQUIPMENT_STAT_TYPE bVar1;
+        int iVar2;
+        Dictionary<EEQUIPMENT_STAT_TYPE, int> this_01;
+        Array this_00;
+        EEQUIPMENT_STAT_TYPE key;
+        int index;
+        uint uVar4;
+        EquipmentObj GStack_180;
+        EquipmentObj GStack_138;
+        EquipmentObj GStack_f0;
+        EquipmentObj GStack_a8;
+
+        this_01 = new();
+        key = 0;
+        while (true)
+        {
+            this_00 = Enum.GetValues(typeof(EEQUIPMENT_STAT_TYPE));
+            iVar2 = this_00.Length;
+            if ((iVar2) <= ((int)key))
+            {
+                break;
+            }
+            this_01.Add(key, 0);
+            key = (key) + (1);
+        }
+        index = 0;
+        do
+        {
+            iVar2 = ODLIMNHCPFK.Count;
+            if ((iVar2) <= (index))
+            {
+                return this_01;
+            }
+            GStack_a8 = ODLIMNHCPFK[index];
+            bVar1 = GStack_a8.mMain_opt_type;
+            iVar2 = this_01[GStack_a8.mMain_opt_type];
+            GStack_f0 = ODLIMNHCPFK[index];
+            this_01[bVar1] = (GStack_f0.mMain_opt_value) + (iVar2);
+            GStack_138 = ODLIMNHCPFK[index];
+            bVar1 = GStack_138.mPrefix_opt_type;
+            iVar2 = this_01[GStack_138.mPrefix_opt_type];
+            GStack_180 = ODLIMNHCPFK[index];
+            this_01[bVar1] = (GStack_180.mPrefix_opt_value) + (iVar2);
+            uVar4 = 0;
+            while (true)
+            {
+                GStack_a8 = ODLIMNHCPFK[index];
+                if ((GStack_a8.mSub_opt_type_list.Length) <= (uVar4))
+                {
+                    break;
+                }
+                GStack_a8 = ODLIMNHCPFK[index];
+                bVar1 = (GStack_a8.mSub_opt_type_list[uVar4]);
+                iVar2 = this_01[bVar1];
+                GStack_f0 = ODLIMNHCPFK[index];
+                this_01[bVar1] = (GStack_f0.mSub_opt_value_list[uVar4]) + (iVar2);
+                uVar4 = (uVar4) + (1);
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public static BattlePawnStatStr GetStat_Normal(int ODPHBOANMFA, int ABHFMFJJJKM, int ODIBFCIBNMM, int KDOKMHPKKFB)
+    {
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        TableManager pTVar5;
+        ObscuredInt OVar6;
+        ObscuredInt OVar7;
+        ObscuredInt OVar8;
+        ObscuredInt value;
+        ObscuredInt OVar9;
+        BattlePawnStatStr local_160;
+
+        iVar2 = UtilityClass.GetUltimateTranscendenceBonusStat(KDOKMHPKKFB);
+        if ((iVar2) < (1))
+        {
+            pTVar5 = TableManager.Instance;
+            return pTVar5.GetCharStat(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM);
+        }
+        else
+        {
+            pTVar5 = TableManager.Instance;
+            local_160 = pTVar5.GetCharStat(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM);
+
+            iVar3 = (local_160.mAttackValue);
+            iVar4 = (local_160.mHPValue);
+            iVar4 = BattleUtility.CalculatePercent(iVar4, iVar2);
+            OVar6 = ((iVar4) + (iVar3));
+            iVar3 = (local_160.mDefenseValue);
+            iVar4 = (local_160.mDefenseValue);
+            iVar4 = BattleUtility.CalculatePercent(iVar4, iVar2);
+            OVar7 = ((iVar4) + (iVar3));
+            iVar3 = (local_160.mHPValue);
+            iVar4 = (local_160.mHPValue);
+            iVar4 = BattleUtility.CalculatePercent(iVar4, iVar2);
+            OVar8 = ((iVar4) + (iVar3));
+            OVar9 = local_160.mCoopAttackValue;
+            iVar3 = (OVar9);
+            value = local_160.mCoopAttackValue;
+            iVar4 = (value);
+            iVar2 = BattleUtility.CalculatePercent(iVar4, iVar2);
+            OVar9 = ((iVar2) + (iVar3));
+
+            return new()
+            {
+                mCoopAttackValue = OVar9,
+                mAttackValue = OVar6,
+                mDefenseValue = OVar7,
+                mHPValue = OVar8,
+                mCriticalDamageDecreaseRate = local_160.mCriticalDamageDecreaseRate,
+                mCriticalDamageRate = local_160.mCriticalDamageRate,
+                mCriticalDefenseRate = local_160.mCriticalDefenseRate,
+                mCriticalRate = local_160.mCriticalRate,
+                mSpellHitRate = local_160.mSpellHitRate,
+                mSpellResistanceRate = local_160.mSpellResistanceRate
+            };
+        }
+    }
+
+    public static BattlePawnStatStr GetStat_Set(int ODPHBOANMFA, int ABHFMFJJJKM, int ODIBFCIBNMM, List<EquipmentObj> LGEMALEACMM, int KDOKMHPKKFB)
+    {
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        List<SetInfo> this_00;
+        int index;
+        ObscuredInt value;
+        ObscuredInt OVar8;
+        ObscuredInt OVar9;
+        ObscuredInt value_00;
+        ObscuredInt value_01;
+        ObscuredInt value_02;
+        ObscuredInt value_03;
+        int local_180;
+        int local_160;
+        int local_150;
+        int local_140;
+        int local_120;
+        BattlePawnStatStr local_110_1;
+        SetInfo local_110;
+
+        local_110_1 = UtilityClass.GetStat_Normal(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, KDOKMHPKKFB);
+        value_02 = local_110_1.mAttackValue;
+        value_03 = local_110_1.mDefenseValue;
+        this_00 = UtilityClass.GetSetEffectInfos(LGEMALEACMM);
+        value = (0);
+        OVar8 = (0);
+        OVar9 = (0);
+        value_00 = (0);
+        value_01 = (0);
+        local_120 = 0;
+        local_140 = 0;
+        local_150 = 0;
+        local_160 = 0;
+        local_180 = 0;
+        index = 0;
+        while (true)
+        {
+            iVar7 = this_00.Count;
+            if ((iVar7) <= (index))
+            {
+                break;
+            }
+            local_110 = this_00[index];
+            switch (local_110.mEquipmentSet.mId)
+            {
+                case EEQUIPMENT_SET_TYPE.ATTACK_UP:
+                    value_02 = local_110_1.mAttackValue;
+                    iVar5 = (value_02);
+                    local_110 = this_00[index];
+                    iVar4 = local_110.mEquipmentSet.mValue;
+                    iVar6 = Mathf.FloorToInt(10.0f);
+                    iVar5 = Mathf.FloorToInt(((iVar4) * ((iVar5) * (iVar6))) * (0.001f));
+                    local_140 = iVar5 + local_140;
+                    break;
+                case EEQUIPMENT_SET_TYPE.DEFENSE_UP:
+                    value_02 = local_110_1.mDefenseValue;
+                    iVar5 = (value_02);
+                    local_110 = this_00[index];
+                    iVar4 = local_110.mEquipmentSet.mValue;
+                    iVar6 = Mathf.FloorToInt(10.0f);
+                    iVar5 = Mathf.FloorToInt(((iVar4) * ((iVar5) * (iVar6))) * (0.001f));
+                    local_150 = iVar5 + local_150;
+                    break;
+                case EEQUIPMENT_SET_TYPE.COOPATTACK_UP:
+                    value_02 = local_110_1.mCoopAttackValue;
+                    iVar5 = (value_02);
+                    local_110 = this_00[index];
+                    iVar4 = local_110.mEquipmentSet.mValue;
+                    iVar6 = Mathf.FloorToInt(10.0f);
+                    iVar5 = Mathf.FloorToInt(((iVar4) * ((iVar5) * (iVar6))) * (0.001f));
+                    local_160 = iVar5 + local_160;
+                    break;
+                case EEQUIPMENT_SET_TYPE.HP_UP:
+                    value_02 = local_110_1.mHPValue;
+                    iVar5 = (value_02);
+                    local_110 = this_00[index];
+                    iVar4 = local_110.mEquipmentSet.mValue;
+                    iVar6 = Mathf.FloorToInt(10.0f);
+                    iVar5 = Mathf.FloorToInt(((iVar4) * ((iVar5) * (iVar6))) * (0.001f));
+                    local_180 = iVar5 + local_180;
+                    break;
+                case EEQUIPMENT_SET_TYPE.CRITICAL_HIT_UP:
+                    iVar7 = local_120;
+                    local_110 = this_00[index];
+                    local_120 = local_110.mEquipmentSet.mValue + iVar7;
+                    break;
+                case EEQUIPMENT_SET_TYPE.CRITICAL_DAMAGE_UP:
+                    iVar7 = value;
+                    local_110 = this_00[index];
+                    value = local_110.mEquipmentSet.mValue + iVar7;
+                    break;
+                case EEQUIPMENT_SET_TYPE.SPELL_HIT_UP:
+                    iVar7 = value_00;
+                    local_110 = this_00[index];
+                    value_00 = local_110.mEquipmentSet.mValue + iVar7;
+                    break;
+                case EEQUIPMENT_SET_TYPE.SPELL_RESISTANCE_UP:
+                    iVar7 = value_01;
+                    local_110 = this_00[index];
+                    value_01 = local_110.mEquipmentSet.mValue + iVar7;
+                    break;
+            }
+            index = (index) + (1);
+        }
+
+        return new()
+        {
+            mAttackValue = local_140,
+            mDefenseValue = local_150,
+            mHPValue = local_180,
+            mCoopAttackValue = local_160,
+            mCriticalRate = local_120,
+            mCriticalDamageRate = value,
+            mCriticalDefenseRate = OVar8,
+            mCriticalDamageDecreaseRate = OVar9,
+            mSpellHitRate = value_00,
+            mSpellResistanceRate = value_01
+        };
+    }
+
+    public static List<SetInfo> GetSetEffectInfos(List<EquipmentObj> ODLIMNHCPFK)
+    {
+        EEQUIPMENT_SET_TYPE uVar2;
+        bool bVar3;
+        int iVar4;
+        EEQUIPMENT_SET_TYPE EODEHPPLFGM;
+        int iVar5;
+        int iVar6;
+        Dictionary<EEQUIPMENT_SET_TYPE, List<EquipmentObj>> pDVar6;
+        List<SetInfo> this_01;
+        bool uVar7;
+        TableManager pTVar8;
+        List<EquipmentSet> this_00;
+        List<EquipmentObj> pLVar9;
+        List<EquipmentObj> pLVar10;
+        int index;
+        KeyValuePair<EEQUIPMENT_SET_TYPE, List<EquipmentObj>> KVar11;
+        EquipmentSet GStack_190;
+        GameDefine.EquipmentMainStr local_170;
+        EquipmentObj local_108;
+        KeyValuePair<EEQUIPMENT_SET_TYPE, List<EquipmentObj>> local_a0;
+        Dictionary<EEQUIPMENT_SET_TYPE, List<EquipmentObj>>.Enumerator local_90;
+        EquipmentObj local_170_1;
+
+        pDVar6 = new();
+        iVar5 = 0;
+        while (true)
+        {
+            iVar4 = ODLIMNHCPFK.Count;
+            if ((iVar4) <= (iVar5))
+            {
+                break;
+            }
+            pTVar8 = TableManager.Instance;
+            local_108 = ODLIMNHCPFK[iVar5];
+            local_170 = pTVar8.GetEquipmentMainTable(local_108.mID);
+            uVar2 = local_170.mSetType;
+            bVar3 = pDVar6.ContainsKey(local_170.mSetType);
+            if (!(bVar3))
+            {
+                pLVar9 = new();
+                pDVar6.Add(uVar2, pLVar9);
+            }
+            pLVar9 = pDVar6[uVar2];
+            local_108 = ODLIMNHCPFK[iVar5];
+            local_170_1 = local_108;
+            pLVar9.Add(local_170_1);
+            iVar5 = (iVar5) + (1);
+        }
+        this_01 = new();
+        var local_170_2 = pDVar6.GetEnumerator();
+        local_90 = local_170_2;
+        uVar7 = local_90.MoveNext();
+        do
+        {
+            if (!uVar7)
+            {
+                return this_01;
+            }
+            pTVar8 = TableManager.Instance;
+            KVar11 = local_90.Current;
+            local_a0 = KVar11;
+            EODEHPPLFGM = local_a0.Key;
+            this_00 = pTVar8.GetEquipmentSets(EODEHPPLFGM);
+            iVar5 = this_00.Count;
+            do
+            {
+                iVar5 = (iVar5) + (-(1));
+                if ((iVar5) < (0))
+                {
+                    goto LAB_018f403c;
+                }
+                var local_170_3 = this_00[iVar5];
+                iVar4 = local_170_3.mVolume;
+                KVar11 = local_90.Current;
+                local_a0 = KVar11;
+                pLVar9 = local_a0.Value;
+                iVar6 = pLVar9.Count;
+            } while ((iVar6) < (iVar4));
+            pLVar9 = new();
+            index = 0;
+            while (true)
+            {
+                var local_170_3 = this_00[iVar5];
+                if ((local_170_3.mVolume) <= (index))
+                {
+                    break;
+                }
+                KVar11 = local_90.Current;
+                local_a0 = KVar11;
+                pLVar10 = local_a0.Value;
+                local_108 = pLVar10[index];
+                local_170_1 = local_108;
+                pLVar9.Add(local_170_1);
+                index = (index) + (1);
+            }
+            var local_108_1 = this_00[iVar5];
+            KVar11 = local_90.Current;
+            local_a0 = KVar11;
+            pLVar10 = local_a0.Value;
+            iVar4 = pLVar10.Count;
+            GStack_190 = this_00[0];
+            iVar5 = 0;
+            if ((GStack_190.mVolume) != (0))
+            {
+                iVar5 = (iVar4) / (GStack_190.mVolume);
+            }
+            var local_170_4 = new SetInfo()
+            {
+                mEquips = pLVar9,
+                mEffectNum = iVar5,
+                mEquipmentSet = local_108_1
+            };
+            this_01.Add(local_170_4);
+        LAB_018f403c:
+            uVar7 = local_90.MoveNext();
+        } while (true);
+    }
+
+    public static int GetUltimateTranscendenceBonusStat(int KDOKMHPKKFB)
+    {
+        TableManager this_00;
+        Ultimate_Transcendence GStack_68;
+
+        if ((KDOKMHPKKFB) < (0))
+        {
+            GStack_68.mBonus_stat = 0;
+        }
+        else
+        {
+            this_00 = TableManager.Instance;
+            GStack_68 = this_00.GetUltimateTable(KDOKMHPKKFB);
+        }
+        return GStack_68.mBonus_stat;
+    }
+
+    public static string MakeTableResPath(string NKHOBNCEKHD)
+    {
+        return StrFormat("Table/{0}", NKHOBNCEKHD);
+    }
+
+    public static string[,] LoadCSV(string GFCLFFMPGJB)
+    {
+        string ppSVar1;
+        int uVar2;
+        int uVar3;
+        bool bVar4;
+        char[] pCVar5;
+        string[] pSVar7;
+        string[] pSVar8;
+        string[,] pSVar9;
+        int iVar10;
+        string pSVar13;
+        int uVar14;
+        int uVar15;
+        long local_70;
+        int piVar12;
+
+        pCVar5 = new char[1];
+        pCVar5[0] = '\n';
+        pSVar7 = GFCLFFMPGJB.Split(pCVar5);
+        piVar12 = pSVar7.Length;
+        iVar10 = piVar12;
+        bVar4 = string.IsNullOrEmpty(pSVar7[piVar12 - 1]);
+        pSVar13 = pSVar7[0];
+        pCVar5 = new char[1];
+        pCVar5[0] = ',';
+        uVar3 = (iVar10) - (bVar4 ? 1 : 0);
+        pSVar8 = pSVar13.Split(pCVar5);
+        local_70 = uVar3;
+        uVar2 = (pSVar8.Length) - (1);
+        pSVar9 = new string[local_70,uVar2];
+        if ((0) < (uVar3))
+        {
+            uVar15 = 0;
+            do
+            {
+                pSVar13 = pSVar7[uVar15];
+                pCVar5 = new char[1];
+                pCVar5[0] = ',';
+                pSVar8 = pSVar13.Split(pCVar5);
+                if ((0) < (uVar2))
+                {
+                    uVar14 = 0;
+                    do
+                    {
+                        ppSVar1 = pSVar8[uVar14];
+                        uVar14 = (uVar14) + (1);
+                        pSVar9[uVar15,uVar14] = ppSVar1;
+                    } while ((uVar2) != (uVar14));
+                }
+                uVar15 = (uVar15) + (1);
+            } while ((uVar15) != (uVar3));
+        }
+        return pSVar9;
+    }
+
 }

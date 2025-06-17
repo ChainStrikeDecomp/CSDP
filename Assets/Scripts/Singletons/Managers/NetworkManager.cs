@@ -2501,7 +2501,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                     HttpData_GuildBattleMain this_00;
 
                     pAVar1 = GuildWarManager.Instance;
-                    JCGIFMJPGPO = pAVar1.mNetworkCurrentStep;
+                    JCGIFMJPGPO = (int) pAVar1.mNetworkCurrentStep;
                     this_00 = new(JCGIFMJPGPO, 1000);
                     this.SendPacket<HttpData_GuildBattleMain>(this_00, (KPKFOPLHEJN) =>
                     {
@@ -2547,6 +2547,13 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
             pCVar8 = pCVar8.ShowOk(pSVar14, pSVar10, pSVar6, null);
             pCVar8.SetDepthOnce(CommonMessageBox.DepthDefine.Top);
         }
+        return;
+    }
+
+    public void SetCryptoKeyIv(string LHMIFGOPIPP, string AOJPLDNMAGN)
+    {
+        this.EDGCFKEPJNP.SetKey(LHMIFGOPIPP);
+        this.EDGCFKEPJNP.SetIv(AOJPLDNMAGN);
         return;
     }
 

@@ -511,5 +511,10 @@ namespace hive
         {
             return $"dummy ResultAPI code={code} errorCode={errorCode}";
         }
+
+        public bool isSuccess()
+        {
+            return true;
+        }
     }
 }

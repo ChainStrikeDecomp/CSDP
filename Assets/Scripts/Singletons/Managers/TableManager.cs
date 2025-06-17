@@ -6,6 +6,14 @@ using static GameDefine.LobbyIconOrder;
 using static GameDefine;
 using Newtonsoft.Json.Linq;
 using System.Linq;
+using Unity.VisualScripting;
+using Quest.Enum;
+using System.Collections;
+using System.IO;
+using System.Runtime.Serialization.Formatters.Binary;
+using static NetworkManager;
+using static GameDefine.EquipmentCostumeSkillRscTableStr;
+using static GameDefine.StoryTableStr;
 
 public class TableManager : MonoSingletonT<TableManager>
 {
@@ -325,6 +333,8 @@ public class TableManager : MonoSingletonT<TableManager>
         DEVICE_SCREEN = 4,
         MAX_COUNT = 5
     }
+
+    public static bool IsLoaded { get => _KMMPCPIKHCJ_k__BackingField; set => _KMMPCPIKHCJ_k__BackingField = value; }
 
     public String GetDescription(string DACPJPKFMAG)
     {
@@ -1420,5 +1430,12470 @@ public class TableManager : MonoSingletonT<TableManager>
         }
         LogClass.DebugLogWarning(pSVar5, null);
         return new();
+    }
+
+    public GameDefine.BG_SkinStr GetBGSkin(int NBFKAKBLABM)
+    {
+        bool bVar1;
+        bVar1 = this.AMKBEPDCFCF.ContainsKey(NBFKAKBLABM);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.AMKBEPDCFCF[NBFKAKBLABM];
+    }
+
+    public GameDefine.CombatPowerTable GetCombatPowerTable(int JCCKOJJLIHL)
+    {
+        GameDefine.CombatPowerTable GVar1;
+        GVar1 = this.POLIBIOBAMG[JCCKOJJLIHL];
+        return GVar1;
+    }
+
+    public int GetCollectEffectAddStatPercent(ECHARACTER_STAT_TYPE EMJMHOGCCFE, ECHARACTER_STAT_TYPE KIDKBPDKKJN, int FODBNBLMMHD)
+    {
+        int index;
+        bool bVar1;
+        int iVar2;
+        Dictionary<ECHARACTER_STAT_TYPE, CollectionEffectTableDataStr> pDVar3;
+        object[] args;
+        object pOVar6;
+        string message;
+        ECHARACTER_STAT_TYPE local_80;
+        ECHARACTER_STAT_TYPE local_7c;
+        GameDefine.CollectionEffectTableDataStr local_78;
+
+        bVar1 = this.GHBOCJDALDD.ContainsKey(EMJMHOGCCFE);
+        if (bVar1)
+        {
+            pDVar3 = this.GHBOCJDALDD[EMJMHOGCCFE];
+            bVar1 = pDVar3.ContainsKey(KIDKBPDKKJN);
+            if ((FODBNBLMMHD) == (0))
+            {
+                return 0;
+            }
+            if (!(bVar1))
+            {
+                return 0;
+            }
+            index = (FODBNBLMMHD) + (-(1));
+            if ((-(1)) < (index))
+            {
+                pDVar3 = this.GHBOCJDALDD[EMJMHOGCCFE];
+                local_78 = pDVar3[KIDKBPDKKJN];
+                iVar2 = local_78.mValueList.Count;
+                if ((index) < (iVar2))
+                {
+                    pDVar3 = this.GHBOCJDALDD[EMJMHOGCCFE];
+                    if ((pDVar3) != (null))
+                    {
+                        local_78 = pDVar3[KIDKBPDKKJN];
+                        if ((local_78.mValueList) != (null))
+                        {
+                            iVar2 = local_78.mValueList[index];
+                            return iVar2;
+                        }
+                    }
+                }
+            }
+            args = new object[6];
+            args[0] = "Collection Index Error : ";
+            local_7c = EMJMHOGCCFE;
+            pOVar6 = local_7c.ToString();
+            args[1] = pOVar6;
+            args[2] = ", ";
+            local_80 = KIDKBPDKKJN;
+            pOVar6 = local_80.ToString();
+            args[3] = pOVar6;
+            args[4] = ", ";
+            var local_78_1 = FODBNBLMMHD;
+            pOVar6 = local_78_1.ToString();
+            args[5] = pOVar6;
+            message = string.Concat(args);
+            LogClass.DebugLogError(message, null);
+        }
+        return 0;
+    }
+
+    public GameDefine.EquipmentCostumeTableStr GetEquipmentCostumeTable(int DACPJPKFMAG)
+    {
+        bool bVar1;
+        bVar1 = this.mEquipmentCostumeDictionary.ContainsKey(DACPJPKFMAG);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.mEquipmentCostumeDictionary[DACPJPKFMAG];
+    }
+
+    public BattlePawnStatStr GetCharStat(int JCCKOJJLIHL, int ABHFMFJJJKM, int ODIBFCIBNMM)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        ObscuredInt value;
+        ObscuredInt value_00;
+        ObscuredInt value_01;
+        ObscuredInt value_02;
+        ObscuredInt OVar4;
+        ObscuredInt OVar5;
+        ObscuredInt OVar6;
+        ObscuredInt OVar7;
+        ObscuredInt OVar8;
+        ObscuredInt OVar9;
+        GameDefine.CharacterStatTableStr GStack_3a8;
+        GameDefine.CharacterStatTableStr GStack_308;
+        GameDefine.CharacterStatTableStr GStack_268;
+        GameDefine.CharacterStatTableStr local_1c8;
+        CharacterTableStr GStack_128;
+
+        iVar1 = this.GetCharAttack(JCCKOJJLIHL, ABHFMFJJJKM);
+        value = (iVar1);
+        iVar1 = this.GetCharDefense(JCCKOJJLIHL, ABHFMFJJJKM);
+        value_00 = (iVar1);
+        iVar1 = this.GetCharHP(JCCKOJJLIHL, ABHFMFJJJKM);
+        value_01 = (iVar1);
+        iVar1 = this.GetCharCoopAttack(JCCKOJJLIHL, ABHFMFJJJKM);
+        value_02 = (iVar1);
+        iVar1 = this.GetCharCriticalRate(JCCKOJJLIHL, ABHFMFJJJKM);
+        OVar4 = (iVar1);
+        iVar1 = this.GetCharCriticalDamageRate(JCCKOJJLIHL, ABHFMFJJJKM);
+        OVar5 = (iVar1);
+        iVar1 = this.GetCharCriticalDefenseRate(JCCKOJJLIHL, ABHFMFJJJKM);
+        OVar6 = (iVar1);
+        iVar1 = this.GetCharCriticalDamageDecreaseRate(JCCKOJJLIHL, ABHFMFJJJKM);
+        OVar7 = (iVar1);
+        iVar1 = this.GetCharSpellHitRate(JCCKOJJLIHL, ABHFMFJJJKM);
+        OVar8 = (iVar1);
+        iVar1 = this.GetCharSpellResistanceRate(JCCKOJJLIHL, ABHFMFJJJKM);
+        OVar9 = (iVar1);
+        if ((ODIBFCIBNMM) != (0))
+        {
+            GStack_128 = this.GetCharacterTable(JCCKOJJLIHL);
+            iVar1 = this.GetStatFormual_Enchant(JCCKOJJLIHL, ODIBFCIBNMM);
+            local_1c8 = this.HMBFGEPHNBN[GStack_128.mStatTableID];
+            iVar2 = (local_1c8.mStatTableInfo.mAttackValue);
+            iVar3 = (value);
+            iVar2 = Mathf.FloorToInt(((iVar2) * (iVar1)) * (0.0001f));
+            value = ((iVar2) + (iVar3));
+            GStack_268 = this.HMBFGEPHNBN[GStack_128.mStatTableID];
+            iVar2 = (GStack_268.mStatTableInfo.mDefenseValue);
+            iVar3 = (value_00);
+            iVar2 = Mathf.FloorToInt(((iVar2) * (iVar1)) * (0.0001f));
+            value_00 = ((iVar2) + (iVar3));
+            GStack_308 = this.HMBFGEPHNBN[GStack_128.mStatTableID];
+            iVar2 = (GStack_308.mStatTableInfo.mHPValue);
+            iVar3 = (value_01);
+            iVar2 = Mathf.FloorToInt(((iVar2) * (iVar1)) * (0.0001f));
+            value_01 = ((iVar2) + (iVar3));
+            GStack_3a8 = this.HMBFGEPHNBN[GStack_128.mStatTableID];
+            iVar2 = (GStack_3a8.mStatTableInfo.mCoopAttackValue);
+            iVar3 = (value_02);
+            iVar1 = Mathf.FloorToInt(((iVar2) * (iVar1)) * (0.0001f));
+            value_02 = ((iVar1) + (iVar3));
+        }
+
+        return new()
+        {
+            mAttackValue = value,
+            mDefenseValue = value_00,
+            mHPValue = value_01,
+            mCoopAttackValue = value_02,
+            mCriticalRate = OVar4,
+            mCriticalDamageRate = OVar5,
+            mCriticalDefenseRate = OVar6,
+            mCriticalDamageDecreaseRate = OVar7,
+            mSpellHitRate = OVar8,
+            mSpellResistanceRate = OVar9
+        };
+    }
+
+    public int GetCharAttack(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        iVar2 = this.GetStatFormual(GJBNPDOIFKG, OMAHPJCPLCM);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mAttackValue;
+            iVar3 = value;
+            iVar2 = Mathf.FloorToInt(((iVar3) * (iVar2)) * (0.0001f));
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetCharDefense(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        iVar2 = this.GetStatFormual(GJBNPDOIFKG, OMAHPJCPLCM);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mDefenseValue;
+            iVar3 = value;
+            iVar2 = Mathf.FloorToInt(((iVar3) * (iVar2)) * (0.0001f));
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetCharCoopAttack(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        iVar2 = this.GetStatFormual(GJBNPDOIFKG, OMAHPJCPLCM);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mCoopAttackValue;
+            iVar3 = value;
+            iVar2 = Mathf.FloorToInt(((iVar3) * (iVar2)) * (0.0001f));
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetCharHP(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        iVar2 = this.GetStatFormual(GJBNPDOIFKG, OMAHPJCPLCM);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mHPValue;
+            iVar3 = value;
+            iVar2 = Mathf.FloorToInt(((iVar3) * (iVar2)) * (0.0001f));
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetCharCriticalDamageDecreaseRate(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mCriticalDamageDecreaseRate;
+            iVar2 = value;
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetCharCriticalDamageRate(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mCriticalDamageRate;
+            iVar2 = value;
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetCharCriticalDefenseRate(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mCriticalDefenseRate;
+            iVar2 = value;
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetCharCriticalRate(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mCriticalRate;
+            iVar2 = value;
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetCharSpellHitRate(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mSpellHitRate;
+            iVar2 = value;
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetCharSpellResistanceRate(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        object arg1;
+        string message;
+        CharacterTableStr local_e8;
+
+        local_e8 = this.GetCharacterTable(GJBNPDOIFKG);
+        bVar1 = this.HMBFGEPHNBN.ContainsKey(local_e8.mStatTableID);
+        if (bVar1)
+        {
+            var local_e8_1 = this.HMBFGEPHNBN[local_e8.mStatTableID];
+            value = local_e8_1.mStatTableInfo.mSpellResistanceRate;
+            iVar2 = value;
+        }
+        else
+        {
+            arg1 = local_e8.mStatTableID.ToString();
+            message = string.Concat("Not Exist CharacterStatTable (CharStatID:", arg1, ") in CharacterStatTable");
+            LogClass.DebugLogError(message, null);
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetStatFormual(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        int uVar1;
+        int iVar2;
+        object IPJKHGDPJFJ;
+        object IBCMBJBAJOD;
+        object FJIFEIABLFE;
+        object KJBEPNIOLDN;
+        string message;
+        int index;
+        StatFormual GVar3;
+        int local_124;
+        int local_120;
+        int local_11c;
+        CharacterTableStr local_118;
+
+        local_118 = this.GetCharacterTable(GJBNPDOIFKG);
+        index = 0;
+        uVar1 = (local_118.mGrade) + (10);
+        if ((local_118.mIsAwaken) == (false))
+        {
+            uVar1 = local_118.mGrade;
+        }
+        do
+        {
+            iVar2 = this.IOKCBJAJFHE.Count;
+            if ((iVar2) <= (index))
+            {
+                var local_118_1 = local_118.mBorn_grade;
+                IPJKHGDPJFJ = local_118_1.ToString();
+                local_11c = uVar1;
+                IBCMBJBAJOD = local_11c.ToString();
+                local_120 = OMAHPJCPLCM;
+                FJIFEIABLFE = local_120.ToString();
+                local_124 = GJBNPDOIFKG;
+                KJBEPNIOLDN = local_124.ToString();
+                message = UtilityClass.StrFormat("Did not find stat formula for character. nBornGrade: {0}, nGrade: {1}, level: {2}, characterID: {3}", IPJKHGDPJFJ, IBCMBJBAJOD, FJIFEIABLFE, KJBEPNIOLDN);
+                LogClass.DebugLogWarning(message, null);
+                return 0;
+            }
+            GVar3 = this.IOKCBJAJFHE[index];
+            if ((GVar3.mBornGrade) == (local_118.mBorn_grade))
+            {
+                GVar3 = this.IOKCBJAJFHE[index];
+                if ((uVar1) == (GVar3.mGrade))
+                {
+                    GVar3 = this.IOKCBJAJFHE[index];
+                    if ((GVar3.mLevel) == (OMAHPJCPLCM))
+                    {
+                        if ((this.IOKCBJAJFHE) != (null))
+                        {
+                            GVar3 = this.IOKCBJAJFHE[index];
+                            return GVar3.mReferenceValue;
+                        }
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public int GetStatFormual_Enchant(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        int iVar1;
+        object IPJKHGDPJFJ;
+        object IBCMBJBAJOD;
+        object FJIFEIABLFE;
+        object KJBEPNIOLDN;
+        string message;
+        int index;
+        StatFormual GVar2;
+        int local_11c;
+        CharacterTableStr local_118;
+        int local_58;
+        int local_54;
+
+        local_118 = this.GetCharacterTable(GJBNPDOIFKG);
+        index = 0;
+        do
+        {
+            iVar1 = this.IOKCBJAJFHE.Count;
+            if ((iVar1) <= (index))
+            {
+                var local_118_1 = local_118.mBorn_grade;
+                IPJKHGDPJFJ = local_118_1.ToString();
+                local_54 = 0;
+                IBCMBJBAJOD = local_54.ToString();
+                local_58 = OMAHPJCPLCM;
+                FJIFEIABLFE = local_58.ToString();
+                local_11c = GJBNPDOIFKG;
+                KJBEPNIOLDN = local_11c.ToString();
+                message = UtilityClass.StrFormat("Did not find stat enchant formula for character. nBornGrade: {0}, nGrade: {1}, level: {2}, characterID: {3}", IPJKHGDPJFJ, IBCMBJBAJOD, FJIFEIABLFE, KJBEPNIOLDN);
+                LogClass.DebugLogWarning(message, null);
+                return 0;
+            }
+            GVar2 = this.IOKCBJAJFHE[index];
+            if ((GVar2.mBornGrade) == (local_118.mBorn_grade))
+            {
+                GVar2 = this.IOKCBJAJFHE[index];
+                if (GVar2.mGrade == (0))
+                {
+                    GVar2 = this.IOKCBJAJFHE[index];
+                    if ((GVar2.mLevel) == (OMAHPJCPLCM))
+                    {
+                        if ((this.IOKCBJAJFHE) != (null))
+                        {
+                            GVar2 = this.IOKCBJAJFHE[index];
+                            return GVar2.mReferenceValue;
+                        }
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public GameDefine.EquipmentMainStr GetEquipmentMainTable(int JCCKOJJLIHL)
+    {
+        bool bVar1;
+        bVar1 = this.EGNLNNPMLDC.ContainsKey(JCCKOJJLIHL);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.EGNLNNPMLDC[JCCKOJJLIHL];
+    }
+
+    public List<EquipmentSet> GetEquipmentSets(EEQUIPMENT_SET_TYPE EODEHPPLFGM)
+    {
+        List<EquipmentSet> pLVar1;
+        pLVar1 = this.OLNONPEIJPM[EODEHPPLFGM];
+        return pLVar1;
+    }
+
+    public Ultimate_Transcendence GetUltimateTable(int KODCNCBHADG)
+    {
+        List<Ultimate_Transcendence> this_02;
+
+        this_02 = this.AJMNGHANAEC;
+        return this_02.Find((LGMPNDOONNL) => LGMPNDOONNL.mId == KODCNCBHADG);
+    }
+
+    public int GetBlockedFunctionControlInt(string NBFKAKBLABM)
+    {
+        bool bVar1;
+        int iVar2;
+        GameDefine.FunctionControlStr GStack_48;
+
+        bVar1 = this.IsBlockedFunctionControl(NBFKAKBLABM);
+        if (bVar1)
+        {
+            GStack_48 = this.CBODMJPCIHG[NBFKAKBLABM];
+            if ((GStack_48.mListControlInt) != (null))
+            {
+                GStack_48 = this.CBODMJPCIHG[NBFKAKBLABM];
+                iVar2 = GStack_48.mListControlInt.Count;
+                if ((iVar2) == (1))
+                {
+                    GStack_48 = this.CBODMJPCIHG[NBFKAKBLABM];
+                    if ((GStack_48.mListControlInt) != (null))
+                    {
+                        iVar2 = GStack_48.mListControlInt[0];
+                        return iVar2;
+                    }
+                }
+            }
+        }
+        return -(1);
+    }
+
+    internal IEnumerator Load_LocalTableData_Binary()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        bool bVar3;
+        int iVar4;
+        EDevicePerformanceType GVar5;
+        UIManager this_00;
+        string pSVar7;
+        UPResourceManager pUVar8;
+        IEnumerator routine;
+        Coroutine pCVar9 = null;
+        string ppSVar10;
+        TableManager this_01;
+        UI_Title pUVar11;
+        ETableFileName MBPNNAOKPEG;
+        string pSVar12;
+
+        string CLCBOKPKPHD = "";
+        int EENLEJDJOKP = 0;
+        UI_Title NJCCKIOPCCF = null;
+
+        while (true)
+        {
+Load_LocalTableData_Binary_Top:
+            bVar3 = false;
+            if ((3) < (DKPPOLODFOJ))
+            {
+                yield break;
+            }
+            this_01 = this;
+            iVar4 = -(1);
+            switch (DKPPOLODFOJ)
+            {
+                case 0:
+                    DKPPOLODFOJ = -(1);
+                    CLCBOKPKPHD = String.Empty;
+                    this_00 = UIManager.Instance;
+                    pUVar11 = this_00.GetCurrentMainUI() as UI_Title;
+                    EENLEJDJOKP = 0;
+                    MBPNNAOKPEG = TableManager.ETableFileName.DESCRIPTION;
+                    NJCCKIOPCCF = pUVar11;
+                    while ((MBPNNAOKPEG) < ETableFileName.MAX_COUNT)
+                    {
+                        bVar3 = this_01.IsNeedLoadClient(MBPNNAOKPEG);
+                        if (bVar3)
+                        {
+                            pUVar11 = NJCCKIOPCCF;
+                            bVar3 = pUVar11 != null;
+                            if (bVar3)
+                            {
+                                NJCCKIOPCCF.SetLoadingProgress(0.0f, -(1.0f));
+                            }
+                            pCVar9 = null;
+                            iVar4 = 1;
+                            HNDLHAEMIJF = pCVar9;
+                            DKPPOLODFOJ = iVar4;
+                            yield return HNDLHAEMIJF;
+                            goto Load_LocalTableData_Binary_Top;
+                        }
+                        MBPNNAOKPEG = (ETableFileName)(EENLEJDJOKP + 1);
+                        EENLEJDJOKP = (int)MBPNNAOKPEG;
+                    }
+                    pUVar8 = UPResourceManager.Instance;
+                    pUVar8.ClearMemoryAndResource();
+                    routine = this_01.ConnectTableDatas();
+                    pCVar9 = this_01.StartCoroutine(routine);
+                    iVar4 = 3;
+                    break;
+                case 1:
+                    pSVar12 = CLCBOKPKPHD;
+                    DKPPOLODFOJ = -(1);
+                    iVar4 = pSVar12.Length;
+                    pSVar12.Remove(0, iVar4);
+                    pSVar12 = EENLEJDJOKP.ToString();
+                    iVar1 = EENLEJDJOKP;
+                    CLCBOKPKPHD = pSVar12;
+                    EENLEJDJOKP = iVar1;
+                    if (((iVar1) - (0x46U)) < (5))
+                    {
+                        pSVar12 = pSVar12.ToUpper();
+                        ppSVar10 = "LoadData_Binary_";
+                    }
+                    else
+                    {
+                        pSVar12 = pSVar12.ToUpper();
+                        ppSVar10 = "LoadData_CSV_";
+                    }
+                    pSVar12 = string.Concat(ppSVar10, pSVar12);
+                    pSVar7 = CLCBOKPKPHD.ToLower();
+                    pSVar7 = UtilityClass.StrFormat("{0}", pSVar7);
+                    this_01.SendMessage(pSVar12, pSVar7, SendMessageOptions.RequireReceiver);
+                    GVar5 = DeviceInfo.GetDeviceMemoryType();
+                    if ((GVar5) < (GameDefine.EDevicePerformanceType.Normal))
+                    {
+                        pUVar8 = UPResourceManager.Instance;
+                        pUVar8.ClearMemoryAndResource();
+                    }
+                    pUVar11 = NJCCKIOPCCF;
+                    bVar3 = pUVar11 != null;
+                    if (bVar3)
+                    {
+                        NJCCKIOPCCF.SetLoadingProgress(1.0f, (((EENLEJDJOKP) / (122.0f)) * (0.79f)) + (0.0f));
+                    }
+                    pCVar9 = null;
+                    iVar4 = 2;
+                    break;
+                case 2:
+                    DKPPOLODFOJ = -(1);
+                    MBPNNAOKPEG = (ETableFileName)(EENLEJDJOKP + 1);
+                    EENLEJDJOKP = (int)MBPNNAOKPEG;
+                    pUVar8 = UPResourceManager.Instance;
+                    pUVar8.ClearMemoryAndResource();
+                    routine = this_01.ConnectTableDatas();
+                    pCVar9 = this_01.StartCoroutine(routine);
+                    iVar4 = 3;
+                    break;
+                case 3:
+                    DKPPOLODFOJ = iVar4;
+                    if (bVar3)
+                    {
+                        yield return HNDLHAEMIJF;
+                        continue;
+                    } else
+                    {
+                        yield break;
+                    }
+            }
+            HNDLHAEMIJF = pCVar9;
+            DKPPOLODFOJ = iVar4;
+            yield return HNDLHAEMIJF;
+            continue;
+        }
+    }
+
+    public IEnumerator ConnectTableDatas()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        string pSVar3;
+        TableManager this_00;
+        int iStack_34;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                this_00 = this;
+                DKPPOLODFOJ = -(1);
+                iStack_34 = 0;
+                do
+                {
+                    pSVar3 = iStack_34.ToString();
+                    pSVar3 = string.Concat("ConnectTableData_", pSVar3);
+                    this_00.SendMessage(pSVar3, SendMessageOptions.RequireReceiver);
+                    iStack_34 = (iStack_34) + (1);
+                } while ((iStack_34) < (0x1d));
+                TableManager.IsLoaded = true;
+                bVar1 = false;
+            }
+            else
+            {
+                bVar1 = false;
+                if ((DKPPOLODFOJ) == (0))
+                {
+                    bVar1 = true;
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                }
+            }
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            } else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public void LoadData_Binary_GUILD_ATTENDANCE(string NKHOBNCEKHD)
+    {
+        List<GuildAttendanceStr> pLVar2;
+
+        this.CCMBIGLDABF.Clear();
+        pLVar2 = TableManager.ConvertToTableDataFromEncryptFile(NKHOBNCEKHD) as List<GuildAttendanceStr>;
+        this.CCMBIGLDABF = pLVar2;
+        return;
+    }
+
+    public void LoadData_Binary_PROHIBITWORD_NAME(string NKHOBNCEKHD)
+    {
+        List<ProhibitWordStr> pLVar2;
+
+        this.KGLBJBHMIOM.Clear();
+        pLVar2 = TableManager.ConvertToTableDataFromEncryptFile(NKHOBNCEKHD) as List<ProhibitWordStr>;
+        this.KGLBJBHMIOM = pLVar2;
+        return;
+    }
+
+    public void LoadData_Binary_PROHIBITWORD_RECEIVE(string NKHOBNCEKHD)
+    {
+        List<ProhibitWordStr> pLVar2;
+
+        this.PHJPKLKDENG.Clear();
+        pLVar2 = TableManager.ConvertToTableDataFromEncryptFile(NKHOBNCEKHD) as List<ProhibitWordStr>;
+        this.PHJPKLKDENG = pLVar2;
+        return;
+    }
+
+    public void LoadData_Binary_PROHIBITWORD_RECEIVE_1(string NKHOBNCEKHD)
+    {
+        int iVar2;
+        List<ProhibitWordStr> pLVar3;
+        int index;
+        List<ProhibitWordStr> this_00;
+        ProhibitWordStr item;
+
+        pLVar3 = new();
+        pLVar3 = TableManager.ConvertToTableDataFromEncryptFile(NKHOBNCEKHD) as List<ProhibitWordStr>;
+        index = 0;
+        while (true)
+        {
+            iVar2 = pLVar3.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            this_00 = this.PHJPKLKDENG;
+            item = pLVar3[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.Add(item);
+            index = (index) + (1);
+        }
+    }
+
+    public void LoadData_Binary_PROHIBITWORD_SEND(string NKHOBNCEKHD)
+    {
+        List<ProhibitWordStr> pLVar2;
+
+        this.IMIPCCINAJB.Clear();
+        pLVar2 = TableManager.ConvertToTableDataFromEncryptFile(NKHOBNCEKHD) as List<ProhibitWordStr>;
+        this.IMIPCCINAJB = pLVar2;
+        return;
+    }
+
+    public void LoadData_Binary_PROHIBITWORD_SEND_1(string NKHOBNCEKHD)
+    {
+        int iVar2;
+        List<ProhibitWordStr> pLVar3;
+        int index;
+        List<ProhibitWordStr> this_00;
+        ProhibitWordStr item;
+
+        pLVar3 = new();
+        pLVar3 = TableManager.ConvertToTableDataFromEncryptFile(NKHOBNCEKHD) as List<ProhibitWordStr>;
+        index = 0;
+        while (true)
+        {
+            iVar2 = pLVar3.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            this_00 = this.IMIPCCINAJB;
+            item = pLVar3[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.Add(item);
+            index = (index) + (1);
+        }
+    }
+
+    public static object ConvertToTableDataFromEncryptFile(string NKHOBNCEKHD)
+    {
+        bool bVar3;
+        StreamReader this_01;
+        BinaryFormatter pBVar4;
+        Stream serializationStream;
+        object pOVar5;
+        byte[] pBVar6;
+        NetworkManager pNVar8;
+        Crypto pCVar9;
+        MemoryStream pMVar10;
+        string pSVar11;
+        char[] separator;
+        string[] pSVar12;
+        TextAsset this_00;
+
+        bVar3 = EditorGameOption.IsLoadCdn;
+        if (bVar3)
+        {
+            this_01 = new(NKHOBNCEKHD);
+            pBVar4 = new();
+            serializationStream = this_01.BaseStream;
+            pOVar5 = pBVar4.Deserialize(serializationStream);
+            if ((pOVar5) == (null))
+            {
+                pBVar6 = null;
+            }
+            else
+            {
+                pBVar6 = (byte[]) pOVar5;
+            }
+            pNVar8 = NetworkManager.Instance;
+            pCVar9 = pNVar8.GetDefaultCrypto();
+            pBVar6 = pCVar9.AES128Decrypt(pBVar6);
+            pMVar10 = new(pBVar6);
+            pOVar5 = pBVar4.Deserialize(pMVar10);
+            this_01.Close();
+        }
+        else
+        {
+            pSVar11 = UtilityClass.MakeTableResPath(NKHOBNCEKHD);
+            separator = new char[1];
+            separator[0] = '.';
+            pSVar12 = pSVar11.Split(separator);
+            pSVar11 = pSVar12[0];
+            this_00 = Resources.Load<TextAsset>(pSVar11);
+            pBVar4 = new();
+            pBVar6 = this_00.bytes;
+            pMVar10 = new(pBVar6);
+            pOVar5 = pBVar4.Deserialize(pMVar10);
+            if ((pOVar5) == (null))
+            {
+                pBVar6 = null;
+            }
+            else
+            {
+                pBVar6 = (byte[]) pOVar5;
+            }
+            pNVar8 = NetworkManager.Instance;
+            pCVar9 = pNVar8.GetDefaultCrypto();
+            pBVar6 = pCVar9.AES128Decrypt(pBVar6);
+            pMVar10 = new(pBVar6);
+            pOVar5 = pBVar4.Deserialize(pMVar10);
+        }
+        return pOVar5;
+    }
+
+    public string[,] LoadCsvData(string NKHOBNCEKHD, bool JGFNOGFHDDG)
+    {
+        bool bVar2;
+        string pSVar3;
+        TextAsset pOVar4;
+        NetworkManager this_00;
+        Crypto this_01;
+        byte[] pBVar5;
+        Encoding pEVar6;
+        string[,] pSVar7;
+
+        if (JGFNOGFHDDG)
+        {
+            pSVar3 = UtilityClass.StrFormat("Remain/LocalTable/{0}", NKHOBNCEKHD);
+        }
+        else
+        {
+            bVar2 = EditorGameOption.IsLoadCdn;
+            if (bVar2)
+            {
+                pOVar4 = PHelper.LoadAsset(NKHOBNCEKHD) as TextAsset;
+                bVar2 = pOVar4 != null;
+                if (!(bVar2))
+                {
+                    UtilityClass.DeviceTestLogger("LoadCsvData: asset failed to load", NKHOBNCEKHD);
+                    return null;
+                }
+                this_00 = NetworkManager.Instance;
+                this_01 = this_00.GetDefaultCrypto();
+                pSVar3 = pOVar4.text;
+                pBVar5 = Convert.FromBase64String(pSVar3);
+                pBVar5 = this_01.AES128Decrypt(pBVar5);
+                pEVar6 = Encoding.UTF8;
+                pSVar3 = pEVar6.GetString(pBVar5, 0, pBVar5.Length);
+                pSVar7 = UtilityClass.LoadCSV(pSVar3);
+                return pSVar7;
+            }
+            pSVar3 = UtilityClass.MakeTableResPath(NKHOBNCEKHD);
+        }
+        pOVar4 = Resources.Load<TextAsset>(pSVar3);
+        bVar2 = pOVar4 != null;
+        if (!(bVar2))
+        {
+            return null;
+        }
+        pSVar3 = pOVar4.text;
+        pSVar7 = UtilityClass.LoadCSV(pSVar3);
+        return pSVar7;
+    }
+
+    public string UnSafeToString(object BGPFPBHEKJL)
+    {
+        return Convert.ToString(BGPFPBHEKJL);
+    }
+
+    public int SafeToInt32(object BGPFPBHEKJL)
+    {
+        bool bVar1;
+        string pSVar2;
+        int local_24;
+
+        local_24 = 0;
+        pSVar2 = this.UnSafeToString(BGPFPBHEKJL);
+        bVar1 = string.IsNullOrEmpty(pSVar2);
+        if ((!(bVar1)) && !int.TryParse(pSVar2, out local_24))
+        {
+            pSVar2 = string.Concat("[SafeToInt32] failed convert to int32! obj : ", pSVar2);
+            LogClass.DebugLogWarning(pSVar2, null);
+        }
+        return local_24;
+    }
+
+    public String SafeToString(object BGPFPBHEKJL)
+    {
+        bool bVar1;
+        string value;
+
+        value = this.UnSafeToString(BGPFPBHEKJL);
+        bVar1 = string.IsNullOrEmpty(value);
+        if (bVar1)
+        {
+            LogClass.DebugLogWarning("[SafeToString] table column value is empty!", null);
+        }
+        else
+        {
+            bVar1 = value.Equals("0");
+            if (!(bVar1))
+            {
+                return value;
+            }
+        }
+        return String.Empty;
+    }
+
+    public byte SafeToByte(object BGPFPBHEKJL)
+    {
+        bool bVar1;
+        string pSVar2;
+        byte auStack_24;
+
+        auStack_24 = 0;
+        pSVar2 = this.UnSafeToString(BGPFPBHEKJL);
+        bVar1 = string.IsNullOrEmpty(pSVar2);
+        if ((!(bVar1)) && !byte.TryParse(pSVar2, out auStack_24))
+        {
+            pSVar2 = string.Concat("[SafeToInt32] failed convert to int32! obj : ", pSVar2);
+            LogClass.DebugLogWarning(pSVar2, null);
+        }
+        return auStack_24;
+    }
+
+    public short SafeToShort(object BGPFPBHEKJL)
+    {
+        bool bVar1;
+        string pSVar2;
+        short aiStack_24;
+
+        aiStack_24 = 0;
+        pSVar2 = this.UnSafeToString(BGPFPBHEKJL);
+        bVar1 = string.IsNullOrEmpty(pSVar2);
+        if ((!(bVar1)) && !short.TryParse(pSVar2, out aiStack_24))
+        {
+            pSVar2 = string.Concat("[SafeToInt32] failed convert to int32! obj : ", pSVar2);
+            LogClass.DebugLogWarning(pSVar2, null);
+        }
+        return aiStack_24;
+    }
+
+    public long SafeToInt64(object BGPFPBHEKJL)
+    {
+        bool bVar1;
+        string pSVar2;
+        long local_28;
+
+        local_28 = 0;
+        pSVar2 = this.SafeToString(BGPFPBHEKJL);
+        bVar1 = string.IsNullOrEmpty(pSVar2);
+        if ((!(bVar1)) && !long.TryParse(pSVar2, out local_28))
+        {
+            pSVar2 = string.Concat("[SafeToInt64] failed convert to int64! obj : ", pSVar2);
+            LogClass.DebugLogWarning(pSVar2, null);
+        }
+        return local_28;
+    }
+
+    public string[] SafeToSplit(string JKLOBADAHCO, char LKCGGHIPDEO, int GDAMGPFCCDC)
+    {
+        bool bVar1;
+        char[] separator;
+        string message;
+        string[] pSVar3;
+        int local_38;
+        int local_34;
+
+        bVar1 = string.IsNullOrEmpty(JKLOBADAHCO);
+        pSVar3 = null;
+        if (!(bVar1))
+        {
+            separator = new char[1];
+            separator[0] = LKCGGHIPDEO;
+            pSVar3 = JKLOBADAHCO.Split(separator);
+            if ((GDAMGPFCCDC) != (-(1)))
+            {
+                local_34 = pSVar3.Length;
+                if ((local_34) != (GDAMGPFCCDC))
+                {
+                    local_38 = GDAMGPFCCDC;
+                    message = UtilityClass.StrFormat("[SafeToSplit] differ result_count({0}) vs target_count({1})", local_34.ToString(), local_38.ToString());
+                    LogClass.DebugLogWarning(message, null);
+                    pSVar3 = null;
+                }
+            }
+        }
+        return pSVar3;
+    }
+
+    private T SafeToEnum<T>(object BGPFPBHEKJL) where T : IConvertible
+    {
+        bool bVar1;
+        Type pTVar2;
+        bool uVar3;
+        object pOVar4;
+        string pSVar6;
+        object[] args;
+        T pOVar7;
+        string ppSVar8;
+        long lVar9;
+
+        pTVar2 = typeof(T);
+        uVar3 = pTVar2.IsEnum;
+        if (!uVar3)
+        {
+            pTVar2 = typeof(T);
+            pSVar6 = string.Concat("[SafeToEnum] wrong T type : ", pTVar2);
+            LogClass.DebugLogWarning(pSVar6, null);
+        }
+        else
+        {
+            pTVar2 = BGPFPBHEKJL.GetType();
+            uVar3 = pTVar2.IsValueType;
+            if (!uVar3)
+            {
+                pSVar6 = BGPFPBHEKJL.ToString();
+                bVar1 = string.IsNullOrEmpty(pSVar6);
+                if (!(bVar1))
+                {
+                    pTVar2 = typeof(T);
+                    pOVar4 = Enum.Parse(pTVar2, pSVar6, true);
+                    if ((pOVar4) == (null))
+                    {
+                        return default(T);
+                    }
+                    pOVar7 = (T) pOVar4;
+                    return pOVar7;
+                }
+                args = new string[2];
+                args[0] = BGPFPBHEKJL;
+                pTVar2 = typeof(T);
+                args[1] = pTVar2;
+                ppSVar8 = "[SafeToEnum] [string] failed try convert to enum! obj : {0} -> {1}. It will set default value!!!";
+            }
+            else
+            {
+                pTVar2 = typeof(T);
+                bVar1 = Enum.IsDefined(pTVar2, BGPFPBHEKJL);
+                if (bVar1)
+                {
+                    if ((BGPFPBHEKJL) == (null))
+                    {
+                        return default(T);
+                    }
+                    pOVar7 = (T) BGPFPBHEKJL;
+                    return pOVar7;
+                }
+                args = new string[2];
+                args[0] = BGPFPBHEKJL;
+                pTVar2 = typeof(T);
+                args[1] = pTVar2;
+                ppSVar8 = "[SafeToEnum] [int] failed try convert to enum! obj : {0} -> {1}. It will set default value!!!";
+            }
+            Debug.LogWarningFormat(ppSVar8, args);
+        }
+        return default(T);
+    }
+
+    public double SafeToDouble(object BGPFPBHEKJL)
+    {
+        bool bVar1;
+        string pSVar2;
+        double dStack_28;
+
+        dStack_28 = 0.0;
+        pSVar2 = this.UnSafeToString(BGPFPBHEKJL);
+        bVar1 = double.TryParse(pSVar2, out dStack_28);
+        if (!(bVar1))
+        {
+            pSVar2 = string.Concat("[SafeToDouble] failed convert to double : ", pSVar2);
+            LogClass.DebugLogWarning(pSVar2, null);
+        }
+        return dStack_28;
+    }
+
+    public void LoadData_CSV_AI(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int uVar4;
+        int uVar5;
+        int iVar6;
+        string[,] this_00;
+        List<AITable_SituationStr> pLVar8;
+        List<int> this_01;
+        List<int> pMVar10;
+        Dictionary<int, List<AITable_SituationStr>> pDVar9;
+        string message;
+        long uVar12;
+        long lVar13;
+        long uVar14;
+        long uVar15;
+        GameDefine.AITableStr GVar16;
+        AITable_SituationStr item;
+        AITable_SituationStr item_00;
+        AITable_SituationStr item_01;
+        int iStack_68;
+        int iStack_64;
+
+        var this_02 = this.FEHOAPHPJJO;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar12 = 0;
+            do
+            {
+                lVar13 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar12, 0]);
+                lVar13 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar12, 1]);
+                bVar1 = this.FEHOAPHPJJO.ContainsKey(key);
+                if (bVar1)
+                {
+                    GVar16 = this.FEHOAPHPJJO[key];
+                    pDVar9 = GVar16.mSituationInfoDictionary;
+                    bVar1 = pDVar9.ContainsKey(iVar3);
+                    if (bVar1)
+                    {
+                        pLVar8 = pDVar9[iVar3];
+                        this_01 = new();
+                        lVar13 = this_00.GetLength(1);
+                        uVar4 = int.Parse(this_00[uVar12, 2]);
+                        lVar13 = this_00.GetLength(1);
+                        uVar5 = int.Parse(this_00[uVar12, 3]);
+                        uVar15 = 4;
+                        do
+                        {
+                            uVar14 = this_00.GetLength(1);
+                            iVar6 = int.Parse(this_00[uVar12, uVar15]);
+                            uVar15 = (uVar15) + (1);
+                            if ((0) < (iVar6))
+                            {
+                                this_01.Add(iVar6);
+                            }
+                        } while ((uVar15) != (0x22));
+
+                        item = new();
+                        item.mSituationTypeEnum1 = (EAI_SITUATION_TYPE)uVar4;
+                        item.mSituationTypeEnum2 = (EAI_SITUATION_TYPE)uVar5;
+                        item.mActionIDList = this_01;
+                        pLVar8.Add(item);
+                        pDVar9[iVar3] = pLVar8;
+                    }
+                    else
+                    {
+                        pLVar8 = new();
+                        pMVar10 = new();
+                        lVar13 = this_00.GetLength(1);
+                        uVar4 = int.Parse(this_00[uVar12, 2]);
+                        lVar13 = this_00.GetLength(1);
+                        uVar5 = int.Parse(this_00[uVar12, 3]);
+                        uVar15 = 4;
+                        do
+                        {
+                            uVar14 = this_00.GetLength(1);
+                            iVar6 = int.Parse(this_00[uVar12, uVar15]);
+                            uVar15 = (uVar15) + (1);
+                            if ((0) < (iVar6))
+                            {
+                                pMVar10.Add(iVar6);
+                            }
+                        } while ((uVar15) != (0x22));
+                        item_01 = new();
+                        item_01.mSituationTypeEnum1 = (EAI_SITUATION_TYPE)uVar4;
+                        item_01.mSituationTypeEnum2 = (EAI_SITUATION_TYPE)uVar5;
+                        item_01.mActionIDList = pMVar10;
+                        pLVar8.Add(item_01);
+                        iStack_64 = iVar3;
+                        iVar3 = this.SafeToInt32(iStack_64);
+                        pDVar9.Add(iVar3, pLVar8);
+                    }
+                    this.FEHOAPHPJJO[key] = GVar16;
+                }
+                else
+                {
+                    pDVar9 = new();
+                    pLVar8 = new();
+                    pMVar10 = new();
+                    lVar13 = this_00.GetLength(1);
+                    uVar4 = int.Parse(this_00[uVar12, 2]);
+                    lVar13 = this_00.GetLength(1);
+                    uVar5 = int.Parse(this_00[uVar12, 3]);
+                    uVar15 = 4;
+                    do
+                    {
+                        uVar14 = this_00.GetLength(1);
+                        lVar13 = (uVar15) + ((uVar12) * (uVar14));
+                        iVar6 = int.Parse(this_00[uVar12, uVar15]);
+                        uVar15 = (uVar15) + (1);
+                        if ((0) < (iVar6))
+                        {
+                            pMVar10.Add(iVar6);
+                        }
+                    } while ((uVar15) != (0x22));
+                    item_00 = new();
+                    item_00.mSituationTypeEnum1 = (EAI_SITUATION_TYPE)uVar4;
+                    item_00.mSituationTypeEnum2 = (EAI_SITUATION_TYPE)uVar5;
+                    item_00.mActionIDList = pMVar10;
+
+                    pLVar8.Add(item_00);
+                    GVar16 = new();
+                    GVar16.mID = key;
+                    iStack_68 = iVar3;
+                    iVar3 = this.SafeToInt32(iStack_68);
+                    pDVar9.Add(iVar3, pLVar8);
+                    GVar16.mSituationInfoDictionary = pDVar9;
+                    this.FEHOAPHPJJO.Add(key, GVar16);
+                }
+                uVar12 = (uVar12) + (1);
+            } while ((uVar12) != (uVar2));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_AI_CUSTOMIZE(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        EAI_CUSTOMIZE_TARGET_OPTION_TYPE BVar3;
+        int iVar4;
+        string[,] this_00;
+        Dictionary<EAI_CUSTOMIZE_TARGET_OPTION_TYPE, AICustomizeTableStr> pDVar6;
+        string pSVar7;
+        long lVar9;
+        long uVar10;
+        GameDefine.AICustomizeTableStr auStack_78;
+
+        var this_01 = this.AJDGJINIEJE;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar10 = 0;
+                do
+                {
+                    lVar9 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar10, 0]);
+                    bVar1 = this.AJDGJINIEJE.ContainsKey(key);
+                    if (bVar1)
+                    {
+                        pDVar6 = this.AJDGJINIEJE[key];
+                        lVar9 = this_00.GetLength(1);
+                        BVar3 = (EAI_CUSTOMIZE_TARGET_OPTION_TYPE)int.Parse(this_00[uVar10, 1]);
+                        lVar9 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar10, 2]);
+                        lVar9 = this_00.GetLength(1);
+                        pSVar7 = this.SafeToString(this_00[uVar10, 3]);
+
+                        auStack_78 = new();
+                        auStack_78.mTargetOptionTypeEnum = BVar3;
+                        auStack_78.mID = key;
+                        auStack_78.mAITableID = iVar4;
+                        auStack_78.mDescription = pSVar7;
+                        pDVar6.Add(BVar3, auStack_78);
+                        this.AJDGJINIEJE[key] = pDVar6;
+                    }
+                    else
+                    {
+                        pDVar6 = new();
+                        lVar9 = this_00.GetLength(1);
+                        BVar3 = (EAI_CUSTOMIZE_TARGET_OPTION_TYPE)int.Parse(this_00[uVar10, 1]);
+                        lVar9 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar10, 2]);
+                        lVar9 = this_00.GetLength(1);
+                        pSVar7 = this.SafeToString(this_00[uVar10, 3]);
+
+                        auStack_78 = new();
+                        auStack_78.mTargetOptionTypeEnum = BVar3;
+                        auStack_78.mID = key;
+                        auStack_78.mAITableID = iVar4;
+                        auStack_78.mDescription = pSVar7;
+                        pDVar6.Add(BVar3, auStack_78);
+                        this.AJDGJINIEJE.Add(key, pDVar6);
+                    }
+                    uVar10 = (uVar10) + (1);
+                } while ((uVar2) != (uVar10));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_AI_MOVE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        byte BVar4;
+        string[,] this_00;
+        List<EAI_MOVE_CHARACTER_TYPE> this_01;
+        List<EAI_MOVE_CHARACTER_PRIORITY_TYPE> this_02;
+        List<EAI_MOVE_POSITION_TYPE> this_03;
+        List<EAI_MOVE_POSITION_PRIORITY_TYPE> this_04;
+        string message;
+        long lVar6;
+        long uVar7;
+        long uVar8;
+        long uVar9;
+        GameDefine.AI_MoveTableStr auStack_90;
+
+        var this_05 = this.GECDKCFEMDD;
+        this_05.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar1 = this_00.GetLength(0);
+            if ((0) < (uVar1))
+            {
+                uVar9 = 0;
+                do
+                {
+                    lVar6 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar9, 0]);
+                    lVar6 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar9, 1]);
+                    lVar6 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar9, 2]);
+                    this_01 = new();
+                    this_02 = new();
+                    this_03 = new();
+                    this_04 = new();
+                    uVar8 = 3;
+                    do
+                    {
+                        uVar7 = this_00.GetLength(1);
+                        lVar6 = (uVar8) + ((uVar9) * (uVar7));
+                        BVar4 = (byte)int.Parse(this_00[uVar9, uVar8]);
+                        uVar8 = (uVar8) + (1);
+                        if (((BVar4) & (0xff)) != (0))
+                        {
+                            this_01.Add((EAI_MOVE_CHARACTER_TYPE)BVar4);
+                        }
+                    } while ((uVar8) != (8));
+                    do
+                    {
+                        uVar7 = this_00.GetLength(1);
+                        BVar4 = (byte)int.Parse(this_00[uVar9, uVar8]);
+                        uVar8 = (uVar8) + (1);
+                        if (((BVar4) & (0xff)) != (0))
+                        {
+                            this_02.Add((EAI_MOVE_CHARACTER_PRIORITY_TYPE)BVar4);
+                        }
+                    } while ((uVar8) != (0xd));
+                    do
+                    {
+                        uVar7 = this_00.GetLength(1);
+                        lVar6 = (uVar8) + ((uVar9) * (uVar7));
+                        BVar4 = (byte)int.Parse(this_00[uVar9, uVar8]);
+                        uVar8 = (uVar8) + (1);
+                        if (((BVar4) & (0xff)) != (0))
+                        {
+                            this_03.Add((EAI_MOVE_POSITION_TYPE)BVar4);
+                        }
+                    } while ((uVar8) != (0x12));
+                    do
+                    {
+                        uVar7 = this_00.GetLength(1);
+                        lVar6 = (uVar8) + ((uVar9) * (uVar7));
+                        BVar4 = (byte)int.Parse(this_00[uVar9, uVar8]);
+                        uVar8 = (uVar8) + (1);
+                        if (((BVar4) & (0xff)) != (0))
+                        {
+                            this_04.Add((EAI_MOVE_POSITION_PRIORITY_TYPE)BVar4);
+                        }
+                    } while ((uVar8) != (0x17));
+
+                    auStack_90 = new();
+                    auStack_90.mID = key;
+                    auStack_90.mActiveRate = iVar3;
+                    auStack_90.mIsCheckMemberOnlyOne = (iVar2) != (0);
+                    auStack_90.mSelectPawnFilteringTypeList = this_01;
+                    auStack_90.mSelectPawnPriorityTypeList = this_02;
+                    auStack_90.mDestinatonFilteringTypeList = this_03;
+                    auStack_90.mDestintionPriorityTypeList = this_04;
+                    this.GECDKCFEMDD.Add(key, auStack_90);
+                    uVar9 = (uVar9) + (1);
+                } while ((uVar9) != (uVar1));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_AI_SKILL(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int uVar3;
+        int key;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int item;
+        int item_00;
+        int item_01;
+        EAI_SKILL_SOURCE_PRIORITY_TYPE IVar7;
+        EAI_SKILL_SOURCE_EXCEPT_TYPE IVar7_1;
+        string[,] this_00;
+        List<ESPELL_TYPE> this_01;
+        List<ESPELL_TYPE> this_02;
+        List<EAI_SKILL_TARGET_PRIORITY_TYPE> this_03;
+        List<EAI_SKILL_SOURCE_PRIORITY_TYPE> this_04;
+        List<EAI_SKILL_SOURCE_EXCEPT_TYPE> this_05;
+        string message;
+        int iVar9;
+        long lVar10;
+        long uVar11;
+        int iVar12;
+        GameDefine.AI_SkillTableStr auStack_b0;
+
+        var this_06 = this.GPLNDGOJBJJ;
+        this_06.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar3 = this_00.GetLength(0);
+            if ((0) < (uVar3))
+            {
+                uVar11 = 0;
+                do
+                {
+                    this_01 = new();
+                    this_02 = new();
+                    this_03 = new();
+                    this_04 = new();
+                    this_05 = new();
+                    lVar10 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar11, 0]);
+                    lVar10 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar11, 1]);
+                    lVar10 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar11, 2]);
+                    lVar10 = this_00.GetLength(1);
+                    iVar6 = int.Parse(this_00[uVar11, 3]);
+                    iVar9 = 0;
+                    while (true)
+                    {
+                        lVar10 = this_00.GetLength(1);
+                        item = int.Parse(this_00[uVar11, iVar9 + 4]);
+                        if ((4) < (iVar9))
+                        {
+                            break;
+                        }
+                        if ((0xffff) < ((item) * (0x10000)))
+                        {
+                            this_01.Add((ESPELL_TYPE)item);
+                        }
+                        iVar9 = (iVar9) + (1);
+                    }
+                    iVar12 = 0;
+                    iVar2 = iVar9;
+                    while (true)
+                    {
+                        uVar1 = (iVar9) + ((iVar12) + (5));
+                        lVar10 = this_00.GetLength(1);
+                        item_00 = int.Parse(this_00[uVar11, uVar1]);
+                        if ((4) < (iVar12))
+                        {
+                            break;
+                        }
+                        if ((0xffff) < ((item_00) * (0x10000)))
+                        {
+                            this_02.Add((ESPELL_TYPE)item_00);
+                        }
+                        iVar12 = (iVar12) + (1);
+                        iVar2 = (iVar2) + (1);
+                    }
+                    iVar9 = 0;
+                    while (true)
+                    {
+                        lVar10 = this_00.GetLength(1);
+                        item_01 = int.Parse(this_00[uVar11, iVar2 + 6]);
+                        if ((4) < (iVar9))
+                        {
+                            break;
+                        }
+                        if ((0) < (item_01))
+                        {
+                            this_03.Add((EAI_SKILL_TARGET_PRIORITY_TYPE)item_01);
+                        }
+                        iVar9 = (iVar9) + (1);
+                        iVar2 = (iVar2) + (1);
+                    }
+                    iVar9 = -(2);
+                    do
+                    {
+                        uVar1 = (iVar2) + ((iVar9) + (9));
+                        lVar10 = this_00.GetLength(1);
+                        IVar7_1 = (EAI_SKILL_SOURCE_EXCEPT_TYPE)int.Parse(this_00[uVar11, uVar1]);
+                        if ((0) < (IVar7_1))
+                        {
+                            this_05.Add(IVar7_1);
+                        }
+                        iVar9 = (iVar9) + (1);
+                    } while ((iVar9) != (0));
+                    iVar9 = -(5);
+                    do
+                    {
+                        uVar1 = (iVar2) + ((iVar9) + (0xe));
+                        lVar10 = this_00.GetLength(1);
+                        IVar7 = (EAI_SKILL_SOURCE_PRIORITY_TYPE)int.Parse(this_00[uVar11, uVar1]);
+                        if ((0) < (IVar7))
+                        {
+                            this_04.Add(IVar7);
+                        }
+                        iVar9 = (iVar9) + (1);
+                    } while ((iVar9) != (0));
+                    auStack_b0 = new();
+                    auStack_b0.mTargetFilteringType = (EAI_SKILL_TARGET_PARTY_TYPE)iVar5;
+                    auStack_b0.mMustHaveSpellCategoryType01 = (ESPELL_CATEGORY_TYPE_01)item;
+                    auStack_b0.mMustNotHaveSpellCategoryType01 = (ESPELL_CATEGORY_TYPE_01)item_00;
+                    auStack_b0.mUseSkillType = (ESKILL_TYPE)item_01;
+                    auStack_b0.mID = key;
+                    auStack_b0.mActiveRate = iVar4;
+                    auStack_b0.mTargetFilteringType_Detail = (EAI_SKILL_TARGET_TYPE)iVar6;
+                    auStack_b0.mMustHaveSpellTypeList = this_01;
+                    auStack_b0.mMustNotHaveSpellTypeList = this_02;
+                    auStack_b0.mTargetPriorityTypeList = this_03;
+                    auStack_b0.mSourceExceptTypeList = this_05;
+                    auStack_b0.mSourcePriorityTypeList = this_04;
+                    this.GPLNDGOJBJJ.Add(key, auStack_b0);
+                    uVar11 = (uVar11) + (1);
+                } while ((uVar11) != (uVar3));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_ATTACK_RANGE(string NKHOBNCEKHD)
+    {
+        int iVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        string[,] this_00;
+        int[] pIVar9;
+        List<float> this_01;
+        List<float> this_02;
+        string message;
+        long uVar10;
+        long lVar11;
+        long uVar12;
+        long uVar13;
+        Vector2 VStack_b0;
+        GameDefine.CharacterAttackRangeTableStr auStack_a0;
+
+        var this_03 = this.DAOJHFIBOJE;
+        this_03.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar10 = 0;
+                do
+                {
+                    lVar11 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar10, 0]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar10, 1]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar10, 2]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar10, 3]);
+                    pIVar9 = new int[8];
+                    this_01 = new();
+                    this_02 = new();
+                    uVar12 = 0;
+                    do
+                    {
+                        uVar13 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar10, uVar12 + 4]);
+                        iVar6 = Mathf.Max(0, iVar6);
+                        uVar13 = (uVar12) + (1);
+                        pIVar9[uVar12] = iVar6;
+                        uVar12 = uVar13;
+                    } while ((uVar13) != (8));
+                    uVar12 = 0xc;
+                    do
+                    {
+                        uVar13 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar10, uVar12]);
+                        uVar13 = this_00.GetLength(1);
+                        iVar1 = (int)uVar12;
+                        iVar7 = int.Parse(this_00[uVar10, uVar12 + 1]);
+                        if (((iVar6) != (100)) && ((iVar7) != (100)))
+                        {
+                            VStack_b0 = new(iVar6, iVar7);
+                            this_01.Add(VStack_b0.x);
+                            this_02.Add(VStack_b0.y);
+                        }
+                        uVar12 = (uVar12) + (2);
+                    } while ((iVar1) != (0x5c));
+                    auStack_a0 = new();
+                    auStack_a0.mAttackRangeTypeEnum = (ECHAR_ATTACK_RANGE_TYPE)iVar4;
+                    auStack_a0.mTableID = key;
+                    auStack_a0.mCheckDirectionValue = pIVar9;
+                    auStack_a0.mCheckPositionXList = this_01;
+                    auStack_a0.mCheckPositionYList = this_02;
+                    auStack_a0.mMaxTileCount = iVar3;
+                    auStack_a0.mIsRotThrough = (iVar5) != (0);
+                    this.DAOJHFIBOJE.Add(key, auStack_a0);
+                    uVar10 = (uVar10) + (1);
+                } while ((uVar10) != (uVar2));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_BG_SKIN(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        string[,] this_00;
+        string pSVar4;
+        string pSVar5;
+        string pSVar6;
+        string pSVar7;
+        string this_01;
+        long lVar8;
+        long uVar9;
+        GameDefine.BG_SkinStr iStack_90;
+
+        var this_02 = this.AMKBEPDCFCF;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar4 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar4, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar8 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar9, 0]);
+                lVar8 = this_00.GetLength(1);
+                pSVar4 = this.SafeToString(this_00[uVar9, 1]);
+                lVar8 = this_00.GetLength(1);
+                pSVar5 = this.SafeToString(this_00[uVar9, 2]);
+                lVar8 = this_00.GetLength(1);
+                pSVar6 = this.SafeToString(this_00[uVar9, 3]);
+                lVar8 = this_00.GetLength(1);
+                pSVar7 = this.SafeToString(this_00[uVar9, 4]);
+                lVar8 = this_00.GetLength(1);
+                this_01 = this.SafeToString(this_00[uVar9, 5]);
+                bVar1 = this_01.Equals("normal");
+                if (bVar1)
+                {
+                    this_01 = String.Empty;
+                }
+                iStack_90 = new();
+                iStack_90.mID = key;
+                iStack_90.mTitleStr = pSVar4;
+                iStack_90.mTargetStr = pSVar5;
+                iStack_90.mDetailStr = pSVar6;
+                iStack_90.mThumbNailRscStr = pSVar7;
+                iStack_90.mRscStr = this_01;
+                this.AMKBEPDCFCF.Add(key, iStack_90);
+                uVar9 = (uVar9) + (1);
+            } while ((uVar2) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CAMERA(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        string[,] this_00;
+        string message;
+        string method_00;
+        long lVar3;
+        long uVar4;
+
+        var this_01 = this.EBBPNEMOCGM;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar4 = 0;
+            do
+            {
+                lVar3 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar4, 0]);
+                lVar3 = this_00.GetLength(1);
+                method_00 = this.SafeToString(this_00[uVar4, 1]);
+                this.EBBPNEMOCGM.Add(key, method_00);
+                uVar4 = (uVar4) + (1);
+            } while ((uVar1) != (uVar4));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CAPTION(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        string[,] this_00;
+        string pSVar9;
+        string pSVar10;
+        string pSVar11;
+        List<Caption> this_01;
+        List<Caption> method_00;
+        long lVar12;
+        long uVar13;
+        Caption auStack_98;
+
+        var this_02 = this.BKHBHHECJMB;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar9 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar9, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar13 = 0;
+            do
+            {
+                lVar12 = this_00.GetLength(1);
+                pSVar9 = this.SafeToString(this_00[uVar13, 0]);
+                lVar12 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar13, 1]);
+                lVar12 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar13, 2]);
+                lVar12 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar13, 3]);
+                lVar12 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar13, 4]);
+                lVar12 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar13, 5]);
+                lVar12 = this_00.GetLength(1);
+                pSVar10 = this.SafeToString(this_00[uVar13, 6]);
+                lVar12 = this_00.GetLength(1);
+                pSVar11 = this.SafeToString(this_00[uVar13, 7]);
+                bVar1 = this.BKHBHHECJMB.ContainsKey(pSVar9);
+                if (bVar1)
+                {
+                    this_01 = this.BKHBHHECJMB[pSVar9];
+                    auStack_98 = new();
+                    auStack_98.mCaptionState = 0;
+                    auStack_98.mID = pSVar9;
+                    auStack_98.mSyncStart = iVar3;
+                    auStack_98.mSyncEnd = iVar4;
+                    auStack_98.mVerticalAlign = (EVERICAL_ALIGN)iVar5;
+                    auStack_98.mHorizontalAlign = (EHORIZONTAL_ALIGN)iVar6;
+                    auStack_98.mSize = iVar7;
+                    auStack_98.mDescription = pSVar10;
+                    auStack_98.mVoiceSoundTableID = pSVar11;
+                    this_01.Add(auStack_98);
+                }
+                else
+                {
+                    method_00 = new();
+                    auStack_98 = new();
+                    auStack_98.mCaptionState = 0;
+                    auStack_98.mID = pSVar9;
+                    auStack_98.mSyncStart = iVar3;
+                    auStack_98.mSyncEnd = iVar4;
+                    auStack_98.mVerticalAlign = (EVERICAL_ALIGN)iVar5;
+                    auStack_98.mHorizontalAlign = (EHORIZONTAL_ALIGN)iVar6;
+                    auStack_98.mSize = iVar7;
+                    auStack_98.mDescription = pSVar10;
+                    auStack_98.mVoiceSoundTableID = pSVar11;
+                    method_00.Add(auStack_98);
+                    this.BKHBHHECJMB.Add(pSVar9, method_00);
+                }
+                uVar13 = (uVar13) + (1);
+            } while ((uVar2) != (uVar13));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR(string NKHOBNCEKHD)
+    {
+        byte uVar1;
+        byte uVar2;
+        byte uVar3;
+        byte uVar4;
+        byte uVar5;
+        bool bVar6;
+        short iVar7;
+        short iVar8;
+        int uVar9;
+        int key;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        int iVar17;
+        int iVar18;
+        int iVar19;
+        int iVar20;
+        int item;
+        int item_00;
+        int item_01;
+        int iVar21;
+        int iVar22;
+        int iVar23;
+        string[,] this_00;
+        List<SkillInfoInCharacterTableStr> this_01;
+        List<SkillInfoInCharacterTableStr> this_02;
+        List<int> this_03;
+        List<int> this_04;
+        List<int> this_05;
+        string pSVar25;
+        string pSVar26;
+        string pSVar27;
+        string pSVar28;
+        string pSVar29;
+        char[] pCVar30;
+        string[] pSVar31;
+        List<int> this_06;
+        string message;
+        long uVar32;
+        long lVar34;
+        long uVar35;
+        int uVar36;
+        long uVar37;
+        long uVar38;
+        int iVar39;
+        CharacterTableStr auStack_118;
+
+        var this_07 = this.mCharacterTableDictionary;
+        this_07.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar25 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar25, null);
+        }
+        else
+        {
+            uVar9 = this_00.GetLength(0);
+            if ((0) < (uVar9))
+            {
+                uVar38 = 0;
+                do
+                {
+                    this_01 = new();
+                    this_02 = new();
+                    this_03 = new();
+                    this_04 = new();
+                    this_05 = new();
+                    lVar34 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar38, 0]);
+                    lVar34 = this_00.GetLength(1);
+                    pSVar25 = this.SafeToString(this_00[uVar38, 1]);
+                    lVar34 = this_00.GetLength(1);
+                    uVar1 = byte.Parse(this_00[uVar38, 2]);
+                    lVar34 = this_00.GetLength(1);
+                    uVar2 = byte.Parse(this_00[uVar38, 3]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar7 = short.Parse(this_00[uVar38, 4]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar38, 5]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar11 = int.Parse(this_00[uVar38, 6]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar12 = int.Parse(this_00[uVar38, 7]);
+                    lVar34 = this_00.GetLength(1);
+                    uVar3 = byte.Parse(this_00[uVar38, 8]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar13 = int.Parse(this_00[uVar38, 9]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar14 = int.Parse(this_00[uVar38, 10]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar15 = int.Parse(this_00[uVar38, 11]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar16 = int.Parse(this_00[uVar38, 12]);
+                    lVar34 = this_00.GetLength(1);
+                    pSVar26 = this.SafeToString(this_00[uVar38, 13]);
+                    lVar34 = this_00.GetLength(1);
+                    pSVar27 = this.SafeToString(this_00[uVar38, 14]);
+                    lVar34 = this_00.GetLength(1);
+                    pSVar28 = this.SafeToString(this_00[uVar38, 15]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar17 = int.Parse(this_00[uVar38, 16]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar18 = int.Parse(this_00[uVar38, 17]);
+                    iVar39 = 0;
+                    while (true)
+                    {
+                        lVar34 = this_00.GetLength(1);
+                        if ((6) < (iVar39))
+                        {
+                            break;
+                        }
+                        iVar19 = int.Parse(this_00[uVar38, iVar39 + 18]);
+                        if ((0) < (iVar19))
+                        {
+                            this_03.Add(iVar19);
+                        }
+                        iVar39 = (iVar39) + (1);
+                    }
+                    pSVar29 = this.SafeToString(this_00[uVar38, iVar39 + 18]);
+                    iVar19 = pSVar29.Length;
+                    if ((1) < (iVar19))
+                    {
+                        pCVar30 = new char[1];
+                        pCVar30[0] = ';';
+                        pSVar31 = pSVar29.Split(pCVar30);
+                        uVar36 = 0;
+                        while (true)
+                        {
+                            if ((pSVar31.Length) <= (uVar36))
+                            {
+                                break;
+                            }
+                            iVar19 = this.SafeToInt32(pSVar31[uVar36]);
+                            this_04.Add(iVar19);
+                            uVar36 = (uVar36) + (1);
+                        }
+                    }
+                    lVar34 = this_00.GetLength(1);
+                    pSVar29 = this.SafeToString(this_00[uVar38, iVar39 + 19]);
+                    pCVar30 = new char[1];
+                    pCVar30[0] = ';';
+                    pSVar31 = pSVar29.Split(pCVar30);
+                    if ((1) < (pSVar31.Length))
+                    {
+                        uVar32 = pSVar31.Length;
+                        uVar37 = 0;
+                        uVar35 = (uVar32) - (1);
+                        while (true)
+                        {
+                            iVar19 = this.SafeToInt32(pSVar31[uVar37]);
+                            this_05.Add(iVar19);
+                            if ((uVar35) == (uVar37))
+                            {
+                                break;
+                            }
+                            uVar32 = pSVar31.Length;
+                            uVar37 = (uVar37) + (1);
+                        }
+                    }
+                    lVar34 = this_00.GetLength(1);
+                    iVar19 = int.Parse(this_00[uVar38, iVar39 + 20]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar8 = short.Parse(this_00[uVar38, iVar39 + 21]);
+                    lVar34 = this_00.GetLength(1);
+                    uVar4 = byte.Parse(this_00[uVar38, iVar39 + 22]);
+                    lVar34 = this_00.GetLength(1);
+                    uVar5 = byte.Parse(this_00[uVar38, iVar39 + 23]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar20 = int.Parse(this_00[uVar38, iVar39 + 24]);
+                    lVar34 = this_00.GetLength(1);
+                    item = int.Parse(this_00[uVar38, iVar39 + 25]);
+                    lVar34 = this_00.GetLength(1);
+                    item_00 = int.Parse(this_00[uVar38, iVar39 + 26]);
+                    lVar34 = this_00.GetLength(1);
+                    item_01 = int.Parse(this_00[uVar38, iVar39 + 27]);
+                    pSVar29 = this_00[uVar38, iVar39 + 28];
+                    iVar21 = int.Parse(this_00[uVar38, iVar39 + 29]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar22 = int.Parse(this_00[uVar38, iVar39 + 30]);
+                    lVar34 = this_00.GetLength(1);
+                    iVar23 = int.Parse(this_00[uVar38, iVar39 + 31]);
+                    this_06 = new();
+                    this_06.Add(item);
+                    this_06.Add(item_00);
+                    this_06.Add(item_01);
+                    bVar6 = this.mCharacterTableDictionary.ContainsKey(key);
+                    if (bVar6)
+                    {
+                        var arg1 = key.ToString();
+                        message = string.Concat("Character was already added to table!", arg1);
+                        LogClass.DebugLogError(message, null);
+                    }
+                    auStack_118 = new();
+                    auStack_118.mCharacterTypeEnum = (ECHARACTER_TYPE)iVar13;
+                    auStack_118.mCharacterStatType = (ECHARACTER_STAT_TYPE)iVar14;
+                    auStack_118.mMoveTypeEnum = (EMOVE_TYPE)iVar15;
+                    auStack_118.mMaterial_type = (EMATERIAL_TYPE)iVar20;
+                    auStack_118._mResourceTableID_k__BackingField = 0;
+                    auStack_118.mColor1Type = 0;
+                    auStack_118.mColor2Type = 0;
+                    auStack_118.mCoopAttackSkill.mNaturalTypeEnum = 0;
+                    auStack_118.mCoopAttackSkill.mEquipmentTypeEnum = 0;
+                    auStack_118.mCoopAttackSkill.mSkillTableID = 0;
+                    auStack_118.mCoopAttackSkill.mSkillMaxLevel = 0;
+                    auStack_118.mTranscendence = iVar10;
+                    auStack_118.mIsAwaken = (iVar11) != (0);
+                    auStack_118.mMoveLock = (iVar16) != (0);
+                    auStack_118.mBorn_grade = uVar1;
+                    auStack_118.mGrade = uVar2;
+                    auStack_118.mMaxLevel = uVar3;
+                    auStack_118.mCollection = uVar4;
+                    auStack_118.mHideColliection = uVar5;
+                    auStack_118.mKeyChar1 = item;
+                    auStack_118.mKeyChar2 = item_00;
+                    auStack_118.mKeyChar3 = item_01;
+                    auStack_118.mLegendType = (ELEGEND_CHAR_TYPE)iVar12;
+                    auStack_118.mAttackRangeTableID = iVar7;
+                    auStack_118.mCharacterGroupUID = iVar8;
+                    auStack_118.mID = key;
+                    auStack_118.mCharacterTableID_Upgrade = iVar19;
+                    auStack_118.mLeaderSkillTableID = iVar18;
+                    auStack_118.mCoopSkillTableID = iVar17;
+                    auStack_118.mCharNameStr = pSVar26;
+                    auStack_118.mCharSubTitleStr = pSVar27;
+                    auStack_118.mCharInfoStr = pSVar28;
+                    auStack_118.mResourceTableIDStr = pSVar25;
+                    auStack_118.mSkillPatternIndexList = this_05;
+                    auStack_118.mNormalSkillTableIDList = this_03;
+                    auStack_118.mNexusSkillTableIDLIst = this_04;
+                    auStack_118.mSkillInfoList = this_01;
+                    auStack_118.mNexusSkillInfoList = this_02;
+                    auStack_118.mKeyCharList = this_06;
+                    auStack_118.mCollectionCharStoryDescStr = pSVar29;
+                    auStack_118.mChangeSoulStone = iVar21;
+                    auStack_118.mCombination = iVar22;
+                    auStack_118.mStatTableID = iVar23;
+                    this.mCharacterTableDictionary.Add(key, auStack_118);
+                    uVar38 = (uVar38) + (1);
+                } while ((uVar38) != (uVar9));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR_CHAINSKILL(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int uVar2;
+        int item;
+        string[,] this_00;
+        List<int> this_01;
+        string message;
+        long lVar4;
+        long uVar5;
+        long uVar6;
+        long uVar7;
+        Char_Chainskill item_00;
+
+        var this_02 = this.LPOLCJKHLBD;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar6 = 0;
+            do
+            {
+                lVar4 = this_00.GetLength(1);
+                uVar2 = this.SafeToInt32(this_00[uVar6, 0]);
+                item_00 = new();
+                item_00.mId = uVar2;
+                this_01 = new();
+                uVar5 = 1;
+                do
+                {
+                    uVar7 = this_00.GetLength(1);
+                    item = this.SafeToInt32(this_00[uVar6, uVar5]);
+                    uVar5 = (uVar5) + (1);
+                    if ((0) < (item))
+                    {
+                        this_01.Add(item);
+                    }
+                } while ((uVar5) != (6));
+                item_00.mListChainSkill = this_01;
+                this.LPOLCJKHLBD.Add(item_00);
+                uVar6 = (uVar6) + (1);
+            } while ((uVar6) != (uVar1));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR_EXP(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int key_00;
+        int value;
+        string[,] this_00;
+        Dictionary<int, int> this_01;
+        string message;
+        long lVar4;
+        long uVar5;
+        GameDefine.CharacterExpTableStr GVar6;
+
+        var this_02 = this.BJIJLIBGIFC;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar5 = 0;
+            do
+            {
+                lVar4 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar5, 0]);
+                GVar6 = new();
+                GVar6.mTableID = key;
+                lVar4 = this_00.GetLength(1);
+                key_00 = int.Parse(this_00[uVar5, 1]);
+                lVar4 = this_00.GetLength(1);
+                value = int.Parse(this_00[uVar5, 2]);
+                bVar1 = this.BJIJLIBGIFC.ContainsKey(key);
+                if (bVar1)
+                {
+                    GVar6 = this.BJIJLIBGIFC[key];
+                    GVar6.mNeedExpValueByLevel.Add(key_00, value);
+                }
+                else
+                {
+                    this_01 = new();
+                    this_01.Add(key_00, value);
+                    GVar6 = new();
+                    GVar6.mNeedExpValueByLevel = this_01;
+                    this.BJIJLIBGIFC.Add(key, GVar6);
+                }
+                uVar5 = (uVar5) + (1);
+            } while ((uVar2) != (uVar5));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR_GRADE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        int iVar17;
+        int iVar18;
+        int iVar19;
+        int iVar20;
+        int iVar21;
+        int iVar22;
+        int iVar23;
+        int iVar24;
+        int iVar25;
+        int iVar26;
+        int iVar27;
+        int iVar28;
+        int iVar29;
+        int iVar30;
+        int iVar31;
+        int iVar32;
+        string[,] this_00;
+        string message;
+        long lVar34;
+        long uVar35;
+        GameDefine.CharGradeTable GStack_e0;
+
+        var this_01 = this.IANNPJPEEIJ;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar35 = 0;
+            do
+            {
+                lVar34 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar35, 0]);
+                lVar34 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar35, 1]);
+                lVar34 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar35, 2]);
+                lVar34 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar35, 3]);
+                lVar34 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar35, 4]);
+                lVar34 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar35, 5]);
+                lVar34 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar35, 6]);
+                lVar34 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar35, 7]);
+                lVar34 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar35, 8]);
+                lVar34 = this_00.GetLength(1);
+                iVar10 = int.Parse(this_00[uVar35, 10]);
+                lVar34 = this_00.GetLength(1);
+                iVar11 = int.Parse(this_00[uVar35, 0xb]);
+                lVar34 = this_00.GetLength(1);
+                iVar12 = int.Parse(this_00[uVar35, 0xc]);
+                lVar34 = this_00.GetLength(1);
+                iVar13 = int.Parse(this_00[uVar35, 0xd]);
+                lVar34 = this_00.GetLength(1);
+                iVar14 = int.Parse(this_00[uVar35, 0xe]);
+                lVar34 = this_00.GetLength(1);
+                iVar15 = int.Parse(this_00[uVar35, 0xf]);
+                lVar34 = this_00.GetLength(1);
+                iVar16 = int.Parse(this_00[uVar35, 0x10]);
+                lVar34 = this_00.GetLength(1);
+                iVar17 = int.Parse(this_00[uVar35, 0x11]);
+                lVar34 = this_00.GetLength(1);
+                iVar18 = int.Parse(this_00[uVar35, 0x12]);
+                lVar34 = this_00.GetLength(1);
+                iVar19 = int.Parse(this_00[uVar35, 0x13]);
+                lVar34 = this_00.GetLength(1);
+                iVar20 = int.Parse(this_00[uVar35, 0x14]);
+                lVar34 = this_00.GetLength(1);
+                iVar21 = int.Parse(this_00[uVar35, 0x15]);
+                lVar34 = this_00.GetLength(1);
+                iVar22 = int.Parse(this_00[uVar35, 0x16]);
+                lVar34 = this_00.GetLength(1);
+                iVar23 = int.Parse(this_00[uVar35, 0x17]);
+                lVar34 = this_00.GetLength(1);
+                iVar24 = int.Parse(this_00[uVar35, 0x18]);
+                lVar34 = this_00.GetLength(1);
+                iVar25 = int.Parse(this_00[uVar35, 0x19]);
+                lVar34 = this_00.GetLength(1);
+                iVar26 = int.Parse(this_00[uVar35, 0x1a]);
+                lVar34 = this_00.GetLength(1);
+                iVar27 = int.Parse(this_00[uVar35, 0x1b]);
+                lVar34 = this_00.GetLength(1);
+                iVar28 = int.Parse(this_00[uVar35, 0x1d]);
+                lVar34 = this_00.GetLength(1);
+                iVar29 = int.Parse(this_00[uVar35, 0x1e]);
+                lVar34 = this_00.GetLength(1);
+                iVar30 = int.Parse(this_00[uVar35, 0x1f]);
+                lVar34 = this_00.GetLength(1);
+                iVar31 = int.Parse(this_00[uVar35, 0x20]);
+                lVar34 = this_00.GetLength(1);
+                iVar32 = int.Parse(this_00[uVar35, 0x21]);
+                GStack_e0 = new();
+                GStack_e0.mId = key;
+                GStack_e0.mChar_exp = iVar2;
+                GStack_e0.mSell_type = iVar3;
+                GStack_e0.mSell_value = iVar4;
+                GStack_e0.mEvo_material_1_id = iVar5;
+                GStack_e0.mEvo_material_1_count = iVar6;
+                GStack_e0.mEvo_material_2_id = iVar7;
+                GStack_e0.mEvo_material_2_count = iVar8;
+                GStack_e0.mEvo_gold_price = iVar9;
+                GStack_e0.mEnchant_total_exp = iVar10;
+                GStack_e0.mEnchant_exp_gr_1 = iVar11;
+                GStack_e0.mEnchant_exp_gr_2 = iVar12;
+                GStack_e0.mEnchant_exp_gr_3 = iVar13;
+                GStack_e0.mEnchant_exp_gr_4 = iVar14;
+                GStack_e0.mEnchant_exp_gr_5 = iVar15;
+                GStack_e0.mEnchant_exp_gr_6 = iVar16;
+                GStack_e0.mEnchant_gold_price = iVar17;
+                GStack_e0.mEnchant_big_success_rate = iVar18;
+                GStack_e0.mEnchant_big_success_boost = iVar19;
+                GStack_e0.mAwk_material_1_id = iVar20;
+                GStack_e0.mAwk_material_1_count = iVar21;
+                GStack_e0.mAwk_material_2_id = iVar22;
+                GStack_e0.mAwk_material_2_count = iVar23;
+                GStack_e0.mAwk_material_3_id = iVar24;
+                GStack_e0.mAwk_material_3_count = iVar25;
+                GStack_e0.mAwk_gold_price = iVar26;
+                GStack_e0.mLegend_awk_soul_price = iVar27;
+                GStack_e0.mTra_material_id = iVar28;
+                GStack_e0.mTra_material_count = iVar29;
+                GStack_e0.mTra_gold_price = iVar30;
+                GStack_e0.mLegend_tra_soul_price = iVar31;
+                GStack_e0.mCha_gold_price = iVar32;
+                this.IANNPJPEEIJ.Add(key, GStack_e0);
+                uVar35 = (uVar35) + (1);
+            } while ((uVar1) != (uVar35));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR_RSC(string NKHOBNCEKHD)
+    {
+        int key;
+        int uVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string pSVar7;
+        string pSVar8;
+        string pSVar9;
+        string pSVar10;
+        string pSVar11;
+        string pSVar12;
+        string pSVar13;
+        List<float> this_01;
+        List<float> this_02;
+        string pSVar14;
+        string pSVar15;
+        string pSVar16;
+        string pSVar17;
+        string pSVar18;
+        long lVar20;
+        int uVar21;
+        long uVar22;
+        int iVar23;
+        CharRscTableStr auStack_e8;
+
+        var this_03 = this.mCharacterResourceTableDictionary;
+        this_03.Clear();
+        this.JHDDJKKHLIC = 1;
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar22 = 0;
+                do
+                {
+                    lVar20 = this_00.GetLength(1);
+                    pSVar7 = this.SafeToString(this_00[uVar22, 0]);
+                    key = this.JHDDJKKHLIC;
+                    this.JHDDJKKHLIC = (key) + (1);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar8 = this.SafeToString(this_00[uVar22, 1]);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar22, 2]);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar10 = this.SafeToString(this_00[uVar22, 3]);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar11 = this.SafeToString(this_00[uVar22, 4]);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar12 = this.SafeToString(this_00[uVar22, 5]);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar13 = this.SafeToString(this_00[uVar22, 6]);
+                    lVar20 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar22, 7]);
+                    this_01 = new();
+                    this_02 = new();
+                    iVar23 = 0;
+                    uVar21 = 0xd;
+                    while (true)
+                    {
+                        lVar20 = this_00.GetLength(1);
+                        uVar1 = (uVar21) - (4);
+                        iVar5 = int.Parse(this_00[uVar22, uVar21 - 5]);
+                        if ((10) < (iVar23))
+                        {
+                            break;
+                        }
+                        iVar4 = int.Parse(this_00[uVar22, uVar1]);
+                        if (((iVar5) != (100)) && ((iVar4) != (100)))
+                        {
+                            this_01.Add(iVar5);
+                            this_02.Add(iVar4);
+                        }
+                        iVar23 = (iVar23) + (1);
+                        uVar21 = (uVar21) + (2);
+                    }
+                    pSVar14 = this.SafeToString(this_00[uVar22, uVar1]);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar15 = this.SafeToString(this_00[uVar22, uVar21 - 3]);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar16 = this.SafeToString(this_00[uVar22, uVar21 - 2]);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar17 = this.SafeToString(this_00[uVar22, uVar21 - 1]);
+                    lVar20 = this_00.GetLength(1);
+                    pSVar18 = this.SafeToString(this_00[uVar22, uVar21]);
+                    auStack_e8 = new();
+                    auStack_e8.mTableID = key;
+                    auStack_e8.mTableIDStr = pSVar7;
+                    auStack_e8.mPrefabNameStr = pSVar8;
+                    auStack_e8.mAnimatorControllerNameStr = pSVar9;
+                    auStack_e8.mSkillAnimatorControllerNameStr = pSVar10;
+                    auStack_e8.mPortraitSprite = pSVar11;
+                    auStack_e8.mPortraitIngame = pSVar12;
+                    auStack_e8.mPortraitDirection = pSVar13;
+                    auStack_e8.mShapeXList = this_01;
+                    auStack_e8.mShapeYList = this_02;
+                    auStack_e8.mIsExist_PreparePatternAttackAnimation = (iVar3) != (0);
+                    auStack_e8.mSoundDead = pSVar14;
+                    auStack_e8.mSoundHitVoice = pSVar15;
+                    auStack_e8.mScale_type = iVar5;
+                    auStack_e8.mScreenEffectAppear = pSVar16;
+                    auStack_e8.mPortraitCollectionCharStory = pSVar17;
+                    auStack_e8.mLegendLoopEffectStr = pSVar18;
+                    this.mCharacterResourceTableDictionary.Add(key, auStack_e8);
+                    uVar22 = (uVar22) + (1);
+                } while ((uVar22) != (uVar2));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR_SKILL(string NKHOBNCEKHD)
+    {
+        byte bVar7;
+        bool bVar8;
+        int uVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        int iVar17;
+        int iVar18;
+        int iVar19;
+        int iVar20;
+        int iVar21;
+        int iVar22;
+        int iVar23;
+        int iVar24;
+        int iVar25;
+        string[,] this_00;
+        string[] plVar26;
+        List<SkillTableLevelDataStr> uVar27;
+        List<SkillHitInfoStr> pLVar28;
+        string pSVar29;
+        List<SkillTableLevelDataStr> this_01;
+        SkillHitInfoStr GVar30;
+        char[] pCVar31;
+        string[] pSVar32;
+        string pSVar33;
+        string pSVar34;
+        string pSVar35;
+        long uVar37;
+        long uVar38;
+        long lVar39;
+        Dictionary<int, SkillTableStr> pDVar40;
+        long uVar41;
+        long uVar42;
+        int uVar43;
+        long uVar44;
+        long uVar45;
+        List<int> pLVar46;
+        SkillTableStr auStack_268;
+        SkillTableStr uStack_1d0;
+        SkillTableLevelDataStr auStack_f0;
+
+        var this_02 = this.mSkillTableDictionary;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        plVar26 = new string[5];
+        if ((this_00) == (null))
+        {
+            pSVar29 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar29, null);
+        }
+        else
+        {
+            uVar9 = this_00.GetLength(0);
+            if ((0) < (uVar9))
+            {
+                uVar44 = 0;
+                do
+                {
+                    lVar39 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar44, 0]);
+                    bVar8 = this.mSkillTableDictionary.ContainsKey(iVar10);
+                    if (bVar8)
+                    {
+                        var auStack_f0_1 = this.mSkillTableDictionary[iVar10];
+                        bVar7 = auStack_f0_1.mTotalHitValue;
+                        uVar38 = auStack_f0_1.mTotalHitValue;
+                        uVar27 = auStack_f0_1.mLevelDataList;
+                        pLVar28 = new();
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 2]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar44, 0xe]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar44, 0xf]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar14 = int.Parse(this_00[uVar44, 0x10]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar15 = int.Parse(this_00[uVar44, 0x11]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar16 = int.Parse(this_00[uVar44, 0x12]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar17 = int.Parse(this_00[uVar44, 0x13]);
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x16]);
+                        plVar26[4] = pSVar29;
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x17]);
+                        plVar26[5] = pSVar29;
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x18]);
+                        plVar26[6] = pSVar29;
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x19]);
+                        plVar26[7] = pSVar29;
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x1a]);
+                        plVar26[8] = pSVar29;
+                        if ((bVar7) != (0))
+                        {
+                            uVar45 = 0;
+                            do
+                            {
+                                GVar30 = new();
+                                GVar30.mSpellTableIDList = new();
+                                pSVar29 = plVar26[(uVar45) + (4)];
+                                pCVar31 = new char[1];
+                                pCVar31[0] = ';';
+                                pSVar32 = pSVar29.Split(pCVar31);
+                                if ((0) < (pSVar32.Length))
+                                {
+                                    uVar37 = (pSVar32.Length);
+                                    uVar41 = 0;
+                                    uVar42 = (uVar37) - (1);
+                                    while (true)
+                                    {
+                                        iVar18 = int.Parse(pSVar32[uVar41]);
+                                        GVar30.mSpellTableIDList.Add(iVar18);
+                                        if ((uVar42) == (uVar41))
+                                        {
+                                            break;
+                                        }
+                                        uVar37 = pSVar32.Length;
+                                        uVar41 = (uVar41) + (1);
+                                    }
+                                }
+                                pLVar28.Add(GVar30);
+                                uVar45 = (uVar45) + (1);
+                            } while ((uVar45) != (uVar38));
+                        }
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x1b]);
+                        bVar8 = string.IsNullOrEmpty(pSVar29);
+                        pLVar46 = null;
+                        if (!(bVar8))
+                        {
+                            pCVar31 = new char[1];
+                            pCVar31[0] = ';';
+                            pSVar32 = pSVar29.Split(pCVar31);
+                            uVar38 = pSVar32.Length;
+                            if ((uVar38) < (1))
+                            {
+                                pLVar46 = null;
+                            }
+                            else
+                            {
+                                uVar45 = 0;
+                                do
+                                {
+                                    pLVar46 = new();
+                                    iVar18 = this.SafeToInt32(pSVar32[uVar45]);
+                                    pLVar46.Add(iVar18);
+                                    uVar45 = (uVar45) + (1);
+                                } while ((uVar38) != (uVar45));
+                            }
+                        }
+                        lVar39 = this_00.GetLength(1);
+                        iVar18 = int.Parse(this_00[uVar44, 0x1c]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar19 = int.Parse(this_00[uVar44, 0x1e]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar20 = int.Parse(this_00[uVar44, 0x21]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar21 = int.Parse(this_00[uVar44, 0x25]);
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x27]);
+                        lVar39 = this_00.GetLength(1);
+                        pSVar33 = this.SafeToString(this_00[uVar44, 0x28]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar22 = int.Parse(this_00[uVar44, 0x29]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar23 = int.Parse(this_00[uVar44, 0x2a]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar24 = int.Parse(this_00[uVar44, 0x2b]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar25 = int.Parse(this_00[uVar44, 0x2c]);
+                        lVar39 = this_00.GetLength(1);
+                        auStack_f0 = new();
+                        auStack_f0.mTargetCount = iVar16;
+                        auStack_f0.mSkillTypeEnum = (ESKILL_TYPE)iVar17;
+                        auStack_f0.mActiveRate = iVar13;
+                        auStack_f0.mLevel = iVar11;
+                        auStack_f0.mRangeTypeEnum = (ESKILL_RANGE_TYPE)iVar14;
+                        auStack_f0.mTargetTypeEnum = (ESKILL_TARGET_TYPE)iVar15;
+                        auStack_f0.mNextLevelExplanationDescriptionStr = null;
+                        auStack_f0.mDescriptionStr = null;
+                        auStack_f0.mEvoDescriptionStr = null;
+                        auStack_f0.mDesc_evo_val02 = iVar25;
+                        auStack_f0.mDesc_evo_val01 = iVar24;
+                        auStack_f0.mPowerHitRate = iVar12;
+                        auStack_f0.mHitInfoList = pLVar28;
+                        auStack_f0.mHitInfo_EvoAddSpell.mSpellTableIDList = pLVar46;
+                        auStack_f0.mCoolTime = iVar19;
+                        auStack_f0.mDescription = pSVar29;
+                        auStack_f0.mEvoDescriptionTableID = pSVar33;
+                        auStack_f0.mDesc_val01 = iVar22;
+                        auStack_f0.mDesc_val02 = iVar23;
+                        auStack_f0.mNextLevelExplanationDescriptionTableID = this_00[uVar44, 0x2d];
+                        auStack_f0.mUseLimitCount = iVar20;
+                        auStack_f0.mAdditionalCoolTime = iVar18;
+                        auStack_f0.mReActRate = iVar21;
+                        uVar27.Add(auStack_f0);
+
+                        pDVar40 = this.mSkillTableDictionary;
+                        auStack_f0_1.mLevelDataList = uVar27;
+                        pDVar40[iVar10] = auStack_f0_1;
+                    }
+                    else
+                    {
+                        uStack_1d0 = new();
+                        this_01 = new();
+                        uStack_1d0.mLevelDataList = this_01;
+                        pLVar28 = new();
+                        uStack_1d0.mTableID = iVar10;
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mCharNeedGrade = byte.Parse(this_00[uVar44, 1]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar10 = int.Parse(this_00[uVar44, 2]);
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mMaxLevel = int.Parse(this_00[uVar44, 3]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 4]);
+                        uStack_1d0.mIsPassive = (iVar11) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 5]);
+                        uStack_1d0.mIsLeaderSkill = (iVar11) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 6]);
+                        uStack_1d0.mIsLegend = (iVar11) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 7]);
+                        uStack_1d0.mLeaderSkillActiveChapterTypeEnum = (ESKILL_CHATER_TYPE)iVar11;
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mChainSkillType = (ECHAIN_SKILL_TYPE)int.Parse(this_00[uVar44, 8]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 9]);
+                        uStack_1d0.mChainSkillActiveChapterTypeEnum = (ESKILL_CHATER_TYPE)iVar11;
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mObjectBuffType = (OBJECT_BUFF_TYPE)int.Parse(this_00[uVar44, 10]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 0xb]);
+                        uStack_1d0.mEquimentSkillType = (EEQUIPMENT_SKILLTYPE)iVar11;
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 0xc]);
+                        uStack_1d0.mTimingTypeEnum = (ESKILL_TIMING_TYPE)iVar11;
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 0xd]);
+                        uStack_1d0.mTermsTypeEnum = (ESKILL_TERMS_TYPE)iVar11;
+                        lVar39 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar44, 0xe]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar44, 0xf]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar44, 0x10]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar14 = int.Parse(this_00[uVar44, 0x11]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar15 = int.Parse(this_00[uVar44, 0x12]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar16 = int.Parse(this_00[uVar44, 0x13]);
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mUseAP = byte.Parse(this_00[uVar44, 0x14]);
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mTotalHitValue = byte.Parse(this_00[uVar44, 0x15]);
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x16]);
+                        plVar26[4] = pSVar29;
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x17]);
+                        plVar26[5] = pSVar29;
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x18]);
+                        plVar26[6] = pSVar29;
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x19]);
+                        plVar26[7] = pSVar29;
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x1a]);
+                        plVar26[8] = pSVar29;
+                        if ((uStack_1d0.mTotalHitValue) != (0))
+                        {
+                            uVar43 = 0;
+                            do
+                            {
+                                GVar30.mSpellTableIDList = new();
+                                pSVar29 = plVar26[(uVar43) + (4)];
+                                pCVar31 = new char[1];
+                                pCVar31[0] = ';';
+                                pSVar32 = pSVar29.Split(pCVar31);
+                                if ((0) < (pSVar32.Length))
+                                {
+                                    uVar45 = (pSVar32.Length);
+                                    uVar38 = 0;
+                                    uVar41 = (uVar45) - (1);
+                                    while (true)
+                                    {
+                                        iVar17 = this.SafeToInt32(pSVar32[uVar38]);
+                                        GVar30.mSpellTableIDList.Add(iVar17);
+                                        if ((uVar41) == (uVar38))
+                                        {
+                                            break;
+                                        }
+                                        uVar45 = pSVar32.Length;
+                                        uVar38 = (uVar38) + (1);
+                                    }
+                                }
+                                pLVar28.Add(GVar30);
+                                uVar43 = (uVar43) + (1);
+                            } while ((uVar43) < (uStack_1d0.mTotalHitValue));
+                        }
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x1b]);
+                        bVar8 = string.IsNullOrEmpty(pSVar29);
+                        pLVar46 = null;
+                        if (!(bVar8))
+                        {
+                            pCVar31 = new char[1];
+                            pCVar31[0] = ';';
+                            pSVar32 = pSVar29.Split(pCVar31);
+                            uVar38 = pSVar32.Length;
+                            if ((uVar38) < (1))
+                            {
+                                pLVar46 = null;
+                            }
+                            else
+                            {
+                                uVar45 = 0;
+                                do
+                                {
+                                    pLVar46 = new();
+                                    iVar17 = this.SafeToInt32(pSVar32[uVar45]);
+                                    pLVar46.Add(iVar17);
+                                    uVar45 = (uVar45) + (1);
+                                } while (((uVar38)) != (uVar45));
+                            }
+                        }
+                        lVar39 = this_00.GetLength(1);
+                        iVar17 = int.Parse(this_00[uVar44, 0x1c]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar18 = int.Parse(this_00[uVar44, 0x1d]);
+                        uStack_1d0.mIsContinuePrepareWaitingCoolSkill = (iVar18) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar18 = int.Parse(this_00[uVar44, 0x1e]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar19 = int.Parse(this_00[uVar44, 0x1f]);
+                        uStack_1d0.mIsFullCoolTime = (iVar19) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar19 = int.Parse(this_00[uVar44, 0x20]);
+                        uStack_1d0.mIsFixedCoolTime = (iVar19) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar19 = int.Parse(this_00[uVar44, 0x21]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar20 = int.Parse(this_00[uVar44, 0x22]);
+                        uStack_1d0.mIsHideSkill = (iVar20) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar20 = int.Parse(this_00[uVar44, 0x23]);
+                        uStack_1d0.mIsCharacterUseAgain = (iVar20) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar20 = int.Parse(this_00[uVar44, 0x24]);
+                        uStack_1d0.mReActTermsTypeEnum = (ESKILL_REACT_TERMS_TYPE)iVar20;
+                        lVar39 = this_00.GetLength(1);
+                        iVar20 = int.Parse(this_00[uVar44, 0x25]);
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mNameStr = this.SafeToString(this_00[uVar44, 0x26]);
+                        lVar39 = this_00.GetLength(1);
+                        pSVar29 = this.SafeToString(this_00[uVar44, 0x27]);
+                        lVar39 = this_00.GetLength(1);
+                        pSVar33 = this.SafeToString(this_00[uVar44, 0x28]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar21 = int.Parse(this_00[uVar44, 0x29]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar22 = int.Parse(this_00[uVar44, 0x2a]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar23 = int.Parse(this_00[uVar44, 0x2b]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar24 = int.Parse(this_00[uVar44, 0x2c]);
+                        lVar39 = this_00.GetLength(1);
+                        pSVar34 = this.SafeToString(this_00[uVar44, 0x2d]);
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mEvoMessageStr = this.SafeToString(this_00[uVar44, 0x2e]);
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mResourceTableIDStr = this.SafeToString(this_00[uVar44, 0x2f]);
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mActiveSkillAnimStateStr = this.SafeToString(this_00[uVar44, 0x30]);
+                        lVar39 = this_00.GetLength(1);
+                        uStack_1d0.mPowerHitSkillReadyAnimStateStr = this.SafeToString(this_00[uVar44, 0x31]);
+                        lVar39 = this_00.GetLength(1);
+                        pSVar35 = this.SafeToString(this_00[uVar44, 0x32]);
+                        lVar39 = this_00.GetLength(1);
+                        iVar25 = int.Parse(this_00[uVar44, 0x33]);
+                        uStack_1d0.mIsUsingBlockedMez = (iVar25) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar25 = int.Parse(this_00[uVar44, 0x34]);
+                        uStack_1d0.mIsDontMoveKillEnemy = (iVar25) != (0);
+                        lVar39 = this_00.GetLength(1);
+                        iVar25 = int.Parse(this_00[uVar44, 0x35]);
+                        uStack_1d0.mIsAllPartyMemberCoop = (iVar25) != (0);
+
+                        auStack_f0 = new();
+                        auStack_f0.mTargetCount = iVar15;
+                        auStack_f0.mSkillTypeEnum = (ESKILL_TYPE)iVar16;
+                        auStack_f0.mActiveRate = iVar12;
+                        auStack_f0.mLevel = iVar10;
+                        auStack_f0.mRangeTypeEnum = (ESKILL_RANGE_TYPE)iVar13;
+                        auStack_f0.mTargetTypeEnum = (ESKILL_TARGET_TYPE)iVar14;
+                        auStack_f0.mNextLevelExplanationDescriptionStr = null;
+                        auStack_f0.mDescriptionStr = null;
+                        auStack_f0.mEvoDescriptionStr = null;
+                        auStack_f0.mDesc_evo_val02 = iVar24;
+                        auStack_f0.mDesc_evo_val01 = iVar23;
+                        auStack_f0.mPowerHitRate = iVar11;
+                        auStack_f0.mHitInfoList = pLVar28;
+                        auStack_f0.mHitInfo_EvoAddSpell.mSpellTableIDList = pLVar46;
+                        auStack_f0.mCoolTime = iVar18;
+                        auStack_f0.mDescription = pSVar29;
+                        auStack_f0.mEvoDescriptionTableID = pSVar33;
+                        auStack_f0.mDesc_val01 = iVar21;
+                        auStack_f0.mDesc_val02 = iVar22;
+                        auStack_f0.mNextLevelExplanationDescriptionTableID = pSVar34;
+                        auStack_f0.mUseLimitCount = iVar19;
+                        auStack_f0.mAdditionalCoolTime = iVar17;
+                        auStack_f0.mReActRate = iVar20;
+                        uStack_1d0.mLevelDataList.Add(auStack_f0);
+                        iVar10 = uStack_1d0.mTableID;
+                        pDVar40 = this.mSkillTableDictionary;
+                        auStack_268 = uStack_1d0;
+                        var auStack_f0_1 = auStack_268;
+                        pDVar40.Add(iVar10, auStack_f0_1);
+                    }
+                    uVar44 = (uVar44) + (1);
+                } while ((uVar44) != (uVar9));
+            }
+        }
+        return;
+    }
+
+    EDIRECTION[] DAT_03569250 = { EDIRECTION.DIRECTION_FREE, EDIRECTION.DIRECTION_UP, EDIRECTION.DIRECTION_DOWN, EDIRECTION.DIRECTION_LEFT, EDIRECTION.DIRECTION_RIGHT };
+
+    public void LoadData_CSV_CHAR_SKILL_RSC(string NKHOBNCEKHD)
+    {
+        int key;
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int uVar4;
+        string[,] this_00;
+        List<string> this_01;
+        List<string> this_02;
+        string pSVar6;
+        string pSVar7;
+        string pSVar8;
+        string pDVar9;
+        string pSVar10;
+        long lVar11;
+        long uVar12;
+        long uVar13;
+        long uVar14;
+        EDIRECTION iVar15;
+        float fVar16;
+        GameDefine.SkillResourceTableStr iStack_b8;
+
+        var this_03 = this.mSkillResourceTableDictionary;
+        this_03.Clear();
+        this.ALJBDIOAOCH = 1;
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar6 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar6, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar14 = 0;
+            do
+            {
+                this_01 = new();
+                this_02 = new();
+                lVar11 = this_00.GetLength(1);
+                pSVar6 = this.SafeToString(this_00[uVar14, 0]);
+                key = this.ALJBDIOAOCH;
+                this.ALJBDIOAOCH = (key) + (1);
+                lVar11 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar14, 1]);
+                lVar11 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar14, 2]);
+                lVar11 = this_00.GetLength(1);
+                fVar16 = float.Parse(this_00[uVar14, 3]);
+                lVar11 = this_00.GetLength(1);
+                pSVar7 = this.SafeToString(this_00[uVar14, 4]);
+                lVar11 = this_00.GetLength(1);
+                pSVar8 = this.SafeToString(this_00[uVar14, 5]);
+                lVar11 = this_00.GetLength(1);
+                uVar4 = int.Parse(this_00[uVar14, 6]);
+                if (((uVar4) & (0xff)) < (5))
+                {
+                    iVar15 = DAT_03569250[uVar4];
+                }
+                else
+                {
+                    iVar15 = EDIRECTION.DIRECTION_UP;
+                }
+                uVar12 = 7;
+                do
+                {
+                    uVar13 = this_00.GetLength(1);
+                    lVar11 = (uVar12) + ((uVar14) * (uVar13));
+                    pDVar9 = this.SafeToString(this_00[uVar14, uVar12]);
+                    uVar12 = (uVar12) + (1);
+                    this_01.Add(pDVar9);
+                } while ((uVar12) != (0xc));
+                do
+                {
+                    uVar13 = this_00.GetLength(1);
+                    lVar11 = (uVar12) + ((uVar14) * (uVar13));
+                    pDVar9 = this.SafeToString(this_00[uVar14, uVar12]);
+                    uVar12 = (uVar12) + (1);
+                    this_02.Add(pDVar9);
+                } while ((uVar12) != (0x11));
+                lVar11 = this_00.GetLength(1);
+                pSVar10 = this.SafeToString(this_00[uVar14, 0x11]);
+                iStack_b8 = new();
+                iStack_b8.mSkillReachTypeEnum = (ESKILL_REACH_TYPE)iVar2;
+                iStack_b8.mDamageApplyTypeEnum = (ESKILL_DAMAGE_TYPE)iVar3;
+                iStack_b8.mTableID = key;
+                iStack_b8.mTableIDStr = pSVar6;
+                iStack_b8.mAttackEffectDataNameStr = pSVar7;
+                iStack_b8.mScreenEffectDataNameStr = pSVar8;
+                iStack_b8.mHitDamageDataNameStrList = this_01;
+                iStack_b8.mProjectileDataNameStrList = this_02;
+                iStack_b8.mFixDirectionTypeEnum = iVar15;
+                iStack_b8.mDamageDelay = fVar16;
+                iStack_b8.mBossSkillSound = pSVar10;
+                this.mSkillResourceTableDictionary.Add(key, iStack_b8);
+                uVar14 = (uVar14) + (1);
+            } while ((uVar14) != (uVar1));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR_SPELL(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int iVar3;
+        string[,] this_00;
+        string pSVar5;
+        long lVar7;
+        Dictionary<int, SpellTableStr> this_02;
+        long uVar8;
+        GameDefine.SpellTableStr auStack_138;
+        GameDefine.SpellTableStr uStack_f0;
+        GameDefine.SpellTableStr GStack_a8;
+
+        var this_01 = this.mSpellTableDictionary;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar5 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar5, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar8 = 0;
+                do
+                {
+                    uStack_f0 = new();
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mTableID = int.Parse(this_00[uVar8, 0]);
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mTermsTypeValue = int.Parse(this_00[uVar8, 1]);
+                    iVar3 = uStack_f0.mTermsTypeValue;
+                    if ((99999) < (uStack_f0.mTermsTypeValue))
+                    {
+                        iVar3 = 0x26;
+                    }
+                    uStack_f0.mTermsTypeEnum = (ESPELL_TERMS_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mActiveRate = byte.Parse(this_00[uVar8, 2]);
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 3]);
+                    uStack_f0.mTargetGroupEnum = (ESPELL_TARGET_GROUP_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 4]);
+                    uStack_f0.mTargetTypeEnum = (ESPELL_TARGET_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mTargetCount = byte.Parse(this_00[uVar8, 5]);
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 6]);
+                    uStack_f0.mFunctionTypeEnum = (ESPELL_FUNCTION_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 7]);
+                    uStack_f0.mCategoryTypeEnum01 = (ESPELL_CATEGORY_TYPE_01)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 8]);
+                    uStack_f0.mCategoryTypeEnum02 = (ESPELL_CATEGORY_TYPE_02)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 9]);
+                    uStack_f0.mEquipmentSkillTypeEnum = (EEQUIPMENT_SKILLTYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 10]);
+                    uStack_f0.mTypeEnum = (ESPELL_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mCheckSpellValue = short.Parse(this_00[uVar8, 0xb]);
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 0xc]);
+                    uStack_f0.mBaseValue01Enum = (ESPELL_BASE_VALUE_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 0xd]);
+                    uStack_f0.mBaseValue02Enum = (ESPELL_BASE_VALUE_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mChangeValue01 = int.Parse(this_00[uVar8, 0xe]);
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mChangeValue02 = int.Parse(this_00[uVar8, 0xf]);
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 0x10]);
+                    uStack_f0.mRemoveTypeEnum = (ESPELL_REMOVE_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mKeepTurn = byte.Parse(this_00[uVar8, 0x11]);
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 0x12]);
+                    uStack_f0.mIsCanResistance = (iVar3) != (0);
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mResistancePriority = byte.Parse(this_00[uVar8, 0x13]);
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 0x14]);
+                    uStack_f0.mIsCanResistanceBoss = (iVar3) != (0);
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 0x15]);
+                    uStack_f0.mIsCanResistanceGimmick = (iVar3) != (0);
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mMaxOverlayCount = byte.Parse(this_00[uVar8, 0x16]);
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 0x17]);
+                    uStack_f0.mTextShowTypeEnum_WhenApplySpell = (ESPELL_TEXT_SHOW_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 0x18]);
+                    uStack_f0.mTextShowTypeEnum_WhenDamageState = (ESPELL_TEXT_SHOW_TYPE)iVar3;
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mSpellExplanationInDescriptionTableStr = this.SafeToString(this_00[uVar8, 0x19]);
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mResourceTableID = short.Parse(this_00[uVar8, 0x1a]);
+                    lVar7 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar8, 0x1b]);
+                    uStack_f0.mIsOverlapApply = (iVar3) != (0);
+                    lVar7 = this_00.GetLength(1);
+                    uStack_f0.mApplyLimitGroup = int.Parse(this_00[uVar8, 0x1c]);
+                    bVar1 = this.mSpellTableDictionary.ContainsKey(uStack_f0.mTableID);
+                    if (bVar1)
+                    {
+                        pSVar5 = uStack_f0.mTableID.ToString();
+                        pSVar5 = string.Concat("Already added char skill table to list: ", pSVar5);
+                        LogClass.DebugLogWarning(pSVar5, null);
+                    }
+                    iVar3 = uStack_f0.mTableID;
+                    this_02 = this.mSpellTableDictionary;
+                    auStack_138 = uStack_f0;
+                    GStack_a8 = auStack_138;
+                    this_02.Add(iVar3, GStack_a8);
+                    uVar8 = (uVar8) + (1);
+                } while ((uVar2) != (uVar8));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR_SPELL_RSC(string NKHOBNCEKHD)
+    {
+        short iVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string pSVar7;
+        string pSVar8;
+        string pSVar9;
+        string pSVar10;
+        string pSVar11;
+        string pSVar12;
+        string pSVar13;
+        string pSVar14;
+        long lVar15;
+        Dictionary<int, SpellResourceTableStr> this_02;
+        long uVar16;
+        SpellResourceTableStr auStack_c8;
+
+        var this_01 = this.mSpellResourceTableDictionary;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar16 = 0;
+                do
+                {
+                    lVar15 = this_00.GetLength(1);
+                    iVar1 = short.Parse(this_00[uVar16, 0]);
+                    lVar15 = this_00.GetLength(1);
+                    pSVar7 = this.SafeToString(this_00[uVar16, 1]);
+                    lVar15 = this_00.GetLength(1);
+                    pSVar8 = this.SafeToString(this_00[uVar16, 2]);
+                    lVar15 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar16, 3]);
+                    lVar15 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar16, 4]);
+                    lVar15 = this_00.GetLength(1);
+                    pSVar10 = this.SafeToString(this_00[uVar16, 5]);
+                    lVar15 = this_00.GetLength(1);
+                    pSVar11 = this.SafeToString(this_00[uVar16, 6]);
+                    lVar15 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar16, 7]);
+                    lVar15 = this_00.GetLength(1);
+                    pSVar12 = this.SafeToString(this_00[uVar16, 8]);
+                    lVar15 = this_00.GetLength(1);
+                    pSVar13 = this.SafeToString(this_00[uVar16, 9]);
+                    lVar15 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar16, 10]);
+                    lVar15 = this_00.GetLength(1);
+                    pSVar14 = this.SafeToString(this_00[uVar16, 0xb]);
+                    this_02 = this.mSpellResourceTableDictionary;
+                    auStack_c8 = new();
+                    auStack_c8.mAnimationTypeEnum = (ESPELL_ANIMATION_TYPE)iVar5;
+                    auStack_c8.mTableID = iVar1;
+                    auStack_c8.mIconRsc = pSVar7;
+                    auStack_c8.mSubIconRsc = pSVar8;
+                    auStack_c8.mSubIconPriority = iVar3;
+                    auStack_c8.mSpecial_effect = pSVar9;
+                    auStack_c8.mOnceEffectStr = pSVar10;
+                    auStack_c8.mKeepEffectStr = pSVar11;
+                    auStack_c8.mKeepEffectAttachTypeEnum = (EREMAIN_EFFECT_ATTACH_TYPE)iVar4;
+                    auStack_c8.mDestroyEffectStr = pSVar12;
+                    auStack_c8.mDamageEffectStr = pSVar13;
+                    auStack_c8.mBuffTileEffectStr = pSVar14;
+                    this_02.Add(iVar1, auStack_c8);
+                    uVar16 = (uVar16) + (1);
+                } while ((uVar2) != (uVar16));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR_STAT(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        string[,] this_00;
+        string message;
+        long lVar4;
+        long uVar5;
+        ObscuredInt OVar6;
+        ObscuredInt OVar7;
+        ObscuredInt OVar8;
+        ObscuredInt OVar9;
+        ObscuredInt OVar10;
+        ObscuredInt OVar11;
+        ObscuredInt OVar12;
+        ObscuredInt OVar13;
+        GameDefine.CharacterStatTableStr auStack_100;
+
+        var this_01 = this.HMBFGEPHNBN;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar1 = this_00.GetLength(0);
+            if ((0) < (uVar1))
+            {
+                uVar5 = 0;
+                do
+                {
+                    lVar4 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar5, 0]);
+                    lVar4 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar5, 1]);
+                    OVar6 = (iVar2);
+                    lVar4 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar5, 2]);
+                    OVar7 = (iVar2);
+                    lVar4 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar5, 3]);
+                    OVar8 = (iVar2);
+                    lVar4 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar5, 4]);
+                    OVar9 = (iVar2);
+                    lVar4 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar5, 5]);
+                    OVar10 = (iVar2);
+                    lVar4 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar5, 6]);
+                    OVar11 = (iVar2);
+                    lVar4 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar5, 7]);
+                    OVar12 = (iVar2);
+                    lVar4 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar5, 8]);
+                    OVar13 = (iVar2);
+                    auStack_100.mStatTableInfo.mCriticalDefenseRate = 0;
+                    auStack_100.mStatTableInfo.mCriticalDamageDecreaseRate = 0;
+                    auStack_100.mStatTableInfo.mSpellHitRate = OVar12;
+                    auStack_100.mStatTableInfo.mSpellResistanceRate = OVar13;
+                    auStack_100.mStatTableInfo.mCriticalDamageRate = OVar11;
+                    auStack_100.mStatTableInfo.mAttackValue = OVar6;
+                    auStack_100.mStatTableInfo.mDefenseValue = OVar7;
+                    auStack_100.mStatTableInfo.mCoopAttackValue = OVar8;
+                    auStack_100.mStatTableInfo.mHPValue = OVar9;
+                    auStack_100.mStatTableInfo.mCriticalRate = OVar10;
+                    this.HMBFGEPHNBN.Add(key, auStack_100);
+                    uVar5 = (uVar5) + (1);
+                } while ((uVar1) != (uVar5));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_COMMON_CHAT_URL(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        COMMON_CHAT_REQ_PACKET key;
+        ServerType NVar3;
+        string[,] this_00;
+        long lVar6;
+        string pSVar7;
+        string value;
+        Dictionary<COMMON_CHAT_REQ_PACKET, string> this_02;
+        long uVar8;
+
+        var this_01 = this.GIIJJNLAJNK;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                key = (COMMON_CHAT_REQ_PACKET)int.Parse(this_00[uVar8, 0]);
+                pSVar7 = this_00[uVar8, 1];
+                value = this_00[uVar8, 2];
+                NVar3 = EditorGameOption.ServerType;
+                bVar1 = this.GIIJJNLAJNK.ContainsKey(key);
+                this_02 = this.GIIJJNLAJNK;
+                if ((NVar3) == (NetworkManager.ServerType.SERVICE))
+                {
+                    if (!(bVar1))
+                    {
+                        this_02.Add(key, value);
+                    } else
+                    {
+                        this_02[key] = value;
+                    }
+                }
+                else
+                {
+                    value = pSVar7;
+                    if (bVar1)
+                    {
+                        this_02[key] = value;
+                    } else
+                    {
+                        this_02.Add(key, value);
+                    }
+                }
+                uVar8 = (uVar8) + (1);
+            } while ((uVar2) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHEAT(string NKHOBNCEKHD)
+    {
+        return;
+    }
+
+    public void LoadData_CSV_COLLECTION(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        string[,] this_00;
+        string pSVar8;
+        int[] pIVar9;
+        int uVar10;
+        long lVar11;
+        long uVar12;
+        CollectionStoryStr auStack_80;
+
+        var this_01 = this.CNPMFPOFOOB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar8 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar8, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar12 = 0;
+            do
+            {
+                lVar11 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar12, 0]);
+                lVar11 = this_00.GetLength(1);
+                pSVar8 = this.SafeToString(this_00[uVar12, 1]);
+                lVar11 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar12, 2]);
+                lVar11 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar12, 3]);
+                lVar11 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar12, 4]);
+                lVar11 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar12, 5]);
+                pIVar9 = new int[4];
+                uVar10 = pIVar9.Length;
+                pIVar9[0] = iVar3;
+                pIVar9[1] = iVar4;
+                pIVar9[2] = iVar5;
+                pIVar9[3] = iVar6;
+                lVar11 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar12, 6]);
+                lVar11 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar12, 7]);
+                auStack_80 = new();
+                auStack_80.mId = iVar2;
+                auStack_80.mTitle = pSVar8;
+                auStack_80.mCharGroupIds = pIVar9;
+                auStack_80.mScenarioId = iVar3;
+                auStack_80.mRewardId = iVar4;
+                this.CNPMFPOFOOB.Add(auStack_80);
+                uVar12 = (uVar12) + (1);
+            } while ((uVar1) != (uVar12));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_COLLECTION_EFFECT(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        ECHARACTER_STAT_TYPE key;
+        ECHARACTER_STAT_TYPE key_00;
+        int item;
+        int item_00;
+        int item_01;
+        int item_02;
+        int item_03;
+        string[,] this_00;
+        List<int> this_01;
+        Dictionary<ECHARACTER_STAT_TYPE, CollectionEffectTableDataStr> pDVar4;
+        string message;
+        long lVar5;
+        long uVar6;
+        GameDefine.CollectionEffectTableDataStr auStack_88;
+
+        var this_02 = this.GHBOCJDALDD;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar6 = 0;
+            do
+            {
+                lVar5 = this_00.GetLength(1);
+                key = (ECHARACTER_STAT_TYPE)int.Parse(this_00[uVar6, 0]);
+                lVar5 = this_00.GetLength(1);
+                key_00 = (ECHARACTER_STAT_TYPE)int.Parse(this_00[uVar6, 1]);
+                lVar5 = this_00.GetLength(1);
+                item = int.Parse(this_00[uVar6, 2]);
+                lVar5 = this_00.GetLength(1);
+                item_00 = int.Parse(this_00[uVar6, 3]);
+                lVar5 = this_00.GetLength(1);
+                item_01 = int.Parse(this_00[uVar6, 4]);
+                lVar5 = this_00.GetLength(1);
+                item_02 = int.Parse(this_00[uVar6, 5]);
+                lVar5 = this_00.GetLength(1);
+                item_03 = int.Parse(this_00[uVar6, 6]);
+                this_01 = new();
+                this_01.Add(item);
+                this_01.Add(item_00);
+                this_01.Add(item_01);
+                this_01.Add(item_02);
+                this_01.Add(item_03);
+                bVar1 = this.GHBOCJDALDD.ContainsKey(key);
+                if (bVar1)
+                {
+                    pDVar4 = this.GHBOCJDALDD[key];
+                    bVar1 = pDVar4.ContainsKey(key_00);
+                    if (bVar1)
+                    {
+                        LogClass.DebugLogError("Already added a collection effect for a key.", null);
+                    }
+                    else
+                    {
+                        pDVar4 = this.GHBOCJDALDD[key];
+                        auStack_88 = new();
+                        auStack_88.mCharacterStatType = (int)key;
+                        auStack_88.mStat = (int)key_00;
+                        auStack_88.mValue1 = item;
+                        auStack_88.mValue2 = item_00;
+                        auStack_88.mValue3 = item_01;
+                        auStack_88.mValue4 = item_02;
+                        auStack_88.mValue5 = item_03;
+                        auStack_88.mValueList = this_01;
+                        pDVar4.Add(key_00, auStack_88);
+                    }
+                }
+                else
+                {
+                    pDVar4 = new();
+                    auStack_88 = new();
+                    auStack_88.mCharacterStatType = (int)key;
+                    auStack_88.mStat = (int)key_00;
+                    auStack_88.mValue1 = item;
+                    auStack_88.mValue2 = item_00;
+                    auStack_88.mValue3 = item_01;
+                    auStack_88.mValue4 = item_02;
+                    auStack_88.mValue5 = item_03;
+                    auStack_88.mValueList = this_01;
+                    pDVar4.Add(key_00, auStack_88);
+                    this.GHBOCJDALDD.Add(key, pDVar4);
+                }
+                uVar6 = (uVar6) + (1);
+            } while ((uVar2) != (uVar6));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_COMBAT_POWER(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        string[,] this_00;
+        string message;
+        long lVar5;
+        long uVar6;
+        GameDefine.CombatPowerTable value;
+
+        var this_01 = this.POLIBIOBAMG;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar6 = 0;
+            do
+            {
+                lVar5 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar6, 0]);
+                lVar5 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar6, 1]);
+                lVar5 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar6, 2]);
+                value = new();
+                value.mValue_1 = iVar2;
+                value.mId = key;
+                value.mValue_2 = iVar3;
+                this.POLIBIOBAMG.Add(key, value);
+                uVar6 = (uVar6) + (1);
+            } while ((uVar1) != (uVar6));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_COMBINATION(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        string[,] this_00;
+        List<CombinationTableDataStr> pLVar11;
+        string message;
+        long lVar12;
+        long uVar13;
+        CombinationTableDataStr GStack_80;
+
+        var this_01 = this.DDDFONBGBMD;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar13 = 0;
+            do
+            {
+                lVar12 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar13, 0]);
+                lVar12 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar13, 1]);
+                lVar12 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar13, 2]);
+                lVar12 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar13, 3]);
+                lVar12 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar13, 4]);
+                lVar12 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar13, 5]);
+                lVar12 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar13, 6]);
+                lVar12 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar13, 7]);
+                bVar1 = this.DDDFONBGBMD.ContainsKey(key);
+                if (bVar1)
+                {
+                    pLVar11 = this.DDDFONBGBMD[key];
+                    GStack_80 = new();
+                    GStack_80.mID = key;
+                    GStack_80.mRangeType = iVar3;
+                    GStack_80.mCharID = iVar4;
+                    GStack_80.mBornGradeID = iVar5;
+                    GStack_80.mRequiredGrade = iVar6;
+                    GStack_80.mRequiredLevel = iVar7;
+                    GStack_80.mPrice = iVar8;
+                    GStack_80.mRewardCharID = iVar9;
+                    pLVar11.Add(GStack_80);
+                }
+                else
+                {
+                    pLVar11 = new();
+                    GStack_80 = new();
+                    GStack_80.mID = key;
+                    GStack_80.mRangeType = iVar3;
+                    GStack_80.mCharID = iVar4;
+                    GStack_80.mBornGradeID = iVar5;
+                    GStack_80.mRequiredGrade = iVar6;
+                    GStack_80.mRequiredLevel = iVar7;
+                    GStack_80.mPrice = iVar8;
+                    GStack_80.mRewardCharID = iVar9;
+                    pLVar11.Add(GStack_80);
+                    this.DDDFONBGBMD.Add(key, pLVar11);
+                }
+                uVar13 = (uVar13) + (1);
+            } while ((uVar2) != (uVar13));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_COMBINATION_CHAR_LIST(string NKHOBNCEKHD)
+    {
+        CombinationCharListTableDataStr item;
+        CombinationCharListTableDataStr item_00;
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        string[,] this_00;
+        List<CombinationCharListTableDataStr> pLVar5;
+        string message;
+        long lVar6;
+        long uVar7;
+
+        var this_01 = this.GNGANGNKLDP;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar7 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar7, 0]);
+                lVar6 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar7, 1]);
+                bVar1 = this.GNGANGNKLDP.ContainsKey(key);
+                if (bVar1)
+                {
+                    pLVar5 = this.GNGANGNKLDP[key];
+                    item = new();
+                    item.mCharID = iVar3;
+                    item.mID = key;
+                    pLVar5.Add(item);
+                }
+                else
+                {
+                    pLVar5 = new();
+                    item_00 = new();
+                    item_00.mCharID = iVar3;
+                    item_00.mID = key;
+                    pLVar5.Add(item_00);
+                    this.GNGANGNKLDP.Add(key, pLVar5);
+                }
+                uVar7 = (uVar7) + (1);
+            } while ((uVar2) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_COMBINATION_GRADE(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        List<CombinationGradeTableDataStr> pLVar6;
+        string message;
+        long lVar7;
+        long uVar8;
+        CombinationGradeTableDataStr item;
+        CombinationGradeTableDataStr item_00;
+
+        var this_01 = this.CNMNDABIOJK;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar7 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar8, 0]);
+                lVar7 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar8, 1]);
+                lVar7 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar8, 2]);
+                bVar1 = this.CNMNDABIOJK.ContainsKey(key);
+                if (bVar1)
+                {
+                    pLVar6 = this.CNMNDABIOJK[key];
+                    item = new();
+                    item.mBornGrade = iVar3;
+                    item.mID = key;
+                    item.mCount = iVar4;
+                    pLVar6.Add(item);
+                }
+                else
+                {
+                    pLVar6 = new();
+                    item_00 = new();
+                    item_00.mBornGrade = iVar3;
+                    item_00.mID = key;
+                    item_00.mCount = iVar4;
+                    pLVar6.Add(item_00);
+                    this.CNMNDABIOJK.Add(key, pLVar6);
+                }
+                uVar8 = (uVar8) + (1);
+            } while ((uVar2) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_COMBINATION_LEVEL(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        List<CombinationGradeTableDataStr> pLVar6;
+        string message;
+        long lVar7;
+        long uVar8;
+        CombinationGradeTableDataStr item;
+        CombinationGradeTableDataStr item_00;
+
+        var this_01 = this.LFHFMPINGMD;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar7 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar8, 0]);
+                lVar7 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar8, 1]);
+                lVar7 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar8, 2]);
+                bVar1 = this.LFHFMPINGMD.ContainsKey(key);
+                if (bVar1)
+                {
+                    pLVar6 = this.LFHFMPINGMD[key];
+                    item = new();
+                    item.mBornGrade = iVar3;
+                    item.mID = key;
+                    item.mCount = iVar4;
+                    pLVar6.Add(item);
+                }
+                else
+                {
+                    pLVar6 = new();
+                    item_00 = new();
+                    item_00.mBornGrade = iVar3;
+                    item_00.mID = key;
+                    item_00.mCount = iVar4;
+                    pLVar6.Add(item_00);
+                    this.LFHFMPINGMD.Add(key, pLVar6);
+                }
+                uVar8 = (uVar8) + (1);
+            } while ((uVar2) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_COMMON_RSC(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        string[,] this_00;
+        string pSVar3;
+        string[] pSVar4;
+        string pSVar5;
+        int pMVar6;
+        int iVar7;
+        Dictionary<string, int> JGEAJBMIFCG;
+        long lVar9;
+        string pSVar10;
+        string pSVar11;
+        long uVar12;
+        GameDefine.CommonRscStr GStack_80;
+
+        this.KNEBPFLHHMC.Clear();
+        this.DKKAOCDEGFJ.Clear();
+        GStack_80 = new();
+        this.KNEBPFLHHMC.Add(this.CFEENANLAJO, GStack_80);
+        this.DKKAOCDEGFJ.Add("0", this.CFEENANLAJO);
+        iVar7 = (this.CFEENANLAJO) + (1);
+        this.CFEENANLAJO = iVar7;
+        GStack_80 = new();
+        this.KNEBPFLHHMC.Add(iVar7, GStack_80);
+        var pTVar8 = this.DKKAOCDEGFJ;
+        pTVar8.Add("none", this.CFEENANLAJO);
+        this.CFEENANLAJO = (this.CFEENANLAJO) + (1);
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar3 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar3, null);
+        }
+        else
+        {
+            uVar1 = this_00.GetLength(0);
+            if ((0) < (uVar1))
+            {
+                uVar12 = 0;
+                do
+                {
+                    lVar9 = this_00.GetLength(1);
+                    pSVar3 = this.SafeToString(this_00[uVar12, 0]);
+                    pSVar10 = String.Empty;
+                    lVar9 = this_00.GetLength(1);
+                    var pTVar8_1 = this.SafeToString(this_00[uVar12, 1]);
+                    pSVar4 = SafeToSplit(pTVar8_1, '#', -(1));
+                    pSVar11 = pSVar10;
+                    if ((pSVar4) != (null))
+                    {
+                        iVar7 = pSVar4.Length;
+                        if ((0) < (iVar7))
+                        {
+                            pSVar11 = pSVar4[0];
+                        }
+                        if ((1) < (iVar7))
+                        {
+                            pSVar10 = pSVar4[1];
+                        }
+                    }
+                    lVar9 = this_00.GetLength(1);
+                    pSVar5 = this.SafeToString(this_00[uVar12, 2]);
+                    GStack_80.mId = pSVar3;
+                    GStack_80.mRsc1 = pSVar11;
+                    GStack_80.mRsc1_Sprite = pSVar10;
+                    GStack_80.mRscInfoStr = pSVar5;
+                    this.KNEBPFLHHMC.Add(this.CFEENANLAJO, GStack_80);
+                    pMVar6 = this.CFEENANLAJO;
+                    this.DKKAOCDEGFJ.Add(pSVar3, this.CFEENANLAJO);
+                    uVar12 = (uVar12) + (1);
+                    this.CFEENANLAJO = (this.CFEENANLAJO) + (1);
+                } while ((uVar1) != (uVar12));
+            }
+            JGEAJBMIFCG = this.DKKAOCDEGFJ;
+            CommonRscEnumData.SetData(JGEAJBMIFCG);
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CONTENTS_DOWNLOAD_RSC(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        string[,] this_00;
+        string message;
+        long lVar5;
+        long uVar6;
+        ContentsDownloadRsc auStack_c8;
+
+        var this_01 = this.HEAMFBJCGOE;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, true);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar6 = 0;
+            do
+            {
+                lVar5 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar6, 0]);
+                auStack_c8 = new();
+                auStack_c8.mId = iVar2;
+                auStack_c8.mGuide_txt = this_00[uVar6, 1];
+                auStack_c8.mGuide_rsc = this_00[uVar6, 2];
+                auStack_c8.mEng = this_00[uVar6, 3];
+                auStack_c8.mFrn = this_00[uVar6, 4];
+                auStack_c8.mGer = this_00[uVar6, 5];
+                auStack_c8.mZhcn = this_00[uVar6, 7];
+                auStack_c8.mZhtw = this_00[uVar6, 8];
+                auStack_c8.mJpn = this_00[uVar6, 6];
+                auStack_c8.mRus = this_00[uVar6, 9];
+                auStack_c8.mEsp = this_00[uVar6, 10];
+                auStack_c8.mPrt = this_00[uVar6, 0xb];
+                auStack_c8.mTha = this_00[uVar6, 0xc];
+                this.HEAMFBJCGOE.Add(auStack_c8);
+                uVar6 = (uVar6) + (1);
+            } while ((uVar1) != (uVar6));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CRONUSTOWER(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        string[,] this_00;
+        int[] pIVar12;
+        string message;
+        int uVar13;
+        long lVar14;
+        long uVar15;
+        CronustowerStr auStack_90;
+
+        var this_01 = this.KGBJKFBFDKJ;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar15 = 0;
+            do
+            {
+                lVar14 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar15, 0]);
+                lVar14 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar15, 1]);
+                lVar14 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar15, 2]);
+                lVar14 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar15, 3]);
+                lVar14 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar15, 4]);
+                lVar14 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar15, 5]);
+                lVar14 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar15, 6]);
+                lVar14 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar15, 7]);
+                pIVar12 = new int[2];
+                uVar13 = pIVar12.Length;
+                pIVar12[0] = iVar8;
+                pIVar12[1] = iVar9;
+                lVar14 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar15, 8]);
+                lVar14 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar15, 9]);
+                lVar14 = this_00.GetLength(1);
+                iVar10 = int.Parse(this_00[uVar15, 10]);
+                auStack_90 = new();
+                auStack_90.mId = iVar2;
+                auStack_90.mSeason = iVar3;
+                auStack_90.mGrade = iVar4;
+                auStack_90.mIsHidden = iVar5;
+                auStack_90.mFloor = iVar6;
+                auStack_90.mOnceReward = iVar7;
+                auStack_90.mHiddenMissionStage = pIVar12;
+                auStack_90.mHiddenStageId = iVar8;
+                auStack_90.mHiddenOpenStageId = iVar9;
+                auStack_90.mUIType = iVar10;
+                this.KGBJKFBFDKJ.Add(auStack_90);
+                uVar15 = (uVar15) + (1);
+            } while ((uVar1) != (uVar15));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DEFAULT_LEGENDARY_LIST(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        List<DefaultLegendaryListStr> this_01;
+        long lVar8;
+        long uVar9;
+        string pSVar10;
+        DefaultLegendaryListStr auStack_80;
+
+        var this_02 = this.KKKJNGPCBGI;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar10 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar10, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        this_01 = new();
+        this.OGBIANOPNHJ = this_01;
+        if ((0) < (uVar1))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar8 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar9, 0]);
+                pSVar10 = this_00[uVar9, 1];
+                iVar2 = int.Parse(this_00[uVar9, 2]);
+                lVar8 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar9, 3]);
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar9, 4]);
+                lVar8 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar9, 5]);
+                if ((0) < (iVar5))
+                {
+                    auStack_80 = new();
+                    auStack_80.mCharGroup = key;
+                    auStack_80.mCharIDList = pSVar10;
+                    auStack_80.mInitialValue = iVar2;
+                    auStack_80.mEventValue = iVar3;
+                    auStack_80.mEventStartDate = iVar4;
+                    auStack_80.mEventEndDate = iVar5;
+                    this.OGBIANOPNHJ.Add(auStack_80);
+                }
+                auStack_80 = new();
+                auStack_80.mCharGroup = key;
+                auStack_80.mCharIDList = pSVar10;
+                auStack_80.mInitialValue = iVar2;
+                auStack_80.mEventValue = iVar3;
+                auStack_80.mEventStartDate = iVar4;
+                auStack_80.mEventEndDate = iVar5;
+                this.KKKJNGPCBGI.Add(key, auStack_80);
+                uVar9 = (uVar9) + (1);
+            } while ((uVar1) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DEFEATED_GUIDE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        string[,] this_00;
+        string pSVar12;
+        string pSVar13;
+        long lVar14;
+        long uVar15;
+        DefeatedGuide auStack_98;
+
+        var this_01 = this.PMOJELIJNPO;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar12 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar12, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar15 = 0;
+            do
+            {
+                lVar14 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar15, 0]);
+                lVar14 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar15, 1]);
+                lVar14 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar15, 2]);
+                lVar14 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar15, 3]);
+                lVar14 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar15, 4]);
+                lVar14 = this_00.GetLength(1);
+                pSVar12 = this.SafeToString(this_00[uVar15, 5]);
+                lVar14 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar15, 6]);
+                lVar14 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar15, 7]);
+                lVar14 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar15, 8]);
+                lVar14 = this_00.GetLength(1);
+                iVar10 = int.Parse(this_00[uVar15, 9]);
+                lVar14 = this_00.GetLength(1);
+                pSVar13 = this.SafeToString(this_00[uVar15, 10]);
+                auStack_98 = new();
+                auStack_98.mId = iVar2;
+                auStack_98.mStage_condition = iVar3;
+                auStack_98.mWinnable = iVar4;
+                auStack_98.mExclusion = iVar5;
+                auStack_98.mHelp_id = iVar6;
+                auStack_98.mDescritionId = pSVar12;
+                auStack_98.mExclusionValue = iVar7;
+                auStack_98.mGotoType = iVar8;
+                auStack_98.mGotoValue = iVar9;
+                auStack_98.mWeight = iVar10;
+                auStack_98.mRscID = pSVar13;
+                this.PMOJELIJNPO.Add(auStack_98);
+                uVar15 = (uVar15) + (1);
+            } while ((uVar1) != (uVar15));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DESCRIPTION_CLIENT(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int count;
+        int uVar3;
+        TableManager this_00;
+        string[,] this_01;
+        string pSVar6;
+        GameDefine.DescriptionTableStr value;
+        string pSVar8;
+        string pSVar10;
+        long lVar11;
+        long uVar12;
+        int uVar13;
+        int iStack_68;
+        SystemLanguage uStack_64;
+
+        uStack_64 = 0;
+        this.OPGEHBMFCID.Clear();
+        this_00 = this;
+        this.SetDescriptionLanguage();
+        this_01 = LoadCsvData(NKHOBNCEKHD, true);
+        if ((this_01) == (null))
+        {
+            pSVar10 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar10, null);
+        }
+        else
+        {
+            uVar2 = this_01.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar13 = 0;
+                pSVar8 = String.Empty;
+                pSVar10 = pSVar8;
+                do
+                {
+                    count = pSVar8.Length;
+                    pSVar8.Remove(0, count);
+                    uVar3 = pSVar10.Length;
+                    pSVar10.Remove(0, uVar3);
+                    pSVar10 = TableManager.BCGCBLCNMHH;
+                    lVar11 = this_01.GetLength(1);
+                    pSVar8 = this.SafeToString(this_01[uVar13, 0]);
+                    pSVar8 = UtilityClass.StrFormat("{0}{1}", pSVar10, pSVar8);
+                    pSVar10 = this.AHENHAPBAPI;
+                    uStack_64 = SystemLanguage.Korean;
+                    pSVar6 = uStack_64.ToString();
+                    bVar1 = pSVar10.Equals(pSVar6);
+                    if (bVar1)
+                    {
+                        uVar12 = 1;
+                    }
+                    else
+                    {
+                        pSVar10 = this.AHENHAPBAPI;
+                        uStack_64 = SystemLanguage.French;
+                        pSVar6 = uStack_64.ToString();
+                        bVar1 = pSVar10.Equals(pSVar6);
+                        if (bVar1)
+                        {
+                            uVar12 = 3;
+                        }
+                        else
+                        {
+                            pSVar10 = this.AHENHAPBAPI;
+                            uStack_64 = SystemLanguage.German;
+                            pSVar6 = uStack_64.ToString();
+                            bVar1 = pSVar10.Equals(pSVar6);
+                            if (bVar1)
+                            {
+                                uVar12 = 4;
+                            }
+                            else
+                            {
+                                pSVar10 = this.AHENHAPBAPI;
+                                uStack_64 = SystemLanguage.Japanese;
+                                pSVar6 = uStack_64.ToString();
+                                bVar1 = pSVar10.Equals(pSVar6);
+                                if (bVar1)
+                                {
+                                    uVar12 = 5;
+                                }
+                                else
+                                {
+                                    pSVar10 = this.AHENHAPBAPI;
+                                    uStack_64 = SystemLanguage.ChineseSimplified;
+                                    pSVar6 = uStack_64.ToString();
+                                    bVar1 = pSVar10.Equals(pSVar6);
+                                    if (bVar1)
+                                    {
+                                        uVar12 = 6;
+                                    }
+                                    else
+                                    {
+                                        pSVar10 = this.AHENHAPBAPI;
+                                        uStack_64 = SystemLanguage.ChineseTraditional;
+                                        pSVar6 = uStack_64.ToString();
+                                        bVar1 = pSVar10.Equals(pSVar6);
+                                        if (bVar1)
+                                        {
+                                            uVar12 = 7;
+                                        }
+                                        else
+                                        {
+                                            pSVar10 = this.AHENHAPBAPI;
+                                            uStack_64 = SystemLanguage.Russian;
+                                            pSVar6 = uStack_64.ToString();
+                                            bVar1 = pSVar10.Equals(pSVar6);
+                                            if (bVar1)
+                                            {
+                                                uVar12 = 8;
+                                            }
+                                            else
+                                            {
+                                                pSVar10 = this.AHENHAPBAPI;
+                                                uStack_64 = SystemLanguage.Spanish;
+                                                pSVar6 = uStack_64.ToString();
+                                                bVar1 = pSVar10.Equals(pSVar6);
+                                                if (bVar1)
+                                                {
+                                                    uVar12 = 9;
+                                                }
+                                                else
+                                                {
+                                                    pSVar10 = this.AHENHAPBAPI;
+                                                    uStack_64 = SystemLanguage.Portuguese;
+                                                    pSVar6 = uStack_64.ToString();
+                                                    bVar1 = pSVar10.Equals(pSVar6);
+                                                    if (bVar1)
+                                                    {
+                                                        uVar12 = 10;
+                                                    }
+                                                    else
+                                                    {
+                                                        pSVar10 = this.AHENHAPBAPI;
+                                                        uStack_64 = SystemLanguage.Thai;
+                                                        pSVar6 = uStack_64.ToString();
+                                                        bVar1 = pSVar10.Equals(pSVar6);
+                                                        uVar3 = 11;
+                                                        if (!(bVar1))
+                                                        {
+                                                            uVar3 = 2;
+                                                        }
+                                                        uVar12 = uVar3;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    lVar11 = this_01.GetLength(1);
+                    pSVar10 = this.SafeToString(this_01[uVar13, uVar12]);
+                    bVar1 = string.IsNullOrEmpty(pSVar10);
+                    if (bVar1)
+                    {
+                        iStack_68 = (uVar13) + (1);
+                        pSVar6 = string.Concat("No translation provided for description in row : ", iStack_68.ToString());
+                        LogClass.DebugLogWarning(pSVar6, null);
+                    }
+                    value.mText = pSVar10.Replace('#', ',');
+                    bVar1 = this.OPGEHBMFCID.ContainsKey(pSVar8);
+                    if (bVar1)
+                    {
+                        pSVar6 = UtilityClass.StrFormat("Description ID was already added to dictionary! key:[{0}] ", pSVar8);
+                        LogClass.DebugLogWarning(pSVar6, null);
+                    }
+                    else
+                    {
+                        this.OPGEHBMFCID.Add(pSVar8, value);
+                    }
+                    uVar13 = (uVar13) + (1);
+                } while ((uVar2) != (uVar13));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DESCRIPTION(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int count;
+        int count_00;
+        string[,] this_01;
+        string pSVar4;
+        string pSVar5;
+        GameDefine.DescriptionTableStr value;
+        StringBuilder pSVar7;
+        string this_02;
+        long lVar8;
+        int uVar9;
+        int iStack_64;
+
+        this.SetDescriptionLanguage();
+        bVar1 = NKHOBNCEKHD.Contains(".txt");
+        if (bVar1)
+        {
+            NKHOBNCEKHD = NKHOBNCEKHD.Replace(".txt", "");
+        }
+        this.SetDescriptionFileNameByLanguage(NKHOBNCEKHD);
+        pSVar7 = this.CJJBMMIHAFD;
+        var this_00 = pSVar7.ToString();
+        this_01 = LoadCsvData(this_00, false);
+        if ((this_01) == (null))
+        {
+            pSVar4 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar4, null);
+            return;
+        }
+        uVar2 = this_01.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar9 = 0;
+            this_02 = String.Empty;
+            pSVar4 = this_02;
+            do
+            {
+                count = this_02.Length;
+                this_02.Remove(0, count);
+                count_00 = pSVar4.Length;
+                pSVar4.Remove(0, count_00);
+                lVar8 = this_01.GetLength(1);
+                this_02 = this.SafeToString(this_01[uVar9, 0]);
+                lVar8 = this_01.GetLength(1);
+                pSVar4 = this.SafeToString(this_01[uVar9, 1]);
+                bVar1 = string.IsNullOrEmpty(pSVar4);
+                if (bVar1)
+                {
+                    iStack_64 = (uVar9) + (1);
+                    pSVar5 = string.Concat("No value provided for description in row : ", iStack_64.ToString());
+                    LogClass.DebugLogWarning(pSVar5, null);
+                }
+                value.mText = pSVar4.Replace('#', ',');
+                bVar1 = this.OPGEHBMFCID.ContainsKey(this_02);
+                if (bVar1)
+                {
+                    pSVar5 = UtilityClass.StrFormat("Description ID was already added to dictionary! key:[{0}]", this_02);
+                    LogClass.DebugLogWarning(pSVar5, null);
+                }
+                else
+                {
+                    this.OPGEHBMFCID.Add(this_02, value);
+                }
+                uVar9 = (uVar9) + (1);
+            } while ((uVar2) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DESCRIPTION_1(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int count;
+        int count_00;
+        string[,] this_01;
+        string pSVar4;
+        string message;
+        GameDefine.DescriptionTableStr value;
+        StringBuilder pSVar5;
+        string this_02;
+        long lVar6;
+        Dictionary<string, DescriptionTableStr> this_03;
+        int uVar7;
+        int iStack_64;
+
+        this.SetDescriptionFileNameByLanguage(NKHOBNCEKHD);
+        pSVar5 = this.CJJBMMIHAFD;
+        var this_00 = pSVar5.ToString();
+        this_01 = LoadCsvData(this_00, false);
+        if ((this_01) == (null))
+        {
+            pSVar4 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogWarning(pSVar4, null);
+            return;
+        }
+        uVar2 = this_01.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar7 = 0;
+            this_02 = String.Empty;
+            pSVar4 = this_02;
+            do
+            {
+                count = this_02.Length;
+                this_02.Remove(0, count);
+                count_00 = pSVar4.Length;
+                pSVar4.Remove(0, count_00);
+                lVar6 = this_01.GetLength(1);
+                this_02 = this.SafeToString(this_01[uVar7, 0]);
+                lVar6 = this_01.GetLength(1);
+                pSVar4 = this.SafeToString(this_01[uVar7, 1]);
+                bVar1 = string.IsNullOrEmpty(pSVar4);
+                if (bVar1)
+                {
+                    iStack_64 = (uVar7) + (1);
+                    message = string.Concat("No value provided for description in row : ", iStack_64.ToString());
+                    LogClass.DebugLogWarning(message, null);
+                }
+                value.mText = pSVar4.Replace('#', ',');
+                bVar1 = this.OPGEHBMFCID.ContainsKey(this_02);
+                this_03 = this.OPGEHBMFCID;
+                if (bVar1)
+                {
+                    this_03[this_02] = value;
+                }
+                else
+                {
+                    this_03.Add(this_02, value);
+                }
+                uVar7 = (uVar7) + (1);
+            } while ((uVar2) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DESCRIPTION_IMAGE(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        string pSVar3;
+        string pSVar5;
+        string[,] this_01;
+        char[] separator;
+        string[] pSVar8;
+        int uVar9;
+        string ppSVar10;
+        long lVar11;
+        string pSVar12;
+        long uVar13;
+        GameDefine.DescriptionImageTableStr value;
+        SystemLanguage uStack_64;
+
+        uStack_64 = 0;
+        this.BBBHOIMIKIO.Clear();
+        pSVar3 = LocalPlayerData.GetString(LocalPlayerData.Type.LANGUAGE);
+        this.AHENHAPBAPI = pSVar3;
+        bVar1 = string.IsNullOrEmpty(pSVar3);
+        if (bVar1)
+        {
+            pSVar3 = UtilityClass.GetLanguageByDeviceLanguage();
+            this.AHENHAPBAPI = pSVar3;
+        }
+        else
+        {
+            pSVar3 = this.AHENHAPBAPI;
+        }
+        uStack_64 = SystemLanguage.Chinese;
+        pSVar5 = uStack_64.ToString();
+        bVar1 = pSVar3.Equals(pSVar5);
+        ppSVar10 = "zhcn";
+        if (!(bVar1))
+        {
+            pSVar3 = this.AHENHAPBAPI;
+            uStack_64 = SystemLanguage.ChineseSimplified;
+            pSVar5 = uStack_64.ToString();
+            bVar1 = pSVar3.Equals(pSVar5);
+            if (bVar1)
+            {
+                ppSVar10 = "zhcn";
+            }
+            else
+            {
+                pSVar3 = this.AHENHAPBAPI;
+                uStack_64 = SystemLanguage.ChineseTraditional;
+                pSVar5 = uStack_64.ToString();
+                bVar1 = pSVar3.Equals(pSVar5);
+                if (bVar1)
+                {
+                    ppSVar10 = "zhtw";
+                }
+                else
+                {
+                    pSVar3 = this.AHENHAPBAPI;
+                    uStack_64 = SystemLanguage.Russian;
+                    pSVar5 = uStack_64.ToString();
+                    bVar1 = pSVar3.Equals(pSVar5);
+                    ppSVar10 = "rus";
+                    if (!(bVar1))
+                    {
+                        ppSVar10 = "kr";
+                    }
+                }
+            }
+        }
+        pSVar3 = ppSVar10;
+        this_01 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_01) == (null))
+        {
+            pSVar3 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar3, null);
+        }
+        else
+        {
+            uVar2 = this_01.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar13 = 0;
+                do
+                {
+                    lVar11 = this_01.GetLength(1);
+                    pSVar5 = this.SafeToString(this_01[uVar13, 0]);
+                    bVar1 = pSVar3.Equals("zhcn");
+                    if (bVar1)
+                    {
+                        uVar9 = 2;
+                    }
+                    else
+                    {
+                        bVar1 = pSVar3.Equals("zhtw");
+                        if (bVar1)
+                        {
+                            uVar9 = 3;
+                        }
+                        else
+                        {
+                            bVar1 = pSVar3.Equals("rus");
+                            if (bVar1)
+                            {
+                                uVar9 = 4;
+                            }
+                            else
+                            {
+                                uVar9 = 1;
+                            }
+                        }
+                    }
+                    lVar11 = this_01.GetLength(1);
+                    pSVar12 = this_01[uVar13, uVar9];
+                    separator = new char[1];
+                    separator[0] = '#';
+                    string method_00;
+                    pSVar8 = pSVar12.Split(separator);
+                    if ((pSVar8) == (null))
+                    {
+                        method_00 = null;
+                        pSVar12 = null;
+                    }
+                    else
+                    {
+                        uVar9 = pSVar8.Length;
+                        method_00 = pSVar8[0];
+                        pSVar12 = pSVar8[1];
+                    }
+                    value.mSpriteName = pSVar12;
+                    value.mAtlasPath = method_00;
+                    this.BBBHOIMIKIO.Add(pSVar5, value);
+                    uVar13 = (uVar13) + (1);
+                } while ((uVar2) != (uVar13));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DEVICE_SCREEN(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        bool bVar2;
+        int uVar3;
+        int uVar4;
+        string[,] this_00;
+        string pSVar7;
+        string pSVar8;
+        char[] pCVar9;
+        string[] pSVar10;
+        long lVar14;
+        Dictionary<string, bool> this_02;
+        string pSVar15;
+        Dictionary<int, DeviceScreenTableDataStr> this_03;
+        Dictionary<string, DeviceScreenTableDataStr> this_04;
+        long uVar16;
+        DeviceScreenTableDataStr pIStack_80;
+
+        this.GMPICJDJAIG.Clear();
+        this.CIIHELJHFFA.Clear();
+        var this_01 = this.GGEBEFCNENB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, true);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+            return;
+        }
+        uVar3 = this_00.GetLength(0);
+        if ((0) < (uVar3))
+        {
+            uVar16 = 0;
+            do
+            {
+                lVar14 = this_00.GetLength(1);
+                uVar4 = int.Parse(this_00[uVar16, 0]);
+                lVar14 = this_00.GetLength(1);
+                pSVar7 = this.SafeToString(this_00[uVar16, 1]);
+                if ((uVar4) < (10000))
+                {
+                    pSVar7 = pSVar7.Replace('_', ',');
+                    lVar14 = this_00.GetLength(1);
+                    pSVar8 = this.SafeToString(this_00[uVar16, 2]);
+                    pSVar8 = pSVar8.Replace('_', ',');
+                    pCVar9 = new char[1];
+                    pCVar9[0] = '/';
+                    pSVar10 = pSVar8.Split(pCVar9);
+                    pSVar15 = pSVar10[0];
+                    bVar1 = bool.Parse(pSVar15);
+                    bVar1 = this.GMPICJDJAIG.ContainsKey(uVar4);
+                    this_03 = this.GMPICJDJAIG;
+                    if (bVar1)
+                    {
+                        pIStack_80 = new();
+                        pIStack_80.mDeviceNameList = pSVar7;
+                        pIStack_80.mControlString = pSVar8;
+                        this_03[uVar4] = pIStack_80;
+                    }
+                    else
+                    {
+                        pIStack_80 = new();
+                        pIStack_80.mDeviceNameList = pSVar7;
+                        pIStack_80.mControlString = pSVar8;
+                        this_03.Add(uVar4, pIStack_80);
+                    }
+                    pCVar9 = new char[1];
+                    pCVar9[0] = '/';
+                    pSVar10 = pSVar7.Split(pCVar9);
+                    uVar4 = 0;
+                    while (true)
+                    {
+                        if ((pSVar10.Length) <= (uVar4))
+                        {
+                            break;
+                        }
+                        bVar1 = this.CIIHELJHFFA.ContainsKey(pSVar10[uVar4]);
+                        this_04 = this.CIIHELJHFFA;
+                        pSVar15 = pSVar10[uVar4];
+                        if (bVar1)
+                        {
+                            pIStack_80 = new();
+                            pIStack_80.mDeviceNameList = pSVar7;
+                            pIStack_80.mControlString = pSVar8;
+                            this_04[pSVar15] = pIStack_80;
+                        }
+                        else
+                        {
+                            pIStack_80 = new();
+                            pIStack_80.mDeviceNameList = pSVar7;
+                            pIStack_80.mControlString = pSVar8;
+                            this_04.Add(pSVar15, pIStack_80);
+                        }
+                        uVar4 = (uVar4) + (1);
+                    }
+                }
+                else
+                {
+                    bVar2 = this.GGEBEFCNENB.ContainsKey(pSVar7);
+                    this_02 = this.GGEBEFCNENB;
+                    bVar1 = (this_00.GetLength(0)) <= (uVar16);
+                    if (bVar2)
+                    {
+                        pSVar8 = this.SafeToString(this_00[uVar16, 2]);
+                        bVar1 = bool.Parse(pSVar8);
+                        this_02[pSVar7] = bVar1;
+                    }
+                    else
+                    {
+                        pSVar8 = this.SafeToString(this_00[uVar16, 2]);
+                        bVar1 = bool.Parse(pSVar8);
+                        this_02.Add(pSVar7, bVar1);
+                    }
+                }
+                uVar16 = (uVar16) + (1);
+            } while ((uVar16) != (uVar3));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DEVICE_HDR(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        bool bVar2;
+        int uVar3;
+        int uVar4;
+        TableManager this_00;
+        string[,] this_01;
+        string pSVar7;
+        string pSVar8;
+        char[] pCVar9;
+        string[] pSVar10;
+        long lVar14;
+        Dictionary<string, bool> this_02;
+        string pSVar15;
+        Dictionary<int, DeviceScreenTableDataStr> this_03;
+        Dictionary<string, DeviceScreenTableDataStr> this_04;
+        long uVar16;
+        string pSStack_78;
+        string pSStack_70;
+        DeviceScreenTableDataStr pIStack_80;
+
+        this_00 = this;
+        this_01 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_01) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+            return;
+        }
+        uVar3 = this_01.GetLength(0);
+        if ((0) < (uVar3))
+        {
+            uVar16 = 0;
+            do
+            {
+                lVar14 = this_01.GetLength(1);
+                uVar4 = int.Parse(this_01[uVar16, 0]);
+                lVar14 = this_01.GetLength(1);
+                pSVar7 = this.SafeToString(this_01[uVar16, 1]);
+                if ((uVar4) < (10000))
+                {
+                    pSVar7 = pSVar7.Replace('_', ',');
+                    lVar14 = this_01.GetLength(1);
+                    pSVar8 = this.SafeToString(this_01[uVar16, 2]);
+                    pSVar8 = pSVar8.Replace('_', ',');
+                    pCVar9 = new char[1];
+                    pCVar9[0] = '/';
+                    pSVar10 = pSVar8.Split(pCVar9);
+                    pSVar15 = pSVar10[0];
+                    bVar1 = bool.Parse(pSVar15);
+                    bVar1 = this.GMPICJDJAIG.ContainsKey(uVar4);
+                    this_03 = this.GMPICJDJAIG;
+                    if (bVar1)
+                    {
+                        pIStack_80 = new();
+                        pIStack_80.mDeviceNameList = pSVar7;
+                        pIStack_80.mControlString = pSVar8;
+                        this_03[uVar4] = pIStack_80;
+                    }
+                    else
+                    {
+                        pIStack_80 = new();
+                        pIStack_80.mDeviceNameList = pSVar7;
+                        pIStack_80.mControlString = pSVar8;
+                        this_03.Add(uVar4, pIStack_80);
+                    }
+                    pCVar9 = new char[1];
+                    pCVar9[0] = '/';
+                    pSVar10 = pSVar7.Split(pCVar9);
+                    uVar4 = 0;
+                    while (true)
+                    {
+                        if ((pSVar10.Length) <= (uVar4))
+                        {
+                            break;
+                        }
+                        bVar1 = this.CIIHELJHFFA.ContainsKey(pSVar10[uVar4]);
+                        this_04 = this.CIIHELJHFFA;
+                        pSVar15 = pSVar10[uVar4];
+                        if (bVar1)
+                        {
+                            pIStack_80 = new();
+                            pIStack_80.mDeviceNameList = pSVar7;
+                            pIStack_80.mControlString = pSVar8;
+                            this_04[pSVar15] = pIStack_80;
+                        }
+                        else
+                        {
+                            pIStack_80 = new();
+                            pIStack_80.mDeviceNameList = pSVar7;
+                            pIStack_80.mControlString = pSVar8;
+                            this_04.Add(pSVar15, pIStack_80);
+                        }
+                        uVar4 = (uVar4) + (1);
+                    }
+                }
+                else
+                {
+                    bVar2 = this.GGEBEFCNENB.ContainsKey(pSVar7);
+                    this_02 = this.GGEBEFCNENB;
+                    bVar1 = (this_01.GetLength(0)) <= (uVar16);
+                    if (bVar2)
+                    {
+                        pSVar8 = this.SafeToString(this_01[uVar16, 2]);
+                        bVar1 = bool.Parse(pSVar8);
+                        this_02[pSVar7] = bVar1;
+                    }
+                    else
+                    {
+                        pSVar8 = this.SafeToString(this_01[uVar16, 2]);
+                        bVar1 = bool.Parse(pSVar8);
+                        this_02.Add(pSVar7, bVar1);
+                    }
+                }
+                uVar16 = (uVar16) + (1);
+            } while ((uVar16) != (uVar3));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DIMENSION_SHIFT(string NKHOBNCEKHD)
+    {
+        List<int> pLVar2;
+        bool bVar3;
+        int uVar4;
+        int key;
+        int iVar5;
+        string[,] this_00;
+        char[] pCVar7;
+        string[] pSVar8;
+        List<DimensionShiftTableDataStr> pLVar9;
+        int uVar10;
+        long lVar11;
+        string pSVar12;
+        long uVar13;
+        DimensionShiftTableDataStr auStack_168;
+        DimensionShiftTableDataStr iStack_110;
+        DimensionShiftTableDataStr GStack_b8;
+
+        var this_01 = this.EKCAGOHJHBP;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar12 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar12, null);
+        }
+        else
+        {
+            uVar4 = this_00.GetLength(0);
+            if ((0) < (uVar4))
+            {
+                uVar13 = 0;
+                do
+                {
+                    iStack_110 = new();
+                    lVar11 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar13, 0]);
+                    iStack_110.mID = key;
+                    lVar11 = this_00.GetLength(1);
+                    iStack_110.mType = int.Parse(this_00[uVar13, 1]);
+                    lVar11 = this_00.GetLength(1);
+                    iStack_110.mSlot = int.Parse(this_00[uVar13, 2]);
+                    lVar11 = this_00.GetLength(1);
+                    pSVar12 = this_00[uVar13, 3];
+                    pCVar7 = new char[1];
+                    pCVar7[0] = ';';
+                    pSVar8 = pSVar12.Split(pCVar7);
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        pLVar2 = iStack_110.mMaterialCharGroupID;
+                        if ((pSVar8.Length) <= (uVar10))
+                        {
+                            break;
+                        }
+                        iVar5 = int.Parse(pSVar8[uVar10]);
+                        pLVar2.Add(iVar5);
+                        uVar10 = (uVar10) + (1);
+                    }
+                    lVar11 = this_00.GetLength(1);
+                    pSVar12 = this_00[uVar13, 4];
+                    pCVar7 = new char[1];
+                    pCVar7[0] = ';';
+                    pSVar8 = pSVar12.Split(pCVar7);
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        pLVar2 = iStack_110.mBornGrade;
+                        if ((pSVar8.Length) <= (uVar10))
+                        {
+                            break;
+                        }
+                        iVar5 = int.Parse(pSVar8[uVar10]);
+                        pLVar2.Add(iVar5);
+                        uVar10 = (uVar10) + (1);
+                    }
+                    lVar11 = this_00.GetLength(1);
+                    pSVar12 = this_00[uVar13, 5];
+                    pCVar7 = new char[1];
+                    pCVar7[0] = ';';
+                    pSVar8 = pSVar12.Split(pCVar7);
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        pLVar2 = iStack_110.mRequiredGrade;
+                        if ((pSVar8.Length) <= (uVar10))
+                        {
+                            break;
+                        }
+                        iVar5 = int.Parse(pSVar8[uVar10]);
+                        pLVar2.Add(iVar5);
+                        uVar10 = (uVar10) + (1);
+                    }
+                    lVar11 = this_00.GetLength(1);
+                    iStack_110.mRequiredMinLevel = int.Parse(this_00[uVar13, 6]);
+                    lVar11 = this_00.GetLength(1);
+                    pSVar12 = this_00[uVar13, 7];
+                    pCVar7 = new char[1];
+                    pCVar7[0] = ';';
+                    pSVar8 = pSVar12.Split(pCVar7);
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        pLVar2 = iStack_110.mRequiredAwaken;
+                        if ((pSVar8.Length) <= (uVar10))
+                        {
+                            break;
+                        }
+                        iVar5 = int.Parse(pSVar8[uVar10]);
+                        pLVar2.Add(iVar5);
+                        uVar10 = (uVar10) + (1);
+                    }
+                    lVar11 = this_00.GetLength(1);
+                    pSVar12 = this_00[uVar13, 8];
+                    pCVar7 = new char[1];
+                    pCVar7[0] = ';';
+                    pSVar8 = pSVar12.Split(pCVar7);
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        pLVar2 = iStack_110.mRequiredTranscendence;
+                        if ((pSVar8.Length) <= (uVar10))
+                        {
+                            break;
+                        }
+                        iVar5 = int.Parse(pSVar8[uVar10]);
+                        pLVar2.Add(iVar5);
+                        uVar10 = (uVar10) + (1);
+                    }
+                    lVar11 = this_00.GetLength(1);
+                    pSVar12 = this_00[uVar13, 9];
+                    pCVar7 = new char[1];
+                    pCVar7[0] = ';';
+                    pSVar8 = pSVar12.Split(pCVar7);
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        pLVar2 = iStack_110.mRequiredLegend;
+                        if ((pSVar8.Length) <= (uVar10))
+                        {
+                            break;
+                        }
+                        iVar5 = int.Parse(pSVar8[uVar10]);
+                        pLVar2.Add(iVar5);
+                        uVar10 = (uVar10) + (1);
+                    }
+                    lVar11 = this_00.GetLength(1);
+                    iStack_110.mPriceType = int.Parse(this_00[uVar13, 10]);
+                    lVar11 = this_00.GetLength(1);
+                    iStack_110.mPrice = int.Parse(this_00[uVar13, 0xb]);
+                    lVar11 = this_00.GetLength(1);
+                    iStack_110.mRewardCharListID = int.Parse(this_00[uVar13, 0xc]);
+                    bVar3 = this.EKCAGOHJHBP.ContainsKey(key);
+                    if (bVar3)
+                    {
+                        pLVar9 = this.EKCAGOHJHBP[key];
+                        auStack_168 = iStack_110;
+                        GStack_b8 = auStack_168;
+                        pLVar9.Add(GStack_b8);
+                    }
+                    else
+                    {
+                        pLVar9 = new();
+                        auStack_168 = iStack_110;
+                        GStack_b8 = auStack_168;
+                        pLVar9.Add(GStack_b8);
+                        this.EKCAGOHJHBP.Add(key, pLVar9);
+                    }
+                    uVar13 = (uVar13) + (1);
+                } while ((uVar13) != (uVar4));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DISPLAY_PRODUCT(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        List<int> this_00;
+        string[,] this_02;
+        string message;
+        long lVar12;
+        List<int> pLVar13;
+        int iVar14;
+        List<ShopStr> this_06;
+        Dictionary<int, DisplayProductStr> pDVar15;
+        long uVar16;
+        DisplayProductStr GStack_80;
+
+        this.InnerOnDestroy_DISPLAY_PRODUCT();
+        this_00 = new();
+        this_02 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_02) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar2 = this_02.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar16 = 0;
+                do
+                {
+                    lVar12 = this_02.GetLength(1);
+                    iVar3 = int.Parse(this_02[uVar16, 0]);
+                    bVar1 = this_00.Contains(iVar3);
+                    if (!(bVar1))
+                    {
+                        lVar12 = this_02.GetLength(1);
+                        iVar4 = int.Parse(this_02[uVar16, 2]);
+                        bVar1 = this.IsBlockShopTable(iVar4);
+                        if (bVar1)
+                        {
+                            this_00.Add(iVar3);
+                        }
+                    }
+                    bVar1 = this.HMELGDPMFPG.ContainsKey(iVar3);
+                    if (bVar1)
+                    {
+                        GStack_80 = this.HMELGDPMFPG[iVar3];
+                        pLVar13 = GStack_80.mShopIdList;
+                        iVar8 = GStack_80.mNewIconId;
+                        iVar4 = GStack_80.mId;
+                        lVar12 = this_02.GetLength(1);
+                        iVar5 = int.Parse(this_02[uVar16, 1]);
+                        lVar12 = this_02.GetLength(1);
+                        iVar6 = int.Parse(this_02[uVar16, 2]);
+                        bVar1 = pLVar13.Contains(iVar6);
+                        if (!(bVar1))
+                        {
+                            pLVar13.Add(iVar6);
+                        }
+                        lVar12 = this_02.GetLength(1);
+                        iVar6 = int.Parse(this_02[uVar16, 3]);
+                        GStack_80.mId = iVar4;
+                        GStack_80.mBannerType = iVar5;
+                        GStack_80.mOrder = iVar6;
+                        GStack_80.mNewIconId = iVar8;
+                        GStack_80.mShopIdList = pLVar13;
+                        this.HMELGDPMFPG[iVar3] = GStack_80;
+                    }
+                    else
+                    {
+                        pLVar13 = new();
+                        lVar12 = this_02.GetLength(1);
+                        iVar4 = int.Parse(this_02[uVar16, 1]);
+                        lVar12 = this_02.GetLength(1);
+                        iVar8 = int.Parse(this_02[uVar16, 2]);
+                        pLVar13.Add(iVar8);
+                        lVar12 = this_02.GetLength(1);
+                        iVar8 = int.Parse(this_02[uVar16, 3]);
+                        lVar12 = this_02.GetLength(1);
+                        iVar5 = int.Parse(this_02[uVar16, 4]);
+                        lVar12 = this_02.GetLength(1);
+                        iVar6 = int.Parse(this_02[uVar16, 5]);
+                        lVar12 = this_02.GetLength(1);
+                        iVar7 = int.Parse(this_02[uVar16, 6]);
+                        GStack_80 = new();
+                        GStack_80.mId = iVar3;
+                        GStack_80.mBannerType = iVar4;
+                        GStack_80.mOrder = iVar8;
+                        GStack_80.mNewIconId = iVar7;
+                        GStack_80.mShopIdList = pLVar13;
+                        this.HMELGDPMFPG.Add(iVar3, GStack_80);
+                        GStack_80.mLobbyOrder = iVar6;
+                        GStack_80.mType = iVar5;
+                    }
+                    uVar16 = (uVar16) + (1);
+                } while ((uVar2) != (uVar16));
+            }
+            var i = 0;
+            iVar14 = 0;
+            while (true)
+            {
+                pLVar13 = this_00;
+                iVar8 = pLVar13.Count;
+                if ((iVar8) <= (iVar14))
+                {
+                    break;
+                }
+                iVar14 = 0;
+                while (true)
+                {
+                    pDVar15 = this.HMELGDPMFPG;
+                    pLVar13 = this_00;
+                    iVar8 = pLVar13[i];
+                    GStack_80 = pDVar15[iVar8];
+                    iVar8 = GStack_80.mShopIdList.Count;
+                    if ((iVar8) <= (iVar14))
+                    {
+                        break;
+                    }
+                    this_06 = this.BNOHKHBEBEI;
+                    this_06.RemoveAll((LGMPNDOONNL) =>
+                    {
+                        int iVar1;
+                        int iVar2;
+                        TableManager pTVar4;
+                        Dictionary<int, DisplayProductStr> this_04;
+                        List<int> this_01;
+                        DisplayProductStr GStack_60;
+
+                        iVar1 = LGMPNDOONNL.mId;
+                        pTVar4 = this;
+                        this_04 = pTVar4.HMELGDPMFPG;
+                        this_01 = this_00;
+                        iVar2 = this_01[i];
+                        GStack_60 = this_04[iVar2];
+                        iVar2 = GStack_60.mShopIdList[iVar14];
+                        return (iVar1) == (iVar2);
+                    });
+                    iVar14 = (iVar14) + (1);
+                }
+                pDVar15 = this.HMELGDPMFPG;
+                pLVar13 = this_00;
+                iVar8 = pLVar13[i];
+                GStack_80 = pDVar15[iVar8];
+                GStack_80.mShopIdList.Clear();
+                pDVar15 = this.HMELGDPMFPG;
+                pLVar13 = this_00;
+                iVar8 = pLVar13[i];
+                pDVar15.Remove(iVar8);
+                iVar14 = (i) + (1);
+                i = iVar14;
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_CHAPTER(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        ChapterGroup IVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        int iVar17;
+        int iVar18;
+        int iVar19;
+        int iVar20;
+        int iVar21;
+        ChapterIndex IVar22;
+        string[,] this_00;
+        int[] pIVar23;
+        int[] pIVar24;
+        string pSVar26;
+        string pSVar27;
+        string pSVar28;
+        long lVar29;
+        Dictionary<ChapterGroup, ChapterIndex> pDVar30;
+        long uVar31;
+        Dictionary<ChapterGroup, int> this_02;
+        ChapterGroup IVar32;
+        ChapterStr uStack_360;
+        ChapterStr auStack_248;
+        KeyValuePair<int, ChapterStr> auStack_1a0;
+        Dictionary<int, ChapterStr>.Enumerator auStack_108;
+
+        this.EEIMKBHNDOD.Clear();
+        this.FNNGOBCHMHC.Clear();
+        this.KHDAJIKLJGB.Clear();
+        var this_01 = this.BHDNNPJONON;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar26 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar26, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar31 = 0;
+                do
+                {
+                    pIVar23 = new int[4];
+                    pIVar24 = new int[4];
+                    lVar29 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar31, 0]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar31, 1]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar31, 2]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar31, 3]);
+                    lVar29 = this_00.GetLength(1);
+                    IVar6 = (ChapterGroup)int.Parse(this_00[uVar31, 4]);
+                    lVar29 = this_00.GetLength(1);
+                    pSVar26 = this.SafeToString(this_00[uVar31, 5]);
+                    lVar29 = this_00.GetLength(1);
+                    pSVar27 = this.SafeToString(this_00[uVar31, 6]);
+                    lVar29 = this_00.GetLength(1);
+                    pSVar28 = this.SafeToString(this_00[uVar31, 7]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar7 = int.Parse(this_00[uVar31, 8]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar8 = int.Parse(this_00[uVar31, 9]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar9 = int.Parse(this_00[uVar31, 10]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar31, 0xb]);
+                    pIVar23[1] = iVar10;
+                    lVar29 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar31, 0xc]);
+                    pIVar23[2] = iVar10;
+                    lVar29 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar31, 0xd]);
+                    pIVar23[3] = iVar10;
+                    lVar29 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar31, 0xe]);
+                    pIVar24[1] = iVar10;
+                    lVar29 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar31, 0xf]);
+                    pIVar24[2] = iVar10;
+                    lVar29 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar31, 0x10]);
+                    pIVar24[3] = iVar10;
+                    lVar29 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar31, 0x11]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar11 = int.Parse(this_00[uVar31, 0x12]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar12 = int.Parse(this_00[uVar31, 0x13]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar13 = int.Parse(this_00[uVar31, 0x14]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar14 = int.Parse(this_00[uVar31, 0x15]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar15 = int.Parse(this_00[uVar31, 0x16]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar16 = int.Parse(this_00[uVar31, 0x17]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar17 = int.Parse(this_00[uVar31, 0x18]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar18 = int.Parse(this_00[uVar31, 0x19]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar19 = int.Parse(this_00[uVar31, 0x1a]);
+                    lVar29 = this_00.GetLength(1);
+                    iVar20 = int.Parse(this_00[uVar31, 0x1b]);
+                    if (((iVar4) == (1)) && ((iVar5) == (1)))
+                    {
+                        bVar1 = this.BHDNNPJONON.ContainsKey(IVar6);
+                        this_02 = this.BHDNNPJONON;
+                        if (bVar1)
+                        {
+                            iVar21 = this_02[IVar6];
+                            this.BHDNNPJONON[IVar6] = (iVar21) + (1);
+                        }
+                        else
+                        {
+                            this_02.Add(IVar6, 1);
+                        }
+                    }
+                    auStack_248 = new();
+                    auStack_248.mTapNameStr = null;
+                    auStack_248.mChapter_NameStr = null;
+                    auStack_248.mLeaderSkillChapterTypeEnum = (ESKILL_CHATER_TYPE)iVar7;
+                    auStack_248.mID = key;
+                    auStack_248.mChapter_button = iVar3;
+                    auStack_248.mGrade = (ComplexType)iVar4;
+                    auStack_248.mType = (ChapterType)iVar5;
+                    auStack_248.mChapterGroup = IVar6;
+                    auStack_248.mTapNameTableIDStr = pSVar26;
+                    auStack_248.mMapResourceName = pSVar28;
+                    auStack_248.mChapter_nameTableIDStr = pSVar27;
+                    auStack_248.mStar_reward = iVar8;
+                    auStack_248.mMax_s_rank = iVar9;
+                    auStack_248.mPrev_chapter = iVar10;
+                    auStack_248.mNext_chapter = iVar11;
+                    auStack_248.mDungeonLimitId = iVar12;
+                    auStack_248.mContinuePrice = iVar13;
+                    auStack_248.mcontinueAddTurn = iVar14;
+                    auStack_248.mRegular_schedule = iVar16;
+                    auStack_248.mSeasonal_schedule = iVar17;
+                    auStack_248.mAdmission_char = iVar18;
+                    auStack_248.mStepGoalCounts = pIVar23;
+                    auStack_248.mStepRewardIDs = pIVar24;
+                    auStack_248.mSaveBattleOption = iVar15;
+                    auStack_248.mContinueLimitCount = iVar19;
+                    auStack_248.mBattle_repeat = iVar20;
+                    this.EEIMKBHNDOD.Add(key, auStack_248);
+                    uVar31 = (uVar31) + (1);
+                } while ((uVar2) != (uVar31));
+            }
+            var auStack_248_1 = this.EEIMKBHNDOD.GetEnumerator();
+            auStack_108 = auStack_248_1;
+            var uVar31_1 = auStack_108.MoveNext();
+            if (uVar31_1)
+            {
+                IVar32 = 0;
+                ChapterIndex IVar6_1 = 0;
+                do
+                {
+                    var auStack_248_2 = auStack_108.Current;
+                    auStack_1a0 = auStack_248_2;
+                    uStack_360 = auStack_1a0.Value;
+                    if ((uStack_360.mGrade) == ComplexType.NORMAL)
+                    {
+                        auStack_248_2 = auStack_108.Current;
+                        auStack_1a0 = auStack_248_2;
+                        uStack_360 = auStack_1a0.Value;
+                        if ((uStack_360.mType) == ChapterType.NormalBattle)
+                        {
+                            IVar6_1 = (IVar6_1) + (1);
+                            auStack_248_2 = auStack_108.Current;
+                            auStack_1a0 = auStack_248_2;
+                            uStack_360 = auStack_1a0.Value;
+                            if ((IVar32) != (uStack_360.mChapterGroup))
+                            {
+                                pDVar30 = this.FNNGOBCHMHC;
+                                auStack_248_2 = auStack_108.Current;
+                                auStack_1a0 = auStack_248_2;
+                                uStack_360 = auStack_1a0.Value;
+                                pDVar30.Add(uStack_360.mChapterGroup, IVar6_1);
+                                auStack_248_2 = auStack_108.Current;
+                                auStack_1a0 = auStack_248_2;
+                                uStack_360 = auStack_1a0.Value;
+                                IVar32 = uStack_360.mChapterGroup;
+                            }
+                            pDVar30 = this.KHDAJIKLJGB;
+                            auStack_248_2 = auStack_108.Current;
+                            auStack_1a0 = auStack_248_2;
+                            uStack_360 = auStack_1a0.Value;
+                            bVar1 = pDVar30.ContainsKey(uStack_360.mChapterGroup);
+                            pDVar30 = this.KHDAJIKLJGB;
+                            if (bVar1)
+                            {
+                                auStack_248_2 = auStack_108.Current;
+                                auStack_1a0 = auStack_248_2;
+                                uStack_360 = auStack_1a0.Value;
+                                IVar22 = pDVar30[uStack_360.mChapterGroup];
+                                if ((IVar22) < (IVar6_1))
+                                {
+                                    pDVar30 = this.KHDAJIKLJGB;
+                                    auStack_248_2 = auStack_108.Current;
+                                    auStack_1a0 = auStack_248_2;
+                                    uStack_360 = auStack_1a0.Value;
+                                    pDVar30[uStack_360.mChapterGroup] = IVar6_1;
+                                }
+                            }
+                            else
+                            {
+                                auStack_248_2 = auStack_108.Current;
+                                auStack_1a0 = auStack_248_2;
+                                uStack_360 = auStack_1a0.Value;
+                                pDVar30.Add(uStack_360.mChapterGroup, IVar6_1);
+                            }
+                        }
+                    }
+                    uVar31_1 = auStack_108.MoveNext();
+                } while (uVar31_1);
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_CLEAR_MISSION(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int key_00;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        List<InnerDungeonClearMissionTableStr> pLVar6;
+        string pSVar7;
+        Dictionary<int, List<InnerDungeonClearMissionTableStr>> this_01;
+        Dictionary<int, List<InnerDungeonClearMissionTableStr>> this_02;
+        long uVar11;
+        long lVar12;
+        GameDefine.DungeonClearMissionTableStr value;
+        InnerDungeonClearMissionTableStr auStack_80;
+        GameDefine.DungeonClearMissionTableStr auVar1;
+
+        var this_03 = this.GJMDKNLPMBD;
+        this_03.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar11 = 0;
+                do
+                {
+                    lVar12 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar11, 0]);
+                    bVar1 = this.GJMDKNLPMBD.ContainsKey(key);
+                    lVar12 = this_00.GetLength(1);
+                    key_00 = int.Parse(this_00[uVar11, 1]);
+                    if (bVar1)
+                    {
+                        value = this.GJMDKNLPMBD[key];
+                        this_02 = value.mClearMissionInfoByRoundDictionary;
+                        bVar1 = this_02.ContainsKey(key_00);
+                        if (bVar1)
+                        {
+                            pLVar6 = this_02[key_00];
+                            lVar12 = this_00.GetLength(1);
+                            iVar3 = int.Parse(this_00[uVar11, 3]);
+                            lVar12 = this_00.GetLength(1);
+                            pSVar7 = this.SafeToString(this_00[uVar11, 4]);
+                            auStack_80 = new();
+                            auStack_80.mClearMissionTypeEnum = (EDungeonClearMissionType)iVar3;
+                            auStack_80.mIsClear = false;
+                            auStack_80.mDescriptionStr = null;
+                            auStack_80.mDescriptionTableID = pSVar7;
+                            pLVar6.Add(auStack_80);
+                            this_02[key_00] = pLVar6;
+                        }
+                        else
+                        {
+                            pLVar6 = new();
+                            lVar12 = this_00.GetLength(1);
+                            iVar3 = int.Parse(this_00[uVar11, 2]);
+                            lVar12 = this_00.GetLength(1);
+                            iVar4 = int.Parse(this_00[uVar11, 3]);
+                            lVar12 = this_00.GetLength(1);
+                            pSVar7 = this.SafeToString(this_00[uVar11, 4]);
+                            auStack_80 = new();
+                            auStack_80.mClearMissionTypeEnum = (EDungeonClearMissionType)iVar4;
+                            auStack_80.mDefeatMissionTypeEnum = (EDungeonClearDefeatType)iVar3;
+                            auStack_80.mIsClear = false;
+                            auStack_80.mDescriptionStr = null;
+                            auStack_80.mDescriptionTableID = pSVar7;
+                            pLVar6.Add(auStack_80);
+                            this_02.Add(key_00, pLVar6);
+                        }
+                        this.GJMDKNLPMBD[key] = value;
+                    }
+                    else
+                    {
+                        this_01 = new();
+                        pLVar6 = new();
+                        lVar12 = this_00.GetLength(1);
+                        iVar3 = int.Parse(this_00[uVar11, 2]);
+                        lVar12 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar11, 3]);
+                        lVar12 = this_00.GetLength(1);
+                        pSVar7 = this.SafeToString(this_00[uVar11, 4]);
+                        auStack_80 = new();
+                        auStack_80.mClearMissionTypeEnum = (EDungeonClearMissionType)iVar4;
+                        auStack_80.mDefeatMissionTypeEnum = (EDungeonClearDefeatType)iVar3;
+                        auStack_80.mIsClear = false;
+                        auStack_80.mDescriptionStr = null;
+                        auStack_80.mDescriptionTableID = pSVar7;
+                        pLVar6.Add(auStack_80);
+                        this_01.Add(key_00, pLVar6);
+                        auVar1 = new();
+                        auVar1.mTableID = 0;
+                        auVar1.mClearMissionInfoByRoundDictionary = this_01;
+                        this.GJMDKNLPMBD.Add(key, auVar1);
+                    }
+                    uVar11 = (uVar11) + (1);
+                } while ((uVar2) != (uVar11));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_LIMIT(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        string[,] this_00;
+        List<InnerDungeonLimitTalbeStr> this_01;
+        string message;
+        long uVar9;
+        long lVar10;
+        GameDefine.DungeonLimitTalbeStr GVar11;
+        InnerDungeonLimitTalbeStr auStack_78;
+
+        var this_02 = this.MMCLCMOOMMC;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar9 = 0;
+                do
+                {
+                    lVar10 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar9, 0]);
+                    GVar11 = new();
+                    GVar11.id = key;
+                    bVar1 = this.MMCLCMOOMMC.ContainsKey(key);
+                    if (bVar1)
+                    {
+                        GVar11 = this.MMCLCMOOMMC[key];
+                        lVar10 = this_00.GetLength(1);
+                        iVar3 = int.Parse(this_00[uVar9, 1]);
+                        lVar10 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar9, 2]);
+                        lVar10 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar9, 3]);
+                        lVar10 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar9, 4]);
+                        lVar10 = this_00.GetLength(1);
+                        iVar7 = int.Parse(this_00[uVar9, 5]);
+                        auStack_78 = new();
+                        auStack_78.goodsType = (EGAME_GOODS_TYPE)iVar6;
+                        auStack_78.id = key;
+                        auStack_78.enterLimit = iVar3;
+                        auStack_78.purchaseLimit = iVar4;
+                        auStack_78.purchaseCount = iVar5;
+                        auStack_78.price = iVar7;
+                        GVar11.list.Add(auStack_78);
+                        this.MMCLCMOOMMC[key] = GVar11;
+                    }
+                    else
+                    {
+                        this_01 = new();
+                        lVar10 = this_00.GetLength(1);
+                        iVar3 = int.Parse(this_00[uVar9, 1]);
+                        lVar10 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar9, 2]);
+                        lVar10 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar9, 3]);
+                        lVar10 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar9, 4]);
+                        lVar10 = this_00.GetLength(1);
+                        iVar7 = int.Parse(this_00[uVar9, 5]);
+                        auStack_78 = new();
+                        auStack_78.goodsType = (EGAME_GOODS_TYPE)iVar6;
+                        auStack_78.id = key;
+                        auStack_78.enterLimit = iVar3;
+                        auStack_78.purchaseLimit = iVar4;
+                        auStack_78.purchaseCount = iVar5;
+                        auStack_78.price = iVar7;
+                        this_01.Add(auStack_78);
+                        GVar11.list = this_01;
+                        this.MMCLCMOOMMC.Add(key, GVar11);
+                    }
+                    uVar9 = (uVar9) + (1);
+                } while ((uVar2) != (uVar9));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_MAP(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        List<Vector2> this_01;
+        string pSVar7;
+        string pSVar8;
+        string this_02;
+        string pSVar9;
+        string pSVar10;
+        string pSVar11;
+        char[] pCVar12;
+        string[] pSVar13;
+        string[] pSVar14;
+        string pSVar15;
+        long uVar16;
+        long lVar17;
+        int uVar18;
+        Vector2 item;
+        Vector2 VStack_c0;
+        GameDefine.MapTableStr iStack_b8;
+
+        var this_03 = this.LDCOGEFIAMP;
+        this_03.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+        }
+        else
+        {
+            VStack_c0 = new(-1, -1);
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar16 = 0;
+                do
+                {
+                    this_01 = new();
+                    lVar17 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar16, 0]);
+                    lVar17 = this_00.GetLength(1);
+                    pSVar7 = this.SafeToString(this_00[uVar16, 1]);
+                    lVar17 = this_00.GetLength(1);
+                    pSVar8 = this.SafeToString(this_00[uVar16, 2]);
+                    lVar17 = this_00.GetLength(1);
+                    this_02 = this.SafeToString(this_00[uVar16, 3]);
+                    iVar3 = this_02.Length;
+                    if ((iVar3) < (2))
+                    {
+                        this_02 = null;
+                    }
+                    lVar17 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar16, 4]);
+                    iVar3 = pSVar9.Length;
+                    pSVar10 = null;
+                    pSVar15 = null;
+                    if ((1) < (iVar3))
+                    {
+                        iVar3 = pSVar9.Length;
+                        pSVar10 = pSVar9.Substring((iVar3) + (-(3)));
+                        pSVar15 = pSVar9;
+                    }
+                    lVar17 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar16, 5]);
+                    iVar3 = pSVar9.Length;
+                    if ((iVar3) < (2))
+                    {
+                        pSVar9 = null;
+                    }
+                    lVar17 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar16, 6]);
+                    lVar17 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar16, 7]);
+                    lVar17 = this_00.GetLength(1);
+                    pSVar11 = this.SafeToString(this_00[uVar16, 8]);
+                    bVar1 = string.IsNullOrEmpty(pSVar11);
+                    if (!(bVar1))
+                    {
+                        pCVar12 = new char[1];
+                        pCVar12[0] = ';';
+                        pSVar13 = pSVar11.Split(pCVar12, StringSplitOptions.RemoveEmptyEntries);
+                        uVar18 = 0;
+                        while (true)
+                        {
+                            if ((pSVar13.Length) <= (uVar18))
+                            {
+                                break;
+                            }
+                            pSVar11 = pSVar13[uVar18];
+                            pCVar12 = new char[1];
+                            pCVar12[0] = '/';
+                            pSVar14 = pSVar11.Split(pCVar12, StringSplitOptions.RemoveEmptyEntries);
+                            iVar5 = int.Parse(pSVar14[0]);
+                            VStack_c0.x = iVar5;
+                            iVar5 = int.Parse(pSVar14[1]);
+                            VStack_c0.y = iVar5;
+                            if (((0.0) <= (VStack_c0.x)) && ((-(1)) < (iVar5)))
+                            {
+                                item.y = iVar5;
+                                item.x = VStack_c0.x;
+                                this_01.Add(item);
+                            }
+                            uVar18 = (uVar18) + (1);
+                        }
+                    }
+                    iStack_b8 = new();
+                    iStack_b8.mTableID = key;
+                    iStack_b8.mSceneNameStr = pSVar7;
+                    iStack_b8.mMapPrefabNameStr = pSVar8;
+                    iStack_b8.mScreenDecoEffectNameStr = this_02;
+                    iStack_b8.mFootStepEffectNameStr = pSVar15;
+                    iStack_b8.mAdditionalEffectCamera = pSVar9;
+                    iStack_b8.mWidth = iVar3;
+                    iStack_b8.mHeight = iVar4;
+                    iStack_b8.mBlockTileList = this_01;
+                    iStack_b8.mSoundSuffix = pSVar10;
+                    this.LDCOGEFIAMP.Add(key, iStack_b8);
+                    uVar16 = (uVar16) + (1);
+                } while ((uVar16) != (uVar2));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_PLACEMENT(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        bool bVar3;
+        int uVar4;
+        int iVar14;
+        int item;
+        int iVar15;
+        int key;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        string[,] this_00;
+        List<int> pLVar17;
+        List<int> pLVar18;
+        List<EquipmentObj> pLVar19;
+        List<int> pLVar20;
+        List<CharacterPlacementTableStr> this_01;
+        int uVar21;
+        long lVar22;
+        int iVar23;
+        int uVar24;
+        string pSVar25;
+        long lVar26;
+        long uVar27;
+        GameDefine.PlacementTableStr GVar28;
+        ObscuredInt OVar29;
+        ObscuredInt OVar30;
+        ObscuredInt OVar31;
+        ObscuredInt OVar32;
+        ObscuredInt OVar33;
+        ObscuredInt OVar34;
+        ObscuredInt OVar35;
+        ObscuredInt OVar36;
+        ObscuredInt OVar37;
+        int uStack_4e8;
+        List<CharacterPlacementTableStr> pLStack_438;
+        CharacterPlacementTableStr auStack_1e8;
+
+        var this_02 = this.MMJLINNLMFC;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar25 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar25, null);
+        }
+        else
+        {
+            uVar4 = this_00.GetLength(0);
+            if ((0) < (uVar4))
+            {
+                uVar27 = 0;
+                do
+                {
+                    lVar22 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar27, 0]);
+                    bVar3 = this.MMJLINNLMFC.ContainsKey(key);
+                    if (bVar3)
+                    {
+                        GVar28 = this.MMJLINNLMFC[key];
+                        pLVar17 = new();
+                        pLVar18 = new();
+                        pLVar19 = new();
+                        pLVar20 = new();
+                        lVar22 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar27, 1]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar27, 2]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar7 = int.Parse(this_00[uVar27, 3]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar8 = int.Parse(this_00[uVar27, 4]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar9 = int.Parse(this_00[uVar27, 5]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar10 = int.Parse(this_00[uVar27, 6]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar27, 7]);
+                        lVar22 = this_00.GetLength(1);
+                        pSVar25 = this_00[uVar27, 8];
+                        bVar3 = pSVar25 == "UP";
+                        if (bVar3)
+                        {
+                            iVar15 = 0;
+                        }
+                        else
+                        {
+                            bVar3 = pSVar25 == "DOWN";
+                            if (bVar3)
+                            {
+                                iVar15 = 180;
+                            }
+                            else
+                            {
+                                bVar3 = pSVar25 == "LEFT";
+                                if (bVar3)
+                                {
+                                    iVar15 = 270;
+                                }
+                                else
+                                {
+                                    bVar3 = pSVar25 == "RIGHT";
+                                    iVar15 = 90;
+                                    if (!(bVar3))
+                                    {
+                                        iVar15 = 0;
+                                    }
+                                }
+                            }
+                        }
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, 9]);
+                        iVar23 = 0;
+                        uVar24 = 10;
+                        do
+                        {
+                            if ((iVar23) < (5))
+                            {
+                                lVar22 = this_00.GetLength(1);
+                                iVar13 = int.Parse(this_00[uVar27, uVar24]);
+                                uVar24 = (uVar24) + (1);
+                            }
+                            else
+                            {
+                                iVar13 = 1;
+                            }
+                            pLVar17.Add(iVar13);
+                            iVar23 = (iVar23) + (1);
+                        } while ((iVar23) != (7));
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24]);
+                        OVar29 = (iVar13);
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 1]);
+                        OVar30 = (iVar13);
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 2]);
+                        OVar31 = (iVar13);
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 3]);
+                        OVar32 = (iVar13);
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 4]);
+                        OVar33 = (iVar13);
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 5]);
+                        OVar34 = (iVar13);
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 6]);
+                        OVar35 = (iVar13);
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 7]);
+                        OVar36 = (iVar13);
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 8]);
+                        if ((0) < (iVar13))
+                        {
+                            pLVar20.Add(iVar13);
+                        }
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 9]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar14 = int.Parse(this_00[uVar27, uVar24 + 10]);
+                        iVar23 = 0;
+                        do
+                        {
+                            pLStack_438 = GVar28.mCharacterPlacementList;
+                            uVar1 = (uVar24) + ((11) + (iVar23));
+                            lVar22 = this_00.GetLength(1);
+                            item = int.Parse(this_00[uVar27, uVar1]);
+                            pLVar18.Add(item);
+                            iVar23 = (iVar23) + (1);
+                        } while ((iVar23) != (5));
+                        auStack_1e8 = new();
+                        auStack_1e8.mPartyTypeEnum = (EPARTY_TYPE)iVar11;
+                        auStack_1e8.mNexusBuffDictionary = null;
+                        auStack_1e8.mTableID = key;
+                        auStack_1e8.mSlotNumber = iVar5;
+                        auStack_1e8.mCharacterTableID = iVar6;
+                        auStack_1e8.mStartPositionX = iVar7;
+                        auStack_1e8.mStartPositionY = iVar8;
+                        auStack_1e8.mStartRotationEnum = (EDIRECTION)iVar15;
+                        auStack_1e8.mLevel = iVar9;
+                        auStack_1e8.mIsActiveLeaderSkill = (iVar10) != (0);
+                        auStack_1e8.mLeaderSkillLevel = iVar12;
+                        auStack_1e8.mNormalSkillLevelList = pLVar17;
+                        auStack_1e8.mUltimate_Transcendence_Level = iVar14;
+                        auStack_1e8.mChainSkillLevelList = pLVar18;
+                        auStack_1e8.mEquipmentList = pLVar19;
+                        auStack_1e8.mCollectionEffectApplyStatTypeEnum = 0;
+                        auStack_1e8.mCollectionEffectApplyCount = 0;
+                        auStack_1e8.mEquipmentCostume = new();
+                        auStack_1e8.mAddEquipmentSkillTableIDList = pLVar20;
+                        auStack_1e8.mMultiHPCount = iVar13;
+                        auStack_1e8.mAddEquipmentStat_SpellResistanceRate = OVar36;
+                        auStack_1e8.mAddEquipmentStat_SpellHitRate = OVar35;
+                        auStack_1e8.mAddEquipmentStat_CriticalDamageRate = OVar34;
+                        auStack_1e8.mAddEquipmentStat_CriticalRate = OVar33;
+                        auStack_1e8.mAddEquipmentStat_CoopAttack = OVar32;
+                        auStack_1e8.mAddEquipmentStat_HP = OVar31;
+                        auStack_1e8.mAddEquipmentStat_Defense = OVar30;
+                        auStack_1e8.mAddEquipmentStat_Attack = OVar29;
+                        pLStack_438.Add(auStack_1e8);
+                        this.MMJLINNLMFC[key] = GVar28;
+                    }
+                    else
+                    {
+                        this_01 = new();
+                        pLVar17 = new();
+                        pLVar18 = new();
+                        pLVar19 = new();
+                        pLVar20 = new();
+                        lVar22 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar27, 1]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar27, 2]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar7 = int.Parse(this_00[uVar27, 3]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar8 = int.Parse(this_00[uVar27, 4]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar9 = int.Parse(this_00[uVar27, 5]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar10 = int.Parse(this_00[uVar27, 6]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar27, 7]);
+                        lVar22 = this_00.GetLength(1);
+                        pSVar25 = this_00[uVar27, 8];
+                        bVar3 = pSVar25 == "UP";
+                        if (bVar3)
+                        {
+                            uVar21 = 0;
+                        }
+                        else
+                        {
+                            bVar3 = pSVar25 == "DOWN";
+                            if (bVar3)
+                            {
+                                uVar21 = 180;
+                            }
+                            else
+                            {
+                                bVar3 = pSVar25 == "LEFT";
+                                if (bVar3)
+                                {
+                                    uVar21 = 270;
+                                }
+                                else
+                                {
+                                    bVar3 = pSVar25 == "RIGHT";
+                                    uVar21 = 90;
+                                    if (!(bVar3))
+                                    {
+                                        uVar21 = 0;
+                                    }
+                                }
+                            }
+                        }
+                        uStack_4e8 = uVar21;
+                        lVar22 = this_00.GetLength(1);
+                        iVar15 = int.Parse(this_00[uVar27, 9]);
+                        iVar23 = 0;
+                        uVar24 = 10;
+                        do
+                        {
+                            if ((iVar23) < (5))
+                            {
+                                lVar22 = this_00.GetLength(1);
+                                lVar26 = uVar24;
+                                iVar12 = int.Parse(this_00[uVar27, uVar24]);
+                                uVar24 = (uVar24) + (1);
+                            }
+                            else
+                            {
+                                iVar12 = 1;
+                            }
+                            pLVar17.Add(iVar12);
+                            iVar23 = (iVar23) + (1);
+                        } while ((iVar23) != (7));
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24]);
+                        OVar29 = (iVar12);
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24 + 1]);
+                        OVar30 = (iVar12);
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24 + 2]);
+                        OVar31 = (iVar12);
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24 + 3]);
+                        OVar32 = (iVar12);
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24 + 4]);
+                        OVar33 = (iVar12);
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24 + 5]);
+                        OVar34 = (iVar12);
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24 + 6]);
+                        OVar35 = (iVar12);
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24 + 7]);
+                        OVar37 = (iVar12);
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24 + 8]);
+                        if ((0) < (iVar12))
+                        {
+                            pLVar20.Add(iVar12);
+                        }
+                        lVar22 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar27, uVar24 + 9]);
+                        lVar22 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar27, uVar24 + 10]);
+                        iVar23 = 0;
+                        do
+                        {
+                            uVar1 = (uVar24) + ((0xb) + (iVar23));
+                            lVar22 = this_00.GetLength(1);
+                            iVar14 = int.Parse(this_00[uVar27, uVar1]);
+                            pLVar18.Add(iVar14);
+                            iVar23 = (iVar23) + (1);
+                        } while ((iVar23) != (5));
+                        GVar28 = new();
+                        GVar28.mTableID = key;
+                        auStack_1e8 = new();
+                        auStack_1e8.mPartyTypeEnum = (EPARTY_TYPE)iVar11;
+                        auStack_1e8.mStartRotationEnum = (EDIRECTION)uStack_4e8;
+                        auStack_1e8.mNexusBuffDictionary = null;
+                        auStack_1e8.mTableID = key;
+                        auStack_1e8.mSlotNumber = iVar5;
+                        auStack_1e8.mCharacterTableID = iVar6;
+                        auStack_1e8.mStartPositionX = iVar7;
+                        auStack_1e8.mStartPositionY = iVar8;
+                        auStack_1e8.mLevel = iVar9;
+                        auStack_1e8.mIsActiveLeaderSkill = (iVar10) != (0);
+                        auStack_1e8.mLeaderSkillLevel = iVar15;
+                        auStack_1e8.mNormalSkillLevelList = pLVar17;
+                        auStack_1e8.mUltimate_Transcendence_Level = iVar13;
+                        auStack_1e8.mChainSkillLevelList = pLVar18;
+                        auStack_1e8.mEquipmentList = pLVar19;
+                        auStack_1e8.mCollectionEffectApplyStatTypeEnum = 0;
+                        auStack_1e8.mCollectionEffectApplyCount = 0;
+                        auStack_1e8.mEquipmentCostume = new();
+                        auStack_1e8.mAddEquipmentSkillTableIDList = pLVar20;
+                        auStack_1e8.mMultiHPCount = iVar12;
+                        auStack_1e8.mAddEquipmentStat_SpellResistanceRate = OVar37;
+                        auStack_1e8.mAddEquipmentStat_SpellHitRate = OVar35;
+                        auStack_1e8.mAddEquipmentStat_CriticalDamageRate = OVar34;
+                        auStack_1e8.mAddEquipmentStat_CriticalRate = OVar33;
+                        auStack_1e8.mAddEquipmentStat_CoopAttack = OVar32;
+                        auStack_1e8.mAddEquipmentStat_HP = OVar31;
+                        auStack_1e8.mAddEquipmentStat_Defense = OVar30;
+                        auStack_1e8.mAddEquipmentStat_Attack = OVar29;
+                        this_01.Add(auStack_1e8);
+                        GVar28.mCharacterPlacementList = this_01;
+                        this.MMJLINNLMFC.Add(key, GVar28);
+                    }
+                    uVar27 = (uVar27) + (1);
+                } while ((uVar27) != (uVar4));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_RANK_MISSION(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        string[,] this_00;
+        string pSVar8;
+        string pSVar9;
+        List<InnerDungeonRankMissionTableStr> this_01;
+        long lVar11;
+        long uVar12;
+        GameDefine.DungeonRankMissionTableStr GVar13;
+        InnerDungeonRankMissionTableStr auStack_a0;
+
+        var this_02 = this.COPPFKAIABA;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar8 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar8, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar12 = 0;
+                do
+                {
+                    lVar11 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar12, 0]);
+                    GVar13 = new();
+                    GVar13.mTableID = key;
+                    bVar1 = this.COPPFKAIABA.ContainsKey(key);
+                    if (bVar1)
+                    {
+                        GVar13 = this.COPPFKAIABA[key];
+                        lVar11 = this_00.GetLength(1);
+                        iVar3 = int.Parse(this_00[uVar12, 1]);
+                        lVar11 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar12, 2]);
+                        lVar11 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar12, 3]);
+                        lVar11 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar12, 4]);
+                        lVar11 = this_00.GetLength(1);
+                        pSVar8 = this.SafeToString(this_00[uVar12, 5]);
+                        lVar11 = this_00.GetLength(1);
+                        pSVar9 = this.SafeToString(this_00[uVar12, 6]);
+                        auStack_a0 = new();
+                        auStack_a0.mRankMissionTypeEnum = (EDungeonRankMissionType)iVar3;
+                        auStack_a0.mDescricptionStr = null;
+                        auStack_a0.mCurrentTurnLimitCount = 0;
+                        auStack_a0.mResultTypeEnum = 0;
+                        auStack_a0.mCurrentValue_1 = 0;
+                        auStack_a0.mCurrentValue_2 = 0;
+                        auStack_a0.mReadyDescricptionStr = null;
+                        auStack_a0.mTurnLimitCount = iVar4;
+                        auStack_a0.mValue_1 = iVar5;
+                        auStack_a0.mValue_2 = iVar6;
+                        auStack_a0.mDescriptionTableID = pSVar8;
+                        auStack_a0.mReadyDescriptionTableID = pSVar9;
+                        GVar13.mRankMissionInfoList.Add(auStack_a0);
+                        this.COPPFKAIABA[key] = GVar13;
+                    }
+                    else
+                    {
+                        this_01 = new();
+                        lVar11 = this_00.GetLength(1);
+                        iVar3 = int.Parse(this_00[uVar12, 1]);
+                        lVar11 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar12, 2]);
+                        lVar11 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar12, 3]);
+                        lVar11 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar12, 4]);
+                        lVar11 = this_00.GetLength(1);
+                        pSVar8 = this.SafeToString(this_00[uVar12, 5]);
+                        lVar11 = this_00.GetLength(1);
+                        pSVar9 = this.SafeToString(this_00[uVar12, 6]);
+                        auStack_a0 = new();
+                        auStack_a0.mRankMissionTypeEnum = (EDungeonRankMissionType)iVar3;
+                        auStack_a0.mDescricptionStr = null;
+                        auStack_a0.mCurrentValue_1 = 0;
+                        auStack_a0.mCurrentValue_2 = 0;
+                        auStack_a0.mReadyDescricptionStr = null;
+                        auStack_a0.mCurrentTurnLimitCount = 0;
+                        auStack_a0.mResultTypeEnum = 0;
+                        auStack_a0.mTurnLimitCount = iVar4;
+                        auStack_a0.mValue_1 = iVar5;
+                        auStack_a0.mValue_2 = iVar6;
+                        auStack_a0.mDescriptionTableID = pSVar8;
+                        auStack_a0.mReadyDescriptionTableID = pSVar9;
+                        this_01.Add(auStack_a0);
+                        GVar13.mRankMissionInfoList = this_01;
+                        this.COPPFKAIABA.Add(key, GVar13);
+                    }
+                    uVar12 = (uVar12) + (1);
+                } while ((uVar2) != (uVar12));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_ROUND(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        string[,] this_00;
+        string message;
+        long lVar12;
+        long uVar13;
+        GameDefine.RoundTableStr auStack_88;
+
+        var this_01 = this.COIPCJNHPKE;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar1 = this_00.GetLength(0);
+            if ((0) < (uVar1))
+            {
+                uVar13 = 0;
+                do
+                {
+                    lVar12 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar13, 0]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar13, 1]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar13, 2]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar13, 3]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar13, 4]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar6 = int.Parse(this_00[uVar13, 5]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar7 = int.Parse(this_00[uVar13, 6]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar8 = int.Parse(this_00[uVar13, 7]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar9 = int.Parse(this_00[uVar13, 8]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar13, 9]);
+                    auStack_88 = new();
+                    auStack_88.mStartTurnTypeEnum = (ESTAGE_START_TURN_TYPE)iVar4;
+                    auStack_88.mTableID = key;
+                    auStack_88.mMapTableID = iVar2;
+                    auStack_88.mPlacementTableID = iVar3;
+                    auStack_88.mOneTurnAP_User = iVar5;
+                    auStack_88.mOneTurnAP_Enemy = iVar6;
+                    auStack_88.mAITableID_EnemyParty = iVar8;
+                    auStack_88.mEndEffect = (iVar9) != (0);
+                    auStack_88.mUserCustomizingAITableID = iVar7;
+                    auStack_88.mIsAppearDirection = (iVar10) != (0);
+                    this.COIPCJNHPKE.Add(key, auStack_88);
+                    uVar13 = (uVar13) + (1);
+                } while ((uVar1) != (uVar13));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_STAGE(string NKHOBNCEKHD)
+    {
+        short iVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        int iVar17;
+        int iVar18;
+        int iVar19;
+        int item;
+        int iVar20;
+        int iVar21;
+        int iVar22;
+        int iVar23;
+        int iVar24;
+        int iVar25;
+        int iVar26;
+        int iVar27;
+        int iVar28;
+        int iVar29;
+        int iVar30;
+        int iVar31;
+        int iVar32;
+        int iVar33;
+        int iVar34;
+        int iVar35;
+        int iVar36;
+        int iVar37;
+        int iVar38;
+        int iVar39;
+        int iVar40;
+        int iVar41;
+        int iVar42;
+        int iVar43;
+        int iVar44;
+        Dictionary<int, List<StageStr>> this_00;
+        Dictionary<int, List<StageStr>> this_01;
+        string[,] this_02;
+        List<int> this_03;
+        string pSVar46;
+        char[] separator;
+        string[] pSVar47;
+        string pSVar48;
+        string pSVar49;
+        string pSVar50;
+        StageStr value;
+        long lVar51;
+        string pSVar52;
+        int iVar53;
+        long uVar54;
+        StageStr auStack_158;
+
+        this.CBMFHOBBPGI.Clear();
+        if ((this.JBDIBIBPAAF) != (null))
+        {
+            this.JBDIBIBPAAF.Clear();
+        }
+        this_00 = new();
+        this_01 = this_00;
+        this.JBDIBIBPAAF = this_00;
+        this_02 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_02) == (null))
+        {
+            pSVar46 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar46, null);
+        }
+        else
+        {
+            uVar2 = this_02.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar54 = 0;
+                do
+                {
+                    this_03 = new();
+                    lVar51 = this_02.GetLength(1);
+                    key = int.Parse(this_02[uVar54, 0]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar3 = int.Parse(this_02[uVar54, 1]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar4 = int.Parse(this_02[uVar54, 2]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar5 = int.Parse(this_02[uVar54, 3]);
+                    lVar51 = this_02.GetLength(1);
+                    pSVar46 = this.SafeToString(this_02[uVar54, 4]);
+                    lVar51 = this_02.GetLength(1);
+                    pSVar52 = this_02[uVar54, 5];
+                    separator = new char[1];
+                    separator[0] = ';';
+                    pSVar47 = pSVar52.Split(separator);
+                    lVar51 = this_02.GetLength(1);
+                    iVar6 = int.Parse(this_02[uVar54, 6]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar7 = int.Parse(this_02[uVar54, 7]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar8 = int.Parse(this_02[uVar54, 8]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar9 = int.Parse(this_02[uVar54, 9]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar10 = int.Parse(this_02[uVar54, 10]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar11 = int.Parse(this_02[uVar54, 0xb]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar12 = int.Parse(this_02[uVar54, 0xc]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar13 = int.Parse(this_02[uVar54, 0xd]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar14 = int.Parse(this_02[uVar54, 0x10]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar15 = int.Parse(this_02[uVar54, 0x11]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar1 = short.Parse(this_02[uVar54, 0x12]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar16 = int.Parse(this_02[uVar54, 0x13]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar17 = int.Parse(this_02[uVar54, 0x14]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar18 = int.Parse(this_02[uVar54, 0x15]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar19 = int.Parse(this_02[uVar54, 0x16]);
+                    iVar53 = 0;
+                    while (true)
+                    {
+                        lVar51 = this_02.GetLength(1);
+                        item = int.Parse(this_02[uVar54, iVar53 + 0x17]);
+                        if ((4) < (iVar53))
+                        {
+                            break;
+                        }
+                        if ((0) < (item))
+                        {
+                            this_03.Add(item);
+                        }
+                        iVar53 = (iVar53) + (1);
+                    }
+                    lVar51 = this_02.GetLength(1);
+                    iVar20 = int.Parse(this_02[uVar54, iVar53 + 0x18]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar21 = int.Parse(this_02[uVar54, iVar53 + 0x19]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar22 = int.Parse(this_02[uVar54, iVar53 + 0x1a]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar23 = int.Parse(this_02[uVar54, iVar53 + 0x1b]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar24 = int.Parse(this_02[uVar54, iVar53 + 0x1c]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar25 = int.Parse(this_02[uVar54, iVar53 + 0x1d]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar26 = int.Parse(this_02[uVar54, iVar53 + 0x1e]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar27 = int.Parse(this_02[uVar54, iVar53 + 0x1f]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar28 = int.Parse(this_02[uVar54, iVar53 + 0x20]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar29 = int.Parse(this_02[uVar54, iVar53 + 0x21]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar30 = int.Parse(this_02[uVar54, iVar53 + 0x22]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar31 = int.Parse(this_02[uVar54, iVar53 + 0x23]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar32 = int.Parse(this_02[uVar54, iVar53 + 0x24]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar33 = int.Parse(this_02[uVar54, iVar53 + 0x25]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar34 = int.Parse(this_02[uVar54, iVar53 + 0x26]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar35 = int.Parse(this_02[uVar54, iVar53 + 0x27]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar36 = int.Parse(this_02[uVar54, iVar53 + 0x28]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar37 = int.Parse(this_02[uVar54, iVar53 + 0x29]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar38 = int.Parse(this_02[uVar54, iVar53 + 0x2a]);
+                    lVar51 = this_02.GetLength(1);
+                    pSVar52 = this.SafeToString(this_02[uVar54, iVar53 + 0x2c]);
+                    lVar51 = this_02.GetLength(1);
+                    pSVar48 = this.SafeToString(this_02[uVar54, iVar53 + 0x2d]);
+                    lVar51 = this_02.GetLength(1);
+                    pSVar49 = this.SafeToString(this_02[uVar54, iVar53 + 0x2e]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar39 = int.Parse(this_02[uVar54, iVar53 + 0x2f]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar40 = int.Parse(this_02[uVar54, iVar53 + 0x30]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar41 = int.Parse(this_02[uVar54, iVar53 + 0x31]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar42 = int.Parse(this_02[uVar54, iVar53 + 0x32]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar43 = int.Parse(this_02[uVar54, iVar53 + 0x33]);
+                    lVar51 = this_02.GetLength(1);
+                    iVar44 = int.Parse(this_02[uVar54, iVar53 + 0x34]);
+                    lVar51 = this_02.GetLength(1);
+                    pSVar50 = this.SafeToString(this_02[uVar54, iVar53 + 0x35]);
+                    auStack_158 = new();
+                    auStack_158.mTicket_type = (EGAME_GOODS_TYPE)iVar16;
+                    value = auStack_158;
+                    auStack_158.mStage_NameStr = null;
+                    auStack_158.mStage_type = (ESTAGE_TYPE)iVar6;
+                    auStack_158.mBattle_mode = (ESTAGE_BATTLE_TYPE)iVar11;
+                    auStack_158.mID = key;
+                    auStack_158.mChapter_id = iVar3;
+                    auStack_158.mSeason = iVar4;
+                    auStack_158.mStage_button = iVar5;
+                    auStack_158.mStage_nameTableIDStr = pSVar46;
+                    auStack_158.mStage_number = pSVar47;
+                    auStack_158.mOpen_condition = iVar7;
+                    auStack_158.mOpen_condition_level = iVar8;
+                    auStack_158.mPrev_stage = iVar9;
+                    auStack_158.mNext_stage = iVar10;
+                    auStack_158.mUser_character = iVar13;
+                    auStack_158.mTicket_value = iVar17;
+                    auStack_158.mSave_slot = iVar18;
+                    auStack_158.mRoundTableIDList = this_03;
+                    auStack_158.mClearMissionTableID = iVar20;
+                    auStack_158.mRankMissionTableID = iVar21;
+                    auStack_158.mWaveID = item;
+                    auStack_158.mTotal_enemy = iVar22;
+                    auStack_158.mLose_gold = iVar29;
+                    auStack_158.mWin_gold = iVar30;
+                    auStack_158.mWin_elyon = iVar31;
+                    auStack_158.mLose_character_exp = iVar25;
+                    auStack_158.mWin_character_exp = iVar26;
+                    auStack_158.mRose_user_exp = iVar27;
+                    auStack_158.mWin_user_exp = iVar28;
+                    auStack_158.mWin_ticket = iVar32;
+                    auStack_158.mAdditional_reward_1 = iVar33;
+                    auStack_158.mAdditional_reward_2 = iVar34;
+                    auStack_158.mAdditional_reward_3 = iVar35;
+                    auStack_158.mStage_s_rank_reward = iVar36;
+                    auStack_158.mDifficulty = iVar37;
+                    auStack_158.mWaveReward = iVar38;
+                    auStack_158.mUserPlacementTableID = iVar19;
+                    auStack_158.mLimitTurnCount = iVar14;
+                    auStack_158.mUserSpendTurn_Min = iVar23;
+                    auStack_158.mMinSpendTime = iVar24;
+                    auStack_158.mStageSkillTableID = iVar15;
+                    auStack_158.mSoundBattleReady = pSVar52;
+                    auStack_158.mSoundBattle = pSVar48;
+                    auStack_158.mSoundAmbient = pSVar49;
+                    auStack_158.mCompulsoryAttackRange = iVar39;
+                    auStack_158.mRangeCharacterRestriction = iVar40;
+                    auStack_158.mIsBossStage = (iVar12) != (0);
+                    auStack_158.mBanAttackRangeId = iVar1;
+                    auStack_158.mRageModeDefaultType = (EDEFAULT_RAGE_MODE_TYPE)iVar41;
+                    auStack_158.mEventItem = iVar42;
+                    auStack_158.mIsMoveLock = (iVar43) != (0);
+                    auStack_158.mExpeditionTime = iVar44;
+                    auStack_158.mProperty_Summary = pSVar50;
+                    this.CBMFHOBBPGI[key] = value;
+                    uVar54 = (uVar54) + (1);
+                } while ((uVar54) != (uVar2));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_USER_PLACEMENT(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        string pSVar6;
+        Dictionary<UPVector2, EDIRECTION> pDVar7;
+        EDIRECTION IVar9;
+        long lVar10;
+        long uVar11;
+        GameDefine.StageUserPlacementTableStr GVar12;
+        GameDefine.UPVector2 key_00;
+        GameDefine.UPVector2 key_01;
+        GameDefine.UPVector2 key_02;
+
+        var this_01 = this.BFMBPMNEKGL;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar6 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar6, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar11 = 0;
+            do
+            {
+                lVar10 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar11, 0]);
+                GVar12 = new();
+                GVar12.mID = key;
+                bVar1 = this.BFMBPMNEKGL.ContainsKey(key);
+                if (bVar1)
+                {
+                    GVar12 = this.BFMBPMNEKGL[key];
+                    pDVar7 = GVar12.mLocationInfoDictionary;
+                    lVar10 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar11, 1]);
+                    lVar10 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar11, 2]);
+                    lVar10 = this_00.GetLength(1);
+                    pSVar6 = this.SafeToString(this_00[uVar11, 3]);
+                    bVar1 = pSVar6 == "UP";
+                    if (bVar1)
+                    {
+                        IVar9 = EDIRECTION.DIRECTION_UP;
+                    }
+                    else
+                    {
+                        bVar1 = pSVar6 == "DOWN";
+                        if (bVar1)
+                        {
+                            IVar9 = EDIRECTION.DIRECTION_DOWN;
+                        }
+                        else
+                        {
+                            bVar1 = pSVar6 == "LEFT";
+                            if (bVar1)
+                            {
+                                IVar9 = EDIRECTION.DIRECTION_LEFT;
+                            }
+                            else
+                            {
+                                bVar1 = pSVar6 == "RIGHT";
+                                IVar9 = EDIRECTION.DIRECTION_RIGHT;
+                                if (!(bVar1))
+                                {
+                                    IVar9 = EDIRECTION.DIRECTION_UP;
+                                }
+                            }
+                        }
+                    }
+                    key_00 = new(iVar3, iVar4);
+                    bVar1 = pDVar7.ContainsKey(key_00);
+                    if (!(bVar1))
+                    {
+                        key_01.y = iVar4;
+                        key_01.x = iVar3;
+                        pDVar7.Add(key_01, IVar9);
+                    }
+                    this.BFMBPMNEKGL[key] = GVar12;
+                }
+                else
+                {
+                    pDVar7 = new();
+                    lVar10 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar11, 1]);
+                    lVar10 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar11, 2]);
+                    lVar10 = this_00.GetLength(1);
+                    pSVar6 = this.SafeToString(this_00[uVar11, 3]);
+                    bVar1 = pSVar6 == "UP";
+                    if (bVar1)
+                    {
+                        IVar9 = EDIRECTION.DIRECTION_UP;
+                    }
+                    else
+                    {
+                        bVar1 = pSVar6 == "DOWN";
+                        if (bVar1)
+                        {
+                            IVar9 = EDIRECTION.DIRECTION_DOWN;
+                        }
+                        else
+                        {
+                            bVar1 = pSVar6 == "LEFT";
+                            if (bVar1)
+                            {
+                                IVar9 = EDIRECTION.DIRECTION_LEFT;
+                            }
+                            else
+                            {
+                                bVar1 = pSVar6 == "RIGHT";
+                                IVar9 = EDIRECTION.DIRECTION_RIGHT;
+                                if (!(bVar1))
+                                {
+                                    IVar9 = EDIRECTION.DIRECTION_UP;
+                                }
+                            }
+                        }
+                    }
+                    key_02 = new(iVar3, iVar4);
+                    pDVar7.Add(key_02, IVar9);
+                    GVar12.mLocationInfoDictionary = pDVar7;
+                    this.BFMBPMNEKGL.Add(key, GVar12);
+                }
+                uVar11 = (uVar11) + (1);
+            } while ((uVar2) != (uVar11));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_DUNGEON_WAVE(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        string[,] this_00;
+        List<WaveTableStr> pLVar17;
+        string message;
+        long lVar18;
+        long uVar19;
+        WaveTableStr auStack_b0;
+
+        var this_01 = this.BNEDMFDMGGB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar19 = 0;
+                do
+                {
+                    lVar18 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar19, 0]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar19, 1]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar19, 2]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar19, 3]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar6 = int.Parse(this_00[uVar19, 4]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar7 = int.Parse(this_00[uVar19, 5]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar8 = int.Parse(this_00[uVar19, 6]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar9 = int.Parse(this_00[uVar19, 7]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar19, 8]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar11 = int.Parse(this_00[uVar19, 9]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar12 = int.Parse(this_00[uVar19, 10]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar13 = int.Parse(this_00[uVar19, 0xb]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar14 = int.Parse(this_00[uVar19, 0xc]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar15 = int.Parse(this_00[uVar19, 0xd]);
+                    bVar1 = this.BNEDMFDMGGB.ContainsKey(key);
+                    if (bVar1)
+                    {
+                        pLVar17 = this.BNEDMFDMGGB[key];
+                        auStack_b0 = new();
+                        auStack_b0.mMapTableID = 0;
+                        auStack_b0.mEnemyAI = 0;
+                        auStack_b0.mTurnLimit = 0;
+                        auStack_b0.mUserAP = 0;
+                        auStack_b0.mEnemyAP = 0;
+                        auStack_b0.mTableID = key;
+                        auStack_b0.mTotalWave = iVar3;
+                        auStack_b0.mWaveCount = iVar4;
+                        auStack_b0.mCharacterID = iVar5;
+                        auStack_b0.mIsAppear = (iVar6) != (0);
+                        auStack_b0.mDefaultGrade = iVar7;
+                        auStack_b0.mDefaultSkillIndex = iVar8;
+                        auStack_b0.mStartStatLevel = iVar9;
+                        auStack_b0.mLevelUp = iVar10;
+                        auStack_b0.mStatUpAttack = iVar11;
+                        auStack_b0.mStatUpDefense = iVar12;
+                        auStack_b0.mStatUpHp = iVar13;
+                        auStack_b0.mStatUpCoopAttack = iVar14;
+                        auStack_b0.mUiOrder = iVar15;
+                        pLVar17.Add(auStack_b0);
+                    }
+                    else
+                    {
+                        pLVar17 = new();
+                        auStack_b0 = new();
+                        auStack_b0.mMapTableID = 0;
+                        auStack_b0.mEnemyAI = 0;
+                        auStack_b0.mTurnLimit = 0;
+                        auStack_b0.mUserAP = 0;
+                        auStack_b0.mEnemyAP = 0;
+                        auStack_b0.mTableID = key;
+                        auStack_b0.mTotalWave = iVar3;
+                        auStack_b0.mWaveCount = iVar4;
+                        auStack_b0.mCharacterID = iVar5;
+                        auStack_b0.mIsAppear = (iVar6) != (0);
+                        auStack_b0.mDefaultGrade = iVar7;
+                        auStack_b0.mDefaultSkillIndex = iVar8;
+                        auStack_b0.mStartStatLevel = iVar9;
+                        auStack_b0.mLevelUp = iVar10;
+                        auStack_b0.mStatUpAttack = iVar11;
+                        auStack_b0.mStatUpDefense = iVar12;
+                        auStack_b0.mStatUpHp = iVar13;
+                        auStack_b0.mStatUpCoopAttack = iVar14;
+                        auStack_b0.mUiOrder = iVar15;
+                        pLVar17.Add(auStack_b0);
+                        this.BNEDMFDMGGB.Add(key, pLVar17);
+                    }
+                    uVar19 = (uVar19) + (1);
+                } while ((uVar2) != (uVar19));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EQUIPMENT_COSTUME(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        string[,] this_00;
+        string pSVar11;
+        long lVar12;
+        string pSVar13;
+        long uVar14;
+        string pSVar15;
+        string pSVar16;
+        string pSVar17;
+        GameDefine.EquipmentCostumeTableStr auStack_b0;
+
+        var this_01 = this.mEquipmentCostumeDictionary;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar11 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar11, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar14 = 0;
+            do
+            {
+                lVar12 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar14, 0]);
+                lVar12 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar14, 1]);
+                lVar12 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar14, 2]);
+                lVar12 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar14, 3]);
+                lVar12 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar14, 4]);
+                lVar12 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar14, 5]);
+                pSVar11 = this_00[uVar14, 6];
+                pSVar15 = this_00[uVar14, 7];
+                pSVar13 = this_00[uVar14, 8];
+                pSVar16 = this_00[uVar14, 9];
+                pSVar17 = this_00[uVar14, 10];
+                iVar7 = int.Parse(this_00[uVar14, 0xb]);
+                lVar12 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar14, 0xc]);
+                auStack_b0 = new();
+                auStack_b0.mCharRsc = 0;
+                auStack_b0.mID = key;
+                auStack_b0.mGrade = iVar2;
+                auStack_b0.mSlot = iVar3;
+                auStack_b0.mCharGroup = iVar4;
+                auStack_b0.mMainOptionType = iVar5;
+                auStack_b0.mMainOptionValue = iVar6;
+                auStack_b0.mDescTitle = pSVar11;
+                auStack_b0.mDescDetail = pSVar15;
+                auStack_b0.mIcon = pSVar13;
+                auStack_b0.mCharIcon = pSVar17;
+                auStack_b0.mReleasePrice = iVar7;
+                auStack_b0.mSellPrice = iVar8;
+                auStack_b0.mCharRscStr = pSVar16;
+                this.mEquipmentCostumeDictionary.Add(key, auStack_b0);
+                uVar14 = (uVar14) + (1);
+            } while ((uVar1) != (uVar14));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EQUIPMENT_COSTUME_SKILL_RSC(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        string[,] this_00;
+        RscData pGVar5;
+        List<RscData> this_01;
+        string message;
+        long lVar6;
+        long uVar7;
+        GameDefine.EquipmentCostumeSkillRscTableStr GVar8;
+
+        var this_02 = this.EEKFADCGCBI;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar7 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar7, 0]);
+                GVar8 = new();
+                GVar8.mID = key;
+                bVar1 = this.EEKFADCGCBI.ContainsKey(key);
+                if (bVar1)
+                {
+                    GVar8 = this.EEKFADCGCBI[key];
+                    pGVar5 = new();
+                    lVar6 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar7, 1]);
+                    pGVar5.mSkillID = iVar3;
+                    lVar6 = this_00.GetLength(1);
+                    pGVar5.mSkillRscIDStr = this_00[uVar7, 2];
+                    lVar6 = this_00.GetLength(1);
+                    pGVar5.mSkillIcon = this_00[uVar7, 3];
+                    GVar8.mDataList.Add(pGVar5);
+                    this.EEKFADCGCBI[key] = GVar8;
+                }
+                else
+                {
+                    this_01 = new();
+                    pGVar5 = new();
+                    lVar6 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar7, 1]);
+                    pGVar5.mSkillID = iVar3;
+                    lVar6 = this_00.GetLength(1);
+                    pGVar5.mSkillRscIDStr = this_00[uVar7, 2];
+                    lVar6 = this_00.GetLength(1);
+                    pGVar5.mSkillIcon = this_00[uVar7, 3];
+                    this_01.Add(pGVar5);
+                    GVar8.mDataList = this_01;
+                    this.EEKFADCGCBI.Add(key, GVar8);
+                }
+                uVar7 = (uVar7) + (1);
+            } while ((uVar2) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EQUIPMENT_GRADE(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int key_00;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        int iVar17;
+        string[,] this_00;
+        Dictionary<int, EquipmentGradeTable> pDVar19;
+        string message;
+        long lVar20;
+        Dictionary<int, Dictionary<int, EquipmentGradeTable>> this_01;
+        long uVar21;
+        GameDefine.EquipmentGradeTable GStack_a8;
+
+        var this_02 = this.OLPEENHGFBN;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar21 = 0;
+            do
+            {
+                lVar20 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar21, 0]);
+                lVar20 = this_00.GetLength(1);
+                key_00 = int.Parse(this_00[uVar21, 1]);
+                lVar20 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar21, 3]);
+                lVar20 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar21, 4]);
+                lVar20 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar21, 5]);
+                lVar20 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar21, 6]);
+                lVar20 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar21, 7]);
+                lVar20 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar21, 8]);
+                lVar20 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar21, 9]);
+                lVar20 = this_00.GetLength(1);
+                iVar10 = int.Parse(this_00[uVar21, 10]);
+                lVar20 = this_00.GetLength(1);
+                iVar11 = int.Parse(this_00[uVar21, 0xb]);
+                lVar20 = this_00.GetLength(1);
+                iVar12 = int.Parse(this_00[uVar21, 0xc]);
+                lVar20 = this_00.GetLength(1);
+                iVar13 = int.Parse(this_00[uVar21, 0xd]);
+                lVar20 = this_00.GetLength(1);
+                iVar14 = int.Parse(this_00[uVar21, 0xe]);
+                lVar20 = this_00.GetLength(1);
+                iVar15 = int.Parse(this_00[uVar21, 0xf]);
+                lVar20 = this_00.GetLength(1);
+                iVar16 = int.Parse(this_00[uVar21, 0x10]);
+                lVar20 = this_00.GetLength(1);
+                iVar17 = int.Parse(this_00[uVar21, 0x11]);
+                bVar1 = this.OLPEENHGFBN.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_01 = this.OLPEENHGFBN;
+                    pDVar19 = new();
+                    this_01.Add(key, pDVar19);
+                }
+                pDVar19 = this.OLPEENHGFBN[key];
+                GStack_a8 = new();
+                GStack_a8.mId = key;
+                GStack_a8.mEnchant_level = key_00;
+                GStack_a8.mEnchant_price = iVar3;
+                GStack_a8.mEnchant_max_level = iVar4;
+                GStack_a8.mRelease_price = iVar5;
+                GStack_a8.mRelease_price_01 = iVar6;
+                GStack_a8.mRelease_price_02 = iVar7;
+                GStack_a8.mRelease_price_03 = iVar8;
+                GStack_a8.mRelease_price_04 = iVar9;
+                GStack_a8.mSell_price = iVar10;
+                GStack_a8.mExtract_price = iVar11;
+                GStack_a8.mExtract_price_01 = iVar12;
+                GStack_a8.mExtract_price_02 = iVar13;
+                GStack_a8.mExtract_price_03 = iVar14;
+                GStack_a8.mExtract_price_04 = iVar15;
+                GStack_a8.mAwaken_price = iVar16;
+                GStack_a8.mAwaken_set_piece = iVar17;
+                pDVar19.Add(key_00, GStack_a8);
+                uVar21 = (uVar21) + (1);
+            } while ((uVar2) != (uVar21));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EQUIPMENT_MAIN(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        int iVar17;
+        string[,] this_00;
+        string pSVar19;
+        string pSVar20;
+        long lVar21;
+        long uVar22;
+        GameDefine.EquipmentMainStr auStack_c8;
+
+        var this_01 = this.EGNLNNPMLDC;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar19 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar19, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar22 = 0;
+                do
+                {
+                    lVar21 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar22, 0]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar22, 1]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar22, 2]);
+                    lVar21 = this_00.GetLength(1);
+                    pSVar19 = this.SafeToString(this_00[uVar22, 3]);
+                    lVar21 = this_00.GetLength(1);
+                    pSVar20 = this.SafeToString(this_00[uVar22, 4]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar22, 5]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar6 = int.Parse(this_00[uVar22, 6]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar7 = int.Parse(this_00[uVar22, 7]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar8 = int.Parse(this_00[uVar22, 8]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar9 = int.Parse(this_00[uVar22, 9]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar10 = int.Parse(this_00[uVar22, 10]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar11 = int.Parse(this_00[uVar22, 0xb]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar12 = int.Parse(this_00[uVar22, 0xc]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar13 = int.Parse(this_00[uVar22, 0xd]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar14 = int.Parse(this_00[uVar22, 0xe]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar15 = int.Parse(this_00[uVar22, 0xf]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar16 = int.Parse(this_00[uVar22, 0x11]);
+                    lVar21 = this_00.GetLength(1);
+                    iVar17 = int.Parse(this_00[uVar22, 0x12]);
+                    bVar1 = this.EGNLNNPMLDC.ContainsKey(key);
+                    if (bVar1)
+                    {
+                        pSVar19 = string.Concat("[EQUIPMENT_MAIN] already exist key : ", key.ToString());
+                        LogClass.DebugLogError(pSVar19, null);
+                    }
+                    else
+                    {
+                        auStack_c8 = new();
+                        auStack_c8.mSlot = (EEQUIPMENT_SLOT)iVar4;
+                        auStack_c8.mNameDesStr = null;
+                        auStack_c8.mResource = 0;
+                        auStack_c8.mSetType = (EEQUIPMENT_SET_TYPE)iVar5;
+                        auStack_c8.mPackageId = 0;
+                        auStack_c8.mMainOptionType = (EEQUIPMENT_STAT_TYPE)iVar6;
+                        auStack_c8.mID = key;
+                        auStack_c8.mGrade = iVar3;
+                        auStack_c8.mResourceStr = pSVar19;
+                        auStack_c8.mNameDesIdStr = pSVar20;
+                        auStack_c8.mMainOptionValue = iVar7;
+                        auStack_c8.mPrefix_option_rate = iVar8;
+                        auStack_c8.mOptionCount_id = iVar9;
+                        auStack_c8.mOptionId = iVar10;
+                        auStack_c8.mEnchant_option_id = iVar11;
+                        auStack_c8.mAwaken_option_id = iVar12;
+                        auStack_c8.mSetPieceId = iVar13;
+                        auStack_c8.mSkill_id = iVar14;
+                        auStack_c8.mEquipmentType = (EQUIPMENT_TYPE)iVar15;
+                        auStack_c8.mEnchant_count = iVar16;
+                        auStack_c8.mIsWorldBoss = (iVar17) == (1);
+                        this.EGNLNNPMLDC.Add(key, auStack_c8);
+                    }
+                    uVar22 = (uVar22) + (1);
+                } while ((uVar2) != (uVar22));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EQUIPMENT_OPTION(string NKHOBNCEKHD)
+    {
+        bool bVar2;
+        int uVar3;
+        int key;
+        EEQUIPMENT_STAT_TYPE key_00;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        Dictionary<EEQUIPMENT_STAT_TYPE, EquipmentOptionStr> pDVar7;
+        string message;
+        long lVar8;
+        Dictionary<int, Dictionary<EEQUIPMENT_STAT_TYPE, EquipmentOptionStr>> this_02;
+        long uVar9;
+        GameDefine.EquipmentOptionStr value;
+
+        var this_01 = this.NMNOLKNOFBF;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar3 = this_00.GetLength(0);
+        if ((0) < (uVar3))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar8 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar9, 0]);
+                lVar8 = this_00.GetLength(1);
+                key_00 = (EEQUIPMENT_STAT_TYPE)int.Parse(this_00[uVar9, 1]);
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar9, 2]);
+                lVar8 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar9, 3]);
+                bVar2 = this.NMNOLKNOFBF.ContainsKey(key);
+                if (!(bVar2))
+                {
+                    this_02 = this.NMNOLKNOFBF;
+                    pDVar7 = new();
+                    this_02.Add(key, pDVar7);
+                }
+                value = new();
+                value.mValueMax = iVar5;
+                value.mValueMin = iVar4;
+                pDVar7 = this.NMNOLKNOFBF[key];
+                value.mID = key;
+                value.mType = key_00;
+                pDVar7.Add(key_00, value);
+                uVar9 = (uVar9) + (1);
+            } while ((uVar3) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EQUIPMENT_OPTION_COUNT(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int key_00;
+        int iVar3;
+        string[,] this_00;
+        Dictionary<int, EquipmentOptionCountStr> pDVar5;
+        string message;
+        long lVar6;
+        Dictionary<int, Dictionary<int, EquipmentOptionCountStr>> this_02;
+        long uVar7;
+        GameDefine.EquipmentOptionCountStr value;
+
+        var this_01 = this.NOMNDMGMFNF;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar7 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar7, 0]);
+                lVar6 = this_00.GetLength(1);
+                key_00 = int.Parse(this_00[uVar7, 1]);
+                lVar6 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar7, 3]);
+                bVar1 = this.NOMNDMGMFNF.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.NOMNDMGMFNF;
+                    pDVar5 = new();
+                    this_02.Add(key, pDVar5);
+                }
+                pDVar5 = this.NOMNDMGMFNF[key];
+                value = new();
+                value.mOption_count = key_00;
+                value.mId = key;
+                value.mOption_count_weight = iVar3;
+                pDVar5.Add(key_00, value);
+                uVar7 = (uVar7) + (1);
+            } while ((uVar2) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EQUIPMENT_RELIC(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int key_00;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        string[,] this_00;
+        Dictionary<int, EquipmentRelicTable> pDVar8;
+        string message;
+        long uVar9;
+        long lVar10;
+        Dictionary<int, Dictionary<int, EquipmentRelicTable>> this_02;
+        GameDefine.EquipmentRelicTable GStack_78;
+
+        var this_01 = this.IHNJDKJNOCG;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar10 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar9, 0]);
+                lVar10 = this_00.GetLength(1);
+                key_00 = int.Parse(this_00[uVar9, 1]);
+                lVar10 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar9, 2]);
+                lVar10 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar9, 3]);
+                lVar10 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar9, 4]);
+                lVar10 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar9, 5]);
+                bVar1 = this.IHNJDKJNOCG.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.IHNJDKJNOCG;
+                    pDVar8 = new();
+                    this_02.Add(key, pDVar8);
+                }
+                pDVar8 = this.IHNJDKJNOCG[key];
+                GStack_78 = new();
+                GStack_78.mId = key;
+                GStack_78.mBase_relic_option_count = key_00;
+                GStack_78.mBase_core_id = iVar3;
+                GStack_78.mBase_core_count = iVar4;
+                GStack_78.mAdditional_item_id = iVar5;
+                GStack_78.mAdditional_item_count = iVar6;
+                pDVar8.Add(key_00, GStack_78);
+                uVar9 = (uVar9) + (1);
+            } while ((uVar2) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EQUIPMENT_SET(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        EEQUIPMENT_SET_TYPE key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        string[,] this_00;
+        int[] pIVar9;
+        List<EquipmentSet> pLVar10;
+        string message;
+        long uVar11;
+        long lVar12;
+        long uVar13;
+        Dictionary<EEQUIPMENT_SET_TYPE, List<EquipmentSet>> this_02;
+        long uVar14;
+        EquipmentSet auStack_80;
+
+        var this_01 = this.OLNONPEIJPM;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar11 = 0;
+                do
+                {
+                    lVar12 = this_00.GetLength(1);
+                    key = (EEQUIPMENT_SET_TYPE)int.Parse(this_00[uVar11, 0]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar11, 1]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar11, 2]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar11, 3]);
+                    lVar12 = this_00.GetLength(1);
+                    iVar6 = int.Parse(this_00[uVar11, 4]);
+                    pIVar9 = new int[5];
+                    uVar14 = 0;
+                    do
+                    {
+                        uVar13 = this_00.GetLength(1);
+                        iVar7 = int.Parse(this_00[uVar11, uVar14 + 5]);
+                        uVar13 = (uVar14) + (1);
+                        pIVar9[uVar14] = iVar7;
+                        uVar14 = uVar13;
+                    } while ((uVar13) != (5));
+                    bVar1 = this.OLNONPEIJPM.ContainsKey(key);
+                    if (!(bVar1))
+                    {
+                        this_02 = this.OLNONPEIJPM;
+                        pLVar10 = new();
+                        this_02.Add(key, pLVar10);
+                    }
+                    pLVar10 = this.OLNONPEIJPM[key];
+                    auStack_80 = new();
+                    auStack_80.mId = key;
+                    auStack_80.mType = (EEQUIPMENT_SET_TYPE)iVar4;
+                    auStack_80.mVolume = iVar3;
+                    auStack_80.mValue = iVar5;
+                    auStack_80.mSkilId = iVar6;
+                    auStack_80.mSet_weights = pIVar9;
+                    pLVar10.Add(auStack_80);
+                    uVar11 = (uVar11) + (1);
+                } while ((uVar11) != (uVar2));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_FRIENDSHIP(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        string pSVar6;
+        long lVar7;
+        long uVar8;
+        FriendshipStr auStack_78;
+
+        var this_01 = this.FKODEKGDLCI;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar6 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar6, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar7 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar8, 0]);
+                lVar7 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar8, 1]);
+                lVar7 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar8, 2]);
+                lVar7 = this_00.GetLength(1);
+                pSVar6 = this.SafeToString(this_00[uVar8, 3]);
+                auStack_78 = new();
+                auStack_78.mId = iVar2;
+                auStack_78.mValue = iVar3;
+                auStack_78.mMailLimitDay = iVar4;
+                auStack_78.mMailText = pSVar6;
+                this.FKODEKGDLCI.Add(auStack_78);
+                uVar8 = (uVar8) + (1);
+            } while ((uVar1) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GAME(string NKHOBNCEKHD)
+    {
+        bool bVar2;
+        int uVar3;
+        int key;
+        int key_00;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        string[,] this_00;
+        Dictionary<int, GameTableDataStr> this_01;
+        string message;
+        long lVar8;
+        long uVar9;
+        GameDefine.GameTableStr GVar10;
+        GameDefine.GameTableDataStr value;
+        GameDefine.GameTableDataStr value_00;
+
+        var this_02 = this.HJLJJLKDBJJ;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar3 = this_00.GetLength(0);
+        if ((0) < (uVar3))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar8 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar9, 0]);
+                lVar8 = this_00.GetLength(1);
+                key_00 = int.Parse(this_00[uVar9, 1]);
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar9, 2]);
+                lVar8 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar9, 3]);
+                lVar8 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar9, 4]);
+                bVar2 = this.HJLJJLKDBJJ.ContainsKey(key);
+                if (bVar2)
+                {
+                    GVar10 = this.HJLJJLKDBJJ[key];
+                    value = new();
+                    value.mValue02 = iVar5;
+                    value.mValue01 = iVar4;
+                    value.mValue03 = iVar6;
+                    GVar10.mDict_DataByType.Add(key_00, value);
+                }
+                else
+                {
+                    this_01 = new();
+                    value_00 = new();
+                    value_00.mValue02 = iVar5;
+                    value_00.mValue01 = iVar4;
+                    value_00.mValue03 = iVar6;
+                    this_01.Add(key_00, value_00);
+                    GVar10 = new();
+                    GVar10.mDict_DataByType = this_01;
+                    GVar10.mTableID = 0;
+                    this.HJLJJLKDBJJ.Add(key, GVar10);
+                }
+                uVar9 = (uVar9) + (1);
+            } while ((uVar3) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GOODS(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        string[,] this_00;
+        string pSVar4;
+        string pSVar5;
+        string pSVar6;
+        string pSVar7;
+        GameDefine.GoodsStr method_00;
+        long lVar8;
+        long uVar9;
+        GameDefine.GoodsStr iStack_a8;
+
+        var this_01 = this.PKIKOOCDKFP;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar4 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar4, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar8 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar9, 0]);
+                lVar8 = this_00.GetLength(1);
+                pSVar4 = this.SafeToString(this_00[uVar9, 1]);
+                lVar8 = this_00.GetLength(1);
+                pSVar5 = this.SafeToString(this_00[uVar9, 2]);
+                lVar8 = this_00.GetLength(1);
+                iVar2 = this.SafeToInt32(this_00[uVar9, 3]);
+                lVar8 = this_00.GetLength(1);
+                pSVar6 = this.SafeToString(this_00[uVar9, 4]);
+                lVar8 = this_00.GetLength(1);
+                pSVar7 = this.SafeToString(this_00[uVar9, 5]);
+                iStack_a8 = new();
+                iStack_a8.mResourceID = 0;
+                iStack_a8.mReward_ResourceId = 0;
+                iStack_a8.mNameDesStr = null;
+                iStack_a8.mDescriptionStr = null;
+                iStack_a8.mID = key;
+                iStack_a8.mResourceIDStr = pSVar4;
+                iStack_a8.mReward_ResourceIdStr = pSVar5;
+                iStack_a8.mLimit = iVar2;
+                iStack_a8.mNameDesIDStr = pSVar6;
+                iStack_a8.mDescriptionIDStr = pSVar7;
+                this.PKIKOOCDKFP.Add(key, iStack_a8);
+                uVar9 = (uVar9) + (1);
+            } while ((uVar1) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GUARDIAN_MISSION(string NKHOBNCEKHD)
+    {
+        int DACPJPKFMAG;
+        int uVar1;
+        string[,] this_00;
+        bool uVar5;
+        long plVar6;
+        string message;
+        long lVar8;
+        List<GuardianMissionStr> this_02;
+        long uVar9;
+        GuardianMissionStr aEStack_180;
+        GuardianMissionStr iStack_138;
+        GuardianMissionStr auStack_ec;
+
+        var this_01 = this.CLLPIFMECPA;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar1 = this_00.GetLength(0);
+            if ((0) < (uVar1))
+            {
+                uVar9 = 0;
+                do
+                {
+                    iStack_138 = new();
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mID = this.SafeToInt32(this_00[uVar9, 0]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mSetID = this.SafeToInt32(this_00[uVar9, 1]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mGroupID = this.SafeToInt32(this_00[uVar9, 2]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mTitle = this.SafeToString(this_00[uVar9, 3]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mIconRes = this.SafeToString(this_00[uVar9, 4]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mOpenCondition = this.SafeToInt32(this_00[uVar9, 5]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mOpenValue = this.SafeToInt32(this_00[uVar9, 6]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mConditionMode = this.SafeToInt32(this_00[uVar9, 7]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mConditionType = this.SafeToInt32(this_00[uVar9, 8]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mConditionValue = this.SafeToInt32(this_00[uVar9, 9]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mRewardID = this.SafeToInt32(this_00[uVar9, 10]);
+                    lVar8 = this_00.GetLength(1);
+                    iStack_138.mPoint = this.SafeToInt32(this_00[uVar9, 0xb]);
+                    DACPJPKFMAG = iStack_138.mID;
+                    GuardianMissionStr GStack_a8 = this.GetGuardianMission(DACPJPKFMAG);
+                    aEStack_180 = new();
+                    uVar5 = aEStack_180.Equals(GStack_a8);
+                    if (uVar5)
+                    {
+                        this_02 = this.CLLPIFMECPA;
+                        this_02.Add(iStack_138);
+                    }
+                    uVar9 = (uVar9) + (1);
+                } while ((uVar1) != (uVar9));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GUARDIAN_MISSION_REWARD(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        string[,] this_00;
+        string pSVar8;
+        string pSVar9;
+        long uVar10;
+        long lVar11;
+        GuardianMissionRewardStr auStack_88;
+
+        var this_01 = this.JGIJNPHKJIO;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar8 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar8, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar10 = 0;
+            do
+            {
+                lVar11 = this_00.GetLength(1);
+                iVar2 = this.SafeToInt32(this_00[uVar10, 0]);
+                lVar11 = this_00.GetLength(1);
+                iVar3 = this.SafeToInt32(this_00[uVar10, 1]);
+                lVar11 = this_00.GetLength(1);
+                iVar4 = this.SafeToInt32(this_00[uVar10, 2]);
+                lVar11 = this_00.GetLength(1);
+                pSVar8 = this.SafeToString(this_00[uVar10, 3]);
+                lVar11 = this_00.GetLength(1);
+                pSVar9 = this.SafeToString(this_00[uVar10, 4]);
+                lVar11 = this_00.GetLength(1);
+                iVar5 = this.SafeToInt32(this_00[uVar10, 5]);
+                lVar11 = this_00.GetLength(1);
+                iVar6 = this.SafeToInt32(this_00[uVar10, 6]);
+                auStack_88 = new();
+                auStack_88.mID = iVar2;
+                auStack_88.mSetID = iVar3;
+                auStack_88.mGroupID = iVar4;
+                auStack_88.mTitle = pSVar8;
+                auStack_88.mIconRes = pSVar9;
+                auStack_88.mRewardID = iVar5;
+                auStack_88.mPoint = iVar6;
+                this.JGIJNPHKJIO.Add(auStack_88);
+                uVar10 = (uVar10) + (1);
+            } while ((uVar1) != (uVar10));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GUILD_ATTENDANCE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string pSVar7;
+        long lVar8;
+        long uVar9;
+        GuildAttendanceStr GStack_80;
+
+        var this_01 = this.CCMBIGLDABF;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar8 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar9, 0]);
+                lVar8 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar9, 1]);
+                lVar8 = this_00.GetLength(1);
+                pSVar7 = this.SafeToString(this_00[uVar9, 2]);
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar9, 3]);
+                lVar8 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar9, 4]);
+                GStack_80 = new();
+                GStack_80.mDescription = null;
+                GStack_80.mId = iVar2;
+                GStack_80.mNum = iVar3;
+                GStack_80.mDescriptionId = pSVar7;
+                GStack_80.mReward_1 = iVar4;
+                GStack_80.mReward_2 = iVar5;
+                this.CCMBIGLDABF.Add(GStack_80);
+                uVar9 = (uVar9) + (1);
+            } while ((uVar1) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GUILD_BATTLE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        string[,] this_00;
+        string message;
+        long lVar10;
+        long uVar11;
+        GameDefine.GuildBattleTableDataStr GStack_80;
+
+        var this_01 = this.MMMJFGKFPPI;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar11 = 0;
+            do
+            {
+                lVar10 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar11, 0]);
+                lVar10 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar11, 1]);
+                lVar10 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar11, 2]);
+                lVar10 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar11, 3]);
+                lVar10 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar11, 4]);
+                lVar10 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar11, 5]);
+                lVar10 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar11, 6]);
+                lVar10 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar11, 7]);
+                GStack_80 = new();
+                GStack_80.mOpenDay = key;
+                GStack_80.mBattleScale = iVar2;
+                GStack_80.mStageBoss = iVar3;
+                GStack_80.mStageRook = iVar4;
+                GStack_80.mStageBishop = iVar5;
+                GStack_80.mStageKing = iVar6;
+                GStack_80.mStageKnight = iVar7;
+                GStack_80.mStageQueen = iVar8;
+                this.MMMJFGKFPPI.Add(key, GStack_80);
+                uVar11 = (uVar11) + (1);
+            } while ((uVar1) != (uVar11));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GUILD_BATTLE_PVP(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int uVar7;
+        string[,] this_00;
+        List<int> this_01;
+        List<int> this_02;
+        string message;
+        long uVar9;
+        long lVar10;
+        GameDefine.GuildBattlePvp auStack_90;
+
+        var this_03 = this.FNPFHEPHCPD;
+        this_03.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar10 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar9, 0]);
+                lVar10 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar9, 1]);
+                lVar10 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar9, 2]);
+                lVar10 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar9, 3]);
+                lVar10 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar9, 4]);
+                this_01 = new();
+                lVar10 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar9, 5]);
+                this_01.Add(iVar6);
+                lVar10 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar9, 6]);
+                this_01.Add(iVar6);
+                this_02 = new();
+                lVar10 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar9, 7]);
+                this_02.Add(iVar6);
+                lVar10 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar9, 8]);
+                this_02.Add(iVar6);
+                lVar10 = this_00.GetLength(1);
+                uVar7 = int.Parse(this_00[uVar9, 9]);
+                auStack_90 = new();
+                auStack_90.mGuildGrade = key;
+                auStack_90.mMinGradePercent = iVar2;
+                auStack_90.mMaxGradePercent = iVar3;
+                auStack_90.mMinusScore = iVar4;
+                auStack_90.mBasePoint = iVar5;
+                auStack_90.mRevisedPointWinList = this_01;
+                auStack_90.mRevisedPointDefeatList = this_02;
+                auStack_90.mSuccessivePoint = uVar7;
+                this.FNPFHEPHCPD.Add(key, auStack_90);
+                uVar9 = (uVar9) + (1);
+            } while ((uVar1) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GUILD_BATTLE_SLOT(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        string message;
+        long lVar6;
+        long uVar7;
+        GameDefine.GuildBattleSlot value;
+
+        var this_01 = this.PDNEIMGGDMA;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar7 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar7, 0]);
+                lVar6 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar7, 1]);
+                lVar6 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar7, 2]);
+                lVar6 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar7, 3]);
+                value = new();
+                value.mFormation_order = iVar4;
+                value.mSlot = iVar3;
+                value.mRange_type = iVar2;
+                value.mId = key;
+                this.PDNEIMGGDMA.Add(key, value);
+                uVar7 = (uVar7) + (1);
+            } while ((uVar1) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GUILD_SCORE_BONUS(string NKHOBNCEKHD)
+    {
+        GameDefine.GuildScoreBonus value;
+        int uVar1;
+        int key;
+        int iVar2;
+        string[,] this_00;
+        string message;
+        long lVar4;
+        long uVar5;
+
+        var this_01 = this.DAKFFLCFKBK;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar5 = 0;
+            do
+            {
+                lVar4 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar5, 0]);
+                lVar4 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar5, 1]);
+                value = new();
+                value.mBonus_value = iVar2;
+                value.mId = key;
+                this.DAKFFLCFKBK.Add(key, value);
+                uVar5 = (uVar5) + (1);
+            } while ((uVar1) != (uVar5));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_GUILDBATTLE_REWARD(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        string[,] this_00;
+        List<GuildBattleReward> pLVar13;
+        string message;
+        long lVar14;
+        Dictionary<int, List<GuildBattleReward>> this_02;
+        long uVar15;
+        GuildBattleReward GStack_88;
+
+        var this_01 = this.MALLCLJOCOJ;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar15 = 0;
+            do
+            {
+                lVar14 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar15, 0]);
+                lVar14 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar15, 1]);
+                lVar14 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar15, 2]);
+                lVar14 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar15, 3]);
+                lVar14 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar15, 4]);
+                lVar14 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar15, 5]);
+                lVar14 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar15, 6]);
+                lVar14 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar15, 7]);
+                lVar14 = this_00.GetLength(1);
+                iVar10 = int.Parse(this_00[uVar15, 8]);
+                lVar14 = this_00.GetLength(1);
+                iVar11 = int.Parse(this_00[uVar15, 9]);
+                bVar1 = this.MALLCLJOCOJ.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.MALLCLJOCOJ;
+                    pLVar13 = new();
+                    this_02.Add(key, pLVar13);
+                }
+                pLVar13 = this.MALLCLJOCOJ[key];
+                GStack_88 = new();
+                GStack_88.mId = key;
+                GStack_88.mGrade = iVar3;
+                GStack_88.mUpper_rank = iVar4;
+                GStack_88.mLower_rank = iVar5;
+                GStack_88.mReward_1 = iVar6;
+                GStack_88.mReward_2 = iVar7;
+                GStack_88.mSlotCoin = iVar8;
+                GStack_88.mBossCoin = iVar9;
+                GStack_88.mDefenceCoin = iVar10;
+                GStack_88.mVictiryCoin = iVar11;
+                pLVar13.Add(GStack_88);
+                uVar15 = (uVar15) + (1);
+            } while ((uVar2) != (uVar15));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_HELP(string NKHOBNCEKHD)
+    {
+        InnerHelpStr ppSVar1;
+        bool bVar2;
+        int uVar3;
+        int key;
+        int iVar4;
+        string[,] this_00;
+        InnerHelpStr[] pGVar5;
+        string pSVar7;
+        char[] separator;
+        string[] pSVar8;
+        string value;
+        string pSVar9;
+        long lVar10;
+        long uVar11;
+        string pSVar12;
+        long uVar13;
+        string pSVar14;
+        long uVar15;
+        long uVar16;
+        GameDefine.HelpStr iStack_88;
+
+        var this_01 = this.GJMFBGLICOL;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+            return;
+        }
+        uVar3 = this_00.GetLength(0);
+        if ((0) < (uVar3))
+        {
+            uVar15 = 0;
+            do
+            {
+                pGVar5 = new InnerHelpStr[5];
+                lVar10 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar15, 0]);
+                lVar10 = this_00.GetLength(1);
+                pSVar7 = this.SafeToString(this_00[uVar15, 1]);
+                uVar13 = 0;
+                lVar10 = 0;
+                uVar16 = 4;
+                do
+                {
+                    uVar11 = this_00.GetLength(1);
+                    pSVar14 = this_00[uVar15, uVar16 - 2];
+                    separator = new char[1];
+                    separator[0] = '#';
+                    pSVar8 = pSVar14.Split(separator);
+                    if ((pSVar8) == (null))
+                    {
+                        pSVar12 = String.Empty;
+                        pSVar14 = pSVar12;
+                    }
+                    else
+                    {
+                        pSVar12 = pSVar8[0];
+                        if ((pSVar8.Length) < (2))
+                        {
+                            pSVar14 = null;
+                        }
+                        else
+                        {
+                            pSVar14 = pSVar8[1];
+                        }
+                    }
+                    uVar11 = this_00.GetLength(1);
+                    value = this.SafeToString(this_00[uVar15, uVar16 - 1]);
+                    bVar2 = string.IsNullOrEmpty(value);
+                    if (bVar2)
+                    {
+                        value = String.Empty;
+                    }
+                    else
+                    {
+                        iVar4 = value.Length;
+                        if ((iVar4) < (2))
+                        {
+                            value = string.Empty;
+                        }
+                    }
+                    uVar11 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar15, uVar16]);
+                    uVar13 = (uVar13) + (1);
+                    ppSVar1 = pGVar5[lVar10];
+                    uVar16 = (uVar16) + (3);
+                    lVar10 = (lVar10) + 1;
+                    ppSVar1.mSubTitleDescriptionStr = value;
+                    ppSVar1.mDescriptionIDStr = null;
+                    ppSVar1.mDescritionStr = pSVar9;
+                    ppSVar1.mAtlasStr = null;
+                    ppSVar1.mSpriteStr = pSVar12;
+                    ppSVar1.mSubTitleDescriptionIDStr = pSVar14;
+                } while ((uVar13) != (5));
+                lVar10 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar15, 0x11]);
+                iStack_88 = new();
+                iStack_88.mHelpTitleDescription = null;
+                iStack_88.mID = key;
+                iStack_88.mHelpTitleDescriptionID = pSVar7;
+                iStack_88.mBattle_hide = iVar4;
+                iStack_88.mInnerDataArray = pGVar5;
+                this.GJMFBGLICOL.Add(key, iStack_88);
+                uVar15 = (uVar15) + (1);
+            } while ((uVar15) != (uVar3));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_ITEM(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        EITEM_TYPE BVar2;
+        int iVar3;
+        string[,] this_00;
+        string pSVar5;
+        string pSVar6;
+        string pSVar7;
+        string pSVar8;
+        long lVar9;
+        long uVar10;
+        Dictionary<int, ItemTableStr> this_02;
+        ItemTableStr auStack_b0;
+
+        var this_01 = this.FBMBIEOKOKO;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar5 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar5, null);
+        }
+        else
+        {
+            uVar1 = this_00.GetLength(0);
+            if ((0) < (uVar1))
+            {
+                uVar10 = 0;
+                do
+                {
+                    lVar9 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar10, 0]);
+                    lVar9 = this_00.GetLength(1);
+                    BVar2 = this.SafeToEnum<GameDefine.EITEM_TYPE>(this_00[uVar10, 1]);
+                    lVar9 = this_00.GetLength(1);
+                    pSVar5 = this.SafeToString(this_00[uVar10, 2]);
+                    lVar9 = this_00.GetLength(1);
+                    pSVar6 = this.SafeToString(this_00[uVar10, 4]);
+                    lVar9 = this_00.GetLength(1);
+                    pSVar7 = this.SafeToString(this_00[uVar10, 5]);
+                    lVar9 = this_00.GetLength(1);
+                    pSVar8 = this.SafeToString(this_00[uVar10, 6]);
+                    lVar9 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar10, 7]);
+                    this_02 = this.FBMBIEOKOKO;
+                    auStack_b0 = new();
+                    auStack_b0.mType = BVar2;
+                    auStack_b0.mCommonRscTableId = 0;
+                    auStack_b0.mNameStr = null;
+                    auStack_b0.mDescriptionStr = null;
+                    auStack_b0.mDrop_infoStr = null;
+                    auStack_b0.mTableID = key;
+                    auStack_b0.mCommonRscTableIDStr = pSVar5;
+                    auStack_b0.mNameDescriptionIDStr = pSVar6;
+                    auStack_b0.mDescriptionTableIDStr = pSVar7;
+                    auStack_b0.mDrop_infoTableIdStr = pSVar8;
+                    auStack_b0.mPackageId = iVar3;
+                    this_02.Add(key, auStack_b0);
+                    uVar10 = (uVar10) + (1);
+                } while ((uVar1) != (uVar10));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_ITEM_LVUP_MATERIAL(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        string[,] this_00;
+        string message;
+        long lVar5;
+        long uVar6;
+        GameDefine.ItemLvUpMaterialTable value;
+
+        var this_01 = this.GEFMBGFIFIN;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar6 = 0;
+            do
+            {
+                lVar5 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar6, 0]);
+                lVar5 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar6, 1]);
+                lVar5 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar6, 2]);
+                value = new();
+                value.mPrice = iVar2;
+                value.mID = key;
+                value.mExp = iVar3;
+                this.GEFMBGFIFIN.Add(key, value);
+                uVar6 = (uVar6) + (1);
+            } while ((uVar1) != (uVar6));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_ITEM_BOOST(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        string[,] this_00;
+        long iVar5;
+        string message;
+        long lVar6;
+        long uVar7;
+        GameDefine.itemBoostInfo auStack_78;
+
+        var this_01 = this.JKCJABBBNIF;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar7 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar7, 0]);
+                lVar6 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar7, 1]);
+                lVar6 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar7, 2]);
+                lVar6 = this_00.GetLength(1);
+                iVar5 = long.Parse(this_00[uVar7, 3]);
+                auStack_78 = new();
+                auStack_78.mID = key;
+                auStack_78.mType = iVar2;
+                auStack_78.mHourTime = iVar3;
+                auStack_78.mSecTime = iVar5;
+                this.JKCJABBBNIF.Add(key, auStack_78);
+                uVar7 = (uVar7) + (1);
+            } while ((uVar1) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_LETTER_COLLECTALL(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        string[,] this_00;
+        string message;
+        long lVar5;
+        long uVar6;
+
+        var this_01 = this.OGFCGMPAPEJ;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar6 = 0;
+            do
+            {
+                lVar5 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar6, 0]);
+                lVar5 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar6, 1]);
+                LetterCollectAllStr value = new();
+                value.mType = (EGAME_GOODS_TYPE)iVar2;
+                value.mId = iVar3;
+                this.OGFCGMPAPEJ.Add(value, true);
+                uVar6 = (uVar6) + (1);
+            } while ((uVar1) != (uVar6));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_LEVELUP_PACKAGE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        string message;
+        long lVar6;
+        long uVar7;
+        LevelupPackageStr item;
+
+        var this_01 = this.ICAGIOFFKCC;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar7 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar7, 0]);
+                lVar6 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar7, 1]);
+                lVar6 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar7, 2]);
+                item = new();
+                item.mUserLevel = iVar3;
+                item.mShopId = iVar2;
+                item.mPackageId = iVar4;
+                this.ICAGIOFFKCC.Add(item);
+                uVar7 = (uVar7) + (1);
+            } while ((uVar1) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_LOADING(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string pSVar7;
+        string pSVar8;
+        long lVar9;
+        long uVar10;
+        LoadingTable GStack_80;
+
+        var this_01 = this.BCAJNCLNHKO;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar10 = 0;
+            do
+            {
+                lVar9 = this_00.GetLength(1);
+                pSVar7 = this.SafeToString(this_00[uVar10, 0]);
+                lVar9 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar10, 1]);
+                lVar9 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar10, 2]);
+                lVar9 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar10, 3]);
+                lVar9 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar10, 4]);
+                lVar9 = this_00.GetLength(1);
+                pSVar8 = this.SafeToString(this_00[uVar10, 5]);
+                GStack_80 = new();
+                GStack_80.mId = pSVar7;
+                GStack_80.mLevel_min = iVar2;
+                GStack_80.mLevel_max = iVar3;
+                GStack_80.mCondition = (LoadingTable.CONDITION)iVar4;
+                GStack_80.mContdition_value = iVar5;
+                GStack_80.mDescription = pSVar8;
+                this.BCAJNCLNHKO.Add(GStack_80);
+                uVar10 = (uVar10) + (1);
+            } while ((uVar1) != (uVar10));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_LOADING_RSC(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        string[,] this_00;
+        string pSVar8;
+        string pSVar9;
+        string pSVar10;
+        long lVar11;
+        long uVar12;
+        Loading_rscTable auStack_90;
+
+        var this_01 = this.CIJHLNAJAIB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar8 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar8, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar12 = 0;
+            do
+            {
+                lVar11 = this_00.GetLength(1);
+                pSVar8 = this.SafeToString(this_00[uVar12, 0]);
+                lVar11 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar12, 1]);
+                lVar11 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar12, 2]);
+                lVar11 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar12, 3]);
+                lVar11 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar12, 4]);
+                lVar11 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar12, 5]);
+                lVar11 = this_00.GetLength(1);
+                pSVar9 = this.SafeToString(this_00[uVar12, 6]);
+                lVar11 = this_00.GetLength(1);
+                pSVar10 = this.SafeToString(this_00[uVar12, 7]);
+                auStack_90 = new();
+                auStack_90.mId = pSVar8;
+                auStack_90.mLevel_min = iVar2;
+                auStack_90.mLevel_max = iVar3;
+                auStack_90.mCondition = (Loading_rscTable.CONDITION)iVar4;
+                auStack_90.mCondition_value = iVar5;
+                auStack_90.mChar_id = iVar6;
+                auStack_90.mChar_rsc = pSVar9;
+                auStack_90.mTitle_Desc = pSVar10;
+                this.CIJHLNAJAIB.Add(auStack_90);
+                uVar12 = (uVar12) + (1);
+            } while ((uVar1) != (uVar12));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_LOBBY_UI_ORDER(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        string[,] this_00;
+        Type enumType;
+        string message;
+        long lVar5;
+        long uVar6;
+        LobbyIconOrder.eLobbyIconOrder IVar7;
+        GameDefine.LobbyIconOrder auStack_80;
+
+        var this_01 = this.MDGBAMHGHIL;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar6 = 0;
+                do
+                {
+                    lVar5 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar6, 0]);
+                    lVar5 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar6, 1]);
+                    var mUseTime = (iVar3) == (1);
+                    lVar5 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar6, 2]);
+                    enumType = typeof(LobbyIconOrder.eLobbyIconOrder);
+                    bVar1 = Enum.IsDefined(enumType, key);
+                    IVar7 = (eLobbyIconOrder)key;
+                    if (!(bVar1))
+                    {
+                        IVar7 = eLobbyIconOrder.BTN_NONE;
+                    }
+                    var mUsePurchase = (iVar3) == (1);
+                    bVar1 = this.MDGBAMHGHIL.ContainsKey((eLobbyIconOrder)key);
+                    if (!(bVar1))
+                    {
+                        auStack_80 = new();
+                        auStack_80.mIconType = (int)IVar7;
+                        auStack_80.mUsePurchase = mUsePurchase;
+                        auStack_80.mUseTime = mUseTime;
+                        auStack_80.mRemainTime = 0;
+                        this.MDGBAMHGHIL.Add((eLobbyIconOrder)key, auStack_80);
+                    }
+                    uVar6 = (uVar6) + (1);
+                } while ((uVar2) != (uVar6));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_LOGIN_REWARD(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        string[,] this_00;
+        string message;
+        long lVar5;
+        long uVar6;
+        LoginRewardStr item;
+
+        var this_01 = this.FNKGMMBIGPA;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar6 = 0;
+            do
+            {
+                lVar5 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar6, 0]);
+                lVar5 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar6, 1]);
+                lVar5 = this_00.GetLength(1);
+                var method_00 = this.SafeToString(this_00[uVar6, 2]);
+                item = new();
+                item.mRewardID = iVar3;
+                item.mID = iVar2;
+                item.mGoodsNameDescID = method_00;
+                this.FNKGMMBIGPA.Add(item);
+                uVar6 = (uVar6) + (1);
+            } while ((uVar1) != (uVar6));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_MAGIC_SHOP_UNLOCKPRICE(string NKHOBNCEKHD)
+    {
+        long uVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string message;
+        long lVar7;
+        long uVar8;
+        MagicShopUnlockPriceStr item;
+
+        var this_01 = this.OKPNOCHPELI;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar7 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar8, 0]);
+                lVar7 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar8, 1]);
+                lVar7 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar8, 2]);
+                item.mPriceValue = iVar5;
+                item.mId = iVar3;
+                item.mPriceType = (EGAME_GOODS_TYPE)iVar4;
+                this.OKPNOCHPELI.Add(item);
+                uVar8 = (uVar8) + (1);
+            } while ((uVar2) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_MANUFACTURING(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        string[,] this_00;
+        string pSVar12;
+        string pSVar13;
+        string pSVar14;
+        string pSVar15;
+        ManufacturingTable value;
+        long lVar16;
+        long uVar17;
+        ManufacturingTable GStack_b0;
+
+        var this_01 = this.AEHDOCPLKEJ;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar12 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar12, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar17 = 0;
+            do
+            {
+                lVar16 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar17, 0]);
+                lVar16 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar17, 1]);
+                lVar16 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar17, 2]);
+                lVar16 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar17, 3]);
+                lVar16 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar17, 4]);
+                lVar16 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar17, 5]);
+                lVar16 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar17, 6]);
+                lVar16 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar17, 7]);
+                lVar16 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar17, 8]);
+                lVar16 = this_00.GetLength(1);
+                iVar10 = int.Parse(this_00[uVar17, 9]);
+                lVar16 = this_00.GetLength(1);
+                pSVar12 = this.SafeToString(this_00[uVar17, 10]);
+                lVar16 = this_00.GetLength(1);
+                pSVar13 = this.SafeToString(this_00[uVar17, 0xb]);
+                lVar16 = this_00.GetLength(1);
+                pSVar14 = this.SafeToString(this_00[uVar17, 0xc]);
+                lVar16 = this_00.GetLength(1);
+                pSVar15 = this.SafeToString(this_00[uVar17, 0xd]);
+                GStack_b0 = new();
+                GStack_b0.mManufacturing_rsc1_common = 0;
+                GStack_b0.mManufacturing_rsc2_common = 0;
+                GStack_b0.mId = key;
+                GStack_b0.mBase_material_type = iVar2;
+                GStack_b0.mBase_material_id = iVar3;
+                GStack_b0.mBase_material_count = iVar4;
+                GStack_b0.mAdditional_material_type = iVar5;
+                GStack_b0.mAdditional_material_id = iVar6;
+                GStack_b0.mAdditional_material_count = iVar7;
+                GStack_b0.mManufacturing_price = iVar8;
+                GStack_b0.mResult = iVar9;
+                GStack_b0.mManufacturing_type = (EMANUFACTURING_TYPE)iVar10;
+                GStack_b0.mManufacturing_title = pSVar12;
+                GStack_b0.mManufacturing_info = pSVar13;
+                GStack_b0.mManufacturing_rsc1 = pSVar14;
+                GStack_b0.mManufacturing_rsc2 = pSVar15;
+                this.AEHDOCPLKEJ.Add(key, GStack_b0);
+                uVar17 = (uVar17) + (1);
+            } while ((uVar1) != (uVar17));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_NEXUS_LEVEL(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        string[,] this_00;
+        List<NexusLevelTable> pLVar10;
+        string message;
+        long lVar11;
+        long uVar12;
+        Dictionary<int, List<NexusLevelTable>> this_02;
+        NexusLevelTable auStack_80;
+
+        var this_01 = this.HHFJOCMJEJB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar12 = 0;
+                do
+                {
+                    lVar11 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar12, 0]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar12, 1]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar12, 2]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar12, 3]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar6 = int.Parse(this_00[uVar12, 4]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar7 = int.Parse(this_00[uVar12, 5]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar8 = int.Parse(this_00[uVar12, 6]);
+                    bVar1 = this.HHFJOCMJEJB.ContainsKey(key);
+                    if (!(bVar1))
+                    {
+                        this_02 = this.HHFJOCMJEJB;
+                        pLVar10 = new();
+                        this_02.Add(key, pLVar10);
+                    }
+                    pLVar10 = this.HHFJOCMJEJB[key];
+                    auStack_80 = new();
+                    auStack_80.mStat_type = (ECHAR_STAT_TYPE)iVar7;
+                    auStack_80.mId = key;
+                    auStack_80.mMin_stat_level = iVar3;
+                    auStack_80.mMax_stat_level = iVar4;
+                    auStack_80.mEvo_price = iVar5;
+                    auStack_80.mStat_level = iVar6;
+                    auStack_80.mStat_lvup_price = iVar8;
+                    pLVar10.Add(auStack_80);
+                    uVar12 = (uVar12) + (1);
+                } while ((uVar2) != (uVar12));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_NEXUS_STAT(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        string message;
+        long lVar6;
+        long uVar7;
+        ObscuredInt OVar8;
+        ObscuredInt OVar9;
+        ObscuredInt OVar10;
+        ObscuredInt OVar11;
+        ObscuredInt OVar12;
+        ObscuredInt OVar13;
+        ObscuredInt OVar14;
+        ObscuredInt OVar15;
+        NexusStatTableStr auStack_108;
+
+        var this_01 = this.KIGEACBMLHO;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            uVar1 = this_00.GetLength(0);
+            if ((0) < (uVar1))
+            {
+                uVar7 = 0;
+                do
+                {
+                    lVar6 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar7, 0]);
+                    lVar6 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar7, 1]);
+                    lVar6 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar7, 2]);
+                    OVar8 = (iVar4);
+                    lVar6 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar7, 3]);
+                    OVar9 = (iVar4);
+                    lVar6 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar7, 4]);
+                    OVar10 = (iVar4);
+                    lVar6 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar7, 5]);
+                    OVar11 = (iVar4);
+                    lVar6 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar7, 6]);
+                    OVar12 = (iVar4);
+                    lVar6 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar7, 7]);
+                    OVar13 = (iVar4);
+                    lVar6 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar7, 8]);
+                    OVar14 = (iVar4);
+                    lVar6 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar7, 9]);
+                    OVar15 = (iVar4);
+                    auStack_108 = new();
+                    auStack_108.mStatTableInfo.mCriticalDefenseRate = 0;
+                    auStack_108.mStatTableInfo.mCriticalDamageDecreaseRate = 0;
+                    auStack_108.mGrade = iVar2;
+                    auStack_108.mLevel = iVar3;
+                    auStack_108.mStatTableInfo.mSpellHitRate = OVar14;
+                    auStack_108.mStatTableInfo.mSpellResistanceRate = OVar15;
+                    auStack_108.mStatTableInfo.mCriticalDamageRate = OVar13;
+                    auStack_108.mStatTableInfo.mAttackValue = OVar8;
+                    auStack_108.mStatTableInfo.mDefenseValue = OVar9;
+                    auStack_108.mStatTableInfo.mCoopAttackValue = OVar10;
+                    auStack_108.mStatTableInfo.mHPValue = OVar11;
+                    auStack_108.mStatTableInfo.mCriticalRate = OVar12;
+                    this.KIGEACBMLHO.Add(auStack_108);
+                    uVar7 = (uVar7) + (1);
+                } while ((uVar1) != (uVar7));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_NEXUS_UPGRADE(string NKHOBNCEKHD)
+    {
+        this.JLLKOHFLHIG.Clear();
+        return;
+    }
+
+    public void LoadData_CSV_GAME_START_VALUE(string NKHOBNCEKHD)
+    {
+        return;
+    }
+
+    public void LoadData_CSV_DAILYPACK_REWARD(string NKHOBNCEKHD)
+    {
+        return;
+    }
+
+    public void LoadData_CSV_MAGIC_SHOP(string NKHOBNCEKHD)
+    {
+        return;
+    }
+
+    public void LoadData_CSV_NOTICE_REWARD(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string pSVar7;
+        string pSVar8;
+        string pSVar9;
+        List<NoticeReward> pLVar10;
+        long lVar11;
+        long uVar12;
+        Dictionary<int, List<NoticeReward>> this_02;
+        NoticeReward GStack_88;
+
+        var this_01 = this.IPMACLJNBNB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar12 = 0;
+                do
+                {
+                    lVar11 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar12, 0]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar12, 1]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar12, 2]);
+                    lVar11 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar12, 3]);
+                    lVar11 = this_00.GetLength(1);
+                    pSVar7 = this.SafeToString(this_00[uVar12, 4]);
+                    lVar11 = this_00.GetLength(1);
+                    pSVar8 = this.SafeToString(this_00[uVar12, 5]);
+                    lVar11 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar12, 6]);
+                    bVar1 = this.IPMACLJNBNB.ContainsKey(key);
+                    if (!(bVar1))
+                    {
+                        this_02 = this.IPMACLJNBNB;
+                        pLVar10 = new();
+                        this_02.Add(key, pLVar10);
+                    }
+                    pLVar10 = this.IPMACLJNBNB[key];
+                    GStack_88 = new();
+                    GStack_88.mType = (EGAME_GOODS_TYPE)iVar3;
+                    GStack_88.mID = key;
+                    GStack_88.mRewardID = iVar4;
+                    GStack_88.mRewardValue = iVar5;
+                    GStack_88.mDescription_1 = pSVar7;
+                    GStack_88.mDescription_2 = pSVar8;
+                    GStack_88.mDescription_3 = pSVar9;
+                    pLVar10.Add(GStack_88);
+                    uVar12 = (uVar12) + (1);
+                } while ((uVar2) != (uVar12));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_OBJECT_BUFF(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        List<ObjectBuffTable> pLVar7;
+        string message;
+        long lVar8;
+        Dictionary<int, List<ObjectBuffTable>> this_02;
+        long uVar9;
+        ObjectBuffTable item;
+
+        var this_01 = this.DMOMBCAOLGL;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar8 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar9, 0]);
+                lVar8 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar9, 2]);
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar9, 3]);
+                lVar8 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar9, 4]);
+                bVar1 = this.DMOMBCAOLGL.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.DMOMBCAOLGL;
+                    pLVar7 = new();
+                    this_02.Add(key, pLVar7);
+                }
+                item = new();
+                item.mLvup_price = iVar5;
+                item.mMax_level = iVar4;
+                pLVar7 = this.DMOMBCAOLGL[key];
+                item.mLevel = iVar3;
+                item.mId = key;
+                pLVar7.Add(item);
+                uVar9 = (uVar9) + (1);
+            } while ((uVar2) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_PACKAGE(string NKHOBNCEKHD)
+    {
+        PackageStr auVar1;
+        bool bVar2;
+        int uVar3;
+        int key;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        string[,] this_00;
+        List<InnerPackageDataStr> this_01;
+        string message;
+        long lVar11;
+        long uVar12;
+        PackageStr value;
+        InnerPackageDataStr GStack_78;
+
+        var this_02 = this.PGFIPGFNBEE;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar3 = this_00.GetLength(0);
+        if ((0) < (uVar3))
+        {
+            uVar12 = 0;
+            do
+            {
+                lVar11 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar12, 0]);
+                lVar11 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar12, 1]);
+                lVar11 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar12, 2]);
+                lVar11 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar12, 3]);
+                lVar11 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar12, 4]);
+                lVar11 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar12, 5]);
+                lVar11 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar12, 6]);
+                bVar2 = this.PGFIPGFNBEE.ContainsKey(key);
+                if (bVar2)
+                {
+                    value = this.PGFIPGFNBEE[key];
+                    GStack_78 = new();
+                    GStack_78.mRewardTableID = iVar4;
+                    GStack_78.mRewardValue = iVar5;
+                    GStack_78.mQuantity = iVar6;
+                    GStack_78.mButtonOrder = iVar7;
+                    GStack_78.mFormType = iVar8;
+                    GStack_78.mRandomBoxId = iVar9;
+                    value.mRewards.Add(GStack_78);
+                    this.PGFIPGFNBEE[key] = value;
+                }
+                else
+                {
+                    this_01 = new();
+                    GStack_78 = new();
+                    GStack_78.mRewardTableID = iVar4;
+                    GStack_78.mRewardValue = iVar5;
+                    GStack_78.mQuantity = iVar6;
+                    GStack_78.mButtonOrder = iVar7;
+                    GStack_78.mFormType = iVar8;
+                    GStack_78.mRandomBoxId = iVar9;
+                    this_01.Add(GStack_78);
+                    auVar1 = new();
+                    auVar1.mRewards = this_01;
+                    auVar1.mTableID = key;
+                    this.PGFIPGFNBEE.Add(key, auVar1);
+                }
+                uVar12 = (uVar12) + (1);
+            } while ((uVar3) != (uVar12));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_PACKAGE_RSC(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        string[,] this_00;
+        string pSVar3;
+        string pSVar4;
+        string pSVar5;
+        string pSVar6;
+        string pSVar7;
+        string pSVar8;
+        string pSVar9;
+        string pSVar10;
+        string pSVar11;
+        string pSVar12;
+        string pSVar13;
+        string pSVar14;
+        string pSVar15;
+        GameDefine.PackageRscStr value;
+        long lVar16;
+        long uVar17;
+        GameDefine.PackageRscStr GStack_118;
+
+        var this_01 = this.DODNAAFEBJL;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar3 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar3, null);
+        }
+        else
+        {
+            uVar1 = this_00.GetLength(0);
+            if ((0) < (uVar1))
+            {
+                uVar17 = 0;
+                do
+                {
+                    lVar16 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar17, 0]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar3 = this.SafeToString(this_00[uVar17, 1]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar4 = this.SafeToString(this_00[uVar17, 2]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar5 = this.SafeToString(this_00[uVar17, 3]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar6 = this.SafeToString(this_00[uVar17, 4]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar7 = this.SafeToString(this_00[uVar17, 5]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar8 = this.SafeToString(this_00[uVar17, 6]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar17, 7]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar10 = this.SafeToString(this_00[uVar17, 8]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar11 = this.SafeToString(this_00[uVar17, 9]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar12 = this.SafeToString(this_00[uVar17, 10]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar13 = this.SafeToString(this_00[uVar17, 0xb]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar14 = this.SafeToString(this_00[uVar17, 0xc]);
+                    lVar16 = this_00.GetLength(1);
+                    pSVar15 = this.SafeToString(this_00[uVar17, 0xd]);
+                    GStack_118 = new();
+                    GStack_118.mRscID_Prt = 0;
+                    GStack_118.mRscID_Tha = 0;
+                    GStack_118.mRscID_Rus = 0;
+                    GStack_118.mRscID_Esp = 0;
+                    GStack_118.mRscID_Eng = 0;
+                    GStack_118.mRscID_Frn = 0;
+                    GStack_118.mRscID = 0;
+                    GStack_118.mRscID_Kor = 0;
+                    GStack_118.mRscID_Zhcn = 0;
+                    GStack_118.mRscID_Zhtw = 0;
+                    GStack_118.mRscID_Ger = 0;
+                    GStack_118.mRscID_Jpn = 0;
+                    GStack_118.mNameDescription = null;
+                    GStack_118.mDescription = null;
+                    GStack_118.mTableID = key;
+                    GStack_118.mRscTableID = pSVar3;
+                    GStack_118.mRscTableID_Kor = pSVar3;
+                    GStack_118.mRscTableID_Eng = pSVar4;
+                    GStack_118.mRscTableID_Frn = pSVar5;
+                    GStack_118.mRscTableID_Ger = pSVar6;
+                    GStack_118.mRscTableID_Jpn = pSVar7;
+                    GStack_118.mRscTableID_Zhcn = pSVar8;
+                    GStack_118.mRscTableID_Zhtw = pSVar9;
+                    GStack_118.mRscTableID_Rus = pSVar12;
+                    GStack_118.mRscTableID_Esp = pSVar13;
+                    GStack_118.mRscTableID_Prt = pSVar14;
+                    GStack_118.mRscTableID_Tha = pSVar15;
+                    GStack_118.mNameDescriptionTableID = pSVar10;
+                    GStack_118.mDescriptionDescriptionTableID = pSVar11;
+                    this.DODNAAFEBJL.Add(key, GStack_118);
+                    uVar17 = (uVar17) + (1);
+                } while ((uVar1) != (uVar17));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_PVP_DAILY_REWARD(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int key_00;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        Dictionary<int, Pvp_Daily_Reward> pDVar6;
+        string message;
+        long lVar7;
+        Dictionary<int, Dictionary<int, Pvp_Daily_Reward>> this_02;
+        long uVar8;
+        Pvp_Daily_Reward value;
+
+        var this_01 = this.PCODEKCCBEB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar7 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar8, 0]);
+                lVar7 = this_00.GetLength(1);
+                key_00 = int.Parse(this_00[uVar8, 1]);
+                lVar7 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar8, 2]);
+                lVar7 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar8, 3]);
+                bVar1 = this.PCODEKCCBEB.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.PCODEKCCBEB;
+                    pDVar6 = new();
+                    this_02.Add(key, pDVar6);
+                }
+                value = new();
+                value.mReward2 = iVar4;
+                value.mReward1 = iVar3;
+                pDVar6 = this.PCODEKCCBEB[key];
+                value.mWin = key_00;
+                value.mId = key;
+                pDVar6.Add(key_00, value);
+                uVar8 = (uVar8) + (1);
+            } while ((uVar2) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_PVP_GRADE(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        string[,] this_00;
+        string pSVar11;
+        List<PvpGrade> pLVar12;
+        long lVar13;
+        Dictionary<int, List<PvpGrade>> this_02;
+        long uVar14;
+        PvpGrade GStack_88;
+
+        var this_01 = this.GKPFLDDMJJF;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar11 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar11, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar14 = 0;
+            do
+            {
+                lVar13 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar14, 0]);
+                lVar13 = this_00.GetLength(1);
+                iVar3 = this.SafeToInt32(this_00[uVar14, 1]);
+                lVar13 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar14, 2]);
+                lVar13 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar14, 3]);
+                lVar13 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar14, 4]);
+                lVar13 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar14, 5]);
+                lVar13 = this_00.GetLength(1);
+                pSVar11 = this.SafeToString(this_00[uVar14, 6]);
+                lVar13 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar14, 7]);
+                lVar13 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar14, 8]);
+                bVar1 = this.GKPFLDDMJJF.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.GKPFLDDMJJF;
+                    pLVar12 = new();
+                    this_02.Add(key, pLVar12);
+                }
+                pLVar12 = this.GKPFLDDMJJF[key];
+                GStack_88 = new();
+                GStack_88.mId = key;
+                GStack_88.mPvp_grade = iVar3;
+                GStack_88.mStart_score = iVar4;
+                GStack_88.mMin_score = iVar5;
+                GStack_88.mMax_score = iVar6;
+                GStack_88.mHonor_point = iVar7;
+                GStack_88.mDescription = pSVar11;
+                GStack_88.mReset_score = iVar8;
+                GStack_88.mGuild_coin = iVar9;
+                pLVar12.Add(GStack_88);
+                uVar14 = (uVar14) + (1);
+            } while ((uVar2) != (uVar14));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_PVP_REWARD(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        string[,] this_00;
+        List<PvpReward> pLVar11;
+        string message;
+        long lVar12;
+        Dictionary<int, List<PvpReward>> this_02;
+        long uVar13;
+        PvpReward GStack_80;
+
+        var this_01 = this.DBOJPIDIMNA;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar13 = 0;
+            do
+            {
+                lVar12 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar13, 0]);
+                lVar12 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar13, 1]);
+                lVar12 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar13, 2]);
+                lVar12 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar13, 3]);
+                lVar12 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar13, 4]);
+                lVar12 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar13, 5]);
+                lVar12 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar13, 6]);
+                lVar12 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar13, 7]);
+                bVar1 = this.DBOJPIDIMNA.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.DBOJPIDIMNA;
+                    pLVar11 = new();
+                    this_02.Add(key, pLVar11);
+                }
+                pLVar11 = this.DBOJPIDIMNA[key];
+                GStack_80 = new();
+                GStack_80.mId = key;
+                GStack_80.mGrade = iVar3;
+                GStack_80.mUpper_rank = iVar4;
+                GStack_80.mLower_rank = iVar5;
+                GStack_80.mReward_1 = iVar6;
+                GStack_80.mReward_2 = iVar7;
+                GStack_80.mUpper_rank_percent = iVar8;
+                GStack_80.mLower_rank_percent = iVar9;
+                pLVar11.Add(GStack_80);
+                uVar13 = (uVar13) + (1);
+            } while ((uVar2) != (uVar13));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_PVP_WINNING_STREAK(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        PVP_GRADE_TYPE key;
+        int key_00;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        Dictionary<int, PvpWinningStreak> pDVar6;
+        string message;
+        long lVar7;
+        Dictionary<PVP_GRADE_TYPE, Dictionary<int, PvpWinningStreak>> this_02;
+        long uVar8;
+        GameDefine.PvpWinningStreak value;
+
+        var this_01 = this.AAIADKDJOOA;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar7 = this_00.GetLength(1);
+                key = (PVP_GRADE_TYPE)int.Parse(this_00[uVar8, 0]);
+                lVar7 = this_00.GetLength(1);
+                key_00 = int.Parse(this_00[uVar8, 1]);
+                lVar7 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar8, 2]);
+                lVar7 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar8, 3]);
+                bVar1 = this.AAIADKDJOOA.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.AAIADKDJOOA;
+                    pDVar6 = new();
+                    this_02.Add(key, pDVar6);
+                }
+                value = new();
+                value.mKeep_time = iVar4;
+                value.mAdd_score = iVar3;
+                pDVar6 = this.AAIADKDJOOA[key];
+                value.mWinning_streak = key_00;
+                value.mId = (int)key;
+                pDVar6.Add(key_00, value);
+                uVar8 = (uVar8) + (1);
+            } while ((uVar2) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_QUEST_ACHIEVEMENT(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        string[,] this_00;
+        string pSVar14;
+        string pSVar15;
+        string pSVar16;
+        long lVar17;
+        long uVar18;
+        QuestArchievementStr auStack_a8;
+
+        var this_01 = this.AANJGHPPAAL;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar14 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar14, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar18 = 0;
+            do
+            {
+                lVar17 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar18, 0]);
+                lVar17 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar18, 1]);
+                lVar17 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar18, 2]);
+                lVar17 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar18, 3]);
+                lVar17 = this_00.GetLength(1);
+                pSVar14 = this.SafeToString(this_00[uVar18, 4]);
+                lVar17 = this_00.GetLength(1);
+                pSVar15 = this.SafeToString(this_00[uVar18, 5]);
+                lVar17 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar18, 7]);
+                lVar17 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar18, 8]);
+                lVar17 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar18, 9]);
+                lVar17 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar18, 10]);
+                lVar17 = this_00.GetLength(1);
+                iVar10 = int.Parse(this_00[uVar18, 0xb]);
+                lVar17 = this_00.GetLength(1);
+                iVar11 = int.Parse(this_00[uVar18, 0xc]);
+                lVar17 = this_00.GetLength(1);
+                pSVar16 = this.SafeToString(this_00[uVar18, 0xd]);
+                lVar17 = this_00.GetLength(1);
+                iVar12 = int.Parse(this_00[uVar18, 0xe]);
+                auStack_a8 = new();
+                auStack_a8.mID = iVar2;
+                auStack_a8.mSubjectID = iVar3;
+                auStack_a8.mType = iVar4;
+                auStack_a8.mGroupID = iVar5;
+                auStack_a8.mTitle = pSVar14;
+                auStack_a8.mIcon_Res = pSVar15;
+                auStack_a8.mOpenValue = iVar6;
+                auStack_a8.mGotoType = iVar7;
+                auStack_a8.mGotoValue = iVar8;
+                auStack_a8.mCondition_Mode = (HighCond)iVar9;
+                auStack_a8.mCondition_Type = iVar10;
+                auStack_a8.mCondition_Value = iVar11;
+                auStack_a8.mCondition_Desc = pSVar16;
+                auStack_a8.mReward_ID = iVar12;
+                this.AANJGHPPAAL.Add(auStack_a8);
+                uVar18 = (uVar18) + (1);
+            } while ((uVar1) != (uVar18));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_QUEST_ACHIEVEMENT_SUBJECT(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        string[,] this_00;
+        string pSVar4;
+        string pSVar5;
+        long lVar6;
+        long uVar7;
+        QuestAchievementSubjectStr auStack_78;
+
+        var this_01 = this.EAFGMIFIJJP;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar4 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar4, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar7 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar7, 0]);
+                lVar6 = this_00.GetLength(1);
+                pSVar4 = this.SafeToString(this_00[uVar7, 1]);
+                lVar6 = this_00.GetLength(1);
+                pSVar5 = this.SafeToString(this_00[uVar7, 2]);
+                auStack_78 = new();
+                auStack_78.mID = iVar2;
+                auStack_78.mSubjectTextID = pSVar4;
+                auStack_78.mBarIconRsc = pSVar5;
+                this.EAFGMIFIJJP.Add(auStack_78);
+                uVar7 = (uVar7) + (1);
+            } while ((uVar1) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_QUEST_LIMITED(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        string[,] this_00;
+        string pSVar13;
+        string pSVar14;
+        string pSVar15;
+        long uVar16;
+        long lVar17;
+        QuestLimitedStr auStack_a8;
+
+        var this_01 = this.DHEGLHPLGOB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar13 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar13, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar16 = 0;
+            do
+            {
+                lVar17 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar16, 0]);
+                lVar17 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar16, 1]);
+                lVar17 = this_00.GetLength(1);
+                pSVar13 = this.SafeToString(this_00[uVar16, 2]);
+                lVar17 = this_00.GetLength(1);
+                pSVar14 = this.SafeToString(this_00[uVar16, 3]);
+                lVar17 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar16, 4]);
+                lVar17 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar16, 5]);
+                lVar17 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar16, 6]);
+                lVar17 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar16, 7]);
+                lVar17 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar16, 8]);
+                lVar17 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar16, 9]);
+                lVar17 = this_00.GetLength(1);
+                iVar10 = int.Parse(this_00[uVar16, 10]);
+                lVar17 = this_00.GetLength(1);
+                pSVar15 = this.SafeToString(this_00[uVar16, 0xb]);
+                lVar17 = this_00.GetLength(1);
+                iVar11 = int.Parse(this_00[uVar16, 0xc]);
+                auStack_a8 = new();
+                auStack_a8.mID = iVar2;
+                auStack_a8.mType = iVar3;
+                auStack_a8.mTitle = pSVar13;
+                auStack_a8.mIcon_Res = pSVar14;
+                auStack_a8.mOpenCondition = iVar4;
+                auStack_a8.mOpenValue = iVar5;
+                auStack_a8.mGotoType = iVar6;
+                auStack_a8.mGotoValue = iVar7;
+                auStack_a8.mCondition_Mode = (HighCond)iVar8;
+                auStack_a8.mCondition_Type = iVar9;
+                auStack_a8.mCondition_Value = iVar10;
+                auStack_a8.mCondition_Desc = pSVar15;
+                auStack_a8.mReward_ID = iVar11;
+                this.DHEGLHPLGOB.Add(auStack_a8);
+                uVar16 = (uVar16) + (1);
+            } while ((uVar1) != (uVar16));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_QUEST_MAIN(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        string[,] this_00;
+        string pSVar14;
+        string pSVar15;
+        string pSVar16;
+        string pSVar17;
+        long uVar18;
+        long lVar19;
+        QuestMainStr GStack_b0;
+
+        var this_01 = this.EGPEJLJDLCI;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar14 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar14, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar18 = 0;
+            do
+            {
+                lVar19 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar18, 0]);
+                lVar19 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar18, 1]);
+                lVar19 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar18, 2]);
+                lVar19 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar18, 3]);
+                lVar19 = this_00.GetLength(1);
+                pSVar14 = this.SafeToString(this_00[uVar18, 4]);
+                lVar19 = this_00.GetLength(1);
+                pSVar15 = this.SafeToString(this_00[uVar18, 5]);
+                lVar19 = this_00.GetLength(1);
+                pSVar16 = this.SafeToString(this_00[uVar18, 6]);
+                lVar19 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar18, 7]);
+                lVar19 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar18, 8]);
+                lVar19 = this_00.GetLength(1);
+                iVar8 = int.Parse(this_00[uVar18, 9]);
+                lVar19 = this_00.GetLength(1);
+                iVar9 = int.Parse(this_00[uVar18, 10]);
+                lVar19 = this_00.GetLength(1);
+                pSVar17 = this.SafeToString(this_00[uVar18, 0xb]);
+                lVar19 = this_00.GetLength(1);
+                iVar10 = int.Parse(this_00[uVar18, 0xc]);
+                lVar19 = this_00.GetLength(1);
+                iVar11 = int.Parse(this_00[uVar18, 0xd]);
+                lVar19 = this_00.GetLength(1);
+                iVar12 = int.Parse(this_00[uVar18, 0xe]);
+                GStack_b0 = new();
+                GStack_b0.mReward_Exp = 0;
+                GStack_b0.mID = iVar2;
+                GStack_b0.mChapter = iVar3;
+                GStack_b0.mPrev = iVar4;
+                GStack_b0.mType = (MainQuestType)iVar5;
+                GStack_b0.mTitle = pSVar14;
+                GStack_b0.mDescription = pSVar15;
+                GStack_b0.mIcon_Res = pSVar16;
+                GStack_b0.mGoto_Type = iVar6;
+                GStack_b0.mGoto_Value = iVar7;
+                GStack_b0.mCondition_Mode = (HighCond)iVar8;
+                GStack_b0.mCondition_Type = iVar9;
+                GStack_b0.mCondition_Desc = pSVar17;
+                GStack_b0.mCondition_Value = iVar10;
+                GStack_b0.mReward_ID = iVar11;
+                GStack_b0.mScenario_ID = iVar12;
+                this.EGPEJLJDLCI.Add(GStack_b0);
+                uVar18 = (uVar18) + (1);
+            } while ((uVar1) != (uVar18));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_RANDOM_BOX(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        string[,] this_00;
+        List<RandomBoxItemInfo> this_01;
+        long lVar6;
+        long uVar7;
+        string pSVar8;
+        string pSVar9;
+        long uVar10;
+        string pSVar11;
+        RandomBoxItemInfo auStack_80;
+
+        var this_02 = this.mBoxInfoDic;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar9 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar9, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar10 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar10, 0]);
+                this_01 = new();
+                uVar7 = 4;
+                do
+                {
+                    pSVar9 = this_00[uVar10, uVar7 - 3];
+                    pSVar11 = this_00[uVar10, uVar7 - 2];
+                    pSVar8 = this_00[uVar10, uVar7 - 1];
+                    iVar3 = int.Parse(this_00[uVar10, uVar7]);
+                    bVar1 = pSVar9.Equals("0");
+                    if (!(bVar1))
+                    {
+                        auStack_80 = new();
+                        auStack_80.mTitle = pSVar9;
+                        auStack_80.mDescription = pSVar11;
+                        auStack_80.mCommonRscId = pSVar8;
+                        auStack_80.mCount = iVar3;
+                        this_01.Add(auStack_80);
+                    }
+                    uVar7 = (uVar7) + (4);
+                } while ((uVar7) != (0x14));
+                this.mBoxInfoDic.Add(key, this_01);
+                uVar10 = (uVar10) + (1);
+            } while ((uVar10) != (uVar2));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_REGULAR_SCHEDULE(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        string[,] this_00;
+        string pSVar8;
+        string pSVar9;
+        List<RegularScheduleTable> pLVar10;
+        long lVar11;
+        long uVar12;
+        Dictionary<int, List<RegularScheduleTable>> this_02;
+        RegularScheduleTable auStack_88;
+
+        var this_01 = this.AHENGMNBLIG;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar8 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar8, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar12 = 0;
+            do
+            {
+                lVar11 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar12, 0]);
+                lVar11 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar12, 1]);
+                lVar11 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar12, 2]);
+                lVar11 = this_00.GetLength(1);
+                pSVar8 = this.SafeToString(this_00[uVar12, 3]);
+                lVar11 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar12, 4]);
+                lVar11 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar12, 5]);
+                lVar11 = this_00.GetLength(1);
+                pSVar9 = this.SafeToString(this_00[uVar12, 6]);
+                bVar1 = this.AHENGMNBLIG.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.AHENGMNBLIG;
+                    pLVar10 = new();
+                    this_02.Add(key, pLVar10);
+                }
+                pLVar10 = this.AHENGMNBLIG[key];
+                auStack_88 = new();
+                auStack_88.mId = key;
+                auStack_88.mScheduleType = (RegularScheduleTable.eSCHEDULE_TYPE)iVar3;
+                auStack_88.mStartDay = (GameDefine.DayOfWeek)iVar4;
+                auStack_88.mStartTime = pSVar8;
+                auStack_88.mStartDate = iVar5;
+                auStack_88.mEndDate = iVar6;
+                auStack_88.mEndTime = pSVar9;
+                pLVar10.Add(auStack_88);
+                uVar12 = (uVar12) + (1);
+            } while ((uVar2) != (uVar12));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_REWARD(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        string[,] this_00;
+        List<RewardTableStr> pLVar9;
+        string pSVar10;
+        long lVar13;
+        long uVar14;
+        RewardTableStr auStack_98;
+
+        var this_01 = this.KHIAINPBEEP;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar10 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar10, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar14 = 0;
+                do
+                {
+                    lVar13 = this_00.GetLength(1);
+                    key = int.Parse(this_00[uVar14, 0]);
+                    bVar1 = this.KHIAINPBEEP.ContainsKey(key);
+                    if (bVar1)
+                    {
+                        pLVar9 = this.KHIAINPBEEP[key];
+                        lVar13 = this_00.GetLength(1);
+                        iVar3 = int.Parse(this_00[uVar14, 1]);
+                        lVar13 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar14, 2]);
+                        lVar13 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar14, 3]);
+                        lVar13 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar14, 4]);
+                        lVar13 = this_00.GetLength(1);
+                        pSVar10 = this.SafeToString(this_00[uVar14, 5]);
+                        lVar13 = this_00.GetLength(1);
+                        iVar7 = int.Parse(this_00[uVar14, 7]);
+                        auStack_98 = new();
+                        auStack_98.mType = (EGAME_GOODS_TYPE)iVar3;
+                        auStack_98.mID = key;
+                        auStack_98.mRewardID = iVar4;
+                        auStack_98.mReward_value = iVar5;
+                        auStack_98.mRate = iVar6;
+                        auStack_98.mTitle = pSVar10;
+                        auStack_98.mEvent = iVar7;
+                        pLVar9.Add(auStack_98);
+                        this.KHIAINPBEEP[key] = pLVar9;
+                    }
+                    else
+                    {
+                        lVar13 = this_00.GetLength(1);
+                        iVar3 = int.Parse(this_00[uVar14, 1]);
+                        lVar13 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar14, 2]);
+                        lVar13 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar14, 3]);
+                        lVar13 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar14, 4]);
+                        lVar13 = this_00.GetLength(1);
+                        pSVar10 = this.SafeToString(this_00[uVar14, 5]);
+                        lVar13 = this_00.GetLength(1);
+                        iVar7 = int.Parse(this_00[uVar14, 7]);
+                        pLVar9 = new();
+                        auStack_98 = new();
+                        auStack_98.mType = (EGAME_GOODS_TYPE)iVar3;
+                        auStack_98.mID = key;
+                        auStack_98.mRewardID = iVar4;
+                        auStack_98.mReward_value = iVar5;
+                        auStack_98.mRate = iVar6;
+                        auStack_98.mTitle = pSVar10;
+                        auStack_98.mEvent = iVar7;
+                        pLVar9.Add(auStack_98);
+                        this.KHIAINPBEEP.Add(key, pLVar9);
+                    }
+                    uVar14 = (uVar14) + (1);
+                } while ((uVar2) != (uVar14));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SCENARIO(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        Narrator[] pGVar6;
+        string[] pSVar7;
+        string pSVar9;
+        string pSVar10;
+        string pSVar11;
+        string pSVar12;
+        long lVar13;
+        long uVar14;
+        long uVar15;
+        long uVar16;
+        StoryTableStr auStack_b0;
+
+        var this_01 = this.DDNPKOLJKFD;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar9 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar9, null);
+        }
+        else
+        {
+            uVar1 = this_00.GetLength(0);
+            if ((0) < (uVar1))
+            {
+                uVar15 = 0;
+                do
+                {
+                    pGVar6 = new StoryTableStr.Narrator[3];
+                    pSVar7 = new string[4];
+                    lVar13 = this_00.GetLength(1);
+                    iVar2 = int.Parse(this_00[uVar15, 0]);
+                    lVar13 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar15, 1]);
+                    lVar13 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar15, 2]);
+                    lVar13 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar15, 3]);
+                    pGVar6[0].mState = (Story.Enum.NarratorState)iVar5;
+                    lVar13 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar15, 4]);
+                    pGVar6[0].mRscName = pSVar9;
+                    lVar13 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar15, 5]);
+                    pGVar6[0].mEmotion = (Story.Enum.EmotionType)iVar5;
+                    lVar13 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar15, 6]);
+                    pGVar6[1].mState = (Story.Enum.NarratorState)iVar5;
+                    lVar13 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar15, 7]);
+                    pGVar6[1].mRscName = pSVar9;
+                    lVar13 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar15, 8]);
+                    pGVar6[1].mEmotion = (Story.Enum.EmotionType)iVar5;
+                    lVar13 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar15, 9]);
+                    pGVar6[2].mState = (Story.Enum.NarratorState)iVar5;
+                    lVar13 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar15, 10]);
+                    pGVar6[2].mRscName = pSVar9;
+                    lVar13 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar15, 0xb]);
+                    pGVar6[2].mEmotion = (Story.Enum.EmotionType)iVar5;
+                    lVar13 = this_00.GetLength(1);
+                    pSVar9 = this.SafeToString(this_00[uVar15, 0xc]);
+                    lVar13 = this_00.GetLength(1);
+                    pSVar10 = this.SafeToString(this_00[uVar15, 0xd]);
+                    lVar13 = this_00.GetLength(1);
+                    pSVar11 = this.SafeToString(this_00[uVar15, 0xe]);
+                    uVar14 = 0;
+                    do
+                    {
+                        uVar16 = this_00.GetLength(1);
+                        pSVar12 = this.SafeToString(this_00[uVar15, uVar14 + 0xf]);
+                        uVar16 = (uVar14) + (1);
+                        pSVar7[uVar14] = pSVar12;
+                        uVar14 = uVar16;
+                    } while ((uVar16) != (4));
+                    lVar13 = this_00.GetLength(1);
+                    pSVar12 = this.SafeToString(this_00[uVar15, 0x13]);
+                    auStack_b0 = new();
+                    auStack_b0.mBgSpriteName = null;
+                    auStack_b0.mBgAtalsPath = null;
+                    auStack_b0.mID = iVar2;
+                    auStack_b0.mMainType = (Story.Enum.MainType)iVar3;
+                    auStack_b0.mOrder = iVar4;
+                    auStack_b0.mText = pSVar10;
+                    auStack_b0.mName = pSVar9;
+                    auStack_b0.mValues = pSVar7;
+                    auStack_b0.mNarrators = pGVar6;
+                    auStack_b0.mAssetRsc = pSVar11;
+                    auStack_b0.mVoiceSoundTableID = pSVar12;
+                    this.DDNPKOLJKFD.Add(auStack_b0);
+                    uVar15 = (uVar15) + (1);
+                } while ((uVar15) != (uVar1));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SCENARIO_RSC(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        string[,] this_00;
+        int[] pIVar3;
+        string pSVar5;
+        string pSVar6;
+        string pSVar7;
+        long lVar10;
+        long uVar11;
+        long uVar12;
+        StoryRscTableStr GStack_80;
+
+        var this_01 = this.HACDJCIBMGB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar5 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar5, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar12 = 0;
+            do
+            {
+                pIVar3 = new int[5];
+                lVar10 = this_00.GetLength(1);
+                pSVar5 = this.SafeToString(this_00[uVar12, 0]);
+                uVar11 = 0;
+                do
+                {
+                    iVar2 = int.Parse(this_00[uVar12, uVar11 + 1]);
+                    pIVar3[uVar11] = iVar2;
+                    uVar11 = (uVar11) + (1);
+                } while ((uVar11) != (5));
+                pSVar6 = this.SafeToString(this_00[uVar12, 6]);
+                lVar10 = this_00.GetLength(1);
+                pSVar7 = this.SafeToString(this_00[uVar12, 7]);
+                GStack_80 = new();
+                GStack_80.textID = pSVar5;
+                GStack_80.mAwakenIDs = pIVar3;
+                GStack_80.mNormalCharRscID = pSVar6;
+                GStack_80.mAwakenCharRscID = pSVar7;
+                this.HACDJCIBMGB.Add(GStack_80);
+                uVar12 = (uVar12) + (1);
+            } while ((uVar12) != (uVar1));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SCENARIO_SCLASS_REWARD(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        string[,] this_00;
+        string message;
+        long lVar8;
+        long uVar9;
+        Scenario_SClass_Reward GStack_78;
+
+        var this_01 = this.JPHGGCOPMFN;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar9 = 0;
+            do
+            {
+                lVar8 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar9, 0]);
+                lVar8 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar9, 1]);
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar9, 2]);
+                lVar8 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar9, 3]);
+                lVar8 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar9, 4]);
+                GStack_78 = new();
+                GStack_78.mId = iVar2;
+                GStack_78.mDifficulty = iVar3;
+                GStack_78.mCount = iVar4;
+                GStack_78.mReward_id = iVar5;
+                GStack_78.mReward_value = iVar6;
+                this.JPHGGCOPMFN.Add(GStack_78);
+                uVar9 = (uVar9) + (1);
+            } while ((uVar1) != (uVar9));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SEASONAL_SCHEDULE(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int key;
+        int key_00;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string pSVar7;
+        string pSVar8;
+        long iVar9;
+        Dictionary<int, SeasonalScheduleTable> pDVar10;
+        long lVar11;
+        long uVar12;
+        Dictionary<int, Dictionary<int, SeasonalScheduleTable>> this_02;
+        SeasonalScheduleTable iStack_90;
+
+        var this_01 = this.CFCCDMKONPB;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar12 = 0;
+            do
+            {
+                lVar11 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar12, 0]);
+                lVar11 = this_00.GetLength(1);
+                key_00 = int.Parse(this_00[uVar12, 1]);
+                lVar11 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar12, 2]);
+                lVar11 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar12, 3]);
+                lVar11 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar12, 4]);
+                lVar11 = this_00.GetLength(1);
+                pSVar7 = this.SafeToString(this_00[uVar12, 5]);
+                lVar11 = this_00.GetLength(1);
+                pSVar8 = this.SafeToString(this_00[uVar12, 6]);
+                lVar11 = this_00.GetLength(1);
+                iVar9 = this.SafeToInt64(this_00[uVar12, 7]);
+                bVar1 = this.CFCCDMKONPB.ContainsKey(key);
+                if (!(bVar1))
+                {
+                    this_02 = this.CFCCDMKONPB;
+                    pDVar10 = new();
+                    this_02.Add(key, pDVar10);
+                }
+                pDVar10 = this.CFCCDMKONPB[key];
+                iStack_90 = new();
+                iStack_90.mId = key;
+                iStack_90.mSeason = key_00;
+                iStack_90.mSeason_schedule_type = (SEASON_SCHEDULE_TYPE)iVar3;
+                iStack_90.mSeason_weeks = iVar4;
+                iStack_90.mSeason_start_day = (GameDefine.DayOfWeek)iVar5;
+                iStack_90.mSeason_start_time = pSVar7;
+                iStack_90.mSeason_start_date = pSVar8;
+                iStack_90.mDuringtime_sec = iVar9;
+                pDVar10.Add(key_00, iStack_90);
+                uVar12 = (uVar12) + (1);
+            } while ((uVar2) != (uVar12));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SERVER_CODE(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        EGAME_SERVER value;
+        string[,] this_00;
+        string pSVar5;
+        long uVar6;
+
+        var this_01 = this.mCountryServerDictionary;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, true);
+        if ((this_00) == (null))
+        {
+            pSVar5 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar5, null);
+            return;
+        }
+        uVar2 = this_00.GetLength(0);
+        if ((0) < (uVar2))
+        {
+            uVar6 = 0;
+            do
+            {
+                pSVar5 = this_00[uVar6, 0];
+                value = (EGAME_SERVER)int.Parse(this_00[uVar6, 1]);
+                bVar1 = this.mCountryServerDictionary.ContainsKey(pSVar5);
+                if (!(bVar1))
+                {
+                    this.mCountryServerDictionary.Add(pSVar5, value);
+                }
+                uVar6 = (uVar6) + (1);
+            } while ((uVar2) != (uVar6));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SHOP(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int uVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        int iVar17;
+        int iVar18;
+        int iVar19;
+        int iVar20;
+        int iVar21;
+        int iVar22;
+        int iVar23;
+        int iVar24;
+        int iVar25;
+        int iVar26;
+        int iVar27;
+        string[,] this_00;
+        long iVar29;
+        string pSVar30;
+        string pSVar31;
+        string pSVar32;
+        string pSVar33;
+        string pSVar34;
+        string pSVar35;
+        string pSVar36;
+        string pSVar37;
+        string pSVar38;
+        string pSVar39;
+        long lVar40;
+        long uVar41;
+        double dVar42;
+        ShopStr auStack_170;
+
+        var this_01 = this.BNOHKHBEBEI;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar30 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar30, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar41 = 0;
+                do
+                {
+                    lVar40 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar41, 0]);
+                    bVar1 = this.IsBlockShopTable(iVar3);
+                    if (!(bVar1))
+                    {
+                        lVar40 = this_00.GetLength(1);
+                        iVar3 = int.Parse(this_00[uVar41, 0]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar41, 1]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar41, 2]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar41, 3]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar29 = long.Parse(this_00[uVar41, 4]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar7 = int.Parse(this_00[uVar41, 5]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar8 = int.Parse(this_00[uVar41, 6]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar9 = int.Parse(this_00[uVar41, 7]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar30 = this.SafeToString(this_00[uVar41, 8]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar31 = this.SafeToString(this_00[uVar41, 9]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar32 = this.SafeToString(this_00[uVar41, 10]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar33 = this.SafeToString(this_00[uVar41, 0xb]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar34 = this.SafeToString(this_00[uVar41, 0xc]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar35 = this.SafeToString(this_00[uVar41, 0xd]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar10 = int.Parse(this_00[uVar41, 0xe]);
+                        lVar40 = this_00.GetLength(1);
+                        uVar11 = int.Parse(this_00[uVar41, 0xf]);
+                        lVar40 = this_00.GetLength(1);
+                        dVar42 = this.SafeToDouble(this_00[uVar41, 0x10]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar41, 0x11]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar41, 0x12]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar14 = int.Parse(this_00[uVar41, 0x13]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar15 = int.Parse(this_00[uVar41, 0x16]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar36 = this.SafeToString(this_00[uVar41, 0x17]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar37 = this.SafeToString(this_00[uVar41, 0x18]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar16 = int.Parse(this_00[uVar41, 0x19]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar17 = int.Parse(this_00[uVar41, 0x1a]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar38 = this.SafeToString(this_00[uVar41, 0x1c]);
+                        lVar40 = this_00.GetLength(1);
+                        pSVar39 = this.SafeToString(this_00[uVar41, 0x1d]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar18 = int.Parse(this_00[uVar41, 0x1e]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar19 = int.Parse(this_00[uVar41, 0x1f]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar20 = int.Parse(this_00[uVar41, 0x20]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar21 = int.Parse(this_00[uVar41, 0x22]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar22 = int.Parse(this_00[uVar41, 0x24]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar23 = int.Parse(this_00[uVar41, 0x25]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar24 = int.Parse(this_00[uVar41, 0x26]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar25 = int.Parse(this_00[uVar41, 0x27]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar26 = int.Parse(this_00[uVar41, 0x29]);
+                        lVar40 = this_00.GetLength(1);
+                        iVar27 = int.Parse(this_00[uVar41, 0x2a]);
+                        auStack_170 = new();
+                        auStack_170.mProductTitle = null;
+                        auStack_170.mProductDescription = null;
+                        auStack_170.mProductDescription2 = null;
+                        auStack_170.mProductDescription3 = null;
+                        auStack_170.mPopupDescription = null;
+                        auStack_170.mId = iVar3;
+                        auStack_170.mShopType = (Shop_Type)iVar4;
+                        auStack_170.mDisplayCondition = iVar6;
+                        auStack_170.mDisplayTime = iVar29;
+                        auStack_170.mPackageId = iVar7;
+                        auStack_170.mDisplayOrder = iVar8;
+                        auStack_170.mProductSize = (Shop_Product_Size)iVar9;
+                        auStack_170.mProductRsc = pSVar30;
+                        auStack_170.mProductTitleTableId = pSVar31;
+                        auStack_170.mProductDescriptionTableId = pSVar32;
+                        auStack_170.mProductDescription2TableId = pSVar33;
+                        auStack_170.mProductDescription3TableId = pSVar34;
+                        auStack_170.mPopupDescriptionTableId = pSVar35;
+                        auStack_170.mProductBadge = (Shop_Product_Badge)iVar10;
+                        auStack_170.mPriceId = uVar11;
+                        auStack_170.mPriceValue = dVar42;
+                        auStack_170.mRepeatPurchaseLimit = iVar12;
+                        auStack_170.mRepeatPurchaseCount = iVar13;
+                        auStack_170.mReceiveMail = (iVar14) != (0);
+                        auStack_170.mOfferCount = iVar15;
+                        auStack_170.mDisplayStartTime = pSVar36;
+                        auStack_170.mDisplayEndTime = pSVar37;
+                        auStack_170.mDetailPopup = iVar16;
+                        auStack_170.mSpotScene = iVar17;
+                        auStack_170.mPidIOS = pSVar39;
+                        auStack_170.mPidAnd = pSVar38;
+                        auStack_170.mPackageRsc = iVar18;
+                        auStack_170.mPricePos = iVar19;
+                        auStack_170.mDailyPackageId = iVar20;
+                        auStack_170.mPackageRsc2 = iVar21;
+                        auStack_170.mHotItemOrder = iVar22;
+                        auStack_170.mShopTabTmp = iVar5;
+                        auStack_170.mOrderFix = (iVar23) == (1);
+                        auStack_170.mCostume = iVar24;
+                        auStack_170.mBackground = iVar25;
+                        auStack_170.mIsRePurchase = iVar26;
+                        auStack_170.mHideGroup = iVar27;
+                        this.BNOHKHBEBEI.Add(auStack_170);
+                    }
+                    uVar41 = (uVar41) + (1);
+                } while ((uVar2) != (uVar41));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SOUND(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        string pSVar10;
+        string[,] this_00;
+        string value;
+        string pSVar13;
+        string[] pSVar14;
+        int uVar16;
+        long lVar18;
+        string pSVar19;
+        long uVar20;
+        float fVar21;
+        float fVar22;
+        SystemLanguage SStack_a4;
+        GameDefine.SoundStr pSStack_a0;
+
+        SStack_a4 = Application.systemLanguage;
+        pSVar10 = SStack_a4.ToString();
+        var pTVar17 = this.JOCPLLLPCBI;
+        this.IAOCLHJMCCH = pSVar10;
+        pTVar17.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar10 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar10, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar20 = 0;
+                do
+                {
+                    lVar18 = this_00.GetLength(1);
+                    pSVar10 = this.SafeToString(this_00[uVar20, 0]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar20, 1]);
+                    lVar18 = this_00.GetLength(1);
+                    value = this.SafeToString(this_00[uVar20, 2]);
+                    pSVar19 = this.IAOCLHJMCCH;
+                    SStack_a4 = SystemLanguage.Japanese;
+                    pSVar13 = SStack_a4.ToString();
+                    bVar1 = pSVar19.Equals(pSVar13);
+                    if (bVar1)
+                    {
+                        lVar18 = this_00.GetLength(1);
+                        value = this.SafeToString(this_00[uVar20, 3]);
+                    }
+                    else
+                    {
+                        pSVar19 = this.IAOCLHJMCCH;
+                        SStack_a4 = SystemLanguage.ChineseTraditional;
+                        pSVar13 = SStack_a4.ToString();
+                        bVar1 = pSVar19.Equals(pSVar13);
+                        if (bVar1)
+                        {
+                            lVar18 = this_00.GetLength(1);
+                            value = this.SafeToString(this_00[uVar20, 3]);
+                        }
+                    }
+                    bVar1 = string.IsNullOrEmpty(value);
+                    List<string> pTVar17_1 = null;
+                    if (!(bVar1))
+                    {
+                        pTVar17_1 = new();
+                        pSVar14 = SafeToSplit(value, ';', -(1));
+                        if (((pSVar14) != (null)))
+                        {
+                            var iVar15 = pSVar14.Length;
+                            if (0 < iVar15)
+                            {
+                                uVar16 = 0;
+                                do
+                                {
+                                    pTVar17_1.Add(pSVar14[uVar16]);
+                                    iVar15 = pSVar14.Length;
+                                    uVar16 = (uVar16) + (1);
+                                } while ((uVar16) < (iVar15));
+                            }
+                        }
+                    }
+                    lVar18 = this_00.GetLength(1);
+                    fVar21 = float.Parse(this_00[uVar20, 4]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar4 = int.Parse(this_00[uVar20, 5]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar5 = int.Parse(this_00[uVar20, 6]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar6 = int.Parse(this_00[uVar20, 7]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar7 = int.Parse(this_00[uVar20, 8]);
+                    lVar18 = this_00.GetLength(1);
+                    iVar8 = int.Parse(this_00[uVar20, 9]);
+                    lVar18 = this_00.GetLength(1);
+                    fVar22 = float.Parse(this_00[uVar20, 10]);
+                    pSStack_a0 = new();
+                    pSStack_a0.mTextID = pSVar10;
+                    pSStack_a0.mType = (UPSoundManager.Type)iVar3;
+                    pSStack_a0.mListFileName = pTVar17_1;
+                    pSStack_a0.mDelay = fVar21;
+                    pSStack_a0.mPriority = iVar4;
+                    pSStack_a0.mLoop = (iVar5) != (0);
+                    pSStack_a0.mFade = (iVar6) != (0);
+                    pSStack_a0.mMapProperty = (iVar7) != (0);
+                    pSStack_a0.mUseRandom = iVar8;
+                    pSStack_a0.mLimitOverlap = fVar22;
+                    this.JOCPLLLPCBI[pSVar10] = pSStack_a0;
+                    uVar20 = (uVar20) + (1);
+                } while ((uVar20) != (uVar2));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SPECIAL_MISSION(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        string[,] this_00;
+        string pSVar9;
+        string pSVar10;
+        string pSVar11;
+        string pSVar12;
+        long lVar13;
+        long uVar14;
+        SpecialMissionStr GStack_a8;
+
+        var this_01 = this.CGAODGNIEKF;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar9 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar9, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar14 = 0;
+            do
+            {
+                lVar13 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar14, 0]);
+                lVar13 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar14, 1]);
+                lVar13 = this_00.GetLength(1);
+                pSVar9 = this.SafeToString(this_00[uVar14, 2]);
+                lVar13 = this_00.GetLength(1);
+                pSVar10 = this.SafeToString(this_00[uVar14, 3]);
+                lVar13 = this_00.GetLength(1);
+                pSVar11 = this.SafeToString(this_00[uVar14, 4]);
+                lVar13 = this_00.GetLength(1);
+                pSVar12 = this.SafeToString(this_00[uVar14, 5]);
+                lVar13 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar14, 6]);
+                lVar13 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar14, 7]);
+                lVar13 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar14, 8]);
+                lVar13 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar14, 9]);
+                GStack_a8 = new();
+                GStack_a8.mCondition = null;
+                GStack_a8.mCondition_1 = null;
+                GStack_a8.mId = iVar2;
+                GStack_a8.mClearValue = iVar3;
+                GStack_a8.mConditionDescId = pSVar9;
+                GStack_a8.mConditionDescId_1 = pSVar10;
+                GStack_a8.mIconRes = pSVar11;
+                GStack_a8.mIconRes_1 = pSVar12;
+                GStack_a8.mRewardId = iVar4;
+                GStack_a8.mPackageId = iVar5;
+                GStack_a8.mSpecialType = iVar6;
+                GStack_a8.mSpecialDay = iVar7;
+                this.CGAODGNIEKF.Add(GStack_a8);
+                uVar14 = (uVar14) + (1);
+            } while ((uVar1) != (uVar14));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_STAT_FORMULA(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string message;
+        long lVar7;
+        long uVar8;
+        StatFormual item;
+
+        var this_01 = this.IOKCBJAJFHE;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar7 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar8, 0]);
+                lVar7 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar8, 1]);
+                lVar7 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar8, 2]);
+                lVar7 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar8, 3]);
+                item = new();
+                item.mReferenceValue = iVar5;
+                item.mLevel = iVar4;
+                item.mGrade = iVar3;
+                item.mBornGrade = iVar2;
+                this.IOKCBJAJFHE.Add(item);
+                uVar8 = (uVar8) + (1);
+            } while ((uVar1) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SUB_TITLE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        string[,] this_00;
+        string pSVar3;
+        string pSVar4;
+        long lVar5;
+        long uVar6;
+        GameDefine.SubTitle iStack_78;
+
+        var this_01 = this.DBHGOGKNFKI;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar3 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar3, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar6 = 0;
+            do
+            {
+                lVar5 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar6, 0]);
+                lVar5 = this_00.GetLength(1);
+                pSVar3 = this.SafeToString(this_00[uVar6, 1]);
+                lVar5 = this_00.GetLength(1);
+                pSVar4 = this.SafeToString(this_00[uVar6, 2]);
+                iStack_78 = new();
+                iStack_78.mId = key;
+                iStack_78.mDescription = pSVar3;
+                iStack_78.mVoiceSoundTableID = pSVar4;
+                this.DBHGOGKNFKI.Add(key, iStack_78);
+                uVar6 = (uVar6) + (1);
+            } while ((uVar1) != (uVar6));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SUDDEN_DEATH(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        string message;
+        long lVar6;
+        long uVar7;
+        GameDefine.SuddenDeathStr value;
+
+        var this_01 = this.KKBKBGFEMOL;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar7 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar7, 0]);
+                lVar6 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar7, 1]);
+                lVar6 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar7, 2]);
+                lVar6 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar7, 3]);
+                value = new();
+                value.mIncrease_damage_rate = iVar4;
+                value.mAccumulate_interval = iVar3;
+                value.mActivate_timing = iVar2;
+                value.mID = key;
+                this.KKBKBGFEMOL.Add(key, value);
+                uVar7 = (uVar7) + (1);
+            } while ((uVar1) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_SUMMON(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        int iVar17;
+        string[,] this_00;
+        List<int> pLVar19;
+        string pSVar20;
+        string pSVar21;
+        string pSVar22;
+        string pSVar23;
+        string pSVar24;
+        string pSVar25;
+        string pSVar26;
+        long lVar27;
+        long uVar28;
+        SummonInfoStr auStack_100;
+
+        var this_01 = this.DFGAGHCLFJP;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar20 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar20, null);
+        }
+        else
+        {
+            uVar2 = this_00.GetLength(0);
+            if ((0) < (uVar2))
+            {
+                uVar28 = 0;
+                do
+                {
+                    lVar27 = this_00.GetLength(1);
+                    iVar3 = int.Parse(this_00[uVar28, 0]);
+                    bVar1 = this.DFGAGHCLFJP.ContainsKey(iVar3);
+                    if (bVar1)
+                    {
+                        auStack_100 = this.DFGAGHCLFJP[iVar3];
+                        pLVar19 = auStack_100.mRewardProductList;
+                        lVar27 = this_00.GetLength(1);
+                        iVar3 = int.Parse(this_00[uVar28, 2]);
+                        pLVar19.Add(iVar3);
+                    }
+                    else
+                    {
+                        lVar27 = this_00.GetLength(1);
+                        iVar4 = int.Parse(this_00[uVar28, 1]);
+                        pLVar19 = new();
+                        lVar27 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar28, 2]);
+                        pLVar19.Add(iVar5);
+                        lVar27 = this_00.GetLength(1);
+                        iVar5 = int.Parse(this_00[uVar28, 4]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar6 = int.Parse(this_00[uVar28, 7]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar7 = int.Parse(this_00[uVar28, 8]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar8 = int.Parse(this_00[uVar28, 9]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar9 = int.Parse(this_00[uVar28, 10]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar10 = int.Parse(this_00[uVar28, 0xb]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar11 = int.Parse(this_00[uVar28, 0xc]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar12 = int.Parse(this_00[uVar28, 0xd]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar13 = int.Parse(this_00[uVar28, 0xe]);
+                        lVar27 = this_00.GetLength(1);
+                        pSVar20 = this.SafeToString(this_00[uVar28, 0xf]);
+                        lVar27 = this_00.GetLength(1);
+                        pSVar21 = this.SafeToString(this_00[uVar28, 0x10]);
+                        lVar27 = this_00.GetLength(1);
+                        pSVar22 = this.SafeToString(this_00[uVar28, 0x11]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar14 = int.Parse(this_00[uVar28, 0x12]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar15 = int.Parse(this_00[uVar28, 0x13]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar16 = int.Parse(this_00[uVar28, 0x14]);
+                        lVar27 = this_00.GetLength(1);
+                        pSVar23 = this.SafeToString(this_00[uVar28, 0x15]);
+                        lVar27 = this_00.GetLength(1);
+                        pSVar24 = this.SafeToString(this_00[uVar28, 0x16]);
+                        lVar27 = this_00.GetLength(1);
+                        iVar17 = int.Parse(this_00[uVar28, 0x18]);
+                        lVar27 = this_00.GetLength(1);
+                        pSVar25 = this.SafeToString(this_00[uVar28, 0x19]);
+                        lVar27 = this_00.GetLength(1);
+                        pSVar26 = this.SafeToString(this_00[uVar28, 0x1a]);
+                        auStack_100 = new();
+                        auStack_100.mTabType = 0;
+                        auStack_100.mPriceType = (EGAME_GOODS_TYPE)iVar8;
+                        auStack_100.mShopDimRsc = 0;
+                        auStack_100.mShopRsc = 0;
+                        auStack_100.mTitleStr = null;
+                        auStack_100.mHavePriceTypeTextStr = null;
+                        auStack_100.mId = iVar3;
+                        auStack_100.mType = iVar4;
+                        auStack_100.mRewardProductList = pLVar19;
+                        auStack_100.mResultEffect = iVar5;
+                        auStack_100.mTutorialFlag = iVar6;
+                        auStack_100.mOrder = iVar7;
+                        auStack_100.mPriceValue = iVar9;
+                        auStack_100.mGoldValue = iVar10;
+                        auStack_100.mButtonRepeatValue = iVar11;
+                        auStack_100.mStartDate = iVar12;
+                        auStack_100.mEndDate = iVar13;
+                        auStack_100.mShopRscTableIDStr = pSVar20;
+                        auStack_100.mTitleDescriptionTableIDStr = pSVar21;
+                        auStack_100.mHavePriceTypeTextDescriptionTableIDStr = pSVar22;
+                        auStack_100.mHide = iVar14;
+                        auStack_100.mOfferwallHour = iVar15;
+                        auStack_100.mSummonRetry = iVar16;
+                        auStack_100.mResultRscTableIDStr = pSVar23;
+                        auStack_100.mShopDimRscTableIDStr = pSVar24;
+                        auStack_100.mPoint = iVar17;
+                        auStack_100.mPointTitle = pSVar25;
+                        auStack_100.mPointRsc = pSVar26;
+                        this.DFGAGHCLFJP.Add(iVar3, auStack_100);
+                    }
+                    uVar28 = (uVar28) + (1);
+                } while ((uVar2) != (uVar28));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_TRAINING_MISSION(string NKHOBNCEKHD)
+    {
+        TrainingMissionStr pGVar1;
+        bool bVar2;
+        int uVar3;
+        int iVar4;
+        string[,] this_00;
+        string pSVar6;
+        long lVar8;
+        List<TrainingMissionStr> pLVar9;
+        long uVar10;
+        TrainingMissionStr auStack_f0;
+        TrainingMissionStr GStack_a8;
+
+        var this_03 = this.PODCKFOCBDD;
+        this_03.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar6 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar6, null);
+            return;
+        }
+        uVar3 = this_00.GetLength(0);
+        if ((0) < (uVar3))
+        {
+            uVar10 = 0;
+            do
+            {
+                pGVar1 = new();
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar10, 0]);
+                pGVar1.mId = iVar4;
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar10, 1]);
+                pGVar1.mGroupId = iVar4;
+                lVar8 = this_00.GetLength(1);
+                pSVar6 = this.SafeToString(this_00[uVar10, 2]);
+                pGVar1.mTitle = pSVar6;
+                lVar8 = this_00.GetLength(1);
+                pSVar6 = this.SafeToString(this_00[uVar10, 3]);
+                pGVar1.mSubTitle = pSVar6;
+                lVar8 = this_00.GetLength(1);
+                pSVar6 = this.SafeToString(this_00[uVar10, 4]);
+                pGVar1.mIconSprite = pSVar6;
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar10, 5]);
+                pGVar1.mOpenCondition = iVar4;
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar10, 6]);
+                pGVar1.mOpenValue = iVar4;
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar10, 7]);
+                pGVar1.mConditionMode = iVar4;
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar10, 8]);
+                pGVar1.mConditionType = iVar4;
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar10, 9]);
+                pGVar1.mConditionValue = iVar4;
+                lVar8 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar10, 10]);
+                pGVar1.mRewardId = iVar4;
+                pLVar9 = this.PODCKFOCBDD;
+                bVar2 = pLVar9.Exists((LGMPNDOONNL) => LGMPNDOONNL.mId == pGVar1.mId);
+                if (!(bVar2))
+                {
+                    pLVar9 = this.PODCKFOCBDD;
+                    auStack_f0 = pGVar1;
+                    GStack_a8 = auStack_f0;
+                    pLVar9.Add(GStack_a8);
+                }
+                uVar10 = (uVar10) + (1);
+            } while ((uVar3) != (uVar10));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_TUTORIAL(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        UPTutorialManager this_00;
+        string[,] this_01;
+        string pSVar11;
+        string pSVar13;
+        string pSVar14;
+        string pSVar15;
+        string pSVar16;
+        string pSVar17;
+        string pSVar18;
+        string pSVar19;
+        string pSVar20;
+        string pSVar21;
+        string pSVar22;
+        string pSVar23;
+        string pSVar24;
+        string pSVar25;
+        string pSVar26;
+        string pSVar27;
+        string pSVar28;
+        string pSVar29;
+        string pSVar30;
+        long lVar31;
+        long uVar32;
+        TutorialTableStr auStack_130;
+
+        this.BLDLCGGNDIO.Clear();
+        this_00 = UPTutorialManager.Instance;
+        this_00.Release();
+        bVar1 = EditorGameOption.IsValidTutorial;
+        if (bVar1)
+        {
+            this_01 = LoadCsvData(NKHOBNCEKHD, false);
+            if ((this_01) == (null))
+            {
+                pSVar11 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+                LogClass.DebugLogError(pSVar11, null);
+            }
+            else
+            {
+                pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.LANGUAGE);
+                bVar1 = string.IsNullOrEmpty(pSVar11);
+                if (bVar1)
+                {
+                    pSVar11 = UtilityClass.GetLanguageByDeviceLanguage();
+                }
+                uVar2 = this_01.GetLength(0);
+                if ((0) < (uVar2))
+                {
+                    uVar32 = 0;
+                    do
+                    {
+                        lVar31 = this_01.GetLength(1);
+                        iVar3 = int.Parse(this_01[uVar32, 0]);
+                        lVar31 = this_01.GetLength(1);
+                        iVar4 = int.Parse(this_01[uVar32, 1]);
+                        lVar31 = this_01.GetLength(1);
+                        iVar5 = int.Parse(this_01[uVar32, 2]);
+                        lVar31 = this_01.GetLength(1);
+                        iVar6 = int.Parse(this_01[uVar32, 3]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar11 = this.SafeToString(this_01[uVar32, 4]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar13 = this.SafeToString(this_01[uVar32, 5]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar14 = this.SafeToString(this_01[uVar32, 6]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar15 = this.SafeToString(this_01[uVar32, 7]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar16 = this.SafeToString(this_01[uVar32, 8]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar17 = this.SafeToString(this_01[uVar32, 9]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar18 = this.SafeToString(this_01[uVar32, 10]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar19 = this.SafeToString(this_01[uVar32, 0xb]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar20 = this.SafeToString(this_01[uVar32, 0xc]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar21 = this.SafeToString(this_01[uVar32, 0xd]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar22 = this.SafeToString(this_01[uVar32, 0xe]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar23 = this.SafeToString(this_01[uVar32, 0xf]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar24 = this.SafeToString(this_01[uVar32, 0x10]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar25 = this.SafeToString(this_01[uVar32, 0x11]);
+                        lVar31 = this_01.GetLength(1);
+                        iVar7 = int.Parse(this_01[uVar32, 0x12]);
+                        lVar31 = this_01.GetLength(1);
+                        iVar8 = int.Parse(this_01[uVar32, 0x13]);
+                        lVar31 = this_01.GetLength(1);
+                        iVar9 = int.Parse(this_01[uVar32, 0x14]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar26 = this.SafeToString(this_01[uVar32, 0x15]);
+                        lVar31 = this_01.GetLength(1);
+                        iVar10 = int.Parse(this_01[uVar32, 0x16]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar27 = this.SafeToString(this_01[uVar32, 0x17]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar28 = this.SafeToString(this_01[uVar32, 0x18]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar29 = this.SafeToString(this_01[uVar32, 0x19]);
+                        lVar31 = this_01.GetLength(1);
+                        pSVar30 = this.SafeToString(this_01[uVar32, 0x1a]);
+                        auStack_130 = new();
+                        auStack_130.mID = iVar3;
+                        auStack_130.mOrder = iVar4;
+                        auStack_130.mRewardID = iVar5;
+                        auStack_130.mIsRepeat = (iVar6) != (0);
+                        auStack_130.mCond_1 = pSVar11;
+                        auStack_130.mCond_Value_1 = pSVar13;
+                        auStack_130.mCond_2 = pSVar14;
+                        auStack_130.mCond_Value_2 = pSVar15;
+                        auStack_130.mCond_3 = pSVar16;
+                        auStack_130.mCond_Value_3 = pSVar17;
+                        auStack_130.mEnter_Action = pSVar18;
+                        auStack_130.mEnter_Action_Value = pSVar19;
+                        auStack_130.mPost_Action_1 = pSVar20;
+                        auStack_130.mPost_Action_Value_1 = pSVar21;
+                        auStack_130.mPost_Action_2 = pSVar22;
+                        auStack_130.mPost_Action_Value_2 = pSVar23;
+                        auStack_130.mPost_Action_3 = pSVar24;
+                        auStack_130.mPost_Action_Value_3 = pSVar25;
+                        auStack_130.mInputState = (Tutorial.Enum.InputType)iVar7;
+                        auStack_130.mFocusType = (Tutorial.Enum.UIFocusType)iVar8;
+                        auStack_130.mIndicatorType = iVar9;
+                        auStack_130.mPortraitSpriteName = pSVar26;
+                        auStack_130.mDialogueYOffset = iVar10;
+                        auStack_130.mDialogueTextID = pSVar27;
+                        auStack_130.mPopupImage = pSVar29;
+                        auStack_130.mTargetObjectName = pSVar28;
+                        auStack_130.mVoiceSoundTableID = pSVar30;
+                        this.BLDLCGGNDIO.Add(auStack_130);
+                        uVar32 = (uVar32) + (1);
+                    } while ((uVar2) != (uVar32));
+                }
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_ULTIMATE_TRANSCENDENCE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        string[,] this_00;
+        List<int> this_01;
+        char[] pCVar12;
+        string[] pSVar13;
+        List<int> this_02;
+        string pSVar14;
+        long lVar16;
+        string pSVar17;
+        long uVar18;
+        int uVar19;
+        Ultimate_Transcendence GStack_a8;
+
+        var this_03 = this.AJMNGHANAEC;
+        this_03.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar17 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar17, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar18 = 0;
+            do
+            {
+                lVar16 = this_00.GetLength(1);
+                uVar2 = this.SafeToInt32(this_00[uVar18, 0]);
+                this_01 = new();
+                lVar16 = this_00.GetLength(1);
+                pSVar17 = this_00[uVar18, 1];
+                pCVar12 = new char[1];
+                pCVar12[0] = ';';
+                pSVar13 = pSVar17.Split(pCVar12);
+                uVar19 = 0;
+                while (true)
+                {
+                    if ((pSVar13.Length) <= (uVar19))
+                    {
+                        break;
+                    }
+                    iVar3 = this.SafeToInt32(pSVar13[uVar19]);
+                    this_01.Add(iVar3);
+                    uVar19 = (uVar19) + (1);
+                }
+                lVar16 = this_00.GetLength(1);
+                iVar3 = this.SafeToInt32(this_00[uVar18, 2]);
+                lVar16 = this_00.GetLength(1);
+                iVar4 = this.SafeToInt32(this_00[uVar18, 3]);
+                this_02 = new();
+                lVar16 = this_00.GetLength(1);
+                pSVar17 = this_00[uVar18, 4];
+                pCVar12 = new char[1];
+                pCVar12[0] = ';';
+                pSVar13 = pSVar17.Split(pCVar12);
+                uVar19 = 0;
+                while (true)
+                {
+                    if ((pSVar13.Length) <= (uVar19))
+                    {
+                        break;
+                    }
+                    iVar5 = this.SafeToInt32(pSVar13[uVar19]);
+                    this_02.Add(iVar5);
+                    uVar19 = (uVar19) + (1);
+                }
+                lVar16 = this_00.GetLength(1);
+                iVar5 = this.SafeToInt32(this_00[uVar18, 5]);
+                lVar16 = this_00.GetLength(1);
+                iVar6 = this.SafeToInt32(this_00[uVar18, 6]);
+                lVar16 = this_00.GetLength(1);
+                iVar7 = this.SafeToInt32(this_00[uVar18, 7]);
+                lVar16 = this_00.GetLength(1);
+                iVar8 = this.SafeToInt32(this_00[uVar18, 8]);
+                lVar16 = this_00.GetLength(1);
+                iVar9 = this.SafeToInt32(this_00[uVar18, 9]);
+                lVar16 = this_00.GetLength(1);
+                iVar10 = this.SafeToInt32(this_00[uVar18, 10]);
+                lVar16 = this_00.GetLength(1);
+                pSVar17 = this.SafeToString(this_00[uVar18, 0xb]);
+                lVar16 = this_00.GetLength(1);
+                pSVar14 = this.SafeToString(this_00[uVar18, 0xc]);
+                GStack_a8 = new();
+                GStack_a8.mId = uVar2;
+                GStack_a8.mAttack_range_id_list = this_01;
+                GStack_a8.mLegend_ult_material_1_id = iVar3;
+                GStack_a8.mLegend_ult_material_1_count = iVar4;
+                GStack_a8.mLegend_ult_material_2_id_list = this_02;
+                GStack_a8.mLegend_ult_material_2_count = iVar5;
+                GStack_a8.mLegend_ult_gold_price = iVar6;
+                GStack_a8.mMin_level = iVar7;
+                GStack_a8.mMax_level = iVar8;
+                GStack_a8.mBonus_stat = iVar9;
+                GStack_a8.mChain_skill = iVar10;
+                GStack_a8.mDesc_1 = pSVar17;
+                GStack_a8.mDesc_2 = pSVar14;
+                this.AJMNGHANAEC.Add(GStack_a8);
+                uVar18 = (uVar18) + (1);
+            } while ((uVar18) != (uVar1));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_UPDATE_NOTICE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        string[,] this_00;
+        string pSVar4;
+        string pSVar5;
+        string pSVar6;
+        long lVar7;
+        long uVar8;
+        UpdateNoticeObj auStack_80;
+
+        var this_01 = this.MMEONMLHGCG;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar4 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar4, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar7 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar8, 0]);
+                lVar7 = this_00.GetLength(1);
+                pSVar4 = this.SafeToString(this_00[uVar8, 1]);
+                lVar7 = this_00.GetLength(1);
+                pSVar5 = this.SafeToString(this_00[uVar8, 2]);
+                lVar7 = this_00.GetLength(1);
+                pSVar6 = this.SafeToString(this_00[uVar8, 3]);
+                auStack_80 = new();
+                auStack_80.mId = iVar2;
+                auStack_80.mAppVersion = pSVar4;
+                auStack_80.mPatchVersion = pSVar5;
+                auStack_80.mDescriptionID = pSVar6;
+                this.MMEONMLHGCG.Add(auStack_80);
+                uVar8 = (uVar8) + (1);
+            } while ((uVar1) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_USER_LEVEL(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string message;
+        long lVar7;
+        long uVar8;
+        GameDefine.UserExpStr GStack_78;
+
+        var this_01 = this.LMCOJOGDICK;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar8 = 0;
+            do
+            {
+                lVar7 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar8, 0]);
+                lVar7 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar8, 1]);
+                lVar7 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar8, 2]);
+                lVar7 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar8, 3]);
+                lVar7 = this_00.GetLength(1);
+                iVar5 = int.Parse(this_00[uVar8, 4]);
+                GStack_78 = new();
+                GStack_78.mLevel = key;
+                GStack_78.mMax_level = iVar2;
+                GStack_78.mExp = iVar3;
+                GStack_78.mPVP_Ticket_Max = iVar5;
+                GStack_78.mPVE_Ticket_Max = iVar4;
+                this.LMCOJOGDICK.Add(key, GStack_78);
+                uVar8 = (uVar8) + (1);
+            } while ((uVar1) != (uVar8));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_VOICE_CONTROL(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        SystemLanguage key;
+        int iVar2;
+        int iVar3;
+        string[,] this_00;
+        string message;
+        long lVar5;
+        long uVar6;
+        GameDefine.VoiceControl value;
+
+        var this_01 = this.POACPKFHKEI;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, true);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar6 = 0;
+            do
+            {
+                lVar5 = this_00.GetLength(1);
+                key = (SystemLanguage)int.Parse(this_00[uVar6, 0]);
+                lVar5 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar6, 1]);
+                lVar5 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar6, 2]);
+                value = new();
+                value.mSeparate_voice = (eSEPARATE_VOICE)iVar2;
+                value.mLanguage = key;
+                value.mDownload_voice = (eDOWNLOAD_VOICE)iVar3;
+                this.POACPKFHKEI.Add(key, value);
+                uVar6 = (uVar6) + (1);
+            } while ((uVar1) != (uVar6));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_WAVE_REWARD(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        string[,] this_00;
+        string message;
+        long lVar6;
+        long uVar7;
+        WaveRewardStr item;
+
+        var this_01 = this.NIIDIDPPHGP;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar7 = 0;
+            do
+            {
+                lVar6 = this_00.GetLength(1);
+                iVar2 = int.Parse(this_00[uVar7, 0]);
+                lVar6 = this_00.GetLength(1);
+                iVar3 = int.Parse(this_00[uVar7, 1]);
+                lVar6 = this_00.GetLength(1);
+                iVar4 = int.Parse(this_00[uVar7, 2]);
+                item = new();
+                item.mWaveCount = iVar3;
+                item.mId = iVar2;
+                item.mReward = iVar4;
+                this.NIIDIDPPHGP.Add(item);
+                uVar7 = (uVar7) + (1);
+            } while ((uVar1) != (uVar7));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_WORLDBOSS(string NKHOBNCEKHD)
+    {
+        byte bVar1;
+        bool bVar2;
+        int uVar3;
+        int key;
+        int iVar4;
+        int iVar5;
+        string[,] this_00;
+        string pSVar7;
+        string pSVar8;
+        List<WorldBoss> pLVar9;
+        long lVar10;
+        Dictionary<int, List<WorldBoss>> this_02;
+        long uVar11;
+        WorldBoss auStack_80;
+
+        var this_01 = this.MCOKIKMBDEA;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar7 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar7, null);
+        }
+        else
+        {
+            uVar3 = this_00.GetLength(0);
+            if ((0) < (uVar3))
+            {
+                uVar11 = 0;
+                do
+                {
+                    lVar10 = this_00.GetLength(1);
+                    key = this.SafeToInt32(this_00[uVar11, 0]);
+                    lVar10 = this_00.GetLength(1);
+                    iVar4 = this.SafeToInt32(this_00[uVar11, 1]);
+                    lVar10 = this_00.GetLength(1);
+                    pSVar7 = this.SafeToString(this_00[uVar11, 2]);
+                    lVar10 = this_00.GetLength(1);
+                    pSVar8 = this.SafeToString(this_00[uVar11, 3]);
+                    lVar10 = this_00.GetLength(1);
+                    iVar5 = this.SafeToInt32(this_00[uVar11, 4]);
+                    lVar10 = this_00.GetLength(1);
+                    auStack_80.mId = this.SafeToInt32(this_00[uVar11, 5]);
+                    bVar2 = this.MCOKIKMBDEA.ContainsKey(key);
+                    if (!(bVar2))
+                    {
+                        this_02 = this.MCOKIKMBDEA;
+                        pLVar9 = new();
+                        this_02.Add(key, pLVar9);
+                    }
+                    pLVar9 = this.MCOKIKMBDEA[key];
+                    auStack_80 = new();
+                    auStack_80.mId = key;
+                    auStack_80.mOpen_day = iVar4;
+                    auStack_80.mStart_time = pSVar7;
+                    auStack_80.mEnd_time = pSVar8;
+                    auStack_80.mWorldboss = iVar5;
+                    auStack_80.mFever_time = key != 0;
+                    pLVar9.Add(auStack_80);
+                    uVar11 = (uVar11) + (1);
+                } while ((uVar3) != (uVar11));
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_WORLDBOSS_ATTACK(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int item;
+        int item_00;
+        int item_01;
+        int iVar6;
+        string[,] this_00;
+        string pSVar8;
+        List<int> this_01;
+        GameDefine.WorldBossAttack method_00;
+        long lVar9;
+        long uVar10;
+        GameDefine.WorldBossAttack iStack_98;
+
+        var this_02 = this.HCPPFOKCELC;
+        this_02.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar8 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar8, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar10 = 0;
+            do
+            {
+                lVar9 = this_00.GetLength(1);
+                key = this.SafeToInt32(this_00[uVar10, 0]);
+                lVar9 = this_00.GetLength(1);
+                iVar2 = this.SafeToInt32(this_00[uVar10, 1]);
+                lVar9 = this_00.GetLength(1);
+                iVar3 = this.SafeToInt32(this_00[uVar10, 2]);
+                lVar9 = this_00.GetLength(1);
+                iVar4 = this.SafeToInt32(this_00[uVar10, 3]);
+                lVar9 = this_00.GetLength(1);
+                iVar5 = this.SafeToInt32(this_00[uVar10, 10]);
+                lVar9 = this_00.GetLength(1);
+                item = this.SafeToInt32(this_00[uVar10, 0xb]);
+                lVar9 = this_00.GetLength(1);
+                item_00 = this.SafeToInt32(this_00[uVar10, 0xc]);
+                lVar9 = this_00.GetLength(1);
+                item_01 = this.SafeToInt32(this_00[uVar10, 0xd]);
+                lVar9 = this_00.GetLength(1);
+                iVar6 = this.SafeToInt32(this_00[uVar10, 0x12]);
+                lVar9 = this_00.GetLength(1);
+                pSVar8 = this.SafeToString(this_00[uVar10, 0x13]);
+                this_01 = new();
+                this_01.Add(item_01);
+                this_01.Add(item_00);
+                this_01.Add(item);
+                iStack_98 = new();
+                iStack_98.mID = key;
+                iStack_98.mDifficulty = (eWORLD_BOSS_ATTACK_DIFFICULTY_TYPE)iVar2;
+                iStack_98.mWorldBossType = (eWORLD_BOSS_ATTACK_TYPE)iVar3;
+                iStack_98.mAttackStage = iVar4;
+                iStack_98.mJoinReward = iVar5;
+                iStack_98.mClearRewardBronze = item;
+                iStack_98.mClearRewardSilver = item_00;
+                iStack_98.mClearRewardGold = item_01;
+                iStack_98.mLastAttackReward = iVar6;
+                iStack_98.mWorldBossIcon = pSVar8;
+                iStack_98.mClearRewardList = this_01;
+                this.HCPPFOKCELC.Add(key, iStack_98);
+                uVar10 = (uVar10) + (1);
+            } while ((uVar1) != (uVar10));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_WORLDBOSS_GRADE(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        string[,] this_00;
+        string pSVar8;
+        string pSVar9;
+        WorldBoss_Grade method_00;
+        long lVar10;
+        long uVar11;
+        WorldBoss_Grade iStack_90;
+
+        var this_01 = this.AIIJKALEINJ;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar8 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar8, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar11 = 0;
+            do
+            {
+                lVar10 = this_00.GetLength(1);
+                key = this.SafeToInt32(this_00[uVar11, 0]);
+                lVar10 = this_00.GetLength(1);
+                pSVar8 = this.SafeToString(this_00[uVar11, 1]);
+                lVar10 = this_00.GetLength(1);
+                iVar2 = this.SafeToInt32(this_00[uVar11, 2]);
+                lVar10 = this_00.GetLength(1);
+                iVar3 = this.SafeToInt32(this_00[uVar11, 3]);
+                lVar10 = this_00.GetLength(1);
+                iVar4 = this.SafeToInt32(this_00[uVar11, 4]);
+                lVar10 = this_00.GetLength(1);
+                iVar5 = this.SafeToInt32(this_00[uVar11, 5]);
+                lVar10 = this_00.GetLength(1);
+                iVar6 = this.SafeToInt32(this_00[uVar11, 6]);
+                lVar10 = this_00.GetLength(1);
+                pSVar9 = this.SafeToString(this_00[uVar11, 7]);
+                iStack_90 = new();
+                iStack_90.mWorldboss_grade = key;
+                iStack_90.mGrade_desc = pSVar8;
+                iStack_90.mGrade_score = iVar2;
+                iStack_90.mGrade_score_season = iVar3;
+                iStack_90.mGrade_reward_once = iVar4;
+                iStack_90.mGrade_reward_boss = iVar5;
+                iStack_90.mGrade_reward_season = iVar6;
+                iStack_90.mGrade_rsc = pSVar9;
+                this.AIIJKALEINJ.Add(key, iStack_90);
+                uVar11 = (uVar11) + (1);
+            } while ((uVar1) != (uVar11));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_WORLDBOSS_RANK(string NKHOBNCEKHD)
+    {
+        int uVar1;
+        int key;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        string[,] this_00;
+        string message;
+        WorldBoss_Rank method_00;
+        long uVar11;
+        long lVar12;
+        WorldBoss_Rank iStack_88;
+
+        var this_01 = this.AKHDGCCEAHF;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            message = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(message, null);
+            return;
+        }
+        uVar1 = this_00.GetLength(0);
+        if ((0) < (uVar1))
+        {
+            uVar11 = 0;
+            do
+            {
+                lVar12 = this_00.GetLength(1);
+                key = this.SafeToInt32(this_00[uVar11, 0]);
+                lVar12 = this_00.GetLength(1);
+                iVar2 = this.SafeToInt32(this_00[uVar11, 1]);
+                lVar12 = this_00.GetLength(1);
+                iVar3 = this.SafeToInt32(this_00[uVar11, 2]);
+                lVar12 = this_00.GetLength(1);
+                iVar4 = this.SafeToInt32(this_00[uVar11, 3]);
+                lVar12 = this_00.GetLength(1);
+                iVar5 = this.SafeToInt32(this_00[uVar11, 4]);
+                lVar12 = this_00.GetLength(1);
+                iVar6 = this.SafeToInt32(this_00[uVar11, 5]);
+                lVar12 = this_00.GetLength(1);
+                iVar7 = this.SafeToInt32(this_00[uVar11, 6]);
+                lVar12 = this_00.GetLength(1);
+                iVar8 = this.SafeToInt32(this_00[uVar11, 7]);
+                lVar12 = this_00.GetLength(1);
+                iVar9 = this.SafeToInt32(this_00[uVar11, 8]);
+                iStack_88 = new();
+                iStack_88.mId = key;
+                iStack_88.mMin_rank = iVar2;
+                iStack_88.mMax_rank = iVar3;
+                iStack_88.mMin_rank_percent = iVar4;
+                iStack_88.mMax_rank_percent = iVar5;
+                iStack_88.mRank_reward_boss = iVar6;
+                iStack_88.mRank_reward_season = iVar7;
+                iStack_88.mRank_reward_boss_2 = iVar8;
+                iStack_88.mRank_reward_season_2 = iVar9;
+                this.AKHDGCCEAHF.Add(key, iStack_88);
+                uVar11 = (uVar11) + (1);
+            } while ((uVar1) != (uVar11));
+        }
+        return;
+    }
+
+    public void LoadData_CSV_CHAR_SPELL_EVOLUTION(string NKHOBNCEKHD)
+    {
+        byte uVar1;
+        byte uVar2;
+        bool bVar3;
+        int uVar4;
+        int key;
+        int uVar5;
+        int iVar6;
+        int iVar7;
+        string[,] this_00;
+        string pSVar9;
+        long lVar10;
+        long uVar11;
+        GameDefine.SpellEvolutionTableStr value;
+        int iStack_64;
+
+        var this_01 = this.mSpellEvolutionTableDictionary;
+        this_01.Clear();
+        this_00 = LoadCsvData(NKHOBNCEKHD, false);
+        if ((this_00) == (null))
+        {
+            pSVar9 = string.Concat("Table Load Error : ", NKHOBNCEKHD);
+            LogClass.DebugLogError(pSVar9, null);
+            return;
+        }
+        uVar4 = this_00.GetLength(0);
+        if ((0) < (uVar4))
+        {
+            uVar11 = 0;
+            do
+            {
+                lVar10 = this_00.GetLength(1);
+                key = int.Parse(this_00[uVar11, 0]);
+                lVar10 = this_00.GetLength(1);
+                uVar5 = int.Parse(this_00[uVar11, 1]);
+                lVar10 = this_00.GetLength(1);
+                uVar1 = byte.Parse(this_00[uVar11, 2]);
+                lVar10 = this_00.GetLength(1);
+                iVar6 = int.Parse(this_00[uVar11, 3]);
+                lVar10 = this_00.GetLength(1);
+                iVar7 = int.Parse(this_00[uVar11, 4]);
+                lVar10 = this_00.GetLength(1);
+                uVar2 = byte.Parse(this_00[uVar11, 5]);
+                bVar3 = this.mSpellEvolutionTableDictionary.ContainsKey(key);
+                if (bVar3)
+                {
+                    iStack_64 = key;
+                    pSVar9 = string.Concat("SpellEvolutionTable already contains key : ", iStack_64);
+                    LogClass.DebugLogError(pSVar9, null);
+                }
+                else
+                {
+                    value = new();
+                    value.mChangeValue02 = iVar7;
+                    value.mChangeValue01 = iVar6;
+                    value.mTableID = key;
+                    value.mActiveRate = uVar1;
+                    value.mTargetTypeEnum = (ESPELL_TARGET_TYPE)uVar5;
+                    value.mKeepTurn = uVar2;
+                    this.mSpellEvolutionTableDictionary.Add(key, value);
+                }
+                uVar11 = (uVar11) + (1);
+            } while ((uVar4) != (uVar11));
+        }
+        return;
+    }
+
+    public GuardianMissionStr GetGuardianMission(int DACPJPKFMAG)
+    {
+        List<GuardianMissionStr> this_02;
+        this_02 = this.CLLPIFMECPA;
+        return this_02.Find((LBMMGPPOFME) => LBMMGPPOFME.mID == DACPJPKFMAG);
+    }
+
+    public void InnerOnDestroy_DISPLAY_PRODUCT()
+    {
+        bool uVar1;
+        DisplayProductStr auStack_120;
+        KeyValuePair<int, DisplayProductStr> local_100;
+        KeyValuePair<int, DisplayProductStr> local_c0;
+        Dictionary<int, DisplayProductStr>.Enumerator local_90;
+
+        var local_100_1 = this.HMELGDPMFPG.GetEnumerator();
+        local_90 = local_100_1;
+        uVar1 = local_90.MoveNext();
+        while (uVar1)
+        {
+            local_100 = local_90.Current;
+            local_c0 = local_100;
+            auStack_120 = local_c0.Value;
+            auStack_120.mShopIdList.Clear();
+            uVar1 = local_90.MoveNext();
+        }
+        this.HMELGDPMFPG.Clear();
+        return;
+    }
+
+    public bool IsNeedLoadClient(ETableFileName MBPNNAOKPEG)
+    {
+        return (MBPNNAOKPEG) != (TableManager.ETableFileName.GAME_START_VALUE);
+    }
+
+    public void SetDescriptionFileNameByLanguage(string NKHOBNCEKHD)
+    {
+        bool bVar1;
+        int length;
+        string pSVar3;
+        string ppSVar5;
+        StringBuilder pSVar6;
+        string pSVar7;
+        SystemLanguage local_44;
+
+        pSVar6 = this.CJJBMMIHAFD;
+        length = pSVar6.Length;
+        pSVar6.Remove(0, length);
+        pSVar7 = this.AHENHAPBAPI;
+        local_44 = SystemLanguage.Korean;
+        pSVar3 = local_44.ToString();
+        bVar1 = pSVar7.Equals(pSVar3);
+        if (bVar1)
+        {
+            pSVar6 = this.CJJBMMIHAFD;
+            ppSVar5 = "{0}";
+        }
+        else
+        {
+            pSVar7 = this.AHENHAPBAPI;
+            local_44 = SystemLanguage.Japanese;
+            pSVar3 = local_44.ToString();
+            bVar1 = pSVar7.Equals(pSVar3);
+            if (bVar1)
+            {
+                pSVar6 = this.CJJBMMIHAFD;
+                ppSVar5 = "{0}_jpn";
+            }
+            else
+            {
+                pSVar7 = this.AHENHAPBAPI;
+                local_44 = SystemLanguage.ChineseSimplified;
+                pSVar3 = local_44.ToString();
+                bVar1 = pSVar7.Equals(pSVar3);
+                if (bVar1)
+                {
+                    pSVar6 = this.CJJBMMIHAFD;
+                    ppSVar5 = "{0}_zhcn";
+                }
+                else
+                {
+                    pSVar7 = this.AHENHAPBAPI;
+                    local_44 = SystemLanguage.ChineseTraditional;
+                    pSVar3 = local_44.ToString();
+                    bVar1 = pSVar7.Equals(pSVar3);
+                    if (bVar1)
+                    {
+                        pSVar6 = this.CJJBMMIHAFD;
+                        ppSVar5 = "{0}_zhtw";
+                    }
+                    else
+                    {
+                        pSVar7 = this.AHENHAPBAPI;
+                        local_44 = SystemLanguage.French;
+                        pSVar3 = local_44.ToString();
+                        bVar1 = pSVar7.Equals(pSVar3);
+                        if (bVar1)
+                        {
+                            pSVar6 = this.CJJBMMIHAFD;
+                            ppSVar5 = "{0}_frn";
+                        }
+                        else
+                        {
+                            pSVar7 = this.AHENHAPBAPI;
+                            local_44 = SystemLanguage.German;
+                            pSVar3 = local_44.ToString();
+                            bVar1 = pSVar7.Equals(pSVar3);
+                            if (bVar1)
+                            {
+                                pSVar6 = this.CJJBMMIHAFD;
+                                ppSVar5 = "{0}_ger";
+                            }
+                            else
+                            {
+                                pSVar7 = this.AHENHAPBAPI;
+                                local_44 = SystemLanguage.Thai;
+                                pSVar3 = local_44.ToString();
+                                bVar1 = pSVar7.Equals(pSVar3);
+                                if (bVar1)
+                                {
+                                    pSVar6 = this.CJJBMMIHAFD;
+                                    ppSVar5 = "{0}_tha";
+                                }
+                                else
+                                {
+                                    pSVar7 = this.AHENHAPBAPI;
+                                    local_44 = SystemLanguage.Spanish;
+                                    pSVar3 = local_44.ToString();
+                                    bVar1 = pSVar7.Equals(pSVar3);
+                                    if (bVar1)
+                                    {
+                                        pSVar6 = this.CJJBMMIHAFD;
+                                        ppSVar5 = "{0}_esp";
+                                    }
+                                    else
+                                    {
+                                        pSVar7 = this.AHENHAPBAPI;
+                                        local_44 = SystemLanguage.Portuguese;
+                                        pSVar3 = local_44.ToString();
+                                        bVar1 = pSVar7.Equals(pSVar3);
+                                        if (bVar1)
+                                        {
+                                            pSVar6 = this.CJJBMMIHAFD;
+                                            ppSVar5 = "{0}_prt";
+                                        }
+                                        else
+                                        {
+                                            pSVar7 = this.AHENHAPBAPI;
+                                            local_44 = SystemLanguage.Russian;
+                                            pSVar3 = local_44.ToString();
+                                            bVar1 = pSVar7.Equals(pSVar3);
+                                            pSVar6 = this.CJJBMMIHAFD;
+                                            if (bVar1)
+                                            {
+                                                ppSVar5 = "{0}_rus";
+                                            }
+                                            else
+                                            {
+                                                ppSVar5 = "{0}_eng";
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        pSVar6.AppendFormat(ppSVar5, NKHOBNCEKHD);
+        return;
+    }
+
+    public void SetDescriptionLanguage()
+    {
+        bool bVar1;
+        string pSVar2;
+
+        pSVar2 = LocalPlayerData.GetString(LocalPlayerData.Type.LANGUAGE);
+        this.AHENHAPBAPI = pSVar2;
+        bVar1 = string.IsNullOrEmpty(pSVar2);
+        if (bVar1)
+        {
+            pSVar2 = UtilityClass.GetLanguageByDeviceLanguage();
+            this.AHENHAPBAPI = pSVar2;
+        }
+        return;
     }
 }

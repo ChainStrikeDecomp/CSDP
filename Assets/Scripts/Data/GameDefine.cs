@@ -2875,6 +2875,23 @@ public class GameDefine
         public ObscuredInt mCriticalDamageDecreaseRate;
         public ObscuredInt mSpellHitRate;
         public ObscuredInt mSpellResistanceRate;
+
+        public static BattlePawnStatStr operator +(BattlePawnStatStr a, BattlePawnStatStr b)
+        {
+            return new()
+            {
+                mAttackValue = a.mAttackValue + b.mAttackValue,
+                mDefenseValue = a.mDefenseValue + b.mDefenseValue,
+                mHPValue = a.mHPValue + b.mHPValue,
+                mCoopAttackValue = a.mCoopAttackValue + b.mCoopAttackValue,
+                mCriticalRate = a.mCriticalRate + b.mCriticalRate,
+                mCriticalDamageRate = a.mCriticalDamageRate + b.mCriticalDamageRate,
+                mCriticalDefenseRate = a.mCriticalDefenseRate + b.mCriticalDefenseRate,
+                mCriticalDamageDecreaseRate = a.mCriticalDamageDecreaseRate + b.mCriticalDamageDecreaseRate,
+                mSpellHitRate = a.mSpellHitRate + b.mSpellHitRate,
+                mSpellResistanceRate = a.mSpellResistanceRate + b.mSpellResistanceRate
+            };
+        }
     }
 
     public struct BattlePawnStatDeltaStr
@@ -4281,6 +4298,12 @@ public class GameDefine
     {
         public float x;
         public float y;
+
+        public UPVector2(float x, float y)
+        {
+            this.x = x;
+            this.y = y;
+        }
     }
 
     [Serializable]

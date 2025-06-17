@@ -1,5 +1,6 @@
 using Quest.Enum;
 using Quest.Struct;
+using Quest.Table;
 using Story;
 using System;
 using System.Collections.Generic;
@@ -450,7 +451,7 @@ namespace Quest
                     iVar18 = (iVar18) + (1);
                 }
                 pTVar12 = TableManager.Instance;
-                this_02 = pTVar12.GetTrainingMissionTable(pHVar14);
+                this_02 = pTVar12.GetTrainingMissionTable((int) pHVar14);
                 iVar18 = 0;
                 while (true)
                 {
@@ -621,7 +622,7 @@ namespace Quest
             } while (true);
         }
 
-        public int UpdateLimitedQuestTotalCount()
+        public static int UpdateLimitedQuestTotalCount()
         {
             int iVar1;
             int iVar2;

@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
 using System;
+using Newtonsoft.Json.Linq;
+using static UPResourceManager;
+using System.Collections;
+using MiniJSON;
 
 public class UserInfo : SingletonT<UserInfo>
 {
@@ -103,6 +107,7 @@ public class UserInfo : SingletonT<UserInfo>
     public GameDefine.UserInfoObj VisitUserInfoObj { get => BBAJDKOKOEO; }
     public GameDefine.FriendRepresentativeObj mFriendRepObj { get => _JCMNDPAGFHA_k__BackingField; set => _JCMNDPAGFHA_k__BackingField = value; }
     public GameDefine.GuildUserObj mGuildUserInfo { get => _LCKJGNHCJFK_k__BackingField; }
+    public GameDefine.GuildAttendanceObj mGuildAttendanceObj { get => _EADDCIFMHPB_k__BackingField; }
 
     public void Init()
     {
@@ -527,5 +532,1247 @@ public class UserInfo : SingletonT<UserInfo>
             }
             return;
         }
+    }
+
+    private void ResetBattleDeck(List<BattleDeckObj> JFGEPFDJCMH, GameDefine.DECK_TYPE AKODCOMFCCM)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ParseAccountInfo(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        string ppSVar1;
+        byte bVar2;
+        bool bVar3;
+        int iVar4;
+        object pUVar6;
+        string pSVar6;
+        NetworkManager this_10;
+        object pUVar7;
+        object pUVar8;
+        string pSVar7;
+        Dictionary<string, object> pDVar8;
+        HerculesManager pAVar9;
+        PushManager pPVar9;
+        Dictionary<string, object> MNNPIHJELEB;
+        object pUVar11;
+        object pUVar12;
+        object IBCMBJBAJOD;
+        UPSceneManager this_11;
+        IEnumerator routine;
+        UPSceneManager pAVar11;
+        List<object> pLVar11;
+        Dictionary<string, object> this_02;
+        bool uVar12;
+        ObjectBuffObj item;
+        List<object> pLVar13;
+        List<object> pLVar14;
+        ItemObj value;
+        GameInfo pGVar13;
+        object pUVar14;
+        object pUVar15;
+        int uVar5;
+        List<object> pLVar15;
+        Dictionary<string, object> this_09;
+        object pUVar21;
+        long GJFGDJHLAGM;
+        List<object> this_06;
+        UserInfo this_12;
+        object pUVar16;
+        object pUVar17;
+        object pUVar18;
+        object pUVar19;
+        object pUVar20;
+        PushManager.GAME_PUSH_FLAG CIAAJGKPOAP;
+        List<ObjectBuffObj> this_13;
+        int iVar23;
+        string IPJKHGDPJFJ;
+        KeyValuePair<string, object> KVar24;
+        GameDefine.DungeonGoodsBuyLogObj CBGJGDKFIJN;
+        GameDefine.CharEquipmentObj auStack_190;
+        UserInfoObj auStack_168;
+        RealTimePvpBattleInfo auStack_168_1;
+        KeyValuePair<string, object> auStack_a0;
+        Dictionary<string, object>.Enumerator uStack_90;
+        DateTime DStack_68;
+
+        bVar3 = GDCDAPAAKAG.ContainsKey("session_key");
+        if (bVar3)
+        {
+            pUVar6 = GDCDAPAAKAG["session_key"];
+            pSVar6 = Convert.ToString(pUVar6);
+            NetworkManager.SetSessionKey(pSVar6);
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("crypt_key");
+        if (bVar3)
+        {
+            bVar3 = GDCDAPAAKAG.ContainsKey("crypt_iv");
+            if (bVar3)
+            {
+                this_10 = NetworkManager.Instance;
+                pUVar7 = GDCDAPAAKAG["crypt_key"];
+                pSVar6 = Convert.ToString(pUVar7);
+                pUVar8 = GDCDAPAAKAG["crypt_iv"];
+                pSVar7 = Convert.ToString(pUVar8);
+                this_10.SetCryptoKeyIv(pSVar6, pSVar7);
+            }
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("user_info");
+        if (bVar3)
+        {
+            pDVar8 = GDCDAPAAKAG["user_info"] as Dictionary<string, object>;
+            auStack_168 = ServerObjectParser.ParseUserInfoObj(pDVar8);
+            this.ALLJPPADCJC = auStack_168;
+            pAVar9 = HerculesManager.Instance;
+            pAVar9.SetUserId(this.ALLJPPADCJC.mUserGlobalId);
+            pPVar9 = PushManager.Instance;
+            CIAAJGKPOAP = PushManager.GAME_PUSH_FLAG.Use;
+            if ((this.ALLJPPADCJC.mPushState) != (1))
+            {
+                CIAAJGKPOAP = PushManager.GAME_PUSH_FLAG.NotUse;
+            }
+            pPVar9.Init(CIAAJGKPOAP);
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("is_real_time_battle_obj");
+        if (bVar3)
+        {
+            bVar3 = GDCDAPAAKAG.ContainsKey("is_friendship_real_time_battle_obj");
+            if (bVar3)
+            {
+                pDVar8 = GDCDAPAAKAG["is_real_time_battle_obj"] as Dictionary<string, object>;
+                MNNPIHJELEB = GDCDAPAAKAG["is_friendship_real_time_battle_obj"] as Dictionary<string, object>;
+                Dictionary<string, object> pMVar10 = GDCDAPAAKAG["real_time_battle_server_info"] as Dictionary<string, object>;
+                auStack_168_1 = ServerObjectParser.ParseRealTimeBattleObj(pDVar8, MNNPIHJELEB, pMVar10);
+                this.AEKCMBMGJEF = auStack_168_1;
+            }
+        }
+        this.SetGuildInfo(GDCDAPAAKAG);
+        bVar3 = GDCDAPAAKAG.ContainsKey("tz_offset");
+        if (bVar3)
+        {
+            pUVar11 = GDCDAPAAKAG["tz_offset"];
+            if ((pUVar11) != (null))
+            {
+                pUVar12 = GDCDAPAAKAG["tz_offset"];
+                iVar4 = Convert.ToInt32(pUVar12);
+                ServerTimeInfo.SetTimeZoneTickOffset(iVar4);
+                iVar4 = ServerTimeInfo.GetTimeZoneTickOffset();
+                if ((iVar4) == (0))
+                {
+                    UtilityClass.DeviceTestLogger("Received Server Time Offset. GMT Zero", "");
+                }
+                else
+                {
+                    iVar4 = ServerTimeInfo.GetTimeZoneTickOffset();
+                    pSVar7 = "GMT {0}{1}";
+                    pSVar6 = "Received Server Time Offset";
+                    ppSVar1 = "+";
+                    if ((iVar4) < (0))
+                    {
+                        ppSVar1 = "-";
+                    }
+                    IPJKHGDPJFJ = ppSVar1;
+                    iVar4 = ServerTimeInfo.GetTimeZoneTickOffset();
+                    int auStack_168_2 = (iVar4) / (0xe10);
+                    IBCMBJBAJOD = auStack_168_2.ToString();
+                    var pMVar10 = UtilityClass.StrFormat(pSVar7, IPJKHGDPJFJ, IBCMBJBAJOD);
+                    UtilityClass.DeviceTestLogger(pSVar6, pMVar10);
+                }
+            }
+        }
+        this_11 = UPSceneManager.Instance;
+        routine = this_11.CheckUpdate();
+        this_11.StartCoroutine(routine);
+        DStack_68 = ServerTimeInfo.GetServerCurrentTime(true);
+        pSVar6 = DStack_68.ToString();
+        UtilityClass.DeviceTestLogger("Server Current Time", pSVar6);
+        pAVar11 = UPSceneManager.Instance;
+        DStack_68 = pAVar11._HNINDLMLJOL_k__BackingField;
+        UtilityClass.DeviceTestLogger("UPSceneManager Time", DStack_68.ToString());
+        bVar3 = EditorGameOption.IsBattleToolMode;
+        if (bVar3)
+        {
+            this.ALLJPPADCJC.mCharSlotNum = 10000;
+            pLVar11 = this.AddHaveCharacterListForTool();
+            this.UpdateCharacterList(pLVar11);
+            return;
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("costume_list");
+        if (bVar3)
+        {
+            pLVar11 = GDCDAPAAKAG["costume_list"] as List<object>;
+            if ((pLVar11) != (null))
+            {
+                this.UpdateCostumeAll(pLVar11);
+            }
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("char_list");
+        if (bVar3)
+        {
+            pLVar11 = GDCDAPAAKAG["char_list"] as List<object>;
+            if ((pLVar11) != (null))
+            {
+                this.UpdateCharacterList(pLVar11);
+            }
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("nexus");
+        if (bVar3)
+        {
+            pDVar8 = GDCDAPAAKAG["nexus"] as Dictionary<string, object>;
+            var auStack_168_3 = ServerObjectParser.ParseNexusObj(pDVar8);
+            this._GEJLMHPBGFE_k__BackingField = auStack_168_3;
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("object_buffs");
+        if (bVar3)
+        {
+            this._OCIDOJCOLDE_k__BackingField.Clear();
+            this_02 = GDCDAPAAKAG["object_buffs"] as Dictionary<string, object>;
+            var auStack_168_4 = this_02.GetEnumerator();
+            uStack_90 = auStack_168_4;
+            uVar12 = uStack_90.MoveNext();
+            while (uVar12)
+            {
+                this_13 = this._OCIDOJCOLDE_k__BackingField;
+                KVar24 = uStack_90.Current;
+                auStack_a0 = KVar24;
+                pDVar8 = auStack_a0.Value as Dictionary<string, object>;
+                item = ServerObjectParser.ParseObjectBuffObj(pDVar8);
+                this_13.Add(item);
+                uVar12 = uStack_90.MoveNext();
+            }
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("char_equipment_list");
+        if (bVar3)
+        {
+            pLVar13 = GDCDAPAAKAG["char_equipment_list"] as List<object>;
+            if ((pLVar13) != (null))
+            {
+                iVar4 = pLVar13.Count;
+                if ((0) < (iVar4))
+                {
+                    iVar23 = 0;
+                    do
+                    {
+                        pDVar8 = pLVar13[iVar23] as Dictionary<string, object>;
+                        var auStack_168_5 = ServerObjectParser.ParseCharEquipmentObj(pDVar8);
+                        auStack_190 = auStack_168_5;
+                        this.UpdateCharEquip(auStack_190);
+                        iVar23 = (iVar23) + (1);
+                        iVar4 = pLVar13.Count;
+                    } while ((iVar23) < (iVar4));
+                }
+            }
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("total_equipment_list");
+        if (bVar3)
+        {
+            pLVar11 = GDCDAPAAKAG["total_equipment_list"] as List<object>;
+            if ((pLVar11) != (null))
+            {
+                this.UpdateEquipmentList(pLVar11);
+            }
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("item_inventory_list");
+        if (bVar3)
+        {
+            pLVar14 = GDCDAPAAKAG["item_inventory_list"] as List<object>;
+            if ((pLVar14) != (null))
+            {
+                iVar4 = pLVar14.Count;
+                if ((0) < (iVar4))
+                {
+                    iVar23 = 0;
+                    do
+                    {
+                        pDVar8 = pLVar14[iVar23] as Dictionary<string, object>;
+                        value = ServerObjectParser.ParseItemObj(pDVar8);
+                        iVar4 = value.mId;
+                        bVar3 = this.EKHHMPLDNCC.ContainsKey(iVar4);
+                        if (!(bVar3))
+                        {
+                            this.EKHHMPLDNCC.Add(iVar4, new());
+                        }
+                        this.EKHHMPLDNCC[iVar4] = value;
+                        iVar23 = (iVar23) + (1);
+                        iVar4 = pLVar14.Count;
+                    } while ((iVar23) < (iVar4));
+                }
+            }
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("dungeon_chapter_star_reward_list");
+        if (bVar3)
+        {
+            pGVar13 = GameInfo.Instance;
+            pLVar11 = GDCDAPAAKAG["dungeon_chapter_star_reward_list"] as List<object>;
+            pGVar13.UpdateAcquiredRewards(pLVar11);
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("dungeon_srank_reward_list");
+        if (bVar3)
+        {
+            pGVar13 = GameInfo.Instance;
+            pLVar11 = GDCDAPAAKAG["dungeon_srank_reward_list"] as List<object>;
+            pGVar13.UpdateChapterSRank(pLVar11);
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("friend_request_receive_count");
+        var pUVar14_1 = 0;
+        if (bVar3)
+        {
+            pUVar14 = GDCDAPAAKAG["friend_request_receive_count"];
+            if ((pUVar14) != (null))
+            {
+                pUVar15 = GDCDAPAAKAG["friend_request_receive_count"];
+                uVar5 = Convert.ToInt32(pUVar15);
+                pUVar14_1 = uVar5;
+            }
+        }
+        else
+        {
+            pUVar14 = null;
+        }
+        this.FriendReceiveCount = pUVar14_1;
+        bVar3 = GDCDAPAAKAG.ContainsKey("char_summon_log_list");
+        if (bVar3)
+        {
+            pLVar15 = GDCDAPAAKAG["char_summon_log_list"] as List<object>;
+            iVar23 = 0;
+            while (true)
+            {
+                iVar4 = pLVar15.Count;
+                if ((iVar4) <= (iVar23))
+                {
+                    break;
+                }
+                this_09 = pLVar15[iVar23] as Dictionary<string, object>;
+                pUVar21 = this_09["id"];
+                iVar4 = Convert.ToInt32(pUVar21);
+                pUVar21 = this_09["free_summon_time"];
+                GJFGDJHLAGM = Convert.ToInt64(pUVar21);
+                this.AddSummonOfferWallTime(iVar4, GJFGDJHLAGM);
+                iVar23 = (iVar23) + (1);
+            }
+            pPVar9 = PushManager.Instance;
+            pPVar9.UpdateLocalPush();
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("dungeon_goods_buy_log");
+        if (bVar3)
+        {
+            this_06 = GDCDAPAAKAG["dungeon_goods_buy_log"] as List<object>;
+            iVar23 = 0;
+            while (true)
+            {
+                iVar4 = this_06.Count;
+                if ((iVar4) <= (iVar23))
+                {
+                    break;
+                }
+                pDVar8 = this_06[iVar23] as Dictionary<string, object>;
+                CBGJGDKFIJN = ServerObjectParser.DungeonGoodsBuyLogObj(pDVar8);
+                this_12 = UserInfo.Instance;
+                this_12.AddDungeonGoodsBuyLogObj(CBGJGDKFIJN);
+                iVar23 = (iVar23) + (1);
+            }
+        }
+        this.SetDungeonEnterLimit(GDCDAPAAKAG);
+        this.SetSpecialMissionObj(GDCDAPAAKAG);
+        bVar3 = GDCDAPAAKAG.ContainsKey("summon_point");
+        if (bVar3)
+        {
+            pUVar16 = GDCDAPAAKAG["summon_point"];
+            iVar4 = Convert.ToInt32(pUVar16);
+            this.mSummonPoint = iVar4;
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("blue_sword");
+        if (bVar3)
+        {
+            pUVar17 = GDCDAPAAKAG["blue_sword"];
+            iVar4 = Convert.ToInt32(pUVar17);
+            this.HCEIEJJFACO = iVar4;
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("red_sword");
+        if (bVar3)
+        {
+            pUVar18 = GDCDAPAAKAG["red_sword"];
+            iVar4 = Convert.ToInt32(pUVar18);
+            this.NGIKHDCNKGB = iVar4;
+        }
+        bVar3 = GDCDAPAAKAG.ContainsKey("fivestar_select_point");
+        if (bVar3)
+        {
+            pUVar19 = GDCDAPAAKAG["fivestar_select_point"];
+            iVar4 = Convert.ToInt32(pUVar19);
+            this.mFiveStarSelectPoint = iVar4;
+        }
+        if ((GDCDAPAAKAG) != (null))
+        {
+            bVar3 = GDCDAPAAKAG.ContainsKey("legendary_combination_select_point");
+            if (bVar3)
+            {
+                pUVar20 = GDCDAPAAKAG["legendary_combination_select_point"];
+                iVar4 = Convert.ToInt32(pUVar20);
+                this.mLegendarySelectPoint = iVar4;
+            }
+            if ((GDCDAPAAKAG) != (null))
+            {
+                bVar3 = GDCDAPAAKAG.ContainsKey("background_list");
+                if (bVar3)
+                {
+                    this.SetBackground(GDCDAPAAKAG);
+                }
+                this.UpdateCharDictInfoAll();
+                return;
+            }
+        }
+    }
+
+    public void SetBackground(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int value;
+        int iVar3;
+        List<object> this_00;
+        Dictionary<string, object> this_01;
+        object pUVar4;
+        long iVar5;
+        TableManager pTVar6;
+        int index;
+        GameDefine.BackgroundObj value_00;
+        GameDefine.BG_SkinStr GStack_90;
+
+        bVar2 = GDCDAPAAKAG.ContainsKey("background_list");
+        if (bVar2)
+        {
+            this.mDicBackgroundObjList.Clear();
+            this_00 = GDCDAPAAKAG["background_list"] as List<object>;
+            index = 0;
+            while (true)
+            {
+                iVar3 = this_00.Count;
+                if ((iVar3) <= (index))
+                {
+                    break;
+                }
+                this_01 = this_00[index] as Dictionary<string, object>;
+                pUVar4 = this_01["id"];
+                iVar3 = Convert.ToInt32(pUVar4);
+                pUVar4 = this_01["bg_use"];
+                value = Convert.ToInt32(pUVar4);
+                bVar2 = Convert.ToBoolean(value);
+                pUVar4 = this_01["insert_time"];
+                iVar5 = Convert.ToInt64(pUVar4);
+                value_00 = new();
+                value_00.mUse = bVar2;
+                value_00.mID = iVar3;
+                value_00.mInsertTime = iVar5;
+                this.mDicBackgroundObjList.Add(iVar3, value_00);
+                if (bVar2)
+                {
+                    pTVar6 = TableManager.Instance;
+                    GStack_90 = pTVar6.GetBGSkin(iVar3);
+                    this._INJAOHBDPNM_k__BackingField = GStack_90.mRscStr;
+                }
+                index = (index) + (1);
+            }
+        }
+
+        iVar3 = this.mDicBackgroundObjList.Count;
+        if ((iVar3) == (0))
+        {
+            pTVar6 = TableManager.Instance;
+            GStack_90 = pTVar6.GetBGSkin(1);
+            this._INJAOHBDPNM_k__BackingField = GStack_90.mRscStr;
+        }
+        return;
+    }
+
+    private List<object> AddHaveCharacterListForTool()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void AddDungeonGoodsBuyLogObj(GameDefine.DungeonGoodsBuyLogObj CBGJGDKFIJN)
+    {
+        int key;
+        bool bVar1;
+        Dictionary<int, DungeonGoodsBuyLogObj> this_00;
+
+        key = (int)CBGJGDKFIJN.mGoodsType;
+        bVar1 = this.AMFHHGFKBLA.ContainsKey(key);
+        this_00 = this.AMFHHGFKBLA;
+        if (bVar1)
+        {
+            this_00[key] = CBGJGDKFIJN;
+            return;
+        }
+        this_00.Add(key, CBGJGDKFIJN);
+        return;
+    }
+
+    public void UpdateCharacterList(List<object> MELPBDKAJLA)
+    {
+        bool bVar2;
+        int iVar3;
+        List<int> this_00;
+        Dictionary<string, object> DGHADNOFDPD;
+        bool uVar4;
+        List<int> this_01;
+        int iVar6;
+        Dictionary<int, CharacterObj>.Enumerator DStack_2e8;
+        KeyValuePair<int, CharacterObj> DStack_2e8_1;
+        KeyValuePair<int, CharacterObj> auStack_208;
+        Dictionary<int, CharacterObj>.Enumerator auStack_140;
+
+        this_00 = new();
+        iVar6 = 0;
+        do
+        {
+            iVar3 = MELPBDKAJLA.Count;
+            if ((iVar3) <= (iVar6))
+            {
+                DStack_2e8 = this.LEKFEIDPLPI.GetEnumerator();
+                auStack_140 = DStack_2e8;
+                this_01 = null;
+                while (true)
+                {
+                    uVar4 = auStack_140.MoveNext();
+                    if (!uVar4)
+                    {
+                        if (((this_01) != (null)))
+                        {
+                            iVar3 = this_01.Count;
+                            iVar6 = 0;
+                            if (0 < iVar3)
+                            {
+                                do
+                                {
+                                    iVar3 = this_01[iVar6];
+                                    this.RemoveChar(iVar3);
+                                    iVar6 = (iVar6) + (1);
+                                    iVar3 = this_01.Count;
+                                } while ((iVar6) < (iVar3));
+                            }
+                        }
+                        return;
+                    }
+                    DStack_2e8_1 = auStack_140.Current;
+                    auStack_208 = DStack_2e8_1;
+                    iVar3 = auStack_208.Key;
+                    if ((this_00) == (null))
+                    {
+                        break;
+                    }
+                    bVar2 = this_00.Contains(iVar3);
+                    if (!(bVar2))
+                    {
+                        if ((this_01) == (null))
+                        {
+                            this_01 = new();
+                        }
+                        DStack_2e8_1 = auStack_140.Current;
+                        auStack_208 = DStack_2e8_1;
+                        iVar3 = auStack_208.Key;
+                        this_01.Add(iVar3);
+                    }
+                }
+            }
+            DGHADNOFDPD = MELPBDKAJLA[iVar6] as Dictionary<string, object>;
+            var DStack_2e8_2 = this.UpdateCharacter(DGHADNOFDPD);
+            this_00.Add(DStack_2e8_2.mUID);
+            iVar6 = (iVar6) + (1);
+        } while (true);
+    }
+
+    public CharacterObj UpdateCharacter(Dictionary<string, object> DGHADNOFDPD)
+    {
+        bool bVar1;
+        string message;
+        Dictionary<int, List<int>> ACOPOLGGMPD;
+        TableManager this_00;
+        long lVar3;
+        CharacterObj GStack_340;
+        CharacterObj GStack_280;
+        CharacterObj auStack_1c0;
+        CharacterObj GStack_100;
+
+        bVar1 = EditorGameOption.IsBattleToolMode;
+        if (!(bVar1))
+        {
+            message = Json.Serialize(DGHADNOFDPD);
+            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_NETWORK, 3, null);
+        }
+        ACOPOLGGMPD = ServerObjectParser.CharGroupIDDirectionSetting(DGHADNOFDPD);
+        auStack_1c0 = ServerObjectParser.ParseCharacterObj(DGHADNOFDPD, ACOPOLGGMPD);
+        GStack_100 = auStack_1c0;
+        if ((GStack_100.mChar_type) == EPvPCharacterType.CHARACTER)
+        {
+            this.UpdateCharacterCostume(GStack_100);
+            GStack_280 = GStack_100;
+            GStack_100.mDirectionList = this.GetMyCharDirection(GStack_280);
+            GStack_340 = GStack_100;
+            this.UpdateCharDictInfo(GStack_340);
+            lVar3 = this.BBAJDKOKOEO.mUserId;
+            if (((lVar3) < (1)) || ((this.ALLJPPADCJC.mUserId) == (lVar3)))
+            {
+                this_00 = TableManager.Instance;
+                var auStack_1c0_1 = this_00.GetCharacterTable(GStack_100.mID);
+                if (((auStack_1c0_1.mGrade) == (4)) && ((GStack_100.mLevel) == auStack_1c0_1.mMaxLevel))
+                {
+                    Achievement.Clear(0x16);
+                }
+            }
+        }
+        return GStack_100;
+    }
+
+    public List<int> GetMyCharDirection(CharacterObj PFPLPIIDGCJ)
+    {
+        bool bVar1;
+        TableManager this_00;
+        List<int> pLVar2;
+        CharacterTableStr GStack_e8;
+
+        this_00 = TableManager.Instance;
+        GStack_e8 = this_00.GetCharacterTable(PFPLPIIDGCJ.mID);
+        if ((GStack_e8.mMaterial_type) == (0))
+        {
+            bVar1 = this.MAGPJIILIKG.ContainsKey(GStack_e8.mCharacterGroupUID);
+            if (bVar1)
+            {
+                if ((this.MAGPJIILIKG) != (null))
+                {
+                    pLVar2 = this.MAGPJIILIKG[GStack_e8.mCharacterGroupUID];
+                    return pLVar2;
+                }
+            }
+        }
+        pLVar2 = new();
+        return pLVar2;
+    }
+
+    public void AddSummonOfferWallTime(int DDEJKCNNFKL, long GJFGDJHLAGM)
+    {
+        bool bVar1;
+        Dictionary<int, long> this_00;
+
+        bVar1 = this.FNOOCEBAHHM.ContainsKey(DDEJKCNNFKL);
+        this_00 = this.FNOOCEBAHHM;
+        if (bVar1)
+        {
+            this_00[DDEJKCNNFKL] = GJFGDJHLAGM;
+            return;
+        }
+        this_00.Add(DDEJKCNNFKL, GJFGDJHLAGM);
+        return;
+    }
+
+    public void GuildJoinCheckAndShow(Dictionary<string, object> KPKFOPLHEJN)
+    {
+        bool bVar2;
+        ChatManager this_00;
+        UIManager pUVar3;
+        UI_Lobby this_01;
+        UI_Community this_02;
+
+        this.SetGuildInfo(KPKFOPLHEJN);
+        if ((this._LCKJGNHCJFK_k__BackingField.mGuildUID) < (1))
+        {
+            return;
+        }
+        this_00 = ChatManager.Instance;
+        this_00.EnterGuildChatChannel();
+        pUVar3 = UIManager.Instance;
+        this_01 = pUVar3.GetCurrentMainUI() as UI_Lobby;
+        bVar2 = this_01 != null;
+        if (bVar2)
+        {
+            this_01.GuildLockSetting();
+        }
+        pUVar3 = UIManager.Instance;
+        this_02 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Community) as UI_Community;
+        bVar2 = this_02 != null;
+        if (bVar2)
+        {
+            this_02.ToggleTopGuild();
+        }
+        Achievement.Clear(5);
+        return;
+    }
+
+    public void RemoveChar(int CNAIDFPLCIP)
+    {
+        GameDefine.CharEquipmentObj GStack_208;
+        CharacterObj GStack_1e0;
+        CharacterObj local_120;
+
+        GStack_1e0 = this.LEKFEIDPLPI[CNAIDFPLCIP];
+        local_120 = GStack_1e0;
+        GStack_208 = this.GetCharEquipObj(local_120.mUID);
+        if (0 < local_120.mEquipmentCostume.mTableID)
+        {
+            this.RemoveCostume(local_120.mEquipmentCostume.mUID, false);
+        }
+        this.RemoveEquip(GStack_208.mEquipment1Uid);
+        this.RemoveEquip(GStack_208.mEquipment2Uid);
+        this.RemoveEquip(GStack_208.mEquipment3Uid);
+        this.RemoveEquip(GStack_208.mEquipment4Uid);
+        this.RemoveEquip(GStack_208.mEquipment5Uid);
+        this.RemoveEquip(GStack_208.mEquipment6Uid);
+        this.RemoveEquip(GStack_208.mEquipmentAwaken_1);
+        this.RemoveEquip(GStack_208.mEquipmentAwaken_2);
+        this.RemoveCharEquipObj(local_120.mUID);
+        this.RemoveCharDict(CNAIDFPLCIP);
+        this.NMKJEBAPNAP.RemoveCharInSaveData(CNAIDFPLCIP);
+        return;
+    }
+
+    public void RemoveCharDict(int BPEEGAMCDDK)
+    {
+        this.LEKFEIDPLPI.Remove(BPEEGAMCDDK);
+        this.LBDGDKCBKPH.Remove(BPEEGAMCDDK);
+        this.PBGIILNFMJF.Remove(BPEEGAMCDDK);
+        return;
+    }
+
+    public void RemoveCharEquipObj(int GIJEBHDJGDL)
+    {
+        bool bVar1;
+        CharacterObj GStack_1b0;
+        CharacterObj GStack_f0;
+        bVar1 = this.OLHDGPCJKNI.ContainsKey(GIJEBHDJGDL);
+        if (bVar1)
+        {
+            this.OLHDGPCJKNI.Remove(GIJEBHDJGDL);
+        }
+        bVar1 = this.LEKFEIDPLPI.ContainsKey(GIJEBHDJGDL);
+        if (bVar1)
+        {
+            GStack_f0 = this.LEKFEIDPLPI[GIJEBHDJGDL];
+            GStack_1b0 = GStack_f0;
+            this.UpdateCharDictInfo(GStack_1b0);
+        }
+        return;
+    }
+
+    public void RemoveCostume(int PGGFKLCBGHP, bool NIHMLEJJDJB)
+    {
+        bool bVar1;
+        EquipmentCostumeStr GStack_58;
+        bVar1 = this.CLEAKNGIEPO.ContainsKey(PGGFKLCBGHP);
+        if (bVar1)
+        {
+            if (NIHMLEJJDJB)
+            {
+                GStack_58 = this.CLEAKNGIEPO[PGGFKLCBGHP];
+                if ((0) < (GStack_58.mOwnerCharUID))
+                {
+                    this.UnInstallCostumeToChar(PGGFKLCBGHP, true);
+                }
+            }
+            this.CLEAKNGIEPO.Remove(PGGFKLCBGHP);
+        }
+        return;
+    }
+
+    public void UnInstallCostumeToChar(int PGGFKLCBGHP, bool NIHMLEJJDJB)
+    {
+        bool bVar1;
+        CharacterObj GStack_2b0;
+        CharacterObj local_1f0;
+        CharacterObj auStack_130;
+
+        bVar1 = this.CLEAKNGIEPO.ContainsKey(PGGFKLCBGHP);
+        if (bVar1)
+        {
+            var local_1f0_1 = this.CLEAKNGIEPO[PGGFKLCBGHP];
+            if (((0) < (local_1f0_1.mOwnerCharUID)) && (NIHMLEJJDJB))
+            {
+                bVar1 = this.LEKFEIDPLPI.ContainsKey(local_1f0_1.mOwnerCharUID);
+                if (bVar1)
+                {
+                    local_1f0 = this.LEKFEIDPLPI[local_1f0_1.mOwnerCharUID];
+                    auStack_130 = local_1f0;
+                    GStack_2b0 = auStack_130;
+                    this.UpdateCharDictInfo(GStack_2b0);
+                }
+            }
+            local_1f0_1.mOwnerCharUID = 0;
+            this.CLEAKNGIEPO[PGGFKLCBGHP] = local_1f0_1;
+        }
+        return;
+    }
+
+    public void RemoveEquip(int GBOFMIKHABF)
+    {
+        bool bVar1;
+        bVar1 = this.NCKKMKJBGBI.ContainsKey(GBOFMIKHABF);
+        if (!(bVar1))
+        {
+            return;
+        }
+        this.NCKKMKJBGBI.Remove(GBOFMIKHABF);
+        return;
+    }
+
+    public GameDefine.CharEquipmentObj GetCharEquipObj(int GIJEBHDJGDL)
+    {
+        bool bVar1;
+        bVar1 = this.OLHDGPCJKNI.ContainsKey(GIJEBHDJGDL);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.OLHDGPCJKNI[GIJEBHDJGDL];
+    }
+
+    public void SetCollectionStoryRewardCount(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar1;
+        int iVar2;
+        object value;
+
+        bVar1 = LKOBEGMOCCD.ContainsKey("story_remain_reward");
+        if (bVar1)
+        {
+            value = LKOBEGMOCCD["story_remain_reward"];
+            iVar2 = Convert.ToInt32(value);
+            this._NPEAKMDAGME_k__BackingField = iVar2;
+        }
+        return;
+    }
+
+    public void SetSpecialMissionObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD;
+        int index;
+        SpecialMissionLogObj item;
+
+        bVar2 = GDCDAPAAKAG.ContainsKey("special_mission_log_list");
+        if (!(bVar2))
+        {
+            return;
+        }
+        this.mSpecialMissionObjList.Clear();
+        this_00 = GDCDAPAAKAG["special_mission_log_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            LKOBEGMOCCD = this_00[index] as Dictionary<string, object>;
+            item = ServerObjectParser.ParseSpecialMissionLogObj(LKOBEGMOCCD);
+            if ((this.mSpecialMissionObjList) == (null))
+            {
+                break;
+            }
+            this.mSpecialMissionObjList.Add(item);
+            index = (index) + (1);
+        }
+    }
+
+    public void UpdateCharacterCostume(CharacterObj AOAMHCAMHJI)
+    {
+        EquipmentCostumeStr pGVar1;
+        bool uVar3;
+        EquipmentCostumeStr local_130;
+        KeyValuePair<int, EquipmentCostumeStr> local_108;
+        Dictionary<int, EquipmentCostumeStr>.Enumerator local_108_1;
+        KeyValuePair<int, EquipmentCostumeStr> local_c0;
+        Dictionary<int, EquipmentCostumeStr>.Enumerator auStack_88;
+
+        pGVar1 = AOAMHCAMHJI.mEquipmentCostume;
+        local_108_1 = this.CLEAKNGIEPO.GetEnumerator();
+        auStack_88 = local_108_1;
+        uVar3 = auStack_88.MoveNext();
+        while (uVar3)
+        {
+            local_108 = auStack_88.Current;
+            local_c0 = local_108;
+            local_130 = local_c0.Value;
+            if ((local_130.mOwnerCharUID) == (AOAMHCAMHJI.mUID))
+            {
+                local_108 = auStack_88.Current;
+                local_c0 = local_108;
+                local_130 = local_c0.Value;
+                AOAMHCAMHJI.mEquipmentCostume = local_130;
+                pGVar1.mUID = local_130.mUID;
+                pGVar1.mTableID = local_130.mTableID;
+            }
+            uVar3 = auStack_88.MoveNext();
+        }
+        return;
+    }
+
+    public void UpdateCharDictInfo(CharacterObj EANLOPNHBIE)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        ECHARACTER_STAT_TYPE FMDDJCAMENP;
+        int GEKMACMCMKK;
+        int iVar4;
+        int iVar5;
+        List<EquipmentObj> pLVar6;
+        UserInfo pUVar7;
+        CharacterObj pGVar8;
+        Dictionary<int, int> this_00;
+        Dictionary<int, CharacterObj> this_01;
+        Dictionary<int, BattlePawnStatStr> this_02;
+        CharacterObj GStack_450;
+        EquipmentCostumeStr local_390;
+        BattlePawnStatStr GStack_368;
+        EquipmentCostumeStr local_2c8;
+        CharacterObj GStack_2a0;
+        CharacterObj auStack_1e0;
+        CharacterObj GStack_120;
+
+        this_01 = this.LEKFEIDPLPI;
+        iVar1 = EANLOPNHBIE.mUID;
+        auStack_1e0 = EANLOPNHBIE;
+        GStack_120 = auStack_1e0;
+        pGVar8 = GStack_120;
+        this_01[iVar1] = pGVar8;
+        iVar1 = EANLOPNHBIE.mUID;
+        iVar5 = EANLOPNHBIE.mID;
+        this_02 = this.LBDGDKCBKPH;
+        iVar2 = EANLOPNHBIE.mLevel;
+        iVar3 = EANLOPNHBIE.mEnchant_level;
+        pLVar6 = this.GetInstalledEquips(iVar1);
+        GStack_2a0 = EANLOPNHBIE;
+        FMDDJCAMENP = this.GetCollectionEffectStat(GStack_2a0);
+        GEKMACMCMKK = EANLOPNHBIE.mDirectionList.Count;
+        iVar4 = EANLOPNHBIE.mUltimate_transcendence_level;
+        local_2c8 = EANLOPNHBIE.mEquipmentCostume;
+        local_390 = local_2c8;
+        GStack_368 = UtilityClass.GetStat_Total(iVar5, iVar2, iVar3, pLVar6, FMDDJCAMENP, GEKMACMCMKK, local_390, iVar4);
+        var GStack_120_1 = GStack_368;
+        var pGVar8_1 = GStack_120_1;
+        this_02[iVar1] = pGVar8_1;
+        this_00 = this.PBGIILNFMJF;
+        iVar1 = EANLOPNHBIE.mUID;
+        iVar5 = EANLOPNHBIE.mID;
+        iVar2 = EANLOPNHBIE.mLevel;
+        iVar3 = EANLOPNHBIE.mEnchant_level;
+        pUVar7 = UserInfo.Instance;
+        pLVar6 = pUVar7.GetInstalledEquips(EANLOPNHBIE.mUID);
+        GStack_120 = EANLOPNHBIE;
+        GStack_450 = GStack_120;
+        iVar4 = UIUtilityClass.GetTotalNormalSKillLv(GStack_450);
+        iVar5 = UIUtilityClass.GetCombatPower(iVar5, iVar2, iVar3, pLVar6, iVar4, EANLOPNHBIE.mUltimate_transcendence_level);
+        this_00[iVar1] = iVar5;
+        return;
+    }
+
+    public GameDefine.ECHARACTER_STAT_TYPE GetCollectionEffectStat(CharacterObj EANLOPNHBIE)
+    {
+        ECHARACTER_STAT_TYPE GVar1;
+        TableManager this_00;
+        CharacterTableStr GStack_e8;
+        this_00 = TableManager.Instance;
+        GStack_e8 = this_00.GetCharacterTable(EANLOPNHBIE.mID);
+        GVar1 = GStack_e8.mCharacterStatType;
+        if ((EANLOPNHBIE.mCharacterStatType) != (GameDefine.ECHARACTER_STAT_TYPE.NONE))
+        {
+            GVar1 = EANLOPNHBIE.mCharacterStatType;
+        }
+        return GVar1;
+    }
+
+    public List<GameDefine.EquipmentObj> GetInstalledEquips(int GIJEBHDJGDL)
+    {
+        int iVar1;
+        List<EquipmentObj> this_00;
+        bool uVar4;
+        int index;
+        EquipmentObj GStack_138;
+        EquipmentObj auStack_f0;
+        CharEquipmentObj GStack_a8;
+
+        this_00 = new();
+        GStack_a8 = this.GetCharEquipObj(GIJEBHDJGDL);
+        if ((GStack_a8.mEquipment1Uid) != (0))
+        {
+            GStack_138 = this.GetEquip(GStack_a8.mEquipment1Uid);
+            this_00.Add(GStack_138);
+        }
+        if ((GStack_a8.mEquipment2Uid) != (0))
+        {
+            GStack_138 = this.GetEquip(GStack_a8.mEquipment2Uid);
+            this_00.Add(GStack_138);
+        }
+        if ((GStack_a8.mEquipment3Uid) != (0))
+        {
+            GStack_138 = this.GetEquip(GStack_a8.mEquipment3Uid);
+            this_00.Add(GStack_138);
+        }
+        if ((GStack_a8.mEquipment4Uid) != (0))
+        {
+            GStack_138 = this.GetEquip(GStack_a8.mEquipment4Uid);
+            this_00.Add(GStack_138);
+        }
+        if ((GStack_a8.mEquipment5Uid) != (0))
+        {
+            GStack_138 = this.GetEquip(GStack_a8.mEquipment5Uid);
+            this_00.Add(GStack_138);
+        }
+        if ((GStack_a8.mEquipment6Uid) != (0))
+        {
+            GStack_138 = this.GetEquip(GStack_a8.mEquipment6Uid);
+            this_00.Add(GStack_138);
+        }
+        if ((GStack_a8.mEquipmentAwaken_1) != (0))
+        {
+            GStack_138 = this.GetEquip(GStack_a8.mEquipmentAwaken_1);
+            this_00.Add(GStack_138);
+        }
+        if ((GStack_a8.mEquipmentAwaken_2) != (0))
+        {
+            GStack_138 = this.GetEquip(GStack_a8.mEquipmentAwaken_2);
+            this_00.Add(GStack_138);
+        }
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return this_00;
+            }
+            var GStack_a8_1 = this_00[index];
+            auStack_f0 = GStack_a8_1;
+            GStack_138 = new();
+            uVar4 = auStack_f0.Equals(GStack_138);
+            if (uVar4)
+            {
+                this_00.RemoveAt(index);
+                index = (index) + (-(1));
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public EquipmentObj GetEquip(int AHJAPNIPEPO)
+    {
+        bool bVar1;
+        bVar1 = this.NCKKMKJBGBI.ContainsKey(AHJAPNIPEPO);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.NCKKMKJBGBI[AHJAPNIPEPO];
+    }
+
+    public void UpdateCharDictInfoAll()
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        ECHARACTER_STAT_TYPE FMDDJCAMENP;
+        int GEKMACMCMKK;
+        int iVar4;
+        int iVar5;
+        bool uVar6;
+        List<EquipmentObj> pLVar7;
+        UserInfo pUVar8;
+        Dictionary<int, BattlePawnStatStr> this_00;
+        Dictionary<int, int> this_01;
+
+        Dictionary<int, CharacterObj>.Enumerator DStack_3a8;
+        KeyValuePair<int, CharacterObj> DStack_3a8_1;
+        CharacterObj GStack_2c8;
+        KeyValuePair<int, CharacterObj> auStack_208;
+        Dictionary<int, CharacterObj>.Enumerator auStack_140;
+
+        DStack_3a8 = this.LEKFEIDPLPI.GetEnumerator();
+        auStack_140 = DStack_3a8;
+        uVar6 = auStack_140.MoveNext();
+        while (true)
+        {
+            if (!uVar6)
+            {
+                return;
+            }
+            this_00 = this.LBDGDKCBKPH;
+            DStack_3a8_1 = auStack_140.Current;
+            auStack_208 = DStack_3a8_1;
+            var aiStack_468 = auStack_208.Value;
+            iVar3 = aiStack_468.mUID;
+            var auStack_530 = auStack_140.Current;
+            auStack_208 = auStack_530;
+            var auStack_5f0 = auStack_208.Value;
+            iVar2 = auStack_5f0.mID;
+            var auStack_6b8 = auStack_140.Current;
+            auStack_208 = auStack_6b8;
+            var auStack_778 = auStack_208.Value;
+            iVar1 = auStack_778.mLevel;
+            var auStack_840 = auStack_140.Current;
+            auStack_208 = auStack_840;
+            var auStack_900 = auStack_208.Value;
+            iVar5 = auStack_900.mEnchant_level;
+            var auStack_9c8 = auStack_140.Current;
+            auStack_208 = auStack_9c8;
+            var aiStack_a88 = auStack_208.Value;
+            pLVar7 = this.GetInstalledEquips(aiStack_a88.mUID);
+            var auStack_b50 = auStack_140.Current;
+            auStack_208 = auStack_b50;
+            var auStack_c10 = auStack_208.Value;
+            var GStack_cd0 = auStack_c10;
+            FMDDJCAMENP = this.GetCollectionEffectStat(GStack_cd0);
+            var auStack_d98 = auStack_140.Current;
+            auStack_208 = auStack_d98;
+            var auStack_e58 = auStack_208.Value;
+            GEKMACMCMKK = auStack_e58.mDirectionList.Count;
+            var auStack_f20 = auStack_140.Current;
+            auStack_208 = auStack_f20;
+            var auStack_fe0 = auStack_208.Value;
+            GStack_2c8 = auStack_fe0;
+            var auStack_1008 = GStack_2c8.mEquipmentCostume;
+            var auStack_10d0 = auStack_140.Current;
+            auStack_208 = auStack_10d0;
+            var auStack_1190 = auStack_208.Value;
+            iVar4 = auStack_1190.mUltimate_transcendence_level;
+            var auStack_1260 = auStack_1008;
+            var GStack_1230 = UtilityClass.GetStat_Total(iVar2, iVar1, iVar5, pLVar7, FMDDJCAMENP, GEKMACMCMKK, auStack_1260, iVar4);
+            var GStack_1328 = GStack_1230;
+            this_00[iVar3] = GStack_1328;
+            this_01 = this.PBGIILNFMJF;
+            var GStack_1328_1 = auStack_140.Current;
+            auStack_208 = GStack_1328_1;
+            var aiStack_13e8 = auStack_208.Value;
+            iVar3 = aiStack_13e8.mUID;
+            var auStack_14b0 = auStack_140.Current;
+            auStack_208 = auStack_14b0;
+            var auStack_1570 = auStack_208.Value;
+            iVar2 = auStack_1570.mID;
+            var auStack_1638 = auStack_140.Current;
+            auStack_208 = auStack_1638;
+            var auStack_16f8 = auStack_208.Value;
+            iVar1 = auStack_16f8.mLevel;
+            var auStack_17c0 = auStack_140.Current;
+            auStack_208 = auStack_17c0;
+            var auStack_1880 = auStack_208.Value;
+            iVar5 = auStack_1880.mEnchant_level;
+            pUVar8 = UserInfo.Instance;
+            var auStack_1948 = auStack_140.Current;
+            auStack_208 = auStack_1948;
+            var aiStack_1a08 = auStack_208.Value;
+            pLVar7 = pUVar8.GetInstalledEquips(aiStack_1a08.mUID);
+            var auStack_1ad0 = auStack_140.Current;
+            auStack_208 = auStack_1ad0;
+            var auStack_1b90 = auStack_208.Value;
+            var GStack_1c50 = auStack_1b90;
+            iVar4 = UIUtilityClass.GetTotalNormalSKillLv(GStack_1c50);
+            var auStack_1d18 = auStack_140.Current;
+            auStack_208 = auStack_1d18;
+            var auStack_1dd8 = auStack_208.Value;
+            iVar5 = UIUtilityClass.GetCombatPower(iVar2, iVar1, iVar5, pLVar7, iVar4, auStack_1dd8.mUltimate_transcendence_level);
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            this_01[iVar3] = iVar5;
+            uVar6 = auStack_140.MoveNext();
+        }
+    }
+
+    public void UpdateCharEquip(GameDefine.CharEquipmentObj HFIKGAKHIAM)
+    {
+        bool bVar1;
+        CharacterObj GStack_1f0;
+        GameDefine.CharEquipmentObj local_130;
+
+        bVar1 = this.OLHDGPCJKNI.ContainsKey(HFIKGAKHIAM.mUid);
+        if (!(bVar1))
+        {
+            local_130 = new();
+            this.OLHDGPCJKNI.Add(HFIKGAKHIAM.mUid, local_130);
+        }
+        local_130 = HFIKGAKHIAM;
+        this.OLHDGPCJKNI[HFIKGAKHIAM.mUid] = local_130;
+        bVar1 = this.LEKFEIDPLPI.ContainsKey(HFIKGAKHIAM.mUid);
+        if (bVar1)
+        {
+            var local_130_1 = this.LEKFEIDPLPI[HFIKGAKHIAM.mUid];
+            GStack_1f0 = local_130_1;
+            this.UpdateCharDictInfo(GStack_1f0);
+        }
+        return;
+    }
+
+    public void UpdateCostumeAll(List<object> EEKDBHKPEJG)
+    {
+        int iVar2;
+        Dictionary<string, object> GDCDAPAAKAG;
+        int index;
+        Dictionary<int, EquipmentCostumeStr> this_00;
+        EquipmentCostumeStr GStack_b0;
+        EquipmentCostumeStr GStack_88;
+
+        this.CLEAKNGIEPO.Clear();
+        index = 0;
+        while (true)
+        {
+            iVar2 = EEKDBHKPEJG.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            GDCDAPAAKAG = EEKDBHKPEJG[index] as Dictionary<string, object>;
+            GStack_b0 = ServerObjectParser.ParseCostumeObj(GDCDAPAAKAG);
+            this_00 = this.CLEAKNGIEPO;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            GStack_88 = GStack_b0;
+            this_00.Add(GStack_b0.mUID, GStack_88);
+            index = (index) + (1);
+        }
+    }
+
+    public void UpdateEquipmentList(List<object> MGJDLBKDBCA)
+    {
+        int iVar2;
+        Dictionary<string, object> MGNOGPGEAGL;
+        int index;
+        EquipmentObj GStack_88;
+
+        if ((MGJDLBKDBCA) != (null))
+        {
+            this.NCKKMKJBGBI.Clear();
+            iVar2 = MGJDLBKDBCA.Count;
+            if ((0) < (iVar2))
+            {
+                index = 0;
+                do
+                {
+                    MGNOGPGEAGL = MGJDLBKDBCA[index] as Dictionary<string, object>;
+                    GStack_88 = this.UpdateEquipment(MGNOGPGEAGL);
+                    index = (index) + (1);
+                    iVar2 = MGJDLBKDBCA.Count;
+                } while ((index) < (iVar2));
+            }
+        }
+        return;
+    }
+
+    public EquipmentObj UpdateEquipment(Dictionary<string, object> MGNOGPGEAGL)
+    {
+        EquipmentObj local_118;
+        EquipmentObj local_88;
+
+        local_118 = ServerObjectParser.ParseEquipmentObj(MGNOGPGEAGL);
+        local_88 = local_118;
+        this.NCKKMKJBGBI[local_118.mUID] = local_88;
+        return local_118;
+    }
+
+    internal void ResetGuildWarCharacterDie()
+    {
+        throw new NotImplementedException();
     }
 }

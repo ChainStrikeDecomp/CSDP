@@ -332,10 +332,10 @@ public class UI_Community : BaseSubUI
 
                 this.SetGuildView(UI_Community.GuildTabType.Info);
                 this.SetGuildInfoView();
-                iVar1 = this.GHKIFDPPMCA.mJoinType;
-                this.LEMGFPIELOK = iVar1;
+                iVar1 = (int)this.GHKIFDPPMCA.mJoinType;
+                this.LEMGFPIELOK = (eGUILD_JOIN_TYPE)iVar1;
                 this.BACIKMFMFOA.value = (iVar1) == (1);
-                this.FEGHKHPFEEC.value = (this.GHKIFDPPMCA.mJoinType) == (2);
+                this.FEGHKHPFEEC.value = (this.GHKIFDPPMCA.mJoinType) == eGUILD_JOIN_TYPE.DIRECTLY;
                 this_00 = UPSceneManager.Instance;
                 this_00.EndFade(null, 0.5f);
                 return;

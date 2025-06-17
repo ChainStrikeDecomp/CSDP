@@ -28,4 +28,10 @@ public class BattleUtility
         return;
     }
 
+    public static int CalculatePercent(int LNENGBAHBKI, int JBJKENOOLAE)
+    {
+        int iVar1;
+        iVar1 = Mathf.FloorToInt(((JBJKENOOLAE) * (LNENGBAHBKI)) * (0.01f));
+        return iVar1;
+    }
 }

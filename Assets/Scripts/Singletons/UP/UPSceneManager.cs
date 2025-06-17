@@ -19,7 +19,7 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
     private float MMECLOILOIJ;
     private WaitForSeconds MNFMKJOMONH;
     private WaitForSeconds LHMCCDDIIOJ;
-    private DateTime _HNINDLMLJOL_k__BackingField;
+    public DateTime _HNINDLMLJOL_k__BackingField;
     public SceneType _HHHPCDLDNOP_k__BackingField;
     private SceneType _KLKFKHIODIG_k__BackingField;
     private bool _ECKKCFMOKDH_k__BackingField;
@@ -751,7 +751,7 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         return;
     }
 
-    public void onAuthV4SetProviderChangedListener(ResultAPI NOOCCCJJMLB, ProviderInfo IKAPKNLFCHK)
+    public void onAuthV4SetProviderChangedListener(ResultAPI NOOCCCJJMLB, AuthV4.ProviderInfo IKAPKNLFCHK)
     {
         string MOBPMGIGFHI;
 
@@ -765,4 +765,137 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         return;
     }
 
+    public IEnumerator CheckUpdate()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        WaitForSeconds pWVar2;
+        UPSceneManager this_00;
+
+        while (true)
+        {
+            this_00 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                if (((this_00._HHHPCDLDNOP_k__BackingField) == UPSceneManager.SceneType.Lobby) && !IsExclusive)
+                {
+                    this_00.CheckRefreshMidNight(false);
+                }
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                this_00.UpdateNextRefreshTime();
+            }
+            pWVar2 = this_00.LHMCCDDIIOJ;
+            DKPPOLODFOJ = 1;
+            HNDLHAEMIJF = pWVar2;
+            yield return HNDLHAEMIJF; continue;
+        }
+        
+    }
+
+    public bool CheckRefreshMidNight(bool HCMACLEFAAB)
+    {
+        bool bVar1;
+        DateTime d2;
+        NetworkManager this_00;
+        HttpData_SetRefreshServerInfo BMNGCPCMGPJ;
+        Action<Transform> this_01;
+        DateTime d1;
+        double dVar2;
+        TimeSpan TStack_38;
+
+        d1 = this._HNINDLMLJOL_k__BackingField;
+        d2 = ServerTimeInfo.GetServerCurrentTime(true);
+        TStack_38 = d1 - d2;
+        dVar2 = TStack_38.Seconds;
+        if ((dVar2) <= (-(1.0)))
+        {
+            UtilityClass.DeviceTestLogger("CheckRefreshMidNight midnight has passed", "");
+            this_00 = NetworkManager.Instance;
+            BMNGCPCMGPJ = new();
+            this_00.SendPacket<HttpData_SetRefreshServerInfo>(BMNGCPCMGPJ, UPSceneManager__CheckRefreshMidNight_b__68_0, HCMACLEFAAB);
+            bVar1 = true;
+        }
+        else
+        {
+            bVar1 = false;
+        }
+        return bVar1;
+    }
+
+    public void UpdateNextRefreshTime()
+    {
+        DateTime d2;
+        EGAME_SERVER GVar4;
+        DateTime d1;
+        NetworkManager this_00;
+        object IPJKHGDPJFJ;
+        object IBCMBJBAJOD;
+        object FJIFEIABLFE;
+        string MOBPMGIGFHI;
+        EGAME_SERVER local_4c;
+        DateTime local_48;
+        DateTime local_40;
+        TimeSpan local_38;
+        DateTime local_28;
+
+        local_28 = ServerTimeInfo.GetServerCurrentTime(true);
+        local_48 = new(local_28.Year, local_28.Month, local_28.Day, 0, 0, 0);
+        local_40 = local_48;
+        d1 = local_40 + TimeSpan.FromDays(1);
+        d2 = local_28;
+        this._HNINDLMLJOL_k__BackingField = d1;
+        local_38 = d1 - d2;
+        this_00 = NetworkManager.Instance;
+        GVar4 = this_00.GameServerType;
+        local_4c = GVar4;
+        IPJKHGDPJFJ = local_4c.ToString();
+        IBCMBJBAJOD = local_28.ToString("yyyy-MM-dd HH:mm:ss");
+        FJIFEIABLFE = local_38.ToString();
+        MOBPMGIGFHI = UtilityClass.StrFormat("GameServerType:{0} | GameDateTime:{1} | RemainTimeToMidNight:{2}", IPJKHGDPJFJ, IBCMBJBAJOD, FJIFEIABLFE);
+        UtilityClass.DeviceTestLogger("SceneManager UpdateNextRefreshTime", MOBPMGIGFHI);
+        return;
+    }
+
+    public void LoadSceneLobbyOther(string MIKHKKCGIMP, Action CEHDOIIFLBC)
+    {
+        UPResourceManager this_01;
+        IEnumerator routine;
+
+        this_01 = UPResourceManager.Instance;
+        this_01.CheckOverAssetsOnMemory();
+        routine = this.LoadSceneAsync("Change", () =>
+        {
+            EDevicePerformanceType GVar1;
+            UPResourceManager this_00;
+            IEnumerator routine;
+
+            GVar1 = DeviceInfo.GetDeviceMemoryType();
+            if ((GVar1) < (GameDefine.EDevicePerformanceType.Low))
+            {
+                this_00 = UPResourceManager.Instance;
+                this_00.ClearMemoryAndResource();
+            }
+            routine = this.LoadSceneAsync(MIKHKKCGIMP, () =>
+            {
+                if ((CEHDOIIFLBC) != (null))
+                {
+                    CEHDOIIFLBC.Invoke();
+                    return;
+                }
+            });
+            this.StartCoroutine(routine);
+            return;
+        });
+        this.StartCoroutine(routine);
+        return;
+    }
 }

@@ -790,7 +790,26 @@ public class UI_Title : BaseMainUI
                 {
                     pSVar16 = PromotionType.BANNER.ToString();
                     UtilityClass.DeviceTestLogger("called showPromotion", pSVar16);
-                    Promotion.showPromotion(PromotionType.BANNER, false, UI_Title__SetState_b__47_3);
+                    Promotion.showPromotion(PromotionType.BANNER, false, (NOOCCCJJMLB, PLILONFOCFF) =>
+                    {
+                        string MOBPMGIGFHI;
+                        GameObject pGVar1;
+
+                        MOBPMGIGFHI = NOOCCCJJMLB.toString();
+                        UtilityClass.DeviceTestLogger("responsed showPromotion", MOBPMGIGFHI);
+                        pGVar1 = this.FNAMHGCOJLM.gameObject;
+                        UtilityClass.SetActiveSafe(pGVar1, true);
+                        pGVar1 = this.MJGNDHMPOFM.gameObject;
+                        UtilityClass.SetActiveSafe(pGVar1, true);
+                        pGVar1 = this.ECIOCIAMDPL.gameObject;
+                        UtilityClass.SetActiveSafe(pGVar1, true);
+                        if ((this._PBDPDHNAFFF_k__BackingField) != (false))
+                        {
+                            this.GyroReset(false);
+                            return;
+                        }
+                        return;
+                    });
                 }
                 else
                 {
@@ -1028,6 +1047,16 @@ public class UI_Title : BaseMainUI
                 break;
         }
         return;
+    }
+
+    private void PatchEventHandler(Patch.Enum.State BCNHBNINJPN, object KMMBCADGIMN, object EEODNPGKBDI, object ODICDFOPJHL, object DIEIMAPCLDP, object KEDHDPLMHFG, object KHAOBCDNMPF)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void OnHiveCB_AuthV4SignIn_Implicit(ResultAPI NOOCCCJJMLB, AuthV4.PlayerInfo KDGECNELKLF)
+    {
+        throw new NotImplementedException();
     }
 
     public IEnumerator StartLoadingAssetTables()
@@ -1550,6 +1579,11 @@ public class UI_Title : BaseMainUI
         return;
     }
 
+    private void OnClick_TouchToStart()
+    {
+
+    }
+
     public void Awake_Gyro_Background()
     {
         int iVar1;
@@ -1797,6 +1831,11 @@ public class UI_Title : BaseMainUI
             return;
         }
         return;
+    }
+
+    private void OnHiveCB_AuthV4SignIn_Explicit(ResultAPI NOOCCCJJMLB, AuthV4.PlayerInfo KDGECNELKLF)
+    {
+        throw new NotImplementedException();
     }
 
     public IEnumerator UpdateNetworkState()

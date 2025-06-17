@@ -16,4 +16,11 @@ public class HerculesManager : MonoSingletonT<HerculesManager>
         */
         return;
     }
+
+    public void SetUserId(string KOLEMAHHDNF)
+    {
+        /*
+         * HerculesPlugin.SetUserId(KOLEMAHHDNF);
+         */
+    }
 }

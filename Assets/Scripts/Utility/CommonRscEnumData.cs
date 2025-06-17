@@ -252,4 +252,156 @@ public class CommonRscEnumData : UnityEngine.Object
         CommonRscEnumData.mID_TintColor_ShaderName = iVar1;
         return;
     }
+
+    public static void SetData(Dictionary<string, int> JGEAJBMIFCG)
+    {
+        int iVar1;
+        Data[] plVar2;
+        uint uVar5;
+        Data pCVar6;
+
+        plVar2 = new Data[0x3f];
+        pCVar6 = CommonRscEnumData.mResourceName_AttackGuide;
+        plVar2[0] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_ProvocationGuide;
+        plVar2[1] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TurnSelect_Player;
+        plVar2[2] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TurnSelect_Enemy;
+        plVar2[3] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TurnSelect_Boss;
+        plVar2[4] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_Common_Damage;
+        plVar2[5] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_Appear;
+        plVar2[6] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TurnEnable_Player;
+        plVar2[7] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TurnEnable_Enemy;
+        plVar2[8] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TurnEnable_Boss;
+        plVar2[9] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_KnockBack;
+        plVar2[10] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_PatternReady;
+        plVar2[0xb] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_UnSelectTile;
+        plVar2[0xc] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_CoopGuideMarkBoneName;
+        plVar2[0xd] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_CharacterEyeBoneName;
+        plVar2[0xe] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_AnimStateName_Skill01;
+        plVar2[0xf] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_AnimStateName_Skill02;
+        plVar2[0x10] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_AnimStateName_Skill03;
+        plVar2[0x11] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_AnimStateName_Skill04;
+        plVar2[0x12] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_AnimStateName_Skill05;
+        plVar2[0x13] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_CommonMessageBox;
+        plVar2[0x14] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_CharacterCutOutDissolveBlend_ShaderName;
+        plVar2[0x15] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_CharacterTransparent_ShaderName;
+        plVar2[0x16] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_CharacterCutOutDissolve_ShaderName;
+        plVar2[0x17] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_CharacterBaseDissolveBlend_ShaderName;
+        plVar2[0x18] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_CharacterBaseDissolve_ShaderName;
+        plVar2[0x19] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_CharacterFreeze_ShaderName;
+        plVar2[0x1a] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_CharacterStone_ShaderName;
+        plVar2[0x1b] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Appear;
+        plVar2[0x1c] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Stand;
+        plVar2[0x1d] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Idle;
+        plVar2[0x1e] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Run;
+        plVar2[0x1f] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_CoopMove;
+        plVar2[0x20] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_CoopAttack;
+        plVar2[0x21] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Stun;
+        plVar2[0x22] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Freeze;
+        plVar2[0x23] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Damage;
+        plVar2[0x24] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Success;
+        plVar2[0x25] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Fail;
+        plVar2[0x26] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Skill_Ready;
+        plVar2[0x27] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Skill_Ready01;
+        plVar2[0x28] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Skill;
+        plVar2[0x29] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_PrepareStart;
+        plVar2[0x2a] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_PrepareLoop;
+        plVar2[0x2b] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_StartPattern;
+        plVar2[0x2c] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_RunPattern;
+        plVar2[0x2d] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_EndPattern;
+        plVar2[0x2e] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_Adjust;
+        plVar2[0x2f] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TargetMark_Enemy;
+        plVar2[0x30] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TargetMark_Friend;
+        plVar2[0x31] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TargetMark_All_Enemy;
+        plVar2[0x32] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TargetMark_All_Friend;
+        plVar2[0x33] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_TargetMark_EmptyTile;
+        plVar2[0x34] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_Mark_GoalCell;
+        plVar2[0x35] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_DefaultProfileImage;
+        plVar2[0x36] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_MakeBlankTile_Start;
+        plVar2[0x37] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_MakeBlankTile_End;
+        plVar2[0x38] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_Animation_RoundStart_BackObject;
+        plVar2[0x39] = pCVar6;
+        pCVar6 = CommonRscEnumData.mStr_ResistanceDescriptionTableID;
+        plVar2[0x3a] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_DestinationIndicator;
+        plVar2[0x3b] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_LastEnemyDie;
+        plVar2[0x3c] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_SpecialSkillCamera;
+        plVar2[0x3d] = pCVar6;
+        pCVar6 = CommonRscEnumData.mResourceName_ShareDamageGuide;
+        var iVar4 = plVar2.Length;
+        plVar2[0x3e] = pCVar6;
+        if ((0) < (iVar4))
+        {
+            uVar5 = 0;
+            do
+            {
+                pCVar6 = plVar2[uVar5];
+                iVar1 = JGEAJBMIFCG[pCVar6.mKey];
+                pCVar6.mId = iVar1;
+                iVar4 = plVar2.Length;
+                uVar5 = (uVar5) + (1);
+            } while ((uVar5) < (iVar4));
+        }
+        return;
+    }
+
+
 }

@@ -858,7 +858,7 @@ public class GameInfo : SingletonT<GameInfo>
             if ((GStack_418.mID) < (1))
             {
                 pTVar4 = TableManager.Instance;
-                auStack_4a0 = pTVar4.GetChapter(GameDefine.ChapterType.NormalBattle, this._PDMNLHDPPEN_k__BackingField, GameDefine.ComplexType.HELL);
+                auStack_4a0 = pTVar4.GetChapter(GameDefine.ChapterType.NormalBattle, (ChapterIndex)this._PDMNLHDPPEN_k__BackingField, GameDefine.ComplexType.HELL);
                 BIAOMOGDAED = auStack_4a0.mID;
                 pTVar4 = TableManager.Instance;
                 GStack_320 = pTVar4.GetStage(BIAOMOGDAED, GameDefine.StageIndex.Stage9);
@@ -930,7 +930,21 @@ public class GameInfo : SingletonT<GameInfo>
             this_02 = this.mGuildRecommendList;
             if ((iVar2) <= (index))
             {
-                this_02.Sort(GameInfo_c__SetGuildRecommendList_b__235_0);
+                this_02.Sort((LGMPNDOONNL, OAFDACCHLCL) =>
+                {
+                    if (OAFDACCHLCL.mMemberCount != LGMPNDOONNL.mMemberCount)
+                    {
+                        if (OAFDACCHLCL.mMemberCount < LGMPNDOONNL.mMemberCount) return -1;
+                        return LGMPNDOONNL.mMemberCount < OAFDACCHLCL.mMemberCount ? 1 : 0;
+                    }
+
+                    if (LGMPNDOONNL.mName.Equals(OAFDACCHLCL.mName))
+                    {
+                        return 0;
+                    }
+
+                    return LGMPNDOONNL.mName.CompareTo(OAFDACCHLCL.mName);
+                });
                 return;
             }
             LKOBEGMOCCD_00 = this_00[index] as Dictionary<string, object>;
@@ -945,4 +959,80 @@ public class GameInfo : SingletonT<GameInfo>
         }
     }
 
+    public void UpdateAcquiredRewards(List<object> NPCGMCIPLPE)
+    {
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        Dictionary<string, object> this_00;
+        object pUVar5;
+        int index;
+        DungeonChapterStarRewardObj item;
+
+        this.JBJJOFCIJDD.Clear();
+        if (((NPCGMCIPLPE) != (null)))
+        {
+            iVar2 = NPCGMCIPLPE.Count;
+            if (0 < iVar2)
+            {
+                index = 0;
+                do
+                {
+                    this_00 = NPCGMCIPLPE[index] as Dictionary<string, object>;
+                    pUVar5 = this_00["dungeon_chapter_id"];
+                    iVar2 = Convert.ToInt32(pUVar5);
+                    pUVar5 = this_00["rank_count"];
+                    iVar3 = Convert.ToInt32(pUVar5);
+                    pUVar5 = this_00["reward_package_id"];
+                    iVar4 = Convert.ToInt32(pUVar5);
+                    item.mRankCount = iVar3;
+                    item.mChapterID = iVar2;
+                    item.mRewardPackageID = iVar4;
+                    this.JBJJOFCIJDD.Add(item);
+                    index = (index) + (1);
+                    iVar2 = NPCGMCIPLPE.Count;
+                } while ((index) < (iVar2));
+            }
+        }
+        return;
+    }
+
+    public void UpdateChapterSRank(List<object> NPCGMCIPLPE)
+    {
+        int iVar1;
+        ComplexType LNIJFEPBLEF;
+        object value;
+
+        int index;
+        this.PPDJLPHGPFD.Clear();
+        if ((NPCGMCIPLPE) != (null))
+        {
+            iVar1 = NPCGMCIPLPE.Count;
+            if ((0) < (iVar1))
+            {
+                index = 0;
+                do
+                {
+                    value = NPCGMCIPLPE[index];
+                    LNIJFEPBLEF = (ComplexType)Convert.ToInt32(value);
+                    this.AddChapterSRank(LNIJFEPBLEF);
+                    index = (index) + (1);
+                    iVar1 = NPCGMCIPLPE.Count;
+                } while ((index) < (iVar1));
+            }
+        }
+        return;
+    }
+
+    public void AddChapterSRank(ComplexType LNIJFEPBLEF)
+    {
+        bool bVar1;
+        bVar1 = this.PPDJLPHGPFD.Contains(LNIJFEPBLEF);
+        if (bVar1)
+        {
+            return;
+        }
+        this.PPDJLPHGPFD.Add(LNIJFEPBLEF);
+        return;
+    }
 }

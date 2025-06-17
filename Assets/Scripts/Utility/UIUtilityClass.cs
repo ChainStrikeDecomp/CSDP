@@ -661,4 +661,207 @@ public class UIUtilityClass
         return;
     }
 
+    public static int GetCombatPower(int ODPHBOANMFA, int NIJBKGIKGEP, int ODIBFCIBNMM, List<EquipmentObj> HCHCKCGKCCE, int EEIGDBEGHGG, int KDOKMHPKKFB)
+    {
+        int iVar1;
+        TableManager this_00;
+        BattlePawnStatStr GStack_340;
+        BattlePawnStatStr auStack_2a0;
+        EquipmentCostumeStr local_200;
+        BattlePawnStatStr GStack_1d0;
+        EquipmentCostumeStr local_130;
+        CharacterTableStr GStack_108;
+
+        this_00 = TableManager.Instance;
+        GStack_108 = this_00.GetCharacterTable(ODPHBOANMFA);
+        local_130 = new();
+        local_200 = local_130;
+        GStack_1d0 = UtilityClass.GetStat_Total(ODPHBOANMFA, NIJBKGIKGEP, ODIBFCIBNMM, HCHCKCGKCCE, GStack_108.mCharacterStatType, 0, local_200, KDOKMHPKKFB);
+        auStack_2a0 = GStack_1d0;
+        GStack_340 = auStack_2a0;
+        iVar1 = UIUtilityClass.CalculateCombatPower(ODPHBOANMFA, EEIGDBEGHGG, GStack_340);
+        return iVar1;
+    }
+
+    public static int CalculateCombatPower(int ODPHBOANMFA, int EEIGDBEGHGG, BattlePawnStatStr PEBPMBBMIEP)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        ObscuredInt value;
+        byte bVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        TableManager pTVar13;
+        object IPJKHGDPJFJ;
+        object IBCMBJBAJOD;
+        object FJIFEIABLFE;
+        string message;
+        float fVar15;
+        GameDefine.CombatPowerTable GVar16;
+        GameDefine.CombatPowerTable GVar17;
+        GameDefine.CombatPowerTable GVar18;
+        GameDefine.CombatPowerTable GVar19;
+        GameDefine.CombatPowerTable GVar20;
+        CharacterTableStr local_1f0;
+        GameDefine.CharacterTableStr auStack_138;
+        float local_78;
+        int local_74;
+
+        pTVar13 = TableManager.Instance;
+        local_1f0 = pTVar13.GetCharacterTable(ODPHBOANMFA);
+        auStack_138 = local_1f0;
+        pTVar13 = TableManager.Instance;
+        GVar16 = pTVar13.GetCombatPowerTable(1);
+        iVar5 = Mathf.FloorToInt(10.0f);
+        pTVar13 = TableManager.Instance;
+        GVar17 = pTVar13.GetCombatPowerTable(2);
+        iVar6 = Mathf.FloorToInt(10.0f);
+        pTVar13 = TableManager.Instance;
+        GVar18 = pTVar13.GetCombatPowerTable(2);
+        iVar7 = Mathf.FloorToInt(10.0f);
+        pTVar13 = TableManager.Instance;
+        GVar19 = pTVar13.GetCombatPowerTable(3);
+        iVar8 = Mathf.FloorToInt(10.0f);
+        pTVar13 = TableManager.Instance;
+        GVar20 = pTVar13.GetCombatPowerTable(4);
+        iVar9 = Mathf.FloorToInt(10.0f);
+        pTVar13 = TableManager.Instance;
+        iVar1 = (iVar6) * (GVar17.mValue_1);
+        iVar2 = (iVar7) * (GVar18.mValue_2);
+        iVar3 = (iVar9) * (GVar20.mValue_1);
+        GVar17 = pTVar13.GetCombatPowerTable(5);
+        iVar6 = Mathf.FloorToInt(10.0f);
+        value = PEBPMBBMIEP.mAttackValue;
+        iVar7 = value;
+        bVar4 = auStack_138.mBorn_grade;
+
+        iVar10 = FUN_01a258dc(auStack_138);
+
+        if ((auStack_138.mIsAwaken) == false)
+        {
+            iVar3 = 0;
+        }
+        iVar5 = Mathf.FloorToInt((((iVar2) + (((iVar5) * (GVar16.mValue_1)) + ((iVar3) + ((((bVar4) - (1)) * (iVar1)) + ((iVar8) * ((GVar19.mValue_1) * ((EEIGDBEGHGG) - (iVar10)))))))) * (iVar7)) * (0.001f));
+        iVar7 = PEBPMBBMIEP.mCriticalRate;
+        iVar8 = Mathf.FloorToInt(10.0f);
+        iVar9 = Mathf.FloorToInt(1000.0f);
+        iVar11 = PEBPMBBMIEP.mCriticalDamageRate;
+        iVar12 = Mathf.FloorToInt(10.0f);
+        iVar7 = Mathf.FloorToInt(((iVar8) * ((iVar7) * ((iVar9) + ((iVar12) * (iVar11))))) * (0.001f));
+        iVar8 = Mathf.FloorToInt(1000.0f);
+        iVar5 = Mathf.FloorToInt((((iVar8) + (iVar7)) * (iVar5)) * (0.001f));
+        iVar7 = PEBPMBBMIEP.mCoopAttackValue;
+        iVar6 = Mathf.FloorToInt(((iVar6) * ((GVar17.mValue_1) * (iVar7))) * (0.001f));
+        pTVar13 = TableManager.Instance;
+        GVar16 = pTVar13.GetCombatPowerTable(6);
+        iVar7 = Mathf.FloorToInt(10.0f);
+        pTVar13 = TableManager.Instance;
+        GVar17 = pTVar13.GetCombatPowerTable(7);
+        iVar8 = Mathf.FloorToInt(10.0f);
+        iVar3 = (iVar8) * (GVar17.mValue_1);
+        pTVar13 = TableManager.Instance;
+        GVar17 = pTVar13.GetCombatPowerTable(8);
+        iVar8 = Mathf.FloorToInt(10.0f);
+        iVar9 = PEBPMBBMIEP.mDefenseValue;
+        iVar9 = Mathf.FloorToInt((iVar9) * (1000.0f));
+        iVar10 = 0;
+        if ((iVar3) != (0))
+        {
+            iVar10 = (iVar9) / (iVar3);
+        }
+        iVar9 = Mathf.FloorToInt(iVar10);
+        fVar15 = (iVar7) * (GVar16.mValue_1);
+        iVar7 = Mathf.FloorToInt(((iVar9) * (1000.0f)) + (fVar15));
+        iVar8 = Mathf.FloorToInt(((iVar8) * (GVar17.mValue_1)) * (0.001f));
+        iVar9 = Mathf.FloorToInt((fVar15) * (0.001f));
+        iVar11 = PEBPMBBMIEP.mHPValue;
+        iVar3 = 0;
+        if (((iVar9) * (iVar8)) != (0))
+        {
+            iVar3 = (iVar7) / ((iVar9) * (iVar8));
+        }
+        iVar7 = Mathf.FloorToInt(((iVar3) * (iVar11)) * (0.001f));
+        pTVar13 = TableManager.Instance;
+        GVar16 = pTVar13.GetCombatPowerTable(9);
+        iVar8 = Mathf.FloorToInt(10.0f);
+        pTVar13 = TableManager.Instance;
+        GVar17 = pTVar13.GetCombatPowerTable(10);
+        iVar9 = Mathf.FloorToInt(10.0f);
+        iVar11 = PEBPMBBMIEP.mSpellHitRate;
+        iVar12 = PEBPMBBMIEP.mSpellResistanceRate;
+        iVar8 = Mathf.FloorToInt((((iVar8) * ((GVar16.mValue_1) * (iVar11))) + ((iVar9) * ((GVar17.mValue_1) * (iVar12)))) * (0.001f));
+        iVar3 = (iVar6) + ((iVar5) + ((iVar7) + (iVar8)));
+        local_1f0.mTranscendence = ODPHBOANMFA;
+        IPJKHGDPJFJ = local_1f0.ToString();
+        local_74 = iVar3;
+        IBCMBJBAJOD = local_74.ToString();
+        iVar5 = Mathf.FloorToInt((iVar2) + (((auStack_138.mBorn_grade) - (1)) * (iVar1)));
+        local_78 = (iVar5) * (0.001f);
+        FJIFEIABLFE = local_78.ToString();
+        message = UtilityClass.StrFormat("GetCombatPower ID: {0}, Power: {1}, Extra: {2}", IPJKHGDPJFJ, IBCMBJBAJOD, FJIFEIABLFE);
+        LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_BATTLE, 0, null);
+        return iVar3;
+    }
+
+    private static int FUN_01a258dc(GameDefine.CharacterTableStr auStack_138)
+    {
+        var index = 0;
+        var iVar2_ = 0;
+        while (true)
+        {
+            var iVar1_ = auStack_138.mSkillInfoList.Count;
+            if (iVar1_ <= index) break;
+            var GVar3 = auStack_138.mSkillInfoList[index];
+            if (GVar3.mNaturalTypeEnum == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
+            {
+                iVar2_ += 1;
+            }
+            index += 1;
+        }
+        return iVar2_;
+    }
+
+    public static int GetTotalNormalSKillLv(CharacterObj EANLOPNHBIE)
+    {
+        int iVar1;
+        int iVar2;
+        TableManager this_00;
+        uint uVar4;
+        int[] pIVar5;
+        long lVar6;
+        CharacterTableStr GStack_1b0;
+        CharacterTableStr GStack_f8;
+
+        this_00 = TableManager.Instance;
+        GStack_1b0 = this_00.GetCharacterTable(EANLOPNHBIE.mID);
+        GStack_f8 = GStack_1b0;
+        iVar1 = FUN_01a258dc(GStack_f8);
+
+        if ((iVar1) < (1))
+        {
+            iVar1 = 0;
+        }
+        else
+        {
+            iVar1 = 0;
+            uVar4 = 0;
+            do
+            {
+                pIVar5 = EANLOPNHBIE.mSkillLevels;
+                lVar6 = uVar4;
+                uVar4 = (uVar4) + (1);
+                iVar1 = (pIVar5[lVar6]) + (iVar1);
+                iVar2 = FUN_01a258dc(GStack_f8);
+            } while ((uVar4) < (iVar2));
+        }
+        return iVar1;
+    }
+    
 }

@@ -1,4 +1,139 @@
+using static GameDefine;
+using System.Collections.Generic;
+using System;
+using UnityEngine;
+using System.Linq;
+
 public class DeckInfo
 {
+    public void RemoveCharInSaveData(int AEFCJECGPCA)
+    {
+        bool bVar1;
+        int iVar2;
+        string pSVar3;
+        AllSaveData OFLHNHKBCNO;
+        UserInfo this_00;
+        object obj;
+        List<SaveSlot> this_01;
+        int iVar4;
+        int index;
+        SaveData value;
+        SaveSlot GVar5;
+        SaveData GVar6;
+        AllSaveData local_168;
+
+        pSVar3 = LocalPlayerData.GetString(LocalPlayerData.Type.SLOT_BATCH_NORMAL);
+        bVar1 = string.IsNullOrEmpty(pSVar3);
+        if (!(bVar1))
+        {
+            OFLHNHKBCNO = JsonUtility.FromJson<GameDefine.AllSaveData>(pSVar3);
+            value = GetMySaveData(OFLHNHKBCNO.mUserDatas);
+            this_01 = value.mSlots;
+            iVar4 = 0;
+            while (true)
+            {
+                iVar2 = this_01.Count;
+                if ((iVar2) <= (iVar4))
+                {
+                    break;
+                }
+                index = 0;
+                while (true)
+                {
+                    GVar5 = this_01[iVar4];
+                    iVar2 = GVar5.mArrangedChars.Count;
+                    if ((iVar2) <= (index))
+                    {
+                        goto LAB_018c1cc0;
+                    }
+                    GVar5 = this_01[iVar4];
+                    var local_168_1 = GVar5.mArrangedChars[index];
+                    if ((local_168_1.mCharUid) == (AEFCJECGPCA))
+                    {
+                        break;
+                    }
+                    index = (index) + (1);
+                }
+                GVar5 = this_01[iVar4];
+                GVar5.mArrangedChars.RemoveAt(index);
+            LAB_018c1cc0:
+                iVar4 = (iVar4) + (1);
+            }
+            iVar4 = 0;
+            while (true)
+            {
+                iVar2 = OFLHNHKBCNO.mUserDatas.Count;
+                if ((iVar2) <= (iVar4))
+                {
+                    break;
+                }
+                GVar6 = OFLHNHKBCNO.mUserDatas[iVar4];
+                this_00 = UserInfo.Instance;
+                var local_168_2 = this_00.UserInfoObj;
+                if ((GVar6.mGameUid) == (local_168_2.mUserId))
+                {
+                    OFLHNHKBCNO.mUserDatas[iVar4] = value;
+                }
+                iVar4 = (iVar4) + (1);
+            }
+            local_168 = OFLHNHKBCNO;
+            obj = local_168.ToString();
+            pSVar3 = JsonUtility.ToJson(obj);
+            LocalPlayerData.SetData_2(LocalPlayerData.Type.SLOT_BATCH_NORMAL, pSVar3);
+        }
+        return;
+    }
+
+    public GameDefine.SaveData GetMySaveData(List<SaveData> OFLHNHKBCNO)
+    {
+        int iVar1;
+        UserInfo pUVar2;
+        List<SaveSlot> this_00;
+        int index;
+        SaveData GVar3;
+        SaveData item;
+        UserInfoObj local_128;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = OFLHNHKBCNO.Count;
+            if ((iVar1) <= (index))
+            {
+                pUVar2 = UserInfo.Instance;
+                if ((pUVar2) != (null))
+                {
+                    local_128 = pUVar2.UserInfoObj;
+                    this_00 = new();
+                    GVar3.mSlots = this_00;
+                    GVar3.mGameUid = local_128.mUserId;
+                    if ((OFLHNHKBCNO) != (null))
+                    {
+                        item.mSlots = this_00;
+                        item.mGameUid = local_128.mUserId;
+                        OFLHNHKBCNO.Add(item);
+                        return GVar3;
+                    }
+                }
+            }
+            GVar3 = OFLHNHKBCNO[index];
+            pUVar2 = UserInfo.Instance;
+            if ((pUVar2) == (null))
+            {
+                break;
+            }
+            local_128 = pUVar2.UserInfoObj;
+            if ((GVar3.mGameUid) == (local_128.mUserId))
+            {
+                if ((OFLHNHKBCNO) != (null))
+                {
+                    GVar3 = OFLHNHKBCNO[index];
+                    return GVar3;
+                }
+            }
+            index = (index) + (1);
+        }
+        return new();
+    }
 
 }

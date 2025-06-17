@@ -118,4 +118,14 @@ public static class ServerTimeInfo
         return local_38;
     }
 
+    public static void SetTimeZoneTickOffset(int GBFMPPBBHAF)
+    {
+        ServerTimeInfo.PKPEGAKJAJP = GBFMPPBBHAF;
+        return;
+    }
+
+    public static int GetTimeZoneTickOffset()
+    {
+        return ServerTimeInfo.PKPEGAKJAJP;
+    }
 }

@@ -360,4 +360,31 @@ public class UI_UPGridReuse : UIWidgetContainer
     {
         throw new NotImplementedException();
     }
+
+    public void UpdateSlotDatas(int NFCBLLCLGHM)
+    {
+        int iVar1;
+        int IKNPJEDDCOB;
+
+        iVar1 = this.HFHJEAOLPEI;
+        this.EKDPHJPGOBO = NFCBLLCLGHM;
+        IKNPJEDDCOB = 0;
+        if ((iVar1) != (0))
+        {
+            IKNPJEDDCOB = (NFCBLLCLGHM) / (iVar1);
+        }
+        if ((NFCBLLCLGHM) != ((IKNPJEDDCOB) * (iVar1)))
+        {
+            IKNPJEDDCOB = (IKNPJEDDCOB) + (1);
+        }
+        this.UpdateBounds(IKNPJEDDCOB);
+        this.Repostion();
+        this.Validate(false, true);
+        return;
+    }
+
+    private void UpdateBounds(int IKNPJEDDCOB)
+    {
+        throw new NotImplementedException();
+    }
 }
