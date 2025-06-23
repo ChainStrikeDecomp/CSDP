@@ -502,4 +502,18 @@ public class UI_Community_Chat : BaseSubUI
         }
         return false;
     }
+
+    public void AddAlarmChat(string NNAHIDHNOAG)
+    {
+        ChatManager this_00;
+        this.AddChatLabel(TCPDefine.CHAT_TYPE.ALARM, "", 0, GameDefine.ELEGEND_CHAR_TYPE.NONE, null, NNAHIDHNOAG, "", "", null, "", false, 0, false);
+        this_00 = ChatManager.Instance;
+        this_00.AddAlarmToHistory(NNAHIDHNOAG);
+        return;
+    }
+
+    private void AddChatLabel(TCPDefine.CHAT_TYPE OMFLOJFMKNO, string OGMGIPMNILF, long NCBKBOGDOJO, GameDefine.ELEGEND_CHAR_TYPE INNLCCEGGAC, Action PLMNBDPBEGC = null, string LEJDKFDJDGO = "", string BJAAKIHHOPI = "", string ABOHHAKECIB = "", Action ADLFAOMAKBJ = null, string GFMDPGBDECJ = "", bool KFKHBGHGGEE = false, int DKNNNMIKEEO = 0, bool OAMAPIBMELE = false)
+    {
+        throw new NotImplementedException();
+    }
 }

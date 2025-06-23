@@ -7,6 +7,8 @@ using System.Collections;
 using System.Linq;
 using static GameDefine;
 using System.Net;
+using MiniJSON;
+using static UPResourceManager;
 
 public class ChatManager : MonoSingletonT<ChatManager>
 {
@@ -393,6 +395,83 @@ public class ChatManager : MonoSingletonT<ChatManager>
     }
 
     internal void EnterGuildChatChannel()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void MakeDisconnectAlarm()
+    {
+        byte bVar1;
+        bool bVar2;
+        UIManager this_00;
+        UI_Community_Chat this_01;
+        TableManager this_02;
+        string NNAHIDHNOAG;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Community_Chat) as UI_Community_Chat;
+        bVar2 = this_01 != null;
+        if (bVar2)
+        {
+            bVar2 = this_01.IsActive();
+            if (bVar2)
+            {
+                this_02 = TableManager.Instance;
+                NNAHIDHNOAG = this_02.GetDescription("chat_sys_002");
+                this_01.AddAlarmChat(NNAHIDHNOAG);
+            }
+        }
+        return;
+    }
+
+    public void AddAlarmToHistory(string EAIBJKNEMJL)
+    {
+        Dictionary<string, object> this_00;
+        UserInfo this_01;
+        string JBMDFANLJNF;
+        int local_1e0;
+        int local_1dc;
+        UserInfoObj GStack_1d8;
+        int local_10c;
+        UserInfoObj auStack_108;
+
+        auStack_108 = new();
+        this_00 = new();
+        local_10c = 0x82;
+        this_00["chat_type"] = local_10c;
+        this_00["message"] = EAIBJKNEMJL;
+        this_01 = UserInfo.Instance;
+        GStack_1d8 = this_01.UserInfoObj;
+        auStack_108 = GStack_1d8;
+        local_1dc = Inlined.UserInfoObj_GetLanguageCode(auStack_108);
+        this_00["lang_code"] = local_1dc;
+        this_00["nickname"] = String.Empty;
+        local_1e0 = 0;
+        this_00["userId"] = local_1e0;
+        JBMDFANLJNF = Json.Serialize(this_00);
+        this.AddHistory(JBMDFANLJNF, TCPDefine.CHAT_TYPE.NORMAL);
+        return;
+    }
+
+    public bool AddHistory(string JBMDFANLJNF, TCPDefine.CHAT_TYPE MIKGDGFOFFE)
+    {
+        bool bVar2;
+        Dictionary<string, object> this_00;
+
+        this_00 = Json.Deserialize(JBMDFANLJNF) as Dictionary<string, object>;
+        if ((this_00) != (null))
+        {
+            bVar2 = this_00.ContainsKey("message");
+            if (bVar2)
+            {
+                bVar2 = this.AddHistoryStr(this_00, MIKGDGFOFFE);
+                return bVar2;
+            }
+        }
+        return false;
+    }
+
+    private bool AddHistoryStr(Dictionary<string, object> HHHAAPFAKPI, TCPDefine.CHAT_TYPE MIKGDGFOFFE)
     {
         throw new NotImplementedException();
     }

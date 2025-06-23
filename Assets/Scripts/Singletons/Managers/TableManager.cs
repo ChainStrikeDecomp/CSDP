@@ -13896,4 +13896,80 @@ Load_LocalTableData_Binary_Top:
         }
         return;
     }
+
+    public void Start_Load_ClientTableData()
+    {
+        IEnumerator routine;
+        routine = this.Load_ClientTableData();
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    public IEnumerator Load_ClientTableData()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        int iVar2;
+        EDevicePerformanceType GVar3;
+        string pSVar6;
+        string pSVar7;
+        UPResourceManager pUVar8;
+        TableManager this_00;
+        string this_01;
+        int iStack_64;
+
+        while(true)
+        {
+            bVar1 = false;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                iVar2 = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                this_00 = this;
+                this_01 = String.Empty;
+                iStack_64 = 0;
+                do
+                {
+                    iVar2 = this_01.Length;
+                    this_01.Remove(0, iVar2);
+                    this_01 = iStack_64.ToString();
+                    pSVar6 = this_01.ToUpper();
+                    pSVar6 = string.Concat("LoadData_CSV_", pSVar6);
+                    pSVar7 = this_01.ToLower();
+                    pSVar7 = UtilityClass.StrFormat("{0}", pSVar7);
+                    this_00.SendMessage(pSVar6, pSVar7, SendMessageOptions.RequireReceiver);
+                    GVar3 = DeviceInfo.GetDeviceMemoryType();
+                    if ((GVar3) < (GameDefine.EDevicePerformanceType.Normal))
+                    {
+                        pUVar8 = UPResourceManager.Instance;
+                        pUVar8.ClearMemoryAndResource();
+                    }
+                    iStack_64 = (iStack_64) + (1);
+                } while ((iStack_64) < (5));
+                pUVar8 = UPResourceManager.Instance;
+                pUVar8.ClearMemoryAndResource();
+                iVar2 = 1;
+                bVar1 = true;
+                HNDLHAEMIJF = null;
+            }
+            DKPPOLODFOJ = iVar2;
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            } else
+            {
+                yield break;
+            }
+        }
+    }
 }

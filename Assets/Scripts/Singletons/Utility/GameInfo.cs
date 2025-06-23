@@ -29,7 +29,7 @@ public class GameInfo : SingletonT<GameInfo>
     private GameDefine.GuildEmblemObj _JEPLMLFMELI_k__BackingField;
     public List<GameDefine.GuildInfoObj> mGuildRequestList;
     public List<GameDefine.GuildInfoObj> mGuildRecommendList;
-    private string AHENHAPBAPI;
+    public string AHENHAPBAPI;
     private bool GFJOMHDJLJI;
     private bool FMDFOJODBEL;
     private bool EEKMMINLDKK;

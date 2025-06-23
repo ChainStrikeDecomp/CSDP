@@ -675,7 +675,7 @@ namespace Quest
             uVar9 = 0;
             GVar13 = this_01.GetGameInfo(0xc36f4, 0);
             pLVar11 = Manager.GINANJDKLAK;
-            iVar1 = pLVar11.FindIndex(Manager_c_1__UpdateLimitedQuestTotalCount_b__16_0);
+            iVar1 = pLVar11.FindIndex((LBMMGPPOFME) => LBMMGPPOFME.mID == JCNLENIGIDB);
             if ((-(1)) < (iVar1))
             {
                 pLVar11 = Manager.GINANJDKLAK;
