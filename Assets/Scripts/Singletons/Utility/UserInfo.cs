@@ -641,7 +641,7 @@ public class UserInfo : SingletonT<UserInfo>
             {
                 pDVar8 = GDCDAPAAKAG["is_real_time_battle_obj"] as Dictionary<string, object>;
                 MNNPIHJELEB = GDCDAPAAKAG["is_friendship_real_time_battle_obj"] as Dictionary<string, object>;
-                Dictionary<string, object> pMVar10 = GDCDAPAAKAG["real_time_battle_server_info"] as Dictionary<string, object>;
+                var pMVar10 = GDCDAPAAKAG["real_time_battle_server_info"] as List<object>;
                 auStack_168_1 = ServerObjectParser.ParseRealTimeBattleObj(pDVar8, MNNPIHJELEB, pMVar10);
                 this.AEKCMBMGJEF = auStack_168_1;
             }
@@ -1775,4 +1775,235 @@ public class UserInfo : SingletonT<UserInfo>
     {
         throw new NotImplementedException();
     }
+
+    public List<UserCharacterSkillStr> GetSkillInfos(CharacterObj EANLOPNHBIE)
+    {
+        int iVar1;
+        int iVar2;
+        int uVar3;
+        int iVar4;
+        List<int> this_00;
+        List<UserCharacterSkillStr> this_01;
+        TableManager this_02;
+        UserCharacterSkillStr GVar6;
+        int[] pIVar7;
+        CharacterTableStr GStack_1d0;
+
+        this_00 = new();
+        uVar3 = 0;
+        while (true)
+        {
+            if ((EANLOPNHBIE.mSkillLevels.Length) <= (uVar3))
+            {
+                break;
+            }
+            pIVar7 = EANLOPNHBIE.mSkillLevels;
+            this_00.Add(pIVar7[uVar3]);
+            uVar3 = (uVar3) + (1);
+        }
+        this_01 = new();
+        if ((0) < (EANLOPNHBIE.mSkill_leader))
+        {
+            this_01.Add(new() { mLevel = EANLOPNHBIE.mSkill_leader_level, mNaturalTypeEnum = ESKILL_NATURAL_TYPE.LEADER_SKILL });
+        }
+        if ((0) < (EANLOPNHBIE.mID))
+        {
+            this_02 = TableManager.Instance;
+            GStack_1d0 = this_02.GetCharacterTable(EANLOPNHBIE.mID);
+            iVar1 = GStack_1d0.mSkillInfoList.Count;
+            if ((0) < (iVar1))
+            {
+                iVar1 = 0;
+                do
+                {
+                    iVar2 = this_01.Count;
+                    if ((iVar1) < (iVar2))
+                    {
+                        GVar6 = this_01[iVar1];
+                        var auVar10 = GStack_1d0.mSkillInfoList[iVar1];
+                        var uVar3_1 = auVar10.mNaturalTypeEnum;
+                        if ((uVar3_1) == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
+                        {
+                            iVar2 = this_00.Count;
+                            if ((iVar1) < (iVar2))
+                            {
+                                uVar3 = this_00[iVar1];
+                                GVar6.mLevel = uVar3;
+                            }
+                            else
+                            {
+                                GVar6.mLevel = 1;
+                                GVar6.mNaturalTypeEnum = ESKILL_NATURAL_TYPE.NONE;
+                            }
+                        }
+                        else if (uVar3_1 == ESKILL_NATURAL_TYPE.LEADER_SKILL)
+                        {
+                            GVar6.mLevel = EANLOPNHBIE.mSkill_leader_level;
+                        }
+                        this_01[iVar1] = GVar6;
+                    }
+                    else
+                    {
+                        var auVar10 = GStack_1d0.mSkillInfoList[iVar1];
+                        var uVar3_1 = auVar10.mNaturalTypeEnum;
+                        if ((uVar3_1) == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
+                        {
+                            iVar2 = this_00.Count;
+                            if ((iVar1) < (iVar2))
+                            {
+                                uVar3 = this_00[iVar1];
+                            }
+                            else
+                            {
+                                uVar3 = 1;
+                            }
+                        }
+                        else if (uVar3_1 == ESKILL_NATURAL_TYPE.LEADER_SKILL)
+                        {
+                            uVar3 = EANLOPNHBIE.mSkill_leader_level;
+                        }
+                        else
+                        {
+                            uVar3 = 0;
+                        }
+                        this_01.Add(new() { mNaturalTypeEnum = uVar3_1, mLevel = uVar3 });
+                    }
+                    iVar1 = (iVar1) + (1);
+                    iVar4 = GStack_1d0.mSkillInfoList.Count;
+                } while ((iVar1) < (iVar4));
+            }
+        }
+        return this_01;
+    }
+
+    public void SetGuildAttendanceObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        UserInfo pPVar3;
+        UserInfo pPVar4;
+        UserInfo pPVar5;
+        int iVar3;
+        GameDefine.GuildAttendanceObj GVar4;
+
+        bVar2 = LKOBEGMOCCD.ContainsKey("guild_attendance_obj");
+        if (!(bVar2))
+        {
+            return;
+        }
+        LKOBEGMOCCD_00 = LKOBEGMOCCD["guild_attendance_obj"] as Dictionary<string, object>;
+        GVar4 = ServerObjectParser.ParseGuildAttendanceObj(LKOBEGMOCCD_00);
+        this._EADDCIFMHPB_k__BackingField = GVar4;
+        pPVar3 = UserInfo.Instance;
+        if ((pPVar3._EADDCIFMHPB_k__BackingField.mIsAttend) != (false))
+        {
+            pPVar4 = UserInfo.Instance;
+            if ((pPVar4._EADDCIFMHPB_k__BackingField.mIsReward) == (false))
+            {
+                pPVar5 = UserInfo.Instance;
+                iVar3 = 0;
+                pPVar5.GuildAttend = iVar3;
+                return;
+            }
+        }
+        pPVar5 = UserInfo.Instance;
+        iVar3 = 1;
+        pPVar5.GuildAttend = iVar3;
+        return;
+    }
+
+    public GameDefine.ESORT_DIRECTION LoadSortDirection(GameDefine.ECHARACTER_MATERIAL_TYPE EODEHPPLFGM)
+    {
+        LocalPlayerData.Type OMFLOJFMKNO;
+        GameDefine.ESORT_DIRECTION GVar2;
+
+        if (EODEHPPLFGM == (GameDefine.ECHARACTER_MATERIAL_TYPE.NONE))
+        {
+            OMFLOJFMKNO = LocalPlayerData.Type.SORT_DIRECTION_CHAR;
+        }
+        else
+        {
+            OMFLOJFMKNO = LocalPlayerData.Type.SORT_DIRECTION_MAT;
+        }
+        GVar2 = (ESORT_DIRECTION)LocalPlayerData.GetInt(OMFLOJFMKNO);
+        return GVar2;
+    }
+
+    public GameDefine.ESORT_ORDER LoadSortOrder(GameDefine.ECHARACTER_MATERIAL_TYPE EODEHPPLFGM)
+    {
+        LocalPlayerData.Type OMFLOJFMKNO;
+        GameDefine.ESORT_ORDER GVar2;
+        if (EODEHPPLFGM == (GameDefine.ECHARACTER_MATERIAL_TYPE.NONE))
+        {
+            OMFLOJFMKNO = LocalPlayerData.Type.SORT_ORDER_CHAR;
+        }
+        else
+        {
+            if (EODEHPPLFGM == (GameDefine.ECHARACTER_MATERIAL_TYPE.MATERIAL))
+            {
+                OMFLOJFMKNO = LocalPlayerData.Type.SORT_ORDER_MAT;
+            }
+            else
+            {
+                OMFLOJFMKNO = LocalPlayerData.Type.SORT_ORDER_EXPEDITION_ONLY;
+            }
+        }
+        GVar2 = (ESORT_ORDER)LocalPlayerData.GetInt(OMFLOJFMKNO);
+        return GVar2;
+    }
+
+    public CharacterObj[] GetCharObjs()
+    {
+        List<CharacterObj> this_00;
+        bool uVar1;
+        CharacterObj[] pGVar2;
+        CharacterObj auStack_458;
+        Dictionary<int, CharacterObj>.Enumerator DStack_398;
+        KeyValuePair<int, CharacterObj> auStack_2b8;
+        Dictionary<int, CharacterObj>.Enumerator auStack_1f0;
+        CharacterObj GStack_110;
+
+        this_00 = new();
+        DStack_398 = this.LEKFEIDPLPI.GetEnumerator();
+        auStack_1f0 = DStack_398;
+        uVar1 = auStack_1f0.MoveNext();
+        while (uVar1)
+        {
+            var DStack_398_kv = auStack_1f0.Current;
+            auStack_2b8 = DStack_398_kv;
+            auStack_458 = auStack_2b8.Value;
+            GStack_110 = auStack_458;
+            this_00.Add(GStack_110);
+            uVar1 = auStack_1f0.MoveNext();
+        }
+        pGVar2 = this_00.ToArray();
+        return pGVar2;
+    }
+
+    public List<MailBoxObj> GetFriendMailBoxList()
+    {
+        List<MailBoxObj> pLVar2;
+
+        pLVar2 = this.LMEKNIJADLN;
+        pLVar2 = pLVar2.FindAll(UserInfo_c__GetFriendMailBoxList_b__248_0);
+        return pLVar2;
+    }
+
+    public List<MailBoxObj> GetNormalMailBoxList()
+    {
+        List<MailBoxObj> pLVar2;
+
+        pLVar2 = this.LMEKNIJADLN;
+        pLVar2 = pLVar2.FindAll(UserInfo_c__GetNormalMailBoxList_b__247_0);
+        return pLVar2;
+    }
+
+    public List<ArrangedChar> LoadArrangedChars(bool OKJDLOFEDGK)
+    {
+        List<ArrangedChar> pLVar1;
+        pLVar1 = this.NMKJEBAPNAP.Load(OKJDLOFEDGK);
+        return pLVar1;
+    }
+
+
 }

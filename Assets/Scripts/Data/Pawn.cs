@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using static GameDefine;
 
@@ -285,6 +286,24 @@ public class Pawn : MonoBehaviour
         this_00 = new();
         this.CNKACNHGFKE = this_00;
         return;
+    }
+
+    public int GetUID()
+    {
+        return this.CNAIDFPLCIP;
+    }
+
+    public int GetCharacterTableID()
+    {
+        return this.PPBLMDNHDHG;
+    }
+
+    public CharRscTableStr GetCharRscTable()
+    {
+        EquipmentCostumeStr local_40;
+
+        local_40 = this.NFKJJIJFEDH;
+        return Helper.GetCharRscTable(this.PPBLMDNHDHG, local_40);
     }
 
 }

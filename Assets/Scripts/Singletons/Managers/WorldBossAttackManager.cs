@@ -1,0 +1,508 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.CompilerServices;
+using UnityEngine;
+
+public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
+{
+    public GameDefine.WorldBossAttack mWorldBossAttackTable;
+    public string mDungeon_unique_key;
+    public int mBest_damage;
+    private long HJDLIFGABHI;
+    private long FMEOKHNJBKH;
+    public long mLastUserID;
+    public string mLastUserNickName;
+    public float mProgressBarValue;
+    public long mCurrentHP;
+    public List<int> mBanCharIDList;
+    public bool mEndPacket;
+    public bool mSynchronizationMessage;
+    public bool mErrorPacket;
+    public bool mOtherUserOK;
+    public bool mChatFail;
+    public bool mFailOK; 
+    public long mTurnDamage;
+    public Dictionary<string, object> mDicWorldBossAttackMainRecv;
+    public bool mVisit;
+
+    private WorldBossAttackSeasonObj _EGMLNLLINNA_k__BackingField;
+    public WorldBossAttackManager.WorldBossAttackSeasonObj mWorldBossAttackSeasonObj
+    {
+        get => _EGMLNLLINNA_k__BackingField;
+        set => _EGMLNLLINNA_k__BackingField = value;
+    }
+
+    public enum eSTATE
+    {
+        CLOSING = -1,
+        SEASON_PRE = 0,
+        SEASON = 1,
+        BOSS_DIE = 2,
+        SEASON_POST = 3
+    }
+
+    public struct WorldBossAttackMain
+    {
+        public WorldBossAttackDamageRank mWorldBossAttackDamageRank;
+        public WorldBossAttackJoinRank mWorldBossAttackJoinRank;
+
+        public struct WorldBossAttackDamageRank
+        {
+            public long mUserID;
+            public int mRank;
+            public long mDamage;
+        }
+
+        public struct WorldBossAttackJoinRank
+        {
+            public long mUserID;
+            public int mRank;
+            public int mCount; 
+        }
+    }
+
+    public struct WorldBossAttackSeasonObj
+    {
+        public int mSeason;
+        public long mStartTime;
+        public long mEndTime;
+        public long mIconTime;
+        public int mBossID;
+        public eSTATE mCurrentStep;
+        public long mNextStepTime;
+        public long mMaxHP;
+        public long mFromDamage;
+        public long mLastUserID;
+        public List<int> mBanInfoList;
+    }
+
+    public struct WorldBossAttackGoodsBuyInfoObj
+    {
+        public int mCount;
+        public int mPrice;
+    }
+
+    public WorldBossAttackManager()
+    {
+        mDungeon_unique_key = "";
+    }
+
+    public void Awake()
+    {
+        UnityEngine.Object target;
+        target = this.gameObject;
+        UnityEngine.Object.DontDestroyOnLoad(target);
+    }
+
+    public string GetSeasonBanText()
+    {
+        int iVar1;
+        TableManager pTVar2;
+        string pSVar3;
+        string pSVar4;
+        string pSVar5;
+        string pSVar6;
+        string pSVar7;
+        string ELOCFOGNIBA;
+        List<int> pLVar8;
+
+        pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+        iVar1 = pLVar8.Count;
+        switch (iVar1)
+        {
+            case 1:
+                pTVar2 = TableManager.Instance;
+                pSVar3 = pTVar2.GetDescription("worldboss_attack_0015_1");
+                pTVar2 = TableManager.Instance;
+                pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                iVar1 = pLVar8[0];
+                if ((pTVar2) != (null))
+                {
+                    pSVar4 = pTVar2.GetCharacterName(iVar1);
+                    pSVar3 = UtilityClass.StrFormat(pSVar3, pSVar4);
+                    return pSVar3;
+                }
+                break;
+            case 2:
+                pTVar2 = TableManager.Instance;
+                pSVar3 = pTVar2.GetDescription("worldboss_attack_0015_2");
+                pTVar2 = TableManager.Instance;
+                pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                iVar1 = pLVar8[0];
+                if ((pTVar2) != (null))
+                {
+                    pSVar4 = pTVar2.GetCharacterName(iVar1);
+                    pTVar2 = TableManager.Instance;
+                    pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                    iVar1 = pLVar8[1];
+                    if ((pTVar2) != (null))
+                    {
+                        pSVar5 = pTVar2.GetCharacterName(iVar1);
+                        pSVar3 = UtilityClass.StrFormat(pSVar3, pSVar4, pSVar5);
+                        return pSVar3;
+                    }
+                }
+                break;
+            case 3:
+                pTVar2 = TableManager.Instance;
+                pSVar3 = pTVar2.GetDescription("worldboss_attack_0015_3");
+                pTVar2 = TableManager.Instance;
+                pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                iVar1 = pLVar8[0];
+                pSVar4 = pTVar2.GetCharacterName(iVar1);
+                pTVar2 = TableManager.Instance;
+                pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                iVar1 = pLVar8[1];
+                pSVar5 = pTVar2.GetCharacterName(iVar1);
+                pTVar2 = TableManager.Instance;
+                pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                iVar1 = pLVar8[2];
+                if ((pTVar2) != (null))
+                {
+                    pSVar6 = pTVar2.GetCharacterName(iVar1);
+                    pSVar3 = UtilityClass.StrFormat(pSVar3, pSVar4, pSVar5, pSVar6);
+                    return pSVar3;
+                }
+                break;
+            case 4:
+                pTVar2 = TableManager.Instance;
+                pSVar3 = pTVar2.GetDescription("worldboss_attack_0015_4");
+                pTVar2 = TableManager.Instance;
+                pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                iVar1 = pLVar8[0];
+                pSVar4 = pTVar2.GetCharacterName(iVar1);
+                pTVar2 = TableManager.Instance;
+                pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                iVar1 = pLVar8[1];
+                pSVar5 = pTVar2.GetCharacterName(iVar1);
+                pTVar2 = TableManager.Instance;
+                pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                iVar1 = pLVar8[2];
+                if ((pTVar2) != (null))
+                {
+                    pSVar6 = pTVar2.GetCharacterName(iVar1);
+                    pTVar2 = TableManager.Instance;
+                    pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+                    iVar1 = pLVar8[3];
+                    if ((pTVar2) != (null))
+                    {
+                        pSVar7 = pTVar2.GetCharacterName(iVar1);
+                        pSVar3 = UtilityClass.StrFormat(pSVar3, pSVar4, pSVar5, pSVar6, pSVar7);
+                        return pSVar3;
+                    }
+                }
+                break;
+            case 5:
+                break;
+            default:
+                return String.Empty;
+        }
+        pTVar2 = TableManager.Instance;
+        pSVar3 = pTVar2.GetDescription("worldboss_attack_0015_5");
+        pTVar2 = TableManager.Instance;
+        pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+        iVar1 = pLVar8[0];
+        pSVar4 = pTVar2.GetCharacterName(iVar1);
+        pTVar2 = TableManager.Instance;
+        pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+        iVar1 = pLVar8[1];
+        pSVar5 = pTVar2.GetCharacterName(iVar1);
+        pTVar2 = TableManager.Instance;
+        pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+        iVar1 = pLVar8[2];
+        if ((pTVar2) != (null))
+        {
+            pSVar6 = pTVar2.GetCharacterName(iVar1);
+            pTVar2 = TableManager.Instance;
+            pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+            iVar1 = pLVar8[3];
+            pSVar7 = pTVar2.GetCharacterName(iVar1);
+            pTVar2 = TableManager.Instance;
+            pLVar8 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+            iVar1 = pLVar8[4];
+            if ((pTVar2) != (null))
+            {
+                ELOCFOGNIBA = pTVar2.GetCharacterName(iVar1);
+                pSVar3 = UtilityClass.StrFormat(pSVar3, pSVar4, pSVar5, pSVar6, pSVar7, ELOCFOGNIBA);
+                return pSVar3;
+            }
+        }
+        return string.Empty;
+    }
+
+    public bool PacketErrorCheckInGame(string KDPNCCJAEGD)
+    {
+        bool bVar2;
+        UIManager.eMAIN_UI UVar3;
+        GameDefine.ESTAGE_TYPE GVar4;
+        UIManager pUVar5;
+        GameInfo this_00;
+        CommonMessageBox this_01;
+        UI_WorldBoss_Attack this_03;
+
+        pUVar5 = UIManager.Instance;
+        UVar3 = pUVar5.GetCurrentMainUiType();
+        if ((UVar3) == (UIManager.eMAIN_UI.UI_Battle))
+        {
+            this_00 = GameInfo.Instance;
+            GVar4 = this_00.GetStageType();
+            if (GVar4 != GameDefine.ESTAGE_TYPE.WORLD_BOSS_ATTACK)
+            {
+                return false;
+            }
+            if ((this.mErrorPacket) == (false))
+            {
+                this.mSynchronizationMessage = true;
+                this.mErrorPacket = true;
+                WorldBossPause();
+                this_01 = CommonMessageBox.Instance;
+                this_01.ShowOk(KDPNCCJAEGD, string.Empty, string.Empty, (IHDIMAPMCNH) =>
+                {
+                    BattleController.EControlType BVar1;
+                    TimeController this_00;
+                    BattlePartyManager this_01;
+                    BattleParty this_02;
+                    UI_Battle this_03;
+                    BattleRule this_04;
+                    if ((IHDIMAPMCNH) == (UI_MessageBox.Action.OKorNO))
+                    {
+                        this_00 = TimeController.Instance;
+                        this_00.NotifyGamePause(false);
+                        this.mFailOK = true;
+                        this_01 = BattlePartyManager.Instance;
+                        this_02 = this_01.GetUserParty();
+                        BVar1 = this_02.GetControllerType();
+                        if ((BVar1) != (BattleController.EControlType.AI))
+                        {
+                            this_03 = UI_Battle.Instance;
+                            this_03.ShowIngameUI(false);
+                            this_04 = BattleRule.Instance;
+                            this_04.GotoState(BattleRule.EBATTLE_RULE_STATE.Show_BattleResult);
+                            return;
+                        }
+                    }
+                    return;
+                });
+            }
+            return true;
+        }
+        pUVar5 = UIManager.Instance;
+        UVar3 = pUVar5.GetCurrentMainUiType();
+        if ((UVar3) != (UIManager.eMAIN_UI.UI_WorldBoss_Attack))
+        {
+            return false;
+        }
+        pUVar5 = UIManager.Instance;
+        this_03 = pUVar5.GetCurrentMainUI() as UI_WorldBoss_Attack;
+        bVar2 = this_03 != null;
+        if (bVar2)
+        {
+            this_03.ShowLock();
+        }
+        return false;
+    }
+
+    public void WorldBossPause()
+    {
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        BattlePartyManager pBVar3;
+        BattleParty this_00;
+        GameInfo this_01;
+        TimeController this_02;
+        Camera x;
+        UIManager this_03;
+        UICamera this_04;
+        GameObject this_05;
+
+        pBVar3 = BattlePartyManager.Instance;
+        this_00 = pBVar3.GetUserParty();
+        this_00.HideNotUserPawnInfo();
+        this_01 = GameInfo.Instance;
+        GVar2 = this_01.GetStageType();
+        if (GVar2 != GameDefine.ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            this_02 = TimeController.Instance;
+            this_02.NotifyGamePause(true);
+        }
+        pBVar3 = BattlePartyManager.Instance;
+        x = pBVar3.GetCurSkillCamera();
+        bVar1 = x != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_03 = UIManager.Instance;
+        this_04 = this_03.mUiCamera;
+        this_05 = this_04.gameObject;
+        this_05.SetActive(true);
+        return;
+    }
+
+    public WorldBossAttackSeasonObj ParseWorldBossAttackSeasonObj(Dictionary<string, object> KPKFOPLHEJN)
+    {
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        object pUVar6;
+        long iVar7;
+        long iVar8;
+        long iVar9;
+        long iVar10;
+        long iVar11;
+        long iVar12;
+        long iVar13;
+        string pSVar14;
+        List<int> this_00;
+        List<object> this_01;
+        object value;
+        int index;
+
+        pUVar6 = KPKFOPLHEJN["season"];
+        iVar2 = Convert.ToInt32(pUVar6);
+        pUVar6 = KPKFOPLHEJN["start_time"];
+        iVar7 = Convert.ToInt64(pUVar6);
+        pUVar6 = KPKFOPLHEJN["end_time"];
+        iVar8 = Convert.ToInt64(pUVar6);
+        pUVar6 = KPKFOPLHEJN["icon_time"];
+        iVar9 = Convert.ToInt64(pUVar6);
+        pUVar6 = KPKFOPLHEJN["boss_id"];
+        iVar3 = Convert.ToInt32(pUVar6);
+        pUVar6 = KPKFOPLHEJN["current_step"];
+        iVar4 = Convert.ToInt32(pUVar6);
+        pUVar6 = KPKFOPLHEJN["next_step_time"];
+        iVar10 = Convert.ToInt64(pUVar6);
+        pUVar6 = KPKFOPLHEJN["max_hp"];
+        iVar11 = Convert.ToInt64(pUVar6);
+        pUVar6 = KPKFOPLHEJN["from_damage"];
+        iVar12 = Convert.ToInt64(pUVar6);
+        pUVar6 = KPKFOPLHEJN["last_user_id"];
+        iVar13 = Convert.ToInt64(pUVar6);
+        pUVar6 = KPKFOPLHEJN["last_user_nickname"];
+        pSVar14 = Convert.ToString(pUVar6);
+        this.mLastUserNickName = pSVar14;
+        this_00 = new();
+        this_01 = KPKFOPLHEJN["ban_info"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar5 = this_01.Count;
+            if ((iVar5) <= (index))
+            {
+                this._EGMLNLLINNA_k__BackingField.mSeason = iVar2;
+                this._EGMLNLLINNA_k__BackingField.mStartTime = iVar7;
+                this._EGMLNLLINNA_k__BackingField.mEndTime = iVar8;
+                this._EGMLNLLINNA_k__BackingField.mIconTime = iVar9;
+                this._EGMLNLLINNA_k__BackingField.mBossID = iVar3;
+                this._EGMLNLLINNA_k__BackingField.mCurrentStep = (eSTATE)iVar4;
+                this._EGMLNLLINNA_k__BackingField.mNextStepTime = iVar10;
+                this._EGMLNLLINNA_k__BackingField.mMaxHP = iVar11;
+                this._EGMLNLLINNA_k__BackingField.mBanInfoList = this_00;
+                this._EGMLNLLINNA_k__BackingField.mFromDamage = iVar12;
+                this._EGMLNLLINNA_k__BackingField.mLastUserID = iVar13;
+                return this._EGMLNLLINNA_k__BackingField;
+            }
+            value = this_01[index];
+            iVar5 = Convert.ToInt32(value);
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.Add(iVar5);
+            index = (index) + (1);
+        }
+        return new();
+    }
+
+    public void InitTurnDamage()
+    {
+        this.mTurnDamage = 0;
+        return;
+    }
+
+    public String GetBossName()
+    {
+        GameDefine.eWORLD_BOSS_ATTACK_DIFFICULTY_TYPE iVar1;
+        TableManager this_00;
+        string pSVar2;
+        GameInfo this_01;
+        string ppSVar3;
+        GameDefine.StageStr GStack_128;
+
+        iVar1 = this.mWorldBossAttackTable.mDifficulty;
+        if ((iVar1) == GameDefine.eWORLD_BOSS_ATTACK_DIFFICULTY_TYPE.HIGH)
+        {
+            this_00 = TableManager.Instance;
+            ppSVar3 = "worldboss_attack_diff_3";
+        }
+        else if (iVar1 == GameDefine.eWORLD_BOSS_ATTACK_DIFFICULTY_TYPE.MEDIUM)
+        {
+            this_00 = TableManager.Instance;
+            ppSVar3 = "worldboss_attack_diff_2";
+        }
+        else
+        {
+            if ((iVar1) != GameDefine.eWORLD_BOSS_ATTACK_DIFFICULTY_TYPE.LOW)
+            {
+                pSVar2 = String.Empty;
+                this_01 = GameInfo.Instance;
+                GStack_128 = this_01.CurrentStage;
+                pSVar2 = UtilityClass.StrFormat("{0} {1}", pSVar2, GStack_128.mStage_NameStr);
+                return pSVar2;
+            }
+            this_00 = TableManager.Instance;
+            ppSVar3 = "worldboss_attack_diff_1";
+        }
+        pSVar2 = this_00.GetDescription(ppSVar3);
+        this_01 = GameInfo.Instance;
+        GStack_128 = this_01.CurrentStage;
+        pSVar2 = UtilityClass.StrFormat("{0} {1}", pSVar2, GStack_128.mStage_NameStr);
+        return pSVar2;
+    }
+
+    public void ParseGetWorldBossAttackHP(Dictionary<string, object> KPKFOPLHEJN)
+    {
+        object pUVar1;
+        long iVar2;
+        long uVar3;
+
+        pUVar1 = KPKFOPLHEJN["max_hp"];
+        iVar2 = Convert.ToInt64(pUVar1);
+        this.HJDLIFGABHI = iVar2;
+        pUVar1 = KPKFOPLHEJN["from_damage"];
+        iVar2 = Convert.ToInt64(pUVar1);
+        this.FMEOKHNJBKH = iVar2;
+        uVar3 = (this.HJDLIFGABHI) - (iVar2);
+        this.mCurrentHP = uVar3;
+        this.mProgressBarValue = (uVar3) / (this.HJDLIFGABHI);
+        return;
+    }
+
+    public bool IsOpened()
+    {
+        bool bVar1;
+        DateTime d1;
+        DateTime d2;
+        long POLJIIDCPPP;
+        double dVar2;
+        TimeSpan local_28;
+
+        if ((this._EGMLNLLINNA_k__BackingField.mCurrentStep) == eSTATE.SEASON)
+        {
+            bVar1 = this.mLastUserNickName.Equals(String.Empty);
+            if (bVar1)
+            {
+                POLJIIDCPPP = this._EGMLNLLINNA_k__BackingField.mEndTime;
+                d1 = ServerTimeInfo.GetTimeStamp(POLJIIDCPPP, true);
+                d2 = ServerTimeInfo.GetServerCurrentTime(true);
+                local_28 = d1 - d2;
+                dVar2 = local_28.Ticks;
+                return 0 < (dVar2);
+            }
+        }
+        return false;
+    }
+
+}

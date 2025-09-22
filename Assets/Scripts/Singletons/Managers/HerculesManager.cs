@@ -23,4 +23,8 @@ public class HerculesManager : MonoSingletonT<HerculesManager>
          * HerculesPlugin.SetUserId(KOLEMAHHDNF);
          */
     }
+
+    public string GetFunnels() { return string.Empty; }
+    public uint IsEmulator() { return 0; }
+    public uint IsRepackaged() { return 0; }
 }

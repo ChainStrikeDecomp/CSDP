@@ -17,4 +17,15 @@ public class BattlePawnStatus : UnityEngine.Object
     }
 
     public int GetHPValue_Current() => GJDOHNNONPF.mHPValue;
+
+    public int GetHPValue_Origin()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.BFIPKDKNEIG.mHPValue;
+        iVar1 = value;
+        return iVar1;
+    }
+
 }

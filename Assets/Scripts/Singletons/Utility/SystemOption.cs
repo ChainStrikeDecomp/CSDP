@@ -292,4 +292,50 @@ public class SystemOption : MonoSingletonT<SystemOption>
         this.GNKMINHLNOA = EGRAPHIC_QUALITY_TYPE.NONE;
         return;
     }
+
+    public void SetGraphicQualityTextureQuality(EGRAPHIC_QUALITY_TYPE EODEHPPLFGM)
+    {
+        if (EODEHPPLFGM == EGRAPHIC_QUALITY_TYPE.LOW)
+        {
+            QualitySettings.masterTextureLimit = 1;
+            return;
+        }
+        if (EODEHPPLFGM == EGRAPHIC_QUALITY_TYPE.HIGH)
+        {
+            QualitySettings.masterTextureLimit = 0;
+            return;
+        }
+        return;
+    }
+
+    public void SetActiveCharacter(bool POCNBNHDDBG)
+    {
+        int iVar1;
+        BattlePartyManager this_00;
+        List<BattlePawn> this_01;
+        BattlePawn this_02;
+        GameObject BGPFPBHEKJL;
+        int index;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetCurrentRoundAllPawnList(false);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_01.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            this_02 = this_01[index];
+            if ((this_02) == (null))
+            {
+                break;
+            }
+            BGPFPBHEKJL = this_02.gameObject;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+            index = (index) + (1);
+        }
+    }
+
 }

@@ -487,7 +487,7 @@ public class UI_Title : BaseMainUI
         IEnumerator pIVar11;
         UIManager pUVar12;
         UI_InputNickName this_04;
-        PlayerInfo PHCIOFDAIAM;
+        AuthV4.PlayerInfo PHCIOFDAIAM;
         UI_Start_Server_Popup this_07;
         TableManager this_08;
         UPSceneManager this_09;
@@ -668,7 +668,7 @@ public class UI_Title : BaseMainUI
                         this_07.Show(() =>
                         {
                             bool bVar1;
-                            ServerType LFEDPDGKNNK;
+                            NetworkManager.ServerType LFEDPDGKNNK;
                             NetworkManager this_00;
                             TableManager this_01;
                             eSTATE DJGCFHHJPLL;
@@ -936,8 +936,8 @@ public class UI_Title : BaseMainUI
                 break;
             case eSTATE.SELECT_NICK_NAME:
                 pUVar12 = UIManager.Instance;
-                this_04 = pUVar12.CreateSubUI(UIManager.eSUB_UI.UI_InputNickName);
-                this_04.Init(UI_Title__SetState_b__47_6);
+                this_04 = pUVar12.CreateSubUI(UIManager.eSUB_UI.UI_InputNickName) as UI_InputNickName;
+                this_04.Init(StartGotoLobby);
                 break;
             case eSTATE.LOGIN:
                 bVar2 = EditorGameOption.IsValid_HiveModule;
@@ -956,8 +956,6 @@ public class UI_Title : BaseMainUI
                         BMNGCPCMGPJ = new();
                         this_00.SendPacket<HttpData_Login>(BMNGCPCMGPJ, (IHDIMAPMCNH) =>
                         {
-                            byte bVar1;
-                            ushort uVar2;
                             bool bVar3;
                             UserInfo pUVar4;
                             LoadingTimeProfiler pLVar5;
@@ -968,8 +966,8 @@ public class UI_Title : BaseMainUI
                             List<object> pLVar8;
                             PvPManager this_02;
                             RealTimePvPManager this_03;
-                            PrefabInfo value;
-                            UserInfoObj GStack_128;
+                            object value;
+                            GameDefine.UserInfoObj GStack_128;
 
                             pUVar4 = UserInfo.Instance;
                             pUVar4.Init();
@@ -1818,7 +1816,22 @@ public class UI_Title : BaseMainUI
             AACDGMKJPIM = String.Empty;
             pTVar3 = TableManager.Instance;
             AHFAENKFOJE = pTVar3.GetDescription("common0003");
-            this_02.ShowOk(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, UI_Title_c__TryExplicitLogin_b__58_0);
+            this_02.ShowOk(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, (PIMCCONDLBI) =>
+            {
+                RuntimePlatform RVar1;
+                if ((PIMCCONDLBI) != (UI_MessageBox.Action.OKorNO))
+                {
+                    return;
+                }
+                RVar1 = Application.platform;
+                if (((RVar1) != (RuntimePlatform.Android)) && ((RVar1) != (RuntimePlatform.IPhonePlayer)))
+                {
+                    LogClass.DebugLog("Non-mobile", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                    return;
+                }
+                Application.Quit();
+                return;
+            });
             UtilityClass.DeviceTestLogger("Hive has no IDP list, cannot run explicit login", "");
             return;
         }
@@ -1924,7 +1937,17 @@ public class UI_Title : BaseMainUI
                 pTVar3 = TableManager.Instance;
                 AHFAENKFOJE = pTVar3.GetDescription("common0003");
                 AACDGMKJPIM = "";
-                this_00.ShowOk(pSVar4, AACDGMKJPIM, AHFAENKFOJE, UI_Title_c__UpdateNetworkState_b__73_0);
+                this_00.ShowOk(pSVar4, AACDGMKJPIM, AHFAENKFOJE, (PIMCCONDLBI) =>
+                {
+                    UPSceneManager this_00;
+                    if ((PIMCCONDLBI) != (UI_MessageBox.Action.OKorNO))
+                    {
+                        return;
+                    }
+                    this_00 = UPSceneManager.Instance;
+                    this_00.GameStart(true);
+                    return;
+                });
             }
             BGPFPBHEKJL = pUVar8.OHEFADAIDCL.gameObject;
             pSVar4 = pUVar8.OHEFADAIDCL.spriteName;

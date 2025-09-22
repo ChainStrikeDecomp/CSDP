@@ -83,4 +83,31 @@ public class EffectDataManager : SingletonT<EffectDataManager>
     {
         throw new NotImplementedException();
     }
+
+    public void SetActiveBackGround(bool POCNBNHDDBG)
+    {
+        int iVar1;
+        MapData this_00;
+        GameObject BGPFPBHEKJL;
+        int index;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.CNFJKFALCAL.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            this_00 = this.CNFJKFALCAL[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            BGPFPBHEKJL = this_00.gameObject;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+            index = (index) + (1);
+        }
+    }
+
 }

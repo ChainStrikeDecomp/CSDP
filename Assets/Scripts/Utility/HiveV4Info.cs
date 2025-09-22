@@ -92,4 +92,17 @@ public static class HiveV4Info
     {
         callback();
     }
+
+    public static int GetProviderUserId(AuthV4.ProviderType p) => 0;
+
+    public static bool IsProvidedType(AuthV4.ProviderType p)
+    {
+        if (p == AuthV4.ProviderType.HIVE || p == AuthV4.ProviderType.HIVE) return true;
+        return false;
+    }
+
+    public static HiveV4Info.Account Player
+    {
+        get => new();
+    }
 }

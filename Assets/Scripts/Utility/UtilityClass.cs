@@ -1039,4 +1039,126 @@ public static class UtilityClass
         return pSVar9;
     }
 
+    public static string GetSystemLanguage_To_ISO639Code(SystemLanguage AHKBKODAAAJ)
+    {
+        string ppSVar1;
+        string ppSVar3;
+
+        if ((AHKBKODAAAJ) < SystemLanguage.Latvian)
+        {
+            if ((AHKBKODAAAJ) < SystemLanguage.German)
+            {
+                ppSVar1 = "fr";
+                if ((AHKBKODAAAJ) != (SystemLanguage.French))
+                {
+                    ppSVar1 = "en";
+                }
+                ppSVar3 = "zh-hans";
+                if ((AHKBKODAAAJ) != (SystemLanguage.Chinese))
+                {
+                    ppSVar3 = ppSVar1;
+                }
+                return ppSVar3;
+            }
+            if ((AHKBKODAAAJ) == (SystemLanguage.German))
+            {
+                ppSVar3 = "de";
+                return ppSVar3;
+            }
+            if ((AHKBKODAAAJ) == (SystemLanguage.Japanese))
+            {
+                ppSVar3 = "ja";
+                return ppSVar3;
+            }
+            if ((AHKBKODAAAJ) == (SystemLanguage.Korean))
+            {
+                ppSVar3 = "ko";
+                return ppSVar3;
+            }
+        }
+        else if (AHKBKODAAAJ < SystemLanguage.Swedish)
+        {
+            if (AHKBKODAAAJ < SystemLanguage.Spanish)
+            {
+                ppSVar3 = AHKBKODAAAJ.ToString();
+                return ppSVar3;
+            }
+        }
+        else
+        {
+            if (AHKBKODAAAJ < SystemLanguage.ChineseTraditional)
+            {
+                ppSVar3 = AHKBKODAAAJ.ToString();
+                return ppSVar3;
+            }
+        }
+        ppSVar3 = "en";
+        return ppSVar3;
+    }
+
+    public static Transform FindRecursiveChildTransform(Transform CJHIHJKMNKJ, string IBNNNEKJJJF)
+    {
+        bool bVar1;
+        int iVar2;
+        Transform this_00;
+        string strA;
+        int index;
+        Transform x;
+
+        index = 0;
+        x = null;
+        while (true)
+        {
+            iVar2 = CJHIHJKMNKJ.childCount;
+            if ((iVar2) <= (index))
+            {
+                return x;
+            }
+            this_00 = CJHIHJKMNKJ.GetChild(index);
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            strA = this_00.name;
+            iVar2 = string.Compare(strA, IBNNNEKJJJF);
+            if ((iVar2) == (0))
+            {
+                return this_00;
+            }
+            iVar2 = this_00.childCount;
+            if ((0) < (iVar2))
+            {
+                x = UtilityClass.FindRecursiveChildTransform(this_00, IBNNNEKJJJF);
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    return x;
+                }
+            }
+            index = (index) + (1);
+        }
+        return null;
+    }
+
+    public static bool GetMouseButtonUp()
+    {
+        int iVar1;
+        TouchPhase iVar2;
+        Touch TStack_a0;
+        Touch auStack_58;
+
+        iVar1 = Input.touchCount;
+        if ((0) < (iVar1))
+        {
+            TStack_a0 = Input.GetTouch(0);
+            auStack_58 = TStack_a0;
+            iVar2 = auStack_58.phase;
+            if ((iVar2) == TouchPhase.Ended)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
 }

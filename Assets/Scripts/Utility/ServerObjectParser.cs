@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 
 public class ServerObjectParser
 {
@@ -220,7 +221,6 @@ public class ServerObjectParser
         bool bVar2;
         bool bVar3;
         bool bVar4;
-        bool bVar5;
         int iVar6;
         int iVar7;
         int iVar8;
@@ -1979,6 +1979,7 @@ public class ServerObjectParser
             __return_storage_ptr__.mGameIndex = iVar6;
             return __return_storage_ptr__;
         }
+        return __return_storage_ptr__;
     }
 
     public static GameDefine.ItemObj ParseItemObj(Dictionary<string, object> GDCDAPAAKAG)
@@ -2779,7 +2780,2330 @@ public class ServerObjectParser
             this_01.Add(GStack_a8);
             index = (index) + (1);
         }
+
+        return __return_storage_ptr__;
     }
 
+    public static EquipmentCostumeStr ParseCostumeObj_1(List<object> GDCDAPAAKAG)
+    {
+        Dictionary<string, object> GDCDAPAAKAG_00;
+        EquipmentCostumeStr __return_storage_ptr__ = new();
+
+        if (((GDCDAPAAKAG) == (null)) || GDCDAPAAKAG.Count < 1)
+        {
+            __return_storage_ptr__.mInsertTime = 0;
+            __return_storage_ptr__.mMainOptionType = 0;
+            __return_storage_ptr__.mOwnerCharUID = 0;
+            __return_storage_ptr__.mUID = 0;
+            __return_storage_ptr__.mTableID = 0;
+            __return_storage_ptr__.mLock = false;
+            __return_storage_ptr__.mChangeCount = 0;
+            __return_storage_ptr__.mVisibleType = 0;
+        }
+        else
+        {
+            GDCDAPAAKAG_00 = GDCDAPAAKAG[0] as Dictionary<string, object>;
+            return ServerObjectParser.ParseCostumeObj(GDCDAPAAKAG_00);
+        }
+        return __return_storage_ptr__;
+    }
+
+    public static GuildInfoObj ParseGuildInfoObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        object pUVar9;
+        long iVar10;
+        string pSVar11;
+        string pSVar12;
+        string pSVar13;
+        string pSVar14;
+        GuildInfoObj __return_storage_ptr__ = new();
+
+        pUVar9 = LKOBEGMOCCD["uid"];
+        iVar10 = Convert.ToInt64(pUVar9);
+        pUVar9 = LKOBEGMOCCD["name"];
+        pSVar11 = Convert.ToString(pUVar9);
+        pUVar9 = LKOBEGMOCCD["mark_1"];
+        iVar2 = Convert.ToInt32(pUVar9);
+        pUVar9 = LKOBEGMOCCD["mark_2"];
+        iVar3 = Convert.ToInt32(pUVar9);
+        pUVar9 = LKOBEGMOCCD["mark_3"];
+        iVar4 = Convert.ToInt32(pUVar9);
+        pUVar9 = LKOBEGMOCCD["mark_4"];
+        iVar5 = Convert.ToInt32(pUVar9);
+        pUVar9 = LKOBEGMOCCD["max_member"];
+        iVar6 = Convert.ToInt32(pUVar9);
+        if ((LKOBEGMOCCD) != (null))
+        {
+            pUVar9 = LKOBEGMOCCD["introduction"];
+            pSVar12 = Convert.ToString(pUVar9);
+            pUVar9 = LKOBEGMOCCD["notice"];
+            pSVar13 = Convert.ToString(pUVar9);
+            bVar1 = LKOBEGMOCCD.ContainsKey("master_name");
+            if (bVar1)
+            {
+                pUVar9 = LKOBEGMOCCD["master_name"];
+                pSVar14 = Convert.ToString(pUVar9);
+            }
+            else
+            {
+                pSVar14 = null;
+            }
+            pUVar9 = LKOBEGMOCCD["member_count"];
+            iVar7 = Convert.ToInt32(pUVar9);
+            bVar1 = LKOBEGMOCCD.ContainsKey("join_type");
+            if (bVar1)
+            {
+                pUVar9 = LKOBEGMOCCD["join_type"];
+                iVar8 = Convert.ToInt32(pUVar9);
+            }
+            else
+            {
+                iVar8 = 0;
+            }
+            __return_storage_ptr__.mEmblem.mSymbol = iVar4;
+            __return_storage_ptr__.mEmblem.mSymbolColor = iVar5;
+            __return_storage_ptr__.mEmblem.mFrame = iVar2;
+            __return_storage_ptr__.mEmblem.mFrameColor = iVar3;
+            __return_storage_ptr__.mUid = iVar10;
+            __return_storage_ptr__.mName = pSVar11;
+            __return_storage_ptr__.mMaxMember = iVar6;
+            __return_storage_ptr__.mIntro = pSVar12;
+            __return_storage_ptr__.mNotice = pSVar13;
+            __return_storage_ptr__.mMasterName = pSVar14;
+            __return_storage_ptr__.mMemberCount = iVar7;
+            __return_storage_ptr__.mJoinType = (UI_Community.eGUILD_JOIN_TYPE) iVar8;
+        }
+        return __return_storage_ptr__;
+    }
+
+    public static GuildUserObj ParseGuildUserObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar1;
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        object pUVar10;
+        long iVar11;
+        long iVar12;
+        string pSVar13;
+        string pSVar14;
+        string pSVar15;
+        long iVar16;
+        long iVar17;
+        GuildUserObj __return_storage_ptr__ = new();
+
+        pUVar10 = LKOBEGMOCCD["user_id"];
+        iVar11 = Convert.ToInt64(pUVar10);
+        pUVar10 = LKOBEGMOCCD["guild_grade"];
+        iVar3 = Convert.ToInt32(pUVar10);
+        pUVar10 = LKOBEGMOCCD["last_login_time"];
+        iVar12 = Convert.ToInt64(pUVar10);
+        pUVar10 = LKOBEGMOCCD["battle_score"];
+        iVar4 = Convert.ToInt32(pUVar10);
+        pUVar10 = LKOBEGMOCCD["nickname"];
+        pSVar13 = Convert.ToString(pUVar10);
+        pUVar10 = LKOBEGMOCCD["hub_picture"];
+        pSVar14 = Convert.ToString(pUVar10);
+        pUVar10 = LKOBEGMOCCD["level"];
+        iVar5 = Convert.ToInt32(pUVar10);
+        if ((LKOBEGMOCCD) != (null))
+        {
+            pUVar10 = LKOBEGMOCCD["real_time_battle_user_id"];
+            pSVar15 = Convert.ToString(pUVar10);
+            pUVar10 = LKOBEGMOCCD["guild_uid"];
+            iVar16 = Convert.ToInt64(pUVar10);
+            bVar1 = LKOBEGMOCCD.ContainsKey("guild_withdraw_reservation");
+            if (bVar1)
+            {
+                pUVar10 = LKOBEGMOCCD["guild_withdraw_reservation"];
+                bVar1 = Convert.ToBoolean(pUVar10);
+            }
+            else
+            {
+                bVar1 = false;
+            }
+            if ((LKOBEGMOCCD) != (null))
+            {
+                pUVar10 = LKOBEGMOCCD["guild_withdraw_time"];
+                iVar17 = Convert.ToInt64(pUVar10);
+                pUVar10 = LKOBEGMOCCD["representative_id"];
+                iVar6 = Convert.ToInt32(pUVar10);
+                pUVar10 = LKOBEGMOCCD["representative_costume_id"];
+                iVar7 = Convert.ToInt32(pUVar10);
+                if ((LKOBEGMOCCD) != (null))
+                {
+                    bVar2 = LKOBEGMOCCD.ContainsKey("state");
+                    if (bVar2)
+                    {
+                        pUVar10 = LKOBEGMOCCD["state"];
+                        iVar8 = Convert.ToInt32(pUVar10);
+                    }
+                    else
+                    {
+                        iVar8 = 0;
+                    }
+                    bVar2 = LKOBEGMOCCD.ContainsKey("is_battle_deck");
+                    if (bVar2)
+                    {
+                        pUVar10 = LKOBEGMOCCD["is_battle_deck"];
+                        iVar9 = Convert.ToInt32(pUVar10);
+                    }
+                    else
+                    {
+                        iVar9 = 0;
+                    }
+                    __return_storage_ptr__.mUserId = iVar11;
+                    __return_storage_ptr__.mGrade = iVar3;
+                    __return_storage_ptr__.mLastLoginTime = iVar12;
+                    __return_storage_ptr__.mBattleScore = iVar4;
+                    __return_storage_ptr__.mNickname = pSVar13;
+                    __return_storage_ptr__.mProfileURL = pSVar14;
+                    __return_storage_ptr__.mLevel = iVar5;
+                    __return_storage_ptr__.mUserGlobalId = pSVar15;
+                    __return_storage_ptr__.mGuildUID = iVar16;
+                    __return_storage_ptr__.mGuildWithdrawReservation = bVar1;
+                    __return_storage_ptr__.mWithdrawTime = iVar17;
+                    __return_storage_ptr__.mRepresentativeCharId = iVar6;
+                    __return_storage_ptr__.mRepresentativeCostumeId = iVar7;
+                    __return_storage_ptr__.mLatestWhisperTimeStamp = 0;
+                    __return_storage_ptr__.message_count = 0;
+                    __return_storage_ptr__.mState = iVar8;
+                    __return_storage_ptr__.mIsBattleDeck = iVar9;
+                }
+            }
+        }
+        return __return_storage_ptr__;
+    }
+
+    public static GameDefine.GuildAttendanceObj ParseGuildAttendanceObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar1;
+        bool bVar2;
+        int iVar3;
+        object pUVar4;
+        GameDefine.GuildAttendanceObj GVar5;
+
+        pUVar4 = LKOBEGMOCCD["attend_count_yesterday"];
+        GVar5.mYesterdayAttendCount = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["attend_count_today"];
+        iVar3 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["has_attend"];
+        bVar1 = Convert.ToBoolean(pUVar4);
+        pUVar4 = LKOBEGMOCCD["has_reward"];
+        bVar2 = Convert.ToBoolean(pUVar4);
+        GVar5.mIsReward = bVar2;
+        GVar5.mIsAttend = bVar1;
+        GVar5.mTodayAttendCount = iVar3;
+        return GVar5;
+    }
+
+    public static List<GameDefine.UserBoosterObj> ParseUserBoosterObj(List<object> GKMEFHBPPKM)
+    {
+        int iVar2;
+        List<GameDefine.UserBoosterObj> this_01;
+        Dictionary<string, object> this_00;
+        object pUVar3;
+        long iVar4;
+        DateTime DVar5;
+        DateTime DVar6;
+        int index;
+        UserBoosterObj auStack_78;
+
+        this_01 = new();
+        index = 0;
+        while (true)
+        {
+            iVar2 = GKMEFHBPPKM.Count;
+            if ((iVar2) <= (index))
+            {
+                return this_01;
+            }
+            this_00 = GKMEFHBPPKM[index] as Dictionary<string, object>;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            pUVar3 = this_00["booster_type"];
+            iVar2 = Convert.ToInt32(pUVar3);
+            pUVar3 = this_00["start_time"];
+            iVar4 = Convert.ToInt64(pUVar3);
+            DVar5 = ServerTimeInfo.TempTimestampToDateTime(iVar4);
+            pUVar3 = this_00["end_time"];
+            iVar4 = Convert.ToInt64(pUVar3);
+            DVar6 = ServerTimeInfo.TempTimestampToDateTime(iVar4);
+            auStack_78.mBoosterType = (UserBoosterObj.eBOOST_TYPE)iVar2;
+            auStack_78.mStart_time = DVar5;
+            auStack_78.mEnd_time = DVar6;
+            this_01.Add(auStack_78);
+            index = (index) + (1);
+        }
+
+        return this_01;
+    }
+
+    public static SpecialAttendanceRewardObj ParseSpecialAttendanceObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        object pUVar4;
+        long iVar5;
+        long iVar6;
+        SpecialAttendanceRewardObj __return_storage_ptr__ = new();
+
+        pUVar4 = LKOBEGMOCCD["type_id"];
+        iVar1 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["attendance_day"];
+        iVar2 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["attendance_time"];
+        iVar5 = Convert.ToInt64(pUVar4);
+        pUVar4 = LKOBEGMOCCD["reward_id"];
+        iVar3 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["update_time"];
+        iVar6 = Convert.ToInt64(pUVar4);
+        __return_storage_ptr__.mUserType = iVar1;
+        __return_storage_ptr__.mAttandanceDay = iVar2;
+        __return_storage_ptr__.mAttandanceTime = iVar5;
+        __return_storage_ptr__.mRewardId = iVar3;
+        __return_storage_ptr__.mUpdateTime = iVar6;
+        return __return_storage_ptr__;
+    }
+
+    public static ShopObj ParseShopObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar1;
+        int iVar2;
+        object pUVar3;
+        long iVar4;
+        long iVar5;
+        long iVar6;
+        ShopObj __return_storage_ptr__ = new();
+
+        pUVar3 = LKOBEGMOCCD["id"];
+        iVar1 = Convert.ToInt32(pUVar3);
+        pUVar3 = LKOBEGMOCCD["purchase_count"];
+        iVar2 = Convert.ToInt32(pUVar3);
+        pUVar3 = LKOBEGMOCCD["display_end_time"];
+        iVar4 = Convert.ToInt64(pUVar3);
+        pUVar3 = LKOBEGMOCCD["last_purchase_time"];
+        iVar5 = Convert.ToInt64(pUVar3);
+        pUVar3 = LKOBEGMOCCD["next_renewal_time"];
+        iVar6 = Convert.ToInt64(pUVar3);
+        __return_storage_ptr__.mId = iVar1;
+        __return_storage_ptr__.mPurchaseCount = iVar2;
+        __return_storage_ptr__.mDisplayEndtime = iVar4;
+        __return_storage_ptr__.mLastPurchaseTime = iVar5;
+        __return_storage_ptr__.mRefreshTime = iVar6;
+        return __return_storage_ptr__;
+    }
+
+    public static GameDefine.MagicShopObj ParseMagicShopObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        object pUVar1;
+        long iVar2;
+        GameDefine.MagicShopObj GVar3;
+
+        pUVar1 = LKOBEGMOCCD["open_slot_count"];
+        GVar3.mOpenSlotCount = Convert.ToInt32(pUVar1);
+        pUVar1 = LKOBEGMOCCD["next_update_time"];
+        iVar2 = Convert.ToInt64(pUVar1);
+        GVar3.mNextRefreshTime = iVar2;
+        return GVar3;
+    }
+
+    public static MagicShopSlotObj ParseMagicShopSlotObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        object pUVar9;
+        Dictionary<string, object> GDCDAPAAKAG;
+        EquipmentObj GStack_a8;
+        MagicShopSlotObj __return_storage_ptr__ = new();
+
+        GStack_a8 = new();
+        pUVar9 = LKOBEGMOCCD["slot_number"];
+        iVar3 = Convert.ToInt32(pUVar9);
+        pUVar9 = LKOBEGMOCCD["type"];
+        iVar4 = Convert.ToInt32(pUVar9);
+        pUVar9 = LKOBEGMOCCD["reward_id"];
+        iVar5 = Convert.ToInt32(pUVar9);
+        pUVar9 = LKOBEGMOCCD["reward_value"];
+        iVar6 = Convert.ToInt32(pUVar9);
+        pUVar9 = LKOBEGMOCCD["goods_type"];
+        iVar7 = Convert.ToInt32(pUVar9);
+        pUVar9 = LKOBEGMOCCD["goods_price"];
+        iVar8 = Convert.ToInt32(pUVar9);
+        GStack_a8 = new();
+        if ((iVar4) == (3))
+        {
+            bVar2 = LKOBEGMOCCD.ContainsKey("equipment");
+            if (bVar2)
+            {
+                pUVar9 = LKOBEGMOCCD["equipment"];
+                if ((pUVar9) != (null))
+                {
+                    GDCDAPAAKAG = LKOBEGMOCCD["equipment"] as Dictionary<string, object>;
+                    GStack_a8 = ServerObjectParser.ParseEquipmentObj(GDCDAPAAKAG);
+                }
+            }
+        }
+        __return_storage_ptr__.mIndex = iVar3;
+        __return_storage_ptr__.mType = iVar4;
+        __return_storage_ptr__.mRewardId = iVar5;
+        __return_storage_ptr__.mRewardValue = iVar6;
+        __return_storage_ptr__.mCostType = iVar7;
+        __return_storage_ptr__.mCostPrice = iVar8;
+        __return_storage_ptr__.mEquipObj = GStack_a8;
+        return __return_storage_ptr__;
+    }
+
+    public static GameDefine.DungeonEnterLimitLogObj ParseDungeonEnterLimitLogObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        object pUVar4;
+        long iVar5;
+        GameDefine.DungeonEnterLimitLogObj __return_storage_ptr__ = new();
+
+        pUVar4 = LKOBEGMOCCD["limit_id"];
+        iVar1 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["limit_count"];
+        iVar2 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["purchase_count"];
+        iVar3 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["reset_time"];
+        iVar5 = Convert.ToInt64(pUVar4);
+        __return_storage_ptr__.mId = iVar1;
+        __return_storage_ptr__.mLimitCount = iVar2;
+        __return_storage_ptr__.mPurchaseCount = iVar3;
+        __return_storage_ptr__.mResetTime = iVar5;
+        return __return_storage_ptr__;
+    }
+
+    public static GameDefine.SpecialMissionLogObj ParseSpecialMissionLogObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar1;
+        int iVar2;
+        object pUVar3;
+        SpecialMissionLogObj GVar4;
+
+        pUVar3 = LKOBEGMOCCD["mission_id"];
+        GVar4.mId = Convert.ToInt32(pUVar3);
+        pUVar3 = LKOBEGMOCCD["clear_value"];
+        iVar1 = Convert.ToInt32(pUVar3);
+        pUVar3 = LKOBEGMOCCD["reward_id"];
+        iVar2 = Convert.ToInt32(pUVar3);
+        GVar4.mClearValue = iVar1;
+        GVar4.mRewardId = iVar2;
+        return GVar4;
+    }
+
+    public static GameDefine.GmsNoticeObj ParseGmsNoticeObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        object pUVar7;
+        string pSVar8;
+        long iVar9;
+        long iVar10;
+        GameInfo this_00;
+        SystemLanguage pOVar11;
+        string pSVar14;
+        GameDefine.GmsNoticeObj __return_storage_ptr__ = new();
+
+        pUVar7 = LKOBEGMOCCD["color"];
+        pSVar8 = Convert.ToString(pUVar7);
+        pUVar7 = LKOBEGMOCCD["end_date"];
+        iVar9 = Convert.ToInt64(pUVar7);
+        pUVar7 = LKOBEGMOCCD["acquireType"];
+        iVar3 = Convert.ToInt32(pUVar7);
+        pUVar7 = LKOBEGMOCCD["market"];
+        iVar4 = Convert.ToInt32(pUVar7);
+        pUVar7 = LKOBEGMOCCD["repeat_type"];
+        iVar5 = Convert.ToInt32(pUVar7);
+        pUVar7 = LKOBEGMOCCD["start_date"];
+        iVar10 = Convert.ToInt64(pUVar7);
+        bVar2 = LKOBEGMOCCD.ContainsKey("status");
+        if (bVar2)
+        {
+            pUVar7 = LKOBEGMOCCD["status"];
+            iVar6 = Convert.ToInt32(pUVar7);
+        }
+        else
+        {
+            iVar6 = 0;
+        }
+        bVar2 = LKOBEGMOCCD.ContainsKey("message");
+        if (bVar2)
+        {
+            pUVar7 = LKOBEGMOCCD["message"];
+            pSVar14 = Convert.ToString(pUVar7);
+        }
+        else
+        {
+            this_00 = GameInfo.Instance;
+            pSVar14 = this_00.CurrentLanguage;
+            pOVar11 = Enum.Parse<SystemLanguage>(pSVar14);
+            pSVar14 = UtilityClass.GetSystemLanguage_To_ISO639Code(pOVar11);
+            pSVar14 = pSVar14.Replace('-', '_');
+            bVar2 = LKOBEGMOCCD.ContainsKey(pSVar14);
+            if (!(bVar2))
+            {
+                pUVar7 = LKOBEGMOCCD["en"];
+                pSVar14 = Convert.ToString(pUVar7);
+            } else
+            {
+                pUVar7 = LKOBEGMOCCD[pSVar14];
+                pSVar14 = Convert.ToString(pUVar7);
+            }
+        }
+        __return_storage_ptr__.mStartTime = iVar10;
+        __return_storage_ptr__.mRepeatType = iVar5;
+        __return_storage_ptr__.mColor = pSVar8;
+        __return_storage_ptr__.mMessage = pSVar14;
+        __return_storage_ptr__.mEndtime = iVar9;
+        __return_storage_ptr__.mStatus = iVar6;
+        __return_storage_ptr__.mPlatform = iVar4;
+        __return_storage_ptr__.mNoticeType = (TCPDefine.CHAT_ACQUIRE_TYPE)iVar3;
+        return __return_storage_ptr__;
+    }
+
+    public static SeasonObj ParseSeasonObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        object pUVar4;
+        long iVar5;
+        long iVar6;
+        SeasonObj __return_storage_ptr__ = new();
+
+        pUVar4 = LKOBEGMOCCD["idx"];
+        iVar1 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["id"];
+        iVar2 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["season"];
+        iVar3 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["start_time"];
+        iVar5 = Convert.ToInt64(pUVar4);
+        pUVar4 = LKOBEGMOCCD["end_time"];
+        iVar6 = Convert.ToInt64(pUVar4);
+        __return_storage_ptr__.mIdx = iVar1;
+        __return_storage_ptr__.mId = iVar2;
+        __return_storage_ptr__.mSeason = iVar3;
+        __return_storage_ptr__.mStart_time = iVar5;
+        __return_storage_ptr__.mEnd_time = iVar6;
+        return __return_storage_ptr__;
+    }
+
+    public static GmsHotTimeEventObj ParseGmsHotTimeEventObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar1;
+        int iVar2;
+        object pUVar3;
+        long iVar4;
+        long iVar5;
+        DateTime DVar6;
+        DateTime DVar7;
+        GmsHotTimeEventObj __return_storage_ptr__ = new();
+
+        pUVar3 = LKOBEGMOCCD["idx"];
+        iVar4 = Convert.ToInt64(pUVar3);
+        pUVar3 = LKOBEGMOCCD["dungeon_chapter_type"];
+        iVar1 = Convert.ToInt32(pUVar3);
+        pUVar3 = LKOBEGMOCCD["event_type"];
+        iVar2 = Convert.ToInt32(pUVar3);
+        pUVar3 = LKOBEGMOCCD["start_time"];
+        iVar5 = Convert.ToInt64(pUVar3);
+        DVar6 = ServerTimeInfo.TempTimestampToDateTime(iVar5);
+        pUVar3 = LKOBEGMOCCD["end_time"];
+        iVar5 = Convert.ToInt64(pUVar3);
+        DVar7 = ServerTimeInfo.TempTimestampToDateTime(iVar5);
+        __return_storage_ptr__.mIdx = iVar4;
+        __return_storage_ptr__.mDungeon_chapter_type = (ChapterType)iVar1;
+        __return_storage_ptr__.mEvent_type = (GmsHotTimeEventObj.eEVENT_TYPE)iVar2;
+        __return_storage_ptr__.mStart_time = DVar6;
+        __return_storage_ptr__.mEnd_time = DVar7;
+        return __return_storage_ptr__;
+    }
+
+    public static BattleRankStatsObj ParseBattleRankStatsObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        object pUVar6;
+        long iVar7;
+        GameDefine.BattleRankStatsObj __return_storage_ptr__ = new();
+
+        pUVar6 = LKOBEGMOCCD["type"];
+        iVar1 = Convert.ToInt32(pUVar6);
+        pUVar6 = LKOBEGMOCCD["prev_score"];
+        iVar2 = Convert.ToInt32(pUVar6);
+        pUVar6 = LKOBEGMOCCD["prev_rank"];
+        iVar3 = Convert.ToInt32(pUVar6);
+        pUVar6 = LKOBEGMOCCD["top_score"];
+        iVar4 = Convert.ToInt32(pUVar6);
+        pUVar6 = LKOBEGMOCCD["top_rank"];
+        iVar5 = Convert.ToInt32(pUVar6);
+        pUVar6 = LKOBEGMOCCD["update_time"];
+        iVar7 = Convert.ToInt64(pUVar6);
+        __return_storage_ptr__.mType = iVar1;
+        __return_storage_ptr__.mPrev_score = iVar2;
+        __return_storage_ptr__.mPrev_rank = iVar3;
+        __return_storage_ptr__.mTop_score = iVar4;
+        __return_storage_ptr__.mTop_rank = iVar5;
+        __return_storage_ptr__.mUpdate_time = iVar7;
+        return __return_storage_ptr__;
+    }
+
+    public static GameDefine.CharCollectionRangeObj ParseCharCollectionRangeObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar2;
+        int iVar3;
+        object pUVar4;
+        List<int> this_01;
+        List<object> this_00;
+        object value;
+        int index;
+        GameDefine.CharCollectionRangeObj GVar5 = new();
+
+        pUVar4 = LKOBEGMOCCD["user_id"];
+        GVar5.mUserID = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["char_group_id"];
+        iVar2 = Convert.ToInt32(pUVar4);
+        this_01 = new();
+        this_00 = LKOBEGMOCCD["collection_range"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                GVar5.mCharGroupID = iVar2;
+                GVar5.mCollectionRangeList = this_01;
+                return GVar5;
+            }
+            value = this_00[index];
+            iVar3 = Convert.ToInt32(value);
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            this_01.Add(iVar3);
+            index = (index) + (1);
+        }
+        return GVar5;
+    }
+
+    public static GameDefine.LevelupPackageObj ParseLevelupPackageObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        LevelupPackageObj GVar1;
+        int iVar2;
+        int iVar3;
+        object pUVar4;
+
+        pUVar4 = LKOBEGMOCCD["shop_id"];
+        iVar2 = Convert.ToInt32(pUVar4);
+        pUVar4 = LKOBEGMOCCD["level"];
+        iVar3 = Convert.ToInt32(pUVar4);
+        GVar1.mLevel = iVar3;
+        GVar1.mShopId = iVar2;
+        return GVar1;
+    }
+
+    public static GuildBattleCommonInfo ParseGuildBattleCommonInfoObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        object pUVar12;
+        long iVar13;
+        string pSVar14;
+        string local_b8;
+        int local_ac;
+        int local_a8;
+        int local_a4;
+        int local_a0;
+        int local_9c;
+        long local_98;
+        int local_90;
+        int local_8c;
+        int local_88;
+        GameDefine.GuildBattleCommonInfo __return_storage_ptr__ = new();
+
+        pUVar12 = GDCDAPAAKAG["season_id"];
+        iVar2 = Convert.ToInt32(pUVar12);
+        bVar1 = GDCDAPAAKAG.ContainsKey("guild_rank");
+        if (bVar1)
+        {
+            pUVar12 = GDCDAPAAKAG["day"];
+            local_88 = Convert.ToInt32(pUVar12);
+        }
+        else
+        {
+            local_88 = 0;
+        }
+        pUVar12 = GDCDAPAAKAG["current_step"];
+        iVar3 = Convert.ToInt32(pUVar12);
+        pUVar12 = GDCDAPAAKAG["next_step"];
+        iVar4 = Convert.ToInt32(pUVar12);
+        pUVar12 = GDCDAPAAKAG["next_step_remain_second"];
+        iVar13 = Convert.ToInt64(pUVar12);
+        pUVar12 = GDCDAPAAKAG["guild_grade"];
+        iVar5 = Convert.ToInt32(pUVar12);
+        bVar1 = GDCDAPAAKAG.ContainsKey("guild_winpoint");
+        if (bVar1)
+        {
+            pUVar12 = GDCDAPAAKAG["guild_winpoint"];
+            local_8c = Convert.ToInt32(pUVar12);
+        }
+        else
+        {
+            local_8c = 0;
+        }
+        bVar1 = GDCDAPAAKAG.ContainsKey("guild_rank");
+        if (bVar1)
+        {
+            pUVar12 = GDCDAPAAKAG["guild_rank"];
+            local_90 = Convert.ToInt32(pUVar12);
+        }
+        else
+        {
+            local_90 = 0;
+        }
+        bVar1 = GDCDAPAAKAG.ContainsKey("next_winpoint_reset_time");
+        if (bVar1)
+        {
+            pUVar12 = GDCDAPAAKAG["next_winpoint_reset_time"];
+            local_98 = Convert.ToInt64(pUVar12);
+        }
+        else
+        {
+            local_98 = 0;
+        }
+        bVar1 = GDCDAPAAKAG.ContainsKey("reserve_auto_flag");
+        if (bVar1)
+        {
+            pUVar12 = GDCDAPAAKAG["reserve_auto_flag"];
+            local_9c = Convert.ToInt32(pUVar12);
+        }
+        else
+        {
+            local_9c = 0;
+        }
+        if ((GDCDAPAAKAG) != (null))
+        {
+            bVar1 = GDCDAPAAKAG.ContainsKey("entry_users");
+            if (bVar1)
+            {
+                pUVar12 = GDCDAPAAKAG["entry_users"];
+                local_a0 = Convert.ToInt32(pUVar12);
+            }
+            else
+            {
+                local_a0 = 0;
+            }
+            bVar1 = GDCDAPAAKAG.ContainsKey("blue_sword");
+            if (bVar1)
+            {
+                pUVar12 = GDCDAPAAKAG["blue_sword"];
+                local_a4 = Convert.ToInt32(pUVar12);
+            }
+            else
+            {
+                local_a4 = 0;
+            }
+            bVar1 = GDCDAPAAKAG.ContainsKey("red_sword");
+            if (bVar1)
+            {
+                pUVar12 = GDCDAPAAKAG["red_sword"];
+                local_a8 = Convert.ToInt32(pUVar12);
+            }
+            else
+            {
+                local_a8 = 0;
+            }
+            bVar1 = GDCDAPAAKAG.ContainsKey("is_entry_guild");
+            if (bVar1)
+            {
+                pUVar12 = GDCDAPAAKAG["is_entry_guild"];
+                local_ac = Convert.ToInt32(pUVar12);
+            }
+            else
+            {
+                local_ac = 0;
+            }
+            if ((GDCDAPAAKAG) != (null))
+            {
+                pUVar12 = GDCDAPAAKAG["my_guild_name"];
+                pSVar14 = Convert.ToString(pUVar12);
+                pUVar12 = GDCDAPAAKAG["my_guild_mark_3"];
+                iVar6 = Convert.ToInt32(pUVar12);
+                pUVar12 = GDCDAPAAKAG["my_guild_mark_4"];
+                iVar7 = Convert.ToInt32(pUVar12);
+                pUVar12 = GDCDAPAAKAG["my_guild_mark_1"];
+                iVar8 = Convert.ToInt32(pUVar12);
+                pUVar12 = GDCDAPAAKAG["my_guild_mark_2"];
+                iVar9 = Convert.ToInt32(pUVar12);
+                bVar1 = GDCDAPAAKAG.ContainsKey("latest_records");
+                if (bVar1)
+                {
+                    pUVar12 = GDCDAPAAKAG["latest_records"];
+                    local_b8 = Convert.ToString(pUVar12);
+                }
+                else
+                {
+                    local_b8 = null;
+                }
+                if ((GDCDAPAAKAG) != (null))
+                {
+                    bVar1 = GDCDAPAAKAG.ContainsKey("clear_character");
+                    if (bVar1)
+                    {
+                        pUVar12 = GDCDAPAAKAG["clear_character"];
+                        iVar10 = Convert.ToInt32(pUVar12);
+                    }
+                    else
+                    {
+                        iVar10 = 0;
+                    }
+                    bVar1 = GDCDAPAAKAG.ContainsKey("in_finish");
+                    if (bVar1)
+                    {
+                        pUVar12 = GDCDAPAAKAG["in_finish"];
+                        iVar11 = Convert.ToInt32(pUVar12);
+                    }
+                    else
+                    {
+                        iVar11 = 0;
+                    }
+                    __return_storage_ptr__.mSeason_id = iVar2;
+                    __return_storage_ptr__.mDay = local_88;
+                    __return_storage_ptr__.mCurrentStep = iVar3;
+                    __return_storage_ptr__.mNextStep = iVar4;
+                    __return_storage_ptr__.mNextStepRemainSecond = iVar13;
+                    __return_storage_ptr__.mGuildGrade = iVar5;
+                    __return_storage_ptr__.mGuildWinPoint = local_8c;
+                    __return_storage_ptr__.mGuildRank = local_90;
+                    __return_storage_ptr__.mNextWinpointResetTime = local_98;
+                    __return_storage_ptr__.mReserveAutoFlag = local_9c;
+                    __return_storage_ptr__.mEntryUsers = local_a0;
+                    __return_storage_ptr__.mStoneTicket = local_a4;
+                    __return_storage_ptr__.mGodTicket = local_a8;
+                    __return_storage_ptr__.mIsEntryGuild = local_ac;
+                    __return_storage_ptr__.mMyGuildName = pSVar14;
+                    __return_storage_ptr__.mMyGuildMark.mSymbol = iVar6;
+                    __return_storage_ptr__.mMyGuildMark.mSymbolColor = iVar7;
+                    __return_storage_ptr__.mMyGuildMark.mFrame = iVar8;
+                    __return_storage_ptr__.mMyGuildMark.mFrameColor = iVar9;
+                    __return_storage_ptr__.mLatestRecords = local_b8;
+                    __return_storage_ptr__.mClearCharacter = iVar10;
+                    __return_storage_ptr__.mInFinish = iVar11;
+                    return __return_storage_ptr__;
+                }
+            }
+        }
+        return __return_storage_ptr__;
+    }
+
+    public static GuildBattleStepReserve ParseGuildBattleStepReserveObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        object pUVar6;
+        Dictionary<string, object> pDVar7;
+        GameDefine.BattleResultDaily local_110 = new();
+        GameDefine.BattleResultSeason GStack_e0;
+        GameDefine.GuildBattleStepReserve __return_storage_ptr__ = new();
+
+        GStack_e0 = new();
+        pUVar6 = GDCDAPAAKAG["reserved"];
+        iVar3 = Convert.ToInt32(pUVar6);
+        bVar2 = GDCDAPAAKAG.ContainsKey("entry_users");
+        if (bVar2)
+        {
+            pUVar6 = GDCDAPAAKAG["entry_users"];
+            iVar4 = Convert.ToInt32(pUVar6);
+        }
+        else
+        {
+            iVar4 = 0;
+        }
+        pUVar6 = GDCDAPAAKAG["entry_changes"];
+        iVar5 = Convert.ToInt32(pUVar6);
+        bVar2 = GDCDAPAAKAG.ContainsKey("battle_result_daily");
+        if (bVar2)
+        {
+            pUVar6 = GDCDAPAAKAG["battle_result_daily"];
+            if ((pUVar6) != (null))
+            {
+                pDVar7 = GDCDAPAAKAG["battle_result_daily"] as Dictionary<string, object>;
+                local_110 = ServerObjectParser.ParseBattleResultDailyObj(pDVar7);
+            }
+        }
+        bVar2 = GDCDAPAAKAG.ContainsKey("battle_result_season");
+        if (bVar2)
+        {
+            pUVar6 = GDCDAPAAKAG["battle_result_season"];
+            if ((pUVar6) != (null))
+            {
+                pDVar7 = GDCDAPAAKAG["battle_result_season"] as Dictionary<string, object>;
+                GStack_e0 = ServerObjectParser.ParseBattleResultSeasonObj(pDVar7);
+            }
+        }
+        __return_storage_ptr__.mReserved = iVar3;
+        __return_storage_ptr__.mEntryUsers = iVar4;
+        __return_storage_ptr__.mEntryChanges = iVar5;
+        __return_storage_ptr__.mBattleResultDaily = local_110;
+        __return_storage_ptr__.mBattleResultSeason = GStack_e0;
+        return __return_storage_ptr__;
+    }
+
+    public static BattleResultDaily ParseBattleResultDailyObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        object pUVar10;
+        List<object> DAGLJNGDEAO;
+        List<RewardItemObj> pLVar11;
+        int local_70;
+        int local_6c;
+        GameDefine.BattleResultDaily __return_storage_ptr__ = new();
+
+        pUVar10 = GDCDAPAAKAG["result"];
+        iVar3 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["guild_winpoint"];
+        iVar4 = Convert.ToInt32(pUVar10);
+        bVar2 = GDCDAPAAKAG.ContainsKey("guild_score");
+        if (bVar2)
+        {
+            pUVar10 = GDCDAPAAKAG["guild_score"];
+            local_70 = Convert.ToInt32(pUVar10);
+        }
+        else
+        {
+            local_70 = 0;
+        }
+        bVar2 = GDCDAPAAKAG.ContainsKey("my_score");
+        if (bVar2)
+        {
+            pUVar10 = GDCDAPAAKAG["my_score"];
+            local_6c = Convert.ToInt32(pUVar10);
+        }
+        else
+        {
+            local_6c = 0;
+        }
+        pUVar10 = GDCDAPAAKAG["basic_winpoint"];
+        iVar5 = Convert.ToInt32(pUVar10);
+        bVar2 = GDCDAPAAKAG.ContainsKey("adjusted_level");
+        if (bVar2)
+        {
+            pUVar10 = GDCDAPAAKAG["adjusted_level"];
+            iVar6 = Convert.ToInt32(pUVar10);
+        }
+        else
+        {
+            iVar6 = 0;
+        }
+        pUVar10 = GDCDAPAAKAG["adjusted_winpoint"];
+        iVar7 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["winpoint_gap"];
+        iVar8 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["winning_streak_bonus"];
+        iVar9 = Convert.ToInt32(pUVar10);
+        bVar2 = GDCDAPAAKAG.ContainsKey("reward_item_list");
+        if (bVar2)
+        {
+            DAGLJNGDEAO = GDCDAPAAKAG["reward_item_list"] as List<object>;
+            pLVar11 = ServerObjectParser.ParseRewardItemObjList(DAGLJNGDEAO);
+        }
+        else
+        {
+            pLVar11 = null;
+        }
+        __return_storage_ptr__.mResult = iVar3;
+        __return_storage_ptr__.mGuildWinPoint = iVar4;
+        __return_storage_ptr__.mBasicWinPoint = iVar5;
+        __return_storage_ptr__.mAdjustedLevel = iVar6;
+        __return_storage_ptr__.mAdjustedWinPoint = iVar7;
+        __return_storage_ptr__.mWinPointGap = iVar8;
+        __return_storage_ptr__.mGuildScore = local_70;
+        __return_storage_ptr__.mMyScore = local_6c;
+        __return_storage_ptr__.mWinningStreakBonus = iVar9;
+        __return_storage_ptr__.mRewardItemList = pLVar11;
+        return __return_storage_ptr__;
+    }
+
+    public static BattleResultSeason ParseBattleResultSeasonObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        byte bVar1;
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        object pUVar10;
+        string pSVar11;
+        List<object> pLVar12;
+        List<RewardItemObj> pLVar13;
+        List<RewardItemObj> pLVar14;
+        List<RewardItemObj> pLVar15;
+        List<RewardItemObj> local_80;
+        GameDefine.BattleResultSeason __return_storage_ptr__ = new();
+
+        pUVar10 = GDCDAPAAKAG["guild_grade"];
+        iVar3 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["offense_attempt"];
+        iVar4 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["offense_success"];
+        iVar5 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["defense_attempt"];
+        iVar6 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["defense_success"];
+        iVar7 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["contribution_rank"];
+        iVar8 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["contribution_score"];
+        iVar9 = Convert.ToInt32(pUVar10);
+        if ((GDCDAPAAKAG) != (null))
+        {
+            pUVar10 = GDCDAPAAKAG["contribution_percent"];
+            pSVar11 = Convert.ToString(pUVar10);
+            bVar2 = GDCDAPAAKAG.ContainsKey("season_reward_item_list");
+            if (bVar2)
+            {
+                pLVar12 = GDCDAPAAKAG["season_reward_item_list"] as List<object>;
+                local_80 = ServerObjectParser.ParseRewardItemObjList(pLVar12);
+            }
+            else
+            {
+                local_80 = null;
+            }
+            bVar2 = GDCDAPAAKAG.ContainsKey("season_bonus_reward_item_list");
+            if (bVar2)
+            {
+                pLVar12 = GDCDAPAAKAG["season_bonus_reward_item_list"] as List<object>;
+                pLVar13 = ServerObjectParser.ParseRewardItemObjList(pLVar12);
+            }
+            else
+            {
+                pLVar13 = null;
+            }
+            bVar2 = GDCDAPAAKAG.ContainsKey("daily_reward_item_list");
+            if (bVar2)
+            {
+                pLVar12 = GDCDAPAAKAG["daily_reward_item_list"] as List<object>;
+                pLVar14 = ServerObjectParser.ParseRewardItemObjList(pLVar12);
+            }
+            else
+            {
+                pLVar14 = null;
+            }
+            bVar2 = GDCDAPAAKAG.ContainsKey("contribution_reward_item_list");
+            if (bVar2)
+            {
+                pLVar12 = GDCDAPAAKAG["contribution_reward_item_list"] as List<object>;
+                pLVar15 = ServerObjectParser.ParseRewardItemObjList(pLVar12);
+            }
+            else
+            {
+                pLVar15 = null;
+            }
+            __return_storage_ptr__.mGuildGrade = iVar3;
+            __return_storage_ptr__.mOffenseAttempt = iVar4;
+            __return_storage_ptr__.mOffenseSuccess = iVar5;
+            __return_storage_ptr__.mDefenseAttempt = iVar6;
+            __return_storage_ptr__.mDefenseSuccess = iVar7;
+            __return_storage_ptr__.mContributionRank = iVar8;
+            __return_storage_ptr__.mContributionScore = iVar9;
+            __return_storage_ptr__.mContributionPercent = pSVar11;
+            __return_storage_ptr__.mSeasonRewardItemList = local_80;
+            __return_storage_ptr__.mSeasonBonusRewardItemList = pLVar13;
+            __return_storage_ptr__.mDailyRewardItemList = pLVar14;
+            __return_storage_ptr__.mContributionRewardItemList = pLVar15;
+            return __return_storage_ptr__;
+        }
+        return __return_storage_ptr__;
+    }
+
+    public static GameDefine.GuildBattleStepReady ParseGuildBattleStepReadyObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int iVar3;
+        object pUVar4;
+        List<object> GJAGLLCDNOL;
+        List<GuardStone> pLVar5 = null;
+        GameDefine.GuildBattleStepReady GVar6;
+
+        pUVar4 = GDCDAPAAKAG["win_by_default"];
+        GVar6.mWinByDefault = Convert.ToInt32(pUVar4);
+        pUVar4 = GDCDAPAAKAG["additional_winpoint"];
+        iVar3 = Convert.ToInt32(pUVar4);
+        bVar2 = GDCDAPAAKAG.ContainsKey("guardstone_obj_list");
+        if (bVar2)
+        {
+            GJAGLLCDNOL = GDCDAPAAKAG["guardstone_obj_list"] as List<object>;
+            if ((GJAGLLCDNOL) != (null))
+            {
+                pLVar5 = ServerObjectParser.ParseGuardStoneList(GJAGLLCDNOL);
+            }
+        }
+        GVar6.mAdditionalWinPoint = iVar3;
+        GVar6.GuardStoneList = pLVar5;
+        return GVar6;
+    }
+
+    public static List<GuardStone> ParseGuardStoneList(List<object> GJAGLLCDNOL)
+    {
+        int iVar2;
+        List<GuardStone> this_01;
+        Dictionary<string, object> this_00;
+        object pUVar3;
+        Dictionary<string, object> JPGAJLBEAJI;
+        int index;
+        GuardUserInfo local_b8 = new();
+        GuardStone local_80 = new();
+
+        this_01 = new();
+        index = 0;
+        while (true)
+        {
+            iVar2 = GJAGLLCDNOL.Count;
+            if ((iVar2) <= (index))
+            {
+                return this_01;
+            }
+            this_00 = GJAGLLCDNOL[index] as Dictionary<string, object>;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            pUVar3 = this_00["id"];
+            iVar2 = Convert.ToInt32(pUVar3);
+            pUVar3 = this_00["guard_user_info_obj"];
+            if ((pUVar3) != (null))
+            {
+                JPGAJLBEAJI = this_00["guard_user_info_obj"] as Dictionary<string, object>;
+                local_b8 = ServerObjectParser.ParseGuardUserInfo(JPGAJLBEAJI);
+            }
+            local_80.mID = iVar2;
+            local_80.mGuardUserInfo = local_b8;
+            this_01.Add(local_80);
+            index = (index) + (1);
+        }
+        return this_01;
+    }
+
+    public static GuardUserInfo ParseGuardUserInfo(Dictionary<string, object> JPGAJLBEAJI)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        object pUVar6;
+        string pSVar7;
+        GuardUserInfo __return_storage_ptr__ = new();
+
+        pUVar6 = JPGAJLBEAJI["user_id"];
+        iVar2 = Convert.ToInt32(pUVar6);
+        pUVar6 = JPGAJLBEAJI["level"];
+        iVar3 = Convert.ToInt32(pUVar6);
+        pUVar6 = JPGAJLBEAJI["nickname"];
+        pSVar7 = Convert.ToString(pUVar6);
+        bVar1 = JPGAJLBEAJI.ContainsKey("char_representative_id");
+        if (bVar1)
+        {
+            pUVar6 = JPGAJLBEAJI["char_representative_id"];
+            iVar4 = Convert.ToInt32(pUVar6);
+        }
+        else
+        {
+            iVar4 = 0;
+        }
+        bVar1 = JPGAJLBEAJI.ContainsKey("char_representative_costume_id");
+        if (bVar1)
+        {
+            pUVar6 = JPGAJLBEAJI["char_representative_costume_id"];
+            iVar5 = Convert.ToInt32(pUVar6);
+        }
+        else
+        {
+            iVar5 = 0;
+        }
+        __return_storage_ptr__.mUserID = iVar2;
+        __return_storage_ptr__.mLevel = iVar3;
+        __return_storage_ptr__.mNickName = pSVar7;
+        __return_storage_ptr__.mChar_representative_id = iVar4;
+        __return_storage_ptr__.mChar_costume_id = iVar5;
+        return __return_storage_ptr__;
+    }
+
+    public static GuildBattleStepBattle ParseGuildBattleStepBattleObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        object pUVar6;
+        Dictionary<string, object> pDVar7;
+        List<object> pLVar8;
+        List<OpponentGuardStone> this_01 = null;
+        List<OpponentGuardStone> this_00 = null;
+        int uVar10;
+        int local_11c;
+        OpponentGuardStone local_118;
+        GameDefine.TopBannerInfo local_e8;
+        GameDefine.GuildBattleStepBattle __return_storage_ptr__ = new();
+
+        bVar2 = GDCDAPAAKAG.ContainsKey("guildbattle_member");
+        if (bVar2)
+        {
+            pUVar6 = GDCDAPAAKAG["guildbattle_member"];
+            local_11c = Convert.ToInt32(pUVar6);
+        }
+        else
+        {
+            local_11c = 0;
+        }
+        pUVar6 = GDCDAPAAKAG["win_by_default"];
+        iVar3 = Convert.ToInt32(pUVar6);
+        pUVar6 = GDCDAPAAKAG["additional_winpoint"];
+        iVar4 = Convert.ToInt32(pUVar6);
+        pDVar7 = GDCDAPAAKAG["top_banner_info_obj"] as Dictionary<string, object>;
+        local_e8 = ServerObjectParser.ParseTopBannerInfoObj(pDVar7);
+        bVar2 = GDCDAPAAKAG.ContainsKey("opponent_guardstone_obj_list");
+        if (bVar2)
+        {
+            pLVar8 = GDCDAPAAKAG["opponent_guardstone_obj_list"] as List<object>;
+            if ((pLVar8) != (null))
+            {
+                this_01 = new();
+                iVar5 = pLVar8.Count;
+                if ((0) < (iVar5))
+                {
+                    uVar10 = 0;
+                    do
+                    {
+                        pDVar7 = pLVar8[uVar10] as Dictionary<string, object>;
+                        local_118 = ServerObjectParser.ParseOpponentGuardStone(pDVar7);
+                        this_01.Add(local_118);
+                        uVar10 = (uVar10) + (1);
+                        iVar5 = pLVar8.Count;
+                    } while ((uVar10) < (iVar5));
+                }
+            }
+        }
+        else
+        {
+            this_01 = null;
+        }
+        bVar2 = GDCDAPAAKAG.ContainsKey("my_guardstone_obj_list");
+        if (bVar2)
+        {
+            pLVar8 = GDCDAPAAKAG["my_guardstone_obj_list"] as List<object>;
+            if ((pLVar8) != (null))
+            {
+                this_00 = new();
+                iVar5 = pLVar8.Count;
+                if ((0) < (iVar5))
+                {
+                    uVar10 = 0;
+                    do
+                    {
+                        pDVar7 = pLVar8[uVar10] as Dictionary<string, object>;
+                        local_118 = ServerObjectParser.ParseOpponentGuardStone(pDVar7);
+                        this_00.Add(local_118);
+                        uVar10 = (uVar10) + (1);
+                        iVar5 = pLVar8.Count;
+                    } while ((uVar10) < (iVar5));
+                }
+            }
+        }
+        __return_storage_ptr__.mAdditionalWinPoint = iVar4;
+        __return_storage_ptr__.mGuildBattleMember = local_11c;
+        __return_storage_ptr__.mWinByDefault = iVar3;
+        __return_storage_ptr__.mTopBannerInfo = local_e8;
+        __return_storage_ptr__.mOpponentGuardStoneList = this_01;
+        __return_storage_ptr__.mMyGuardStoneList = this_00;
+        return __return_storage_ptr__;
+    }
+
+    public static TopBannerInfo ParseTopBannerInfoObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        object pUVar5;
+        long iVar6;
+        string pSVar7;
+        long iVar8;
+        GameDefine.TopBannerInfo __return_storage_ptr__ = new();
+
+        pUVar5 = GDCDAPAAKAG["my_guild_score"];
+        iVar6 = Convert.ToInt64(pUVar5);
+        pUVar5 = GDCDAPAAKAG["opponent_guild_name"];
+        pSVar7 = Convert.ToString(pUVar5);
+        pUVar5 = GDCDAPAAKAG["opponent_guild_score"];
+        iVar8 = Convert.ToInt64(pUVar5);
+        pUVar5 = GDCDAPAAKAG["opponent_guild_mark_3"];
+        iVar1 = Convert.ToInt32(pUVar5);
+        pUVar5 = GDCDAPAAKAG["opponent_guild_mark_4"];
+        iVar2 = Convert.ToInt32(pUVar5);
+        pUVar5 = GDCDAPAAKAG["opponent_guild_mark_1"];
+        iVar3 = Convert.ToInt32(pUVar5);
+        pUVar5 = GDCDAPAAKAG["opponent_guild_mark_2"];
+        iVar4 = Convert.ToInt32(pUVar5);
+        __return_storage_ptr__.mMyGuildScore = iVar6;
+        __return_storage_ptr__.mOpponentGuildName = pSVar7;
+        __return_storage_ptr__.mOpponentGuildScore = iVar8;
+        __return_storage_ptr__.mOppenentGuildMark.mSymbol = iVar1;
+        __return_storage_ptr__.mOppenentGuildMark.mSymbolColor = iVar2;
+        __return_storage_ptr__.mOppenentGuildMark.mFrame = iVar3;
+        __return_storage_ptr__.mOppenentGuildMark.mFrameColor = iVar4;
+        return __return_storage_ptr__;
+    }
+
+    public static OpponentGuardStone ParseOpponentGuardStone(Dictionary<string, object> JNNBOOFEKKM)
+    {
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        object pUVar8;
+        Dictionary<string, object> JPGAJLBEAJI;
+        GuardUserInfo local_98 = new();
+        OpponentGuardStone __return_storage_ptr__ = new();
+
+        pUVar8 = JNNBOOFEKKM["id"];
+        iVar3 = Convert.ToInt32(pUVar8);
+        pUVar8 = JNNBOOFEKKM["state"];
+        iVar4 = Convert.ToInt32(pUVar8);
+        pUVar8 = JNNBOOFEKKM["current_hp"];
+        iVar5 = Convert.ToInt32(pUVar8);
+        if ((JNNBOOFEKKM) != (null))
+        {
+            pUVar8 = JNNBOOFEKKM["max_hp"];
+            iVar6 = Convert.ToInt32(pUVar8);
+            bVar2 = JNNBOOFEKKM.ContainsKey("clear_rank");
+            if (bVar2)
+            {
+                pUVar8 = JNNBOOFEKKM["clear_rank"];
+                iVar7 = Convert.ToInt32(pUVar8);
+            }
+            else
+            {
+                iVar7 = 0;
+            }
+            bVar2 = JNNBOOFEKKM.ContainsKey("guard_user_info_obj");
+            if (bVar2)
+            {
+                pUVar8 = JNNBOOFEKKM["guard_user_info_obj"];
+                if ((pUVar8) != (null))
+                {
+                    JPGAJLBEAJI = JNNBOOFEKKM["guard_user_info_obj"] as Dictionary<string, object>;
+                    local_98 = ServerObjectParser.ParseGuardUserInfo(JPGAJLBEAJI);
+                }
+            }
+            __return_storage_ptr__.mID = iVar3;
+            __return_storage_ptr__.mState = (eGuardStoneState)iVar4;
+            __return_storage_ptr__.mCurrentHP = iVar5;
+            __return_storage_ptr__.mMaxHP = iVar6;
+            __return_storage_ptr__.mClearRank = (BattleRank)iVar7;
+            __return_storage_ptr__.mGuardUserInfo = local_98;
+            return __return_storage_ptr__;
+        }
+        return __return_storage_ptr__;
+    }
+
+    public static List<RewardItemObj> ParseRewardItemObjList(List<object> DAGLJNGDEAO)
+    {
+        int iVar2;
+        List<RewardItemObj> this_00;
+        object pDVar3;
+        Dictionary<string, object> GDCDAPAAKAG;
+        int index;
+        RewardItemObj item;
+
+        this_00 = new();
+        if (((DAGLJNGDEAO) != (null)) && DAGLJNGDEAO.Count > 0)
+        {
+            index = 0;
+            do
+            {
+                pDVar3 = DAGLJNGDEAO[index];
+                if ((pDVar3) != (null))
+                {
+                    GDCDAPAAKAG = DAGLJNGDEAO[index] as Dictionary<string, object>;
+                    item = ServerObjectParser.ParseRewardItemObj(GDCDAPAAKAG, false);
+                    this_00.Add(item);
+                }
+                index = (index) + (1);
+                iVar2 = DAGLJNGDEAO.Count;
+            } while ((index) < (iVar2));
+        }
+        return this_00;
+    }
+
+    public static GameDefine.GuildBattleReserveLineup ParseBattleReserveLineupObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int iVar2;
+        List<object> this_01;
+        List<GuildUserObj> this_00;
+        Dictionary<string, object> LKOBEGMOCCD;
+        int index;
+        GuildUserObj auStack_1c8;
+        GuildUserObj GStack_150;
+        GuildUserObj GStack_d8;
+
+        GStack_150 = new();
+        this_01 = GDCDAPAAKAG["member_obj_list"] as List<object>;
+        this_00 = new();
+        if (((this_01) != (null)) && this_01.Count > 0)
+        {
+            index = 0;
+            do
+            {
+                LKOBEGMOCCD = this_01[index] as Dictionary<string, object>;
+                GStack_150 = ServerObjectParser.ParseGuildUserObj(LKOBEGMOCCD);
+                auStack_1c8 = GStack_150;
+                GStack_d8 = auStack_1c8;
+                this_00.Add(GStack_d8);
+                index = (index) + (1);
+                iVar2 = this_01.Count;
+            } while ((index) < (iVar2));
+        }
+        return new() { mMemberList = this_00 };
+    }
+
+    public static BattleListData ParseBattleListObj(Dictionary<string, object> GDCDAPAAKAG, string OAENDIPDFCM, string NDAMGPMPPPJ)
+    {
+        BattleListData __return_storage_ptr__ = new();
+        bool bVar2;
+        int iVar3;
+        List<object> this_03;
+        List<PvPBattleCharacterInfoStr> this_00;
+        Dictionary<string, object> this_01;
+        Dictionary<string, object> pDVar4;
+        List<object> GDCDAPAAKAG_00;
+        List<object> this_02;
+        List<EquipmentObj> pLVar5 = new();
+        int index;
+        int index_00;
+        Dictionary<int, List<int>> pDStack_640;
+        BattleDeckObj auStack_510 = new();
+        EquipmentObj GStack_438 = new();
+        CharacterObj auStack_3c8;
+        EquipmentCostumeStr auStack_170 = new();
+
+        auStack_3c8 = new();
+        GStack_438 = new();
+        bVar2 = NDAMGPMPPPJ.Equals(String.Empty);
+        if (bVar2)
+        {
+            pDStack_640 = new();
+        }
+        else
+        {
+            pDStack_640 = ServerObjectParser.CharGroupIDDirectionSetting(GDCDAPAAKAG);
+        }
+        bVar2 = GDCDAPAAKAG.ContainsKey(OAENDIPDFCM);
+        if (!(bVar2))
+        {
+            return new();
+        }
+        this_03 = GDCDAPAAKAG[OAENDIPDFCM] as List<object>;
+        this_00 = new();
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_03.Count;
+            if ((iVar3) <= (index))
+            {
+                break;
+            }
+            this_01 = this_03[index] as Dictionary<string, object>;
+            auStack_3c8 = new();
+            bVar2 = this_01.ContainsKey("char");
+            if (bVar2)
+            {
+                pDVar4 = this_01["char"] as Dictionary<string, object>;
+                auStack_3c8 = ServerObjectParser.ParseCharacterObj(pDVar4, pDStack_640);
+            }
+            bVar2 = this_01.ContainsKey("costume_list");
+            if (bVar2)
+            {
+                GDCDAPAAKAG_00 = this_01["costume_list"] as List<object>;
+                auStack_170 = ServerObjectParser.ParseCostumeObj_1(GDCDAPAAKAG_00);
+            }
+            auStack_3c8.mEquipmentCostume = auStack_170;
+            bVar2 = this_01.ContainsKey("equipment");
+            if (bVar2)
+            {
+                this_02 = this_01["equipment"] as List<object>;
+                pLVar5 = new();
+                index_00 = 0;
+                while (true)
+                {
+                    iVar3 = this_02.Count;
+                    if ((iVar3) <= (index_00))
+                    {
+                        break;
+                    }
+                    pDVar4 = this_02[index_00] as Dictionary<string, object>;
+                    GStack_438 = ServerObjectParser.ParseEquipmentObj(pDVar4);
+                    pLVar5.Add(GStack_438);
+                    index_00 = (index_00) + (1);
+                }
+            }
+            bVar2 = this_01.ContainsKey("deck_location");
+            if (bVar2)
+            {
+                pDVar4 = this_01["deck_location"] as Dictionary<string, object>;
+                auStack_510 = ServerObjectParser.ParseBattleDeckObj(pDVar4);
+            }
+            this_00.Add(new() { mCharObj = auStack_3c8, mDeckLocation = auStack_510, mEquipments = pLVar5, mNexusObj = new() });
+            index = (index) + (1);
+        }
+        __return_storage_ptr__ = new();
+        __return_storage_ptr__.mCharacterInfos = this_00; // TODO: anything else need to be written here?
+        return __return_storage_ptr__;
+    }
+
+    public static GameDefine.GuildBattleStart ParseGuildBattleStartObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        object value;
+        string pSVar2;
+
+        value = GDCDAPAAKAG["dungeon_unique_key"];
+        pSVar2 = Convert.ToString(value);
+
+        return new() { mDungeonUniqueKey = pSVar2, mStageID = 0 };
+    }
+
+    public static GuildBattleEnd ParseGuildBattleEndObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int FDJGGHMGLID;
+        int IOBILIFMAEN;
+        List<object> pLVar5;
+        List<RewardItemObj> pLVar6;
+        List<RewardItemObj> pLVar7;
+        object pUVar8;
+        long iVar9;
+        long iVar10;
+        long iVar11;
+        long iVar12;
+        GuildWarManager this_00;
+        GameDefine.GuildBattleEnd __return_storage_ptr__ = new();
+
+        ServerObjectParser.UpdateChars(GDCDAPAAKAG);
+        pLVar5 = GDCDAPAAKAG["reward_item_list"] as List<object>;
+        pLVar6 = ServerObjectParser.ParseRewardItemObjList(pLVar5);
+        pLVar5 = GDCDAPAAKAG["additional_reward_item_list"] as List<object>;
+        pLVar7 = ServerObjectParser.ParseRewardItemObjList(pLVar5);
+        pUVar8 = GDCDAPAAKAG["dungeon_clear_rank"];
+        iVar2 = Convert.ToInt32(pUVar8);
+        pUVar8 = GDCDAPAAKAG["guardstone_hp_info1"];
+        iVar3 = Convert.ToInt32(pUVar8);
+        pUVar8 = GDCDAPAAKAG["guardstone_hp_info2"];
+        iVar4 = Convert.ToInt32(pUVar8);
+        if ((GDCDAPAAKAG) != (null))
+        {
+            pUVar8 = GDCDAPAAKAG["guardian_attack_score"];
+            iVar9 = Convert.ToInt64(pUVar8);
+            pUVar8 = GDCDAPAAKAG["guardian_today_attack_score"];
+            iVar10 = Convert.ToInt64(pUVar8);
+            pUVar8 = GDCDAPAAKAG["guardian_total_attack_score"];
+            iVar11 = Convert.ToInt64(pUVar8);
+            pUVar8 = GDCDAPAAKAG["guardian_guild_total_attack_score"];
+            iVar12 = Convert.ToInt64(pUVar8);
+            if ((GDCDAPAAKAG) != (null))
+            {
+                pUVar8 = GDCDAPAAKAG["blue_sword"];
+                FDJGGHMGLID = Convert.ToInt32(pUVar8);
+                pUVar8 = GDCDAPAAKAG["red_sword"];
+                IOBILIFMAEN = Convert.ToInt32(pUVar8);
+                this_00 = GuildWarManager.Instance;
+                if ((this_00) != (null))
+                {
+                    this_00.UpdateSword(FDJGGHMGLID, IOBILIFMAEN);
+                    __return_storage_ptr__.mGuardStoneHPInfo2 = iVar4;
+                    __return_storage_ptr__.mGuardianAttackScore = iVar9;
+                    __return_storage_ptr__.mGuardianTodayAttackScore = iVar10;
+                    __return_storage_ptr__.mGuardianTotalAttackScore = iVar11;
+                    __return_storage_ptr__.mGuardianGuildTotalAttackScore = iVar12;
+                    __return_storage_ptr__.mRewardItemList = pLVar6;
+                    __return_storage_ptr__.mBlueSword = FDJGGHMGLID;
+                    __return_storage_ptr__.mRedSword = IOBILIFMAEN;
+                    __return_storage_ptr__.mAdditionalRewardList = pLVar7;
+                    __return_storage_ptr__.mDungeonClearRank = iVar2;
+                    __return_storage_ptr__.mGuardStoneHPInfo1 = iVar3;
+                    return __return_storage_ptr__;
+                }
+            }
+        }
+        return __return_storage_ptr__;
+    }
+
+    public static GuildMatchResultObj ParseGuildMatchResultObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        GuildMatchResultObj __return_storage_ptr__ = new();
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        object pUVar10;
+        long iVar11;
+        string pSVar12;
+        List<object> pLVar13;
+        List<int> this_05;
+        List<int> this_00;
+        List<int> this_01;
+        long iVar14;
+        List<int> this_02;
+        List<int> this_03;
+        List<int> this_04;
+        object pDVar15;
+        string pSVar16;
+        long iVar17;
+        int iVar18;
+
+        pUVar10 = GDCDAPAAKAG["season_id"];
+        iVar2 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["day"];
+        iVar3 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["offense_guild_uid"];
+        iVar4 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["offense_user_id"];
+        iVar11 = Convert.ToInt64(pUVar10);
+        pUVar10 = GDCDAPAAKAG["offense_nickname"];
+        pSVar12 = Convert.ToString(pUVar10);
+        pUVar10 = GDCDAPAAKAG["offense_gain_guild_coin"];
+        iVar5 = Convert.ToInt32(pUVar10);
+        pLVar13 = GDCDAPAAKAG["offense_char_list"] as List<object>;
+        this_05 = new();
+        iVar18 = 0;
+        while (true)
+        {
+            iVar6 = pLVar13.Count;
+            if ((iVar6) <= (iVar18))
+            {
+                break;
+            }
+            pDVar15 = pLVar13[iVar18];
+            if ((pDVar15) != (null))
+            {
+                pDVar15 = pLVar13[iVar18];
+                iVar6 = Convert.ToInt32(pDVar15);
+                this_05.Add(iVar6);
+            }
+            iVar18 = (iVar18) + (1);
+        }
+        pLVar13 = GDCDAPAAKAG["offense_char_level_list"] as List<object>;
+        this_00 = new();
+        iVar18 = 0;
+        while (true)
+        {
+            iVar6 = pLVar13.Count;
+            if ((iVar6) <= (iVar18))
+            {
+                break;
+            }
+            pDVar15 = pLVar13[iVar18];
+            if ((pDVar15) != (null))
+            {
+                pDVar15 = pLVar13[iVar18];
+                iVar6 = Convert.ToInt32(pDVar15);
+                this_00.Add(iVar6);
+            }
+            iVar18 = (iVar18) + (1);
+        }
+        pLVar13 = GDCDAPAAKAG["offense_costume_list"] as List<object>;
+        this_01 = new();
+        iVar18 = 0;
+        do
+        {
+            iVar6 = this_05.Count;
+            if ((iVar6) <= (iVar18))
+            {
+                pUVar10 = GDCDAPAAKAG["defense_guild_uid"];
+                iVar6 = Convert.ToInt32(pUVar10);
+                pUVar10 = GDCDAPAAKAG["defense_gain_guild_coin"];
+                iVar7 = Convert.ToInt32(pUVar10);
+                pUVar10 = GDCDAPAAKAG["defense_user_id"];
+                iVar14 = Convert.ToInt64(pUVar10);
+                this_02 = new();
+                pLVar13 = GDCDAPAAKAG["defense_char_list"] as List<object>;
+                iVar18 = 0;
+                while (true)
+                {
+                    iVar8 = pLVar13.Count;
+                    if ((iVar8) <= (iVar18))
+                    {
+                        break;
+                    }
+                    pDVar15 = pLVar13[iVar18];
+                    iVar8 = Convert.ToInt32(pDVar15);
+                    this_02.Add(iVar8);
+                    iVar18 = (iVar18) + (1);
+                }
+                pLVar13 = GDCDAPAAKAG["defense_char_level_list"] as List<object>;
+                this_03 = new();
+                iVar18 = 0;
+                while (true)
+                {
+                    iVar8 = pLVar13.Count;
+                    if ((iVar8) <= (iVar18))
+                    {
+                        break;
+                    }
+                    pDVar15 = pLVar13[iVar18];
+                    iVar8 = Convert.ToInt32(pDVar15);
+                    this_03.Add(iVar8);
+                    iVar18 = (iVar18) + (1);
+                }
+                pLVar13 = GDCDAPAAKAG["defense_costume_list"] as List<object>;
+                this_04 = new();
+                iVar18 = 0;
+                while (true)
+                {
+                    iVar8 = this_02.Count;
+                    if ((iVar8) <= (iVar18))
+                    {
+                        break;
+                    }
+                    iVar8 = pLVar13.Count;
+                    if ((iVar18) < (iVar8))
+                    {
+                        pDVar15 = pLVar13[iVar18];
+                        iVar8 = Convert.ToInt32(pDVar15);
+                        this_04.Add(iVar8);
+                    }
+                    else
+                    {
+                        this_04.Add(0);
+                    }
+                    iVar18 = (iVar18) + (1);
+                }
+                pUVar10 = GDCDAPAAKAG["defense_nickname"];
+                pSVar16 = Convert.ToString(pUVar10);
+                pUVar10 = GDCDAPAAKAG["clear_rank"];
+                iVar8 = Convert.ToInt32(pUVar10);
+                pUVar10 = GDCDAPAAKAG["winner_user_id"];
+                iVar17 = Convert.ToInt64(pUVar10);
+                if ((GDCDAPAAKAG) != (null))
+                {
+                    pUVar10 = GDCDAPAAKAG["insert_time"];
+                    iVar9 = Convert.ToInt32(pUVar10);
+                    __return_storage_ptr__.mOffense_char_list = this_05;
+                    __return_storage_ptr__.mSeason_id = iVar2;
+                    __return_storage_ptr__.mDefense_char_level_list = this_03;
+                    __return_storage_ptr__.mDefense_char_costume_list = this_04;
+                    __return_storage_ptr__.mDefense_nickname = pSVar16;
+                    __return_storage_ptr__.mClear_rank = (BattleRank)iVar8;
+                    __return_storage_ptr__.mDay = iVar3;
+                    __return_storage_ptr__.mWinner_user_id = iVar17;
+                    __return_storage_ptr__.mInsert_time = iVar9;
+                    __return_storage_ptr__.mOffense_guild_uid = iVar4;
+                    __return_storage_ptr__.mOffense_user_id = iVar11;
+                    __return_storage_ptr__.mOffense_nickname = pSVar12;
+                    __return_storage_ptr__.mOffense_gain_guild_coin = iVar5;
+                    __return_storage_ptr__.mOffense_char_level_list = this_00;
+                    __return_storage_ptr__.mOffense_char_costume_list = this_01;
+                    __return_storage_ptr__.mDefense_guild_uid = iVar6;
+                    __return_storage_ptr__.mDefense_gain_guild_coin = iVar7;
+                    __return_storage_ptr__.mDefense_user_id = iVar14;
+                    __return_storage_ptr__.mDefense_char_list = this_02;
+                    return __return_storage_ptr__;
+                }
+            }
+            iVar6 = pLVar13.Count;
+            if ((iVar18) < (iVar6))
+            {
+                pDVar15 = pLVar13[iVar18];
+                if ((pDVar15) == (null))
+                {
+                    this_01.Add(0);
+                    iVar18 = (iVar18) + (1);
+                    continue;
+                }
+                pDVar15 = pLVar13[iVar18];
+                iVar6 = Convert.ToInt32(pDVar15);
+                this_01.Add(iVar6);
+            }
+            else
+            {
+                this_01.Add(0);
+            }
+            iVar18 = (iVar18) + (1);
+        } while (true);
+    }
+
+    public static GuildBattleGuardianMatchResultObj ParseGuildBattleGuardianMatchResultObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        GuildBattleGuardianMatchResultObj __return_storage_ptr__ = new();
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        object pUVar10;
+        string pSVar11;
+        List<int> this_02;
+        List<object> pLVar12;
+        List<int> this_00;
+        List<int> this_01;
+        object pDVar13;
+        int iVar14;
+
+        pUVar10 = GDCDAPAAKAG["season_id"];
+        iVar2 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["day"];
+        iVar3 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["guild_uid"];
+        iVar4 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["defense_guild_uid"];
+        iVar5 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["user_id"];
+        iVar6 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["nickname"];
+        pSVar11 = Convert.ToString(pUVar10);
+        this_02 = new();
+        pLVar12 = GDCDAPAAKAG["char_list"] as List<object>;
+        iVar14 = 0;
+        while (true)
+        {
+            iVar7 = pLVar12.Count;
+            if ((iVar7) <= (iVar14))
+            {
+                break;
+            }
+            pDVar13 = pLVar12[iVar14];
+            iVar7 = Convert.ToInt32(pDVar13);
+            this_02.Add(iVar7);
+            iVar14 = (iVar14) + (1);
+        }
+        this_00 = new();
+        pLVar12 = GDCDAPAAKAG["char_level_list"] as List<object>;
+        iVar14 = 0;
+        while (true)
+        {
+            iVar7 = pLVar12.Count;
+            if ((iVar7) <= (iVar14))
+            {
+                break;
+            }
+            pDVar13 = pLVar12[iVar14];
+            iVar7 = Convert.ToInt32(pDVar13);
+            this_00.Add(iVar7);
+            iVar14 = (iVar14) + (1);
+        }
+        this_01 = new();
+        pLVar12 = GDCDAPAAKAG["costume_list"] as List<object>;
+        iVar14 = 0;
+        do
+        {
+            iVar7 = this_02.Count;
+            if ((iVar7) <= (iVar14))
+            {
+                pUVar10 = GDCDAPAAKAG["stage_id"];
+                iVar7 = Convert.ToInt32(pUVar10);
+                if ((GDCDAPAAKAG) != (null))
+                {
+                    pUVar10 = GDCDAPAAKAG["attack_score"];
+                    iVar8 = Convert.ToInt32(pUVar10);
+                    if ((GDCDAPAAKAG) != (null))
+                    {
+                        pUVar10 = GDCDAPAAKAG["insert_time"];
+                        iVar9 = Convert.ToInt32(pUVar10);
+                        __return_storage_ptr__.mChar_level_list = this_00;
+                        __return_storage_ptr__.mChar_costume_list = this_01;
+                        __return_storage_ptr__.mSeason_id = iVar2;
+                        __return_storage_ptr__.mStage_id = iVar7;
+                        __return_storage_ptr__.mAttack_score = iVar8;
+                        __return_storage_ptr__.mDay = iVar3;
+                        __return_storage_ptr__.mInsert_time = iVar9;
+                        __return_storage_ptr__.mGuild_uid = iVar4;
+                        __return_storage_ptr__.mDefense_guild_uid = iVar5;
+                        __return_storage_ptr__.mUser_id = iVar6;
+                        __return_storage_ptr__.mNickname = pSVar11;
+                        __return_storage_ptr__.mChar_list = this_02;
+                        return __return_storage_ptr__;
+                    }
+                }
+            }
+            iVar7 = pLVar12.Count;
+            if ((iVar14) < (iVar7))
+            {
+                pDVar13 = pLVar12[iVar14];
+                iVar7 = Convert.ToInt32(pDVar13);
+            }
+            else
+            {
+                iVar7 = 0;
+            }
+            this_01.Add(iVar7);
+            iVar14 = (iVar14) + (1);
+        } while (true);
+    }
+
+    public static GuildBattleRankingObj ParseGuildBattleRankingObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        object pUVar9;
+        string pSVar10;
+        GuildBattleRankingObj __return_storage_ptr__ = new();
+
+        pUVar9 = GDCDAPAAKAG["rank"];
+        iVar1 = Convert.ToInt32(pUVar9);
+        pUVar9 = GDCDAPAAKAG["grade"];
+        iVar2 = Convert.ToInt32(pUVar9);
+        pUVar9 = GDCDAPAAKAG["name"];
+        pSVar10 = Convert.ToString(pUVar9);
+        pUVar9 = GDCDAPAAKAG["point"];
+        iVar3 = Convert.ToInt32(pUVar9);
+        pUVar9 = GDCDAPAAKAG["delta_grade"];
+        iVar4 = Convert.ToInt32(pUVar9);
+        pUVar9 = GDCDAPAAKAG["mark_1"];
+        iVar5 = Convert.ToInt32(pUVar9);
+        pUVar9 = GDCDAPAAKAG["mark_2"];
+        iVar6 = Convert.ToInt32(pUVar9);
+        pUVar9 = GDCDAPAAKAG["mark_3"];
+        iVar7 = Convert.ToInt32(pUVar9);
+        pUVar9 = GDCDAPAAKAG["mark_4"];
+        iVar8 = Convert.ToInt32(pUVar9);
+        __return_storage_ptr__.mRank = iVar1;
+        __return_storage_ptr__.mGrade = iVar2;
+        __return_storage_ptr__.mName = pSVar10;
+        __return_storage_ptr__.mPoint = iVar3;
+        __return_storage_ptr__.mDelta_grade = iVar4;
+        __return_storage_ptr__.mGuildEmblemObj.mSymbol = iVar7;
+        __return_storage_ptr__.mGuildEmblemObj.mSymbolColor = iVar8;
+        __return_storage_ptr__.mGuildEmblemObj.mFrame = iVar5;
+        __return_storage_ptr__.mGuildEmblemObj.mFrameColor = iVar6;
+        return __return_storage_ptr__;
+    }
+
+    public static GuildBattleLogObj ParseGuildBattleLogObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        object pUVar8;
+        string pSVar9;
+        GuildBattleLogObj __return_storage_ptr__ = new();
+
+        pUVar8 = GDCDAPAAKAG["result"];
+        iVar2 = Convert.ToInt32(pUVar8);
+        pUVar8 = GDCDAPAAKAG["opponent_guild_name"];
+        pSVar9 = Convert.ToString(pUVar8);
+        pUVar8 = GDCDAPAAKAG["win_by_default"];
+        bVar1 = Convert.ToBoolean(pUVar8);
+        pUVar8 = GDCDAPAAKAG["opponent_guild_mark_1"];
+        iVar3 = Convert.ToInt32(pUVar8);
+        pUVar8 = GDCDAPAAKAG["opponent_guild_mark_2"];
+        iVar4 = Convert.ToInt32(pUVar8);
+        pUVar8 = GDCDAPAAKAG["opponent_guild_mark_3"];
+        iVar5 = Convert.ToInt32(pUVar8);
+        pUVar8 = GDCDAPAAKAG["opponent_guild_mark_4"];
+        iVar6 = Convert.ToInt32(pUVar8);
+        pUVar8 = GDCDAPAAKAG["delta_point"];
+        iVar7 = Convert.ToInt32(pUVar8);
+        __return_storage_ptr__.mResult = iVar2;
+        __return_storage_ptr__.mOpponent_guild_name = pSVar9;
+        __return_storage_ptr__.mGuildEmblemObj.mSymbol = iVar5;
+        __return_storage_ptr__.mGuildEmblemObj.mSymbolColor = iVar6;
+        __return_storage_ptr__.mGuildEmblemObj.mFrame = iVar3;
+        __return_storage_ptr__.mGuildEmblemObj.mFrameColor = iVar4;
+        __return_storage_ptr__.mDelta_point = iVar7;
+        __return_storage_ptr__.mWin_by_default = bVar1;
+        return __return_storage_ptr__;
+    }
+
+    public static GuildBattleMyLogObj ParseGuildBattleMyLogObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        object pUVar10;
+        string pSVar11;
+        GuildBattleMyLogObj __return_storage_ptr__ = new();
+
+        pUVar10 = GDCDAPAAKAG["season"];
+        iVar1 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["daily_reward"];
+        iVar2 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["contribution_reward"];
+        iVar3 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["attack_success_count"];
+        iVar4 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["attack_fail_count"];
+        iVar5 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["defend_success_count"];
+        iVar6 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["defend_fail_count"];
+        iVar7 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["contribution_score"];
+        iVar8 = Convert.ToInt32(pUVar10);
+        pUVar10 = GDCDAPAAKAG["contribution_percentage"];
+        pSVar11 = Convert.ToString(pUVar10);
+        pUVar10 = GDCDAPAAKAG["rank"];
+        iVar9 = Convert.ToInt32(pUVar10);
+        __return_storage_ptr__.mContribution_percentage = pSVar11;
+        __return_storage_ptr__.mContribution_reward = iVar3;
+        __return_storage_ptr__.mAttack_success_count = iVar4;
+        __return_storage_ptr__.mSeason = iVar1;
+        __return_storage_ptr__.mAttack_fail_count = iVar5;
+        __return_storage_ptr__.mDefend_success_count = iVar6;
+        __return_storage_ptr__.mDefend_fail_count = iVar7;
+        __return_storage_ptr__.mRank = iVar9;
+        __return_storage_ptr__.mDaily_reward = iVar2;
+        __return_storage_ptr__.mContribution_score = iVar8;
+        return __return_storage_ptr__;
+    }
+
+    public static GameDefine.GuildBattleGuardstoneState ParseGuildBattleGuardstoneState(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int iVar1;
+        object pUVar2;
+        GameDefine.GuildBattleGuardstoneState GVar3;
+
+        pUVar2 = GDCDAPAAKAG["opponent_user_id"];
+        GVar3.mOpponentUserID = Convert.ToInt64(pUVar2);
+        pUVar2 = GDCDAPAAKAG["state"];
+        iVar1 = Convert.ToInt32(pUVar2);
+        GVar3.mState = iVar1;
+        return GVar3;
+    }
+
+    public static GuildBattleMatchUserResultObj ParseGuildBattleMatchUserResultObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        object pUVar5;
+        string pSVar6;
+        GuildBattleMatchUserResultObj __return_storage_ptr__ = new();
+
+        pUVar5 = GDCDAPAAKAG["user_id"];
+        iVar1 = Convert.ToInt32(pUVar5);
+        pUVar5 = GDCDAPAAKAG["level"];
+        iVar2 = Convert.ToInt32(pUVar5);
+        pUVar5 = GDCDAPAAKAG["nickname"];
+        pSVar6 = Convert.ToString(pUVar5);
+        pUVar5 = GDCDAPAAKAG["representative_id"];
+        iVar3 = Convert.ToInt32(pUVar5);
+        pUVar5 = GDCDAPAAKAG["clear_rank"];
+        iVar4 = Convert.ToInt32(pUVar5);
+        __return_storage_ptr__.mUser_id = iVar1;
+        __return_storage_ptr__.mLevel = iVar2;
+        __return_storage_ptr__.mNickname = pSVar6;
+        __return_storage_ptr__.mRepresentative_id = iVar3;
+        __return_storage_ptr__.mClear_rank = (BattleRank)iVar4;
+        return __return_storage_ptr__;
+    }
+
+    public static GameDefine.DayDungeonMissionObj ParseDayDungeonMissionObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int iVar1;
+        int iVar2;
+        object pUVar3;
+        GameDefine.DayDungeonMissionObj GVar4;
+
+        pUVar3 = GDCDAPAAKAG["count"];
+        GVar4.mCount = Convert.ToInt32(pUVar3);
+        pUVar3 = GDCDAPAAKAG["reward_id"];
+        iVar1 = Convert.ToInt32(pUVar3);
+        pUVar3 = GDCDAPAAKAG["update_time"];
+        iVar2 = Convert.ToInt32(pUVar3);
+        GVar4.mReward_id = iVar1;
+        GVar4.mUpdate_time = iVar2;
+        return GVar4;
+    }
+
+    public static List<ExpeditionObj> ParseExpeditionList(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int iVar2;
+        List<ExpeditionObj> this_01;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD;
+        int index;
+        ExpeditionObj auStack_c8;
+
+        auStack_c8 = new();
+        this_01 = new();
+        this_00 = GDCDAPAAKAG["expedition_list"] as List<object>;
+        if ((this_00) != (null))
+        {
+            index = 0;
+            while (true)
+            {
+                iVar2 = this_00.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                LKOBEGMOCCD = this_00[index] as Dictionary<string, object>;
+                auStack_c8 = ServerObjectParser.ParseExpeditionObj(LKOBEGMOCCD);
+                this_01.Add(auStack_c8);
+                index = (index) + (1);
+            }
+        }
+        return this_01;
+    }
+
+    public static ExpeditionObj ParseExpeditionObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        ExpeditionObj __return_storage_ptr__ = new();
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        object pUVar7;
+        long iVar8;
+        List<int> this_01;
+        List<object> this_00;
+        object value;
+        long iVar9;
+        long iVar10;
+        int index;
+
+        pUVar7 = LKOBEGMOCCD["user_id"];
+        iVar8 = Convert.ToInt64(pUVar7);
+        pUVar7 = LKOBEGMOCCD["slot_num"];
+        iVar2 = Convert.ToInt32(pUVar7);
+        pUVar7 = LKOBEGMOCCD["stage_id"];
+        iVar3 = Convert.ToInt32(pUVar7);
+        this_01 = new();
+        this_00 = LKOBEGMOCCD["char_uid_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar4 = this_00.Count;
+            if ((iVar4) <= (index))
+            {
+                break;
+            }
+            value = this_00[index];
+            iVar4 = Convert.ToInt32(value);
+            this_01.Add(iVar4);
+            index = (index) + (1);
+        }
+        pUVar7 = LKOBEGMOCCD["battle_count"];
+        iVar4 = Convert.ToInt32(pUVar7);
+        pUVar7 = LKOBEGMOCCD["victory_probability"];
+        iVar5 = Convert.ToInt32(pUVar7);
+        pUVar7 = LKOBEGMOCCD["state"];
+        iVar6 = Convert.ToInt32(pUVar7);
+        if ((LKOBEGMOCCD) != (null))
+        {
+            pUVar7 = LKOBEGMOCCD["start_time"];
+            iVar9 = Convert.ToInt64(pUVar7);
+            if ((LKOBEGMOCCD) != (null))
+            {
+                pUVar7 = LKOBEGMOCCD["finish_time"];
+                iVar10 = Convert.ToInt64(pUVar7);
+                __return_storage_ptr__.mCharUIDList = this_01;
+                __return_storage_ptr__.mBattleCount = iVar4;
+                __return_storage_ptr__.mVictoryProbability = iVar5;
+                __return_storage_ptr__.mState = (eEXPEDITION_STATE)iVar6;
+                __return_storage_ptr__.mUserID = iVar8;
+                __return_storage_ptr__.mStartTime = iVar9;
+                __return_storage_ptr__.mFinishTime = iVar10;
+                __return_storage_ptr__.mSlotNum = iVar2;
+                __return_storage_ptr__.mStageID = iVar3;
+                return __return_storage_ptr__;
+            }
+        }
+        return __return_storage_ptr__;
+    }
+
+    public static Dictionary<int, List<int>> CharGroupIDDirectionSetting(Dictionary<string, object> DKKDMENOGNE)
+    {
+        bool bVar2;
+        int iVar3;
+        Dictionary<int, List<int>> this_03;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD;
+        List<int> this_01;
+        List<int> this_02;
+        int index;
+        int index_00;
+        GameDefine.CharCollectionRangeObj GVar4;
+
+        this_03 = new();
+        bVar2 = DKKDMENOGNE.ContainsKey("char_collection_range_list");
+        if (!(bVar2))
+        {
+            return this_03;
+        }
+        this_00 = DKKDMENOGNE["char_collection_range_list"] as List<object>;
+        index = 0;
+        do
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                return this_03;
+            }
+            LKOBEGMOCCD = this_00[index] as Dictionary<string, object>;
+            GVar4 = ServerObjectParser.ParseCharCollectionRangeObj(LKOBEGMOCCD);
+            this_02 = GVar4.mCollectionRangeList;
+            this_01 = new();
+            index_00 = 0;
+            while (true)
+            {
+                iVar3 = this_02.Count;
+                if ((iVar3) <= (index_00))
+                {
+                    break;
+                }
+                iVar3 = this_02[index_00];
+                this_01.Add(iVar3);
+                index_00 = (index_00) + (1);
+            }
+            iVar3 = GVar4.mCharGroupID;
+            bVar2 = this_03.ContainsKey(iVar3);
+            if (bVar2)
+            {
+                this_03[iVar3] = this_01;
+            }
+            else
+            {
+                this_03.Add(iVar3, this_01);
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public static void UpdateChars(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_01;
+        Dictionary<string, object> DGHADNOFDPD;
+        UserInfo this_00;
+        int index;
+        CharacterObj GStack_120;
+
+        bVar2 = GDCDAPAAKAG.ContainsKey("stage_char_list");
+        if (!(bVar2))
+        {
+            return;
+        }
+        this_01 = GDCDAPAAKAG["stage_char_list"] as List<object>;
+        index = 0;
+        do
+        {
+            iVar3 = this_01.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            DGHADNOFDPD = this_01[index] as Dictionary<string, object>;
+            this_00 = UserInfo.Instance;
+            GStack_120 = this_00.UpdateCharacter(DGHADNOFDPD);
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public static DungeonGoodsBuyLogObj DungeonGoodsBuyLogObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar2;
+        object pUVar4;
+        object pUVar5;
+        int iVar3;
+        object value;
+        long iVar4;
+        DungeonGoodsBuyLogObj GVar5;
+
+        pUVar4 = LKOBEGMOCCD["type"];
+        iVar2 = Convert.ToInt32(pUVar4);
+        pUVar5 = LKOBEGMOCCD["try_count"];
+        iVar3 = Convert.ToInt32(pUVar5);
+        value = LKOBEGMOCCD["update_time"];
+        iVar4 = Convert.ToInt64(value);
+        GVar5.mUpdateTime = iVar4;
+        GVar5.mGoodsType = (EGAME_GOODS_TYPE)iVar2;
+        GVar5.mTryCount = iVar3;
+        return GVar5;
+    }
 
 }

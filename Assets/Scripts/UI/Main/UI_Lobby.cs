@@ -2402,4 +2402,11 @@ public class UI_Lobby : BaseMainUI
     {
         throw new NotImplementedException();
     }
+
+    public override void OnRefreshMidNight()
+    {
+        LocalPlayerData.Clear(LocalPlayerData.Type.LIMITEDGOODS_DAILY_OPEN_ID);
+        return;
+    }
+
 }

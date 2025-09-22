@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using Tutorial;
 using UnityEngine;
+using static GameDefine;
 
 public class BattleRule : MonoSingletonT<BattleRule>
 {
@@ -556,6 +557,152 @@ public class BattleRule : MonoSingletonT<BattleRule>
             return;
         }
         this.MHGKEHIOKCN = EBATTLE_RULE_STATE.GameEnd;
+        return;
+    }
+
+    public void GotoState(EBATTLE_RULE_STATE BJEPGOLHPMH)
+    {
+        if (BJEPGOLHPMH != EBATTLE_RULE_STATE.Remain_MoveToPos && 0.0f < LKMMLKABHEH)
+        {
+            MHGKEHIOKCN = BJEPGOLHPMH;
+            return;
+        }
+        SetState(BJEPGOLHPMH);
+    }
+
+    public int GetCurrentRoundLimitTurnCount()
+    {
+        int iVar1;
+        iVar1 = this.ECHLHPKPELI.GetCurrentRoundLimitTurnCount();
+        return iVar1;
+    }
+
+    public int GetCurrentTurnPartyUID()
+    {
+        int iVar1;
+        iVar1 = this.ECHLHPKPELI.GetCurrentTurnPartyUID();
+        return iVar1;
+    }
+
+    public int GetUserCurrentSpendTurnCount()
+    {
+        int iVar1;
+        iVar1 = this.ECHLHPKPELI.GetUserCurrentSpendTurnCount();
+        return iVar1;
+    }
+
+    public void NotifyBattleGiveUp()
+    {
+        bool bVar2;
+        GameDefine.ESTAGE_TYPE GVar3;
+        RealTimePvPManager.EREALTIMEPVP_STATE RVar4;
+        GameInfo this_00;
+        RealTimePvPManager pRVar5;
+        RealTimePvPManager this_01;
+        TcpRealTimePVPData_ProtoNotifyBattleGiveUp this_02;
+        RealTimePvPManager.ETCP_SERVER_TYPE EODEHPPLFGM;
+        EBATTLE_RESULT_TYPE iVar6;
+        RealTimeBattleRankObj GStack_78;
+
+        if ((this.PEJNOEKIKNE) == (0))
+        {
+            this_00 = GameInfo.Instance;
+            GVar3 = this_00.GetStageType();
+            if (GVar3 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+            {
+                pRVar5 = RealTimePvPManager.Instance;
+                RVar4 = pRVar5.GetRealTimePvpState();
+                if ((RVar4) == (RealTimePvPManager.EREALTIMEPVP_STATE.BATTLE))
+                {
+                    bVar2 = EditorGameOption.ProtoBufRealTimePvp;
+                    if (bVar2)
+                    {
+                        this_01 = RealTimePvPManager.Instance;
+                        pRVar5 = RealTimePvPManager.Instance;
+                        GStack_78 = pRVar5.MyOrWatchUserInfo;
+                        this_02 = new(GStack_78.mUserId);
+                        EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.MATCHING;
+                    }
+                    else
+                    {
+                        this_01 = RealTimePvPManager.Instance;
+                        pRVar5 = RealTimePvPManager.Instance;
+                        GStack_78 = pRVar5.MyOrWatchUserInfo;
+                        this_02 = new(GStack_78.mUserId);
+                        EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.BATTLE;
+                    }
+                    this_01.Send(EODEHPPLFGM, this_02);
+                    pRVar5 = RealTimePvPManager.Instance;
+                    if ((pRVar5) != (null))
+                    {
+                        pRVar5.ShowArenaBlock();
+                        return;
+                    }
+                }
+                iVar6 = EBATTLE_RESULT_TYPE.DRAW;
+            }
+            else
+            {
+                iVar6 = EBATTLE_RESULT_TYPE.FAIL;
+            }
+            this.PEJNOEKIKNE = iVar6;
+        }
+        return;
+    }
+
+    public void NotifyTurnEnd(int AGPPIFAPBJM)
+    {
+        bool bVar2;
+        GameDefine.ESTAGE_TYPE GVar3;
+        RealTimePvPManager.EREALTIMEPVP_STATE RVar4;
+        BattlePartyManager pBVar5;
+        Stage pSVar6;
+        GameInfo this_00;
+        RealTimePvPManager pRVar7;
+        TCPRealTimePVPData this_01;
+        RealTimePvPManager.ETCP_SERVER_TYPE EODEHPPLFGM;
+
+        pBVar5 = BattlePartyManager.Instance;
+        pBVar5.HideAllSelectMark();
+        pBVar5 = BattlePartyManager.Instance;
+        pBVar5.HideAllShareDamageLine();
+        pBVar5 = BattlePartyManager.Instance;
+        pBVar5.HideAllAttackGuide(0);
+        pBVar5 = BattlePartyManager.Instance;
+        pBVar5.ResetTargetMark();
+        pSVar6 = Stage.Instance;
+        pSVar6.HideAttackRange(false);
+        pSVar6 = Stage.Instance;
+        pSVar6.HideAttackRange(true);
+        this_00 = GameInfo.Instance;
+        GVar3 = this_00.GetStageType();
+        if (GVar3 != ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            this.Inner_NotifyTurnEnd(AGPPIFAPBJM);
+            return;
+        }
+        pRVar7 = RealTimePvPManager.Instance;
+        RVar4 = pRVar7.GetRealTimePvpState();
+        if ((RVar4) != (RealTimePvPManager.EREALTIMEPVP_STATE.BATTLE))
+        {
+            return;
+        }
+        bVar2 = EditorGameOption.ProtoBufRealTimePvp;
+        if (bVar2)
+        {
+            pRVar7 = RealTimePvPManager.Instance;
+            this_01 = new TCPRealTimePVPData_ProtoNotifyTurnEnd(AGPPIFAPBJM);
+            EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.MATCHING;
+        }
+        else
+        {
+            pRVar7 = RealTimePvPManager.Instance;
+            this_01 = new TCPRealTimePVPData_NotifyTurnEnd(AGPPIFAPBJM);
+            EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.BATTLE;
+        }
+        pRVar7.Send(EODEHPPLFGM, this_01);
+        pRVar7 = RealTimePvPManager.Instance;
+        pRVar7.ShowArenaBlock();
         return;
     }
 }

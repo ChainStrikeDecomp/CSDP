@@ -91,6 +91,16 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         LEADER = 2
     }
 
+    public RealTimeBattleRankObj MatchingUserInfo
+    {
+        get => this.GPKKHGONEMF;
+    }
+
+    public RealTimeBattleRankObj MyOrWatchUserInfo
+    {
+        get => this.OPBBDHNLDMM;
+    }
+
     public void ShowRealTimePvpUI()
     {
         throw new NotImplementedException();
@@ -270,4 +280,23 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         }
         return;
     }
+
+    public void Send(RealTimePvPManager.ETCP_SERVER_TYPE EODEHPPLFGM, TCPRealTimePVPData ACDGBFAHHAO)
+    {
+        TCPRealTimePVPClient this_00;
+        this_00 = this.PCFNFIBLOLH[(int) EODEHPPLFGM];
+        this_00.Send(ACDGBFAHHAO);
+        return;
+    }
+
+    public void ShowArenaBlock()
+    {
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.CreateSubUI(UIManager.eSUB_UI.UI_Arena_Block);
+        this.PGLLEGNGCDC = 0.0f;
+        return;
+    }
+
 }

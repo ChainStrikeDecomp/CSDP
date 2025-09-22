@@ -1,15 +1,20 @@
 using Goto;
 using hive;
+using Newtonsoft.Json.Linq;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
 using System.Text;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements.Experimental;
 using static GameDefine;
+using static UIManager;
 using static UnityEngine.Application;
+using static UPResourceManager;
 
 public class UPSceneManager : MonoSingletonT<UPSceneManager>
 {
@@ -599,7 +604,7 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         StringBuilder this_01;
         UserInfo pPVar5;
         string pSVar8;
-        AsyncOperation this_02;
+        UnityEngine.AsyncOperation this_02;
         string pSVar9;
         UnityEngine.Object pOVar10;
         UPSceneManager pUVar11;
@@ -821,7 +826,76 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
             UtilityClass.DeviceTestLogger("CheckRefreshMidNight midnight has passed", "");
             this_00 = NetworkManager.Instance;
             BMNGCPCMGPJ = new();
-            this_00.SendPacket<HttpData_SetRefreshServerInfo>(BMNGCPCMGPJ, UPSceneManager__CheckRefreshMidNight_b__68_0, HCMACLEFAAB);
+            this_00.SendPacket<HttpData_SetRefreshServerInfo>(BMNGCPCMGPJ, (IHDIMAPMCNH) =>
+            {
+                bool bVar2;
+                UserInfo pUVar3;
+                object pUVar4;
+                WorldBossAttackManager this_00;
+                WorldBossAttackManager.WorldBossAttackSeasonObj uStack_c8;
+                UIManager pUVar6;
+                BaseMainUI x;
+                Dictionary<eSUB_UI, BaseSubUI> this_01;
+                bool uVar7;
+                UnityEngine.Object x_00;
+                BaseSubUI this_02;
+                GameObject this_03;
+                BaseSubUI plVar8;
+                Dictionary<UIManager.eSUB_UI, BaseSubUI>.Enumerator auStack_68;
+                KeyValuePair<UIManager.eSUB_UI, BaseSubUI> auVar9;
+
+                pUVar3 = UserInfo.Instance;
+                pUVar3.SetDungeonEnterLimit(IHDIMAPMCNH);
+                pUVar3 = UserInfo.Instance;
+                pUVar3.SetShopObjList(IHDIMAPMCNH);
+                bVar2 = IHDIMAPMCNH.ContainsKey("world_boss_attack_info");
+                if (bVar2)
+                {
+                    pUVar4 = IHDIMAPMCNH["world_boss_attack_info"];
+                    if (pUVar4 != null)
+                    {
+                        this_00 = WorldBossAttackManager.Instance;
+                        var method_00 = IHDIMAPMCNH["world_boss_attack_info"] as Dictionary<string, object>;
+                        uStack_c8 = this_00.ParseWorldBossAttackSeasonObj(method_00);
+                    }
+                }
+                this.UpdateNextRefreshTime();
+                pUVar6 = UIManager.Instance;
+                x = pUVar6.GetCurrentMainUI();
+                bVar2 = x != null;
+                if (bVar2)
+                {
+                    x.OnRefreshMidNight();
+                }
+                pUVar6 = UIManager.Instance;
+                this_01 = pUVar6.GetSubUIDictionary();
+                auStack_68 = this_01.GetEnumerator();
+                uVar7 = auStack_68.MoveNext();
+                do
+                {
+                    if (!uVar7)
+                    {
+                        return;
+                    }
+                    auVar9 = auStack_68.Current;
+                    x_00 = auVar9.Value;
+                    bVar2 = x_00 != null;
+                    if (bVar2)
+                    {
+                        auVar9 = auStack_68.Current;
+                        this_02 = auVar9.Value;
+                        this_03 = this_02.gameObject;
+                        bVar2 = this_03.activeSelf;
+                        if (bVar2)
+                        {
+                            auVar9 = auStack_68.Current;
+                            plVar8 = auVar9.Value;
+                            plVar8.OnRefreshMidNight();
+                        }
+                    }
+                    uVar7 = auStack_68.MoveNext();
+                } while (true);
+            }, HCMACLEFAAB);
             bVar1 = true;
         }
         else

@@ -1,13 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class BattleParty
 {
     private const int IABMINHBDFM = 2;
     private GameDefine.EPARTY_TYPE BHJLJAGLKLO;
-    private GameDefine.EPARTY_TYPE LOHAAKJEKDK;
+    public GameDefine.EPARTY_TYPE LOHAAKJEKDK;
     private BattleController OLLHKJLKODJ;
     private WeakReference LLENMADDOLI;
     private int FAAMEPPGLAJ;
@@ -170,4 +171,362 @@ public class BattleParty
         this.GKPGLEMPEIG = true;
         return;
     }
+
+    public BattleController.EControlType GetControllerType()
+    {
+        return OLLHKJLKODJ.HFHOBOHMKPC;
+    }
+
+    public void HideNotUserPawnInfo()
+    {
+        if ((this.LOHAAKJEKDK) != GameDefine.EPARTY_TYPE.USER)
+        {
+            return;
+        }
+        if ((this.OLLHKJLKODJ) != (null))
+        {
+            OLLHKJLKODJ.HideNotUserPawnInfo();
+            return;
+        }
+    }
+
+    public BattlePawn GetMemberByIndex(int IDMNGAEOCBB, bool ABIOPGBEPPF, bool FKOICDLLEKK)
+    {
+        bool bVar1;
+        int iVar2;
+        BattlePartyManager pBVar3;
+        BattlePawn pBVar4;
+        object[] args;
+        string message;
+        string ppSVar8;
+        List<int> this_00;
+        int iVar9;
+        int local_6c;
+        int local_68;
+
+        if (FKOICDLLEKK)
+        {
+            iVar2 = this.DGMCDKPANPE.Count;
+            if (!(ABIOPGBEPPF))
+            {
+                this_00 = new();
+                iVar9 = 0;
+                while (true)
+                {
+                    iVar2 = this.DGMCDKPANPE.Count;
+                    if ((iVar2) <= (iVar9))
+                    {
+                        break;
+                    }
+                    pBVar3 = BattlePartyManager.Instance;
+                    iVar2 = this.DGMCDKPANPE[iVar9];
+                    pBVar4 = pBVar3.GetPawnByUID(iVar2, false);
+                    bVar1 = pBVar4.IsDead();
+                    if (!(bVar1))
+                    {
+                        iVar2 = this.DGMCDKPANPE[iVar9];
+                        this_00.Add(iVar2);
+                    }
+                    iVar9 = (iVar9) + (1);
+                }
+                if ((-(1)) < (IDMNGAEOCBB))
+                {
+                    iVar2 = this_00.Count;
+                    if ((IDMNGAEOCBB) < (iVar2))
+                    {
+                        pBVar3 = BattlePartyManager.Instance;
+                        iVar2 = this_00[IDMNGAEOCBB];
+                        if ((pBVar3) != (null))
+                        {
+                            pBVar4 = pBVar3.GetPawnByUID(iVar2, false);
+                            return pBVar4;
+                        }
+                        return null;
+                    }
+                }
+                args = new object[6];
+                ppSVar8 = "GetMemberByIndex error 2 : ";
+                args[0] = ppSVar8;
+                args[1] = LOHAAKJEKDK.ToString();
+                args[2] = ", ";
+                local_68 = this.FAAMEPPGLAJ;
+                args[3] = local_68.ToString();
+                args[4] = ", ";
+                local_6c = IDMNGAEOCBB;
+                if ((5) < (args.Length))
+                {
+                    args[5] = local_6c.ToString();
+                    message = string.Concat(args);
+                    LogClass.DebugLogError(message, null);
+                    return null;
+                }
+            }
+            if (((IDMNGAEOCBB) < (0)) || ((iVar2) <= (IDMNGAEOCBB)))
+            {
+                args = new object[6];
+                ppSVar8 = "GetMemberByIndex error 1 : ";
+                args[0] = ppSVar8;
+                args[1] = LOHAAKJEKDK.ToString();
+                args[2] = ", ";
+                local_68 = this.FAAMEPPGLAJ;
+                args[3] = local_68.ToString();
+                args[4] = ", ";
+                local_6c = IDMNGAEOCBB;
+                if ((5) < (args.Length))
+                {
+                    args[5] = local_6c.ToString();
+                    message = string.Concat(args);
+                    LogClass.DebugLogError(message, null);
+                    return null;
+                }
+            }
+            pBVar3 = BattlePartyManager.Instance;
+            this_00 = this.DGMCDKPANPE;
+        }
+        else
+        {
+            iVar2 = this.LGABNHJKCEG.Count;
+            if (!(ABIOPGBEPPF))
+            {
+                this_00 = new();
+                iVar9 = 0;
+                while (true)
+                {
+                    iVar2 = this.LGABNHJKCEG.Count;
+                    if ((iVar2) <= (iVar9))
+                    {
+                        break;
+                    }
+                    pBVar3 = BattlePartyManager.Instance;
+                    iVar2 = this.LGABNHJKCEG[iVar9];
+                    pBVar4 = pBVar3.GetPawnByUID(iVar2, false);
+                    bVar1 = pBVar4.IsDead();
+                    if (!(bVar1))
+                    {
+                        iVar2 = this.LGABNHJKCEG[iVar9];
+                        this_00.Add(iVar2);
+                    }
+                    iVar9 = (iVar9) + (1);
+                }
+                if ((-(1)) < (IDMNGAEOCBB))
+                {
+                    iVar2 = this_00.Count;
+                    if ((IDMNGAEOCBB) < (iVar2))
+                    {
+                        pBVar3 = BattlePartyManager.Instance;
+                        iVar2 = this_00[IDMNGAEOCBB];
+                        if ((pBVar3) != (null))
+                        {
+                            pBVar4 = pBVar3.GetPawnByUID(iVar2, false);
+                            return pBVar4;
+                        }
+                        return null;
+                    }
+                }
+                args = new object[6];
+                ppSVar8 = "GetMemberByIndex error 2 : ";
+                args[0] = ppSVar8;
+                args[1] = LOHAAKJEKDK.ToString();
+                args[2] = ", ";
+                local_68 = this.FAAMEPPGLAJ;
+                args[3] = local_68.ToString();
+                args[4] = ", ";
+                local_6c = IDMNGAEOCBB;
+                if ((5) < (args.Length))
+                {
+                    args[5] = local_6c.ToString();
+                    message = string.Concat(args);
+                    LogClass.DebugLogError(message, null);
+                    return null;
+                }
+            }
+            if (((IDMNGAEOCBB) < (0)) || ((iVar2) <= (IDMNGAEOCBB)))
+            {
+                args = new object[6];
+                ppSVar8 = "GetMemberByIndex error 1 : ";
+                args[0] = ppSVar8;
+                args[1] = LOHAAKJEKDK.ToString();
+                args[2] = ", ";
+                local_68 = this.FAAMEPPGLAJ;
+                args[3] = local_68.ToString();
+                args[4] = ", ";
+                local_6c = IDMNGAEOCBB;
+                if ((5) < (args.Length))
+                {
+                    args[5] = local_6c.ToString();
+                    message = string.Concat(args);
+                    LogClass.DebugLogError(message, null);
+                    return null;
+                }
+            }
+            pBVar3 = BattlePartyManager.Instance;
+            this_00 = this.LGABNHJKCEG;
+        }
+        iVar2 = this_00[IDMNGAEOCBB];
+        if ((pBVar3) != (null))
+        {
+            pBVar4 = pBVar3.GetPawnByUID(iVar2, false);
+            return pBVar4;
+        }
+        return null;
+    }
+
+    public int GetMemberCount(bool ABIOPGBEPPF, bool FKOICDLLEKK)
+    {
+        bool bVar1;
+        int b;
+        int iVar2;
+        BattlePartyManager pBVar3;
+        BattlePawn pBVar4;
+        int iVar5;
+
+        if (FKOICDLLEKK)
+        {
+            b = this.DGMCDKPANPE.Count;
+            if (ABIOPGBEPPF)
+            {
+                return b;
+            }
+            iVar5 = 0;
+            while (true)
+            {
+                iVar2 = this.DGMCDKPANPE.Count;
+                if ((iVar2) <= (iVar5))
+                {
+                    break;
+                }
+                pBVar3 = BattlePartyManager.Instance;
+                iVar2 = this.DGMCDKPANPE[iVar5];
+                pBVar4 = pBVar3.GetPawnByUID(iVar2, false);
+                bVar1 = pBVar4.IsDead();
+                b = (b) - (bVar1 ? 1 : 0);
+                iVar5 = (iVar5) + (1);
+            }
+        }
+        else
+        {
+            b = this.LGABNHJKCEG.Count;
+            if (ABIOPGBEPPF)
+            {
+                return b;
+            }
+            iVar5 = 0;
+            while (true)
+            {
+                iVar2 = this.LGABNHJKCEG.Count;
+                if ((iVar2) <= (iVar5))
+                {
+                    break;
+                }
+                pBVar3 = BattlePartyManager.Instance;
+                iVar2 = this.LGABNHJKCEG[iVar5];
+                pBVar4 = pBVar3.GetPawnByUID(iVar2, false);
+                bVar1 = pBVar4.IsDead();
+                b = (b) - (bVar1 ? 1 : 0);
+                iVar5 = (iVar5) + (1);
+            }
+        }
+        iVar2 = Mathf.Max(0, b);
+        return iVar2;
+    }
+
+    public GameDefine.EPARTY_TYPE GetPartyType()
+    {
+        return this.LOHAAKJEKDK;
+    }
+
+    public int GetUID()
+    {
+        return this.FAAMEPPGLAJ;
+    }
+
+    public bool IsMultiActionMode()
+    {
+        return this.FCFJANJDLCN;
+    }
+
+    public void EnableController()
+    {
+        this.OLLHKJLKODJ.EnableInput();
+        return;
+    }
+
+    public List<int> GetDidActionPawnUIDList()
+    {
+        return this.OGHFENEDLJG;
+    }
+
+    public bool IsContains_DidActionPawnUIDList(int LAGADCPBHJG)
+    {
+        bool bVar1;
+        bVar1 = this.OGHFENEDLJG.Contains(LAGADCPBHJG);
+        return bVar1;
+    }
+
+    public void SelectPawnToController(int LAGADCPBHJG, bool HNNIELBALEA)
+    {
+        bool bVar1;
+        int iVar2;
+        int IDMNGAEOCBB;
+        int OPDMOBPPOEK;
+        BattlePartyManager pBVar3;
+        BattlePawn this_00;
+        BattlePawn this_01;
+        BattlePawnStatus this_02;
+        BattleParty NPOJGFKGIFE;
+        GameDefine.BattlePawnSkillStr local_f8;
+
+        pBVar3 = BattlePartyManager.Instance;
+        this_00 = pBVar3.GetPawnByUID(this.EGCLGMGOJHH, false);
+        pBVar3 = BattlePartyManager.Instance;
+        this_01 = pBVar3.GetPawnByUID(LAGADCPBHJG, false);
+        bVar1 = this_00 != null;
+        if (bVar1)
+        {
+            this_02 = this_01.GetStatus();
+            iVar2 = this_02.GetHPValue_Current();
+            if ((iVar2) < (1))
+            {
+                IDMNGAEOCBB = this_00.GetCurrentActiveSkillIndex();
+                local_f8 = this_00.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                if (local_f8.mTypeEnum == GameDefine.ESKILL_TYPE.REVIVAL)
+                {
+                    if ((this.OLLHKJLKODJ.DPCAGCLAIDP) == GameDefine.EBATTLE_CONTROLLER_SELECT_TYPE.SKILL)
+                    {
+                        pBVar3 = BattlePartyManager.Instance;
+                        NPOJGFKGIFE = this.GetReference();
+                        iVar2 = this.EGCLGMGOJHH;
+                        if ((this_00) != (null))
+                        {
+                            OPDMOBPPOEK = this_00.GetCurrentActiveSkillIndex();
+                            var local_f8_v = new Vector2(-(1.0f), -(1.0f));
+                            if ((pBVar3) != (null))
+                            {
+                                pBVar3.NotifyBattleDecideEnd(NPOJGFKGIFE, iVar2, LAGADCPBHJG, OPDMOBPPOEK, local_f8_v, HNNIELBALEA, false, false);
+                                return;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if ((this.OLLHKJLKODJ) != (null))
+        {
+            this.OLLHKJLKODJ.SelectPawn(LAGADCPBHJG);
+            return;
+        }
+    }
+
+    public void SetPriorityTargetAuto_ByTargetAIOption()
+    {
+        this.OLLHKJLKODJ.SetPriorityTargetAuto_ByTargetAIOption();
+        return;
+    }
+
+    public void SetSelectButtonControlType(GameDefine.EBATTLE_CONTROLLER_SELECT_TYPE HCNOMMIKGGP)
+    {
+        this.OLLHKJLKODJ.SelectButtonType(HCNOMMIKGGP);
+        return;
+    }
+
 }

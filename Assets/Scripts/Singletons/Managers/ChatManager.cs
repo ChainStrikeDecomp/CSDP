@@ -250,7 +250,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                     pUVar1 = UserInfo.Instance;
                     local_1d0 = pUVar1.UserInfoObj;
                     this_02 = new(local_1d0.mUserId);
-                    this_01.SendPacket<HttpData_GetChatServerInfo>(this_02, () =>
+                    this_01.SendPacket<HttpData_GetChatServerInfo>(this_02, (a) =>
                     {
                         // ChatManager__Init_b__63_0
                         throw new NotImplementedException();
@@ -475,4 +475,17 @@ public class ChatManager : MonoSingletonT<ChatManager>
     {
         throw new NotImplementedException();
     }
+
+    public void SubscribeWhisper(GameObject DFHNONAEDNG)
+    {
+        bool bVar1;
+        bVar1 = this.BFLMAANJMBN.Contains(DFHNONAEDNG);
+        if (bVar1)
+        {
+            return;
+        }
+        this.BFLMAANJMBN.Add(DFHNONAEDNG);
+        return;
+    }
+
 }

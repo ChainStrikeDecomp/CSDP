@@ -1,0 +1,2635 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
+using UnityEngine;
+using static EventDelegate;
+using static GameDefine;
+using static UI_TopInfo;
+
+[CanBack]
+public class UI_Ready : Base_UI_Ready
+{
+    private GameObject[,] GJGLNHFEMCC;
+    private GameObject[,] JGDKIPGJKKE;
+    private UI_Ready_Arrangement_Slot_MyCharacter[,] MHDLOBAJGLM;
+    private UI_Ready_Arrangement_Slot_Enemy[,] JMNKMOMEJIJ;
+    private UILabel AMMEJJHOBBK;
+    private UILabel EGIGBKBLNJF;
+    private GameObject PDLFFHLFJDH;
+    private Coroutine CELHOLKNMOJ;
+    private int PNEMAOGMCHC;
+    private GameObject[] HAOJPENAFEE;
+    private GameObject LIIBKNKDPID;
+    private List<GameDefine.FriendRepresentativeObj> AIEMIIJGOHN;
+    private UI_UPGridReuse FFGEGLEJKLH;
+    private WaitForSeconds PIKLMHLNAIN;
+    private bool NGKOLNKGODE;
+
+    public void Init()
+    {
+        bool bVar3;
+        Transform pTVar4;
+        GameInfo pGVar5;
+        WaveManager this_00;
+        UIManager pUVar6;
+        UI_Ready_Mouse this_01;
+        UIButton pUVar8;
+        UILabel pUVar10;
+        TableManager pTVar11;
+        string pSVar12;
+        UIEventTrigger AEGAPEGBCOF;
+        Transform pTVar13;
+        GameObject pGVar14;
+        UI_CommonSort_Character this_03;
+        UISprite pUVar15;
+        UIButton pUVar16;
+        string ppSVar19;
+        StageStr GStack_158;
+
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Btn_ReleaseAll/Icon");
+        UIUtilityClass.SetTextImageSprite(pTVar4);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Background/Info_Arrange/Enemy_Original/Boss");
+        UIUtilityClass.SetTextImageSprite(pTVar4);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("List/Info_UserCharList/Scroll View/Slot/New");
+        UIUtilityClass.SetTextImageSprite(pTVar4);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("List/Info_FriendCharList/Scroll View/Slot/New");
+        UIUtilityClass.SetTextImageSprite(pTVar4);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Background/Info_Arrange/MyCharacter_Original/Leader");
+        UIUtilityClass.SetTextImageSprite(pTVar4);
+        pGVar5 = GameInfo.Instance;
+        GStack_158 = pGVar5.CurrentStage;
+        if ((GStack_158.mBattle_mode) == ESTAGE_BATTLE_TYPE.WAVE)
+        {
+            this_00 = WaveManager.Instance;
+            this_00.Init();
+        }
+        pUVar6 = UIManager.Instance;
+        pUVar6.DeleteSubUI(UIManager.eSUB_UI.UI_TopInfo);
+        pUVar6 = UIManager.Instance;
+        this_01 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Ready_Mouse) as UI_Ready_Mouse;
+        this_01.Init(this, false);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Button_Back");
+        pUVar8 = pTVar4.GetComponent<UIButton>();
+        EventDelegate.Set(pUVar8.onClick, ClickBack);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Dimmed");
+        pUVar8 = pTVar4.GetComponent<UIButton>();
+        EventDelegate.Set(pUVar8.onClick, ClickThis);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Btn_ReleaseAll");
+        pUVar8 = pTVar4.GetComponent<UIButton>();
+        EventDelegate.Set(pUVar8.onClick, DoReleaseAll);
+        pTVar4 = pUVar8.transform;
+        pTVar4 = pTVar4.Find("Label");
+        pUVar10 = pTVar4.GetComponent<UILabel>();
+        pTVar11 = TableManager.Instance;
+        pSVar12 = pTVar11.GetDescription("common0020");
+        pUVar10.text = pSVar12;
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Btn_Auto");
+        AEGAPEGBCOF = pTVar4.GetComponent<UIEventTrigger>();
+        EventDelegate.Set(AEGAPEGBCOF.onClick, DoAutoArrange);
+        pTVar4 = AEGAPEGBCOF.transform;
+        pTVar4 = pTVar4.Find("Label");
+        pUVar10 = pTVar4.GetComponent<UILabel>();
+        pTVar11 = TableManager.Instance;
+        pSVar12 = pTVar11.GetDescription("lobby_0016");
+        pUVar10.text = pSVar12;
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Btn_Reset");
+        bVar3 = pTVar4 != null;
+        if (bVar3)
+        {
+            var pUVar8_et = pTVar4.GetComponent<UIEventTrigger>();
+            EventDelegate.Set(pUVar8_et.onClick, DoRearrange);
+            pTVar13 = pUVar8.transform;
+            pTVar13 = pTVar13.Find("Label");
+            pUVar10 = pTVar13.GetComponent<UILabel>();
+            pTVar11 = TableManager.Instance;
+            pSVar12 = pTVar11.GetDescription("battleready0053");
+            pUVar10.text = pSVar12;
+            pGVar14 = pTVar4.gameObject;
+            pGVar14.SetActive(false);
+        }
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Btn_Tooltip");
+        pGVar14 = pTVar4.gameObject;
+        pTVar4 = pGVar14.transform;
+        pTVar4 = pTVar4.Find("Label_description");
+        pUVar10 = pTVar4.GetComponent<UILabel>();
+        this.SetTooltip(AEGAPEGBCOF, null, pGVar14, pUVar10);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("StageFrame/Name/Stage");
+        pUVar10 = pTVar4.GetComponent<UILabel>();
+        pGVar5 = GameInfo.Instance;
+        var GStack_158_ch = pGVar5.CurrentChapter;
+        if ((GStack_158_ch.mType) == ChapterType.Equipment)
+        {
+            pGVar5 = GameInfo.Instance;
+            GStack_158 = pGVar5.CurrentStage;
+            if ((GStack_158.mTicket_type) != EGAME_GOODS_TYPE.HONOR_POINT)
+            {
+                pGVar5 = GameInfo.Instance;
+                GStack_158 = pGVar5.CurrentStage;
+                if ((GStack_158.mID) == (0x14be))
+                {
+                    pTVar11 = TableManager.Instance;
+                    ppSVar19 = "selectstage_0989";
+                }
+                else
+                {
+                    pGVar5 = GameInfo.Instance;
+                    GStack_158 = pGVar5.CurrentStage;
+                    if ((GStack_158.mID) == (0x14c8))
+                    {
+                        pTVar11 = TableManager.Instance;
+                        ppSVar19 = "selectstage_0990";
+                    }
+                    else
+                    {
+                        pTVar11 = TableManager.Instance;
+                        ppSVar19 = "selectstage_0991";
+                    }
+                }
+                GStack_158.mStage_NameStr = pTVar11.GetDescription(ppSVar19);
+            }
+            else
+            {
+                pGVar5 = GameInfo.Instance;
+                GStack_158 = pGVar5.CurrentStage;
+            }
+        } else
+        {
+            pGVar5 = GameInfo.Instance;
+            GStack_158 = pGVar5.CurrentStage;
+        }
+        pUVar10.text = GStack_158.mStage_NameStr;
+        this.InitStartButton();
+        this.InitCharTabs();
+        this.InitLeader();
+        this.InitCharList("List/Info_UserCharList/Scroll View/Grid");
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("List/Info_FriendCharList/Scroll View/Grid");
+        var pUVar8_grid = pTVar4.GetComponent<UI_UPGridReuse>();
+        this.FFGEGLEJKLH = pUVar8_grid;
+        pUVar8_grid.InitSlots<UI_Ready_Slot_Friend>(InitSlot_Friend);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("List/Button_Sort@Old01");
+        pGVar14 = pTVar4.gameObject;
+        pGVar14.SetActive(false);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("List/Button_Sort");
+        pGVar14 = pTVar4.gameObject;
+        this_03 = pGVar14.AddComponent<UI_CommonSort_Character>();
+        this_03.Init(SetCharList, GameDefine.ECHARACTER_MATERIAL_TYPE.NONE, string.Empty);
+        pGVar14 = this_03.gameObject;
+        pGVar14.SetActive(true);
+        this.InitStageLv();
+        this.InitRank();
+        this.InitGoalButton();
+        this.InitStageInfo();
+        this.InitFirstTurn();
+        this.InitRoundTab();
+        this.InitRange();
+        this.InitBlocks();
+        this.InitArrangedSlots();
+        this.InitLeftInfo();
+        this.InitRageButton();
+        this.InitEnemies();
+        this.InitCombatPower();
+        this.SetCombatPower();
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Good_Info/Label-cost");
+        pUVar10 = pTVar4.GetComponent<UILabel>();
+        this.KCEEOHCFJBA = pUVar10;
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Good_Info/Icon");
+        if ((pTVar4) != (null))
+        {
+            pUVar15 = pTVar4.GetComponent<UISprite>();
+            this.GEEGEJJPFEB = pUVar15;
+            this.SetCurTicket();
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("Black/Sprite");
+            pUVar15 = pTVar4.GetComponent<UISprite>();
+            this.ELOEDJOJBCH = pUVar15;
+            this.DisableBlock();
+            pTVar4 = this.LOOBBJGDEEF.Find("UI_Ready_Btn_Repeat");
+            if ((pTVar4) != (null))
+            {
+                pUVar16 = pTVar4.GetComponent<UIButton>();
+                this.InitRepeatBattle(pUVar16);
+                pTVar4 = this.LOOBBJGDEEF.Find("UI_Ready_Btn_Auto_Battle");
+                pUVar16 = pTVar4.GetComponent<UIButton>();
+                this.InitAutoBattle(pUVar16);
+                return;
+            }
+        }
+    }
+
+    protected override void SetCharList(GameDefine.ESORT_ORDER LGEMNOIOBAB, GameDefine.ESORT_DIRECTION NJCBOPDJKFA)
+    {
+        bool bVar1;
+        GameDefine.ESORT_ORDER HJPNBNKHEJO;
+        GameDefine.ESORT_DIRECTION NJCBOPDJKFA_00;
+        int NFCBLLCLGHM;
+        UserInfo pUVar2;
+        UI_UPGridReuse pUVar3;
+        List<FriendRepresentativeObj> pLVar4;
+
+        base.SetCharList(LGEMNOIOBAB, NJCBOPDJKFA);
+        pUVar3 = this.FFGEGLEJKLH;
+        bVar1 = pUVar3 != null;
+        if (!bVar1 || AIEMIIJGOHN == null)
+        {
+            return;
+        }
+        pLVar4 = AIEMIIJGOHN;
+        pUVar2 = UserInfo.Instance;
+        HJPNBNKHEJO = pUVar2.LoadSortOrder(GameDefine.ECHARACTER_MATERIAL_TYPE.NONE);
+        pUVar2 = UserInfo.Instance;
+        NJCBOPDJKFA_00 = pUVar2.LoadSortDirection(GameDefine.ECHARACTER_MATERIAL_TYPE.NONE);
+        pLVar4 = UIUtilityClass.GetSortedFriendRepObjs(pLVar4, HJPNBNKHEJO, NJCBOPDJKFA_00);
+        pUVar3 = this.FFGEGLEJKLH;
+        this.AIEMIIJGOHN = pLVar4;
+        NFCBLLCLGHM = pLVar4.Count;
+        pUVar3.UpdateSlotDatas(NFCBLLCLGHM);
+        return;
+    }
+
+    public void ClickBack()
+    {
+        bool bVar2;
+        UIManager pUVar3;
+        UI_TopInfo this_00;
+        GameInfo this_01;
+        TableManager this_02;
+        eGOODS[] MKIHBKGJBNC;
+        ChapterStr GStack_a8;
+
+        pUVar3 = UIManager.Instance;
+        pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Ready);
+        pUVar3 = UIManager.Instance;
+        pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Ready_Mouse);
+        pUVar3 = UIManager.Instance;
+        this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_TopInfo) as UI_TopInfo;
+        this_01 = GameInfo.Instance;
+        GStack_a8 = this_01.CurrentChapter;
+        if ((GStack_a8.mType) == ChapterType.Equipment)
+        {
+            this_02 = TableManager.Instance;
+            bVar2 = this_02.IsBlockedFunctionControl("DungeonEquipHardHide");
+            if (!(bVar2))
+            {
+                MKIHBKGJBNC = new eGOODS[2];
+                MKIHBKGJBNC[0] = UI_TopInfo.eGOODS.PVE;
+                MKIHBKGJBNC[1] = UI_TopInfo.eGOODS.EQUIP_CHALLENGE;
+                this_00.ShowOtherType(MKIHBKGJBNC);
+                SoundHelper.Play("bg_adventure", 0.0f);
+                return;
+            }
+        }
+        MKIHBKGJBNC = new eGOODS[1];
+        MKIHBKGJBNC[0] = UI_TopInfo.eGOODS.PVE;
+        this_00.ShowOtherType(MKIHBKGJBNC);
+        SoundHelper.Play("bg_adventure", 0.0f);
+        return;
+    }
+
+    public void ClickThis()
+    {
+        bool bVar1;
+        UPTutorialManager this_00;
+
+        this_00 = UPTutorialManager.Instance;
+        bVar1 = this_00.IsRunning;
+        if (bVar1)
+        {
+            return;
+        }
+        this.ClearSeletedChar();
+        return;
+    }
+
+    public void DoAutoArrange()
+    {
+        bool bVar1;
+        int iVar2;
+        ECHAR_ATTACK_RANGE_TYPE GVar3;
+        UserInfo this_00;
+        CharacterObj[] collection;
+        List<CharacterObj> pLVar4;
+        List<CharacterObj> this_01;
+        List<CharacterObj> this_02;
+        GameInfo pGVar5;
+        TableManager pTVar6;
+        TableManager pTVar7;
+        int iVar8;
+        int iVar9;
+        int uVar10;
+        CharacterObj GStack_510;
+        CharacterObj GStack_450;
+        CharacterTableStr GStack_390;
+        CharacterTableStr auStack_2d8;
+        CharacterObj GStack_218;
+        StageStr GStack_158;
+
+        this_00 = UserInfo.Instance;
+        collection = this_00.GetCharObjs();
+        pLVar4 = new(collection);
+        pLVar4 = this.GetSortedCharObjs(pLVar4);
+        this_01 = new();
+        this_02 = this_01;
+        bVar1 = IsLimitArrange(this_02);
+        if (bVar1)
+        {
+            uVar10 = 1;
+        LAB_01d4b1f0:
+            pGVar5 = GameInfo.Instance;
+            GStack_158 = pGVar5.CurrentStage;
+            iVar8 = GStack_158.mUser_character;
+            iVar2 = this_01.Count;
+            if ((iVar2) < (iVar8))
+            {
+                iVar8 = 0;
+                do
+                {
+                    iVar2 = pLVar4.Count;
+                    if ((iVar2) <= (iVar8))
+                    {
+                        bVar1 = 4 < (uVar10);
+                        uVar10 = (uVar10) + (1);
+                        if (bVar1)
+                        {
+                            this.DoArrangeAll(this_01);
+                            return;
+                        }
+                        goto LAB_01d4b1f0;
+                    }
+                    pTVar6 = TableManager.Instance;
+                    var GStack_158_ch = pLVar4[iVar8];
+                    auStack_2d8 = pTVar6.GetCharacterTable(GStack_158_ch.mID);
+                    iVar9 = auStack_2d8.mAttackRangeTableID;
+                    pTVar6 = TableManager.Instance;
+                    GVar3 = pTVar6.GetAttackRangeType(iVar9);
+                    if (GVar3 == (ECHAR_ATTACK_RANGE_TYPE) uVar10)
+                    {
+                        GStack_158_ch = pLVar4[iVar8];
+                        GStack_218 = GStack_158_ch;
+                        bVar1 = this.IsOverlap(GStack_218, this_01, false);
+                        if (!(bVar1))
+                        {
+                            var auStack_2d8_ch = pLVar4[iVar8];
+                            GStack_158_ch = auStack_2d8_ch;
+                            this_01.Add(GStack_158_ch);
+                            bVar1 = 4 < (uVar10);
+                            uVar10 = (uVar10) + (1);
+                            if (bVar1)
+                            {
+                                this.DoArrangeAll(this_01);
+                                return;
+                            }
+                            goto LAB_01d4b1f0;
+                        }
+                    }
+                    iVar8 = (iVar8) + (1);
+                } while (true);
+            }
+            this.DoArrangeAll(this_01);
+            return;
+        }
+        pGVar5 = GameInfo.Instance;
+        GStack_158 = pGVar5.CurrentStage;
+        if ((GStack_158.mCompulsoryAttackRange) == (0))
+        {
+            iVar8 = 0;
+            while (true)
+            {
+                iVar2 = pLVar4.Count;
+                if ((iVar2) <= (iVar8))
+                {
+                    break;
+                }
+                pGVar5 = GameInfo.Instance;
+                GStack_158 = pGVar5.CurrentStage;
+                iVar9 = GStack_158.mUser_character;
+                iVar2 = this_01.Count;
+                if ((iVar9) <= (iVar2))
+                {
+                    break;
+                }
+                pTVar6 = TableManager.Instance;
+                pTVar7 = TableManager.Instance;
+                var GStack_158_ch = pLVar4[iVar8];
+                auStack_2d8 = pTVar7.GetCharacterTable(GStack_158_ch.mID);
+                bVar1 = pTVar6.IsBlockedFunctionControlInt("char_batch_dimmed", auStack_2d8.mCharacterGroupUID);
+                if (!(bVar1))
+                {
+                    GStack_158_ch = pLVar4[iVar8];
+                    GStack_510 = GStack_158_ch;
+                    bVar1 = this.IsOverlap(GStack_510, this_01, false);
+                    if (!(bVar1))
+                    {
+                        var auStack_2d8_ch = pLVar4[iVar8];
+                        GStack_158_ch = auStack_2d8_ch;
+                        this_01.Add(GStack_158_ch);
+                    }
+                }
+                iVar8 = (iVar8) + (1);
+            }
+        }
+        else
+        {
+            iVar8 = 0;
+            while (true)
+            {
+                iVar2 = pLVar4.Count;
+                if ((iVar2) <= (iVar8))
+                {
+                    break;
+                }
+                pGVar5 = GameInfo.Instance;
+                GStack_158 = pGVar5.CurrentStage;
+                iVar9 = GStack_158.mUser_character;
+                iVar2 = this_01.Count;
+                if ((iVar9) <= (iVar2))
+                {
+                    break;
+                }
+                pTVar6 = TableManager.Instance;
+                pTVar7 = TableManager.Instance;
+                var GStack_158_ch = pLVar4[iVar8];
+                auStack_2d8 = pTVar7.GetCharacterTable(GStack_158_ch.mID);
+                bVar1 = pTVar6.IsBlockedFunctionControlInt("char_batch_dimmed", auStack_2d8.mCharacterGroupUID);
+                if (!(bVar1))
+                {
+                    pTVar6 = TableManager.Instance;
+                    var auStack_2d8_ch = pLVar4[iVar8];
+                    GStack_390 = pTVar6.GetCharacterTable(auStack_2d8_ch.mID);
+                    iVar9 = GStack_390.mAttackRangeTableID;
+                    pTVar6 = TableManager.Instance;
+                    GVar3 = pTVar6.GetAttackRangeType(iVar9);
+                    pGVar5 = GameInfo.Instance;
+                    GStack_158 = pGVar5.CurrentStage;
+                    if (GVar3 == (ECHAR_ATTACK_RANGE_TYPE) (GStack_158.mCompulsoryAttackRange - 100))
+                    {
+                        GStack_158_ch = pLVar4[iVar8];
+                        GStack_450 = GStack_158_ch;
+                        bVar1 = this.IsOverlap(GStack_450, this_01, false);
+                        if (!(bVar1))
+                        {
+                            auStack_2d8_ch = pLVar4[iVar8];
+                            GStack_158_ch = auStack_2d8_ch;
+                            this_01.Add(GStack_158_ch);
+                        }
+                    }
+                }
+                iVar8 = (iVar8) + (1);
+            }
+        }
+        this.DoArrangeAll(this_01);
+        return;
+    }
+
+    public void DoRearrange()
+    {
+        List<CharacterObj> pLVar1;
+
+        pLVar1 = this.GetArrangedChars();
+        pLVar1 = this.GetSortedCharObjs(pLVar1);
+        this.DoArrangeAll(pLVar1);
+        return;
+    }
+
+    public void DoReleaseAll()
+    {
+        CharacterObj auStack_f0;
+
+        this.ClearCharSlots();
+        auStack_f0 = new();
+        SetLeader(auStack_f0);
+        this.CheckAttackRange();
+        return;
+    }
+
+    public void DoArrangeAll(List<CharacterObj> PHMFKOIKBMB)
+    {
+        int CKNCLBKBLOG;
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        List<UI_Ready_Arrangement_Slot_MyCharacter> NPCKEONNFMM;
+        List<UI_Ready_Arrangement_Slot_Enemy> this_00;
+        UI_Ready_Arrangement_Slot_MyCharacter pUVar4;
+        List<Vector2> this_01;
+        UI_Ready_Arrangement_Slot_Enemy this_02;
+        UI_Ready_Arrangement_Slot_Enemy item;
+        List<CharacterObj> this_03;
+        TableManager pTVar6;
+        CharacterObj pGVar7;
+        int iVar8;
+        int index;
+        int index_00;
+        int iVar11;
+        UI_Ready_Arrangement_Slot_MyCharacter this_04;
+        Vector2 lhs;
+        Vector2 rhs;
+        Vector2 VVar16;
+        Vector2 VVar17;
+        int iStack_5d4;
+        int iStack_5c8;
+        CharacterObj auStack_5c0;
+        CharacterObj GStack_500;
+        CharacterObj GStack_440;
+        CharacterObj auStack_380;
+        CharacterObj auStack_2c0;
+        CharacterObj auStack_200;
+        CharacterObj auStack_140;
+        List<UI_Ready_Arrangement_Slot_Enemy> pMStack_5f8 = new();
+
+        auStack_200 = new();
+        iVar2 = PHMFKOIKBMB.Count;
+        if ((iVar2) != (0))
+        {
+            this.DoReleaseAll();
+            iVar8 = 0;
+            while (true)
+            {
+                iVar2 = PHMFKOIKBMB.Count;
+                if ((iVar2) <= (iVar8))
+                {
+                    break;
+                }
+                pTVar6 = TableManager.Instance;
+                auStack_140 = PHMFKOIKBMB[iVar8];
+                var auStack_2c0_cht = pTVar6.GetCharacterTable(auStack_140.mID);
+                if ((auStack_2c0_cht.mCharacterStatType) == ECHARACTER_STAT_TYPE.ATTACK)
+                {
+                    auStack_2c0 = PHMFKOIKBMB[iVar8];
+                    auStack_200 = auStack_2c0;
+                    PHMFKOIKBMB.RemoveAt(iVar8);
+                    auStack_380 = auStack_200;
+                    auStack_140 = auStack_380;
+                    PHMFKOIKBMB.Insert(0, auStack_140);
+                    break;
+                }
+                iVar8 = (iVar8) + (1);
+            }
+            NPCKEONNFMM = this.GetClearedSlot();
+            this_00 = this.GetEnemySlots();
+            iStack_5d4 = 0;
+            while (true)
+            {
+                iVar2 = PHMFKOIKBMB.Count;
+                if ((iVar2) <= (iStack_5d4))
+                {
+                    break;
+                }
+                iVar2 = NPCKEONNFMM.Count;
+                if ((iVar2) == (0))
+                {
+                    NPCKEONNFMM = this.GetEmptySlots();
+                }
+                iVar8 = 0;
+                this_04 = null;
+                iStack_5c8 = 0;
+                while (true)
+                {
+                    iVar2 = NPCKEONNFMM.Count;
+                    if ((iVar2) <= (iVar8))
+                    {
+                        break;
+                    }
+                    auStack_140 = PHMFKOIKBMB[iStack_5d4];
+                    iVar2 = auStack_140.mID;
+                    pUVar4 = NPCKEONNFMM[iVar8];
+                    VVar16 = pUVar4.V2Position;
+                    VVar17 = VVar16;
+                    this_01 = this.GetAttackRanges(iVar2, VVar17, GameDefine.EDIRECTION.DIRECTION_UP);
+                    var pMVar5 = new List<UI_Ready_Arrangement_Slot_Enemy>();
+                    index = 0;
+                    iVar11 = 0;
+                    while (true)
+                    {
+                        iVar2 = this_01.Count;
+                        if ((iVar2) <= (index))
+                        {
+                            break;
+                        }
+                        index_00 = 0;
+                        while (true)
+                        {
+                            iVar2 = this_00.Count;
+                            if ((iVar2) <= (index_00))
+                            {
+                                break;
+                            }
+                            this_02 = this_00[index_00];
+                            lhs = this_02.V2Position;
+                            rhs = this_01[index];
+                            bVar1 = lhs == rhs;
+                            if (bVar1)
+                            {
+                                iVar11 = (iVar11) + (1);
+                                item = this_00[index_00];
+                                pMVar5.Add(item);
+                            }
+                            index_00 = (index_00) + (1);
+                        }
+                        index = (index) + (1);
+                    }
+                    if (((iStack_5c8) == (0)) || ((iStack_5c8) < (iVar11)))
+                    {
+                        pMStack_5f8 = pMVar5;
+                        this_04 = NPCKEONNFMM[iVar8];
+                        iStack_5c8 = iVar11;
+                    }
+                    else if (iStack_5c8 == iVar11)
+                    {
+                        pUVar4 = NPCKEONNFMM[iVar8];
+                        iVar2 = pUVar4.mAttackedValue;
+                        iVar3 = this_04.mAttackedValue;
+                        if ((iVar2) < (iVar3))
+                        {
+                            pMStack_5f8 = pMVar5;
+                            this_04 = NPCKEONNFMM[iVar8];
+                            iStack_5c8 = iVar11;
+                        }
+                    }
+                    iVar8 = (iVar8) + (1);
+                }
+                auStack_140 = PHMFKOIKBMB[iStack_5d4];
+                VVar17 = this_04.V2Position;
+                GStack_440 = auStack_140;
+                VVar16 = VVar17;
+                this.ArrangeCharacter(GStack_440, VVar16, false);
+                bVar1 = NPCKEONNFMM.Remove(this_04);
+                RemoveBetweenSlots(NPCKEONNFMM, this_04, pMStack_5f8);
+                iStack_5d4 = (iStack_5d4) + (1);
+            }
+            this_03 = new();
+            iVar8 = 0;
+            while (true)
+            {
+                iVar2 = PHMFKOIKBMB.Count;
+                if ((iVar2) <= (iVar8))
+                {
+                    break;
+                }
+                pTVar6 = TableManager.Instance;
+                auStack_140 = PHMFKOIKBMB[iVar8];
+                var auStack_2c0_cht = pTVar6.GetCharacterTable(auStack_140.mID);
+                CKNCLBKBLOG = auStack_2c0_cht.mLeaderSkillTableID;
+                if ((auStack_2c0_cht.mLeaderSkillTableID) != (0))
+                {
+                    pTVar6 = TableManager.Instance;
+                    var auStack_140_sk = pTVar6.GetSkillTable(CKNCLBKBLOG);
+                    if (((auStack_140_sk.mIsLeaderSkill) != false) && auStack_140_sk.mLeaderSkillActiveChapterTypeEnum < ESKILL_CHATER_TYPE.PVP)
+                    {
+                        auStack_2c0 = PHMFKOIKBMB[iVar8];
+                        auStack_140 = auStack_2c0;
+                        this_03.Add(auStack_140);
+                    }
+                }
+                iVar8 = (iVar8) + (1);
+            }
+            iVar2 = this_03.Count;
+            if ((iVar2) == (0))
+            {
+                auStack_2c0 = PHMFKOIKBMB[0];
+                GStack_500 = auStack_2c0;
+                pGVar7 = GStack_500;
+            }
+            else
+            {
+                auStack_2c0 = this.GetCharObj_Leader(this_03);
+                auStack_5c0 = auStack_2c0;
+                pGVar7 = auStack_5c0;
+            }
+            auStack_140 = pGVar7;
+            SetLeader(auStack_140);
+            this.ClearSeletedChar();
+            SoundHelper.Play("se_ui_dungeon 01_standby_02", 0.0f);
+        }
+        return;
+    }
+
+    public void InitBlocks()
+    {
+        int iVar1;
+        string n;
+        Transform pTVar2;
+        GameObject pGVar3;
+        int uVar6;
+        long lVar7;
+        int uVar8;
+        GameObject[,] pGVar9;
+        int iStack_68;
+        int uStack_64;
+
+        uVar6 = 0;
+        do
+        {
+            iVar1 = this.JGDKIPGJKKE.GetLength(0);
+            if ((iVar1) <= (uVar6))
+            {
+                return;
+            }
+            uVar8 = 0;
+            while (true)
+            {
+                iVar1 = this.JGDKIPGJKKE.GetLength(1);
+                if ((iVar1) <= (uVar8))
+                {
+                    break;
+                }
+                uStack_64 = uVar8;
+                iVar1 = this.JGDKIPGJKKE.GetLength(0);
+                iStack_68 = (uVar6) + ((iVar1) * (uVar8));
+                n = UtilityClass.StrFormat("Background/Info_Arrange/Slots/Slots{0}/Slot_{1}/Disable", uStack_64.ToString(), iStack_68.ToString());
+                pGVar9 = this.JGDKIPGJKKE;
+                pTVar2 = this.transform;
+                pTVar2 = pTVar2.Find(n);
+                pGVar3 = pTVar2.gameObject;
+                lVar7 = uVar8;
+                uVar8 = (uVar8) + (1);
+                pGVar9[uVar6, lVar7] = pGVar3;
+            }
+            uVar6 = (uVar6) + (1);
+        } while (true);
+    }
+
+    public void InitArrangedSlots()
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager pTVar3;
+        GameInfo this_00;
+        Transform pTVar4;
+        GameObject original;
+        GameObject this_01;
+        Transform pTVar5;
+        GameObject BGPFPBHEKJL;
+        UserInfo this_05;
+        List<ArrangedChar> this_06;
+        TableManager this_07;
+        int index;
+
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar8;
+        UI_Ready_Arrangement_Slot_MyCharacter pUVar9;
+        GameObject[,] pGVar10;
+        long lVar11;
+        int uVar12;
+        int uVar13;
+        StageUserPlacementTableStr GVar14;
+        Vector3 VVar15;
+        CharacterObj GStack_420;
+        CharacterObj auStack_360;
+        ArrangedChar auStack_2a0;
+        ArrangedChar auStack_198;
+
+        pTVar3 = TableManager.Instance;
+        this_00 = GameInfo.Instance;
+        var auStack_198_stg = this_00.CurrentStage;
+        GVar14 = pTVar3.GetStageUserPlacementTable(auStack_198_stg.mUserPlacementTableID);
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Background/Info_Arrange/MyCharacter_Original");
+        original = pTVar4.gameObject;
+        UtilityClass.SetActiveSafe(original, false);
+        uVar13 = 0;
+        do
+        {
+            iVar2 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar2) <= (uVar13))
+            {
+                this_05 = UserInfo.Instance;
+                this_06 = this_05.LoadArrangedChars(false);
+                index = 0;
+                do
+                {
+                    iVar2 = this_06.Count;
+                    if ((iVar2) <= (index))
+                    {
+                        return;
+                    }
+                    auStack_198 = this_06[index];
+                    if ((auStack_198.mIsFriend) == (false))
+                    {
+                        auStack_198 = this_06[index];
+                        if ((auStack_198.mCharObj.mID) != (0))
+                        {
+                            pTVar3 = TableManager.Instance;
+                            this_07 = TableManager.Instance;
+                            auStack_198 = this_06[index];
+                            var auStack_2a0_t = this_07.GetCharacterTable(auStack_198.mCharObj.mID);
+                            bVar1 = pTVar3.IsBlockedFunctionControlInt("char_batch_dimmed", auStack_2a0_t.mCharacterGroupUID);
+                            if (!(bVar1))
+                            {
+                                pUVar8 = this.MHDLOBAJGLM;
+                                auStack_198 = this_06[index];
+                                iVar2 = auStack_198.mX;
+                                lVar11 = auStack_198.mX;
+                                auStack_2a0 = this_06[index];
+                                pUVar9 = pUVar8[lVar11, auStack_2a0.mY];
+                                bVar1 = pUVar9 != null;
+                                if (bVar1)
+                                {
+                                    auStack_198 = this_06[index];
+                                    auStack_360 = auStack_198.mCharObj;
+                                    GStack_420 = auStack_360;
+                                    pUVar9.SetCharacter(GStack_420);
+                                    auStack_2a0 = this_06[index];
+                                    pUVar9.SetLeader((auStack_2a0.mIsLeader) != (false));
+                                }
+                            }
+                        }
+                    }
+                    index = (index) + (1);
+                } while (true);
+            }
+            uVar12 = 0;
+            while (true)
+            {
+                iVar2 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar2) <= (uVar12))
+                {
+                    break;
+                }
+                UPVector2 auStack_198_uv = new(0, 0);
+                bVar1 = GVar14.mLocationInfoDictionary.ContainsKey(auStack_198_uv);
+                if (bVar1)
+                {
+                    this_01 = GameObject.Instantiate<GameObject>(original);
+                    pUVar9 = this_01.AddComponent<UI_Ready_Arrangement_Slot_MyCharacter>();
+                    pTVar4 = pUVar9.transform;
+                    pGVar10 = this.GJGLNHFEMCC;
+                    pTVar5 = pGVar10[uVar13, uVar12].transform;
+                    pTVar5 = pTVar5.parent;
+                    pTVar4.parent = pTVar5;
+                    pTVar4 = pUVar9.transform;
+                    VVar15 = Vector3.zero;
+                    pTVar4.localPosition = VVar15;
+                    pTVar4 = pUVar9.transform;
+                    VVar15 = Vector3.one;
+                    pTVar4.localScale = VVar15;
+                    var auStack_198_v = new Vector2(uVar13, uVar12);
+                    pUVar9.Init(this, auStack_198_v, ClickArrangedSlot, TurnOnRange, TurnOffRange, string.Empty);
+                    BGPFPBHEKJL = pUVar9.gameObject;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    pUVar8 = this.MHDLOBAJGLM;
+                    pUVar8[uVar13, uVar12] = pUVar9;
+                }
+                uVar12 = (uVar12) + (1);
+            }
+            uVar13 = (uVar13) + (1);
+        } while (true);
+    }
+
+    public void InitCharTabs()
+    {
+        Transform pTVar1;
+        TableManager pTVar4;
+        string pSVar5;
+        UILabel pUVar6;
+
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("List/Button_tab-myteam");
+        var pOVar2 = pTVar1.GetComponent<UIToggle>();
+        EventDelegate.Add(pOVar2.onChange, () =>
+        {
+            bool bVar1;
+            bVar1 = pOVar2.value;
+            if (bVar1)
+            {
+                this.ClearSeletedChar();
+                return;
+            }
+            return;
+        });
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("battleready0005");
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("List/Button_tab-myteam/Sprite-toggle/Label");
+        pUVar6 = pTVar1.GetComponent<UILabel>();
+        pUVar6.text = pSVar5;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("List/Button_tab-myteam/Background/Label");
+        pUVar6 = pTVar1.GetComponent<UILabel>();
+        pUVar6.text = pSVar5;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("List/Button_tab-Friend");
+        pOVar2 = pTVar1.GetComponent<UIToggle>();
+        EventDelegate.Add(pOVar2.onChange, () =>
+        {
+            bool bVar1;
+            TableManager pTVar2;
+            CommonMessageBox this_00;
+            string NIALLLEJJJA;
+
+            bVar1 = pOVar2.value;
+            if (!(bVar1))
+            {
+                return;
+            }
+            pTVar2 = TableManager.Instance;
+            bVar1 = pTVar2.IsBlockedFunctionControl("ui_ready_friend");
+            this.ClearSeletedChar();
+            if (bVar1)
+            {
+                this_00 = CommonMessageBox.Instance;
+                pTVar2 = TableManager.Instance;
+                NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+                this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+                return;
+            }
+            this.SetFriendList();
+            return;
+        });
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("battleready0006");
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("List/Button_tab-Friend/Sprite-toggle/Label");
+        pUVar6 = pTVar1.GetComponent<UILabel>();
+        pUVar6.text = pSVar5;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("List/Button_tab-Friend/Background/Label");
+        pUVar6 = pTVar1.GetComponent<UILabel>();
+        pUVar6.text = pSVar5;
+        return;
+    }
+
+    public void InitCombatPower()
+    {
+        Transform pTVar1;
+        GameObject pGVar2;
+        UILabel pUVar5;
+        TableManager pTVar6;
+        string pSVar7;
+        GameObject[] pGVar8;
+
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Difficult Level");
+        pGVar2 = pTVar1.gameObject;
+        pGVar8 = this.HAOJPENAFEE;
+        this.LIIBKNKDPID = pGVar2;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Difficult Level/VERY EASY");
+        pGVar2 = pTVar1.gameObject;
+        pGVar8[0] = pGVar2;
+        pGVar8 = this.HAOJPENAFEE;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Difficult Level/EASY");
+        pGVar2 = pTVar1.gameObject;
+        pGVar8[1] = pGVar2;
+        pGVar8 = this.HAOJPENAFEE;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Difficult Level/NORMAL");
+        pGVar2 = pTVar1.gameObject;
+        pGVar8[2] = pGVar2;
+        pGVar8 = this.HAOJPENAFEE;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Difficult Level/HARD");
+        pGVar2 = pTVar1.gameObject;
+        pGVar8[3] = pGVar2;
+        pGVar8 = this.HAOJPENAFEE;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Difficult Level/VERY HARD");
+        pGVar2 = pTVar1.gameObject;
+        pGVar8[4] = pGVar2;
+        pGVar8 = this.HAOJPENAFEE;
+        pUVar5 = pGVar8[0].GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar7 = pTVar6.GetDescription("difficulty_txt_01");
+        pUVar5.text = pSVar7;
+        pGVar8 = this.HAOJPENAFEE;
+        pUVar5 = pGVar8[1].GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar7 = pTVar6.GetDescription("difficulty_txt_02");
+        if ((pUVar5) != (null))
+        {
+            pUVar5.text = pSVar7;
+            pGVar8 = this.HAOJPENAFEE;
+            pUVar5 = pGVar8[2].GetComponent<UILabel>();
+            pTVar6 = TableManager.Instance;
+            pSVar7 = pTVar6.GetDescription("difficulty_txt_03");
+            pUVar5.text = pSVar7;
+            pGVar8 = this.HAOJPENAFEE;
+            if ((pGVar8[3]) != (null))
+            {
+                pUVar5 = pGVar8[3].GetComponent<UILabel>();
+                pTVar6 = TableManager.Instance;
+                pSVar7 = pTVar6.GetDescription("difficulty_txt_04");
+                pUVar5.text = pSVar7;
+                pGVar8 = this.HAOJPENAFEE;
+                if ((4) < (pGVar8.Length))
+                {
+                    pUVar5 = pGVar8[4].GetComponent<UILabel>();
+                    pTVar6 = TableManager.Instance;
+                    if ((pTVar6) != (null))
+                    {
+                        pSVar7 = pTVar6.GetDescription("difficulty_txt_05");
+                        if ((pUVar5) != (null))
+                        {
+                            pUVar5.text = pSVar7;
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public void InitEnemies()
+    {
+        int iVar1;
+        Transform pTVar2;
+        GameObject original;
+        GameObject this_00;
+        UI_Ready_Arrangement_Slot_Enemy this_01;
+        Transform pTVar4;
+        GameObject BGPFPBHEKJL;
+        UI_Ready_Arrangement_Slot_Enemy[,] pUVar5;
+        GameObject[,] pGVar6;
+        int uVar8;
+        int uVar9;
+        Vector3 VVar10;
+        Vector2 VStack_88;
+
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Background/Info_Arrange/Enemy_Original");
+        original = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(original, false);
+        uVar8 = 0;
+        do
+        {
+            iVar1 = this.JMNKMOMEJIJ.GetLength(0);
+            if ((iVar1) <= (uVar8))
+            {
+                this.SetRound(0);
+                return;
+            }
+            uVar9 = 0;
+            while (true)
+            {
+                iVar1 = this.JMNKMOMEJIJ.GetLength(1);
+                if ((iVar1) <= (uVar9))
+                {
+                    break;
+                }
+                this_00 = GameObject.Instantiate<GameObject>(original);
+                this_01 = this_00.AddComponent<UI_Ready_Arrangement_Slot_Enemy>();
+                VStack_88 = new(uVar8, uVar9);
+                this_01.Init(VStack_88);
+                pTVar2 = this_01.transform;
+                pGVar6 = this.GJGLNHFEMCC;
+                pTVar4 = pGVar6[uVar8, uVar9].transform;
+                pTVar4 = pTVar4.parent;
+                pTVar2.parent = pTVar4;
+                pTVar2 = this_01.transform;
+                VVar10 = Vector3.zero;
+                pTVar2.localPosition = VVar10;
+                pTVar2 = this_01.transform;
+                VVar10 = Vector3.one;
+                pTVar2.localScale = VVar10;
+                pUVar5 = this.JMNKMOMEJIJ;
+                pUVar5[uVar8, uVar9] = this_01;
+                BGPFPBHEKJL = this_01.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                uVar9 = (uVar9) + (1);
+            }
+            uVar8 = (uVar8) + (1);
+        } while (true);
+    }
+
+    public void InitFirstTurn()
+    {
+        TableManager pTVar1;
+        GameInfo this_00;
+        Transform pTVar2;
+        GameObject pGVar3;
+        UILabel pUVar4;
+        string pSVar5;
+        StageStr GStack_268;
+        RoundTableStr GStack_170;
+        StageStr GStack_148;
+
+        pTVar1 = TableManager.Instance;
+        this_00 = GameInfo.Instance;
+        GStack_148 = this_00.CurrentStage;
+        GStack_268 = GStack_148;
+        GStack_170 = pTVar1.GetRoundTable(GStack_268, 0);
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Background/Info/Player/Add_Firstattack");
+        pGVar3 = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, (GStack_170.mStartTurnTypeEnum) == ESTAGE_START_TURN_TYPE.USER_TURN);
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Background/Info/Label - PlayerTurn");
+        pGVar3 = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, (GStack_170.mStartTurnTypeEnum) == ESTAGE_START_TURN_TYPE.USER_TURN);
+        pUVar4 = pGVar3.GetComponent<UILabel>();
+        pTVar1 = TableManager.Instance;
+        pSVar5 = pTVar1.GetDescription("battle0041");
+        pUVar4.text = pSVar5;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Background/Info/Enemy/Add_Firstattack");
+        pGVar3 = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, (GStack_170.mStartTurnTypeEnum) == ESTAGE_START_TURN_TYPE.ENEMY_TURN);
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Background/Info/Label - EnemyTurn");
+        pGVar3 = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, (GStack_170.mStartTurnTypeEnum) == ESTAGE_START_TURN_TYPE.ENEMY_TURN);
+        pUVar4 = pGVar3.GetComponent<UILabel>();
+        pTVar1 = TableManager.Instance;
+        pSVar5 = pTVar1.GetDescription("battle0040");
+        pUVar4.text = pSVar5;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Background/Info/Label - RandomTurn");
+        pGVar3 = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, (GStack_170.mStartTurnTypeEnum) == ESTAGE_START_TURN_TYPE.RANDOM);
+        pUVar4 = pGVar3.GetComponent<UILabel>();
+        pTVar1 = TableManager.Instance;
+        pSVar5 = pTVar1.GetDescription("battleready0054");
+        pUVar4.text = pSVar5;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Background/Info/Label");
+        pUVar4 = pTVar2.GetComponent<UILabel>();
+        pTVar1 = TableManager.Instance;
+        pSVar5 = pTVar1.GetDescription("battleready0046");
+        pUVar4.text = pSVar5;
+        return;
+    }
+
+    public void InitGoalButton()
+    {
+        Transform pTVar1;
+        UIEventTrigger this_00;
+        GameInfo pGVar2;
+        UILabel pUVar3;
+        TableManager pTVar4;
+        string pSVar5;
+        StageStr GStack_148;
+
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Btn_Objective");
+        this_00 = pTVar1.GetComponent<UIEventTrigger>();
+        pGVar2 = GameInfo.Instance;
+        GStack_148 = pGVar2.CurrentStage;
+        if ((GStack_148.mStageSkillTableID) == (0))
+        {
+            pGVar2 = GameInfo.Instance;
+            GStack_148 = pGVar2.CurrentStage;
+            if ((GStack_148.mCompulsoryAttackRange) == (0))
+            {
+                pTVar1 = this_00.transform;
+                pTVar1 = pTVar1.Find("Background/Label");
+                pUVar3 = pTVar1.GetComponent<UILabel>();
+                pTVar4 = TableManager.Instance;
+                pSVar5 = pTVar4.GetDescription("battleready0038");
+                pUVar3.text = pSVar5;
+                EventDelegate.Set(this_00.onPress, () =>
+                {
+                    UIManager this_00;
+                    Transform this_02;
+                    Transform value;
+
+                    this_00 = UIManager.Instance;
+                    var this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Story) as UI_Goal_Ready_Story;
+                    this_01.Init();
+                    this_01.SetData(false, true);
+                    this_02 = this_01.transform;
+                    value = this.transform;
+                    this_02.parent = value;
+                    return;
+                });
+                EventDelegate.Set(this_00.onRelease, () =>
+                {
+                    UIManager this_00;
+
+                    this_00 = UIManager.Instance;
+                    this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Story);
+                    return;
+                });
+                return;
+            }
+        }
+        pTVar1 = this_00.transform;
+        pTVar1 = pTVar1.Find("Background/Label");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("battleready0039");
+        pUVar3.text = pSVar5;
+        EventDelegate.Set(this_00.onPress, () =>
+        {
+            UIManager this_00;
+            UI_Goal_Ready_Dungeon this_01;
+            Transform this_02;
+            Transform value;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Dungeon) as UI_Goal_Ready_Dungeon;
+            pUVar3 = this_01.klass;
+            this_01.Init();
+            this_01.SetInfoData();
+            this_02 = this_01.transform;
+            value = this.transform;
+            this_02.parent = value;
+            return;
+        });
+        EventDelegate.Set(this_00.onRelease, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Dungeon);
+            return;
+        });
+        return;
+    }
+
+    public void InitLeader()
+    {
+        int iVar1;
+        Transform pTVar2;
+        GameObject this_00;
+        UI_Ready_LeaderSlot pUVar3;
+        UILabel pUVar4;
+        UserInfo this_02;
+        List<ArrangedChar> this_03;
+        int index;
+        CharacterObj GStack_2e8;
+        ArrangedChar auStack_228;
+        CharacterObj GStack_120;
+
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("LeaderSlot");
+        this_00 = pTVar2.gameObject;
+        pUVar3 = this_00.AddComponent<UI_Ready_LeaderSlot>();
+        this.HAJCHLCHPKB = pUVar3;
+        pUVar3.Init(Base_UI_Ready.eTEAM._1, ClickLeaderSlot);
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Leader_Info/Label_description");
+        pUVar4 = pTVar2.GetComponent<UILabel>();
+        this.LBPNDNABHID = pUVar4;
+        this_02 = UserInfo.Instance;
+        this_03 = this_02.LoadArrangedChars(false);
+        pUVar3 = this.HAJCHLCHPKB;
+        pUVar4 = this.LBPNDNABHID;
+        GStack_120 = new();
+        this.SetLeaderSlot(pUVar3, pUVar4, GStack_120);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_03.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            auStack_228 = this_03[index];
+            if ((auStack_228.mIsLeader) != (false))
+            {
+                pUVar3 = this.HAJCHLCHPKB;
+                pUVar4 = this.LBPNDNABHID;
+                auStack_228 = this_03[index];
+                GStack_2e8 = auStack_228.mCharObj;
+                this.SetLeaderSlot(pUVar3, pUVar4, GStack_2e8);
+            }
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void InitLeftInfo()
+    {
+        Transform pTVar1;
+        UILabel pUVar2;
+        GameInfo this_00;
+        string LNENGBAHBKI;
+        GameObject pGVar3;
+        StageStr GStack_138;
+        int iStack_34;
+
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Background/Info/Enemy/Count");
+        pUVar2 = pTVar1.GetComponent<UILabel>();
+        this.AMMEJJHOBBK = pUVar2;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Background/Info/Player/Total");
+        pUVar2 = pTVar1.GetComponent<UILabel>();
+        this_00 = GameInfo.Instance;
+        GStack_138 = this_00.CurrentStage;
+        iStack_34 = GStack_138.mUser_character;
+        LNENGBAHBKI = UtilityClass.StrFormat("/{0}", iStack_34.ToString());
+        pUVar2.text = LNENGBAHBKI;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Background/Info/Player/Count");
+        pUVar2 = pTVar1.GetComponent<UILabel>();
+        this.EGIGBKBLNJF = pUVar2;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Background/Info/Player/Effect");
+        pGVar3 = pTVar1.gameObject;
+        this.PDLFFHLFJDH = pGVar3;
+        this.SetCharacterNumber();
+        return;
+    }
+
+    public void InitRange()
+    {
+        int iVar1;
+        string n;
+        Transform pTVar2;
+        GameObject pGVar3;
+        int uVar6;
+        long lVar7;
+        int uVar8;
+        GameObject[,] pGVar9;
+        int iStack_68;
+        int uStack_64;
+
+        uVar6 = 0;
+        do
+        {
+            iVar1 = this.GJGLNHFEMCC.GetLength(0);
+            if ((iVar1) <= (uVar6))
+            {
+                this.TurnOffRange();
+                return;
+            }
+            uVar8 = 0;
+            while (true)
+            {
+                iVar1 = this.GJGLNHFEMCC.GetLength(1);
+                if ((iVar1) <= (uVar8))
+                {
+                    break;
+                }
+                uStack_64 = uVar8;
+                iVar1 = this.GJGLNHFEMCC.GetLength(0);
+                iStack_68 = (uVar6) + ((iVar1) * (uVar8));
+                n = UtilityClass.StrFormat("Background/Info_Arrange/Slots/Slots{0}/Slot_{1}/Range", uStack_64.ToString(), iStack_68.ToString());
+                pGVar9 = this.GJGLNHFEMCC;
+                pTVar2 = this.transform;
+                pTVar2 = pTVar2.Find(n);
+                pGVar3 = pTVar2.gameObject;
+                lVar7 = uVar8;
+                uVar8 = (uVar8) + (1);
+                pGVar9[uVar6, lVar7] = pGVar3;
+            }
+            uVar6 = (uVar6) + (1);
+        } while (true);
+    }
+
+    public void InitRank()
+    {
+        GameDefine.ESTAGE_TYPE GVar1;
+        Transform pTVar2;
+        UISprite this_00;
+        GameInfo pGVar3;
+        GameInfo this_01;
+        GameObject pGVar4;
+        string ppSVar5;
+        DungeonStageObj GStack_170;
+        StageStr GStack_138;
+
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Rank/Sprite");
+        this_00 = pTVar2.GetComponent<UISprite>();
+        pGVar3 = GameInfo.Instance;
+        this_01 = GameInfo.Instance;
+        GStack_138 = this_01.CurrentStage;
+        GStack_170 = pGVar3.GetStageInProgress(GStack_138.mID);
+        pTVar2 = this_00.transform;
+        pTVar2 = pTVar2.parent;
+        pGVar4 = pTVar2.gameObject;
+        pGVar3 = GameInfo.Instance;
+        GVar1 = pGVar3.GetStageType();
+        UtilityClass.SetActiveSafe(pGVar4, GVar1 == ESTAGE_TYPE.STORY_STAGE);
+        if ((GStack_170.mRank) == BattleRank.S)
+        {
+            ppSVar5 = "ui_re_rank_s";
+        }
+        else if (GStack_170.mRank == BattleRank.A)
+        {
+            ppSVar5 = "ui_re_rank_a";
+        }
+        else
+        {
+            if ((GStack_170.mRank) == BattleRank.None)
+            {
+                pTVar2 = this_00.transform;
+                pTVar2 = pTVar2.parent;
+                pGVar4 = pTVar2.gameObject;
+                UtilityClass.SetActiveSafe(pGVar4, false);
+                UIUtilityClass.SetTextImageSprite(this_00);
+                return;
+            }
+            ppSVar5 = "ui_re_rank_b";
+        }
+        this_00.spriteName = ppSVar5;
+        UIUtilityClass.SetTextImageSprite(this_00);
+        return;
+    }
+
+    public void InitRoundTab()
+    {
+        int iVar1;
+        int iVar2;
+        GameInfo this_00;
+        string n;
+        Transform pTVar4;
+        UILabel this_02;
+        TableManager this_03;
+        string pSVar5;
+        GameObject BGPFPBHEKJL;
+        int iVar7;
+        int iStack_15c;
+        StageStr GStack_158;
+
+        this_00 = GameInfo.Instance;
+        GStack_158 = this_00.CurrentStage;
+        iVar2 = GStack_158.mRoundTableIDList.Count;
+        iVar7 = 0;
+        do
+        {
+            iVar1 = (iVar7) + (1);
+            n = UtilityClass.StrFormat("Background/Round/Tab_Round{0}", iVar1.ToString());
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find(n);
+            pTVar4 = pTVar4.Find("Checkmark/Label");
+            this_02 = pTVar4.GetComponent<UILabel>();
+            this_03 = TableManager.Instance;
+            pSVar5 = this_03.GetDescription("battleready0003");
+            iStack_15c = iVar1;
+            pSVar5 = UtilityClass.StrFormat(pSVar5, iStack_15c.ToString());
+            this_02.text = pSVar5;
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find(n);
+            var pOVar6 = pTVar4.GetComponent<UIToggle>();
+            EventDelegate.Add(pOVar6.onChange, () =>
+            {
+                bool bVar1;
+
+                bVar1 = pOVar6.value;
+                if (bVar1)
+                {
+                    this.SetRound(iVar7);
+                    return;
+                }
+                return;
+            });
+            if ((iVar2) <= (iVar7))
+            {
+                BGPFPBHEKJL = pOVar6.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            }
+            iVar7 = iVar1;
+        } while ((iVar1) != (3));
+        return;
+    }
+
+    public void InitSlot_Friend(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
+    {
+        GameInfo this_00;
+        StageStr GStack_138;
+
+        this_00 = GameInfo.Instance;
+        GStack_138 = this_00.CurrentStage;
+        if ((GStack_138.mCompulsoryAttackRange) == (0))
+        {
+            this.InitSlot_FriendNormal(KPABBBGBLAP, FGNBLEPEEJI);
+        }
+        else
+        {
+            this.InitSlot_FriendCompulsoryAttackRange(KPABBBGBLAP, FGNBLEPEEJI);
+        }
+        return;
+    }
+
+    public void InitStageInfo()
+    {
+        bool bVar1;
+        Transform pTVar2;
+        GameObject BGPFPBHEKJL;
+        UIEventTrigger this_00;
+        UILabel this_01;
+        TableManager this_02;
+        string LNENGBAHBKI;
+
+        bVar1 = IsLimitArrange();
+        if (!(bVar1))
+        {
+            return;
+        }
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("UI_Ready_Btn_Info");
+        BGPFPBHEKJL = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this_00 = BGPFPBHEKJL.GetComponent<UIEventTrigger>();
+        pTVar2 = this_00.transform;
+        pTVar2 = pTVar2.Find("Background/Label");
+        this_01 = pTVar2.GetComponent<UILabel>();
+        this_02 = TableManager.Instance;
+        LNENGBAHBKI = this_02.GetDescription("battleready0039");
+        this_01.text = LNENGBAHBKI;
+        EventDelegate.Set(this_00.onPress, () =>
+        {
+            UIManager this_00;
+            UI_Goal_Ready_Pvp this_01;
+            Transform this_02;
+            Transform value;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Pvp) as UI_Goal_Ready_Pvp;
+            this_01.Init(UI_Goal_Ready_Pvp.eTYPE.ONLYONEATTACKRANGE);
+            this_02 = this_01.transform;
+            value = this.transform;
+            this_02.parent = value;
+            return;
+        });
+        EventDelegate.Set(this_00.onRelease, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Pvp);
+            return;
+        });
+        return;
+    }
+
+    public void InitStageLv()
+    {
+        ComplexType GVar1;
+        Transform pTVar2;
+        UILabel this_00;
+        GameInfo this_01;
+        TableManager this_02;
+        string LNENGBAHBKI;
+        GameObject pGVar3;
+        UITable pUVar4;
+        string ppSVar5;
+
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("StageFrame/Name/Level");
+        this_00 = pTVar2.GetComponent<UILabel>();
+        this_01 = GameInfo.Instance;
+        GVar1 = this_01.CurrentComplex;
+        if ((GVar1) == (GameDefine.ComplexType.HELL))
+        {
+            this_02 = TableManager.Instance;
+            ppSVar5 = "selectstage_0003";
+        }
+        else if (GVar1 == GameDefine.ComplexType.HARD)
+        {
+            this_02 = TableManager.Instance;
+            ppSVar5 = "selectstage_0002";
+        }
+        else
+        {
+            if ((GVar1) != (GameDefine.ComplexType.NORMAL))
+            {
+                pGVar3 = this_00.gameObject;
+                UtilityClass.SetActiveSafe(pGVar3, false);
+                pTVar2 = this.transform;
+                pTVar2 = pTVar2.Find("StageFrame/Name/Bar");
+                pGVar3 = pTVar2.gameObject;
+                UtilityClass.SetActiveSafe(pGVar3, false);
+                pTVar2 = this.transform;
+                pTVar2 = pTVar2.Find("StageFrame/Name");
+                pUVar4 = pTVar2.GetComponent<UITable>();
+                pUVar4.Reposition();
+                return;
+            }
+            this_02 = TableManager.Instance;
+            ppSVar5 = "selectstage_0001";
+        }
+        LNENGBAHBKI = this_02.GetDescription(ppSVar5);
+        this_00.text = LNENGBAHBKI;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("StageFrame/Name");
+        pUVar4 = pTVar2.GetComponent<UITable>();
+        pUVar4.Reposition();
+        return;
+    }
+
+    public void InitStartButton()
+    {
+        Transform pTVar1;
+        UIButton pUVar2;
+        UISprite this_01;
+        TableManager pTVar3;
+        GameInfo this_02;
+        UIAtlas LNENGBAHBKI;
+        UILabel pUVar4;
+        string pSVar5;
+        int iStack_1a4;
+        CommonRscStr GStack_1a0;
+        GoodsStr GStack_180;
+        StageStr GStack_138;
+
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Btn_GameStart");
+        pUVar2 = pTVar1.GetComponent<UIButton>();
+        EventDelegate.Set(pUVar2.onClick, StartBattle);
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Btn_GameStart/Background/Label-cost/Icon");
+        this_01 = pTVar1.GetComponent<UISprite>();
+        pTVar3 = TableManager.Instance;
+        this_02 = GameInfo.Instance;
+        GStack_138 = this_02.CurrentStage;
+        GStack_180 = pTVar3.GetGoodsTable(GStack_138.mTicket_type);
+        pTVar3 = TableManager.Instance;
+        GStack_1a0 = pTVar3.GetCommonRscInfo(GStack_180.mReward_ResourceId);
+        LNENGBAHBKI = UIUtilityClass.LoadAtlas(GStack_1a0.mRsc1);
+        this_01.atlas = LNENGBAHBKI;
+        this_01.spriteName = GStack_1a0.mRsc1_Sprite;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Btn_GameStart/Background/Label");
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar3 = TableManager.Instance;
+        pSVar5 = pTVar3.GetDescription("battleready0035");
+        pUVar4.text = pSVar5;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Btn_GameStart/Background/Label-cost");
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        iStack_1a4 = UIUtilityClass.GetNeedTicket();
+        pSVar5 = UtilityClass.StrFormat("-{0}", iStack_1a4.ToString());
+        pUVar4.text = pSVar5;
+        return;
+    }
+
+    public void ReFriendRepresentativeList()
+    {
+        Transform pTVar1;
+        UILabel pUVar2;
+        NetworkManager this_01;
+        HttpData_FriendRepresentativeList BMNGCPCMGPJ;
+        FriendRepresentativeObj GStack_158;
+
+        GStack_158 = this.GetArrangedFriendRepObj();
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("List/Info_FriendCharList/Scroll View/Label_None");
+        pUVar2 = pTVar1.GetComponent<UILabel>();
+        this_01 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new();
+        this_01.SendPacket<HttpData_FriendRepresentativeList>(BMNGCPCMGPJ, (GDCDAPAAKAG) =>
+        {
+            bool bVar2;
+            int iVar3;
+            GameDefine.ESORT_ORDER HJPNBNKHEJO;
+            GameDefine.ESORT_DIRECTION NJCBOPDJKFA;
+            List<FriendRepresentativeObj> pLVar4;
+            List<object> this_00;
+            Dictionary<string, object> GNBGAECDLEP;
+            UserInfo pUVar5;
+            GameObject BGPFPBHEKJL;
+            UI_Ready_Arrangement_Slot_MyCharacter this_01;
+            List<CharacterObj> pLVar6;
+            UI_UPGridReuse this_02;
+            int index;
+            CharacterObj GStack_350;
+            FriendRepresentativeObj GStack_290;
+            FriendRepresentativeObj GStack_178;
+
+            pLVar4 = new();
+            this.AIEMIIJGOHN = pLVar4;
+            bVar2 = GDCDAPAAKAG.ContainsKey("friend_representative_list");
+            if (bVar2)
+            {
+                this_00 = GDCDAPAAKAG["friend_representative_list"] as List<object>;
+                index = 0;
+                while (true)
+                {
+                    iVar3 = this_00.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        break;
+                    }
+                    pLVar4 = this.AIEMIIJGOHN;
+                    GNBGAECDLEP = this_00[index] as Dictionary<string, object>;
+                    GStack_290 = ServerObjectParser.ParseFriendRepresentativeList(GNBGAECDLEP);
+                    GStack_178 = GStack_290;
+                    pLVar4.Add(GStack_178);
+                    index = (index) + (1);
+                }
+            }
+            pLVar4 = this.AIEMIIJGOHN;
+            pUVar5 = UserInfo.Instance;
+            HJPNBNKHEJO = pUVar5.LoadSortOrder(GameDefine.ECHARACTER_MATERIAL_TYPE.NONE);
+            pUVar5 = UserInfo.Instance;
+            NJCBOPDJKFA = pUVar5.LoadSortDirection(GameDefine.ECHARACTER_MATERIAL_TYPE.NONE);
+            pLVar4 = UIUtilityClass.GetSortedFriendRepObjs(pLVar4, HJPNBNKHEJO, NJCBOPDJKFA);
+            this.AIEMIIJGOHN = pLVar4;
+            this_02 = this.FFGEGLEJKLH;
+            iVar3 = this.AIEMIIJGOHN.Count;
+            this_02.UpdateSlotDatas(iVar3);
+            BGPFPBHEKJL = pUVar2.gameObject;
+            pLVar4 = this.AIEMIIJGOHN;
+            iVar3 = pLVar4.Count;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, (iVar3) == (0));
+            this_01 = GetArrangedSlot(GStack_158.mCharObj);
+            GStack_350 = new();
+            this_01.SetCharacter(GStack_350);
+            this.ClearSeletedChar();
+            pLVar6 = this.GetArrangedChars();
+            iVar3 = pLVar6.Count;
+            CharacterObj GStack_178_ch;
+            if ((iVar3) < (1))
+            {
+                GStack_178_ch = new();
+            }
+            else
+            {
+                pLVar6 = this.GetArrangedChars();
+                pLVar6 = this.GetSortedCharObjs(pLVar6);
+                GStack_178_ch = pLVar6[0];
+            }
+            SetLeader(GStack_178_ch);
+            return;
+        }, true);
+        return;
+    }
+
+    public void SetCombatPower()
+    {
+        int iVar1;
+        GameDefine.ECOMBAT_POWER_LEVEL GVar2;
+        GameInfo pGVar3;
+        List<CharacterObj> pLVar4;
+        bool LNENGBAHBKI;
+        GameObject pGVar7;
+        GameObject[] pGVar8;
+        uint uVar9;
+        CharacterObj GStack_2c8;
+        CharacterObj GStack_208;
+        StageStr GStack_148;
+
+        pGVar3 = GameInfo.Instance;
+        GStack_148 = pGVar3.CurrentStage;
+        if ((GStack_148.mDifficulty) != (0))
+        {
+            pLVar4 = this.GetArrangedChars();
+            iVar1 = pLVar4.Count;
+            if ((iVar1) != (0))
+            {
+                pGVar7 = this.LIIBKNKDPID;
+                UtilityClass.SetActiveSafe(pGVar7, true);
+                pLVar4 = this.GetArrangedChars();
+                GStack_208 = this.HAJCHLCHPKB.mCharObj;
+                GStack_2c8 = GStack_208;
+                iVar1 = UIUtilityClass.GetCombatPower_Arranged(pLVar4, GStack_2c8);
+                pGVar3 = GameInfo.Instance;
+                GStack_148 = pGVar3.CurrentStage;
+                GVar2 = UIUtilityClass.GetCombatLevel(iVar1, GStack_148.mDifficulty);
+                uVar9 = 0;
+                while (true)
+                {
+                    pGVar8 = this.HAOJPENAFEE;
+                    if ((pGVar8.Length) <= (uVar9))
+                    {
+                        break;
+                    }
+                    pGVar7 = pGVar8[uVar9];
+                    UtilityClass.SetActiveSafe(pGVar7, false);
+                    uVar9 = (uVar9) + (1);
+                }
+                pGVar7 = pGVar8[(int) GVar2 - 1];
+                LNENGBAHBKI = true;
+                UtilityClass.SetActiveSafe(pGVar7, LNENGBAHBKI);
+                return;
+            }
+        }
+        pGVar7 = this.LIIBKNKDPID;
+        LNENGBAHBKI = false;
+        UtilityClass.SetActiveSafe(pGVar7, LNENGBAHBKI);
+        return;
+    }
+
+    public void ArrangeCharacter(CharacterObj EANLOPNHBIE, Vector2 POPOPJDMDDO, bool PIOJOPNLCPD)
+    {
+        bool bVar1;
+        UI_Ready_Arrangement_Slot_MyCharacter this_00;
+        IEnumerator routine;
+        Coroutine pCVar3;
+        bool uVar6;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar9;
+        UI_Ready_Arrangement_Slot_MyCharacter this_01;
+        CharacterObj auStack_670;
+        CharacterObj GStack_5b0;
+        CharacterObj aEStack_4f0;
+        CharacterObj GStack_430;
+        CharacterObj GStack_370;
+        CharacterObj auStack_2b0;
+        CharacterObj aEStack_1f0;
+        CharacterObj GStack_130;
+
+        this.TurnOffRange();
+        auStack_2b0 = EANLOPNHBIE;
+        GStack_130 = auStack_2b0;
+        this_00 = GetArrangedSlot(GStack_130);
+        pUVar9 = this.MHDLOBAJGLM;
+        this_01 = pUVar9[(int)POPOPJDMDDO.x, (int)POPOPJDMDDO.y];
+        bVar1 = this_00 != null;
+        if (bVar1)
+        {
+            GStack_130 = this_01.mCharObj;
+            GStack_370 = GStack_130;
+            this_00.SetCharacter(GStack_370);
+        }
+        else
+        {
+            GStack_130 = this_01.mCharObj;
+            aEStack_1f0 = GStack_130;
+            GStack_430 = this.mLeader0;
+            aEStack_4f0 = GStack_430;
+            uVar6 = aEStack_1f0.Equals(aEStack_4f0);
+            if (uVar6)
+            {
+                GStack_130 = new();
+                SetLeader(GStack_130);
+            }
+        }
+        GStack_130 = EANLOPNHBIE;
+        GStack_5b0 = GStack_130;
+        this_01.SetCharacter(GStack_5b0);
+        if (PIOJOPNLCPD)
+        {
+            routine = this.StartTurnOnRange(EANLOPNHBIE.mID, POPOPJDMDDO, GameDefine.EDIRECTION.DIRECTION_UP);
+            pCVar3 = this.StartCoroutine(routine);
+            this.CELHOLKNMOJ = pCVar3;
+        }
+        GStack_130 = this.mLeader0;
+        aEStack_1f0 = GStack_130;
+        GStack_430 = new();
+        uVar6 = aEStack_1f0.Equals(GStack_430);
+        if (uVar6)
+        {
+            auStack_670 = EANLOPNHBIE;
+            GStack_130 = auStack_670;
+            SetLeader(GStack_130);
+        }
+        this.UpdateArrangedLeader();
+        this.CheckAttackRange();
+        return;
+    }
+
+    public void CheckAttackRange()
+    {
+        float fVar1;
+        bool bVar2;
+        int iVar3;
+        TableManager this_00;
+        GameInfo this_01;
+        List<Vector2> pLVar4;
+        List<UI_Ready_Arrangement_Slot_MyCharacter> this_02;
+        UI_Ready_Arrangement_Slot_MyCharacter pUVar5;
+        bool uVar9;
+        List<CharacterPlacementTableStr> this_03;
+        uint uVar11;
+        uint uVar12;
+        int iVar13;
+        int iVar14;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar15;
+        UI_Ready_Arrangement_Slot_Enemy[,] pUVar16;
+        UI_Ready_Arrangement_Slot_Enemy this_04;
+        float fVar18;
+        PlacementTableStr GVar21;
+        Vector2 VVar22;
+        Vector2 POPOPJDMDDO;
+        CharacterPlacementTableStr GStack_690;
+        CharacterPlacementTableStr GStack_518;
+        CharacterPlacementTableStr GStack_3a0;
+        StageStr GStack_228;
+        CharacterPlacementTableStr aEStack_130;
+
+        aEStack_130 = new();
+        uVar11 = 0;
+        while (true)
+        {
+            iVar3 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar3) <= (uVar11))
+            {
+                break;
+            }
+            uVar12 = 0;
+            while (true)
+            {
+                iVar3 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar3) <= (uVar12))
+                {
+                    break;
+                }
+                pUVar15 = this.MHDLOBAJGLM;
+                pUVar5 = pUVar15[uVar11, uVar12];
+                bVar2 = pUVar5 != null;
+                if (bVar2)
+                {
+                    pUVar15 = this.MHDLOBAJGLM;
+                    pUVar15[uVar11, uVar12].SetInAttackRange(false);
+                }
+                uVar12 = (uVar12) + (1);
+            }
+            uVar11 = (uVar11) + (1);
+        }
+        this_00 = TableManager.Instance;
+        this_01 = GameInfo.Instance;
+        var GStack_3a0_stg = this_01.CurrentStage;
+        iVar3 = this.PNEMAOGMCHC;
+        GStack_228 = GStack_3a0_stg;
+        GVar21 = this_00.GetPlacementTable(GStack_228, iVar3);
+        this_03 = GVar21.mCharacterPlacementList;
+        if ((this_03) != (null))
+        {
+            iVar3 = this_03.Count;
+            if ((0) < (iVar3))
+            {
+                iVar13 = 0;
+                do
+                {
+                    GStack_3a0 = this_03[iVar13];
+                    fVar1 = GStack_3a0.mStartPositionX;
+                    GStack_518 = this_03[iVar13];
+                    fVar18 = GStack_518.mStartPositionY;
+                    GStack_690 = this_03[iVar13];
+                    VVar22 = new(fVar1, fVar18);
+                    pLVar4 = this.GetAttackRanges(GStack_690.mCharacterTableID, VVar22, GameDefine.EDIRECTION.DIRECTION_DOWN);
+                    iVar14 = 0;
+                    while (true)
+                    {
+                        iVar3 = pLVar4.Count;
+                        if ((iVar3) <= (iVar14))
+                        {
+                            break;
+                        }
+                        pUVar15 = this.MHDLOBAJGLM;
+                        VVar22 = pLVar4[iVar14];
+                        pUVar5 = pUVar15[(int)VVar22.x, (int)VVar22.y];
+                        bVar2 = pUVar5 != null;
+                        if (bVar2)
+                        {
+                            GStack_3a0 = pUVar5.mCharObj;
+                            aEStack_130 = GStack_3a0;
+                            GStack_518 = new();
+                            uVar9 = aEStack_130.Equals(GStack_518);
+                            if (!uVar9)
+                            {
+                                pUVar5.SetInAttackRange(true);
+                            }
+                        }
+                        iVar14 = (iVar14) + (1);
+                    }
+                    iVar13 = (iVar13) + (1);
+                    iVar3 = this_03.Count;
+                } while ((iVar13) < (iVar3));
+            }
+            uVar11 = 0;
+            while (true)
+            {
+                iVar3 = this.JMNKMOMEJIJ.GetLength(0);
+                if ((iVar3) <= (uVar11))
+                {
+                    break;
+                }
+                uVar12 = 0;
+                while (true)
+                {
+                    iVar3 = this.JMNKMOMEJIJ.GetLength(1);
+                    if ((iVar3) <= (uVar12))
+                    {
+                        break;
+                    }
+                    pUVar16 = this.JMNKMOMEJIJ;
+                    pUVar16[uVar11, uVar12].SetInAttackRange(false);
+                    uVar12 = (uVar12) + (1);
+                }
+                uVar11 = (uVar11) + (1);
+            }
+            this_02 = this.GetValidCharSlots();
+            iVar13 = 0;
+            while (true)
+            {
+                iVar3 = this_02.Count;
+                if ((iVar3) <= (iVar13))
+                {
+                    break;
+                }
+                pUVar5 = this_02[iVar13];
+                GStack_3a0 = pUVar5.mCharObj;
+                iVar3 = GStack_3a0.mSlotNumber;
+                pUVar5 = this_02[iVar13];
+                VVar22 = pUVar5.V2Position;
+                POPOPJDMDDO = VVar22;
+                pLVar4 = this.GetAttackRanges(iVar3, POPOPJDMDDO, GameDefine.EDIRECTION.DIRECTION_UP);
+                iVar14 = 0;
+                while (true)
+                {
+                    iVar3 = pLVar4.Count;
+                    if ((iVar3) <= (iVar14))
+                    {
+                        break;
+                    }
+                    pUVar16 = this.JMNKMOMEJIJ;
+                    VVar22 = pLVar4[iVar14];
+                    this_04 = pUVar16[(int)VVar22.x, (int)VVar22.y];
+                    GStack_3a0 = new();
+                    uVar9 = this_04.EnemyTable.Equals(GStack_3a0);
+                    if (!uVar9)
+                    {
+                        this_04.SetInAttackRange(true);
+                    }
+                    iVar14 = (iVar14) + (1);
+                }
+                iVar13 = (iVar13) + (1);
+            }
+        }
+        return;
+    }
+
+    public void ClearCharSlots()
+    {
+        bool bVar1;
+        int iVar2;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar4;
+        UI_Ready_Arrangement_Slot_MyCharacter pUVar5;
+        uint uVar6;
+        uint uVar7;
+        CharacterObj GStack_1e0;
+        CharacterObj auStack_120;
+
+        uVar6 = 0;
+        do
+        {
+            iVar2 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar2) <= (uVar6))
+            {
+                return;
+            }
+            uVar7 = 0;
+            while (true)
+            {
+                iVar2 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar2) <= (uVar7))
+                {
+                    break;
+                }
+                pUVar4 = this.MHDLOBAJGLM;
+                pUVar5 = pUVar4[uVar6, uVar7];
+                bVar1 = pUVar5 != null;
+                if (bVar1)
+                {
+                    pUVar4 = this.MHDLOBAJGLM;
+                    pUVar5 = pUVar4[uVar6, uVar7];
+                    auStack_120 = new();
+                    GStack_1e0 = auStack_120;
+                    pUVar5.SetCharacter(GStack_1e0);
+                }
+                uVar7 = (uVar7) + (1);
+            }
+            uVar6 = (uVar6) + (1);
+        } while (true);
+    }
+
+    public void ClickLeaderSlot()
+    {
+        CharacterObj pGVar1;
+        bool bVar2;
+        int iVar3;
+        bool uVar6;
+        List<CharacterObj> this_00;
+        UI_Ready_Arrangement_Slot_MyCharacter x;
+        UI_Ready_LeaderSlot this_01;
+        CharacterObj auStack_280;
+        CharacterObj auStack_1c0;
+        CharacterObj aEStack_100;
+
+        pGVar1 = this.FNFGNLGLPEC;
+        aEStack_100 = new();
+        uVar6 = pGVar1.Equals(aEStack_100);
+        if (!uVar6)
+        {
+            auStack_1c0 = pGVar1;
+            aEStack_100 = auStack_1c0;
+            x = GetArrangedSlot(aEStack_100);
+            bVar2 = x != null;
+            if (bVar2)
+            {
+                auStack_280 = pGVar1;
+                aEStack_100 = auStack_280;
+                SetLeader(aEStack_100);
+            }
+        }
+        else
+        {
+            this_00 = this.GetArrangedChars();
+            iVar3 = this_00.Count;
+            if ((0) < (iVar3))
+            {
+                bVar2 = this.CEJDHGKAMBK;
+                this.CEJDHGKAMBK = (bVar2) ^ true;
+                if ((bVar2) == (false))
+                {
+                    this.ClearSeletedChar();
+                    this.SetSelectLeaderState();
+                    this_01 = this.HAJCHLCHPKB;
+                    bVar2 = true;
+                }
+                else
+                {
+                    this.SetNormalState();
+                    this_01 = this.HAJCHLCHPKB;
+                    bVar2 = false;
+                }
+                this_01.SetEffect(bVar2);
+            }
+        }
+        return;
+    }
+
+    public List<CharacterObj> GetArrangedChars()
+    {
+        bool bVar1;
+        int iVar2;
+        List<CharacterObj> this_00;
+        bool uVar6;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar8;
+        UI_Ready_Arrangement_Slot_MyCharacter x;
+        uint uVar10;
+        uint uVar11;
+        long lVar12;
+        CharacterObj GStack_2a0;
+        CharacterObj aEStack_1e0;
+        CharacterObj GStack_120;
+
+        aEStack_1e0 = new();
+        this_00 = new();
+        uVar10 = 0;
+        do
+        {
+            iVar2 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar2) <= (uVar10))
+            {
+                return this_00;
+            }
+            uVar11 = 0;
+            lVar12 = uVar10;
+            while (true)
+            {
+                iVar2 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar2) <= (uVar11))
+                {
+                    break;
+                }
+                pUVar8 = this.MHDLOBAJGLM;
+                x = pUVar8[lVar12, uVar11];
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    pUVar8 = this.MHDLOBAJGLM;
+                    GStack_120 = pUVar8[lVar12, uVar11].mCharObj;
+                    aEStack_1e0 = GStack_120;
+                    GStack_2a0 = new();
+                    uVar6 = aEStack_1e0.Equals(GStack_2a0);
+                    if (!uVar6)
+                    {
+                        pUVar8 = this.MHDLOBAJGLM;
+                        GStack_2a0 = pUVar8[lVar12, uVar11].mCharObj;
+                        GStack_120 = GStack_2a0;
+                        this_00.Add(GStack_120);
+                    }
+                }
+                uVar11 = (uVar11) + (1);
+            }
+            uVar10 = (uVar10) + (1);
+        } while (true);
+    }
+
+    public FriendRepresentativeObj GetArrangedFriendRepObj()
+    {
+        int iVar1;
+        List<CharacterObj> this_00;
+        bool uVar4;
+        int index;
+        int index_00;
+        CharacterObj aEStack_410;
+        CharacterObj GStack_350;
+        CharacterObj auStack_290;
+        FriendRepresentativeObj auStack_178;
+
+        auStack_178 = new();
+        this_00 = this.GetArrangedChars();
+        index = 0;
+        do
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return new();
+            }
+            auStack_290 = this_00[index];
+            if ((auStack_290.mIsFriendChar) != (false))
+            {
+                index_00 = 0;
+                while (true)
+                {
+                    iVar1 = this.AIEMIIJGOHN.Count;
+                    if ((iVar1) <= (index_00))
+                    {
+                        break;
+                    }
+                    auStack_178 = this.AIEMIIJGOHN[index_00];
+                    GStack_350 = this_00[index];
+                    aEStack_410 = GStack_350;
+                    uVar4 = auStack_178.mCharObj.Equals(aEStack_410);
+                    if (uVar4)
+                    {
+                        if ((this.AIEMIIJGOHN) != (null))
+                        {
+                            return this.AIEMIIJGOHN[index_00];
+                        }
+                    }
+                    index_00 = (index_00) + (1);
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public List<Vector2> GetAttackRanges(int ALDBJDMLJFN, Vector2 POPOPJDMDDO, GameDefine.EDIRECTION NJCBOPDJKFA)
+    {
+        int LILCPCEJMAP;
+        TableManager this_00;
+        GameInfo this_01;
+        List<Vector2> pLVar1;
+        Vector2 VStack_270;
+        StageStr GStack_268;
+        RoundTableStr GStack_170;
+        StageStr GStack_148;
+
+        this_00 = TableManager.Instance;
+        this_01 = GameInfo.Instance;
+        GStack_148 = this_01.CurrentStage;
+        LILCPCEJMAP = this.PNEMAOGMCHC;
+        GStack_268 = GStack_148;
+        GStack_170 = this_00.GetRoundTable(GStack_268, LILCPCEJMAP);
+        VStack_270 = POPOPJDMDDO;
+        pLVar1 = this.GetEnemyPos(NJCBOPDJKFA);
+        pLVar1 = UIUtilityClass.CalculateMoveRange(ALDBJDMLJFN, VStack_270, NJCBOPDJKFA, GStack_170.mMapTableID, pLVar1);
+        return pLVar1;
+    }
+
+    public List<UI_Ready_Arrangement_Slot_MyCharacter> GetClearedSlot()
+    {
+        float fVar1;
+        float fVar2;
+        bool bVar3;
+        int iVar4;
+        List<UI_Ready_Arrangement_Slot_MyCharacter> this_00;
+        TableManager this_01;
+        GameInfo this_02;
+        List<Vector2> this_03;
+        List<CharacterPlacementTableStr> this_04;
+        uint uVar6;
+        int index;
+        uint uVar7;
+        int index_00;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar8;
+        UI_Ready_Arrangement_Slot_MyCharacter pUVar9;
+        PlacementTableStr GVar14;
+        Vector2 POPOPJDMDDO;
+        CharacterPlacementTableStr GStack_5d0;
+        CharacterPlacementTableStr GStack_458;
+        CharacterPlacementTableStr GStack_2e0;
+        StageStr GStack_168;
+
+        this_00 = new();
+        uVar6 = 0;
+        while (true)
+        {
+            iVar4 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar4) <= (uVar6))
+            {
+                break;
+            }
+            uVar7 = 0;
+            while (true)
+            {
+                iVar4 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar4) <= (uVar7))
+                {
+                    break;
+                }
+                pUVar8 = this.MHDLOBAJGLM;
+                pUVar9 = pUVar8[uVar6, uVar7];
+                bVar3 = pUVar9 != null;
+                if (bVar3)
+                {
+                    pUVar9.mAttackableValue = 0;
+                    this_00.Add(pUVar9);
+                }
+                uVar7 = (uVar7) + (1);
+            }
+            uVar6 = (uVar6) + (1);
+        }
+        this_01 = TableManager.Instance;
+        this_02 = GameInfo.Instance;
+        var GStack_2e0_stg = this_02.CurrentStage;
+        iVar4 = this.PNEMAOGMCHC;
+        GStack_168 = GStack_2e0_stg;
+        GVar14 = this_01.GetPlacementTable(GStack_168, iVar4);
+        this_04 = GVar14.mCharacterPlacementList;
+        if (((this_04) != (null)) && 0 < this_04.Count)
+        {
+            iVar4 = this_04.Count;
+            index = 0;
+            do
+            {
+                GStack_2e0 = this_04[index];
+                fVar2 = GStack_2e0.mStartPositionX;
+                GStack_458 = this_04[index];
+                fVar1 = GStack_458.mStartPositionY;
+                GStack_5d0 = this_04[index];
+                POPOPJDMDDO.y = fVar1;
+                POPOPJDMDDO.x = fVar2;
+                this_03 = this.GetAttackRanges(GStack_5d0.mCharacterTableID, POPOPJDMDDO, GameDefine.EDIRECTION.DIRECTION_DOWN);
+                index_00 = 0;
+                while (true)
+                {
+                    iVar4 = this_03.Count;
+                    if ((iVar4) <= (index_00))
+                    {
+                        break;
+                    }
+                    pUVar8 = this.MHDLOBAJGLM;
+                    var VVar13 = this_03[index_00];
+                    pUVar9 = pUVar8[(int)VVar13.x, (int)VVar13.y];
+                    bVar3 = pUVar9 != null;
+                    if (bVar3)
+                    {
+                        iVar4 = pUVar9.mAttackedValue;
+                        pUVar9.mAttackedValue = (iVar4) + (1);
+                    }
+                    index_00 = (index_00) + (1);
+                }
+                index = (index) + (1);
+                iVar4 = this_04.Count;
+            } while ((index) < (iVar4));
+        }
+        return this_00;
+    }
+
+    public List<UI_Ready_Arrangement_Slot_MyCharacter> GetEmptySlots()
+    {
+        bool bVar1;
+        int iVar2;
+        List<UI_Ready_Arrangement_Slot_MyCharacter> this_00;
+        bool uVar6;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar8;
+        UI_Ready_Arrangement_Slot_MyCharacter this_01;
+        uint uVar10;
+        uint uVar11;
+        CharacterObj aEStack_2a0;
+        CharacterObj GStack_1e0;
+        CharacterObj aEStack_120;
+
+        aEStack_120 = new();
+        this_00 = new();
+        uVar10 = 0;
+        do
+        {
+            iVar2 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar2) <= (uVar10))
+            {
+                return this_00;
+            }
+            uVar11 = 0;
+            while (true)
+            {
+                iVar2 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar2) <= (uVar11))
+                {
+                    break;
+                }
+                pUVar8 = this.MHDLOBAJGLM;
+                this_01 = pUVar8[uVar10, uVar11];
+                bVar1 = this_01 != null;
+                if (bVar1)
+                {
+                    GStack_1e0 = this_01.mCharObj;
+                    aEStack_120 = GStack_1e0;
+                    aEStack_2a0 = new();
+                    uVar6 = aEStack_120.Equals(aEStack_2a0);
+                    if (uVar6)
+                    {
+                        this_00.Add(this_01);
+                    }
+                }
+                uVar11 = (uVar11) + (1);
+            }
+            uVar10 = (uVar10) + (1);
+        } while (true);
+    }
+
+    public List<UI_Ready_Arrangement_Slot_Enemy> GetEnemySlots()
+    {
+        CharacterPlacementTableStr pGVar1;
+        int iVar2;
+        List<UI_Ready_Arrangement_Slot_Enemy> this_00;
+        bool uVar6;
+        UI_Ready_Arrangement_Slot_Enemy[,] pUVar8;
+        uint uVar10;
+        uint uVar11;
+        CharacterPlacementTableStr aEStack_1d8;
+
+        this_00 = new();
+        uVar10 = 0;
+        do
+        {
+            iVar2 = this.JMNKMOMEJIJ.GetLength(0);
+            if ((iVar2) <= (uVar10))
+            {
+                return this_00;
+            }
+            uVar11 = 0;
+            while (true)
+            {
+                iVar2 = this.JMNKMOMEJIJ.GetLength(1);
+                if ((iVar2) <= (uVar11))
+                {
+                    break;
+                }
+                pUVar8 = this.JMNKMOMEJIJ;
+                pGVar1 = pUVar8[uVar10, uVar11].EnemyTable;
+                aEStack_1d8 = new();
+                uVar6 = pGVar1.Equals(aEStack_1d8);
+                if (!uVar6)
+                {
+                    pUVar8 = this.JMNKMOMEJIJ;
+                    this_00.Add(pUVar8[uVar10, uVar11]);
+                }
+                uVar11 = (uVar11) + (1);
+            }
+            uVar10 = (uVar10) + (1);
+        } while (true);
+    }
+
+    public void SetCharacterNumber()
+    {
+        int iVar1;
+        List<CharacterObj> this_00;
+        string LNENGBAHBKI;
+        GameInfo this_01;
+        GameObject BGPFPBHEKJL;
+        UILabel this_02;
+        StageStr GStack_130;
+        int iStack_34;
+
+        this_00 = this.GetArrangedChars();
+        iStack_34 = this_00.Count;
+        this_02 = this.EGIGBKBLNJF;
+        LNENGBAHBKI = iStack_34.ToString();
+        this_02.text = LNENGBAHBKI;
+        iVar1 = iStack_34;
+        BGPFPBHEKJL = this.PDLFFHLFJDH;
+        this_01 = GameInfo.Instance;
+        GStack_130 = this_01.CurrentStage;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, (iVar1) == (GStack_130.mUser_character));
+        return;
+    }
+
+    public void StartBattle()
+    {
+        bool bVar1;
+        List<CharacterObj> IAJBENMNGCK;
+        GameInfo this_00;
+        TableManager pTVar2;
+        CommonMessageBox this_01;
+        string NIALLLEJJJA;
+        string AACDGMKJPIM;
+        ChapterStr GStack_c8;
+
+        IAJBENMNGCK = this.GetArrangedChars();
+        bVar1 = this.IsValidStart(IAJBENMNGCK, true);
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_00 = GameInfo.Instance;
+        GStack_c8 = this_00.CurrentChapter;
+        if ((GStack_c8.mType) == ChapterType.Equipment)
+        {
+            bVar1 = UIUtilityClass.IsEnoughEquipSlot(GameDefine.EQUIPMENT_TYPE.EQUIP, 0);
+            if (!(bVar1))
+            {
+                this_01 = CommonMessageBox.Instance;
+                pTVar2 = TableManager.Instance;
+                NIALLLEJJJA = pTVar2.GetDescription("letter_sys_008");
+                AACDGMKJPIM = string.Empty;
+                this_01.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_Ready_c__StartBattle_b__45_0);
+                return;
+            }
+            bVar1 = UIUtilityClass.IsEnoughEquipSlot(GameDefine.EQUIPMENT_TYPE.RELIC, 0);
+            if (!(bVar1))
+            {
+                pTVar2 = TableManager.Instance;
+                bVar1 = pTVar2.IsBlockedFunctionControl("DungeonEquipHardHide");
+                if (!(bVar1))
+                {
+                    this_01 = CommonMessageBox.Instance;
+                    pTVar2 = TableManager.Instance;
+                    NIALLLEJJJA = pTVar2.GetDescription("letter_sys_011");
+                    AACDGMKJPIM = string.Empty;
+                    this_01.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_Ready_c__StartBattle_b__45_1);
+                    return;
+                }
+            }
+        }
+        var pMVar3 = this.GetArrangedChars();
+        bVar1 = this.IsSatisfiedLeaderSkill(pMVar3);
+        if (bVar1)
+        {
+            this.InnerStartBattle();
+            return;
+        }
+        this_01 = CommonMessageBox.Instance;
+        pTVar2 = TableManager.Instance;
+        NIALLLEJJJA = pTVar2.GetDescription("battleready0062");
+        AACDGMKJPIM = string.Empty;
+        this_01.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_Ready__StartBattle_b__45_2);
+        return;
+    }
+
+    public void TurnOffRange()
+    {
+        int iVar1;
+        GameObject[,] pGVar3;
+        GameObject BGPFPBHEKJL;
+        uint uVar4;
+        uint uVar5;
+
+        if ((this.CELHOLKNMOJ) != (null))
+        {
+            this.StopCoroutine(this.CELHOLKNMOJ);
+        }
+        uVar4 = 0;
+        do
+        {
+            iVar1 = this.GJGLNHFEMCC.GetLength(0);
+            if ((iVar1) <= (uVar4))
+            {
+                return;
+            }
+            uVar5 = 0;
+            while (true)
+            {
+                iVar1 = this.GJGLNHFEMCC.GetLength(1);
+                if ((iVar1) <= (uVar5))
+                {
+                    break;
+                }
+                pGVar3 = this.GJGLNHFEMCC;
+                BGPFPBHEKJL = pGVar3[uVar4, uVar5];
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                uVar5 = (uVar5) + (1);
+            }
+            uVar4 = (uVar4) + (1);
+        } while (true);
+    }
+
+    public void TurnOnRange(int ALDBJDMLJFN, Vector2 POPOPJDMDDO, GameDefine.EDIRECTION NJCBOPDJKFA)
+    {
+        IEnumerator routine;
+        Coroutine pCVar1;
+        routine = this.StartTurnOnRange(ALDBJDMLJFN, POPOPJDMDDO, NJCBOPDJKFA);
+        pCVar1 = this.StartCoroutine(routine);
+        this.CELHOLKNMOJ = pCVar1;
+        return;
+    }
+
+    protected override void InitSlot(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
+    {
+        GameInfo pGVar1;
+        StageStr GStack_148;
+
+        pGVar1 = GameInfo.Instance;
+        GStack_148 = pGVar1.CurrentStage;
+        if ((GStack_148.mCompulsoryAttackRange) == (0))
+        {
+            pGVar1 = GameInfo.Instance;
+            GStack_148 = pGVar1.CurrentStage;
+            this.InitSlot_Normal(KPABBBGBLAP, FGNBLEPEEJI);
+        }
+        else
+        {
+            this.InitSlot_CompulsoryAttackRange(KPABBBGBLAP, FGNBLEPEEJI);
+        }
+        return;
+    }
+
+}

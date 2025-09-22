@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class TimeController : MonoSingletonT<TimeController>
@@ -106,4 +107,39 @@ public class TimeController : MonoSingletonT<TimeController>
         this.CNJFHHJJKHC = FMJCFGCIJNH;
         return;
     }
+
+    public void NotifyGamePause(bool KNHHCMKEKDO)
+    {
+        float fVar1;
+
+        fVar1 = 0.0f;
+        if (!(KNHHCMKEKDO))
+        {
+            if ((this.CNJFHHJJKHC) == (false))
+            {
+                fVar1 = this.GetCurrentGameSpeed();
+            }
+            else
+            {
+                fVar1 = this.LEGINCDCEIL;
+            }
+        }
+        this.ONCKOLBDBCM = fVar1;
+        this.KHFAPLJOENG = KNHHCMKEKDO;
+        this.ApplyGameSpeed();
+        return;
+    }
+
+    public void NotifyChangeGameSpeedFromUI(GameDefine.EGAME_SPEED GHCINLAPGAK)
+    {
+        float fVar1;
+
+        this.GIFKKLOKOIJ = GHCINLAPGAK;
+        LocalPlayerData.SetData_3(LocalPlayerData.Type.GAME_SPEED_TYPE, (int) GHCINLAPGAK);
+        fVar1 = this.GetCurrentGameSpeed();
+        this.ONCKOLBDBCM = fVar1;
+        this.ApplyGameSpeed();
+        return;
+    }
+
 }

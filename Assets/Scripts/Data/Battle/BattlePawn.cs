@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static GameDefine;
+using static hive.ResultAPI;
 
 public class BattlePawn : Pawn
 {
@@ -284,6 +287,730 @@ public class BattlePawn : Pawn
             return pBVar2;
         }
         return null;
+    }
+
+    public bool IsDead()
+    {
+        int iVar1;
+        BattlePawnStatus this_00;
+        this_00 = this.GetStatus();
+        iVar1 = this_00.GetHPValue_Current();
+        return (iVar1) < (1);
+    }
+
+    public GameDefine.ECHARACTER_TYPE GetCharacterTypeEnum()
+    {
+        return this.CNAHPPGCNJK;
+    }
+
+    public bool IsFixedMoveType()
+    {
+        if ((this.AHNIGPPJMFD) == GameDefine.EMOVE_TYPE.FIXED)
+        {
+            return true;
+        }
+        return (this.AHNIGPPJMFD) == GameDefine.EMOVE_TYPE.FIXED_GIMMICK;
+    }
+
+    public GameDefine.EPARTY_TYPE GetPartyType()
+    {
+        EPARTY_TYPE GVar1;
+        GVar1 = this.NJOPLFPJECE.GetPartyType();
+        return GVar1;
+    }
+
+    public GameDefine.EPARTY_TYPE GetPartyType_Origin()
+    {
+        int AGPPIFAPBJM;
+        EPARTY_TYPE GVar1;
+        BattlePartyManager this_00;
+
+        this_00 = BattlePartyManager.Instance;
+        AGPPIFAPBJM = this.GetPartyUID_Origin();
+        GVar1 = this_00.GetPartyType(AGPPIFAPBJM);
+        return GVar1;
+    }
+
+    public int GetPartyUID_Origin()
+    {
+        int iVar1;
+        iVar1 = this.NANFFHOGDFA.GetUID();
+        return iVar1;
+    }
+
+    public GameDefine.EMOVE_TYPE GetMoveTypeEnum()
+    {
+        return this.AHNIGPPJMFD;
+    }
+
+    public bool IsSummoned()
+    {
+        return this.JPJEGFMPCKA;
+    }
+
+    public bool IsSummonPawn()
+    {
+        return this.GANCMFAKGLK;
+    }
+
+    public Vector2 GetBossTargetMarkUIOffset()
+    {
+        Vector2 VVar1;
+        VVar1 = this.EHOLBFPCOKE.GetBossTargetMarkUIOffset();
+        return VVar1;
+    }
+
+    public int GetMultiHPCount_Current()
+    {
+        return this.DFGDJIDEKCK;
+    }
+
+    public int GetCurrentLevel()
+    {
+        return this.HHGNCMGPENA;
+    }
+    public int GetPartyUID()
+    {
+        int iVar1;
+        iVar1 = this.NJOPLFPJECE.GetUID();
+        return iVar1;
+    }
+    public GameDefine.EMultiHPType GetMultiHPType()
+    {
+        return this.JPMNCCHDPCE;
+    }
+
+    public AppliedSpellStr GetAppliedSpellBySpellType(ESPELL_TYPE CHIBKDCMKAF)
+    {
+        bool uVar6;
+        IDictionary<int, AppliedSpellStr> pIVar10;
+        AppliedSpellStr auStack_588;
+        KeyValuePair<int, AppliedSpellStr> auStack_3d0;
+        KeyValuePair<int, AppliedSpellStr> auStack_210;
+
+        auStack_210 = new();
+        pIVar10 = this.JJOEMLCGIMD;
+        if ((pIVar10) == (null))
+        {
+            return new();
+        }
+
+        var plVar2 = pIVar10.GetEnumerator();
+        do
+        {
+            uVar6 = plVar2.MoveNext();
+            if (uVar6 == false)
+            {
+                return new();
+            }
+            auStack_3d0 = plVar2.Current;
+            auStack_210 = auStack_3d0;
+            auStack_588 = auStack_210.Value;
+        } while ((auStack_588.mSpellInfo.mTypeEnum) != (CHIBKDCMKAF));
+        auStack_3d0 = plVar2.Current;
+        auStack_210 = auStack_3d0;
+        auStack_588 = auStack_210.Value;
+        return auStack_210.Value;
+    }
+
+    public GameDefine.ECHAR_ATTACK_RANGE_TYPE GetAttackRangeTypeEnum()
+    {
+        return this.GDOBJHAKGOO;
+    }
+
+    public BattlePawnSkillStr GetNormalSkill(int IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE KDIONFLLCFM)
+    {
+        int iVar1;
+        List<int> this_00;
+        object[] pOVar2;
+        string pSVar5;
+        List<BattlePawnSkillStr> this_01;
+        int iVar7;
+        string ppSVar8;
+        int local_110;
+        int local_10c;
+        BattlePawnSkillStr local_108;
+
+        this_00 = new();
+        if ((KDIONFLLCFM) == (GameDefine.ESKILL_DIVIDE_TYPE.ALL))
+        {
+            if ((-(1)) < (IDMNGAEOCBB))
+            {
+                iVar1 = this.mNormalSkillList.Count;
+                if ((IDMNGAEOCBB) < (iVar1))
+                {
+                    this_01 = this.mNormalSkillList;
+                    return this_01[IDMNGAEOCBB];
+                }
+                pOVar2 = new object[8];
+                pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                pSVar5 = this.name;
+                pOVar2[1] = pSVar5;
+                pOVar2[2] = ", actualIndex = ";
+                pOVar2[3] = IDMNGAEOCBB.ToString();
+                pOVar2[4] = ", skillIndexList Count = ";
+                local_10c = this_00.Count;
+                pOVar2[5] = local_10c.ToString();
+                pOVar2[6] = ", NormalSkillList Count = ";
+                local_110 = this.mNormalSkillList.Count;
+                pOVar2[7] = local_110.ToString();
+                pSVar5 = string.Concat(pOVar2);
+                LogClass.DebugLogWarning(pSVar5, null);
+                this_01 = this.mNormalSkillList;
+                IDMNGAEOCBB = 0;
+                return this_01[IDMNGAEOCBB];
+            }
+        }
+        else
+        {
+            if ((KDIONFLLCFM) == (GameDefine.ESKILL_DIVIDE_TYPE.PASSIVE))
+            {
+                iVar7 = 0;
+                while (true)
+                {
+                    iVar1 = this.mNormalSkillList.Count;
+                    if ((iVar1) <= (iVar7))
+                    {
+                        break;
+                    }
+                    local_108 = this.mNormalSkillList[iVar7];
+                    if ((local_108.mIsPassive) != (false))
+                    {
+                        this_00.Add(iVar7);
+                    }
+                    iVar7 = (iVar7) + (1);
+                }
+                if ((IDMNGAEOCBB) < (0))
+                {
+                    pOVar2 = new object[8];
+                    ppSVar8 = "BattlePawn GetNormalSkill unk message 1 (PASSIVE) : ";
+                    pOVar2[0] = ppSVar8;
+                    pSVar5 = this.name;
+                    pOVar2[1] = pSVar5;
+                    pOVar2[2] = ", index = ";
+                    pOVar2[3] = IDMNGAEOCBB.ToString();
+                    pOVar2[4] = ", skillIndexList Count = ";
+                    local_10c = this_00.Count;
+                    pOVar2[5] = local_10c.ToString();
+                    pOVar2[6] = ", NormalSkillList Count = ";
+                    local_110 = this.mNormalSkillList.Count;
+                    pOVar2[7] = local_110.ToString();
+                    pSVar5 = string.Concat(pOVar2);
+                    LogClass.DebugLogError(pSVar5, null);
+                    IDMNGAEOCBB = this_00[IDMNGAEOCBB];
+                    if ((-(1)) < (IDMNGAEOCBB))
+                    {
+                        iVar1 = this.mNormalSkillList.Count;
+                        if ((IDMNGAEOCBB) < (iVar1))
+                        {
+                            this_01 = this.mNormalSkillList;
+                            return this_01[IDMNGAEOCBB];
+                        }
+                        pOVar2 = new object[8];
+                        pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                        pSVar5 = this.name;
+                        pOVar2[1] = pSVar5;
+                        pOVar2[2] = ", actualIndex = ";
+                        pOVar2[3] = IDMNGAEOCBB.ToString();
+                        pOVar2[4] = ", skillIndexList Count = ";
+                        local_10c = this_00.Count;
+                        pOVar2[5] = local_10c.ToString();
+                        pOVar2[6] = ", NormalSkillList Count = ";
+                        local_110 = this.mNormalSkillList.Count;
+                        pOVar2[7] = local_110.ToString();
+                        pSVar5 = string.Concat(pOVar2);
+                        LogClass.DebugLogWarning(pSVar5, null);
+                        this_01 = this.mNormalSkillList;
+                        IDMNGAEOCBB = 0;
+                        return this_01[IDMNGAEOCBB];
+                    }
+                    pOVar2 = new object[8];
+                    pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                    pSVar5 = this.name;
+                    pOVar2[1] = pSVar5;
+                    pOVar2[2] = ", actualIndex = ";
+                    pOVar2[3] = IDMNGAEOCBB.ToString();
+                    pOVar2[4] = ", skillIndexList Count = ";
+                    local_10c = this_00.Count;
+                    pOVar2[5] = local_10c.ToString();
+                    pOVar2[6] = ", NormalSkillList Count = ";
+                    local_110 = this.mNormalSkillList.Count;
+                    pOVar2[7] = local_110.ToString();
+                    pSVar5 = string.Concat(pOVar2);
+                    LogClass.DebugLogWarning(pSVar5, null);
+                    this_01 = this.mNormalSkillList;
+                    IDMNGAEOCBB = 0;
+                    return this_01[IDMNGAEOCBB];
+                }
+                iVar1 = this_00.Count;
+                if ((iVar1) <= (IDMNGAEOCBB))
+                {
+                    pOVar2 = new object[8];
+                    ppSVar8 = "BattlePawn GetNormalSkill unk message 1 (PASSIVE) : ";
+                    pOVar2[0] = ppSVar8;
+                    pSVar5 = this.name;
+                    pOVar2[1] = pSVar5;
+                    pOVar2[2] = ", index = ";
+                    pOVar2[3] = IDMNGAEOCBB.ToString();
+                    pOVar2[4] = ", skillIndexList Count = ";
+                    local_10c = this_00.Count;
+                    pOVar2[5] = local_10c.ToString();
+                    pOVar2[6] = ", NormalSkillList Count = ";
+                    local_110 = this.mNormalSkillList.Count;
+                    pOVar2[7] = local_110.ToString();
+                    pSVar5 = string.Concat(pOVar2);
+                    LogClass.DebugLogError(pSVar5, null);
+                    IDMNGAEOCBB = this_00[IDMNGAEOCBB];
+                    if ((-(1)) < (IDMNGAEOCBB))
+                    {
+                        iVar1 = this.mNormalSkillList.Count;
+                        if ((IDMNGAEOCBB) < (iVar1))
+                        {
+                            this_01 = this.mNormalSkillList;
+                            return this_01[IDMNGAEOCBB];
+                        }
+                        pOVar2 = new object[8];
+                        pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                        pSVar5 = this.name;
+                        pOVar2[1] = pSVar5;
+                        pOVar2[2] = ", actualIndex = ";
+                        pOVar2[3] = IDMNGAEOCBB.ToString();
+                        pOVar2[4] = ", skillIndexList Count = ";
+                        local_10c = this_00.Count;
+                        pOVar2[5] = local_10c.ToString();
+                        pOVar2[6] = ", NormalSkillList Count = ";
+                        local_110 = this.mNormalSkillList.Count;
+                        pOVar2[7] = local_110.ToString();
+                        pSVar5 = string.Concat(pOVar2);
+                        LogClass.DebugLogWarning(pSVar5, null);
+                        this_01 = this.mNormalSkillList;
+                        IDMNGAEOCBB = 0;
+                        return this_01[IDMNGAEOCBB];
+                    }
+                    pOVar2 = new object[8];
+                    pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                    pSVar5 = this.name;
+                    pOVar2[1] = pSVar5;
+                    pOVar2[2] = ", actualIndex = ";
+                    pOVar2[3] = IDMNGAEOCBB.ToString();
+                    pOVar2[4] = ", skillIndexList Count = ";
+                    local_10c = this_00.Count;
+                    pOVar2[5] = local_10c.ToString();
+                    pOVar2[6] = ", NormalSkillList Count = ";
+                    local_110 = this.mNormalSkillList.Count;
+                    pOVar2[7] = local_110.ToString();
+                    pSVar5 = string.Concat(pOVar2);
+                    LogClass.DebugLogWarning(pSVar5, null);
+                    this_01 = this.mNormalSkillList;
+                    IDMNGAEOCBB = 0;
+                    return this_01[IDMNGAEOCBB];
+                }
+                IDMNGAEOCBB = this_00[IDMNGAEOCBB];
+                if ((-(1)) < (IDMNGAEOCBB))
+                {
+                    iVar1 = this.mNormalSkillList.Count;
+                    if ((IDMNGAEOCBB) < (iVar1))
+                    {
+                        this_01 = this.mNormalSkillList;
+                        return this_01[IDMNGAEOCBB];
+                    }
+                    pOVar2 = new object[8];
+                    pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                    pSVar5 = this.name;
+                    pOVar2[1] = pSVar5;
+                    pOVar2[2] = ", actualIndex = ";
+                    pOVar2[3] = IDMNGAEOCBB.ToString();
+                    pOVar2[4] = ", skillIndexList Count = ";
+                    local_10c = this_00.Count;
+                    pOVar2[5] = local_10c.ToString();
+                    pOVar2[6] = ", NormalSkillList Count = ";
+                    local_110 = this.mNormalSkillList.Count;
+                    pOVar2[7] = local_110.ToString();
+                    pSVar5 = string.Concat(pOVar2);
+                    LogClass.DebugLogWarning(pSVar5, null);
+                    this_01 = this.mNormalSkillList;
+                    IDMNGAEOCBB = 0;
+                    return this_01[IDMNGAEOCBB];
+                }
+                pOVar2 = new object[8];
+                pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                pSVar5 = this.name;
+                pOVar2[1] = pSVar5;
+                pOVar2[2] = ", actualIndex = ";
+                pOVar2[3] = IDMNGAEOCBB.ToString();
+                pOVar2[4] = ", skillIndexList Count = ";
+                local_10c = this_00.Count;
+                pOVar2[5] = local_10c.ToString();
+                pOVar2[6] = ", NormalSkillList Count = ";
+                local_110 = this.mNormalSkillList.Count;
+                pOVar2[7] = local_110.ToString();
+                pSVar5 = string.Concat(pOVar2);
+                LogClass.DebugLogWarning(pSVar5, null);
+                this_01 = this.mNormalSkillList;
+                IDMNGAEOCBB = 0;
+                return this_01[IDMNGAEOCBB];
+            }
+            if ((KDIONFLLCFM) == (GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE))
+            {
+                iVar7 = 0;
+                while (true)
+                {
+                    iVar1 = this.mNormalSkillList.Count;
+                    if ((iVar1) <= (iVar7))
+                    {
+                        break;
+                    }
+                    local_108 = this.mNormalSkillList[iVar7];
+                    if ((local_108.mIsPassive) == (false))
+                    {
+                        this_00.Add(iVar7);
+                    }
+                    iVar7 = (iVar7) + (1);
+                }
+                if ((-(1)) < (IDMNGAEOCBB))
+                {
+                    iVar1 = this_00.Count;
+                    if ((IDMNGAEOCBB) < (iVar1))
+                    {
+                        IDMNGAEOCBB = this_00[IDMNGAEOCBB];
+                        if ((-(1)) < (IDMNGAEOCBB))
+                        {
+                            iVar1 = this.mNormalSkillList.Count;
+                            if ((IDMNGAEOCBB) < (iVar1))
+                            {
+                                this_01 = this.mNormalSkillList;
+                                return this_01[IDMNGAEOCBB];
+                            }
+                            pOVar2 = new object[8];
+                            pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                            pSVar5 = this.name;
+                            pOVar2[1] = pSVar5;
+                            pOVar2[2] = ", actualIndex = ";
+                            pOVar2[3] = IDMNGAEOCBB.ToString();
+                            pOVar2[4] = ", skillIndexList Count = ";
+                            local_10c = this_00.Count;
+                            pOVar2[5] = local_10c.ToString();
+                            pOVar2[6] = ", NormalSkillList Count = ";
+                            local_110 = this.mNormalSkillList.Count;
+                            pOVar2[7] = local_110.ToString();
+                            pSVar5 = string.Concat(pOVar2);
+                            LogClass.DebugLogWarning(pSVar5, null);
+                            this_01 = this.mNormalSkillList;
+                            IDMNGAEOCBB = 0;
+                            return this_01[IDMNGAEOCBB];
+                        }
+                        pOVar2 = new object[8];
+                        pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                        pSVar5 = this.name;
+                        pOVar2[1] = pSVar5;
+                        pOVar2[2] = ", actualIndex = ";
+                        pOVar2[3] = IDMNGAEOCBB.ToString();
+                        pOVar2[4] = ", skillIndexList Count = ";
+                        local_10c = this_00.Count;
+                        pOVar2[5] = local_10c.ToString();
+                        pOVar2[6] = ", NormalSkillList Count = ";
+                        local_110 = this.mNormalSkillList.Count;
+                        pOVar2[7] = local_110.ToString();
+                        pSVar5 = string.Concat(pOVar2);
+                        LogClass.DebugLogWarning(pSVar5, null);
+                        this_01 = this.mNormalSkillList;
+                        IDMNGAEOCBB = 0;
+                        return this_01[IDMNGAEOCBB];
+                    }
+                }
+                pOVar2 = new object[8];
+                ppSVar8 = "BattlePawn GetNormalSkill unk message 2 (ACTIVE) : ";
+                pOVar2[0] = ppSVar8;
+                pSVar5 = this.name;
+                pOVar2[1] = pSVar5;
+                pOVar2[2] = ", index = ";
+                pOVar2[3] = IDMNGAEOCBB.ToString();
+                pOVar2[4] = ", skillIndexList Count = ";
+                local_10c = this_00.Count;
+                pOVar2[5] = local_10c.ToString();
+                pOVar2[6] = ", NormalSkillList Count = ";
+                local_110 = this.mNormalSkillList.Count;
+                pOVar2[7] = local_110.ToString();
+                pSVar5 = string.Concat(pOVar2);
+                LogClass.DebugLogError(pSVar5, null);
+                IDMNGAEOCBB = this_00[IDMNGAEOCBB];
+                if ((-(1)) < (IDMNGAEOCBB))
+                {
+                    iVar1 = this.mNormalSkillList.Count;
+                    if ((IDMNGAEOCBB) < (iVar1))
+                    {
+                        this_01 = this.mNormalSkillList;
+                        return this_01[IDMNGAEOCBB];
+                    }
+                    pOVar2 = new object[8];
+                    pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                    pSVar5 = this.name;
+                    pOVar2[1] = pSVar5;
+                    pOVar2[2] = ", actualIndex = ";
+                    pOVar2[3] = IDMNGAEOCBB.ToString();
+                    pOVar2[4] = ", skillIndexList Count = ";
+                    local_10c = this_00.Count;
+                    pOVar2[5] = local_10c.ToString();
+                    pOVar2[6] = ", NormalSkillList Count = ";
+                    local_110 = this.mNormalSkillList.Count;
+                    pOVar2[7] = local_110.ToString();
+                    pSVar5 = string.Concat(pOVar2);
+                    LogClass.DebugLogWarning(pSVar5, null);
+                    this_01 = this.mNormalSkillList;
+                    IDMNGAEOCBB = 0;
+                    return this_01[IDMNGAEOCBB];
+                }
+                pOVar2 = new object[8];
+                pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+                pSVar5 = this.name;
+                pOVar2[1] = pSVar5;
+                pOVar2[2] = ", actualIndex = ";
+                pOVar2[3] = IDMNGAEOCBB.ToString();
+                pOVar2[4] = ", skillIndexList Count = ";
+                local_10c = this_00.Count;
+                pOVar2[5] = local_10c.ToString();
+                pOVar2[6] = ", NormalSkillList Count = ";
+                local_110 = this.mNormalSkillList.Count;
+                pOVar2[7] = local_110.ToString();
+                pSVar5 = string.Concat(pOVar2);
+                LogClass.DebugLogWarning(pSVar5, null);
+                this_01 = this.mNormalSkillList;
+                IDMNGAEOCBB = 0;
+                return this_01[IDMNGAEOCBB];
+            }
+            IDMNGAEOCBB = 0;
+            iVar1 = this.mNormalSkillList.Count;
+            if ((IDMNGAEOCBB) < (iVar1))
+            {
+                this_01 = this.mNormalSkillList;
+                return this_01[IDMNGAEOCBB];
+            }
+        }
+        pOVar2 = new object[8];
+        pOVar2[0] = "BattlePawn GetNormalSkill unk message 3 (actualIndex) : ";
+        pSVar5 = this.name;
+        pOVar2[1] = pSVar5;
+        pOVar2[2] = ", actualIndex = ";
+        pOVar2[3] = IDMNGAEOCBB.ToString();
+        pOVar2[4] = ", skillIndexList Count = ";
+        local_10c = this_00.Count;
+        pOVar2[5] = local_10c.ToString();
+        pOVar2[6] = ", NormalSkillList Count = ";
+        local_110 = this.mNormalSkillList.Count;
+        pOVar2[7] = local_110.ToString();
+        pSVar5 = string.Concat(pOVar2);
+        LogClass.DebugLogWarning(pSVar5, null);
+        this_01 = this.mNormalSkillList;
+        IDMNGAEOCBB = 0;
+        return this_01[IDMNGAEOCBB];
+    }
+
+    public bool IsExistSkillPattern()
+    {
+        int iVar1;
+
+        iVar1 = this.CCAEJDGMNNK.Count;
+        return (0) < (iVar1);
+    }
+
+    public AppliedSpellStr GetAppliedSpell(int IDMNGAEOCBB)
+    {
+        IDictionary<int, AppliedSpellStr> pIVar11;
+        bool bVar1;
+
+        pIVar11 = this.JJOEMLCGIMD;
+        var pLVar3 = pIVar11.GetEnumerator();
+        var iVar10 = 0;
+        do
+        {
+            var uVar6 = pLVar3.MoveNext();
+            if (!uVar6)
+            {
+                return new();
+            }
+            bVar1 = iVar10 != IDMNGAEOCBB;
+            iVar10 = iVar10 + 1;
+        } while (bVar1);
+        return pLVar3.Current.Value;
+    }
+
+    public int GetAppliedSpellCount()
+    {
+        return this.JJOEMLCGIMD.Count;
+    }
+
+    public int GetCharRscId()
+    {
+        return this.DEPLMIPMEHL;
+    }
+
+    public int GetGrade()
+    {
+        return this.NOLBLLLMFOP;
+    }
+
+    public String GetName()
+    {
+        return this.IICCPJNFLGF;
+    }
+
+    public int GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE KDIONFLLCFM)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        BattlePawnSkillStr GStack_e8;
+
+        if ((KDIONFLLCFM) == (GameDefine.ESKILL_DIVIDE_TYPE.ALL))
+        {
+            if ((this.mNormalSkillList) != (null))
+            {
+                iVar1 = this.mNormalSkillList.Count;
+                return iVar1;
+            }
+        }
+        if ((KDIONFLLCFM) == (GameDefine.ESKILL_DIVIDE_TYPE.PASSIVE))
+        {
+            iVar3 = 0;
+            iVar2 = 0;
+            while (true)
+            {
+                iVar1 = this.mNormalSkillList.Count;
+                if ((iVar1) <= (iVar3))
+                {
+                    break;
+                }
+                GStack_e8 = this.mNormalSkillList[iVar3];
+                iVar3 = (iVar3) + (1);
+                iVar2 = (iVar2) + (GStack_e8.mIsPassive ? 1 : 0);
+            }
+        }
+        else if (KDIONFLLCFM == GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE)
+        {
+            iVar3 = 0;
+            iVar2 = 0;
+            while (true)
+            {
+                iVar1 = this.mNormalSkillList.Count;
+                if ((iVar1) <= (iVar3))
+                {
+                    break;
+                }
+                GStack_e8 = this.mNormalSkillList[iVar3];
+                iVar3 = (iVar3) + (1);
+                iVar2 = (iVar2) + (GStack_e8.mIsPassive ? 0 : 1);
+            }
+        }
+        else
+        {
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
+
+    public int GetVisibleNormalSkillCount()
+    {
+        int iVar1;
+        int iVar2;
+        int index;
+        BattlePawnSkillStr GStack_e8;
+
+        if ((this.mNormalSkillList) != (null))
+        {
+            iVar1 = this.mNormalSkillList.Count;
+            if ((iVar1) < (1))
+            {
+                iVar2 = 0;
+            }
+            else
+            {
+                iVar2 = 0;
+                index = 0;
+                do
+                {
+                    GStack_e8 = this.mNormalSkillList[index];
+                    index = (index) + (1);
+                    iVar2 = (iVar2) + (GStack_e8.mIsHideSkill ? 0 : 1);
+                } while ((iVar1) != (index));
+            }
+            return iVar2;
+        }
+        return 0;
+    }
+
+    public bool IsAwaken()
+    {
+        return this.FHIFAHKKLOB;
+    }
+
+    public bool IsMoveLock()
+    {
+        return this.DEGAJBKMGBJ;
+    }
+
+    public bool IsAppliedSpell(ESPELL_TYPE IEGGLGCEPOI, bool GDIBEPEMODM)
+    {
+        IEnumerator<KeyValuePair<int, AppliedSpellStr>> plVar2;
+        bool uVar6;
+        IDictionary<int, AppliedSpellStr> pIVar10;
+        AppliedSpellStr auStack_578;
+        KeyValuePair<int, AppliedSpellStr> auStack_3c0;
+        KeyValuePair<int, AppliedSpellStr> auStack_200;
+
+        pIVar10 = this.JJOEMLCGIMD;
+        plVar2 = pIVar10.GetEnumerator();
+        if (GDIBEPEMODM)
+        {
+            do
+            {
+                do
+                {
+                    uVar6 = plVar2.MoveNext();
+                    if (!uVar6)
+                    {
+                        return false;
+                    }
+                    auStack_3c0 = plVar2.Current;
+                    auStack_200 = auStack_3c0;
+                    auStack_578 = auStack_200.Value;
+                } while ((99) < auStack_578.mSpellInfo.mKeepTurn);
+                auStack_3c0 = plVar2.Current;
+                auStack_200 = auStack_3c0;
+                auStack_578 = auStack_200.Value;
+            } while (auStack_578.mSpellInfo.mTypeEnum != IEGGLGCEPOI);
+        }
+        else
+        {
+            do
+            {
+                uVar6 = plVar2.MoveNext();
+                if (!uVar6)
+                {
+                    return false;
+                }
+                auStack_3c0 = plVar2.Current;
+                auStack_200 = auStack_3c0;
+                auStack_578 = auStack_200.Value;
+            } while (auStack_578.mSpellInfo.mTypeEnum != IEGGLGCEPOI);
+        }
+        return true;
+    }
+
+    public bool IsCanAction()
+    {
+        bool bVar1;
+
+        bVar1 = this.IsAppliedSpell_NotAction();
+        if (bVar1)
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            bVar1 = this.IsDead();
+            bVar1 = !bVar1;
+        }
+        return bVar1;
     }
 
 }

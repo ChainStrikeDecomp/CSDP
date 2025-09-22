@@ -105,4 +105,65 @@ public class Stage : MonoSingletonT<Stage>
         return GStack_220.mLimitTurnCount;
     }
 
+    public void HideAttackRange(bool PLANKJMLMDI)
+    {
+        bool bVar1;
+        Round pRVar2;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = pRVar2 == null;
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        pRVar2.HideAttackRange(PLANKJMLMDI);
+        return;
+    }
+
+    public Round GetRound(int NIAOLDPKEHA)
+    {
+        int iVar1;
+        Round pDVar2;
+        Round pRVar3;
+        if ((-(1)) < (NIAOLDPKEHA))
+        {
+            iVar1 = this.INPDIIAIACC.Count;
+            if ((NIAOLDPKEHA) < (iVar1))
+            {
+                pDVar2 = this.INPDIIAIACC[NIAOLDPKEHA];
+                if ((pDVar2) == (null))
+                {
+                    return null;
+                }
+                if ((this.INPDIIAIACC) != (null))
+                {
+                    pRVar3 = this.INPDIIAIACC[NIAOLDPKEHA];
+                    return pRVar3;
+                }
+            }
+        }
+        return null;
+    }
+
+    public void ShowAttackRange(bool PLANKJMLMDI, List<Vector2> LEFFDGDJLMK, GameDefine.ETILE_SHOW_COLOR_TYPE MNHMJBLHNJF, BattlePawn IGBLBAECHJP, BattlePawnSkillStr NMFCICMOPHD)
+    {
+        bool bVar1;
+        Round pRVar2;
+        BattlePawnSkillStr GStack_1a0;
+        BattlePawnSkillStr auStack_f8;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = object.Equals(pRVar2, null);
+        if (!(bVar1))
+        {
+            pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+            auStack_f8 = NMFCICMOPHD;
+            GStack_1a0 = auStack_f8;
+            pRVar2.ShowAttackRange(PLANKJMLMDI, LEFFDGDJLMK, MNHMJBLHNJF, IGBLBAECHJP, GStack_1a0);
+        }
+        return;
+    }
+
+
 }

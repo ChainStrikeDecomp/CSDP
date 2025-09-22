@@ -103,6 +103,7 @@ public class BaseSubUI : MonoBehaviour
     public virtual void BeginTutorial() { }
     public virtual void EndTutorial() { }
     public virtual void UpdateTarget() { }
+    public virtual void OnRefreshMidNight() { }
 
     public BaseSubUI()
     {

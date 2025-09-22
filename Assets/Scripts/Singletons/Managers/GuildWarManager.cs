@@ -305,4 +305,38 @@ public class GuildWarManager : MonoSingletonT<GuildWarManager>
             return;
         }
     }
+
+    public void UpdateSword(int FDJGGHMGLID, int IOBILIFMAEN)
+    {
+        this.LPJPEEOGLEJ.mStoneTicket = FDJGGHMGLID;
+        this.LPJPEEOGLEJ.mGodTicket = IOBILIFMAEN;
+        return;
+    }
+
+    public String GetStoneName()
+    {
+        int uVar1;
+        TableManager pTVar2;
+        string BCLIJBDDECA;
+        string pSVar4;
+
+        var opts = new string[] { "rook_name", "bishop_name", "king_name", "knight_name", "queen_name" };
+
+        uVar1 = ((int)this.mGuildWarStoneType) - (1);
+        if ((uVar1) < (5))
+        {
+            pSVar4 = opts[uVar1];
+        }
+        else
+        {
+            pSVar4 = string.Empty;
+        }
+        pTVar2 = TableManager.Instance;
+        BCLIJBDDECA = pTVar2.GetDescription("guild_battle_01");
+        pTVar2 = TableManager.Instance;
+        pSVar4 = pTVar2.GetDescription(pSVar4);
+        pSVar4 = UtilityClass.StrFormat(BCLIJBDDECA, pSVar4);
+        return pSVar4;
+    }
+
 }

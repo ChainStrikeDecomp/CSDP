@@ -1616,4 +1616,8 @@ public class UIManager : MonoSingletonT<UIManager>
         } while (true);
     }
 
+    public Dictionary<eSUB_UI, BaseSubUI> GetSubUIDictionary()
+    {
+        return DOHCFJEIABM;
+    }
 }

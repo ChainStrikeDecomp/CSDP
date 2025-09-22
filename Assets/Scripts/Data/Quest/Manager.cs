@@ -631,7 +631,6 @@ namespace Quest
             TableManager this_01;
             object pOVar6;
             string pSVar7;
-            undefined4 uVar9;
             int index;
             List<QuestAchievementObj> pLVar11;
             int iVar12;
@@ -672,7 +671,6 @@ namespace Quest
                 index = (index) + (1);
             }
             this_01 = TableManager.Instance;
-            uVar9 = 0;
             GVar13 = this_01.GetGameInfo(0xc36f4, 0);
             pLVar11 = Manager.GINANJDKLAK;
             iVar1 = pLVar11.FindIndex((LBMMGPPOFME) => LBMMGPPOFME.mID == JCNLENIGIDB);

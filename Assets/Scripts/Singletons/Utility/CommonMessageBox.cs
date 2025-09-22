@@ -230,4 +230,14 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         return;
     }
 
+    public void Close(CommonMessageBox.MessageBoxID DACPJPKFMAG)
+    {
+        if ((this.PFKJHHNKLDD) == (DACPJPKFMAG))
+        {
+            this.Hide();
+        }
+        this.PFKJHHNKLDD = 0;
+        return;
+    }
+
 }

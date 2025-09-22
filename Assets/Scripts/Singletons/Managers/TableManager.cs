@@ -13972,4 +13972,176 @@ Load_LocalTableData_Binary_Top:
             }
         }
     }
+
+    public string GetCharacterName(int PLBNEMIOIHO)
+    {
+        bool uVar1;
+        CharacterTableStr auStack_368;
+        Dictionary<int, CharacterTableStr>.Enumerator auStack_2b0;
+        KeyValuePair<int, CharacterTableStr> auStack_1d8;
+        Dictionary<int, CharacterTableStr>.Enumerator auStack_118;
+
+        auStack_2b0 = this.mCharacterTableDictionary.GetEnumerator();
+        auStack_118 = auStack_2b0;
+        do
+        {
+            uVar1 = auStack_118.MoveNext();
+            if (!uVar1)
+            {
+                return this.GetCharacterTable(0).mCharNameStr;
+            }
+            auStack_1d8 = auStack_118.Current;
+            auStack_368 = auStack_1d8.Value;
+        } while ((auStack_368.mCharacterGroupUID) != (PLBNEMIOIHO));
+        auStack_1d8 = auStack_118.Current;
+        auStack_368 = auStack_1d8.Value;
+        return this.GetCharacterTable(auStack_368.mID).mCharNameStr;
+    }
+
+    public GameDefine.ECHAR_ATTACK_RANGE_TYPE GetAttackRangeType(int CKNCLBKBLOG)
+    {
+        CharacterAttackRangeTableStr GStack_40;
+        if ((CKNCLBKBLOG) != (0))
+        {
+            GStack_40 = this.GetAttackRangeTable(CKNCLBKBLOG);
+            return GStack_40.mAttackRangeTypeEnum;
+        }
+        return GameDefine.ECHAR_ATTACK_RANGE_TYPE.NONE;
+    }
+
+    public FriendshipStr GetFriendshipTable(int DACPJPKFMAG)
+    {
+        List<FriendshipStr> this_02;
+
+        this_02 = this.FKODEKGDLCI;
+        return this_02.Find((LGMPNDOONNL) => LGMPNDOONNL.mId == DACPJPKFMAG);
+    }
+
+    public GoodsStr GetGoodsTable(EGAME_GOODS_TYPE MONLJJHCJDM)
+    {
+        bool bVar1;
+        string message;
+
+        bVar1 = this.PKIKOOCDKFP.ContainsKey((int)MONLJJHCJDM);
+        if (!(bVar1))
+        {
+            message = UtilityClass.StrFormat("Find Not item. goods_type({0})", MONLJJHCJDM.ToString());
+            LogClass.DebugLogError(message, null);
+            return new();
+        }
+        return this.PKIKOOCDKFP[(int)MONLJJHCJDM];
+    }
+
+    public SkillTableStr GetSkillTable(int CKNCLBKBLOG)
+    {
+        bool bVar1;
+        string message;
+        int local_34;
+
+        bVar1 = this.mSkillTableDictionary.ContainsKey(CKNCLBKBLOG);
+        if (!(bVar1))
+        {
+            local_34 = CKNCLBKBLOG;
+            message = string.Concat("GetSkillTable ID not Found : ", local_34.ToString());
+            LogClass.DebugLogError(message, null);
+            return new();
+        }
+        return this.mSkillTableDictionary[CKNCLBKBLOG];
+    }
+
+    public StageUserPlacementTableStr GetStageUserPlacementTable(int DFBGOIHJNKO)
+    {
+        StageUserPlacementTableStr GVar1;
+
+        GVar1 = this.BFMBPMNEKGL[DFBGOIHJNKO];
+        return GVar1;
+    }
+
+    public List<WaveTableStr> GetWaveTable(int MILIDGAJGPL)
+    {
+        bool bVar1;
+        string message;
+        List<WaveTableStr> pLVar2;
+        int local_24;
+
+        bVar1 = this.BNEDMFDMGGB.ContainsKey(MILIDGAJGPL);
+        if (!(bVar1))
+        {
+            local_24 = MILIDGAJGPL;
+            message = string.Concat("Not Exist Wave Table ID ", local_24.ToString());
+            LogClass.DebugLogError(message, null);
+        }
+        pLVar2 = this.BNEDMFDMGGB[MILIDGAJGPL];
+        return pLVar2;
+    }
+
+    public bool IsBlockedFunctionControlInt(string NBFKAKBLABM, int FMMGKJGOMID)
+    {
+        bool bVar1;
+        FunctionControlStr GStack_58;
+
+        bVar1 = this.IsBlockedFunctionControl(NBFKAKBLABM);
+        if (bVar1)
+        {
+            GStack_58 = this.CBODMJPCIHG[NBFKAKBLABM];
+            if ((GStack_58.mListControlInt) != (null))
+            {
+                GStack_58 = this.CBODMJPCIHG[NBFKAKBLABM];
+                bVar1 = GStack_58.mListControlInt.Contains(FMMGKJGOMID);
+                if (bVar1)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void SetPlacementTableForWave(StageStr KGLIBNHAPHA)
+    {
+        float fVar1;
+        bool bVar2;
+        int iVar3;
+        string message;
+        List<Vector2> this_00;
+        List<CharacterPlacementTableStr> this_01;
+        int index;
+        PlacementTableStr GVar4;
+        Vector2 aVStack_4d0;
+        CharacterPlacementTableStr GStack_488;
+        CharacterPlacementTableStr GStack_1e8;
+
+        iVar3 = KGLIBNHAPHA.mRoundTableIDList[0];
+        var GStack_1e8_rnd = this.COIPCJNHPKE[iVar3];
+        this.GetWaveTable(KGLIBNHAPHA.mWaveID);
+        bVar2 = this.MMJLINNLMFC.ContainsKey(GStack_1e8_rnd.mPlacementTableID);
+        if (!(bVar2))
+        {
+            message = string.Concat("Not Exist Placement Table ID ", GStack_1e8_rnd.mPlacementTableID);
+            LogClass.DebugLogError(message, null);
+        }
+        GVar4 = this.MMJLINNLMFC[GStack_1e8_rnd.mPlacementTableID];
+        this_01 = GVar4.mCharacterPlacementList;
+        this_00 = new();
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_01.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            GStack_1e8 = this_01[index];
+            fVar1 = GStack_1e8.mStartPositionX;
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            GStack_488 = this_01[index];
+            aVStack_4d0 = new(fVar1, GStack_488.mStartPositionY);
+            this_00.Add(aVStack_4d0);
+            index = (index) + (1);
+        }
+    }
+
 }

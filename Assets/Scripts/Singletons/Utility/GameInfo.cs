@@ -87,6 +87,11 @@ public class GameInfo : SingletonT<GameInfo>
     private bool KLJONAEBOIA;
     private bool NLBALNPDNEG;
 
+    public bool IsAutoBattle
+    {
+        get => FMKDKNINPJJ;
+    }
+
     public string CurrentLanguage
     {
         get => AHENHAPBAPI;
@@ -153,6 +158,36 @@ public class GameInfo : SingletonT<GameInfo>
                 }
             }
             return ppSVar2;
+        }
+    }
+
+    public bool IsBossDirection
+    {
+        get => this.AFLJOGODKIH;
+        set
+        {
+            this.AFLJOGODKIH = value;
+            LocalPlayerData.SetData_1(LocalPlayerData.Type.BOSS_DIRECTION, value);
+        }
+    }
+
+    public bool IsKeepAuto
+    {
+        get => this.BMBIOCFLJEO;
+        set
+        {
+            this.BMBIOCFLJEO = value;
+            LocalPlayerData.SetData_1(LocalPlayerData.Type.KEEP_AUTO, value);
+        }
+    }
+
+    public bool IsSkillDirection
+    {
+        get => this.EMNAHGMDMDE;
+        set
+        {
+            this.EMNAHGMDMDE = value;
+            LocalPlayerData.SetData_1(LocalPlayerData.Type.SKILL_DIRECTION, value);
         }
     }
 
@@ -1035,4 +1070,137 @@ public class GameInfo : SingletonT<GameInfo>
         this.PPDJLPHGPFD.Add(LNIJFEPBLEF);
         return;
     }
+
+    public bool IsPlayingCronusSeriesBattle()
+    {
+        return this.KBLCNPMOKDM;
+    }
+
+    public bool IsPlayingPvpSeriesBattle()
+    {
+        return this.KLJONAEBOIA;
+    }
+
+    public bool IsPlayingRepeatBattle()
+    {
+        return this.BHDLHGANHID;
+    }
+
+    public GameDefine.EAI_CUSTOMIZE_TARGET_OPTION_TYPE GetAICustomizingTargetOptionTypeEnum()
+    {
+        ChapterType iVar1;
+        bool bVar3;
+        GameDefine.EAI_CUSTOMIZE_TARGET_OPTION_TYPE GVar5;
+
+        bVar3 = this.GKPGICJHHNK.ContainsKey(this.ENAGKEIJEAF.mSaveBattleOption);
+        if (!(bVar3))
+        {
+            iVar1 = this.ENAGKEIJEAF.mType;
+            if (iVar1 < ChapterType.Cronous)
+            {
+                GVar5 = GameDefine.EAI_CUSTOMIZE_TARGET_OPTION_TYPE.BOSS;
+            }
+            else
+            {
+                GVar5 = GameDefine.EAI_CUSTOMIZE_TARGET_OPTION_TYPE.DEFAULT;
+                if ((iVar1) == ChapterType.Legend_Material)
+                {
+                    GVar5 = GameDefine.EAI_CUSTOMIZE_TARGET_OPTION_TYPE.BOSS;
+                }
+            }
+            return GVar5;
+        }
+        if ((this.GKPGICJHHNK) != (null))
+        {
+            return this.GKPGICJHHNK[this.ENAGKEIJEAF.mSaveBattleOption];
+        }
+        return EAI_CUSTOMIZE_TARGET_OPTION_TYPE.NONE;
+    }
+
+    public void SetAICustomizingTargetOptionTypeEnum(GameDefine.EAI_CUSTOMIZE_TARGET_OPTION_TYPE IHNKCJCFOPN)
+    {
+        int key;
+        bool bVar1;
+        BattlePartyManager this_00;
+        Dictionary<int, EAI_CUSTOMIZE_TARGET_OPTION_TYPE> this_01;
+
+        bVar1 = this.GKPGICJHHNK.ContainsKey(this.ENAGKEIJEAF.mSaveBattleOption);
+        this_01 = this.GKPGICJHHNK;
+        key = this.ENAGKEIJEAF.mSaveBattleOption;
+        if (bVar1)
+        {
+            this_01[key] = IHNKCJCFOPN;
+        }
+        else
+        {
+            this_01.Add(key, IHNKCJCFOPN);
+        }
+        this.BNIIIEINHNO.SaveUserCustomizingAIInfo(this.GKPGICJHHNK);
+        this_00 = BattlePartyManager.Instance;
+        this_00.SetPriorityTargetAuto_ByTargetAIOption(IHNKCJCFOPN);
+        return;
+    }
+
+    public int GetCount_CurRepeatBattle()
+    {
+        return this.CJAOMOJNGJO;
+    }
+
+    public void InitCount_RepeatBattle()
+    {
+        this.CJAOMOJNGJO = -(1);
+        this.LPLEICMMPAK = -(1);
+        return;
+    }
+
+    public void SetStopCronusSeriesBattle()
+    {
+        this.AEOIAPCHIHL = true;
+        return;
+    }
+
+    public void SetStopPvpSeriesBattle()
+    {
+        this.NLBALNPDNEG = true;
+        return;
+    }
+
+    public void ShowCronousSeriesBattleReward()
+    {
+        int iVar2;
+        UIManager this_00;
+        UI_Popup_Result_Repeat this_01;
+
+        iVar2 = this.MFCAHDGJIBG.Count;
+        if ((0) < (iVar2))
+        {
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Result_Repeat) as UI_Popup_Result_Repeat;
+            this_01.SetData_CronousSeriesBattle(this.MFCAHDGJIBG, this.HAJEOANJKDA, this.JIILCIFAGGL, this.JFHBHNEKAOE, this.LLMJCFCOMAD, this.BDADMCMONIA);
+        }
+        this.InitRepeatBattle();
+        return;
+    }
+
+    public void ShowPvpSeriesBattleReward()
+    {
+        bool bVar2;
+        UIManager pUVar3;
+        BaseSubUI x;
+        UI_Pvp_Popup_StreakResult this_00;
+
+        pUVar3 = UIManager.Instance;
+        x = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Pvp_Popup_StreakResult) as UI_Pvp_Popup_StreakResult;
+        bVar2 = x == null;
+        if (!(bVar2))
+        {
+            return;
+        }
+        pUVar3 = UIManager.Instance;
+        this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Pvp_Popup_StreakResult);
+        this_00.Init(this.LLMJCFCOMAD, this.BDADMCMONIA, this.GKHENIOIHHO, this.JDEKKFECMJF, this.PGDJAKEAEEN, this.HMNMIBOPMGE, this.DGEOKBEHAKI);
+        this.InitRepeatBattle();
+        return;
+    }
+
 }

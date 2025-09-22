@@ -6,13 +6,13 @@ public class BattleController : UnityEngine.Object
     private bool MOEOIJJBKLF;
     private BattleParty NJOPLFPJECE;
     private int MJEODAJLKPB;
-    private EControlType HFHOBOHMKPC;
+    public EControlType HFHOBOHMKPC;
     private EControlType BHFAOMOJMAL;
     private bool OFPKHAJNOEC;
     private WeakReference BHPPNFIDFFP;
     private bool HEGHLEEMPPK;
     private Dictionary<EControlType, InputAction> JNOFPEBKJHB;
-    private GameDefine.EBATTLE_CONTROLLER_SELECT_TYPE DPCAGCLAIDP;
+    public GameDefine.EBATTLE_CONTROLLER_SELECT_TYPE DPCAGCLAIDP;
 
     public enum EControlType
     {
@@ -41,4 +41,27 @@ public class BattleController : UnityEngine.Object
     {
         throw new NotImplementedException();
     }
+
+    public void HideNotUserPawnInfo()
+    {
+        bool bVar1;
+        Stage this_00;
+        GameInfo this_01;
+        UI_Battle pUVar2;
+
+        this_00 = Stage.Instance;
+        this_00.HideAttackRange(false);
+        this_01 = GameInfo.Instance;
+        bVar1 = this_01.IsAutoBattle;
+        if (bVar1)
+        {
+            return;
+        }
+        pUVar2 = UI_Battle.Instance;
+        pUVar2.OffEnemyInfo();
+        pUVar2 = UI_Battle.Instance;
+        pUVar2.OffPlayerInfo();
+        return;
+    }
+
 }

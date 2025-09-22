@@ -24,4 +24,10 @@ public class Round : UnityEngine.Object
         this.GCHBKAMHCHC = this_02;
         this.CDBCLMJBGOM = false;
     }
+
+    public void HideAttackRange(bool PLANKJMLMDI)
+    {
+        this.GCHBKAMHCHC.HideAttackRange(PLANKJMLMDI);
+        return;
+    }
 }

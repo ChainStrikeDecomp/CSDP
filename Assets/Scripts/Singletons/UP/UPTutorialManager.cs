@@ -290,4 +290,20 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         this.BPJDHEGGLDH = this_01;
         return;
     }
+
+    public void ShowSkipButtonPrequel(bool PDGPAHHFJCA)
+    {
+        UI_Tutorial exists;
+        if ((!(PDGPAHHFJCA)) || Flag.IsOpenning)
+        {
+            exists = this.AAJDGFMBEOC;
+            if (exists)
+            {
+                this.AAJDGFMBEOC.ShowButtonPrequelSkip(PDGPAHHFJCA);
+                return;
+            }
+        }
+        return;
+    }
+
 }

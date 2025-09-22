@@ -92,4 +92,61 @@ public class UI_ChatBar : BaseSubUI
         TYPE_C = 3,
         MAX_COUNT = 4
     }
+
+    public void Init(Transform DMPCKJLPPBC)
+    {
+        UI_Community_Chat.ChatLabel pUVar1;
+        UI_Community_Chat.ChatLabel this_00;
+        UISprite pUVar2;
+        Transform pTVar3;
+        Vector3 VVar4;
+
+        this.JJMOAMBLDHO.parent = DMPCKJLPPBC;
+        pTVar3 = this.JJMOAMBLDHO;
+        VVar4 = Vector3.one;
+        pTVar3.localScale = VVar4;
+        pTVar3 = this.JJMOAMBLDHO;
+        VVar4 = Vector3.one;
+        pTVar3.localPosition = VVar4;
+        this.JNBBENINIGL.SetActive(true);
+        pUVar1 = this.JNBHFCANBHK[0];
+        this.AFDAEOEMOCO = pUVar1;
+        this_00 = this.JNBHFCANBHK[0];
+        pTVar3 = this_00.transform;
+        pTVar3 = pTVar3.parent;
+        pTVar3 = pTVar3.Find("Bg");
+        pUVar2 = pTVar3.GetComponent<UISprite>();
+        this.MHGONPEKLOG = pUVar2;
+        this.JNBBENINIGL.SetActive(false);
+        return;
+    }
+
+    public void InitBattle(Transform DMPCKJLPPBC)
+    {
+        UI_Community_Chat.ChatLabel pUVar1;
+        UI_Community_Chat.ChatLabel this_00;
+        UISprite this_01;
+        Transform pTVar2;
+        Vector3 VVar3;
+
+        this.JJMOAMBLDHO.parent = DMPCKJLPPBC;
+        pTVar2 = this.JJMOAMBLDHO;
+        VVar3 = Vector3.one;
+        pTVar2.localScale = VVar3;
+        pTVar2 = this.JJMOAMBLDHO;
+        VVar3 = Vector3.one;
+        pTVar2.localPosition = VVar3;
+        pUVar1 = this.JNBHFCANBHK[0];
+        this.AFDAEOEMOCO = pUVar1;
+        this_00 = this.JNBHFCANBHK[0];
+        pTVar2 = this_00.transform;
+        pTVar2 = pTVar2.parent;
+        pTVar2 = pTVar2.Find("Bg");
+        this_01 = pTVar2.GetComponent<UISprite>();
+        this.MHGONPEKLOG = this_01;
+        this_01.width = 500;
+        return;
+    }
+
+
 }

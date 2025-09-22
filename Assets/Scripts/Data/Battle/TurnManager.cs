@@ -40,4 +40,20 @@ public class TurnManager
         this.BDMNOLPKPHA = null;
         return;
     }
+
+    public int GetCurrentRoundLimitTurnCount()
+    {
+        return this.GPKFDKBKMOD;
+    }
+
+    public int GetCurrentTurnPartyUID()
+    {
+        return this.NBLLHOJGJND;
+    }
+
+    public int GetUserCurrentSpendTurnCount()
+    {
+        return this.FIPLPPFNDNF;
+    }
+
 }

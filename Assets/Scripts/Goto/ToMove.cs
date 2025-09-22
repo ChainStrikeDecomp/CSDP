@@ -82,10 +82,15 @@ namespace Goto
                         return;
                     }
                     pUVar3 = UPSceneManager.Instance;
-                    pUVar3.BeginFade(ToMove_c__Excute_b__22_0, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                    pUVar3.BeginFade(ToMove.TryExcute, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
                     return;
                 }
             }
+        }
+
+        private static void TryExcute()
+        {
+            throw new NotImplementedException();
         }
     }
 }

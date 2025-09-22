@@ -356,9 +356,138 @@ public class UI_Community : BaseSubUI
         this_02 = UserInfo.Instance;
         GStack_a8 = this_02.mGuildUserInfo;
         this_03 = new(GStack_a8.mGuildUID);
-        this_01.SendPacket<HttpData_GetGuildInfo>(this_03, UI_Community_c_DisplayClass163_0__SendGetGuildInfo_b__0, false);
+        this_01.SendPacket<HttpData_GetGuildInfo>(this_03, (KPKFOPLHEJN) =>
+        {
+            bool bVar2;
+            int iVar3;
+            int EGJJPBMJMIB;
+            Dictionary<string, object> pDVar4;
+            List<object> pLVar5;
+            UserInfo this_00;
+            UserInfo pPVar6;
+            object pUVar7;
+            UI_Community pUVar9;
+            List<GameDefine.GuildUserObj> pLVar10;
+            List<bool> pLVar11;
+            int iVar12;
+            GameObject BGPFPBHEKJL;
+            GameDefine.GuildUserObj auStack_2b8;
+            GameDefine.GuildUserObj GStack_240;
+            GameDefine.GuildUserObj auStack_1c8;
+            GameDefine.GuildUserObj auStack_150;
+            GameDefine.GuildInfoObj GStack_d8;
+
+            auStack_150 = new();
+            auStack_1c8 = new();
+            bVar2 = KPKFOPLHEJN.ContainsKey("guild_info_obj");
+            if (bVar2)
+            {
+                pUVar9 = this;
+                pDVar4 = KPKFOPLHEJN["guild_info_obj"] as Dictionary<string, object>;
+                GStack_d8 = ServerObjectParser.ParseGuildInfoObj(pDVar4);
+                pUVar9.GHKIFDPPMCA = GStack_d8;
+            }
+            pLVar10 = this.IHHKEJKJMKA;
+            pLVar10.Clear();
+            pLVar11 = this.mGuildChoose;
+            pLVar11.Clear();
+            bVar2 = KPKFOPLHEJN.ContainsKey("guild_user_list");
+            if (bVar2)
+            {
+                pLVar5 = KPKFOPLHEJN["guild_user_list"] as List<object>;
+                iVar12 = 0;
+                while (true)
+                {
+                    iVar3 = pLVar5.Count;
+                    if ((iVar3) <= (iVar12))
+                    {
+                        break;
+                    }
+                    pDVar4 = pLVar5[iVar12] as Dictionary<string, object>;
+                    GStack_240 = ServerObjectParser.ParseGuildUserObj(pDVar4);
+                    auStack_150 = GStack_240;
+                    pLVar10 = this.IHHKEJKJMKA;
+                    auStack_2b8 = auStack_150;
+                    pLVar10.Add(auStack_2b8);
+                    pLVar11 = this.mGuildChoose;
+                    pLVar11.Add(false);
+                    iVar12 = (iVar12) + (1);
+                }
+            }
+            pLVar10 = this.CDJNDEMMEMK;
+            pLVar10.Clear();
+            bVar2 = KPKFOPLHEJN.ContainsKey("request_user_id_list");
+            if (bVar2)
+            {
+                pLVar5 = KPKFOPLHEJN["request_user_id_list"] as List<object>;
+                if ((pLVar5) != (null))
+                {
+                    iVar12 = 0;
+                    do
+                    {
+                        pDVar4 = pLVar5[iVar12] as Dictionary<string, object>;
+                        GStack_240 = ServerObjectParser.ParseGuildUserObj(pDVar4);
+                        auStack_1c8 = GStack_240;
+                        pLVar10 = this.CDJNDEMMEMK;
+                        auStack_2b8 = auStack_1c8;
+                        pLVar10.Add(auStack_2b8);
+                        iVar12 = (iVar12) + (1);
+                        iVar3 = pLVar5.Count;
+                    } while ((iVar12) < (iVar3));
+                }
+            }
+            this_00 = UserInfo.Instance;
+            this_00.SetGuildAttendanceObj(KPKFOPLHEJN);
+            pLVar10 = this.CDJNDEMMEMK;
+            EGJJPBMJMIB = pLVar10.Count;
+            pPVar6 = UserInfo.Instance;
+            pLVar10 = this.CDJNDEMMEMK;
+            iVar3 = pLVar10.Count;
+            pPVar6.GuildRequestCount = iVar3;
+            if ((KPKFOPLHEJN) != (null))
+            {
+                bVar2 = KPKFOPLHEJN.ContainsKey("is_guildbattle_contributor");
+                if (bVar2)
+                {
+                    pPVar6 = UserInfo.Instance;
+                    pUVar7 = KPKFOPLHEJN["is_guildbattle_contributor"];
+                    iVar3 = Convert.ToInt32(pUVar7);
+                    pPVar6.IsGuildBattleContributor = iVar3;
+                }
+                BGPFPBHEKJL = this.KLNEEHFPKGG.mGoCheck;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, (0) < (EGJJPBMJMIB));
+                this.SetTopGuildBadge(EGJJPBMJMIB);
+                if (DJGAFAIEFOB != (null))
+                {
+                    DJGAFAIEFOB.Invoke();
+                }
+                this.SetGuildJoinType();
+                bVar2 = KPKFOPLHEJN.ContainsKey("is_guild_battle_entry");
+                if (bVar2)
+                {
+                    pUVar9 = this;
+                    pUVar7 = KPKFOPLHEJN["is_guild_battle_entry"];
+                    bVar2 = Convert.ToBoolean(pUVar7);
+                    pUVar9.AGMOOGKBGGJ = bVar2;
+                }
+                return;
+            }
+        }, false);
         return;
     }
+
+    public void SetGuildJoinType()
+    {
+        eGUILD_JOIN_TYPE iVar1;
+
+        iVar1 = this.GHKIFDPPMCA.mJoinType;
+        this.CKMFPCKNGGG = true;
+        this.LEMGFPIELOK = iVar1;
+        this.BACIKMFMFOA.value = (iVar1) == eGUILD_JOIN_TYPE.APPLY;
+        this.FEGHKHPFEEC.value = (this.LEMGFPIELOK) == eGUILD_JOIN_TYPE.DIRECTLY;
+        return;
+    }
+
 
     public void SetGuildInfoView()
     {
@@ -417,7 +546,7 @@ public class UI_Community : BaseSubUI
             pUVar9 = this.NJKNPEDHPDN;
             this_00 = this.IHHKEJKJMKA;
             pSVar10 = "{0}";
-            iStack_e8 = this_00.Find(UI_Community_c__SetGuildInfoView_b__173_0);
+            iStack_e8 = this_00.Find((LGMPNDOONNL) => LGMPNDOONNL.mGrade == 1);
             pSVar10 = UtilityClass.StrFormat(pSVar10, iStack_e8.mNickname);
             pUVar9.text = pSVar10;
             this.AILCAAAPKAC.text = this.GHKIFDPPMCA.mIntro;
@@ -574,7 +703,19 @@ public class UI_Community : BaseSubUI
                 LPLAMHIKCFK = this.FKLCIANKGHO.text;
                 GAOCIMLCNBO = this.LEMGFPIELOK;
                 this_01 = new(IBNNNEKJJJF, MLOMMMGEHGH, LPLAMHIKCFK, GAOCIMLCNBO);
-                this_00.SendPacket<HttpData_SetGuildInfo>(this_01, UI_Community__SendChangeJoinType_b__196_0, false);
+                this_00.SendPacket<HttpData_SetGuildInfo>(this_01, (KPKFOPLHEJN) =>
+                {
+                    Dictionary<string, object> LKOBEGMOCCD;
+                    GameDefine.GuildInfoObj GStack_78;
+
+                    if ((KPKFOPLHEJN) != (null))
+                    {
+                        LKOBEGMOCCD = KPKFOPLHEJN["guild_info_obj"] as Dictionary<string, object>;
+                        GStack_78 = ServerObjectParser.ParseGuildInfoObj(LKOBEGMOCCD);
+                        this.GHKIFDPPMCA = GStack_78;
+                        return;
+                    }
+                }, false);
             }
         }
         return;

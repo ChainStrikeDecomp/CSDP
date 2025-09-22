@@ -392,4 +392,9 @@ public class CharacterData : MonoBehaviour
     {
         return this.RootboneTransform;
     }
+
+    public Vector2 GetBossTargetMarkUIOffset()
+    {
+        return this.mBossTargetMarkUIOffset;
+    }
 }

@@ -113,4 +113,70 @@ public class Map : UnityEngine.Object
     {
         throw new NotImplementedException();
     }
+
+    public void HideAttackRange(bool PLANKJMLMDI)
+    {
+        if (PLANKJMLMDI)
+        {
+            this.HideAttackRange_SelectPawn();
+            return;
+        }
+        this.HideAttackRange_UnSelectPawn();
+        return;
+    }
+
+    public void HideAttackRange_SelectPawn()
+    {
+        bool bVar1;
+        UI_Battle this_00;
+        BattlePawn x;
+        GameObject[] pGVar3;
+        GameObject BGPFPBHEKJL;
+        uint uVar4;
+        uVar4 = 0;
+        while (true)
+        {
+            if ((this.GKBBEBFIMKI.Length) <= (uVar4))
+            {
+                break;
+            }
+            pGVar3 = this.GKBBEBFIMKI;
+            BGPFPBHEKJL = pGVar3[uVar4];
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            uVar4 = (uVar4) + (1);
+        }
+        x = this.JGIJGBGEHPJ;
+        bVar1 = x != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_00 = UI_Battle.Instance;
+        this_00.OffTargetMark();
+        return;
+    }
+
+    public void HideAttackRange_UnSelectPawn()
+    {
+        GameObject[] pGVar2;
+        GameObject BGPFPBHEKJL;
+        uint uVar3;
+        uVar3 = 0;
+        while (true)
+        {
+            if ((this.CAHFKLLIIGJ.Length) <= (uVar3))
+            {
+                return;
+            }
+            pGVar2 = this.CAHFKLLIIGJ;
+            if ((pGVar2.Length) <= (uVar3))
+            {
+                break;
+            }
+            BGPFPBHEKJL = pGVar2[uVar3];
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            uVar3 = (uVar3) + (1);
+        }
+    }
+
 }
