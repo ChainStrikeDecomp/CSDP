@@ -40,6 +40,8 @@ public class UI_Mailbox : BaseSubUI
         get => AOAEJAHIGNP.value ? TabType.Friend : TabType.Normal;
     }
 
+    public bool sortAscending { get => IJIDNBJECGI.value; }
+
     public override void OnRefreshMidNight()
     {
         LocalPlayerData.Clear(LocalPlayerData.Type.LIMITEDGOODS_DAILY_OPEN_ID);
@@ -466,7 +468,7 @@ public class UI_Mailbox : BaseSubUI
                     this_05 = new(this_03, null);
                     if ((this_04) != (null))
                     {
-                        this_04.SendPacket<HttpData_GetMailBoxItemReward>(this_05, UI_Mailbox__AllGet_b__36_0, false);
+                        this_04.SendPacket<HttpData_GetMailBoxItemReward>(this_05, _AllGet_b__36_0, false);
                         return;
                     }
                 }
@@ -487,7 +489,7 @@ public class UI_Mailbox : BaseSubUI
                     this_05 = new(this_03, null);
                     if ((this_04) != (null))
                     {
-                        this_04.SendPacket<HttpData_GetMailBoxItemReward>(this_05, UI_Mailbox__AllGet_b__36_0, false);
+                        this_04.SendPacket<HttpData_GetMailBoxItemReward>(this_05, _AllGet_b__36_0, false);
                         return;
                     }
                     return;
@@ -503,7 +505,10 @@ public class UI_Mailbox : BaseSubUI
         var pOVar4 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Mailbox_SettingPopup) as UI_Mailbox_SettingPopup;
         if ((pOVar4) != (null))
         {
-            pOVar4.ALENGOLELHN = UI_Mailbox_c_DisplayClass36_0__AllGet_b__1;
+            pOVar4.ALENGOLELHN = (bool OBFENGHIIMN, bool NNLNEAGCCFG) =>
+            {
+                throw new NotImplementedException();
+            };
             return;
         }
     }
@@ -579,6 +584,70 @@ public class UI_Mailbox : BaseSubUI
             LNENGBAHBKI = (UVar3) == (UI_Mailbox.TabType.Normal);
         }
         UtilityClass.SetActiveSafe(pGVar9, LNENGBAHBKI);
+        return;
+    }
+
+    public void _AllGet_b__36_0(Dictionary<string, object> HGHKHGHPLOG)
+    {
+        RewardItemObj LDINNJBBFJJ;
+        bool bVar2;
+        int iVar3;
+        UserInfo pUVar4;
+        List<object> this_00;
+        Dictionary<string, object> GDCDAPAAKAG;
+        UIManager this_01;
+        UI_Popup_Reward_Simple this_02;
+        int PLKKJMFEJAA;
+        int index;
+        RewardItemObj GVar5;
+        RewardItemObj.Item GStack_198;
+
+        pUVar4 = UserInfo.Instance;
+        pUVar4.SetCollectionStoryRewardCount(HGHKHGHPLOG);
+        bVar2 = HGHKHGHPLOG.ContainsKey("reward_item_list");
+        if (bVar2)
+        {
+            this_00 = HGHKHGHPLOG["reward_item_list"] as List<object>;
+        }
+        else
+        {
+            this_00 = new();
+        }
+        LDINNJBBFJJ = new();
+        index = 0;
+        PLKKJMFEJAA = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                break;
+            }
+            GDCDAPAAKAG = this_00[index] as Dictionary<string, object>;
+            GVar5 = ServerObjectParser.ParseRewardItemObj(GDCDAPAAKAG, false);
+            if (GVar5.mItemType == EGAME_GOODS_TYPE.FRIENDSHIP_POINT)
+            {
+                GStack_198 = GVar5.mReward_item_obj_list[0];
+                PLKKJMFEJAA = (PLKKJMFEJAA) + (GStack_198.mItemObj.mCount);
+                LDINNJBBFJJ = GVar5;
+            }
+            index = (index) + (1);
+        }
+        this_01 = UIManager.Instance;
+        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Simple) as UI_Popup_Reward_Simple;
+        this_02.Init(LDINNJBBFJJ, false, PLKKJMFEJAA, null);
+        bVar2 = HGHKHGHPLOG.ContainsKey("mail_box_list");
+        if (!(bVar2))
+        {
+            this.SetScroll();
+            this.DOPLMABDCBJ = false;
+            return;
+        }
+        pUVar4 = UserInfo.Instance;
+        var method_00 = HGHKHGHPLOG["mail_box_list"] as List<object>;
+        pUVar4.UpdateMailBoxList(method_00);
+        this.SetScroll();
+        this.DOPLMABDCBJ = false;
         return;
     }
 

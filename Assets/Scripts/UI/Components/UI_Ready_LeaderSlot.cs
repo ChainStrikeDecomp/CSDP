@@ -11,6 +11,8 @@ public class UI_Ready_LeaderSlot : MonoBehaviour
     public Base_UI_Ready.eTEAM mTeam;
     private GameDefine.CharacterObj _HJFDJPOFPHH_k__BackingField;
 
+    public GameDefine.CharacterObj mCharObj { get => _HJFDJPOFPHH_k__BackingField; }
+
     public void Init(Base_UI_Ready.eTEAM FDIGAHNJJNK, Action BDFGJDLPMFO)
     {
         Transform pTVar1;
@@ -34,7 +36,25 @@ public class UI_Ready_LeaderSlot : MonoBehaviour
         pGVar2 = this.PGEGLPOPJAN.gameObject;
         UtilityClass.SetActiveSafe(pGVar2, false);
         pUVar3 = this.GetComponent<UIButton>();
-        EventDelegate.Set(pUVar3.onClick, UI_Ready_LeaderSlot_ClickButton);
+        EventDelegate.Set(pUVar3.onClick, ClickButton);
+        return;
+    }
+
+    public void ClickButton()
+    {
+        if ((this.KGILOIKJDKC) != (null))
+        {
+            this.KGILOIKJDKC.Invoke();
+            return;
+        }
+        return;
+    }
+
+    public void SetEffect(bool EFAKPPHOECD)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.BALMJGLIKLB;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
         return;
     }
 

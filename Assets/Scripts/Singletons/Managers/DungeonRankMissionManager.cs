@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using static GameDefine;
 using System.Linq;
+using System;
 
 public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManager>
 {
@@ -60,4 +61,33 @@ public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManage
         }
         return;
     }
+
+    public String GetDescription(InnerDungeonRankMissionTableStr OBMMFPCGLPH)
+    {
+        bool bVar1;
+        string pSVar2;
+        string pSVar3;
+
+        pSVar3 = OBMMFPCGLPH.mDescricptionStr;
+        bVar1 = pSVar3.Contains("<turn_limit>");
+        if (bVar1)
+        {
+            pSVar2 = OBMMFPCGLPH.mCurrentTurnLimitCount.ToString();
+            pSVar3 = pSVar3.Replace("<turn_limit>", pSVar2);
+        }
+        bVar1 = pSVar3.Contains("<value_1>");
+        if (!(bVar1))
+        {
+            return pSVar3;
+        }
+        pSVar2 = OBMMFPCGLPH.mCurrentValue_1.ToString();
+        pSVar3 = pSVar3.Replace("<value_1>", pSVar2);
+        return pSVar3;
+    }
+
+    public List<InnerDungeonRankMissionTableStr> GetDungeonRankMissions()
+    {
+        return this.MFFLPMHDAEF.mRankMissionInfoList;
+    }
+
 }

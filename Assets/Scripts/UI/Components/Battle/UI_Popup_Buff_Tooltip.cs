@@ -80,11 +80,11 @@ public class UI_Popup_Buff_Tooltip : BaseSubUI
     {
         Transform pTVar1;
         GameObject this_00;
-        UI_Popup_Buff_Tooltip_Item original;
+        Item original;
         UILabel pUVar2;
         UILabel pUVar3;
         long lVar4;
-        UI_Popup_Buff_Tooltip_Item this_01;
+        Item this_01;
         Transform pTVar6;
         Item[] pUVar7;
         uint uVar8;
@@ -93,15 +93,15 @@ public class UI_Popup_Buff_Tooltip : BaseSubUI
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Grid/Item");
         this_00 = pTVar1.gameObject;
-        original = this_00.AddComponent<UI_Popup_Buff_Tooltip_Item>();
+        original = this_00.AddComponent<Item>();
         pTVar1 = original.transform;
         pTVar1 = pTVar1.Find("Label_Title");
         pUVar2 = pTVar1.GetComponent<UILabel>();
-        original.JJMOAMBLDHO = pUVar2;
+        original.mLbTitle = pUVar2;
         pTVar1 = original.transform;
         pTVar1 = pTVar1.Find("Label_Description");
         pUVar3 = pTVar1.GetComponent<UILabel>();
-        original.DMCAGBNFMMJ = pUVar3;
+        original.mLbDesc = pUVar3;
         pUVar7 = this.MNFAKHIGPFJ;
         if ((pUVar7) != (null))
         {
@@ -115,7 +115,7 @@ public class UI_Popup_Buff_Tooltip : BaseSubUI
                 {
                     return;
                 }
-                this_01 = Instantiate<UI_Popup_Buff_Tooltip_Item>(original) as UI_Popup_Buff_Tooltip_Item;
+                this_01 = Instantiate<Item>(original);
                 pTVar6 = this_01.transform;
                 pTVar6.parent = pTVar1;
                 if ((this_01) == (null))

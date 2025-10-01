@@ -226,7 +226,6 @@ public class UI_Battle_EnemyInfo : BaseSubUI
 
     public void SetData(int MKNMIOGMMGI)
     {
-        ushort uVar1;
         bool bVar2;
         int iVar3;
         ECHAR_ATTACK_RANGE_TYPE OMFLOJFMKNO;
@@ -298,7 +297,6 @@ public class UI_Battle_EnemyInfo : BaseSubUI
             pUVar11 = this.MCAHEPGLOOO;
             pUVar13 = pUVar11[uVar12];
             bVar2 = this_01.IsAwaken();
-            uVar1 = UIUtilityClass__TypeInfo._1.field_0x5e;
             if ((iVar3_legType) == ELEGEND_CHAR_TYPE.NONE)
             {
                 pSVar4 = UIUtilityClass.GetSpriteName_Grade(bVar2);
@@ -347,7 +345,7 @@ public class UI_Battle_EnemyInfo : BaseSubUI
                 pUVar15 = pUVar14[uVar12];
                 auStack_740 = auStack_3d0;
                 GStack_ab0 = auStack_740;
-                pUVar15.SetData(GStack_ab0, UI_Battle_EnemyInfo_ShowSpellInfo);
+                pUVar15.SetData(GStack_ab0, ShowSpellInfo);
                 uVar12 = (uVar12) + (1);
             }
         }
@@ -371,7 +369,7 @@ public class UI_Battle_EnemyInfo : BaseSubUI
                 pUVar15 = pUVar14[uVar12];
                 auStack_740 = auStack_218;
                 GStack_8f8 = auStack_740;
-                bVar2 = pUVar15.SetData(GStack_8f8, UI_Battle_EnemyInfo_ShowSpellInfo);
+                bVar2 = pUVar15.SetData(GStack_8f8, ShowSpellInfo);
                 if (bVar2)
                 {
                     pUVar14 = this.OHPJPEEGCLP;
@@ -496,7 +494,7 @@ public class UI_Battle_EnemyInfo : BaseSubUI
                         auStack_268 = auStack_178;
                         auStack_428 = auStack_268;
                         auStack_428.mIsHideSkill = false;
-                        pUVar15.SetData(AJJEPFPPHON, auStack_428, UI_Battle_EnemyInfo_ShowSkillInfo);
+                        pUVar15.SetData(AJJEPFPPHON, auStack_428, ShowSkillInfo);
                         pUVar15 = pUVar16[uVar12];
                         pGVar9 = pUVar15.gameObject;
                         UtilityClass.SetActiveSafe(pGVar9, true);
@@ -515,7 +513,7 @@ public class UI_Battle_EnemyInfo : BaseSubUI
                 pLVar5 = auStack_178.mSpellList;
                 auStack_358 = auStack_268;
                 auStack_358.mIsHideSkill = false;
-                pUVar15.SetData(AJJEPFPPHON, auStack_358, UI_Battle_EnemyInfo_ShowSkillInfo);
+                pUVar15.SetData(AJJEPFPPHON, auStack_358, ShowSkillInfo);
                 pUVar15 = pUVar16[uVar12];
                 pGVar9 = pUVar15.gameObject;
                 UtilityClass.SetActiveSafe(pGVar9, true);
@@ -606,6 +604,106 @@ public class UI_Battle_EnemyInfo : BaseSubUI
                 yield break;
             }
         }
+    }
 
+    public void ShowSkillInfo()
+    {
+        bool bVar1;
+        GameObject this_00;
+        IEnumerator routine;
+
+        this_00 = this.gameObject;
+        bVar1 = this_00.activeSelf;
+        if (bVar1)
+        {
+            routine = this.StartShowSKillInfo();
+            this.StartCoroutine(routine);
+            return;
+        }
+        return;
+    }
+
+    public IEnumerator StartShowSKillInfo()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+        UI_Popup_Skill_Tooltip IOMKFNNJCEB = null;
+        UI_Battle_EnemySkill OGABLPCPKMI = null;
+
+        bool bVar2;
+        UIManager this_00;
+        UI_Popup_Skill_Tooltip pUVar3;
+        Collider this_01;
+        UI_Battle_EnemySkill x;
+        GameObject BGPFPBHEKJL;
+        Transform this_02;
+        UI_Battle_EnemySkill y;
+        BattlePawn IGBLBAECHJP;
+        Transform this_03;
+        UI_Battle_EnemyInfo pUVar6;
+        Vector3 value;
+        BattlePawnSkillStr GStack_1b0;
+        BattlePawnSkillStr auStack_108;
+
+        while (true)
+        {
+            pUVar6 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                this_00 = UIManager.Instance;
+                pUVar3 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Skill_Tooltip) as UI_Popup_Skill_Tooltip;
+                IOMKFNNJCEB = pUVar3;
+                pUVar3.Init();
+                OGABLPCPKMI = null;
+            }
+            this_01 = UICamera.lastHit.collider;
+            x = this_01.GetComponent<UI_Battle_EnemySkill>();
+            bVar2 = x != null;
+            if (bVar2)
+            {
+                y = OGABLPCPKMI;
+                bVar2 = x != y;
+                if (bVar2)
+                {
+                    BGPFPBHEKJL = IOMKFNNJCEB.gameObject;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    pUVar3 = IOMKFNNJCEB;
+                    IGBLBAECHJP = x._NHMMPPAGECM_k__BackingField;
+                    auStack_108 = x._LCJPBEHGKIL_k__BackingField;
+                    GStack_1b0 = auStack_108;
+                    pUVar3.SetData(IGBLBAECHJP, GStack_1b0);
+                    OGABLPCPKMI = x;
+                    this_02 = IOMKFNNJCEB.transform;
+                    this_03 = pUVar6.FDOOPLENHOH;
+                    value = this_03.position;
+                    this_02.position = value;
+                }
+            }
+            bVar2 = x == null;
+            if (!(bVar2))
+            {
+                bVar2 = UtilityClass.GetMouseButtonUp();
+                if (!(bVar2))
+                {
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            if ((IOMKFNNJCEB) != (null))
+            {
+                IOMKFNNJCEB.FadeOut();
+                yield break;
+            }
+        }
     }
 }

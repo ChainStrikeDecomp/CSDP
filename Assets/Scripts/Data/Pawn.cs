@@ -306,4 +306,28 @@ public class Pawn : MonoBehaviour
         return Helper.GetCharRscTable(this.PPBLMDNHDHG, local_40);
     }
 
+    public bool GetVisible()
+    {
+        bool bVar2;
+        SkinnedMeshRenderer this_00;
+
+        this_00 = this.LHFOMFAIACE[0];
+        bVar2 = this_00.enabled;
+        return bVar2;
+    }
+
+    internal Vector3 GetOffsetForUIDamage()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal Vector3 GetOffsetForUISpell()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal int GetSkillIndex(BattlePawn aJJEPFPPHON)
+    {
+        throw new NotImplementedException();
+    }
 }

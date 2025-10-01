@@ -26,6 +26,8 @@ public class Base_UI_Ready : BaseSubUI
     private GameDefine.CharacterObj _HNBGDMOLAPN_k__BackingField;
     private GameDefine.CharacterObj _JLMABHJKALN_k__BackingField;
 
+    public CharacterObj mLeader0 { get => _HNBGDMOLAPN_k__BackingField; }
+
     public enum eTEAM
     {
         _1 = 0,
@@ -443,7 +445,14 @@ public class Base_UI_Ready : BaseSubUI
                 return;
             }
         });
-        EventDelegate.Set(this_02.onRelease, Base_UI_Ready_c__InitRageButton_b__54_7);
+        EventDelegate.Set(this_02.onRelease, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Rage);
+            return;
+        });
         return;
     }
 
@@ -539,7 +548,43 @@ public class Base_UI_Ready : BaseSubUI
                 if ((this_01) != (null))
                 {
                     this_01.text = pSVar4;
-                    EventDelegate.Set(FAMJCIPKINI.onClick, Base_UI_Ready__InitRepeatBattle_b__49_0);
+                    EventDelegate.Set(FAMJCIPKINI.onClick, () =>
+                    {
+                        bool bVar2;
+                        UIManager this_00;
+                        UI_Result_Repeat_Option this_01;
+                        CommonMessageBox this_03;
+                        TableManager pTVar3;
+                        string NIALLLEJJJA;
+                        string AACDGMKJPIM;
+
+                        bVar2 = this.GPOHJPHOOCH.value;
+                        if (!(bVar2))
+                        {
+                            return;
+                        }
+                        bVar2 = UIUtilityClass.IsValidRepeatStage();
+                        if (bVar2)
+                        {
+                            this_00 = UIManager.Instance;
+                            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_Repeat_Option) as UI_Result_Repeat_Option;
+                            this_01.Init(() =>
+                            {
+                                GPOHJPHOOCH.value = false;
+                            });
+                            return;
+                        }
+                        this_03 = CommonMessageBox.Instance;
+                        pTVar3 = TableManager.Instance;
+                        NIALLLEJJJA = pTVar3.GetDescription("battleready0058");
+                        pTVar3 = TableManager.Instance;
+                        AACDGMKJPIM = pTVar3.GetDescription("battleready0059");
+                        this_03.ShowOk(NIALLLEJJJA, AACDGMKJPIM, string.Empty, (IHDIMAPMCNH) =>
+                        {
+                            GPOHJPHOOCH.value = false;
+                        });
+                        return;
+                    });
                     this_04 = FAMJCIPKINI.gameObject;
                     if ((GStack_158_ch.mBattle_repeat) < (1))
                     {
@@ -722,7 +767,41 @@ public class Base_UI_Ready : BaseSubUI
             iVar2 = IAJBENMNGCK.Count;
             if ((iVar2) <= (iVar4))
             {
-                this_01.Sort(Base_UI_Ready_c_DisplayClass36_0__GetSortedCharObjs_b__0);
+                this_01.Sort((LDJAPMDAOBE, CJNDLCGGEPE) =>
+                {
+                    int iVar2;
+                    bool uVar3;
+                    Dictionary<CharacterObj, int> pDVar4;
+                    CharacterObj auStack_290;
+                    CharacterObj auStack_1d0;
+                    CharacterObj GStack_110;
+                    int iStack_44;
+
+                    pDVar4 = pOVar3;
+                    auStack_1d0 = LDJAPMDAOBE;
+                    GStack_110 = auStack_1d0;
+                    iVar2 = pDVar4[GStack_110];
+                    pDVar4 = pOVar3;
+                    auStack_290 = CJNDLCGGEPE;
+                    GStack_110 = auStack_290;
+                    iStack_44 = pDVar4[GStack_110];
+                    uVar3 = iStack_44 == iVar2;
+                    var iVar_cmp = LDJAPMDAOBE.mUID;
+                    if (!uVar3)
+                    {
+                        iVar_cmp = iStack_44;
+                    }
+                    else
+                    {
+                        iVar2 = CJNDLCGGEPE.mUID;
+                    }
+
+                    if (iVar_cmp < iVar2) iVar2 = -1;
+                    else if (iVar_cmp == iVar2) iVar2 = 0;
+                    else iVar2 = 1;
+
+                    return iVar2;
+                });
                 return this_01;
             }
             auStack_1e0 = IAJBENMNGCK[iVar4];
@@ -751,4 +830,67 @@ public class Base_UI_Ready : BaseSubUI
         return new();
     }
 
+    public IEnumerator StartSetTicket()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        UserInfo pUVar2;
+        UserGoodsObj this_00;
+        GameInfo this_01;
+        string LNENGBAHBKI;
+        WaitForSeconds pWVar3;
+        UILabel this_02;
+        Base_UI_Ready pBVar4;
+        StageStr GStack_140;
+        int iStack_44;
+
+        while (true)
+        {
+            bVar1 = false;
+            if ((DKPPOLODFOJ) < (2))
+            {
+                DKPPOLODFOJ = -(1);
+                pBVar4 = this;
+                pUVar2 = UserInfo.Instance;
+                this_00 = pUVar2.Goods;
+                this_00.UpdateTickets();
+                this_02 = pBVar4.KCEEOHCFJBA;
+                pUVar2 = UserInfo.Instance;
+                this_01 = GameInfo.Instance;
+                GStack_140 = this_01.CurrentStage;
+                iStack_44 = pUVar2.GetGoodsCount(GStack_140.mTicket_type);
+                LNENGBAHBKI = iStack_44.ToString();
+                this_02.text = LNENGBAHBKI;
+                pWVar3 = pBVar4.NMCHHCHCDLJ;
+                bVar1 = true;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar3;
+            }
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            } else
+            {
+                yield break;
+            }
+        }
+    }
+
+    internal CharacterObj GetCharObj_Leader(List<CharacterObj> IAJBENMNGCK)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsSatisfiedLeaderSkill(List<CharacterObj> IAJBENMNGCK)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void SetLeaderSlot(UI_Ready_LeaderSlot GHPNMNPENMN, UILabel JJDACFGKCKA, GameDefine.CharacterObj EANLOPNHBIE)
+    {
+        throw new NotImplementedException();
+    }
 }

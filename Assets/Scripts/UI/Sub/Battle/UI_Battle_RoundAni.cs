@@ -78,7 +78,7 @@ public class UI_Battle_RoundAni : MonoBehaviour
         pGVar3 = pUVar2.gameObject;
         UtilityClass.SetActiveSafe(pGVar3, false);
         pUVar8 = this.BMLIHKIJGII.mPt;
-        EventDelegate.Set(pUVar8.onFinished, UI_Battle_RoundAni_EndAni);
+        EventDelegate.Set(pUVar8.onFinished, EndAni);
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Stage-Start/Particle System");
         var pUVar2_ps = pTVar1.GetComponent<ParticleSystem>();
@@ -117,7 +117,7 @@ public class UI_Battle_RoundAni : MonoBehaviour
         pGVar3 = pUVar2.gameObject;
         UtilityClass.SetActiveSafe(pGVar3, false);
         pUVar8 = this.PNEMAOGMCHC.mPt;
-        EventDelegate.Set(pUVar8.onFinished, UI_Battle_RoundAni_EndAni);
+        EventDelegate.Set(pUVar8.onFinished, EndAni);
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Round/Round/RoundNumber");
         pUVar7 = pTVar1.GetComponent<UISprite>();
@@ -129,7 +129,7 @@ public class UI_Battle_RoundAni : MonoBehaviour
         pGVar3 = pUVar2.gameObject;
         UtilityClass.SetActiveSafe(pGVar3, false);
         pUVar8 = this.HPHAJCNEJLC.mPt;
-        EventDelegate.Set(pUVar8.onFinished, UI_Battle_RoundAni_EndAni);
+        EventDelegate.Set(pUVar8.onFinished, EndAni);
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Wave/Wave/RoundNumber");
         pUVar7 = pTVar1.GetComponent<UISprite>();
@@ -141,4 +141,8 @@ public class UI_Battle_RoundAni : MonoBehaviour
         return;
     }
 
+    private void EndAni()
+    {
+        throw new NotImplementedException();
+    }
 }

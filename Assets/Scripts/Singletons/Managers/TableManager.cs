@@ -13941,7 +13941,7 @@ Load_LocalTableData_Binary_Top:
                 {
                     iVar2 = this_01.Length;
                     this_01.Remove(0, iVar2);
-                    this_01 = iStack_64.ToString();
+                    this_01 = ((ELocalTableFileName) iStack_64).ToString();
                     pSVar6 = this_01.ToUpper();
                     pSVar6 = string.Concat("LoadData_CSV_", pSVar6);
                     pSVar7 = this_01.ToLower();
@@ -14144,4 +14144,168 @@ Load_LocalTableData_Binary_Top:
         }
     }
 
+    public CharacterAttackRangeTableStr GetAttackRangeTable(int CKNCLBKBLOG)
+    {
+        bool bVar1;
+        string message;
+        int local_34;
+
+        bVar1 = this.DAOJHFIBOJE.ContainsKey(CKNCLBKBLOG);
+        if (!(bVar1))
+        {
+            local_34 = CKNCLBKBLOG;
+            message = string.Concat("No such attack range table : ", local_34.ToString());
+            LogClass.DebugLogError(message, null);
+            return new();
+        }
+        return this.DAOJHFIBOJE[CKNCLBKBLOG];
+    }
+
+    public DungeonRankMissionTableStr GetDungeonRankMissionTable(int NBFKAKBLABM)
+    {
+        DungeonRankMissionTableStr GVar1;
+        GVar1 = this.COPPFKAIABA[NBFKAKBLABM];
+        return GVar1;
+    }
+
+    public ItemTableStr GetItemInfo(int NBFKAKBLABM)
+    {
+        bool bVar1;
+        bVar1 = this.FBMBIEOKOKO.ContainsKey(NBFKAKBLABM);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.FBMBIEOKOKO[NBFKAKBLABM];
+    }
+
+    public List<RewardTableStr> GetRewardTable(int NBFKAKBLABM)
+    {
+        bool bVar1;
+        List<RewardTableStr> pLVar2;
+
+        bVar1 = this.KHIAINPBEEP.ContainsKey(NBFKAKBLABM);
+        if (!(bVar1))
+        {
+            pLVar2 = new();
+            return pLVar2;
+        }
+        pLVar2 = this.KHIAINPBEEP[NBFKAKBLABM];
+        return pLVar2;
+    }
+
+    public SkillTableLevelDataStr GetSkillTableLevelData(int CKNCLBKBLOG, int JAGEBEIHFIP)
+    {
+        bool bVar1;
+        int iVar2;
+        object[] pOVar3;
+        string pSVar7;
+        int index;
+        SkillTableStr local_140;
+        int local_d4;
+        int local_d0;
+        int local_cc;
+        SkillTableStr local_c8;
+
+        bVar1 = this.mSkillTableDictionary.ContainsKey(CKNCLBKBLOG);
+        if (!(bVar1))
+        {
+            pOVar3 = new object[4];
+            pOVar3[0] = "GetSkillTabelLevelData ID not found: ";
+            pOVar3[1] = CKNCLBKBLOG.ToString();
+            pOVar3[2] = ", ";
+            pOVar3[3] = JAGEBEIHFIP.ToString();
+            pSVar7 = string.Concat(pOVar3);
+            LogClass.DebugLogError(pSVar7, null);
+        }
+        local_c8 = this.mSkillTableDictionary[CKNCLBKBLOG];
+        if ((local_c8.mObjectBuffType) == OBJECT_BUFF_TYPE.NEXUS)
+        {
+            JAGEBEIHFIP = 1;
+            local_c8 = this.mSkillTableDictionary[CKNCLBKBLOG];
+            iVar2 = local_c8.mLevelDataList.Count;
+            if ((JAGEBEIHFIP) <= (iVar2))
+            {
+                local_c8 = this.mSkillTableDictionary[CKNCLBKBLOG];
+                index = (JAGEBEIHFIP) + (-(1));
+                local_140.mLevelDataList = local_c8.mLevelDataList;
+                return local_140.mLevelDataList[index];
+            }
+        }
+        else
+        {
+            local_c8 = this.mSkillTableDictionary[CKNCLBKBLOG];
+            if ((local_c8.mObjectBuffType) == OBJECT_BUFF_TYPE.GUILD)
+            {
+                JAGEBEIHFIP = 1;
+                local_c8 = this.mSkillTableDictionary[CKNCLBKBLOG];
+                iVar2 = local_c8.mLevelDataList.Count;
+                if ((JAGEBEIHFIP) <= (iVar2))
+                {
+                    local_c8 = this.mSkillTableDictionary[CKNCLBKBLOG];
+                    index = (JAGEBEIHFIP) + (-(1));
+                    local_140.mLevelDataList = local_c8.mLevelDataList;
+                    return local_140.mLevelDataList[index];
+                }
+            }
+            else if ((0) < (JAGEBEIHFIP))
+            {
+                local_c8 = this.mSkillTableDictionary[CKNCLBKBLOG];
+                iVar2 = local_c8.mLevelDataList.Count;
+                if ((JAGEBEIHFIP) <= (iVar2))
+                {
+                    local_c8 = this.mSkillTableDictionary[CKNCLBKBLOG];
+                    index = (JAGEBEIHFIP) + (-(1));
+                    local_140.mLevelDataList = local_c8.mLevelDataList;
+                    return local_140.mLevelDataList[index];
+                }
+            }
+        }
+        pOVar3 = new object[6];
+        pOVar3[0] = "GetSkillTableLevelData index wrong : ";
+        local_cc = CKNCLBKBLOG;
+        pOVar3[1] = local_cc.ToString();
+        pOVar3[2] = ", ";
+        local_d0 = JAGEBEIHFIP;
+        pOVar3[3] = local_d0.ToString();
+        pOVar3[4] = ", ";
+        local_c8 = this.mSkillTableDictionary[CKNCLBKBLOG];
+        local_d4 = local_c8.mLevelDataList.Count;
+        pOVar3[5] = local_d4.ToString();
+        pSVar7 = string.Concat(pOVar3);
+        LogClass.DebugLogError(pSVar7, null);
+        local_140 = this.mSkillTableDictionary[CKNCLBKBLOG];
+        index = 0;
+        return local_140.mLevelDataList[index];
+    }
+
+    internal List<CharacterTableStr> GetCharacterTableListByGroupId(int PLBNEMIOIHO)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal CommonRscStr GetCommonRscInfoByKeyWithLanguage(string LHMIFGOPIPP)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal Dictionary<EEQUIPMENT_STAT_TYPE, EquipmentOptionStr> GetOptionAll(int JGFBHGCBGEO)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal DungeonLimitTalbeStr GetDungeonLimitTable(int NBFKAKBLABM)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal SpellTableStr GetSpellTable(int CKNCLBKBLOG)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal PvpGrade GetPvpGradeByScore(GameDefine.PVP_GRADE_TYPE OMFLOJFMKNO, int KINPMMEHMJP)
+    {
+        throw new NotImplementedException();
+    }
 }

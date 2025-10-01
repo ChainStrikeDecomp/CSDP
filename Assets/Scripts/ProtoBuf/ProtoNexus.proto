@@ -1,0 +1,20 @@
+import "ProtoNexusBuffObj.proto";
+
+message ProtoNexus {
+	required int32 UID = 1;
+	required int32 ID = 2;
+	required int32 AttackLevel = 3;
+	required int32 DefenseLevel = 4;
+	required int32 HpLevel = 5;
+	required int32 CriticalRateLevel = 6;
+	required int32 CriticalDamageRateLevel = 7;
+	required int32 SpellResistanceRateLevel = 8;
+	required int32 Skill1Level = 9;
+	required int32 Skill2Level = 10;
+	required int32 Skill3Level = 11;
+	required int32 Skill4Level = 12;
+	required int32 Skill5Level = 13;
+	required int32 Skill6Level = 14;
+	required int32 Skill7Level = 15;
+	map<int32, ProtoNexusBuffObj> BuffMap = 16;
+}

@@ -85,6 +85,11 @@ public class UI_Battle_Pause_Arena : BaseSubUI
         return;
     }
 
+    private void ClickStop(Action INKMIGFKDBA)
+    {
+        throw new NotImplementedException();
+    }
+
     public void ClickResume()
     {
         GameDefine.EAI_CUSTOMIZE_TARGET_OPTION_TYPE IHNKCJCFOPN;
@@ -383,6 +388,11 @@ public class UI_Battle_Pause_Arena : BaseSubUI
         return;
     }
 
+    private void ChangeSaveMode(bool DEHMJKJNEFK)
+    {
+        throw new NotImplementedException();
+    }
+
     public void InitSkillDirection()
     {
         bool IINBFAGPPKF;
@@ -505,6 +515,11 @@ public class UI_Battle_Pause_Arena : BaseSubUI
         LNENGBAHBKI = pTVar5.GetDescription("game_option_028");
         this_02.text = LNENGBAHBKI;
         return;
+    }
+
+    private void ChangeVibration(bool KCNMMMDJOCG)
+    {
+        throw new NotImplementedException();
     }
 
     public void ClickGraphicOption()

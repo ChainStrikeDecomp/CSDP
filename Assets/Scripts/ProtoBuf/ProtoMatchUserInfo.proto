@@ -1,0 +1,12 @@
+message ProtoMatchUserInfo {
+	required string GlobalId = 1;
+	required string Country = 2;
+	required int32 BattleIdx = 3;
+	required int32 Rank = 4;
+	required int32 Score = 5;
+	required int32 Successive = 6;
+	required uint64 SuccessiveTime = 7;
+	required string GameNickName = 8;
+	required int32 BanCharId = 9;
+	required int32 BattleCode = 10;
+}

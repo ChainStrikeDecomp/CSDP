@@ -48,6 +48,11 @@ public class UI_InputId : BaseSubUI
         return;
     }
 
+    private bool IsCorrect(string BGJPPJGAGKJ)
+    {
+        throw new NotImplementedException();
+    }
+
     public void ClickOk()
     {
         string HHHAAPFAKPI;

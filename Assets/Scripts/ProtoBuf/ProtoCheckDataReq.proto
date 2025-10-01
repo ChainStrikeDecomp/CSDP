@@ -1,0 +1,8 @@
+import "ProtoCharState.proto";
+
+message ProtoCheckDataReq {
+	required string GlobalId = 1;
+	required int32 BattleIdx = 2;
+	required int32 TurnCnt = 3;
+	repeated ProtoCharState CharStateList = 4;
+}

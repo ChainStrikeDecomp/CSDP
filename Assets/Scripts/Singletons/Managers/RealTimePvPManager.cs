@@ -299,4 +299,8 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         return;
     }
 
+    internal int GetBattleCommandIndex()
+    {
+        throw new NotImplementedException();
+    }
 }

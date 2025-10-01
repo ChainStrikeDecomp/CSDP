@@ -11,6 +11,8 @@ public class UI_Battle_AppliedSpell : MonoBehaviour
     private UILabel OOMLCLMIPPN;
     private Action EOEAMHCBKNC;
 
+    public AppliedSpellStr mSpell { get => _BDENEAPNLOF_k__BackingField; }
+
     public void Init()
     {
         bool bVar1;

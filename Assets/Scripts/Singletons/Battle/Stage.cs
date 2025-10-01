@@ -14,6 +14,8 @@ public class Stage : MonoSingletonT<Stage>
     private EStageState NBHJNBMGHPM;
 
     public int CurrentRoundIndex { get => NKGAAGJPCAN; }
+    public int CurrentWaveIndex { get => NEOJPJEOJDG; }
+    public int TotalRoundCount { get => INPDIIAIACC.Count; }
 
     public enum EStageState
     {
@@ -165,5 +167,8 @@ public class Stage : MonoSingletonT<Stage>
         return;
     }
 
-
+    internal void HideTileTargetMarkAll()
+    {
+        throw new NotImplementedException();
+    }
 }

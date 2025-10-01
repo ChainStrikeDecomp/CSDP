@@ -986,4 +986,207 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         return;
     }
 
+    public void HideAllAttackGuide(int AGPPIFAPBJM)
+    {
+        int iVar1;
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int LAGADCPBHJG;
+        BattleParty this_00;
+        BattleRule this_01;
+        BattlePawn this_02;
+        BattlePawn x;
+        GameObject[] pGVar7;
+        GameObject BGPFPBHEKJL;
+        int lVar8;
+        int IDMNGAEOCBB;
+
+        lVar8 = 0;
+        do
+        {
+            pGVar7 = this.AJCLNMOAAIC;
+            BGPFPBHEKJL = pGVar7[lVar8];
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            lVar8 = (lVar8) + (1);
+        } while ((lVar8) != 25);
+        if ((0) < (AGPPIFAPBJM))
+        {
+            this_00 = GetPartyByUID(AGPPIFAPBJM);
+            if (this_00 != null)
+            {
+                this_01 = BattleRule.Instance;
+                iVar3 = this_01.GetCurrentTurnPartyUID();
+                iVar1 = this_00.FAAMEPPGLAJ;
+                iVar4 = this_00.GetMemberCount(false, false);
+                if ((0) < (iVar4))
+                {
+                    IDMNGAEOCBB = 0;
+                    do
+                    {
+                        this_02 = this_00.GetMemberByIndex(IDMNGAEOCBB, false, false);
+                        LAGADCPBHJG = this_02.GetUID();
+                        bVar2 = this_00.IsContains_DidActionPawnUIDList(LAGADCPBHJG);
+                        if (bVar2)
+                        {
+                            bVar2 = false;
+                            this_02.SetVisibleEffect_Selectable(bVar2);
+                        }
+                        else if (iVar3 == iVar1)
+                        {
+                            x = this_00.GetSelectPawn();
+                            bVar2 = x != this_02;
+                            if (bVar2)
+                            {
+                                bVar2 = true;
+                                this_02.SetVisibleEffect_Selectable(bVar2);
+                            }
+                        }
+                        IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                    } while ((iVar4) != (IDMNGAEOCBB));
+                }
+            }
+        }
+        this.JHKLKHGHPKE = 0;
+        this.PBDNAGIAENM = 0;
+        return;
+    }
+
+    public void HideAllSelectMark()
+    {
+        int iVar1;
+        List<BattlePawn> this_00;
+        BattlePawn pBVar2;
+        int index;
+
+        this_00 = this.GetCurrentRoundAllPawnList(true);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            pBVar2 = this_00[index];
+            if ((pBVar2) == (null))
+            {
+                break;
+            }
+            pBVar2.SetVisibleEffect_Selectable(false);
+            pBVar2 = this_00[index];
+            pBVar2.ShowSelectMark(false);
+            index = (index) + (1);
+        }
+    }
+
+    public void HideAllShareDamageLine()
+    {
+        this.HJLFDPCPHNE.HideAllShareDamageLine();
+        this.PEHHOGGPEND.HideAllShareDamageLine();
+        return;
+    }
+
+    public void NotifyBattleDecideEnd(BattleParty NPOJGFKGIFE, int GAOMHIDIAED, int JAGFKANNONE, int OPDMOBPPOEK, Vector2 ODLFELLHJPK, bool HNNIELBALEA, bool PFAHNFGLOCO, bool DEABGGFHENJ)
+    {
+        int iVar1;
+        bool bVar3;
+        GameDefine.ESTAGE_TYPE GVar4;
+        RealTimePvPManager.EREALTIMEPVP_STATE RVar5;
+        BattlePawn this_00;
+        GameInfo this_01;
+        RealTimePvPManager pRVar6;
+        TCPRealTimePVPData this_02;
+        RealTimePvPManager.ETCP_SERVER_TYPE EODEHPPLFGM;
+
+        this_00 = this.GetPawnByUID(GAOMHIDIAED, false);
+        bVar3 = this_00 == null;
+        if ((bVar3) || ((!(PFAHNFGLOCO)) && !IsEnoughActionPoint(NPOJGFKGIFE, GAOMHIDIAED, true, OPDMOBPPOEK, HNNIELBALEA)))
+        {
+            return;
+        }
+        this_01 = GameInfo.Instance;
+        GVar4 = this_01.GetStageType();
+        if (GVar4 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            bVar3 = this_00.IsDoingPassiveActiveSkill();
+            if ((!(bVar3)) && (!(DEABGGFHENJ)))
+            {
+                pRVar6 = RealTimePvPManager.Instance;
+                RVar5 = pRVar6.GetRealTimePvpState();
+                if ((RVar5) != (RealTimePvPManager.EREALTIMEPVP_STATE.BATTLE))
+                {
+                    return;
+                }
+                bVar3 = EditorGameOption.ProtoBufRealTimePvp;
+                if (bVar3)
+                {
+                    pRVar6 = RealTimePvPManager.Instance;
+                    iVar1 = NPOJGFKGIFE.FAAMEPPGLAJ;
+                    this_02 = new TCPRealTimePVPData_ProtoNotifyBattleDecideEnd(iVar1, GAOMHIDIAED, JAGFKANNONE, OPDMOBPPOEK, ODLFELLHJPK, HNNIELBALEA, PFAHNFGLOCO, false);
+                    EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.MATCHING;
+                }
+                else
+                {
+                    pRVar6 = RealTimePvPManager.Instance;
+                    iVar1 = NPOJGFKGIFE.FAAMEPPGLAJ;
+                    this_02 = new TCPRealTimePVPData_NotifyBattleDecideEnd(iVar1, GAOMHIDIAED, JAGFKANNONE, OPDMOBPPOEK, ODLFELLHJPK, HNNIELBALEA, PFAHNFGLOCO, false);
+                    EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.BATTLE;
+                }
+                pRVar6.Send(EODEHPPLFGM, this_02);
+                pRVar6 = RealTimePvPManager.Instance;
+                if ((pRVar6) != (null))
+                {
+                    pRVar6.ShowArenaBlock();
+                    return;
+                }
+            }
+        }
+        this.Inner_NotifyBattleDecideEnd(NPOJGFKGIFE, GAOMHIDIAED, JAGFKANNONE, OPDMOBPPOEK, ODLFELLHJPK, HNNIELBALEA, PFAHNFGLOCO, DEABGGFHENJ);
+        return;
+    }
+
+    private bool IsEnoughActionPoint(BattleParty NPOJGFKGIFE, int GAOMHIDIAED, bool KGEPJNKJMFC, int OPDMOBPPOEK, bool HNNIELBALEA = false)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void Inner_NotifyBattleDecideEnd(BattleParty NPOJGFKGIFE, int GAOMHIDIAED, int JAGFKANNONE, int OPDMOBPPOEK, Vector2 ODLFELLHJPK, bool HNNIELBALEA, bool PFAHNFGLOCO = false, bool DEABGGFHENJ = false)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ResetTargetMark()
+    {
+        int iVar1;
+        List<BattlePawn> this_00;
+        BattlePawn this_01;
+        Stage this_02;
+        int index;
+
+        this_00 = this.GetCurrentRoundAllPawnList(true);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                this_02 = Stage.Instance;
+                this_02.HideTileTargetMarkAll();
+                return;
+            }
+            this_01 = this_00[index];
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            this_01.HideTargetMarkAll();
+            index = (index) + (1);
+        }
+    }
+
+    internal bool SelectPawn(BattleParty NPOJGFKGIFE, int LAGADCPBHJG)
+    {
+        throw new NotImplementedException();
+    }
 }

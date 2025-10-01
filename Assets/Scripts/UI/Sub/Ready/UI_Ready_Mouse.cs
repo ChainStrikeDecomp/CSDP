@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel;
 using UnityEngine;
 using static GameDefine;
@@ -103,4 +104,8 @@ public class UI_Ready_Mouse : BaseSubUI
         return;
     }
 
+    internal void ReleaseChar()
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -192,6 +192,7 @@ public class GameInfo : SingletonT<GameInfo>
     }
 
     public GameDefine.ChapterGroup CurrentChapterGroup { get => _HKEMDKMPFJG_k__BackingField; set => _HKEMDKMPFJG_k__BackingField = value; }
+    public GameDefine.ComplexType CurrentComplex { get => _KMEFIDBPIJO_k__BackingField; }
 
     public void RollbackScreenSleepTime()
     {
@@ -1197,10 +1198,39 @@ public class GameInfo : SingletonT<GameInfo>
             return;
         }
         pUVar3 = UIManager.Instance;
-        this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Pvp_Popup_StreakResult);
+        this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Pvp_Popup_StreakResult) as UI_Pvp_Popup_StreakResult;
         this_00.Init(this.LLMJCFCOMAD, this.BDADMCMONIA, this.GKHENIOIHHO, this.JDEKKFECMJF, this.PGDJAKEAEEN, this.HMNMIBOPMGE, this.DGEOKBEHAKI);
         this.InitRepeatBattle();
         return;
     }
 
+    public bool GetAutoBattleLocal()
+    {
+        bool bVar1;
+        int key;
+
+        key = GetCurrentChapterTypeForAutoBattle();
+        bVar1 = this.EPNONBIKPGG.ContainsKey(key);
+        if (!(bVar1))
+        {
+            return false;
+        }
+        bVar1 = this.EPNONBIKPGG[key];
+        return bVar1;
+    }
+
+    private int GetCurrentChapterTypeForAutoBattle()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void SetAutoBattleLocal(bool LONICKFDBFN)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal SaveData_RepeatOption LoadRepeatOption()
+    {
+        throw new NotImplementedException();
+    }
 }

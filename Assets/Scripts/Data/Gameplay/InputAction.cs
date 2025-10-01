@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class InputAction : UnityEngine.Object
@@ -26,5 +27,22 @@ public class InputAction : UnityEngine.Object
         this.NJMGCBOLEBG = FKEOMPIALEC;
         this.JGJJIKHGANO = KFLOCGBEAAP;
         this.MIDBBBBGGGH = EJHEMOBEMIP;
+    }
+
+    public void EnableInput(bool ODOJNLPPDAK)
+    {
+        this.PAJNMPMGOBP = true;
+        this.InnerEnableInput(ODOJNLPPDAK);
+        return;
+    }
+
+    public virtual void InnerEnableInput(bool ODOJNLPPDAK)
+    {
+        return;
+    }
+
+    internal void SetPriorityTargetAuto_ByTargetAIOption()
+    {
+        throw new NotImplementedException();
     }
 }

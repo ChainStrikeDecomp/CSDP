@@ -879,4 +879,13 @@ public class EffectData : MonoBehaviour
         return;
     }
 
+    internal bool GetIsPlaying()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void Play(MonoBehaviour CJLGMOCBDOH, string ENJMEJBJNEL, Vector3 KPJMPKCIFPB, MonoBehaviour OEOJJLABFMK = null, MonoBehaviour LBGLNKLKCMK = null, float APOEDBONDJF = 1f, Vector3 GHAOEPKGFLJ = default, bool IKIAJKBLMEA = false, string LFMBEOFLOJM = null)
+    {
+        throw new NotImplementedException();
+    }
 }

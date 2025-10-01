@@ -607,7 +607,7 @@ public class UI_Community : BaseSubUI
         int iVar1;
         bool bVar2;
         UserInfo pPVar3;
-        UI_Community_Badge UVar3;
+        UI_Community.Badge UVar3;
         UIToggle[] pUVar5;
 
         pPVar3 = UserInfo.Instance;

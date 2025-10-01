@@ -1904,7 +1904,7 @@ public class UIUtilityClass
     {
         int POPKGMBANNF;
         int ABHFMFJJJKM;
-        short uVar39;
+        ECHAR_ATTACK_RANGE_TYPE uVar39;
         ECHARACTER_STAT_TYPE FMDDJCAMENP;
         int iVar43;
         int iVar40;
@@ -2020,7 +2020,7 @@ public class UIUtilityClass
                     }
                     idx = idx + 1;
                 }
-                uVar39 = GStack_360.mAttackRangeTableID;
+                uVar39 = (ECHAR_ATTACK_RANGE_TYPE)GStack_360.mAttackRangeTableID;
                 if (!uVar46)
                 {
                     iVar43 = 0;
@@ -2182,5 +2182,465 @@ public class UIUtilityClass
             return OCIKCOPBIEG;
         }
         return KENFCJPGHAG;
+    }
+
+    public static List<Vector2> CalculateMoveRange(int LICNBJEPMHB, Vector2 BGKHMODOFIN, GameDefine.EDIRECTION GFOIJOCPIHG, int OKONKKACMDM, List<Vector2> DAMBMMOOFIC)
+    {
+        int uVar1;
+        List<Vector2> pLVar2;
+        float fVar15;
+        float fVar16;
+
+        uVar1 = LICNBJEPMHB;
+
+        pLVar2 = new();
+
+        var pTVar5 = TableManager.Instance;
+        var fStack90 = pTVar5.GetCharacterTable(LICNBJEPMHB);
+        var stack60 = pTVar5.GetAttackRangeTable(fStack90.mAttackRangeTableID);
+        var uVar2 = stack60.mAttackRangeTypeEnum;
+        var this_02 = stack60.mCheckPositionYList;
+        var this_01 = stack60.mCheckPositionXList;
+        var pIVar1 = stack60.mCheckDirectionValue;
+        var uStack14 = stack60.mIsRotThrough;
+
+        var stack18 = pTVar5.GetMapTable(OKONKKACMDM);
+        if ((int)uVar2 < 7)
+        {
+            if (uVar2 == ECHAR_ATTACK_RANGE_TYPE.NONE)
+            {
+                pLVar2.Clear();
+                return pLVar2;
+            }
+
+            fVar16 = stack18.mHeight;
+            var iVar8 = 0;
+            fVar15 = stack18.mWidth;
+
+            do
+            {
+                var iVar4 = this_01.Count;
+                if (iVar4 <= iVar8) return pLVar2;
+                var fVar10 = this_01[iVar8];
+                var fVar11 = this_02[iVar8];
+                var fStack90_v = new Vector2(fVar10, fVar11);
+                var VVar19 = BattleUtility.ConvertVector2ToInt(fStack90_v);
+                fVar10 = VVar19.y;
+                fVar11 = VVar19.x;
+                // NOTE: this is a GUESS at the purpose of `unaff_x29 + -0x98`
+                BGKHMODOFIN.x = fVar11;
+                BGKHMODOFIN.y = fVar10;
+                if ((fVar11 < 100.0f) && (fVar10 < 100.0f))
+                {
+                    if (uVar2 == ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED)
+                    {
+                        if (GFOIJOCPIHG == EDIRECTION.DIRECTION_FREE || GFOIJOCPIHG == EDIRECTION.DIRECTION_UP)
+                        {
+                            fVar10 = -fVar10;
+                            BGKHMODOFIN = new(fVar10, fVar11);
+                        }
+                        else if (GFOIJOCPIHG == EDIRECTION.DIRECTION_LEFT)
+                        {
+                            fVar11 = -fVar11;
+                            BGKHMODOFIN = new(fVar10, fVar11);
+                        } else
+                        {
+                            if (GFOIJOCPIHG == EDIRECTION.DIRECTION_DOWN)
+                            {
+                                var fVar12 = -fVar11;
+                                fVar11 = -fVar10;
+                                fVar10 = fVar12;
+                                BGKHMODOFIN = new(fVar10, fVar11);
+                            }
+                        }
+                    }
+                    VVar19 = BGKHMODOFIN;
+                    // there is a Vector2_op_Addition here that I do not understand.
+                    VVar19 = BattleUtility.ConvertVector2ToInt(VVar19);
+                    if (0.0f <= VVar19.x && VVar19.y < fVar16 && 0.0f <= VVar19.y && VVar19.x < fVar15)
+                    {
+                        pLVar2.Add(VVar19);
+                    }
+                }
+                iVar8 += 1;
+            } while (true);
+        } else if (uVar2 != ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_DIAGONAL && uVar2 != ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_JUMP)
+        {
+            if (uVar2 != ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED && uVar2 != ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_STRAIGHTLINE)
+            {
+                return pLVar2;
+            }
+            fVar16 = stack18.mHeight;
+            var iVar8 = 0;
+            fVar15 = stack18.mWidth;
+
+            do
+            {
+                var iVar4 = this_01.Count;
+                if (iVar4 <= iVar8) return pLVar2;
+                var fVar10 = this_01[iVar8];
+                var fVar11 = this_02[iVar8];
+                var fStack90_v = new Vector2(fVar10, fVar11);
+                var VVar19 = BattleUtility.ConvertVector2ToInt(fStack90_v);
+                fVar10 = VVar19.y;
+                fVar11 = VVar19.x;
+                // NOTE: this is a GUESS at the purpose of `unaff_x29 + -0x98`
+                BGKHMODOFIN.x = fVar11;
+                BGKHMODOFIN.y = fVar10;
+                if ((fVar11 < 100.0f) && (fVar10 < 100.0f))
+                {
+                    if (uVar2 == ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED)
+                    {
+                        if (GFOIJOCPIHG == EDIRECTION.DIRECTION_FREE || GFOIJOCPIHG == EDIRECTION.DIRECTION_UP)
+                        {
+                            fVar10 = -fVar10;
+                            BGKHMODOFIN = new(fVar10, fVar11);
+                        }
+                        else if (GFOIJOCPIHG == EDIRECTION.DIRECTION_LEFT)
+                        {
+                            fVar11 = -fVar11;
+                            BGKHMODOFIN = new(fVar10, fVar11);
+                        }
+                        else
+                        {
+                            if (GFOIJOCPIHG == EDIRECTION.DIRECTION_DOWN)
+                            {
+                                var fVar12 = -fVar11;
+                                fVar11 = -fVar10;
+                                fVar10 = fVar12;
+                                BGKHMODOFIN = new(fVar10, fVar11);
+                            }
+                        }
+                    }
+                    VVar19 = BGKHMODOFIN;
+                    // there is a Vector2_op_Addition here that I do not understand.
+                    VVar19 = BattleUtility.ConvertVector2ToInt(VVar19);
+                    if (0.0f <= VVar19.x && VVar19.y < fVar16 && 0.0f <= VVar19.y && VVar19.x < fVar15)
+                    {
+                        pLVar2.Add(VVar19);
+                    }
+                }
+                iVar8 += 1;
+            } while (true);
+        }
+
+        var uVar9 = 0;
+        fVar15 = stack18.mWidth;
+        fVar16 = stack18.mHeight;
+
+        do
+        {
+            if (pIVar1.Length <= uVar9) return pLVar2;
+            var pVVar7 = BattleUtility.mArr_Direction;
+            var VVar19 = pVVar7[uVar9];
+            var iVar8 = 0;
+            while(true)
+            {
+                if (pIVar1[uVar9] <= iVar8) break;
+                // another vector addition I don't understand.
+                var IMPDMNPAFLN = VVar19;
+                var VVar18 = BattleUtility.ConvertVector2ToInt(IMPDMNPAFLN);
+                var fVar10 = VVar18.y;
+                if ((((VVar18.x < 0.0f) || (fVar16 <= fVar10)) || (fVar10 < 0.0f)) || (fVar15 <= VVar18.x)) break;
+                pLVar2.Add(VVar18);
+
+                if (!uStack14)
+                {
+                    var index = 0;
+                    while (true)
+                    {
+                        var iVar4 = DAMBMMOOFIC.Count;
+                        if (iVar4 <= index) break;
+                        var VVar17 = DAMBMMOOFIC[index];
+                        var bVar3 = VVar18 == VVar17;
+                        index += 1;
+                        if (bVar3) goto LAB_019c7318;
+                    }
+                }
+                iVar8 += 1;
+            }
+        LAB_019c7318:
+            uVar9 += 1;
+        } while (true);
+    }
+
+    public static String GetFormatDescription(string DACPJPKFMAG, object BBKDNMIGAFA)
+    {
+        TableManager this_00;
+        string pSVar1;
+
+        this_00 = TableManager.Instance;
+        pSVar1 = this_00.GetDescription(DACPJPKFMAG);
+        pSVar1 = string.Format(pSVar1, BBKDNMIGAFA);
+        return pSVar1;
+    }
+
+    private static bool SBORROW4(int b1, int b2)
+    {
+        // this is borrowed from https://stackoverflow.com/questions/12870058/determining-borrow-when-subtracting-binary-numbers
+        // it's unclear if this is 100% correct.
+        bool borrow = false;
+        for (long mask = 0x01; mask <= 0x80000000; mask <<= 1)
+        {
+            if ((b2 & mask) > (b1 & mask))
+            {
+                borrow = true;
+            }
+        }
+        return borrow;
+    }
+
+    public static String GetSkillDescription(int IHPAGGKEFLD, SkillTableStr MJKPKLFIFEJ, int OMAHPJCPLCM)
+    {
+        string ppSVar1;
+        byte bVar2;
+        bool bVar3;
+        bool bVar4;
+        int startIndex;
+        TableManager this_00;
+        int uVar5;
+        string pSVar6;
+        SkillTableLevelDataStr GStack_c8;
+
+        this_00 = TableManager.Instance;
+        GStack_c8 = this_00.GetSkillTableLevelData(MJKPKLFIFEJ.mTableID, OMAHPJCPLCM);
+        bVar2 = MJKPKLFIFEJ.mCharNeedGrade;
+        uVar5 = bVar2;
+        bVar3 = false;
+        bVar4 = false;
+        if ((uVar5) != (1))
+        {
+            bVar3 = ((bVar2) - (IHPAGGKEFLD)) < (0);
+            bVar4 = (bVar2) == (IHPAGGKEFLD);
+        }
+        ppSVar1 = GStack_c8.mDescriptionStr;
+        if ((bVar4) || ((bVar3) != (((uVar5) != (1)) && (SBORROW4(uVar5, IHPAGGKEFLD)))))
+        {
+            ppSVar1 = GStack_c8.mEvoDescriptionStr;
+        }
+        pSVar6 = ppSVar1;
+        startIndex = pSVar6.IndexOf(" ");
+        if ((0) < (startIndex))
+        {
+            pSVar6 = pSVar6.Remove(startIndex, 1);
+            pSVar6 = pSVar6.Insert(startIndex, "[ffffff00].[-]");
+        }
+        return pSVar6;
+    }
+
+    public static String GetSpriteName_GetAttackRange(int CKEHIMNGLNM, SkillTableStr MJKPKLFIFEJ, SkillTableLevelDataStr PPJCIBKJBBJ)
+    {
+        ESKILL_RANGE_TYPE iVar1;
+        int iVar2;
+        ESKILL_TARGET_TYPE sVar3;
+        uint uVar4;
+        int uVar5;
+        bool bVar6;
+        bool bVar7;
+        bool bVar8;
+        TableManager this_00;
+        string pSVar9;
+        int iVar10;
+        SkillTableLevelDataStr local_c8;
+        int mLevel = 0;
+
+        var DAT_0356b280 = new int[] { 0x65, 0x66, 0x67, 0x65, 0x69 };
+
+        pSVar9 = "ui_common_skillarea-{0}";
+        uVar4 = (uint)((CKEHIMNGLNM) - (0xbU));
+        if ((uVar4) < (5))
+        {
+            CKEHIMNGLNM = DAT_0356b280[uVar4];
+        }
+        if (((int)PPJCIBKJBBJ.mRangeTypeEnum) < (3))
+        {
+            this_00 = TableManager.Instance;
+            local_c8 = this_00.GetSkillTableLevelData(MJKPKLFIFEJ.mTableID, 1);
+            if ((local_c8.mAdditionalCoolTime) < (1))
+            {
+                if ((MJKPKLFIFEJ.mIsPassive) == (false))
+                {
+                    if ((MJKPKLFIFEJ.mIsLeaderSkill) == (false))
+                    {
+                        sVar3 = PPJCIBKJBBJ.mTargetTypeEnum;
+                        iVar10 = (int)sVar3;
+                        uVar4 = (uint)((iVar10) - (0x1eU));
+                        if ((iVar10) == (0x1e))
+                        {
+                            mLevel = 5000;
+                        }
+                        else
+                        {
+                            iVar1 = PPJCIBKJBBJ.mRangeTypeEnum;
+                            iVar2 = PPJCIBKJBBJ.mTargetCount;
+                            uVar5 = (iVar10) - (10);
+                            if (iVar2 == 1) mLevel = CKEHIMNGLNM;
+                            if ((iVar2) != (1) || iVar1 != ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE || 9 < uVar5)
+                            {
+                                if (((iVar2) != (100)) || (((iVar1) != ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE) || ((9) < (uVar5))))
+                                {
+                                    if (((iVar2) != (1)) || (((iVar1) != ESKILL_RANGE_TYPE.ALL) || ((9) < (uVar5))))
+                                    {
+                                        if (((iVar2) != (100)) || (((iVar1) != ESKILL_RANGE_TYPE.ALL) || ((9) < (uVar5))))
+                                        {
+                                            iVar10 = (int)sVar3;
+                                            if ((iVar1) == ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE)
+                                            {
+                                                bVar6 = (uint)((iVar10) - (0x14U)) < (0x14);
+                                                bVar7 = (uint)((iVar10) - (0x28U)) < (0x28);
+                                                bVar8 = (uint)((iVar10) - (100U)) < (100);
+                                                if (((iVar2) == (1)) && ((bVar8) || ((bVar7) || ((bVar6) || ((uVar4) < (0x1e))))))
+                                                {
+                                                    mLevel = (CKEHIMNGLNM) + (200);
+                                                    pSVar9 = UtilityClass.StrFormat(pSVar9, mLevel);
+                                                    return pSVar9;
+                                                }
+                                                if (((iVar2) == (100)) && ((bVar8) || ((bVar7) || ((bVar6) || ((uVar4) < (0x1e))))))
+                                                {
+                                                    mLevel = (CKEHIMNGLNM) + (300);
+                                                    pSVar9 = UtilityClass.StrFormat(pSVar9, mLevel);
+                                                    return pSVar9;
+                                                }
+                                            }
+                                            if ((iVar1) != ESKILL_RANGE_TYPE.ALL)
+                                            {
+                                                return string.Empty;
+                                            }
+                                            bVar6 = (0x13) < (uint)((iVar10) - (0x14U));
+                                            bVar7 = (0x27) < (uint)((iVar10) - (0x28U));
+                                            bVar8 = (99) < (uint)((iVar10) - (100U));
+                                            if (((iVar2) != (1)) || ((bVar8) && ((bVar7) && ((bVar6) && ((0x1d) < (uVar4))))))
+                                            {
+                                                if (((iVar2) != (100)) || ((bVar8) && ((bVar7) && ((bVar6) && ((0x1d) < (uVar4))))))
+                                                {
+                                                    return string.Empty;
+                                                }
+                                                mLevel = 4000;
+                                            }
+                                            else
+                                            {
+                                                mLevel = 3000;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            mLevel = 2000;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        mLevel = 1000;
+                                    }
+                                }
+                                else
+                                {
+                                    mLevel = (CKEHIMNGLNM) + (100);
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        mLevel = 1;
+                    }
+                }
+                else
+                {
+                    mLevel = 2;
+                }
+                pSVar9 = UtilityClass.StrFormat(pSVar9, mLevel);
+                return pSVar9;
+            }
+        }
+        mLevel = 3;
+        pSVar9 = UtilityClass.StrFormat(pSVar9, mLevel);
+        return pSVar9;
+    }
+
+    public static bool IsEnoughEquipSlot(GameDefine.EQUIPMENT_TYPE OGFDFNAAFMB, int ICCHFBBAFKP)
+    {
+        int iVar2;
+        UserInfo pUVar3;
+        EquipmentObj[] pGVar4;
+
+        if ((OGFDFNAAFMB) == (GameDefine.EQUIPMENT_TYPE.EQUIP))
+        {
+            pUVar3 = UserInfo.Instance;
+            iVar2 = pUVar3.GetMaxEquipCount();
+        }
+        else
+        {
+            pUVar3 = UserInfo.Instance;
+            iVar2 = pUVar3.GetMaxRelicCount();
+        }
+        pUVar3 = UserInfo.Instance;
+        pGVar4 = pUVar3.GetUnInstalledEquips_1(OGFDFNAAFMB);
+        return ((pGVar4.Length) + (ICCHFBBAFKP)) <= (iVar2);
+    }
+
+    public static bool IsValidRepeatStage()
+    {
+        bool bVar1;
+        GameInfo pGVar2;
+        GameInfo this_02;
+        TableManager this_00;
+        UserInfo this_01;
+        DungeonLimitTalbeStr GVar3;
+        DungeonStageObj auStack_170;
+        StageStr auStack_138;
+
+        pGVar2 = GameInfo.Instance;
+        this_02 = GameInfo.Instance;
+        auStack_138 = this_02.CurrentStage;
+        auStack_170 = pGVar2.GetStageInProgress(auStack_138.mID);
+        if (auStack_170.mRank == BattleRank.S)
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            pGVar2 = GameInfo.Instance;
+            var auStack_138_ch = pGVar2.CurrentChapter;
+            if ((auStack_138_ch.mType) == ChapterType.Event)
+            {
+                this_00 = TableManager.Instance;
+                pGVar2 = GameInfo.Instance;
+                auStack_138_ch = pGVar2.CurrentChapter;
+                GVar3 = this_00.GetDungeonLimitTable(auStack_138_ch.mDungeonLimitId);
+                this_01 = UserInfo.Instance;
+                var auStack_170_l = this_01.GetDungeonEnterLimitObj(GVar3.id);
+                bVar1 = (0) < (auStack_170_l.mLimitCount);
+            }
+            else
+            {
+                bVar1 = false;
+            }
+        }
+        return bVar1;
+    }
+
+    internal static string GetSpriteName_EquipBackground(int BONFCMBAJPH)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal static void SetCommonRsc(UISprite AFGHGGHIJIN, int JBNCBFNHGKH)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal static void SetSprite_EquipSetOption(UISprite DECODEPLDBM, GameDefine.EEQUIPMENT_SET_TYPE BOKHNFODICG)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal static void SetSprite_RepresentativeCharacter(int DHNFBELIMPJ, UISprite AFGHGGHIJIN, int AKHHOHBLDIO = 0)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal static string GetSpriteName_PvpGrade(int MBIPNOLBBLM)
+    {
+        throw new NotImplementedException();
     }
 }

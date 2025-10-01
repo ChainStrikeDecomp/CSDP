@@ -179,4 +179,8 @@ public class Map : UnityEngine.Object
         }
     }
 
+    internal void ShowAttackRange(bool PLANKJMLMDI, List<Vector2> LEFFDGDJLMK, GameDefine.ETILE_SHOW_COLOR_TYPE MNHMJBLHNJF, BattlePawn IGBLBAECHJP = null, GameDefine.BattlePawnSkillStr NMFCICMOPHD = default)
+    {
+        throw new NotImplementedException();
+    }
 }

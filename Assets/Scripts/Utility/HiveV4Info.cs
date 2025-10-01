@@ -17,6 +17,7 @@ public static class HiveV4Info
     public static bool IsGuestUser { get; set; }
     public static bool HasIDPList { get; set; }
     public static bool IsChangedGameServer { get; set; }
+    public static AuthV4.ProviderType LastAttemptedProviderType { get; set; }
 
     public enum CONTENTS_KEY
     {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -95,6 +96,16 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         target = this.gameObject;
         DontDestroyOnLoad(target);
         return;
+    }
+
+    internal bool IsWorldBossChapter()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void SetSlotImage(Vector2 AOBHAHKJLNJ, UISprite DPFHDENNANA, UISprite LANCPEDDNNO, UISprite LHJCGIFPEEC)
+    {
+        throw new NotImplementedException();
     }
 
     public WorldBossManager()

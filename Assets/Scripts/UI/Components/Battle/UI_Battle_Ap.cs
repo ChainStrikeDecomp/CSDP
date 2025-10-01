@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static GameDefine;
@@ -205,4 +206,8 @@ public class UI_Battle_Ap : MonoBehaviour
         }
     }
 
+    private void SetRenderQueue(GameObject KPABBBGBLAP, int OAGAEPOCKLE)
+    {
+        throw new NotImplementedException();
+    }
 }

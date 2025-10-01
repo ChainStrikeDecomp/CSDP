@@ -203,4 +203,24 @@ public class UI_Battle_CharacterSkill : MonoBehaviour
         return;
     }
 
+    public void SetCheck(bool AEPNDFAFOOH)
+    {
+        GameObject pGVar2;
+
+        pGVar2 = this.KKFHNFLEJAL.gameObject;
+        if (!(AEPNDFAFOOH))
+        {
+            UtilityClass.SetActiveSafe(pGVar2, false);
+            pGVar2 = this.MJMEGMPBOOP.gameObject;
+            UtilityClass.SetActiveSafe(pGVar2, false);
+            return;
+        }
+        UtilityClass.SetActiveSafe(pGVar2, false);
+        pGVar2 = this.MJMEGMPBOOP.gameObject;
+        UtilityClass.SetActiveSafe(pGVar2, true);
+        this.MJMEGMPBOOP.ResetToBeginning();
+        this.MJMEGMPBOOP.PlayForward();
+        return;
+    }
+
 }

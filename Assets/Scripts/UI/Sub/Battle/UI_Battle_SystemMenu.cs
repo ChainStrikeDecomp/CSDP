@@ -85,11 +85,16 @@ public class UI_Battle_SystemMenu : BaseSubUI
                 if ((this_01) != (null))
                 {
                     this_01.CloseMainUI();
-                    this_01.ClickPause(this.KJJOLEAOKCD);
+                    ClickPause(this.KJJOLEAOKCD);
                     return;
                 }
             }
         }
+    }
+
+    private void ClickPause(Action CLMJEMIFADL)
+    {
+        throw new NotImplementedException();
     }
 
     public void ClickAuto(bool AMFGANDCBNN)
@@ -99,6 +104,11 @@ public class UI_Battle_SystemMenu : BaseSubUI
         this_00.value = AMFGANDCBNN;
         ClickAuto_1(this.JPMECNOLCEP);
         return;
+    }
+
+    private void ClickAuto_1(UIToggle GAMBDAIAECF)
+    {
+        throw new NotImplementedException();
     }
 
     public void Init(Action PDKJMAFIFCE)
@@ -266,6 +276,11 @@ public class UI_Battle_SystemMenu : BaseSubUI
             this_06.SubscribeWhisper(this.NELPNOHAGDB);
             return;
         }
+    }
+
+    private void ClickSpeed(bool EFAKPPHOECD)
+    {
+        throw new NotImplementedException();
     }
 
     public void ShowChat(bool POCNBNHDDBG)

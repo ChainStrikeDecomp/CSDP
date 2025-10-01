@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -457,7 +458,7 @@ public class UI_Battle_PlayerInfo : BaseSubUI
                                 pUVar8 = pUVar9[uVar1];
                                 auStack_300 = auStack_1b0;
                                 GStack_450 = auStack_300;
-                                pUVar8.SetData(AJJEPFPPHON, GStack_450, UI_Battle_PlayerInfo_ShowSkillInfo);
+                                pUVar8.SetData(AJJEPFPPHON, GStack_450, ShowSkillInfo);
                                 pUVar8 = pUVar9[uVar1];
                                 pGVar3 = pUVar8.gameObject;
                                 UtilityClass.SetActiveSafe(pGVar3, true);
@@ -473,7 +474,7 @@ public class UI_Battle_PlayerInfo : BaseSubUI
                         pUVar8 = pUVar9[uVar7];
                         auStack_300 = auStack_108;
                         GStack_3a8 = auStack_300;
-                        pUVar8.SetData(AJJEPFPPHON, GStack_3a8, UI_Battle_PlayerInfo_ShowSkillInfo);
+                        pUVar8.SetData(AJJEPFPPHON, GStack_3a8, ShowSkillInfo);
                         pUVar8 = pUVar9[uVar7];
                         pGVar3 = pUVar8.gameObject;
                         UtilityClass.SetActiveSafe(pGVar3, true);
@@ -525,4 +526,153 @@ public class UI_Battle_PlayerInfo : BaseSubUI
         return;
     }
 
+    public IEnumerator StartShowSKillInfo()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar2;
+        UIManager this_00;
+        UI_Popup_Skill_Tooltip pUVar3;
+        UI_Popup_Skill_Tooltip IOMKFNNJCEB = null;
+        Collider this_01;
+        UI_Battle_EnemySkill this_02;
+        UI_Battle_EnemySkill OGABLPCPKMI = null;
+        GameObject BGPFPBHEKJL;
+        BattlePawn IGBLBAECHJP;
+        Transform this_03;
+        UI_Battle_EnemySkill y;
+        Transform this_04;
+        UI_Battle_PlayerInfo pUVar6;
+        Vector3 value;
+        BattlePawnSkillStr GStack_1b0;
+        BattlePawnSkillStr GStack_108;
+
+        while (true)
+        {
+            pUVar6 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                this_00 = UIManager.Instance;
+                pUVar3 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Skill_Tooltip) as UI_Popup_Skill_Tooltip;
+                IOMKFNNJCEB = pUVar3;
+                pUVar3.Init();
+                OGABLPCPKMI = null;
+            }
+            this_01 = UICamera.lastHit.collider;
+            this_02 = this_01.GetComponent<UI_Battle_EnemySkill>();
+            bVar2 = this_02 != null;
+            if (bVar2)
+            {
+                y = OGABLPCPKMI;
+                bVar2 = this_02 != y;
+                if (bVar2)
+                {
+                    BGPFPBHEKJL = IOMKFNNJCEB.gameObject;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    pUVar3 = IOMKFNNJCEB;
+                    IGBLBAECHJP = this_02.mBattlePawn;
+                    GStack_108 = this_02.mSkill;
+                    GStack_1b0 = GStack_108;
+                    pUVar3.SetData(IGBLBAECHJP, GStack_1b0);
+                    OGABLPCPKMI = this_02;
+                    this_03 = IOMKFNNJCEB.transform;
+                    this_04 = pUVar6.FDOOPLENHOH;
+                    value = this_04.position;
+                    this_03.position = value;
+                }
+            }
+            bVar2 = this_02 == null;
+            if (!(bVar2))
+            {
+                bVar2 = UtilityClass.GetMouseButtonUp();
+                if (!(bVar2))
+                {
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            if ((IOMKFNNJCEB) != (null))
+            {
+                IOMKFNNJCEB.FadeOut();
+                yield break;
+            }
+        }
+    }
+
+    public IEnumerator StartShowSpellInfo()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        Collider this_00;
+        UI_Battle_AppliedSpell this_01;
+        UI_Battle_AppliedSpell y;
+        UI_Battle_AppliedSpell DDKNGJMBFDF = null;
+        UI_Battle_SpellInfo this_02;
+        UI_Battle_PlayerInfo pUVar3;
+        AppliedSpellStr GStack_3b0;
+        AppliedSpellStr GStack_1f8;
+
+        while (true)
+        {
+            pUVar3 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                DDKNGJMBFDF = null;
+            }
+            this_00 = UICamera.lastHit.collider;
+            this_01 = this_00.GetComponent<UI_Battle_AppliedSpell>();
+            bVar1 = this_01 != null;
+            if (bVar1)
+            {
+                y = DDKNGJMBFDF;
+                bVar1 = this_01 != y;
+                if (bVar1)
+                {
+                    this_02 = pUVar3.LIFKBOKJIDF;
+                    GStack_1f8 = this_01.mSpell;
+                    GStack_3b0 = GStack_1f8;
+                    this_02.SetData(GStack_3b0);
+                    DDKNGJMBFDF = this_01;
+                }
+            }
+            bVar1 = this_01 == null;
+            if (!(bVar1))
+            {
+                bVar1 = UtilityClass.GetMouseButtonUp();
+                if (!(bVar1))
+                {
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            if ((pUVar3.LIFKBOKJIDF) != (null))
+            {
+                pUVar3.LIFKBOKJIDF.FadeOut();
+                yield break;
+            }
+        }
+    }
 }

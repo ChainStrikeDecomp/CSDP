@@ -68,4 +68,18 @@ public class UI_Battle_TurnEnd : MonoBehaviour
         return;
     }
 
+    public void Show(bool ONABENKMFJP)
+    {
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = this.gameObject;
+        if (ONABENKMFJP)
+        {
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            this.KBAIKKALGIM.Play(true);
+            return;
+        }
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        return;
+    }
 }

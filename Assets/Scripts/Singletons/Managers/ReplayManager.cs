@@ -23,6 +23,11 @@ public class ReplayManager : SingletonT<ReplayManager>
         return;
     }
 
+    internal void AddReplayBuffer(TCPRealTimePVPData EHHJDBDGCDJ)
+    {
+        throw new NotImplementedException();
+    }
+
     internal byte[] GetReplayData()
     {
         byte[] dst;

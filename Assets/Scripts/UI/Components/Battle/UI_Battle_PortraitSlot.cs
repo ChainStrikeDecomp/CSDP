@@ -236,11 +236,47 @@ public class UI_Battle_PortraitSlot : MonoBehaviour
         UIEventTrigger pUVar1;
 
         pUVar1 = this.GetComponent<UIEventTrigger>();
-        EventDelegate.Set(pUVar1.onClick, UI_Battle_PortraitSlot_ClickSlot);
-        EventDelegate.Set(pUVar1.onPress, UI_Battle_PortraitSlot__InitBt_b__26_0);
-        EventDelegate.Set(pUVar1.onDragOver, UI_Battle_PortraitSlot__InitBt_b__26_0);
-        EventDelegate.Set(pUVar1.onRelease, UI_Battle_PortraitSlot__InitBt_b__26_1);
-        EventDelegate.Set(pUVar1.onDragOut, UI_Battle_PortraitSlot__InitBt_b__26_1);
+        EventDelegate.Set(pUVar1.onClick, ClickSlot);
+        EventDelegate.Set(pUVar1.onPress, () =>
+        {
+            Transform this_00;
+
+            this.AMLMHPDMPME.TurnOnTooltip(this._BMEKKHBMEKE_k__BackingField);
+            this_00 = this.transform;
+            this_00.localScale = this.MMBBEKOKEMB;
+            return;
+        });
+        EventDelegate.Set(pUVar1.onDragOver, () =>
+        {
+            Transform this_00;
+
+            this.AMLMHPDMPME.TurnOnTooltip(this._BMEKKHBMEKE_k__BackingField);
+            this_00 = this.transform;
+            this_00.localScale = this.MMBBEKOKEMB;
+            return;
+        });
+        EventDelegate.Set(pUVar1.onRelease, () =>
+        {
+            Transform this_00;
+            Vector3 value;
+
+            this.AMLMHPDMPME.TurnOffTooltip();
+            this_00 = this.transform;
+            value = Vector3.one;
+            this_00.localScale = value;
+            return;
+        });
+        EventDelegate.Set(pUVar1.onDragOut, () =>
+        {
+            Transform this_00;
+            Vector3 value;
+
+            this.AMLMHPDMPME.TurnOffTooltip();
+            this_00 = this.transform;
+            value = Vector3.one;
+            this_00.localScale = value;
+            return;
+        });
         return;
     }
 
@@ -266,6 +302,30 @@ public class UI_Battle_PortraitSlot : MonoBehaviour
             GStack_b8 = IGBLBAECHJP.GetCharRscTable();
             AFGHGGHIJIN = this.ADPGKHJFOIO;
             UIUtilityClass.SetSprite(GStack_b8.mPortraitSprite, AFGHGGHIJIN);
+        }
+        return;
+    }
+
+    public void ClickSlot()
+    {
+        bool bVar1;
+        GameInfo this_00;
+        BattlePartyManager pBVar2;
+        BattleParty pBVar3;
+
+        this_00 = GameInfo.Instance;
+        bVar1 = this_00.IsAutoBattle;
+        if (!(bVar1))
+        {
+            pBVar2 = BattlePartyManager.Instance;
+            pBVar3 = pBVar2.GetUserParty();
+            if ((pBVar3) != (null))
+            {
+                pBVar2 = BattlePartyManager.Instance;
+                pBVar3 = pBVar2.GetUserParty();
+                pBVar3.SelectPawnToController(this._BMEKKHBMEKE_k__BackingField, false);
+                return;
+            }
         }
         return;
     }

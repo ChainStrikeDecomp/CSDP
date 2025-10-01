@@ -303,8 +303,8 @@ public class UI_Battle_Stage : MonoBehaviour
             pTVar5 = TableManager.Instance;
             pSVar6 = pTVar5.GetDescription("arena_0124");
             this_01 = PvPManager.Instance;
-            auStack_1a8 = this_01.mSelectedEnemyBattleList;
-            pSVar6 = UtilityClass.StrFormat("{0} {1}", pSVar6, auStack_1a8.mStage_number);
+            var auStack_1a8_bl = this_01.mSelectedEnemyBattleList;
+            pSVar6 = UtilityClass.StrFormat("{0} {1}", pSVar6, auStack_1a8_bl.mGameNickName);
             pUVar9.text = pSVar6;
             this.PFFGLABNHGO.fontSize = 0x18;
             pUVar9 = this.GFMDDLDONNG;

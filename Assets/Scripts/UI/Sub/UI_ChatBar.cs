@@ -148,5 +148,8 @@ public class UI_ChatBar : BaseSubUI
         return;
     }
 
-
+    internal void SetLeftAnchor(Transform MAEPMFDOBHG, eCHAT_TYPE OMFLOJFMKNO, int MJHECMLALEI = 1)
+    {
+        throw new NotImplementedException();
+    }
 }

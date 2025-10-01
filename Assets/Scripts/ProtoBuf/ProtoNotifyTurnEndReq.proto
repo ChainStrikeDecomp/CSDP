@@ -1,0 +1,6 @@
+message ProtoNotifyTurnEndReq {
+	required string GlobalId = 1;
+	required int32 BattleIdx = 2;
+	required int32 BattleCommandIndex = 3;
+	required int32 PartyUID = 4;
+}

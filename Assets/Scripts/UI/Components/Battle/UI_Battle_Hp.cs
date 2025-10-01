@@ -536,6 +536,21 @@ public class UI_Battle_Hp : MonoBehaviour
         }
     }
 
+    private void SetLevel(int ABHFMFJJJKM)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetHpColor(UIProgressBar ACLNDPOEAJK, BattlePawn IGBLBAECHJP)
+    {
+        throw new NotImplementedException();
+    }
+
+    private eSTATE GetState(BattlePawn IGBLBAECHJP)
+    {
+        throw new NotImplementedException();
+    }
+
     public void SetHp(BattlePawn IGBLBAECHJP, bool ALCIFLKIKBP)
     {
         EPARTY_TYPE bVar1;
@@ -756,6 +771,32 @@ public class UI_Battle_Hp : MonoBehaviour
         return;
     }
 
+    public IEnumerator OffEffect(GameObject KPABBBGBLAP, WaitForSeconds BKCAGJDCLGP)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        GameObject BGPFPBHEKJL;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                BGPFPBHEKJL = KPABBBGBLAP;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = BKCAGJDCLGP;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+
+    }
+
     public void _Init_b__64_1()
     {
         GameObject this_00;
@@ -818,6 +859,11 @@ public class UI_Battle_Hp : MonoBehaviour
             }
         }
         return;
+    }
+
+    private int GetDepth(BattlePawn IGBLBAECHJP)
+    {
+        throw new NotImplementedException();
     }
 
     public void SetEtcGauges(BattlePawn IGBLBAECHJP)

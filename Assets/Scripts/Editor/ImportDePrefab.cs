@@ -439,6 +439,8 @@ public class ImportDePrefab : EditorWindow
         {
             name = asset.assetName
         };
+        if (!asset.enabled) gameObject.SetActive(false);
+        gameObject.layer = asset.layer;
         createdObjectMap[did] = gameObject;
 
         if (parent != null) gameObject.transform.parent = parent.transform;
@@ -608,6 +610,8 @@ public class ImportDePrefab : EditorWindow
         public string assetName;
         public string collection;
         public string pathId;
+        public bool enabled;
+        public int layer;
 
         // child GameObjects attached to this asset
         public List<SerializedPrefabAsset> children;

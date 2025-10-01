@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
+using static GameDefine;
 
 public class Round : UnityEngine.Object
 {
@@ -30,4 +32,18 @@ public class Round : UnityEngine.Object
         this.GCHBKAMHCHC.HideAttackRange(PLANKJMLMDI);
         return;
     }
+
+    public void ShowAttackRange(bool PLANKJMLMDI, List<Vector2> LEFFDGDJLMK, GameDefine.ETILE_SHOW_COLOR_TYPE MNHMJBLHNJF, BattlePawn IGBLBAECHJP, BattlePawnSkillStr NMFCICMOPHD)
+    {
+        Map this_00;
+        BattlePawnSkillStr GStack_190;
+        BattlePawnSkillStr auStack_e8;
+
+        this_00 = this.GCHBKAMHCHC;
+        auStack_e8 = NMFCICMOPHD;
+        GStack_190 = auStack_e8;
+        this_00.ShowAttackRange(PLANKJMLMDI, LEFFDGDJLMK, MNHMJBLHNJF, IGBLBAECHJP, GStack_190);
+        return;
+    }
+
 }

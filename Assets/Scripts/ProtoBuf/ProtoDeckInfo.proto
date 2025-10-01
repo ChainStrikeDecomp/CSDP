@@ -1,0 +1,13 @@
+import "ProtoChar.proto";
+import "ProtoCostume.proto";
+import "ProtoNexus.proto";
+import "ProtoEquipment.proto";
+import "ProtoDeckLocation.proto";
+
+message ProtoDeckInfo {
+	repeated ProtoChar Char = 1;
+	repeated ProtoCostume Costume = 2;
+	repeated ProtoNexus Nexus = 3;
+	repeated ProtoEquipment Equipment = 4;
+	repeated ProtoDeckLocation DeckLocation = 5;
+}

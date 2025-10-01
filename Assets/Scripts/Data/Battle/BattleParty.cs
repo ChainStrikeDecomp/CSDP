@@ -9,9 +9,9 @@ public class BattleParty
     private const int IABMINHBDFM = 2;
     private GameDefine.EPARTY_TYPE BHJLJAGLKLO;
     public GameDefine.EPARTY_TYPE LOHAAKJEKDK;
-    private BattleController OLLHKJLKODJ;
+    public BattleController OLLHKJLKODJ;
     private WeakReference LLENMADDOLI;
-    private int FAAMEPPGLAJ;
+    public int FAAMEPPGLAJ;
     private bool DNIKGCOGGJD;
     private int NGIGBBMBJFB;
     private int EGCLGMGOJHH;
@@ -31,7 +31,7 @@ public class BattleParty
     private int OHJCGBDFCJO;
     private GameDefine.ETURN_START_TYPE LJBJLCNOLLK;
     private bool KEGCPGBKMAD;
-    private bool FCFJANJDLCN;
+    public bool FCFJANJDLCN;
     private bool NLHDENBIAKF;
     private GameDefine.ObjectBuffInfoStr FLHEBFNEFHG;
     private GameDefine.ObjectBuffInfoStr GDIBNNELOEC;
@@ -529,4 +529,74 @@ public class BattleParty
         return;
     }
 
+    public int GetActionPoint()
+    {
+        return this.DEFDPFEDBGL;
+    }
+
+    public BattleParty GetReference()
+    {
+        BattleParty pBVar2;
+        WeakReference pWVar3;
+
+        pWVar3 = this.LLENMADDOLI;
+        if ((pWVar3) != (null))
+        {
+            pBVar2 = pWVar3.Target as BattleParty;
+            return pBVar2;
+        }
+        return null;
+    }
+
+    public void ResetSelectPawn()
+    {
+        bool bVar1;
+        int LAGADCPBHJG;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        UI_Battle pUVar2;
+
+        if ((this.EGCLGMGOJHH) != (0))
+        {
+            this_00 = BattlePartyManager.Instance;
+            this_01 = this_00.GetPawnByUID(this.EGCLGMGOJHH, false);
+            this_01.SetSelect(false);
+            LAGADCPBHJG = this_01.GetUID();
+            bVar1 = this.IsContains_DidActionPawnUIDList(LAGADCPBHJG);
+            if (!(bVar1))
+            {
+                this_01.SetVisibleEffect_Selectable(true);
+            }
+        }
+        this.EGCLGMGOJHH = 0;
+        pUVar2 = UI_Battle.Instance;
+        pUVar2.ShowCharInfo(this.EGCLGMGOJHH);
+        if ((this.LOHAAKJEKDK) != GameDefine.EPARTY_TYPE.USER)
+        {
+            return;
+        }
+        pUVar2 = UI_Battle.Instance;
+        pUVar2.ShowPortraits(true);
+        return;
+    }
+
+    internal int GetDeadMemberCount(bool FKOICDLLEKK)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal BattlePawn GetSelectPawn()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void HideAllShareDamageLine()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void SelectSkillToController(int OPDMOBPPOEK)
+    {
+        throw new NotImplementedException();
+    }
 }

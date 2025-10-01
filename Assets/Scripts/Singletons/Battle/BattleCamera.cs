@@ -1157,6 +1157,11 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         }
     }
 
+    internal void MoveToTile(Vector2 KPAPICPDMGK)
+    {
+        throw new NotImplementedException();
+    }
+
     public BattleCamera()
     {
         Dictionary<int, CameraShakeAssetData> this_00;

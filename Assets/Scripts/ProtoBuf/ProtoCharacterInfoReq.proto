@@ -1,0 +1,8 @@
+message ProtoCharacterInfoReq {
+	required string GlobalId = 1;
+	required string SenderGlobalId = 2;
+	required int32 BattleIdx = 3;
+	required int32 ArrangedType = 4;
+	required int32 ArrangeCommandIndex = 5;
+	repeated int32 DeckInfo = 6;
+}

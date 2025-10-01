@@ -136,4 +136,39 @@ public class DeckInfo
         return new();
     }
 
+    public List<GameDefine.ArrangedChar> Load(bool IGPDFGDPEKF)
+    {
+        bool bVar1;
+        string value;
+        List<ArrangedChar> pLVar2;
+        AllSaveData OFLHNHKBCNO;
+        SaveData MDDAJLPGJNB;
+
+        value = LocalPlayerData.GetString(LocalPlayerData.Type.SLOT_BATCH_NORMAL);
+        bVar1 = string.IsNullOrEmpty(value);
+        if (bVar1)
+        {
+            pLVar2 = new();
+            return pLVar2;
+        }
+        OFLHNHKBCNO = JsonUtility.FromJson<AllSaveData>(value);
+        MDDAJLPGJNB = GetMySaveData(OFLHNHKBCNO.mUserDatas);
+        if (IGPDFGDPEKF)
+        {
+            pLVar2 = this.GetLastSlot(MDDAJLPGJNB);
+            return pLVar2;
+        }
+        pLVar2 = this.GetCurrentSlot(MDDAJLPGJNB);
+        return pLVar2;
+    }
+
+    private List<ArrangedChar> GetCurrentSlot(SaveData MDDAJLPGJNB)
+    {
+        throw new NotImplementedException();
+    }
+
+    private List<ArrangedChar> GetLastSlot(SaveData MDDAJLPGJNB)
+    {
+        throw new NotImplementedException();
+    }
 }

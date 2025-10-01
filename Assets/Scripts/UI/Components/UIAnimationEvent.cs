@@ -145,4 +145,17 @@ public class UIAnimationEvent : MonoBehaviour
             iVar8 = (iVar8) + (1);
         }
     }
+
+    public void SetEvent(string GKCKGDKHCNG, Action HPKAGJKGDMC)
+    {
+        bool bVar1;
+        bVar1 = this.EEHBHJEPIMB.ContainsKey(GKCKGDKHCNG);
+        if (bVar1)
+        {
+            this.EEHBHJEPIMB.Remove(GKCKGDKHCNG);
+        }
+        this.EEHBHJEPIMB.Add(GKCKGDKHCNG, HPKAGJKGDMC);
+        return;
+    }
+
 }

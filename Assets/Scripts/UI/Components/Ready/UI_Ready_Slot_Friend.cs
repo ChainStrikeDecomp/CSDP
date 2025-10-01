@@ -63,7 +63,7 @@ public class UI_Ready_Slot_Friend : MonoBehaviour
         pUVar3.text = LNENGBAHBKI;
         pTVar1 = this.transform;
         pUVar4 = pTVar1.GetComponent<UIEventTrigger>();
-        EventDelegate.Set(pUVar4.onClick, UI_Ready_Slot_Friend_DoClick);
+        EventDelegate.Set(pUVar4.onClick, DoClick);
         // TODO: onLongTouch doesn't exist in current NGUI. maybe buy the official version.
         //EventDelegate.Set(pUVar4.onLongTouch, UI_Ready_Slot_Friend_DoLongTouch);
         pTVar1 = this.transform;

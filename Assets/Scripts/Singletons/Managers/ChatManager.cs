@@ -488,4 +488,61 @@ public class ChatManager : MonoSingletonT<ChatManager>
         return;
     }
 
+    public IEnumerator GMSNoticeCheckCoroutine()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        long iVar1;
+        GameInfo pPVar2;
+        GameInfo pGVar3;
+        WaitForSecondsRealtime pWVar4;
+        ChatManager pCVar5;
+
+        while (true)
+        {
+            pCVar5 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                iVar1 = ServerTimeInfo.TempGetUnixTimeStamp();
+                pPVar2 = GameInfo.Instance;
+                if ((0) < pPVar2.mGMSChatFixObj.mEndtime)
+                {
+                    pPVar2 = GameInfo.Instance;
+                    if ((pPVar2.mGMSChatFixObj.mEndtime) < (iVar1))
+                    {
+                        pGVar3 = GameInfo.Instance;
+                        pGVar3.RemoveGMSNotice_ChatFix();
+                    }
+                }
+                pPVar2 = GameInfo.Instance;
+                if ((0) < (pPVar2.mGMSDisplayFixObj.mEndtime))
+                {
+                    pPVar2 = GameInfo.Instance;
+                    if ((pPVar2.mGMSDisplayFixObj.mEndtime) < (iVar1))
+                    {
+                        pGVar3 = GameInfo.Instance;
+                        pGVar3.RemoveGMSNotice_DisplayFix();
+                    }
+                }
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+            }
+            if ((pCVar5) != (null))
+            {
+                pWVar4 = pCVar5.OGHGGILHAJN;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar4;
+                yield return HNDLHAEMIJF; continue;
+            }
+        }
+
+    }
 }

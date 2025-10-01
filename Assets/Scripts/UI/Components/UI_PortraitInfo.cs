@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using static GameDefine;
 
 public class UI_PortraitInfo : MonoBehaviour
 {
@@ -14,4 +15,15 @@ public class UI_PortraitInfo : MonoBehaviour
     {
         throw new NotImplementedException();
     }
+
+    public void SetData_1(CharacterTableStr DMKNENCCNBM, EPARTY_TYPE KEKGGPKAPND, int ABHFMFJJJKM, EquipmentCostumeStr CDFDNGMFLDD)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void SetData(CharacterObj EANLOPNHBIE, EPARTY_TYPE KEKGGPKAPND, Action CLMJEMIFADL)
+    {
+        throw new NotImplementedException();
+    }
+
 }

@@ -37,8 +37,8 @@ public class UI_CommonSort_Character : MonoBehaviour
         UIToggle this_04;
         UILabel this_05;
         string[] pSVar14;
-        uint uVar15;
-        uint local_64;
+        int uVar15;
+        int local_64;
 
         this.IJJNPDEFMJL = ENGAEFPEJKL;
         pTVar2 = this.transform;
@@ -153,6 +153,10 @@ public class UI_CommonSort_Character : MonoBehaviour
         }
     }
 
+    private void ClickMenu(int FGNBLEPEEJI, Action<GameDefine.ESORT_ORDER, GameDefine.ESORT_DIRECTION> AOECAPGFPOM)
+    {
+        throw new NotImplementedException();
+    }
 
     public void OnEnable()
     {
@@ -246,7 +250,7 @@ public class UI_CommonSort_Character : MonoBehaviour
         Vector3 VStack_80;
 
         pUVar1 = UserInfo.Instance;
-        pUVar1.SaveSortDirection(!LONICKFDBFN, this.IJJNPDEFMJL);
+        pUVar1.SaveSortDirection(LONICKFDBFN ? ESORT_DIRECTION.DECREASE : ESORT_DIRECTION.INCREASE, this.IJJNPDEFMJL);
         if (LONICKFDBFN)
         {
             VStack_80 = new(0, 0, 180);

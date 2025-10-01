@@ -1013,4 +1013,237 @@ public class BattlePawn : Pawn
         return bVar1;
     }
 
+    public bool GetPlayingEffect_Selectable()
+    {
+        bool bVar1;
+        EffectData this_00;
+        PawnResource pPVar2;
+
+        pPVar2 = this.HPOFEHFBNFI;
+        this_00 = pPVar2.GetCommonEffect(PawnResource.EEffectType.TurnEnable, 0);
+        bVar1 = this_00.GetIsPlaying();
+        return bVar1;
+    }
+
+    public void SetVisibleEffect_Selectable(bool ENHNOMCPAAA)
+    {
+        bool bVar2;
+        BattleController.EControlType BVar3;
+        EPARTY_TYPE FBKBDMKMEHE;
+        GameDefine.EFRIEND_FOE_TYPE GVar4;
+        EffectData this_00;
+        BattlePawn OEOJJLABFMK;
+        BattlePawn LBGLNKLKCMK;
+        string ppSVar6;
+        PawnResource pPVar7;
+        string ENJMEJBJNEL;
+        float APOEDBONDJF;
+        EffectData auVar11;
+        Vector3 VVar12;
+
+        pPVar7 = this.HPOFEHFBNFI;
+        auVar11 = pPVar7.GetCommonEffect(PawnResource.EEffectType.TurnEnable, 0);
+        this_00 = auVar11;
+        if (!(ENHNOMCPAAA))
+        {
+            this_00.Stop(false);
+            return;
+        }
+        bVar2 = this.IsDead();
+        if ((!(bVar2)) && GetVisible())
+        {
+            BVar3 = this.NJOPLFPJECE.GetControllerType();
+            if ((BVar3) == (BattleController.EControlType.PLAYER))
+            {
+                FBKBDMKMEHE = this.GetPartyType();
+                GVar4 = BattleUtility.IsFriendOrFoe(FBKBDMKMEHE, GameDefine.EPARTY_TYPE.USER);
+                ENJMEJBJNEL = String.Empty;
+                if (GVar4 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                {
+                    VVar12 = Vector3.zero;
+                    OEOJJLABFMK = this.GetBattlePawnReference();
+                    LBGLNKLKCMK = this.GetBattlePawnReference();
+                    APOEDBONDJF = this.GetEffectScale();
+                    ppSVar6 = "player_start";
+                }
+                else
+                {
+                    VVar12 = Vector3.zero;
+                    OEOJJLABFMK = this.GetBattlePawnReference();
+                    LBGLNKLKCMK = this.GetBattlePawnReference();
+                    APOEDBONDJF = this.GetEffectScale();
+                    ppSVar6 = "target_start";
+                }
+                this_00.Play(null, ENJMEJBJNEL, VVar12, OEOJJLABFMK, LBGLNKLKCMK, APOEDBONDJF, new(), false, ppSVar6);
+                return;
+            }
+        }
+        return;
+    }
+
+    private float GetEffectScale()
+    {
+        throw new NotImplementedException();
+    }
+
+    private BattlePawn GetBattlePawnReference()
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsCanUseSkill(bool OKDDNONEIPK, bool CAMEPKAMOFH)
+    {
+        bool bVar1;
+        int iVar2;
+
+        bVar1 = this.IsAppliedSpell_NotAction();
+        if ((bVar1) || (((!(OKDDNONEIPK)) && (IsDead() || IsAppliedSpell_NotSkill()))))
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            iVar2 = this.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            bVar1 = (0) < (iVar2);
+        }
+        return bVar1;
+    }
+
+    public bool IsCanMove()
+    {
+        bool bVar1;
+        int iVar2;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+
+        bVar1 = this.IsAppliedSpell_NotAction();
+        if (((!(bVar1)) && !IsAppliedSpell_NotMove() && !IsDead()))
+        {
+            this_00 = BattlePartyManager.Instance;
+            iVar2 = this.GetPartyUID();
+            this_01 = this_00.GetPartyByUID(iVar2);
+            iVar2 = this_01.GetActionPoint();
+            if (((0) < (iVar2)) && ((this.DEGAJBKMGBJ) == (false)))
+            {
+                return (this.DCDHLGMLPGF) == (false);
+            }
+        }
+        return false;
+    }
+
+    public bool GetDidMoveForMultiActionModeInCurrentTurn()
+    {
+        return this.DCDHLGMLPGF;
+    }
+
+    public int GetAttackRangeTableID()
+    {
+        return this.LDGHLMLGEDA;
+    }
+
+    public int GetCurrentActiveSkillIndex()
+    {
+        return this.MGJLADPGLFP;
+    }
+
+    public bool IsAppliedSpell_NotAction()
+    {
+        IEnumerator<KeyValuePair<int, AppliedSpellStr>> plVar2;
+        bool uVar6;
+        IDictionary<int, AppliedSpellStr> pIVar10;
+        AppliedSpellStr auStack_578;
+        KeyValuePair<int, AppliedSpellStr> auStack_3c0;
+        KeyValuePair<int, AppliedSpellStr> auStack_200;
+
+        pIVar10 = this.JJOEMLCGIMD;
+        plVar2 = pIVar10.GetEnumerator();
+        do
+        {
+            uVar6 = plVar2.MoveNext();
+            if (!uVar6)
+            {
+                return false;
+            }
+            auStack_3c0 = plVar2.Current;
+            auStack_200 = auStack_3c0;
+            auStack_578 = auStack_200.Value;
+            if ((auStack_578.mSpellInfo.mFunctionTypeEnum) == ESPELL_FUNCTION_TYPE.FUNCTION_11)
+            {
+                return true;
+            }
+        } while (true);
+    }
+
+    public bool IsAppliedSpell_NotSkill()
+    {
+        IEnumerator<KeyValuePair<int, AppliedSpellStr>> plVar2;
+        bool uVar6;
+        IDictionary<int, AppliedSpellStr> pIVar10;
+        AppliedSpellStr auStack_578;
+        KeyValuePair<int, AppliedSpellStr> auStack_3c0;
+        KeyValuePair<int, AppliedSpellStr> auStack_200;
+
+        pIVar10 = this.JJOEMLCGIMD;
+        plVar2 = pIVar10.GetEnumerator();
+        do
+        {
+            uVar6 = plVar2.MoveNext();
+            if (!uVar6)
+            {
+                return false;
+            }
+            auStack_3c0 = plVar2.Current;
+            auStack_200 = auStack_3c0;
+            auStack_578 = auStack_200.Value;
+            if ((auStack_578.mSpellInfo.mFunctionTypeEnum) == ESPELL_FUNCTION_TYPE.FUNCTION_12)
+            {
+                return true;
+            }
+        } while (true);
+    }
+
+    internal bool CheckProvocation(int BKLKAICPMMM)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal EDIRECTION GetCurrentDirection()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal Vector2 GetStandTile()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void HideTargetMarkAll()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsAppliedSpell_NotMove()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsAvailableActiveSkillTargetForInput(BattlePawn AJJEPFPPHON)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsDoingPassiveActiveSkill()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void SetSelect(bool HPEJCKPDIBM)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ShowSelectMark(bool ENHNOMCPAAA)
+    {
+        throw new NotImplementedException();
+    }
 }

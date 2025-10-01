@@ -1959,4 +1959,6 @@ public class UI_Title : BaseMainUI
             continue;
         }
     }
+
+    internal void SetStateForTest(eSTATE DJGCFHHJPLL) => SetState(DJGCFHHJPLL);
 }

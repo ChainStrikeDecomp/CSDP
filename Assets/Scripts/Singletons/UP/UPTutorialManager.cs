@@ -306,4 +306,30 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         return;
     }
 
+    public bool IsInputType(Tutorial.Enum.InputType IINBFAGPPKF, string IDOAPEIBAAG)
+    {
+        bool bVar1;
+        bVar1 = this.IsRunning;
+        if (!(bVar1))
+        {
+            return true;
+        }
+        bVar1 = this.AAJDGFMBEOC.IsInputType(IINBFAGPPKF, IDOAPEIBAAG);
+        return bVar1;
+    }
+
+    internal void CheckToInput(Tutorial.Enum.InputType IINBFAGPPKF)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void PressCancel()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void PressStart()
+    {
+        throw new NotImplementedException();
+    }
 }

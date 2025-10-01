@@ -4008,6 +4008,11 @@ public class GameDefine
         private int LDFIPEHDODA;
         private int OKHDADGGOPN;
         private int KEJKMBOGEKP;
+
+        internal void UpdateTickets()
+        {
+            throw new NotImplementedException();
+        }
     }
 
     [Serializable]

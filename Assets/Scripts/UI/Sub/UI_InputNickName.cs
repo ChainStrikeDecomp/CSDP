@@ -79,6 +79,11 @@ public class UI_InputNickName : BaseSubUI
         return;
     }
 
+    private void ClickOk(bool DDMNFCJNICE)
+    {
+        throw new NotImplementedException();
+    }
+
     public override void CustomBackFunction()
     {
         UIManager this_00;
@@ -105,5 +110,10 @@ public class UI_InputNickName : BaseSubUI
         bVar1 = IsCorrect(this_00);
         UtilityClass.SetActiveSafe(BGPFPBHEKJL, !bVar1);
         return;
+    }
+
+    private bool IsCorrect(string BGJPPJGAGKJ)
+    {
+        throw new NotImplementedException();
     }
 }

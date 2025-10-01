@@ -22,6 +22,7 @@ public class PvPManager : MonoSingletonT<PvPManager>
     public bool mIsLobbyMenuNexus;
 
     public GameDefine.BattleInfo mBattleInfo { get => _JJICOIFNMMB_k__BackingField; }
+    public BattleListData mSelectedEnemyBattleList { get => _JGMOBEGCIAD_k__BackingField; }
 
     public void Awake()
     {

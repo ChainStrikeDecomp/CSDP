@@ -147,7 +147,15 @@ public class UI_Login_Account : BaseSubUI
                 this_01 = TableManager.Instance;
                 NIALLLEJJJA = this_01.GetDescription("common_msg0038");
                 AACDGMKJPIM = String.Empty;
-                this_00.ShowYesNo_1(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, "common0011", "common0012", UI_Login_Account__Awake_b__1_6);
+                this_00.ShowYesNo_1(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, "common0011", "common0012", (PIMCCONDLBI) =>
+                {
+                    if ((PIMCCONDLBI) == (UI_MessageBox.Action.Yes))
+                    {
+                        OnClick_IDP_Selection(AuthV4.ProviderType.GUEST);
+                        return;
+                    }
+                    return;
+                });
                 return;
             });
             bVar1 = HiveV4Info.IsProvidedType(AuthV4.ProviderType.GUEST);
@@ -282,4 +290,8 @@ public class UI_Login_Account : BaseSubUI
         return;
     }
 
+    private void Close()
+    {
+        throw new NotImplementedException();
+    }
 }

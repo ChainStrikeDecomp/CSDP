@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class UI_Battle_Portraits : MonoBehaviour
@@ -127,5 +128,13 @@ public class UI_Battle_Portraits : MonoBehaviour
         }
     }
 
+    internal void TurnOffTooltip()
+    {
+        throw new NotImplementedException();
+    }
 
+    internal void TurnOnTooltip(int MKNMIOGMMGI)
+    {
+        throw new NotImplementedException();
+    }
 }

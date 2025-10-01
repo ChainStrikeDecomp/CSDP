@@ -539,4 +539,9 @@ public class UI_Tutorial : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    internal bool IsInputType(Tutorial.Enum.InputType IINBFAGPPKF, string IDOAPEIBAAG = "")
+    {
+        throw new NotImplementedException();
+    }
 }

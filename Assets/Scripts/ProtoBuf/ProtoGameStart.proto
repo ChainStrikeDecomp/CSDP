@@ -1,0 +1,6 @@
+import "ProtoMatchUserInfo.proto";
+
+message ProtoGameStart {
+	required int32 FirstTurnBattleIdx = 1;
+	repeated ProtoMatchUserInfo MatchUserInfoList = 2;
+}

@@ -6,6 +6,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
+using static Goto.ToMove;
 using static UI_TopInfo;
 
 [CanBack]
@@ -348,7 +349,7 @@ public class UI_Ready : Base_UI_Ready
         pLVar4 = this.GetSortedCharObjs(pLVar4);
         this_01 = new();
         this_02 = this_01;
-        bVar1 = IsLimitArrange(this_02);
+        bVar1 = IsLimitArrange();
         if (bVar1)
         {
             uVar10 = 1;
@@ -497,6 +498,11 @@ public class UI_Ready : Base_UI_Ready
         }
         this.DoArrangeAll(this_01);
         return;
+    }
+
+    private bool IsLimitArrange()
+    {
+        throw new NotImplementedException();
     }
 
     public void DoRearrange()
@@ -722,6 +728,11 @@ public class UI_Ready : Base_UI_Ready
         return;
     }
 
+    private void RemoveBetweenSlots(List<UI_Ready_Arrangement_Slot_MyCharacter> NPCKEONNFMM, UI_Ready_Arrangement_Slot_MyCharacter KGJHCLOONOM, List<UI_Ready_Arrangement_Slot_Enemy> CNANLAENMJJ)
+    {
+        throw new NotImplementedException();
+    }
+
     public void InitBlocks()
     {
         int iVar1;
@@ -893,6 +904,11 @@ public class UI_Ready : Base_UI_Ready
         } while (true);
     }
 
+    private void ClickArrangedSlot(UI_Ready_Arrangement_Slot_MyCharacter.eSTATE DJGCFHHJPLL, GameDefine.CharacterObj EANLOPNHBIE, Vector2 POPOPJDMDDO)
+    {
+        throw new NotImplementedException();
+    }
+
     public void InitCharTabs()
     {
         Transform pTVar1;
@@ -964,6 +980,11 @@ public class UI_Ready : Base_UI_Ready
         pUVar6 = pTVar1.GetComponent<UILabel>();
         pUVar6.text = pSVar5;
         return;
+    }
+
+    private void SetFriendList()
+    {
+        throw new NotImplementedException();
     }
 
     public void InitCombatPower()
@@ -1109,6 +1130,11 @@ public class UI_Ready : Base_UI_Ready
         } while (true);
     }
 
+    private void SetRound(int JALOEOJMAMF)
+    {
+        throw new NotImplementedException();
+    }
+
     public void InitFirstTurn()
     {
         TableManager pTVar1;
@@ -1235,7 +1261,6 @@ public class UI_Ready : Base_UI_Ready
 
             this_00 = UIManager.Instance;
             this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Dungeon) as UI_Goal_Ready_Dungeon;
-            pUVar3 = this_01.klass;
             this_01.Init();
             this_01.SetInfoData();
             this_02 = this_01.transform;
@@ -1510,6 +1535,16 @@ public class UI_Ready : Base_UI_Ready
             this.InitSlot_FriendCompulsoryAttackRange(KPABBBGBLAP, FGNBLEPEEJI);
         }
         return;
+    }
+
+    private void InitSlot_FriendNormal(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void InitSlot_FriendCompulsoryAttackRange(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
+    {
+        throw new NotImplementedException();
     }
 
     public void InitStageInfo()
@@ -1880,6 +1915,11 @@ public class UI_Ready : Base_UI_Ready
         return;
     }
 
+    private void UpdateArrangedLeader()
+    {
+        throw new NotImplementedException();
+    }
+
     public void CheckAttackRange()
     {
         float fVar1;
@@ -1974,10 +2014,10 @@ public class UI_Ready : Base_UI_Ready
                         bVar2 = pUVar5 != null;
                         if (bVar2)
                         {
-                            GStack_3a0 = pUVar5.mCharObj;
-                            aEStack_130 = GStack_3a0;
+                            var GStack_3a0_ch = pUVar5.mCharObj;
+                            var aEStack_130_ch = GStack_3a0_ch;
                             GStack_518 = new();
-                            uVar9 = aEStack_130.Equals(GStack_518);
+                            uVar9 = aEStack_130_ch.Equals(GStack_518);
                             if (!uVar9)
                             {
                                 pUVar5.SetInAttackRange(true);
@@ -2021,8 +2061,8 @@ public class UI_Ready : Base_UI_Ready
                     break;
                 }
                 pUVar5 = this_02[iVar13];
-                GStack_3a0 = pUVar5.mCharObj;
-                iVar3 = GStack_3a0.mSlotNumber;
+                var GStack_3a0_ch = pUVar5.mCharObj;
+                iVar3 = GStack_3a0_ch.mID;
                 pUVar5 = this_02[iVar13];
                 VVar22 = pUVar5.V2Position;
                 POPOPJDMDDO = VVar22;
@@ -2150,6 +2190,11 @@ public class UI_Ready : Base_UI_Ready
             }
         }
         return;
+    }
+
+    private void SetNormalState()
+    {
+        throw new NotImplementedException();
     }
 
     public List<CharacterObj> GetArrangedChars()
@@ -2282,6 +2327,11 @@ public class UI_Ready : Base_UI_Ready
         pLVar1 = this.GetEnemyPos(NJCBOPDJKFA);
         pLVar1 = UIUtilityClass.CalculateMoveRange(ALDBJDMLJFN, VStack_270, NJCBOPDJKFA, GStack_170.mMapTableID, pLVar1);
         return pLVar1;
+    }
+
+    private List<Vector2> GetEnemyPos(EDIRECTION NJCBOPDJKFA)
+    {
+        throw new NotImplementedException();
     }
 
     public List<UI_Ready_Arrangement_Slot_MyCharacter> GetClearedSlot()
@@ -2531,7 +2581,28 @@ public class UI_Ready : Base_UI_Ready
                 pTVar2 = TableManager.Instance;
                 NIALLLEJJJA = pTVar2.GetDescription("letter_sys_008");
                 AACDGMKJPIM = string.Empty;
-                this_01.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_Ready_c__StartBattle_b__45_0);
+                this_01.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, (JPJMAICOPIE) =>
+                {
+                    ActionPack HOEKIKJFBFP;
+                    bool bVar1;
+                    TableManager this_00;
+                    UIManager this_01;
+
+                    if ((JPJMAICOPIE) == (UI_MessageBox.Action.Yes))
+                    {
+                        this_00 = TableManager.Instance;
+                        bVar1 = this_00.IsBlockedFunctionControl("135_7_3");
+                        if (bVar1)
+                        {
+                            this_01 = UIManager.Instance;
+                            this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                            return;
+                        }
+                        HOEKIKJFBFP = new();
+                        UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                    }
+                    return;
+                });
                 return;
             }
             bVar1 = UIUtilityClass.IsEnoughEquipSlot(GameDefine.EQUIPMENT_TYPE.RELIC, 0);
@@ -2545,7 +2616,28 @@ public class UI_Ready : Base_UI_Ready
                     pTVar2 = TableManager.Instance;
                     NIALLLEJJJA = pTVar2.GetDescription("letter_sys_011");
                     AACDGMKJPIM = string.Empty;
-                    this_01.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_Ready_c__StartBattle_b__45_1);
+                    this_01.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, (JPJMAICOPIE) =>
+                    {
+                        ActionPack HOEKIKJFBFP;
+                        bool bVar1;
+                        TableManager this_00;
+                        UIManager this_01;
+
+                        if ((JPJMAICOPIE) == (UI_MessageBox.Action.Yes))
+                        {
+                            this_00 = TableManager.Instance;
+                            bVar1 = this_00.IsBlockedFunctionControl("135_7_3");
+                            if (bVar1)
+                            {
+                                this_01 = UIManager.Instance;
+                                this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                                return;
+                            }
+                            HOEKIKJFBFP = new();
+                            UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                        }
+                        return;
+                    });
                     return;
                 }
             }
@@ -2561,8 +2653,21 @@ public class UI_Ready : Base_UI_Ready
         pTVar2 = TableManager.Instance;
         NIALLLEJJJA = pTVar2.GetDescription("battleready0062");
         AACDGMKJPIM = string.Empty;
-        this_01.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_Ready__StartBattle_b__45_2);
+        this_01.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, (JPJMAICOPIE) =>
+        {
+            if ((JPJMAICOPIE) == (UI_MessageBox.Action.Yes))
+            {
+                this.InnerStartBattle();
+                return;
+            }
+            return;
+        });
         return;
+    }
+
+    private void InnerStartBattle()
+    {
+        throw new NotImplementedException();
     }
 
     public void TurnOffRange()
@@ -2632,4 +2737,162 @@ public class UI_Ready : Base_UI_Ready
         return;
     }
 
+    private void InitSlot_Normal(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void InitSlot_CompulsoryAttackRange(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
+    {
+        throw new NotImplementedException();
+    }
+
+    public List<UI_Ready_Arrangement_Slot_MyCharacter> GetValidCharSlots()
+    {
+        bool bVar1;
+        int iVar2;
+        List<UI_Ready_Arrangement_Slot_MyCharacter> this_00;
+        bool uVar6;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar8;
+        UI_Ready_Arrangement_Slot_MyCharacter x;
+        uint uVar10;
+        uint uVar11;
+        long lVar12;
+        CharacterObj aEStack_2a0;
+        CharacterObj GStack_1e0;
+        CharacterObj aEStack_120;
+
+        this_00 = new();
+        uVar10 = 0;
+        do
+        {
+            iVar2 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar2) <= (uVar10))
+            {
+                return this_00;
+            }
+            uVar11 = 0;
+            lVar12 = uVar10;
+            while (true)
+            {
+                iVar2 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar2) <= (uVar11))
+                {
+                    break;
+                }
+                pUVar8 = this.MHDLOBAJGLM;
+                x = pUVar8[lVar12, uVar11];
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    pUVar8 = this.MHDLOBAJGLM;
+                    GStack_1e0 = pUVar8[lVar12, uVar11].mCharObj;
+                    aEStack_120 = GStack_1e0;
+                    aEStack_2a0 = new();
+                    uVar6 = aEStack_120.Equals(aEStack_2a0);
+                    if (!uVar6)
+                    {
+                        pUVar8 = this.MHDLOBAJGLM;
+                        this_00.Add(pUVar8[lVar12, uVar11]);
+                    }
+                }
+                uVar11 = (uVar11) + (1);
+            }
+            uVar10 = (uVar10) + (1);
+        } while (true);
+    }
+
+    public void SetSelectLeaderState()
+    {
+        bool bVar1;
+        int iVar2;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar4;
+        UI_Ready_Arrangement_Slot_MyCharacter x;
+        uint uVar5;
+        uint uVar6;
+
+        uVar5 = 0;
+        do
+        {
+            iVar2 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar2) <= (uVar5))
+            {
+                return;
+            }
+            uVar6 = 0;
+            while (true)
+            {
+                iVar2 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar2) <= (uVar6))
+                {
+                    break;
+                }
+                pUVar4 = this.MHDLOBAJGLM;
+                x = pUVar4[uVar5, uVar6];
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    pUVar4 = this.MHDLOBAJGLM;
+                    pUVar4[uVar5, uVar6].SetState(UI_Ready_Arrangement_Slot_MyCharacter.eSTATE.WAIT_LEADER);
+                }
+                uVar6 = (uVar6) + (1);
+            }
+            uVar5 = (uVar5) + (1);
+        } while (true);
+    }
+
+    public IEnumerator StartTurnOnRange(int ALDBJDMLJFN, Vector2 POPOPJDMDDO, GameDefine.EDIRECTION NJCBOPDJKFA)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int uVar1;
+        int uVar2;
+        int iVar3;
+        List<Vector2> this_00;
+        GameObject[,] pGVar5;
+        UI_Ready this_01;
+        int index;
+        GameObject BGPFPBHEKJL;
+        Vector2 VVar10;
+
+        while (true)
+        {
+            this_01 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_01.TurnOffRange();
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                this_00 = this_01.GetAttackRanges(ALDBJDMLJFN, POPOPJDMDDO, NJCBOPDJKFA);
+                index = 0;
+                while (true)
+                {
+                    iVar3 = this_00.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        HNDLHAEMIJF = this_01.PIKLMHLNAIN;
+                        DKPPOLODFOJ = 1;
+                        yield return HNDLHAEMIJF; continue;
+                    }
+                    pGVar5 = this_01.GJGLNHFEMCC;
+                    if ((this_00) == (null))
+                    {
+                        break;
+                    }
+                    VVar10 = this_00[index];
+                    uVar1 = Mathf.FloorToInt(VVar10.x);
+                    VVar10 = this_00[index];
+                    uVar2 = Mathf.FloorToInt(VVar10.y);
+                    BGPFPBHEKJL = pGVar5[uVar1, uVar2];
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    index = (index) + (1);
+                }
+            }
+            yield break;
+        }
+    }
 }

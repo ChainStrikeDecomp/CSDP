@@ -489,7 +489,6 @@ public class LocalPlayerData
         return local_24;
     }
 
-
     static LocalPlayerData()
     {
         Dictionary<Type, string> dict = new();

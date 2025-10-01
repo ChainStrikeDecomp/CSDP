@@ -1029,8 +1029,8 @@ public static class UtilityClass
                     do
                     {
                         ppSVar1 = pSVar8[uVar14];
-                        uVar14 = (uVar14) + (1);
                         pSVar9[uVar15,uVar14] = ppSVar1;
+                        uVar14 = (uVar14) + (1);
                     } while ((uVar2) != (uVar14));
                 }
                 uVar15 = (uVar15) + (1);
@@ -1161,4 +1161,13 @@ public static class UtilityClass
         return false;
     }
 
+    internal static string ChangeText(string CJKIHDINGAE)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal static EquipmentCostumeStr ChangeToInitEquipmentCostumeStr(EquipmentCostumeTableStr GPDLCOMIHMK)
+    {
+        throw new NotImplementedException();
+    }
 }

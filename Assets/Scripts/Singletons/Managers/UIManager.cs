@@ -425,6 +425,11 @@ public class UIManager : MonoSingletonT<UIManager>
         set => _JPDDJGCDDDN_k__BackingField = value;
     }
 
+    public UIRoot mUiRoot
+    {
+        get => _GNEOPJPALDA_k__BackingField;
+    }
+
     public UIManager.eMAIN_UI GetCurrentMainUiType()
     {
         eMAIN_UI IVar1;
@@ -1043,7 +1048,17 @@ public class UIManager : MonoSingletonT<UIManager>
         this.DeleteSubUI(GMMBKHGAHLI);
         pSVar3 = GMMBKHGAHLI.ToString();
         // wtf?
-        x = this.CreateUI(pSVar3, ((GMMBKHGAHLI) == (eSUB_UI.UI_Start_Server_Popup)) || ((((int)(GMMBKHGAHLI) | (2)) == (0x122)) || (((GMMBKHGAHLI) == (eSUB_UI.UI_Video)) || (((GMMBKHGAHLI) == (eSUB_UI.UI_Patch)) || (((GMMBKHGAHLI) == (eSUB_UI.UI_Indicator)) || (((int)(GMMBKHGAHLI) + (int)(~(eSUB_UI.UI_WorldBoss_Attack_RankPopup))) < (4)))))));
+        x = this.CreateUI(pSVar3, 
+            (GMMBKHGAHLI == eSUB_UI.UI_Start_Server_Popup) ||
+            (GMMBKHGAHLI == eSUB_UI.UI_Fading) ||
+            (GMMBKHGAHLI == eSUB_UI.UI_Profiler_Memory) ||
+            (GMMBKHGAHLI == eSUB_UI.UI_Video) || 
+            (GMMBKHGAHLI == eSUB_UI.UI_Patch) || 
+            (GMMBKHGAHLI == eSUB_UI.UI_Indicator) ||
+            (GMMBKHGAHLI == eSUB_UI.UI_MessageBox) ||
+            (GMMBKHGAHLI == eSUB_UI.UI_MessageBox_Mini) ||
+            (GMMBKHGAHLI == eSUB_UI.UI_MessageBox_HighDepth) ||
+            (GMMBKHGAHLI == eSUB_UI.UI_MessageBox_Move));
         bVar1 = x == null;
         if (bVar1)
         {

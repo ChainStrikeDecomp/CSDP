@@ -1985,7 +1985,7 @@ public class UserInfo : SingletonT<UserInfo>
         List<MailBoxObj> pLVar2;
 
         pLVar2 = this.LMEKNIJADLN;
-        pLVar2 = pLVar2.FindAll(UserInfo_c__GetFriendMailBoxList_b__248_0);
+        pLVar2 = pLVar2.FindAll((LGMPNDOONNL) => LGMPNDOONNL.mGoodsType == EGAME_GOODS_TYPE.FRIENDSHIP_POINT);
         return pLVar2;
     }
 
@@ -1994,7 +1994,7 @@ public class UserInfo : SingletonT<UserInfo>
         List<MailBoxObj> pLVar2;
 
         pLVar2 = this.LMEKNIJADLN;
-        pLVar2 = pLVar2.FindAll(UserInfo_c__GetNormalMailBoxList_b__247_0);
+        pLVar2 = pLVar2.FindAll((LGMPNDOONNL) => LGMPNDOONNL.mGoodsType != EGAME_GOODS_TYPE.FRIENDSHIP_POINT);
         return pLVar2;
     }
 
@@ -2005,5 +2005,84 @@ public class UserInfo : SingletonT<UserInfo>
         return pLVar1;
     }
 
+    public void SaveSortDirection(GameDefine.ESORT_DIRECTION NJCBOPDJKFA, GameDefine.ECHARACTER_MATERIAL_TYPE EODEHPPLFGM)
+    {
+        LocalPlayerData.Type OMFLOJFMKNO;
 
+        if (EODEHPPLFGM == (GameDefine.ECHARACTER_MATERIAL_TYPE.NONE))
+        {
+            OMFLOJFMKNO = LocalPlayerData.Type.SORT_DIRECTION_CHAR;
+        }
+        else
+        {
+            OMFLOJFMKNO = LocalPlayerData.Type.SORT_DIRECTION_MAT;
+        }
+        LocalPlayerData.SetData_3(OMFLOJFMKNO, (int)NJCBOPDJKFA);
+        return;
+    }
+
+    public void UpdateMailBoxList(List<object> LCGELDNLNJM)
+    {
+        int iVar2;
+        Dictionary<string, object> GDCDAPAAKAG;
+        int index;
+        List<MailBoxObj> this_00;
+        MailBoxObj auStack_180;
+        MailBoxObj GStack_120;
+        MailBoxObj GStack_c0;
+
+        if ((LCGELDNLNJM) != (null))
+        {
+            this.LMEKNIJADLN.Clear();
+            iVar2 = LCGELDNLNJM.Count;
+            if ((0) < (iVar2))
+            {
+                index = 0;
+                do
+                {
+                    GDCDAPAAKAG = LCGELDNLNJM[index] as Dictionary<string, object>;
+                    GStack_120 = ServerObjectParser.ParseMailBoxObj(GDCDAPAAKAG);
+                    this_00 = this.LMEKNIJADLN;
+                    auStack_180 = GStack_120;
+                    GStack_c0 = auStack_180;
+                    this_00.Add(GStack_c0);
+                    index = (index) + (1);
+                    iVar2 = LCGELDNLNJM.Count;
+                } while ((index) < (iVar2));
+            }
+            iVar2 = this.LMEKNIJADLN.Count;
+            this._ICMNGEJBDDB_k__BackingField = iVar2;
+        }
+        return;
+    }
+
+    internal int GetGoodsCount(EGAME_GOODS_TYPE EODEHPPLFGM)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal DungeonEnterLimitLogObj GetDungeonEnterLimitObj(int DACPJPKFMAG)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal GmsHotTimeEventObj GetGmsHotTimeEvent(GameDefine.ChapterType JDCJBJBCGMH, GameDefine.GmsHotTimeEventObj.eEVENT_TYPE ALHMLDMIHHA)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal int GetMaxEquipCount()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal int GetMaxRelicCount()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal EquipmentObj[] GetUnInstalledEquips_1(EQUIPMENT_TYPE OGFDFNAAFMB)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -90,4 +90,56 @@ public class UI_Battle_RevivalSlot : MonoBehaviour
         }
     }
 
+    public void DoClick(bool POCNBNHDDBG)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        uint uVar4;
+        TweenScale[] pTVar5;
+
+        pTVar5 = this.mTsEffects;
+        bVar1 = this.OIGJDBCJMKP;
+        BGPFPBHEKJL = pTVar5[0].gameObject;
+        if ((bVar1) == (false))
+        {
+            if (!(POCNBNHDDBG))
+            {
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                return;
+            }
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            uVar4 = 0;
+            while (true)
+            {
+                if ((this.mTsEffects.Length) <= (uVar4))
+                {
+                    break;
+                }
+                pTVar5 = this.mTsEffects;
+                pTVar5[uVar4].ResetToBeginning();
+                pTVar5 = this.mTsEffects;
+                pTVar5[uVar4].PlayForward();
+                uVar4 = (uVar4) + (1);
+            }
+        }
+        else
+        {
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            uVar4 = 0;
+            while (true)
+            {
+                if ((this.mTsEffects.Length) <= (uVar4))
+                {
+                    break;
+                }
+                pTVar5 = this.mTsEffects;
+                pTVar5[uVar4].ResetToBeginning();
+                pTVar5 = this.mTsEffects;
+                pTVar5[uVar4].PlayForward();
+                uVar4 = (uVar4) + (1);
+            }
+        }
+        return;
+    }
+
 }

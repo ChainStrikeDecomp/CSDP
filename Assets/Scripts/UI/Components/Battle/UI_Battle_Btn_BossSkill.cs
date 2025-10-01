@@ -99,6 +99,11 @@ public class UI_Battle_Btn_BossSkill : MonoBehaviour
         return;
     }
 
+    private int GetSkillIndex(BattlePawn AJJEPFPPHON)
+    {
+        throw new NotImplementedException();
+    }
+
     public void ShowSkillInfo()
     {
         bool bVar1;

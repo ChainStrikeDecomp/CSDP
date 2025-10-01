@@ -1,0 +1,14 @@
+message ProtoEquipment {
+	required int32 ID = 1;
+	required int32 UID = 2;
+	required int32 Type = 3;
+	required int32 Grade = 4;
+	required int32 Level = 5;
+	required int32 UseCharUID = 6;
+	required int32 MainOptType = 7;
+	required int32 MainOptValue = 8;
+	required int32 PrefixOptType = 9;
+	required int32 PrefixOptValue = 10;
+	repeated int32 SubOptTypeList = 11;
+	repeated int32 SubOptValueList = 12;
+}

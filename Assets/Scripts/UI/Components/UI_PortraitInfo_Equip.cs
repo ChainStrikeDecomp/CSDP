@@ -155,4 +155,71 @@ public class UI_PortraitInfo_Equip : MonoBehaviour
         return;
     }
 
+    public void SetData_1(GameDefine.EquipmentMainStr FBHNKICLOLC, bool EPLLLKGOCIE)
+    {
+        GameDefine.EEQUIPMENT_SET_TYPE bVar1;
+        bool bVar2;
+        GameObject pGVar3;
+        string LNENGBAHBKI;
+        UILabel x;
+        UISprite[] pUVar5;
+        UISprite pUVar6;
+        Object x_00;
+        uint uVar7;
+
+        this.Show(true);
+        x = this.PDEIGAGHPCD;
+        bVar2 = x != null;
+        if (bVar2)
+        {
+            pGVar3 = this.PDEIGAGHPCD.gameObject;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+        }
+        uVar7 = 0;
+        while (true)
+        {
+            if ((this.MCAHEPGLOOO.Length) <= (uVar7))
+            {
+                break;
+            }
+            pUVar5 = this.MCAHEPGLOOO;
+            pGVar3 = pUVar5[uVar7].gameObject;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+            uVar7 = (uVar7) + (1);
+        }
+        if (((FBHNKICLOLC.mSlot) != GameDefine.EEQUIPMENT_SLOT.SET_STONE) && ((0) < (FBHNKICLOLC.mGrade)))
+        {
+            uVar7 = 0;
+            do
+            {
+                if ((uVar7) < (this.MCAHEPGLOOO.Length))
+                {
+                    pUVar5 = this.MCAHEPGLOOO;
+                    pGVar3 = pUVar5[uVar7].gameObject;
+                    UtilityClass.SetActiveSafe(pGVar3, true);
+                }
+                uVar7 = (uVar7) + (1);
+            } while ((uVar7) < (FBHNKICLOLC.mGrade));
+        }
+        pUVar6 = this.ELBIEHFFNCN;
+        bVar1 = FBHNKICLOLC.mSetType;
+        UIUtilityClass.SetSprite_EquipSetOption(pUVar6, bVar1);
+        pUVar6 = this.KHMNBGHIMDF;
+        LNENGBAHBKI = UIUtilityClass.GetSpriteName_EquipBackground(-1);
+        pUVar6.spriteName = LNENGBAHBKI;
+        UIUtilityClass.SetCommonRsc(this.ADPGKHJFOIO, FBHNKICLOLC.mResource);
+        x_00 = this.FGJMAIIAEPM;
+        bVar2 = x_00 != null;
+        if (bVar2)
+        {
+            this.FGJMAIIAEPM.SetActive((FBHNKICLOLC.mIsWorldBoss) != (false));
+            return;
+        }
+        return;
+    }
+
+    private void Show(bool EHBAEIFKANF)
+    {
+        throw new System.NotImplementedException();
+    }
 }

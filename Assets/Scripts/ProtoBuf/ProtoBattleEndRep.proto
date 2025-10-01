@@ -1,0 +1,7 @@
+message ProtoBattleEndRep {
+	required int32 Ret = 1;
+	required string WinUserGlobalId = 2;
+	required int32 WinUserKillCharCount = 3;
+	required int32 WinUserDieCharCount = 4;
+	required int32 WinUserKillNexus = 5;
+}

@@ -830,4 +830,39 @@ public class UI_Battle_Goal : BaseSubUI
         }
     }
 
+    public void Refresh()
+    {
+        GameInfo pGVar1;
+        StageStr GStack_138;
+
+        pGVar1 = GameInfo.Instance;
+        GStack_138 = pGVar1.CurrentStage;
+        if ((GStack_138.mStage_s_rank_reward) < (1))
+        {
+            pGVar1 = GameInfo.Instance;
+            var GStack_138_ch = pGVar1.CurrentChapter;
+            if ((GStack_138_ch.mType) != ChapterType.Week)
+            {
+                pGVar1 = GameInfo.Instance;
+                GStack_138_ch = pGVar1.CurrentChapter;
+                if ((GStack_138_ch.mType) != ChapterType.GuildWarStone)
+                {
+                    return;
+                }
+            }
+        }
+        this.SetGoal();
+        this.SetRanks();
+        return;
+    }
+
+    private void SetRanks()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetGoal()
+    {
+        throw new NotImplementedException();
+    }
 }

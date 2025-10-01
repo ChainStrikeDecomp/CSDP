@@ -599,7 +599,7 @@ public class BattleRule : MonoSingletonT<BattleRule>
         GameInfo this_00;
         RealTimePvPManager pRVar5;
         RealTimePvPManager this_01;
-        TcpRealTimePVPData_ProtoNotifyBattleGiveUp this_02;
+        TCPRealTimePVPData this_02;
         RealTimePvPManager.ETCP_SERVER_TYPE EODEHPPLFGM;
         EBATTLE_RESULT_TYPE iVar6;
         RealTimeBattleRankObj GStack_78;
@@ -620,7 +620,7 @@ public class BattleRule : MonoSingletonT<BattleRule>
                         this_01 = RealTimePvPManager.Instance;
                         pRVar5 = RealTimePvPManager.Instance;
                         GStack_78 = pRVar5.MyOrWatchUserInfo;
-                        this_02 = new(GStack_78.mUserId);
+                        this_02 = new TcpRealTimePVPData_ProtoNotifyBattleGiveUp(GStack_78.mUserId);
                         EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.MATCHING;
                     }
                     else
@@ -628,7 +628,7 @@ public class BattleRule : MonoSingletonT<BattleRule>
                         this_01 = RealTimePvPManager.Instance;
                         pRVar5 = RealTimePvPManager.Instance;
                         GStack_78 = pRVar5.MyOrWatchUserInfo;
-                        this_02 = new(GStack_78.mUserId);
+                        this_02 = new TcpRealTimePVPData_NotifyBattleGiveUp(GStack_78.mUserId);
                         EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.BATTLE;
                     }
                     this_01.Send(EODEHPPLFGM, this_02);
@@ -704,5 +704,81 @@ public class BattleRule : MonoSingletonT<BattleRule>
         pRVar7 = RealTimePvPManager.Instance;
         pRVar7.ShowArenaBlock();
         return;
+    }
+
+    public bool CheckUsedActiveSkill(BattlePawn IGBLBAECHJP, BattlePawnSkillStr JLAEHBJFNMH)
+    {
+        bool bVar1;
+        int iVar2;
+        List<int> this_00;
+        bool uVar5;
+        int index;
+        Dictionary<int, List<int>> pDVar7;
+        BattlePawnSkillStr aEStack_1b0;
+        BattlePawnSkillStr GStack_108;
+
+        pDVar7 = this.AJPOHJNGPPB;
+        iVar2 = IGBLBAECHJP.GetUID();
+        bVar1 = pDVar7.ContainsKey(iVar2);
+        if (bVar1)
+        {
+            pDVar7 = this.AJPOHJNGPPB;
+            iVar2 = IGBLBAECHJP.GetUID();
+            this_00 = pDVar7[iVar2];
+            index = 0;
+            do
+            {
+                iVar2 = this_00.Count;
+                if ((iVar2) <= (index))
+                {
+                    bVar1 = false;
+                    return bVar1;
+                }
+                iVar2 = this_00[index];
+                GStack_108 = IGBLBAECHJP.GetNormalSkill(iVar2, GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+                aEStack_1b0 = GStack_108;
+                uVar5 = JLAEHBJFNMH.Equals(aEStack_1b0);
+                index = (index) + (1);
+            } while (!uVar5);
+            bVar1 = true;
+        }
+        else
+        {
+            bVar1 = false;
+        }
+        return bVar1;
+    }
+
+    public void Inner_NotifyTurnEnd(int AGPPIFAPBJM)
+    {
+        BattlePartyManager this_00;
+        ReplayManager this_01;
+        TCPRealTimePVPData_NotifyTurnEnd this_02;
+
+        this_00 = BattlePartyManager.Instance;
+        this_00.HideAllAttackGuide(0);
+        if ((this.AGIGKBCNFEH) == EBATTLE_RULE_STATE.Decide)
+        {
+            this_01 = ReplayManager.Instance;
+            this_02 = new(AGPPIFAPBJM);
+            this_01.AddReplayBuffer(this_02);
+            if ((this.LKMMLKABHEH) <= (0.0))
+            {
+                this.SetState(BattleRule.EBATTLE_RULE_STATE.ActivePassive_TurnEnd1);
+                return;
+            }
+            this.MHGKEHIOKCN = EBATTLE_RULE_STATE.ActivePassive_TurnEnd1;
+        }
+        return;
+    }
+
+    internal bool IsTutorialPrequelBattleMode()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsUserPartyCanCoopAttackForTutorial(int GAOMHIDIAED, int KKAIGNGFNCN)
+    {
+        throw new NotImplementedException();
     }
 }

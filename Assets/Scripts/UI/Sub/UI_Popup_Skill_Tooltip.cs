@@ -1,6 +1,7 @@
 using static EventDelegate;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class UI_Popup_Skill_Tooltip : BaseSubUI
 {
@@ -56,7 +57,13 @@ public class UI_Popup_Skill_Tooltip : BaseSubUI
         this.IEAGDBNLNAA = pUVar2;
         pTVar4 = this.GetComponent<TweenAlpha>();
         this.CJFHKOCHLFA = pTVar4;
-        EventDelegate.Set(pTVar4.onFinished, UI_Popup_Skill_Tooltip__Init_b__7_0);
+        EventDelegate.Set(pTVar4.onFinished, () =>
+        {
+            GameObject BGPFPBHEKJL;
+            BGPFPBHEKJL = this.gameObject;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            return;
+        });
         return;
     }
 
@@ -113,4 +120,8 @@ public class UI_Popup_Skill_Tooltip : BaseSubUI
         return;
     }
 
+    private string GetAp(GameDefine.SkillTableStr MJKPKLFIFEJ)
+    {
+        throw new NotImplementedException();
+    }
 }

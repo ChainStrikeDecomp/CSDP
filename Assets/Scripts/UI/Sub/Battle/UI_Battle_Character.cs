@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using Tutorial;
 using UnityEngine;
 using static GameDefine;
 
@@ -772,6 +773,189 @@ public class UI_Battle_Character : MonoBehaviour
                 yield break;
             }
         }
-
     }
+
+    public void ReleaseOnMove()
+    {
+        int iVar1;
+        bool uVar4;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        AppliedSpellStr aEStack_558;
+        AppliedSpellStr GStack_3a0;
+        AppliedSpellStr aEStack_1e8;
+
+        GStack_3a0 = this.MIOAPOCFEDA.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.CHARM);
+        aEStack_1e8 = GStack_3a0;
+        aEStack_558 = new();
+        uVar4 = aEStack_1e8.Equals(aEStack_558);
+        if (!uVar4 || ((this.ANDDBJPNGLJ) == (false)))
+        {
+            this.OffAllButton();
+        }
+        else
+        {
+            this_00 = BattlePartyManager.Instance;
+            this_01 = this_00.GetUserParty();
+            iVar1 = this_01.GetActionPoint();
+            if ((iVar1) < (1))
+            {
+                this.JPEGCFOABBP.SetCheck(false);
+            }
+        }
+        return;
+    }
+
+    public void ReleaseOnSkill(UI_Battle_CharacterSkill APALLNNHGLM)
+    {
+        int iVar1;
+        ESKILL_TYPE sVar2;
+        bool bVar4;
+        int iVar5;
+        bool uVar8;
+        BattlePartyManager pBVar10;
+        BattleParty pBVar11;
+        UI_Battle pUVar12;
+        IEnumerator routine;
+        AppliedSpellStr aEStack_578;
+        AppliedSpellStr GStack_3c0;
+        AppliedSpellStr aEStack_208;
+
+        GStack_3c0 = this.MIOAPOCFEDA.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.CHARM);
+        aEStack_208 = GStack_3c0;
+        aEStack_578 = new();
+        uVar8 = aEStack_208.Equals(aEStack_578);
+        if (!uVar8 || ((this.ANDDBJPNGLJ) == (false)))
+        {
+            this.OffAllButton();
+            return;
+        }
+        bVar4 = APALLNNHGLM != null;
+        if (bVar4)
+        {
+            iVar1 = APALLNNHGLM._LCJPBEHGKIL_k__BackingField.mUseAP;
+            pBVar10 = BattlePartyManager.Instance;
+            pBVar11 = pBVar10.GetUserParty();
+            iVar5 = pBVar11.GetActionPoint();
+            if ((((iVar1) <= (iVar5)) && ((APALLNNHGLM._LCJPBEHGKIL_k__BackingField.mIsPassive) == (false))) && ((APALLNNHGLM._LCJPBEHGKIL_k__BackingField.mCoolTime_Current) < (1)))
+            {
+                bVar4 = this.MIOAPOCFEDA.IsCanAction();
+                if (bVar4)
+                {
+                    bVar4 = this.MIOAPOCFEDA.IsCanUseSkill(false, false);
+                    if (bVar4)
+                    {
+                        sVar2 = APALLNNHGLM._LCJPBEHGKIL_k__BackingField.mTypeEnum;
+                        if ((sVar2) == ESKILL_TYPE.REVIVAL_ALL)
+                        {
+                            pBVar10 = BattlePartyManager.Instance;
+                            pBVar11 = pBVar10.GetUserParty();
+                            iVar5 = pBVar11.GetDeadMemberCount(false);
+                            if ((iVar5) != (0))
+                            {
+                                pUVar12 = UI_Battle.Instance;
+                                pUVar12.ShowNotification_RevivalAll();
+                                pUVar12 = UI_Battle.Instance;
+                                pUVar12.ShowRevivalAll(this.MIOAPOCFEDA);
+                                pUVar12 = UI_Battle.Instance;
+                                if ((pUVar12) != (null))
+                                {
+                                    pUVar12.ShowCharInfo(0);
+                                    return;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if ((sVar2) != ESKILL_TYPE.REVIVAL)
+                            {
+                                return;
+                            }
+                            pBVar10 = BattlePartyManager.Instance;
+                            pBVar11 = pBVar10.GetUserParty();
+                            iVar5 = pBVar11.GetDeadMemberCount(false);
+                            if ((iVar5) != (0))
+                            {
+                                pUVar12 = UI_Battle.Instance;
+                                pUVar12.ShowNotification_Revival();
+                                pUVar12 = UI_Battle.Instance;
+                                pUVar12.ShowRevival(this.MIOAPOCFEDA);
+                                pUVar12 = UI_Battle.Instance;
+                                if ((pUVar12) != (null))
+                                {
+                                    pUVar12.ShowCharInfo(0);
+                                    return;
+                                }
+                            }
+                        }
+                        pUVar12 = UI_Battle.Instance;
+                        pUVar12.ShowNotification_NonRevival();
+                    }
+                }
+            }
+        }
+        routine = this.StartSelectMove();
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    public void SetSkill(UI_Battle_CharacterSkill APALLNNHGLM)
+    {
+        bool bVar1;
+        int iVar2;
+        bool uVar5;
+        BattleRule pBVar7;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        int IDMNGAEOCBB;
+        AppliedSpellStr aEStack_6c8;
+        AppliedSpellStr GStack_510;
+        BattlePawnSkillStr aEStack_358;
+        BattlePawnSkillStr auStack_2b0;
+        AppliedSpellStr aEStack_208;
+
+        GStack_510 = this.MIOAPOCFEDA.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.CHARM);
+        aEStack_208 = GStack_510;
+        aEStack_6c8 = new();
+        uVar5 = aEStack_208.Equals(aEStack_6c8);
+        if (uVar5)
+        {
+            IDMNGAEOCBB = 0;
+            while (true)
+            {
+                iVar2 = this.MIOAPOCFEDA.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                if ((iVar2) <= (IDMNGAEOCBB))
+                {
+                    return;
+                }
+                var GStack_510_sk = this.MIOAPOCFEDA.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                auStack_2b0 = GStack_510_sk;
+                aEStack_358 = APALLNNHGLM._LCJPBEHGKIL_k__BackingField;
+                var aEStack_6c8_sk = auStack_2b0;
+                uVar5 = aEStack_358.Equals(aEStack_6c8_sk);
+                if (uVar5)
+                {
+                    break;
+                }
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            }
+            pBVar7 = BattleRule.Instance;
+            bVar1 = pBVar7.IsTutorialPrequelBattleMode();
+            if (bVar1)
+            {
+                pBVar7 = BattleRule.Instance;
+                iVar2 = this.MIOAPOCFEDA.GetUID();
+                bVar1 = pBVar7.IsUserPartyCanCoopAttackForTutorial(iVar2, IDMNGAEOCBB);
+                if (bVar1)
+                {
+                    Flag.IsUserPartyCanCoopAttack = true;
+                }
+            }
+            this_00 = BattlePartyManager.Instance;
+            this_01 = this_00.GetUserParty();
+            this_01.SelectSkillToController(IDMNGAEOCBB);
+        }
+        return;
+    }
+
 }

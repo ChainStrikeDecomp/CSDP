@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -34,6 +35,16 @@ public class UI_WorldBoss_BossObject : MonoBehaviour
             this.MDBHEJDOKFK = pUVar3_an;
             return;
         }
+    }
+
+    private void SetActiveCamera(int IDMNGAEOCBB)
+    {
+        throw new NotImplementedException();
+    }
+
+    private int GetRandom(int IDMNGAEOCBB)
+    {
+        throw new NotImplementedException();
     }
 
     public List<Camera> GetCameras()

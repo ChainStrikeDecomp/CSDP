@@ -1484,6 +1484,21 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
+    private bool IsContainEffect_MidBoss()
+    {
+        throw new NotImplementedException();
+    }
+
+    private bool IsContainEffect_BossBig()
+    {
+        throw new NotImplementedException();
+    }
+
+    private bool IsContainEffect_BossAppear()
+    {
+        throw new NotImplementedException();
+    }
+
     public UI_Battle_BossHp InitBossHpBar()
     {
         Transform pTVar1;
@@ -1631,4 +1646,33 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
+    internal void SetDefaultSkill()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ShowNotification_NonRevival()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ShowNotification_Revival()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ShowRevival(BattlePawn AJJEPFPPHON)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ShowNotification_RevivalAll()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ShowRevivalAll(BattlePawn AJJEPFPPHON)
+    {
+        throw new NotImplementedException();
+    }
 }

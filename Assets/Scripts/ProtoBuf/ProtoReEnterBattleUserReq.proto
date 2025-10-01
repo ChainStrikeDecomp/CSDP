@@ -1,0 +1,6 @@
+message ProtoReEnterBattleUserReq {
+	required string GlobalId = 1;
+	required string ServerName = 2;
+	required int32 RoomIdx = 3;
+	required string RoomKey = 4;
+}

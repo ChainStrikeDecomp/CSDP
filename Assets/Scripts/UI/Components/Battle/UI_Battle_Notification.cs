@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class UI_Battle_Notification : MonoBehaviour
@@ -37,4 +38,55 @@ public class UI_Battle_Notification : MonoBehaviour
         return;
     }
 
+    public void SetData_CanNotRevival()
+    {
+        GameObject BGPFPBHEKJL;
+        TableManager this_00;
+        string LNENGBAHBKI;
+        IEnumerator routine;
+        UILabel this_01;
+
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this_01 = this.DDNLDGNMECP;
+        this_00 = TableManager.Instance;
+        LNENGBAHBKI = this_00.GetDescription("battle0067");
+        this_01.text = LNENGBAHBKI;
+        this.StopAllCoroutines();
+        routine = this.OffNotification();
+        this.StartCoroutine(routine);
+        this.CJFHKOCHLFA.PlayForward();
+        return;
+    }
+
+    public IEnumerator OffNotification()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        WaitForSeconds pWVar1;
+        UI_Battle_Notification pUVar2;
+
+        while (true)
+        {
+            pUVar2 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar2.CJFHKOCHLFA.PlayReverse();
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((pUVar2) != (null))
+                {
+                    pWVar1 = pUVar2.GDOFDFHKIGE;
+                    DKPPOLODFOJ = 1;
+                    HNDLHAEMIJF = pWVar1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+    }
 }
