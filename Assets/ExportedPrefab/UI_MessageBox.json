@@ -2,11 +2,15 @@
     "assetName": "UI_MessageBox",
     "collection": "dee61652b40d3d144bb3c5860e37a51a",
     "pathId": "35",
+    "enabled": true,
+    "layer": 14,
     "children": [
         {
             "assetName": "Camera",
             "collection": "dee61652b40d3d144bb3c5860e37a51a",
             "pathId": "43",
+            "enabled": true,
+            "layer": 14,
             "children": [],
             "components": [
                 {
@@ -117,21 +121,29 @@
             "assetName": "MessageBox",
             "collection": "dee61652b40d3d144bb3c5860e37a51a",
             "pathId": "3",
+            "enabled": true,
+            "layer": 14,
             "children": [
                 {
                     "assetName": "Background",
                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                     "pathId": "7",
+                    "enabled": true,
+                    "layer": 14,
                     "children": [
                         {
                             "assetName": "Button_Select2",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "28",
+                            "enabled": false,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Background",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "18",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -190,7 +202,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_common_btn_remain_A, prefab)",
                                                 "mSpriteName": "string(ui_btn_2)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         }
                                     ]
@@ -199,6 +212,8 @@
                                     "assetName": "Label_No",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "26",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -247,29 +262,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Bold, prefab)",
                                                 "mText": "string(\uD655\uC778)",
                                                 "mFontSize": "int(28)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
-                                                "mMaxLineCount": "int(1)",
-                                                "mEffectStyle": "int(0)",
-                                                "mSymbols": "int(4)",
-                                                "mEffectDistance": "vec2(0.34117648, 0.23137255)",
-                                                "mOverflow": "int(1026601137)",
+                                                "mEncoding": "bool(true)",
+                                                "mMaxLineCount": "int(0)",
+                                                "mEffectStyle": "int(4)",
+                                                "mEffectColor": "color(0.34117648, 0.23137255, 0.043137256, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(0.5, 0.5)",
+                                                "mOverflow": "int(2)",
                                                 "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 0.5, 0.5, 3E-45)",
-                                                "mGradientBottom": "color(1E-45, 0.99215686, 0.972549, 0.72156864)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1061997773)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.4627451)",
-                                                "mFloatSpacingY": "float(1)",
-                                                "mOverflowEllipsis": "bool(true)",
+                                                "mGradientTop": "color(0.99215686, 0.972549, 0.72156864, 1)",
+                                                "mGradientBottom": "color(0.8, 0.63529414, 0.4627451, 1)",
+                                                "mSpacingX": "int(-2)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(0, 2)",
+                                                "mOverflowEllipsis": "bool(false)",
                                                 "mOverflowWidth": "int(0)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -349,11 +369,15 @@
                             "assetName": "Title",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "22",
+                            "enabled": true,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Label_Title",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "34",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -402,29 +426,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Bold, prefab)",
                                                 "mText": "string(\uC81C\uBAA9)",
                                                 "mFontSize": "int(32)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
+                                                "mEncoding": "bool(true)",
                                                 "mMaxLineCount": "int(1)",
-                                                "mEffectStyle": "int(1)",
-                                                "mSymbols": "int(4)",
-                                                "mEffectDistance": "vec2(0, 0)",
+                                                "mEffectStyle": "int(4)",
+                                                "mEffectColor": "color(0, 0, 0, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(0.5, 0.5)",
                                                 "mOverflow": "int(0)",
                                                 "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 0.5, 0.5, 0)",
-                                                "mGradientBottom": "color(1E-45, 1, 0.9137255, 0.654902)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1059300260)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.23921569)",
-                                                "mFloatSpacingY": "float(1)",
+                                                "mGradientTop": "color(1, 0.9137255, 0.654902, 1)",
+                                                "mGradientBottom": "color(0.6392157, 0.46666667, 0.23921569, 1)",
+                                                "mSpacingX": "int(0)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(0, 2)",
                                                 "mOverflowEllipsis": "bool(false)",
                                                 "mOverflowWidth": "int(0)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -487,7 +516,8 @@
                                         "topType": "int(1)",
                                         "mAtlas": "asset(atlas_common_popup_remain_A, prefab)",
                                         "mSpriteName": "string(ui_popup_titlebar_1)",
-                                        "mFillCenter": "bool(false)"
+                                        "mFixedAspect": "bool(false)",
+                                        "mFillCenter": "bool(true)"
                                     }
                                 }
                             ]
@@ -496,11 +526,15 @@
                             "assetName": "Button_No",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "42",
+                            "enabled": true,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Background",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "25",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -559,7 +593,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_common_btn_remain_A, prefab)",
                                                 "mSpriteName": "string(ui_btn_1)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         }
                                     ]
@@ -568,6 +603,8 @@
                                     "assetName": "Label_Yes",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "36",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -616,29 +653,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Bold, prefab)",
                                                 "mText": "string(\uCDE8\uC18C)",
                                                 "mFontSize": "int(28)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
-                                                "mMaxLineCount": "int(1)",
-                                                "mEffectStyle": "int(0)",
-                                                "mSymbols": "int(4)",
-                                                "mEffectDistance": "vec2(0.34117648, 0.23137255)",
-                                                "mOverflow": "int(1026601137)",
+                                                "mEncoding": "bool(true)",
+                                                "mMaxLineCount": "int(0)",
+                                                "mEffectStyle": "int(4)",
+                                                "mEffectColor": "color(0.34117648, 0.23137255, 0.043137256, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(0.5, 0.5)",
+                                                "mOverflow": "int(2)",
                                                 "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 0.5, 0.5, 3E-45)",
-                                                "mGradientBottom": "color(1E-45, 0.99215686, 0.972549, 0.72156864)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1061997773)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.4627451)",
-                                                "mFloatSpacingY": "float(1)",
-                                                "mOverflowEllipsis": "bool(true)",
+                                                "mGradientTop": "color(0.99215686, 0.972549, 0.72156864, 1)",
+                                                "mGradientBottom": "color(0.8, 0.63529414, 0.4627451, 1)",
+                                                "mSpacingX": "int(-2)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(0, 2)",
+                                                "mOverflowEllipsis": "bool(false)",
                                                 "mOverflowWidth": "int(0)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -718,11 +760,15 @@
                             "assetName": "Button_Yes",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "14",
+                            "enabled": true,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Background",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "1",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -781,7 +827,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_common_btn_remain_A, prefab)",
                                                 "mSpriteName": "string(ui_btn_2)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         }
                                     ]
@@ -790,6 +837,8 @@
                                     "assetName": "Label_No",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "5",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -838,29 +887,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Bold, prefab)",
                                                 "mText": "string(\uD655\uC778)",
                                                 "mFontSize": "int(28)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
-                                                "mMaxLineCount": "int(1)",
-                                                "mEffectStyle": "int(0)",
-                                                "mSymbols": "int(4)",
-                                                "mEffectDistance": "vec2(0.34117648, 0.23137255)",
-                                                "mOverflow": "int(1026601137)",
+                                                "mEncoding": "bool(true)",
+                                                "mMaxLineCount": "int(0)",
+                                                "mEffectStyle": "int(4)",
+                                                "mEffectColor": "color(0.34117648, 0.23137255, 0.043137256, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(0.5, 0.5)",
+                                                "mOverflow": "int(2)",
                                                 "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 0.5, 0.5, 3E-45)",
-                                                "mGradientBottom": "color(1E-45, 0.99215686, 0.972549, 0.72156864)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1061997773)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.4627451)",
-                                                "mFloatSpacingY": "float(1)",
-                                                "mOverflowEllipsis": "bool(true)",
+                                                "mGradientTop": "color(0.99215686, 0.972549, 0.72156864, 1)",
+                                                "mGradientBottom": "color(0.8, 0.63529414, 0.4627451, 1)",
+                                                "mSpacingX": "int(-2)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(0, 2)",
+                                                "mOverflowEllipsis": "bool(false)",
                                                 "mOverflowWidth": "int(0)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -940,11 +994,15 @@
                             "assetName": "Button_Ok",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "30",
+                            "enabled": true,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Background",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "20",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -1003,7 +1061,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_common_btn_remain_A, prefab)",
                                                 "mSpriteName": "string(ui_btn_2)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         }
                                     ]
@@ -1012,6 +1071,8 @@
                                     "assetName": "Label_No",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "13",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -1060,29 +1121,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Bold, prefab)",
                                                 "mText": "string(\uD655\uC778)",
                                                 "mFontSize": "int(28)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
-                                                "mMaxLineCount": "int(1)",
-                                                "mEffectStyle": "int(0)",
-                                                "mSymbols": "int(4)",
-                                                "mEffectDistance": "vec2(0.34117648, 0.23137255)",
-                                                "mOverflow": "int(1026601137)",
+                                                "mEncoding": "bool(true)",
+                                                "mMaxLineCount": "int(0)",
+                                                "mEffectStyle": "int(4)",
+                                                "mEffectColor": "color(0.34117648, 0.23137255, 0.043137256, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(0.5, 0.5)",
+                                                "mOverflow": "int(2)",
                                                 "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 0.5, 0.5, 3E-45)",
-                                                "mGradientBottom": "color(1E-45, 0.99215686, 0.972549, 0.72156864)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1061997773)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.4627451)",
-                                                "mFloatSpacingY": "float(1)",
-                                                "mOverflowEllipsis": "bool(true)",
+                                                "mGradientTop": "color(0.99215686, 0.972549, 0.72156864, 1)",
+                                                "mGradientBottom": "color(0.8, 0.63529414, 0.4627451, 1)",
+                                                "mSpacingX": "int(-2)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(0, 2)",
+                                                "mOverflowEllipsis": "bool(false)",
                                                 "mOverflowWidth": "int(0)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -1162,11 +1228,15 @@
                             "assetName": "Button_Close",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "41",
+                            "enabled": false,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Background",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "12",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -1225,7 +1295,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_common_popup_remain_A, prefab)",
                                                 "mSpriteName": "string(ui_common_btn_x)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         }
                                     ]
@@ -1293,6 +1364,8 @@
                             "assetName": "Label_Contents",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "21",
+                            "enabled": true,
+                            "layer": 14,
                             "children": [],
                             "components": [
                                 {
@@ -1341,29 +1414,34 @@
                                         "mFont": "asset(NotoSansCJKkr-Medium, prefab)",
                                         "mText": "string(\uC815\uB9D0 \uD3EC\uAE30\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?)",
                                         "mFontSize": "int(25)",
-                                        "mAlignment": "int(0)",
+                                        "mFontStyle": "int(0)",
+                                        "mAlignment": "int(2)",
                                         "mEncoding": "bool(true)",
-                                        "mMaxLineCount": "int(1)",
+                                        "mMaxLineCount": "int(0)",
                                         "mEffectStyle": "int(0)",
-                                        "mSymbols": "int(0)",
-                                        "mEffectDistance": "vec2(0.1764706, 0.09411765)",
-                                        "mOverflow": "int(1026601137)",
+                                        "mEffectColor": "color(0.1764706, 0.09411765, 0.043137256, 0.5019608)",
+                                        "mSymbols": "int(1)",
+                                        "mEffectDistance": "vec2(1, 1)",
+                                        "mOverflow": "int(3)",
                                         "mApplyGradient": "bool(true)",
-                                        "mGradientTop": "color(1E-45, 1, 1, 4E-45)",
-                                        "mGradientBottom": "color(1E-45, 1, 1, 1)",
-                                        "mSpacingX": "int(1065353216)",
-                                        "mSpacingY": "int(1065353216)",
-                                        "mUseFloatSpacing": "bool(true)",
-                                        "mFloatSpacingX": "float(0.916)",
-                                        "mFloatSpacingY": "float(1)",
+                                        "mGradientTop": "color(1, 1, 1, 1)",
+                                        "mGradientBottom": "color(1, 0.99011767, 0.916, 1)",
+                                        "mSpacingX": "int(0)",
+                                        "mSpacingY": "int(3)",
+                                        "mUseFloatSpacing": "bool(false)",
+                                        "mFloatSpacingX": "float(0)",
+                                        "mFloatSpacingY": "float(0)",
+                                        "mEffectColor2": "color(0, 0, 0, 1)",
+                                        "mEffectDistance2": "vec2(1, 1)",
                                         "mOverflowEllipsis": "bool(false)",
-                                        "mOverflowWidth": "int(3)",
+                                        "mOverflowWidth": "int(0)",
+                                        "mOverflowHeight": "int(0)",
                                         "mModifier": "int(0)",
                                         "mShrinkToFit": "bool(false)",
                                         "mMaxLineWidth": "int(0)",
                                         "mMaxLineHeight": "int(0)",
                                         "mLineWidth": "float(0)",
-                                        "mMultiline": "bool(false)"
+                                        "mMultiline": "bool(true)"
                                     }
                                 }
                             ]
@@ -1372,11 +1450,15 @@
                             "assetName": "SubContents",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "24",
+                            "enabled": true,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Label_SubContents",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "2",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -1425,29 +1507,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Medium, prefab)",
                                                 "mText": "string((\uAC8C\uC784\uC911 \uC5BB\uC740 \uBAA8\uB4E0 \uC544\uC774\uD15C\uC740 \uCD08\uAE30\uD654 \uB429\uB2C8\uB2E4.))",
                                                 "mFontSize": "int(24)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
-                                                "mMaxLineCount": "int(1)",
+                                                "mEncoding": "bool(true)",
+                                                "mMaxLineCount": "int(0)",
                                                 "mEffectStyle": "int(0)",
-                                                "mSymbols": "int(0)",
-                                                "mEffectDistance": "vec2(0.1764706, 0.09411765)",
-                                                "mOverflow": "int(1026601137)",
-                                                "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 1, 1, 3E-45)",
-                                                "mGradientBottom": "color(0, 0.9647059, 0.8392157, 0.5764706)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1064366321)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.2901961)",
-                                                "mFloatSpacingY": "float(1)",
+                                                "mEffectColor": "color(0.1764706, 0.09411765, 0.043137256, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(1, 1)",
+                                                "mOverflow": "int(2)",
+                                                "mApplyGradient": "bool(false)",
+                                                "mGradientTop": "color(0.9647059, 0.8392157, 0.5764706, 1)",
+                                                "mGradientBottom": "color(0.9411765, 0.68235296, 0.2901961, 1)",
+                                                "mSpacingX": "int(0)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(1, 1)",
                                                 "mOverflowEllipsis": "bool(false)",
                                                 "mOverflowWidth": "int(0)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -1456,6 +1543,8 @@
                                     "assetName": "Icon",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "29",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -1514,7 +1603,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_topinfo_A, prefab)",
                                                 "mSpriteName": "string(ui_common_good_21)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         },
                                         {
@@ -1585,11 +1675,15 @@
                             "assetName": "SubContents_Shoes",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "38",
+                            "enabled": false,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Label_SubContents",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "19",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -1638,29 +1732,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Medium, prefab)",
                                                 "mText": "string(\uC2E0\uBC1C \uD3EC\uD568)",
                                                 "mFontSize": "int(24)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
-                                                "mMaxLineCount": "int(1)",
+                                                "mEncoding": "bool(true)",
+                                                "mMaxLineCount": "int(0)",
                                                 "mEffectStyle": "int(0)",
-                                                "mSymbols": "int(0)",
-                                                "mEffectDistance": "vec2(0.1764706, 0.09411765)",
-                                                "mOverflow": "int(1026601137)",
-                                                "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 1, 1, 3E-45)",
-                                                "mGradientBottom": "color(0, 0.9647059, 0.8392157, 0.5764706)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1064366321)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.2901961)",
-                                                "mFloatSpacingY": "float(1)",
+                                                "mEffectColor": "color(0.1764706, 0.09411765, 0.043137256, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(1, 1)",
+                                                "mOverflow": "int(2)",
+                                                "mApplyGradient": "bool(false)",
+                                                "mGradientTop": "color(0.9647059, 0.8392157, 0.5764706, 1)",
+                                                "mGradientBottom": "color(0.9411765, 0.68235296, 0.2901961, 1)",
+                                                "mSpacingX": "int(0)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(1, 1)",
                                                 "mOverflowEllipsis": "bool(false)",
                                                 "mOverflowWidth": "int(0)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -1669,6 +1768,8 @@
                                     "assetName": "Icon",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "40",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -1727,7 +1828,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_topinfo_A, prefab)",
                                                 "mSpriteName": "string(ui_common_good_15)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         },
                                         {
@@ -1751,11 +1853,15 @@
                                     "assetName": "Toggle",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "10",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [
                                         {
                                             "assetName": "Background",
                                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                             "pathId": "32",
+                                            "enabled": true,
+                                            "layer": 14,
                                             "children": [],
                                             "components": [
                                                 {
@@ -1814,7 +1920,8 @@
                                                         "topType": "int(1)",
                                                         "mAtlas": "asset(atlas_collection_effect_A, prefab)",
                                                         "mSpriteName": "string(ui_btn_check)",
-                                                        "mFillCenter": "bool(false)"
+                                                        "mFixedAspect": "bool(false)",
+                                                        "mFillCenter": "bool(true)"
                                                     }
                                                 }
                                             ]
@@ -1823,6 +1930,8 @@
                                             "assetName": "Checkmark",
                                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                             "pathId": "31",
+                                            "enabled": true,
+                                            "layer": 14,
                                             "children": [],
                                             "components": [
                                                 {
@@ -1881,7 +1990,8 @@
                                                         "topType": "int(1)",
                                                         "mAtlas": "asset(atlas_collection_effect_A, prefab)",
                                                         "mSpriteName": "string(ui_btn_check_on)",
-                                                        "mFillCenter": "bool(false)"
+                                                        "mFixedAspect": "bool(false)",
+                                                        "mFillCenter": "bool(true)"
                                                     }
                                                 }
                                             ]
@@ -2050,6 +2160,8 @@
                             "assetName": "Line",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "37",
+                            "enabled": true,
+                            "layer": 14,
                             "children": [],
                             "components": [
                                 {
@@ -2108,7 +2220,8 @@
                                         "topType": "int(1)",
                                         "mAtlas": "asset(atlas_common_popup_remain_A, prefab)",
                                         "mSpriteName": "string(line_2x2)",
-                                        "mFillCenter": "bool(false)"
+                                        "mFixedAspect": "bool(false)",
+                                        "mFillCenter": "bool(true)"
                                     }
                                 }
                             ]
@@ -2117,11 +2230,15 @@
                             "assetName": "Button_Select1",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "9",
+                            "enabled": false,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Background",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "39",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -2180,7 +2297,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_common_btn_remain_A, prefab)",
                                                 "mSpriteName": "string(ui_btn_2)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         }
                                     ]
@@ -2189,6 +2307,8 @@
                                     "assetName": "Label_Yes",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "6",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -2237,29 +2357,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Bold, prefab)",
                                                 "mText": "string(\uCDE8\uC18C)",
                                                 "mFontSize": "int(28)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
-                                                "mMaxLineCount": "int(1)",
-                                                "mEffectStyle": "int(0)",
-                                                "mSymbols": "int(4)",
-                                                "mEffectDistance": "vec2(0.34117648, 0.23137255)",
-                                                "mOverflow": "int(1026601137)",
+                                                "mEncoding": "bool(true)",
+                                                "mMaxLineCount": "int(0)",
+                                                "mEffectStyle": "int(4)",
+                                                "mEffectColor": "color(0.34117648, 0.23137255, 0.043137256, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(0.5, 0.5)",
+                                                "mOverflow": "int(2)",
                                                 "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 0.5, 0.5, 3E-45)",
-                                                "mGradientBottom": "color(1E-45, 0.99215686, 0.972549, 0.72156864)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1061997773)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.4627451)",
-                                                "mFloatSpacingY": "float(1)",
-                                                "mOverflowEllipsis": "bool(true)",
+                                                "mGradientTop": "color(0.99215686, 0.972549, 0.72156864, 1)",
+                                                "mGradientBottom": "color(0.8, 0.63529414, 0.4627451, 1)",
+                                                "mSpacingX": "int(-2)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(0, 2)",
+                                                "mOverflowEllipsis": "bool(false)",
                                                 "mOverflowWidth": "int(0)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -2339,11 +2464,15 @@
                             "assetName": "SubContents_CheckBox",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "15",
+                            "enabled": true,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Label_SubContents_CheckBox",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "17",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -2392,29 +2521,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Medium, prefab)",
                                                 "mText": "string(\uC2E0\uBC1C \uD3EC\uD568)",
                                                 "mFontSize": "int(24)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
-                                                "mMaxLineCount": "int(1)",
+                                                "mEncoding": "bool(true)",
+                                                "mMaxLineCount": "int(0)",
                                                 "mEffectStyle": "int(0)",
-                                                "mSymbols": "int(0)",
-                                                "mEffectDistance": "vec2(0.1764706, 0.09411765)",
-                                                "mOverflow": "int(1026601137)",
-                                                "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 1, 1, 3E-45)",
-                                                "mGradientBottom": "color(0, 0.9647059, 0.8392157, 0.5764706)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1064366321)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.2901961)",
-                                                "mFloatSpacingY": "float(1)",
+                                                "mEffectColor": "color(0.1764706, 0.09411765, 0.043137256, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(1, 1)",
+                                                "mOverflow": "int(2)",
+                                                "mApplyGradient": "bool(false)",
+                                                "mGradientTop": "color(0.9647059, 0.8392157, 0.5764706, 1)",
+                                                "mGradientBottom": "color(0.9411765, 0.68235296, 0.2901961, 1)",
+                                                "mSpacingX": "int(0)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(1, 1)",
                                                 "mOverflowEllipsis": "bool(false)",
-                                                "mOverflowWidth": "int(0)",
+                                                "mOverflowWidth": "int(476)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -2423,11 +2557,15 @@
                                     "assetName": "Toggle",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "16",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [
                                         {
                                             "assetName": "Background",
                                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                             "pathId": "4",
+                                            "enabled": true,
+                                            "layer": 14,
                                             "children": [],
                                             "components": [
                                                 {
@@ -2486,7 +2624,8 @@
                                                         "topType": "int(1)",
                                                         "mAtlas": "asset(atlas_collection_effect_A, prefab)",
                                                         "mSpriteName": "string(ui_btn_check)",
-                                                        "mFillCenter": "bool(false)"
+                                                        "mFixedAspect": "bool(false)",
+                                                        "mFillCenter": "bool(true)"
                                                     }
                                                 }
                                             ]
@@ -2495,6 +2634,8 @@
                                             "assetName": "Checkmark",
                                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                             "pathId": "27",
+                                            "enabled": true,
+                                            "layer": 14,
                                             "children": [],
                                             "components": [
                                                 {
@@ -2553,7 +2694,8 @@
                                                         "topType": "int(1)",
                                                         "mAtlas": "asset(atlas_collection_effect_A, prefab)",
                                                         "mSpriteName": "string(ui_btn_check_on)",
-                                                        "mFillCenter": "bool(false)"
+                                                        "mFixedAspect": "bool(false)",
+                                                        "mFillCenter": "bool(true)"
                                                     }
                                                 }
                                             ]
@@ -2675,6 +2817,8 @@
                                     "assetName": "Light",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "11",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -2733,7 +2877,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_common_light_A, prefab)",
                                                 "mSpriteName": "string(ui_popup_light_1)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         }
                                     ]
@@ -2789,11 +2934,15 @@
                             "assetName": "SubContents_Monstone",
                             "collection": "dee61652b40d3d144bb3c5860e37a51a",
                             "pathId": "8",
+                            "enabled": false,
+                            "layer": 14,
                             "children": [
                                 {
                                     "assetName": "Label_SubContents_CheckBox",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "23",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -2842,29 +2991,34 @@
                                                 "mFont": "asset(NotoSansCJKkr-Medium, prefab)",
                                                 "mText": "string(99999/999999)",
                                                 "mFontSize": "int(28)",
+                                                "mFontStyle": "int(0)",
                                                 "mAlignment": "int(0)",
-                                                "mEncoding": "bool(false)",
-                                                "mMaxLineCount": "int(1)",
+                                                "mEncoding": "bool(true)",
+                                                "mMaxLineCount": "int(0)",
                                                 "mEffectStyle": "int(0)",
-                                                "mSymbols": "int(0)",
-                                                "mEffectDistance": "vec2(0.1764706, 0.09411765)",
-                                                "mOverflow": "int(1026601137)",
-                                                "mApplyGradient": "bool(true)",
-                                                "mGradientTop": "color(1E-45, 1, 1, 3E-45)",
-                                                "mGradientBottom": "color(0, 0.9647059, 0.8392157, 0.5764706)",
-                                                "mSpacingX": "int(1065353216)",
-                                                "mSpacingY": "int(1064366321)",
-                                                "mUseFloatSpacing": "bool(true)",
-                                                "mFloatSpacingX": "float(0.2901961)",
-                                                "mFloatSpacingY": "float(1)",
+                                                "mEffectColor": "color(0.1764706, 0.09411765, 0.043137256, 1)",
+                                                "mSymbols": "int(1)",
+                                                "mEffectDistance": "vec2(1, 1)",
+                                                "mOverflow": "int(2)",
+                                                "mApplyGradient": "bool(false)",
+                                                "mGradientTop": "color(0.9647059, 0.8392157, 0.5764706, 1)",
+                                                "mGradientBottom": "color(0.9411765, 0.68235296, 0.2901961, 1)",
+                                                "mSpacingX": "int(0)",
+                                                "mSpacingY": "int(0)",
+                                                "mUseFloatSpacing": "bool(false)",
+                                                "mFloatSpacingX": "float(0)",
+                                                "mFloatSpacingY": "float(0)",
+                                                "mEffectColor2": "color(0, 0, 0, 1)",
+                                                "mEffectDistance2": "vec2(1, 1)",
                                                 "mOverflowEllipsis": "bool(false)",
-                                                "mOverflowWidth": "int(0)",
+                                                "mOverflowWidth": "int(476)",
+                                                "mOverflowHeight": "int(0)",
                                                 "mModifier": "int(0)",
                                                 "mShrinkToFit": "bool(false)",
                                                 "mMaxLineWidth": "int(0)",
                                                 "mMaxLineHeight": "int(0)",
                                                 "mLineWidth": "float(0)",
-                                                "mMultiline": "bool(false)"
+                                                "mMultiline": "bool(true)"
                                             }
                                         }
                                     ]
@@ -2873,6 +3027,8 @@
                                     "assetName": "Icon",
                                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                                     "pathId": "33",
+                                    "enabled": true,
+                                    "layer": 14,
                                     "children": [],
                                     "components": [
                                         {
@@ -2931,7 +3087,8 @@
                                                 "topType": "int(1)",
                                                 "mAtlas": "asset(atlas_topinfo_A, prefab)",
                                                 "mSpriteName": "string(ui_common_good_13)",
-                                                "mFillCenter": "bool(false)"
+                                                "mFixedAspect": "bool(false)",
+                                                "mFillCenter": "bool(true)"
                                             }
                                         }
                                     ]
@@ -3041,7 +3198,8 @@
                                 "topType": "int(1)",
                                 "mAtlas": "asset(atlas_common_popup_remain_A, prefab)",
                                 "mSpriteName": "string(ui_popup_base)",
-                                "mFillCenter": "bool(false)"
+                                "mFixedAspect": "bool(false)",
+                                "mFillCenter": "bool(true)"
                             }
                         },
                         {
@@ -3074,7 +3232,6 @@
                                 "steeperCurves": "bool(true)",
                                 "tweenGroup": "int(0)",
                                 "useFixedUpdate": "bool(false)",
-                                "onFinished": "",
                                 "eventReceiver": "ref(invalid)",
                                 "callWhenFinished": "string()",
                                 "from": "float(0)",
@@ -3127,11 +3284,10 @@
                                 "steeperCurves": "bool(false)",
                                 "tweenGroup": "int(0)",
                                 "useFixedUpdate": "bool(false)",
-                                "onFinished": "",
                                 "eventReceiver": "ref(invalid)",
                                 "callWhenFinished": "string()",
-                                "from": "vec3(1, 1, 1)",
-                                "to": "vec3(1, 1, 1)",
+                                "from": "vec2(0, 0)",
+                                "to": "vec2(1, 1)",
                                 "updateTable": "bool(true)"
                             }
                         },
@@ -3154,6 +3310,8 @@
                     "assetName": "Dimmed",
                     "collection": "dee61652b40d3d144bb3c5860e37a51a",
                     "pathId": "44",
+                    "enabled": true,
+                    "layer": 14,
                     "children": [],
                     "components": [
                         {
@@ -3212,7 +3370,8 @@
                                 "topType": "int(1)",
                                 "mAtlas": "asset(atlas_common_popup_remain_A, prefab)",
                                 "mSpriteName": "string(10x10)",
-                                "mFillCenter": "bool(false)"
+                                "mFixedAspect": "bool(false)",
+                                "mFillCenter": "bool(true)"
                             }
                         },
                         {

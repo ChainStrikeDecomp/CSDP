@@ -249,7 +249,7 @@ public class UI_Start_Server_Popup : BaseSubUI
             this_01.DeleteSubUI(UIManager.eSUB_UI.UI_Start_Server_Popup);
             return;
         });
-        pTVar2 = pUVar6.transform;
+        pTVar2 = pUVar6_butt.transform;
         pTVar2 = pTVar2.Find("Label");
         pUVar3 = pTVar2.GetComponent<UILabel>();
         pTVar4 = TableManager.Instance;

@@ -36,6 +36,7 @@ public static class UPVersionInfo
             pSVar2 = ObscuredPrefs.GetString("CLIENT_PATCH_VERSION");
             return pSVar2;
         }
+        set => ObscuredPrefs.SetString("CLIENT_PATCH_VERSION", value);
     }
 
     public static int GameIndexByAppID

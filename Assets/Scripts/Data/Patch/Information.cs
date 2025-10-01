@@ -21,6 +21,26 @@ namespace Patch
             get { return files.Count; }
         }
 
+        public long TotalBytes
+        {
+            get
+            {
+                var index = 0;
+                long lVar3 = 0;
+                while (true)
+                {
+                    var iVar1 = files.Count;
+                    if (iVar1 < index)
+                    {
+                        return lVar3;
+                    }
+
+                    lVar3 += files[index].mSize;
+                    index += 1;
+                }
+            }
+        }
+
         public void AddForm(Form NJMKJFAGHOM)
         {
             this.files.Add(NJMKJFAGHOM);

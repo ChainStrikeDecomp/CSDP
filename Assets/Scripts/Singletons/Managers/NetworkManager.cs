@@ -1207,6 +1207,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                             bVar2 = ppHVar9.IsRetryPacket;
                             if (bVar2)
                             {
+                                LogClass.DebugLogWarning($"Failed to run messaging for URL: {pWVar7.url} packet: {ppHVar9.API_Name} {pSVar4}", this);
                                 this_00.ShowRetry(ppHVar9, true);
                                 if (FDAHLKDMMGJ != null) FDAHLKDMMGJ.Dispose();
                                 yield break;

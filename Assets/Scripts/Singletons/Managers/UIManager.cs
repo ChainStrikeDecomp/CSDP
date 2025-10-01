@@ -430,6 +430,12 @@ public class UIManager : MonoSingletonT<UIManager>
         get => _GNEOPJPALDA_k__BackingField;
     }
 
+    public bool DontBack
+    {
+        get => _HICMGPIINFN_k__BackingField;
+        set => _HICMGPIINFN_k__BackingField = value;
+    }
+
     public UIManager.eMAIN_UI GetCurrentMainUiType()
     {
         eMAIN_UI IVar1;

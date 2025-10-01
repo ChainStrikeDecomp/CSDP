@@ -6,8 +6,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using Unity.VisualScripting;
 using UnityEngine;
+using static BundleDataManager;
 using static UPResourceManager;
 
 public class PCore : MonoSingletonT<PCore>
@@ -643,4 +645,372 @@ public class PCore : MonoSingletonT<PCore>
         this.AMKMNMKLAKF = new();
         this.IJODANMKBLJ = String.Empty;
     }
+
+    public IEnumerator ReadyAssetBundls_New()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        int iVar2;
+        string pSVar4;
+        BundleDataManager pBVar5;
+        DirectoryInfo this_00;
+        FileInfo[] pFVar6;
+        Dictionary<string, string> this_01;
+        string arg1;
+        BundleDataManager.AssetInfo pDVar8;
+        string pUVar9;
+        IEnumerator routine;
+        Coroutine pCVar10;
+        FileInfo ppFVar11;
+        PCore this_02;
+        List<BundleDataManager.AssetInfo> this_03;
+        int iVar12;
+        List<BundleDataManager.AssetInfo> this_04;
+        string pSVar13;
+        FileInfo pFVar14;
+        uint uVar15;
+
+        while (true)
+        {
+            bVar1 = false;
+            if (DKPPOLODFOJ == 1 || DKPPOLODFOJ == 2)
+            {
+                iVar2 = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                this_02 = this;
+                DKPPOLODFOJ = -(1);
+                this_02.NNLCFFFJBGG.Clear();
+                this_02.IKFCIABKJLJ.Clear();
+                pSVar4 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+                pSVar4 = string.Format("{0}/{1}", pSVar4, BundleDataManager.BUNDLE_DATA_FILE_NAME);
+                pBVar5 = BundleDataManager.MakeByJson(pSVar4, true);
+                if ((pBVar5) == (null))
+                {
+                    pSVar4 = UtilityClass.StrFormat("[ReadyAssetBundls_New] BundleDataManager ์??์?ฑ์?คํ?จ. {0}", pSVar4);
+                    UtilityClass.DeviceTestLogger(pSVar4, string.Empty);
+                    routine = this_02.ReadyAssetBundls();
+                    pCVar10 = this_02.StartCoroutine(routine);
+                    HNDLHAEMIJF = pCVar10;
+                    iVar2 = 1;
+                    bVar1 = true;
+                }
+                else
+                {
+                    pSVar4 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+                    this_00 = new(pSVar4);
+                    pFVar6 = this_00.GetFiles();
+                    this_01 = new();
+                    uVar15 = 0;
+                    while (true)
+                    {
+                        if ((pFVar6.Length) <= (uVar15))
+                        {
+                            break;
+                        }
+                        ppFVar11 = pFVar6[uVar15];
+                        pSVar4 = ppFVar11.DirectoryName;
+                        pFVar14 = ppFVar11;
+                        arg1 = pFVar14.Name;
+                        pSVar4 = string.Format("{0}/{1}", pSVar4, arg1);
+                        pSVar4 = pSVar4.Replace("//", "/");
+                        pUVar9 = pSVar4.Replace("\\", "/");
+                        pFVar14 = ppFVar11;
+                        pSVar4 = pFVar14.Name;
+                        this_01.Add(pSVar4, pUVar9);
+                        uVar15 = (uVar15) + (1);
+                    }
+                    iVar12 = 0;
+                    this_04 = pBVar5.asset_list;
+                    this_03 = pBVar5.scene_list;
+                    while (true)
+                    {
+                        iVar2 = this_04.Count;
+                        if ((iVar2) <= (iVar12))
+                        {
+                            break;
+                        }
+                        pDVar8 = this_04[iVar12];
+                        bVar1 = this_01.ContainsKey(pDVar8.bundle_name);
+                        if (bVar1)
+                        {
+                            bVar1 = this_02.NNLCFFFJBGG.ContainsKey(pDVar8.path);
+                            pSVar4 = pDVar8.bundle_name;
+                            if (bVar1)
+                            {
+                                pSVar13 = pDVar8.path;
+                                pSVar4 = UtilityClass.StrFormat("[asset] already added to list during patch: {0}, {1}", pSVar4, pSVar13);
+                                UtilityClass.DeviceTestLogger(pSVar4, string.Empty);
+                            }
+                            else
+                            {
+                                pUVar9 = this_01[pSVar4];
+                                this_02.NNLCFFFJBGG.Add(pDVar8.path, pUVar9);
+                            }
+                        }
+                        iVar12 = (iVar12) + (1);
+                    }
+                    iVar12 = 0;
+                    while (true)
+                    {
+                        iVar2 = this_03.Count;
+                        if ((iVar2) <= (iVar12))
+                        {
+                            break;
+                        }
+                        pDVar8 = this_03[iVar12];
+                        bVar1 = this_01.ContainsKey(pDVar8.bundle_name);
+                        if (bVar1)
+                        {
+                            bVar1 = this_02.IKFCIABKJLJ.ContainsKey(pDVar8.path);
+                            pSVar4 = pDVar8.bundle_name;
+                            if (bVar1)
+                            {
+                                pSVar13 = pDVar8.path;
+                                pSVar4 = UtilityClass.StrFormat("[scene] already added to list during patch: {0}, {1}", pSVar4, pSVar13);
+                                UtilityClass.DeviceTestLogger(pSVar4, string.Empty);
+                            }
+                            else
+                            {
+                                pUVar9 = this_01[pSVar4];
+                                this_02.IKFCIABKJLJ.Add(pDVar8.path, pUVar9);
+                            }
+                        }
+                        iVar12 = (iVar12) + (1);
+                    }
+                    bVar1 = true;
+                    iVar2 = 2;
+                    HNDLHAEMIJF = null;
+                }
+            }
+            DKPPOLODFOJ = iVar2;
+
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public IEnumerator ReadyAssetBundls()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+        int MHMBALLKBJF = 0;
+        string[] CNEFPHFFGDP = null;
+        int MNJNOJGPCCC = 0;
+        UI_Title NJCCKIOPCCF = null;
+
+        bool bVar2;
+        int iVar3;
+        UIManager this_00;
+        UI_Title pUVar4;
+        string pSVar5;
+        string[] pSVar6;
+        string value;
+        AssetBundle x;
+        char[] pCVar8;
+        string[] pSVar9;
+        string pSVar10;
+        int uVar11;
+        int iVar12;
+        Dictionary<string, string> pDVar13;
+        int uVar14;
+        PCore pPVar15;
+        float JEFBFBMCNKI;
+
+        while (true)
+        {
+            pPVar15 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                iVar12 = (MHMBALLKBJF) + (1);
+                DKPPOLODFOJ = -(1);
+                MHMBALLKBJF = iVar12;
+                pSVar6 = CNEFPHFFGDP;
+                goto joined_r0x01b59df0;
+            }
+            if ((DKPPOLODFOJ) != (0))
+            {
+                yield break;
+            }
+            DKPPOLODFOJ = -(1);
+            pPVar15.NNLCFFFJBGG.Clear();
+            pPVar15.IKFCIABKJLJ.Clear();
+            MNJNOJGPCCC = 0;
+            this_00 = UIManager.Instance;
+            pUVar4 = this_00.GetCurrentMainUI() as UI_Title;
+            NJCCKIOPCCF = pUVar4;
+            pSVar5 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+            pSVar6 = Directory.GetFiles(pSVar5);
+            CNEFPHFFGDP = pSVar6;
+            iVar12 = 0;
+            MHMBALLKBJF = 0;
+            if ((pSVar6.Length) <= (iVar12))
+            {
+                yield break;
+            }
+        joined_r0x01b59df0:
+            pSVar6 = CNEFPHFFGDP;
+            uVar14 = MHMBALLKBJF;
+            pSVar5 = pSVar6[uVar14].Replace("//", "/");
+            value = pSVar5.Replace("\\", "/");
+            pSVar5 = System.IO.Path.GetExtension(value);
+            iVar3 = pSVar5.CompareTo(".ab");
+            if ((iVar3) == (0))
+            {
+                x = AssetBundle.LoadFromFile(value);
+                bVar2 = x != null;
+                if (bVar2)
+                {
+                    pSVar6 = x.GetAllAssetNames();
+                    uVar14 = 0;
+                    while (true)
+                    {
+                        if ((pSVar6.Length) <= (uVar14))
+                        {
+                            break;
+                        }
+                        pSVar5 = pSVar6[uVar14];
+                        pSVar9 = Regex.Split(pSVar5, "assets/resources/");
+                        pSVar5 = pSVar9[1];
+                        pCVar8 = new char[1];
+                        pCVar8[0] = '.';
+                        pSVar9 = pSVar5.Split(pCVar8);
+                        pSVar5 = pSVar9[0];
+                        bVar2 = pPVar15.NNLCFFFJBGG.ContainsKey(pSVar5);
+                        if (bVar2)
+                        {
+                            pSVar10 = x.name;
+                            pSVar5 = UtilityClass.StrFormat("[asset] already added to list: {0}, {1}", pSVar10, pSVar5);
+                            UtilityClass.DeviceTestLogger(pSVar5, string.Empty);
+                        }
+                        else
+                        {
+                            pPVar15.NNLCFFFJBGG.Add(pSVar5, value);
+                            MNJNOJGPCCC = (MNJNOJGPCCC) + (1);
+                        }
+                        uVar14 = (uVar14) + (1);
+                    }
+                    pSVar6 = x.GetAllScenePaths();
+                    uVar14 = 0;
+                    while (true)
+                    {
+                        if ((pSVar6.Length) <= (uVar14))
+                        {
+                            break;
+                        }
+                        pSVar5 = pSVar6[uVar14];
+                        pCVar8 = new char[2];
+                        uVar11 = pCVar8.Length;
+                        pCVar8[0] = '/';
+                        pCVar8[1] = '.';
+                        pSVar9 = pSVar5.Split(pCVar8);
+                        pSVar5 = pSVar9[pSVar9.Length - 2];
+                        pDVar13 = pPVar15.IKFCIABKJLJ;
+                        pSVar10 = pSVar5.ToLower();
+                        bVar2 = pDVar13.ContainsKey(pSVar10);
+                        if (bVar2)
+                        {
+                            pSVar10 = x.name;
+                            pSVar5 = UtilityClass.StrFormat("[scene] scene already added to list: {0}, {1}", pSVar10, pSVar5);
+                            UtilityClass.DeviceTestLogger(pSVar5, string.Empty);
+                        }
+                        else
+                        {
+                            pDVar13 = pPVar15.IKFCIABKJLJ;
+                            pSVar5 = pSVar5.ToLower();
+                            pDVar13.Add(pSVar5, value);
+                            MNJNOJGPCCC = (MNJNOJGPCCC) + (1);
+                        }
+                        uVar14 = (uVar14) + (1);
+                    }
+                    x.Unload(true);
+                }
+                else
+                {
+                    pSVar5 = string.Concat("error : ", value);
+                    LogClass.DebugLogError(pSVar5, null);
+                }
+            }
+            pUVar4 = NJCCKIOPCCF;
+            bVar2 = pUVar4 != null;
+            if (bVar2)
+            {
+                pSVar6 = CNEFPHFFGDP;
+                JEFBFBMCNKI = (MHMBALLKBJF) / (pSVar6.Length);
+                NJCCKIOPCCF.SetLoadingProgress(JEFBFBMCNKI, ((JEFBFBMCNKI) * (0.29f)) + (0.0f));
+            }
+            HNDLHAEMIJF = null;
+            DKPPOLODFOJ = 1;
+            yield return HNDLHAEMIJF; continue;
+        }
+    }
+
+    public void ConfirmVoice()
+    {
+        int iVar1;
+        int iVar2;
+        long value;
+        TableManager this_00;
+        string pSVar3;
+        CommonMessageBox this_01;
+        string AACDGMKJPIM;
+        int iStack_38;
+
+        iVar2 = this.JKMAGJPJNDP.Count;
+        if ((iVar2) < (1))
+        {
+            LocalPlayerData.SetData_2(LocalPlayerData.Type.DOWNLOAD_VOICE, GameDefine.DOWNLOAD_VOICE.NO.ToString());
+            this.mEvent.Invoke(Patch.Enum.State.PrepareGameData, null, null, null, null, null, null);
+        }
+        else
+        {
+            value = this.JKMAGJPJNDP.TotalBytes;
+            iVar2 = Convert.ToInt32(value);
+            iVar1 = (iVar2) + ((1024 * 1024) - 1);
+            if ((-(1)) < (iVar2))
+            {
+                iVar1 = iVar2;
+            }
+            this_00 = TableManager.Instance;
+            pSVar3 = this_00.GetDescription("server_msg0032");
+            iStack_38 = (iVar1) >> (0x14);
+            pSVar3 = UtilityClass.StrFormat(pSVar3, iStack_38);
+            this_01 = CommonMessageBox.Instance;
+            AACDGMKJPIM = String.Empty;
+            this_01.ShowYesNo(pSVar3, AACDGMKJPIM, AACDGMKJPIM, (IHDIMAPMCNH) =>
+            {
+                string HHHAAPFAKPI;
+
+                if ((IHDIMAPMCNH) == (UI_MessageBox.Action.OKorNO))
+                {
+                    HHHAAPFAKPI = GameDefine.DOWNLOAD_VOICE.NO.ToString();
+                    LocalPlayerData.SetData_2(LocalPlayerData.Type.DOWNLOAD_VOICE, HHHAAPFAKPI);
+                    this.mEvent.Invoke(Patch.Enum.State.PrepareGameData, null, null, null, null, null, null);
+                }
+                else if (IHDIMAPMCNH == UI_MessageBox.Action.Yes)
+                {
+                    HHHAAPFAKPI = GameDefine.DOWNLOAD_VOICE.YES.ToString();
+                    LocalPlayerData.SetData_2(LocalPlayerData.Type.DOWNLOAD_VOICE, HHHAAPFAKPI);
+                    this.StartVoicePatch();
+                }
+                return;
+            });
+        }
+        return;
+    }
+
 }

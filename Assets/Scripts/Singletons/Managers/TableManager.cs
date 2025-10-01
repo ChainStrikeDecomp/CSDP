@@ -5965,7 +5965,7 @@ Load_LocalTableData_Binary_Top:
                         pSVar6 = string.Concat("No translation provided for description in row : ", iStack_68.ToString());
                         LogClass.DebugLogWarning(pSVar6, null);
                     }
-                    value.mText = pSVar10.Replace('#', ',');
+                    value.mText = pSVar10.Replace('#', ',').Replace("\\n", "\n");
                     bVar1 = this.OPGEHBMFCID.ContainsKey(pSVar8);
                     if (bVar1)
                     {
@@ -14308,4 +14308,259 @@ Load_LocalTableData_Binary_Top:
     {
         throw new NotImplementedException();
     }
+
+    public IEnumerator Load_AssetBundlesTableData()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+        StringBuilder ACAJLFHPPNB = null;
+        StringBuilder IOEIOJKAPIP = null;
+        string GDAPOOBHGNI = string.Empty;
+        UI_Title JMHCOIGENCD = null;
+        float FLFJKLFIKHB = 0;
+        int MIHOOCHPFGO = 0;
+        int CDLNJBKJEBL = 0;
+
+        int iVar1;
+        int uVar2;
+        bool bVar5;
+        int iVar6;
+        EDevicePerformanceType GVar7;
+        StringBuilder pSVar8;
+        UIManager this_00;
+        UI_Title pUVar9;
+        string pSVar12;
+        CommonMessageBox pCVar13;
+        TableManager this_01;
+        object value;
+        UPResourceManager pUVar14;
+        IEnumerator routine;
+        Coroutine pCVar15;
+        string ppSVar16;
+        TableManager this_02;
+        int piVar18;
+        ETableFileName MBPNNAOKPEG;
+        string pSVar19;
+        string pSVar20;
+        float fVar21;
+
+        while (true)
+        {
+            iVar1 = DKPPOLODFOJ;
+            bVar5 = false;
+            if ((iVar1) == (2))
+            {
+                iVar6 = -(1);
+                DKPPOLODFOJ = iVar6;
+
+                if (bVar5)
+                {
+                    yield return HNDLHAEMIJF;
+                    continue;
+                }
+                else
+                {
+                    yield break;
+                }
+            }
+            this_02 = this;
+            if ((iVar1) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                MBPNNAOKPEG = (CDLNJBKJEBL) + (TableManager.ETableFileName.DESCRIPTION_1);
+                CDLNJBKJEBL = (int)MBPNNAOKPEG;
+                pUVar14 = UPResourceManager.Instance;
+                pUVar14.ClearMemoryAndResource();
+                routine = this_02.ConnectTableDatas();
+                pCVar15 = this_02.StartCoroutine(routine);
+                iVar6 = 2;
+                HNDLHAEMIJF = pCVar15;
+                bVar5 = true;
+                DKPPOLODFOJ = iVar6;
+
+                if (bVar5)
+                {
+                    yield return HNDLHAEMIJF;
+                    continue;
+                }
+                else
+                {
+                    yield break;
+                }
+            }
+            if ((iVar1) != (0))
+            {
+                yield break;
+            }
+            DKPPOLODFOJ = -(1);
+            pSVar8 = new();
+            ACAJLFHPPNB = pSVar8;
+            pSVar8 = new();
+            IOEIOJKAPIP = pSVar8;
+            GDAPOOBHGNI = String.Empty;
+            this_00 = UIManager.Instance;
+            pUVar9 = this_00.GetCurrentMainUI() as UI_Title;
+            JMHCOIGENCD = pUVar9;
+            fVar21 = Time.realtimeSinceStartup;
+            MBPNNAOKPEG = TableManager.ETableFileName.DESCRIPTION;
+            FLFJKLFIKHB = fVar21;
+            MIHOOCHPFGO = 0;
+            CDLNJBKJEBL = 0;
+            piVar18 = CDLNJBKJEBL;
+            while ((int)MBPNNAOKPEG < 122)
+	        {
+                bVar5 = this_02.IsNeedLoadClient(MBPNNAOKPEG);
+                if (bVar5)
+                {
+                    pSVar8 = IOEIOJKAPIP;
+                    iVar6 = pSVar8.Length;
+                    pSVar8.Remove(0, iVar6);
+                    pSVar19 = GDAPOOBHGNI;
+                    iVar6 = pSVar19.Length;
+                    pSVar19.Remove(0, iVar6);
+                    pSVar19 = piVar18.ToString();
+                    pSVar8 = IOEIOJKAPIP;
+                    GDAPOOBHGNI = pSVar19;
+                    pSVar19 = Application.persistentDataPath;
+                    iVar1 = piVar18;
+                    if (iVar1 == 70 || iVar1 == 71 || iVar1 == 72 || iVar1 == 73 || iVar1 == 74)
+                    {
+                        pSVar20 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
+                        pSVar12 = GDAPOOBHGNI.ToLower();
+                        pSVar8.AppendFormat("{0}/{1}/data_{2}.bytes", pSVar19, pSVar20, pSVar12);
+                        pSVar8 = ACAJLFHPPNB;
+                        iVar6 = pSVar8.Length;
+                        pSVar8.Remove(0, iVar6);
+                        pSVar8 = ACAJLFHPPNB;
+                        pSVar19 = Application.persistentDataPath;
+                        pSVar20 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
+                        pSVar12 = GDAPOOBHGNI.ToLower();
+                        pSVar8.AppendFormat("{0}/{1}/data_{2}.bytes", pSVar19, pSVar20, pSVar12);
+                    }
+                    else
+                    {
+                        pSVar20 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
+                        pSVar12 = GDAPOOBHGNI.ToLower();
+                        pSVar8.AppendFormat("{0}/{1}/data_{2}.ab", pSVar19, pSVar20, pSVar12);
+                        pSVar8 = ACAJLFHPPNB;
+                        iVar6 = pSVar8.Length;
+                        pSVar8.Remove(0, iVar6);
+                        pSVar8 = ACAJLFHPPNB;
+                        pSVar19 = GDAPOOBHGNI.ToLower();
+                        pSVar8.AppendFormat("Table/{0}", pSVar19);
+                    }
+                    pSVar8 = IOEIOJKAPIP;
+                    pSVar19 = pSVar8.ToString();
+                    bVar5 = File.Exists(pSVar19);
+                    if (!(bVar5))
+                    {
+                        pSVar8 = ACAJLFHPPNB;
+                        pSVar19 = UtilityClass.StrFormat("Not exist Table File: {0}", pSVar8);
+                        LogClass.DebugLogWarning(pSVar19, null);
+                        pCVar13 = CommonMessageBox.Instance;
+                        pSVar19 = GDAPOOBHGNI;
+                        this_01 = TableManager.Instance;
+                        pSVar20 = this_01.GetDescription("common0003");
+                        pSVar12 = "Not exist Table File";
+                        pCVar13 = pCVar13.ShowOk(pSVar12, pSVar19, pSVar20, (HAIGDEJKPGC) =>
+                        {
+                            UPSceneManager this_00;
+                            if ((HAIGDEJKPGC) != (UI_MessageBox.Action.OKorNO))
+                            {
+                                return;
+                            }
+                            this_00 = UPSceneManager.Instance;
+                            this_00.GameStart(true);
+                            return;
+                        });
+                        pCVar13.SetDepthOnce(CommonMessageBox.DepthDefine.Top);
+                        break;
+                    }
+                    pSVar19 = GDAPOOBHGNI;
+                    if (piVar18 == 70 || piVar18 == 71 || piVar18 == 72 || piVar18 == 73 || piVar18 == 74)
+                    {
+                        pSVar19 = pSVar19.ToUpper();
+                        ppSVar16 = "LoadData_Binary_";
+                    }
+                    else
+                    {
+                        pSVar19 = pSVar19.ToUpper();
+                        ppSVar16 = "LoadData_CSV_";
+                    }
+                    pSVar19 = string.Concat(ppSVar16, pSVar19);
+                    pSVar8 = ACAJLFHPPNB;
+                    value = pSVar8.ToString();
+                    this_02.SendMessage(pSVar19, value, SendMessageOptions.RequireReceiver);
+                    GVar7 = DeviceInfo.GetDeviceMemoryType();
+                    if ((GVar7) < (GameDefine.EDevicePerformanceType.Normal))
+                    {
+                        pUVar14 = UPResourceManager.Instance;
+                        pUVar14.ClearMemoryAndResource();
+                    }
+                    fVar21 = Time.realtimeSinceStartup;
+                    if ((0.15f) < ((fVar21) - (FLFJKLFIKHB)))
+                    {
+                        uVar2 = piVar18;
+                        fVar21 = Time.realtimeSinceStartup;
+                        FLFJKLFIKHB = fVar21;
+                        pUVar9 = JMHCOIGENCD;
+                        bVar5 = pUVar9 != null;
+                        if (bVar5)
+                        {
+                            if (((uVar2) & (1)) == (0))
+                            {
+                                fVar21 = 1.0f;
+                            }
+                            else
+                            {
+                                fVar21 = 0.0f;
+                            }
+                            JMHCOIGENCD.SetLoadingProgress(fVar21, (((piVar18) / (122.0f)) * (0.49f)) + (0.3f));
+                        }
+                        if ((MIHOOCHPFGO) == (0))
+                        {
+                            iVar6 = 1;
+                            if ((piVar18) < (0x39))
+                            {
+                                pCVar15 = null;
+                                goto LAB_01858c20;
+                            }
+                            MIHOOCHPFGO = 1;
+                            pUVar9 = JMHCOIGENCD;
+                            pUVar9.PatchEventHandler(Patch.Enum.State.MakeInfo, 2, null, null, null, null, null);
+                        }
+                        pCVar15 = null;
+                        iVar6 = 1;
+                        goto LAB_01858c20;
+                    }
+                }
+                MBPNNAOKPEG = (CDLNJBKJEBL) + (TableManager.ETableFileName.DESCRIPTION_1);
+                CDLNJBKJEBL = (int) MBPNNAOKPEG;
+            }
+            pUVar14 = UPResourceManager.Instance;
+            pUVar14.ClearMemoryAndResource();
+            routine = this_02.ConnectTableDatas();
+            pCVar15 = this_02.StartCoroutine(routine);
+            iVar6 = 2;
+        LAB_01858c20:
+            HNDLHAEMIJF = pCVar15;
+            bVar5 = true;
+            DKPPOLODFOJ = iVar6;
+            
+            if (bVar5)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            } else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public List<ContentsDownloadRsc> GetContentsDownloadRscTables()
+    {
+        return this.HEAMFBJCGOE;
+    }
+
 }

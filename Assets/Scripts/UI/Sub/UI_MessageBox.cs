@@ -422,21 +422,67 @@ public class UI_MessageBox : BaseSubUI
 
     private void OnClicked_Select2()
     {
-        throw new NotImplementedException();
+        SetVisible(false);
+        if (_callback != null)
+            _callback.Invoke(UI_MessageBox.Action.Select_2);
     }
 
     private void OnClicked_Select1()
     {
-        throw new NotImplementedException();
+        SetVisible(false);
+        if (_callback != null)
+            _callback.Invoke(UI_MessageBox.Action.Select_1);
     }
 
     private void OnClicked_Yes()
     {
-        throw new NotImplementedException();
+        SetVisible(false);
+        if (_callback != null)
+            _callback.Invoke(UI_MessageBox.Action.Yes);
     }
 
     private void OnClicked_OKorNO()
     {
-        throw new NotImplementedException();
+        SetVisible(false);
+        if (_callback != null)
+            _callback.Invoke(UI_MessageBox.Action.OKorNO);
     }
+
+    public void Show_SelectTwo(string AHFAENKFOJE, string NIALLLEJJJA, string AACDGMKJPIM, string NAKDACFCHAO, string PCIPPBPNEPM, Action<Action> CLMJEMIFADL)
+    {
+        bool bVar1;
+        Transform pTVar2;
+        GameObject BGPFPBHEKJL;
+        UI_MessageBox this_00;
+        UILabel pUVar4;
+
+        this.SetVisible(true);
+        this.SetTitle(AHFAENKFOJE);
+        pUVar4 = this.PIEJLFHAJMK;
+        bVar1 = pUVar4 != null;
+        if (bVar1)
+        {
+            this.PIEJLFHAJMK.text = NIALLLEJJJA;
+        }
+        pUVar4 = this.LAMFCBEGODJ;
+        bVar1 = pUVar4 != null;
+        if (bVar1)
+        {
+            this.LAMFCBEGODJ.text = AACDGMKJPIM;
+        }
+        pTVar2 = this.MOKNJOMKKFL.transform;
+        pTVar2 = pTVar2.parent;
+        BGPFPBHEKJL = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        this_00 = this;
+        this.HideAllButtons();
+        this_00.EnableButton(this.PICCANJGPAH, NAKDACFCHAO);
+        this_00.EnableButton(this.JAGOKGPNHIJ, PCIPPBPNEPM);
+        this._callback = CLMJEMIFADL;
+        this.ENOKKJGCEJJ =EType.TWO_SELECT;
+        this.LKLKNNMFJCM.Play(true);
+        this.ActiveSubMonstone(false);
+        return;
+    }
+
 }

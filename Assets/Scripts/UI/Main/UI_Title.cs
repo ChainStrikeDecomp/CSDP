@@ -1,5 +1,6 @@
 using hive;
 using Quest;
+using SimpleDiskUtils;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -1047,9 +1048,296 @@ public class UI_Title : BaseMainUI
         return;
     }
 
-    private void PatchEventHandler(Patch.Enum.State BCNHBNINJPN, object KMMBCADGIMN, object EEODNPGKBDI, object ODICDFOPJHL, object DIEIMAPCLDP, object KEDHDPLMHFG, object KHAOBCDNMPF)
+    public void PatchEventHandler(Patch.Enum.State IINBFAGPPKF, object KMMBCADGIMN, object EEODNPGKBDI, object ODICDFOPJHL, object DIEIMAPCLDP, object KEDHDPLMHFG, object KHAOBCDNMPF)
     {
-        throw new NotImplementedException();
+        string CNBCFCIFIHL;
+        bool bVar2;
+        int iVar3;
+        float fVar4;
+        int uVar5;
+        PCore pPVar6;
+        UIManager pUVar7;
+        string pSVar8;
+        TableManager pTVar9;
+        IEnumerator routine;
+        UI_Patch this_01;
+        object IPJKHGDPJFJ;
+        string pSVar10;
+        CommonMessageBox pCVar11;
+        string ppSVar14;
+        int OKOKNBHEDAN;
+        string pSVar16;
+        GameObject pGVar17;
+        int CEHKNNDHKHG;
+        UILabel this_02;
+        float fVar20;
+        int iStack_68;
+        int iStack_64;
+        float fStack_58;
+        int iStack_54;
+
+        iStack_54 = 0;
+        switch (IINBFAGPPKF)
+        {
+            case Patch.Enum.State.Check:
+                pTVar9 = TableManager.Instance;
+                ppSVar14 = "common_patch0001";
+                pSVar8 = pTVar9.GetDescription(ppSVar14);
+                this.SetProcessingText(pSVar8);
+                break;
+            case Patch.Enum.State.Ready:
+                this.SetProcessingText(string.Empty);
+                fVar4 = Convert.ToInt32(KMMBCADGIMN);
+                fVar20 = (fVar4) + ((1024 * 1024) - 1);
+                if ((-(1)) < (fVar4))
+                {
+                    fVar20 = fVar4;
+                }
+                fVar20 = ((int) fVar20) >> 20;
+                if ((0) < (fVar4))
+                {
+                    fVar20 = Mathf.Max(fVar20, 1);
+                    fVar4 = fVar20;
+                }
+                iVar3 = HasAvailableSpace((int) fVar20);
+                if ((-(1)) < (iVar3))
+                {
+                    pTVar9 = TableManager.Instance;
+                    bVar2 = pTVar9.IsBlockedFunctionControl("patch_popsize");
+                    if (bVar2)
+                    {
+                        pTVar9 = TableManager.Instance;
+                        iVar3 = pTVar9.GetBlockedFunctionControlInt("patch_popsize");
+                    }
+                    else
+                    {
+                        iVar3 = 1;
+                    }
+                    pGVar17 = this.IKEOOINJFPJ;
+                    UtilityClass.SetActiveSafe(pGVar17, (fVar20) < (iVar3));
+                    if ((fVar20) < (iVar3))
+                    {
+                        PHelper.StartPatch();
+                        return;
+                    }
+                    pTVar9 = TableManager.Instance;
+                    pSVar8 = pTVar9.GetDescription("server_msg0012");
+                    fStack_58 = fVar20;
+                    pSVar8 = UtilityClass.StrFormat(pSVar8, fStack_58.ToString());
+                    pCVar11 = CommonMessageBox.Instance;
+                    CNBCFCIFIHL = "common0008";
+                    pSVar10 = "common0001";
+                    pSVar16 = string.Empty;
+                    if ((pCVar11) != (null))
+                    {
+                        pCVar11.ShowSelectTwo(pSVar8, pSVar16, pSVar16, CNBCFCIFIHL, pSVar10, (HAIGDEJKPGC) =>
+                        {
+                            UPSceneManager this_00;
+                            UIManager this_01;
+
+                            if ((HAIGDEJKPGC) == (UI_MessageBox.Action.Select_2))
+                            {
+                                this_01 = UIManager.Instance;
+                                this_01.CreateSubUI(UIManager.eSUB_UI.UI_Patch);
+                                return;
+                            }
+                            if ((HAIGDEJKPGC) != (UI_MessageBox.Action.Select_1))
+                            {
+                                return;
+                            }
+                            this_00 = UPSceneManager.Instance;
+                            this_00.ChangeScene(UPSceneManager.SceneType.Logo, false, null);
+                            return;
+                        });
+                        return;
+                    }
+                }
+                pCVar11 = CommonMessageBox.Instance;
+                pTVar9 = TableManager.Instance;
+                pSVar8 = pTVar9.GetDescription("title0012");
+                iStack_54 = Mathf.Abs(iVar3);
+                IPJKHGDPJFJ = iStack_54.ToString();
+                pSVar8 = UtilityClass.StrFormat(pSVar8, IPJKHGDPJFJ);
+                pSVar16 = String.Empty;
+                pTVar9 = TableManager.Instance;
+                pSVar10 = pTVar9.GetDescription("common0003");
+                pCVar11.ShowOk(pSVar8, pSVar16, pSVar10, (PIMCCONDLBI) =>
+                {
+                    RuntimePlatform RVar1;
+                    if ((PIMCCONDLBI) != (UI_MessageBox.Action.OKorNO))
+                    {
+                        return;
+                    }
+                    RVar1 = Application.platform;
+                    if (((RVar1) != (RuntimePlatform.Android)) && ((RVar1) != (RuntimePlatform.IPhonePlayer)))
+                    {
+                        LogClass.DebugLog("Running non-phone, will not exit", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                        return;
+                    }
+                    Application.Quit();
+                    return;
+                });
+                break;
+            case Patch.Enum.State.Download:
+                if ((KMMBCADGIMN) != (null))
+                {
+                    uVar5 = Convert.ToInt32(KMMBCADGIMN);
+                    KMMBCADGIMN = uVar5;
+                }
+                if ((EEODNPGKBDI) != (null))
+                {
+                    uVar5 = Convert.ToInt32(EEODNPGKBDI);
+                    EEODNPGKBDI = uVar5;
+                }
+                if ((ODICDFOPJHL) != (null))
+                {
+                    ODICDFOPJHL = Convert.ToInt64(ODICDFOPJHL);
+                }
+                if ((DIEIMAPCLDP) != (null))
+                {
+                    DIEIMAPCLDP = Convert.ToInt64(DIEIMAPCLDP);
+                }
+                bVar2 = this.IKEOOINJFPJ.activeSelf;
+                CEHKNNDHKHG = (int) EEODNPGKBDI;
+                OKOKNBHEDAN = (int) KMMBCADGIMN;
+                if (bVar2)
+                {
+                    if ((CEHKNNDHKHG) == (0))
+                    {
+                        fVar20 = 0.0f;
+                    }
+                    else
+                    {
+                        fVar20 = (OKOKNBHEDAN) / (CEHKNNDHKHG);
+                    }
+                    this.OBDMCCCDIFN.value = fVar20;
+                    this_02 = this.IPPJLFDHDHD;
+                    fStack_58 = this.OBDMCCCDIFN.value;
+                    fStack_58 = (fStack_58) * (100.0f);
+                    iStack_64 = OKOKNBHEDAN;
+                    iStack_68 = CEHKNNDHKHG;
+                    pSVar8 = string.Format("{0:F1}% ({1}/{2})", fStack_58, iStack_64, iStack_68);
+                    if ((this_02) != (null))
+                    {
+                        this_02.text = pSVar8;
+                        fVar20 = 0.0f;
+                        if (((ODICDFOPJHL) != (null)))
+                        {
+                            fVar20 = 0.0f;
+                            if (DIEIMAPCLDP != null)
+                            {
+                                fVar20 = ((long) ODICDFOPJHL) / ((long) DIEIMAPCLDP);
+                            }
+                        }
+                        if ((this.OPOHODLPIPL) != (null))
+                        {
+                            this.OPOHODLPIPL.value = fVar20;
+                            return;
+                        }
+                    }
+                }
+                pUVar7 = UIManager.Instance;
+                this_01 = pUVar7.GetSubUI(UIManager.eSUB_UI.UI_Patch) as UI_Patch;
+                bVar2 = this_01 != null;
+                if (bVar2)
+                {
+                    this_01.UpdateData(OKOKNBHEDAN, CEHKNNDHKHG, (long) ODICDFOPJHL, (long) DIEIMAPCLDP);
+                }
+                break;
+            case Patch.Enum.State.CheckVoice:
+                pPVar6 = PCore.Instance;
+                pPVar6.ConfirmVoice();
+                break;
+            case Patch.Enum.State.PrepareGameData:
+                pPVar6 = PCore.Instance;
+                pPVar6.PrepareGameDataToUseAssetBundleFiles();
+                break;
+            case Patch.Enum.State.MakeInfo:
+                pGVar17 = this.IKEOOINJFPJ;
+                UtilityClass.SetActiveSafe(pGVar17, false);
+                pUVar7 = UIManager.Instance;
+                pUVar7.DeleteSubUI(UIManager.eSUB_UI.UI_Patch);
+                UtilityClass.SetActiveSafe(this.JKKIEBEPAPP, true);
+                iVar3 = Convert.ToInt32(KMMBCADGIMN);
+                if ((iVar3) == (2))
+                {
+                    pTVar9 = TableManager.Instance;
+                    ppSVar14 = "title0006";
+                    pSVar8 = pTVar9.GetDescription(ppSVar14);
+                    this.SetProcessingText(pSVar8);
+                    break;
+                }
+                pSVar8 = string.Empty;
+                if ((iVar3) == (1))
+                {
+                    pTVar9 = TableManager.Instance;
+                    ppSVar14 = "title0005";
+                    pSVar8 = pTVar9.GetDescription(ppSVar14);
+                    this.SetProcessingText(pSVar8);
+                    break;
+                }
+                this.SetProcessingText(pSVar8);
+                break;
+            case Patch.Enum.State.Complete:
+                if ((KMMBCADGIMN) != (null))
+                {
+                    pSVar8 = Convert.ToString(KMMBCADGIMN);
+                    UPVersionInfo.ClientPatchVersion = pSVar8;
+                }
+                pTVar9 = TableManager.Instance;
+                bVar2 = pTVar9.IsBlockedFunctionControl("109001");
+                if ((bVar2) && EditorGameOption.IsValid_HiveModule)
+                {
+                    UtilityClass.DeviceTestLogger("hive checkMaintenance called", string.Empty);
+                    AuthV4.checkMaintenance(true, (NOOCCCJJMLB, HKAAIBDODHA) =>
+                    {
+                        IEnumerator routine;
+
+                        UtilityClass.DeviceTestLogger("hive checkMaintenance result", NOOCCCJJMLB.toString());
+                        if ((-(1)) < ((int)NOOCCCJJMLB.errorCode))
+                        {
+                            routine = this.ReadyResources();
+                            this.StartCoroutine(routine);
+                            return;
+                        }
+                        this.ShowRetryMessagebox(0x29, (int) NOOCCCJJMLB.errorCode, UI_Title.eSTATE.SERVER_SELECTION);
+                        return;
+                    });
+                }
+                else
+                {
+                    routine = this.ReadyResources();
+                    this.StartCoroutine(routine);
+                }
+                break;
+            case Patch.Enum.State.Error:
+                pSVar16 = String.Empty;
+                pSVar8 = pSVar16;
+                if ((KMMBCADGIMN) != (null))
+                {
+                    pSVar8 = Convert.ToString(KMMBCADGIMN);
+                }
+                if ((EEODNPGKBDI) != (null))
+                {
+                    pSVar16 = Convert.ToString(EEODNPGKBDI);
+                }
+                pCVar11 = CommonMessageBox.Instance;
+                pTVar9 = TableManager.Instance;
+                pSVar10 = pTVar9.GetDescription("common0003");
+                pCVar11.ShowOk(pSVar8, pSVar16, pSVar10, (PIMCCONDLBI) =>
+                {
+                    UPSceneManager this_00;
+                    if ((PIMCCONDLBI) != (UI_MessageBox.Action.OKorNO))
+                    {
+                        return;
+                    }
+                    this_00 = UPSceneManager.Instance;
+                    this_00.GameStart(true);
+                    return;
+                });
+                break;
+        }
+        return;
     }
 
     private void OnHiveCB_AuthV4SignIn_Implicit(ResultAPI NOOCCCJJMLB, AuthV4.PlayerInfo KDGECNELKLF)
@@ -1961,4 +2249,121 @@ public class UI_Title : BaseMainUI
     }
 
     internal void SetStateForTest(eSTATE DJGCFHHJPLL) => SetState(DJGCFHHJPLL);
+
+    public IEnumerator ReadyResources()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        PCore this_00;
+        TableManager this_01;
+        IEnumerator pIVar2;
+        Coroutine pCVar3;
+        int iVar4 = 0;
+        UI_Title this_02;
+        int uStack_24;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) < (7))
+            {
+                this_02 = this;
+                switch (DKPPOLODFOJ)
+                {
+                    case 0:
+                        HNDLHAEMIJF = null;
+                        DKPPOLODFOJ = 1;
+                        yield return HNDLHAEMIJF; continue;
+                    case 1:
+                        DKPPOLODFOJ = -(1);
+                        uStack_24 = 1;
+                        this_02.PatchEventHandler(Patch.Enum.State.MakeInfo, uStack_24, null, null, null, null, null);
+                        HNDLHAEMIJF = null;
+                        iVar4 = 2;
+                        break;
+                    case 2:
+                        DKPPOLODFOJ = -(1);
+                        this_00 = PCore.Instance;
+                        pIVar2 = this_00.ReadyAssetBundls_New();
+                        pCVar3 = this_02.StartCoroutine(pIVar2);
+                        HNDLHAEMIJF = pCVar3;
+                        iVar4 = 3;
+                        break;
+                    case 3:
+                        iVar4 = 4;
+                        HNDLHAEMIJF = null;
+                        break;
+                    case 4:
+                        DKPPOLODFOJ = -(1);
+                        this_01 = TableManager.Instance;
+                        pIVar2 = this_01.Load_AssetBundlesTableData();
+                        pCVar3 = this_02.StartCoroutine(pIVar2);
+                        HNDLHAEMIJF = pCVar3;
+                        iVar4 = 5;
+                        break;
+                    case 5:
+                        DKPPOLODFOJ = -(1);
+                        this_02.SetLoadingProgress(0.0f, 0.8f);
+                        HNDLHAEMIJF = null;
+                        iVar4 = 6;
+                        break;
+                    case 6:
+                        DKPPOLODFOJ = -(1);
+                        this_02.SetState(UI_Title.eSTATE.END_PATCH);
+                        bVar1 = false;
+                        if (bVar1)
+                        {
+                            yield return HNDLHAEMIJF;
+                            continue;
+                        } else
+                        {
+                            yield break;
+                        }
+                }
+                DKPPOLODFOJ = iVar4;
+                bVar1 = true;
+            }
+            else
+            {
+                bVar1 = false;
+            }
+
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public int HasAvailableSpace(int GFFPNHPIELE)
+    {
+        object IPJKHGDPJFJ;
+        object IBCMBJBAJOD;
+        object FJIFEIABLFE;
+        string LHHOMOBODPM;
+        float fStack_34;
+        int iStack_28;
+        int iStack_24;
+
+        iStack_24 = GFFPNHPIELE;
+#if UNITY_ANDROID
+        iStack_28 = DiskUtils.CheckAvailableSpace(true);
+#else
+        iStack_28 = DiskUtils.CheckAvailableSpace();
+#endif
+        fStack_34 = ((GFFPNHPIELE) * (0.05f)) + (GFFPNHPIELE);
+        IPJKHGDPJFJ = iStack_24.ToString();
+        IBCMBJBAJOD = iStack_28.ToString();
+        FJIFEIABLFE = fStack_34.ToString();
+        LHHOMOBODPM = UtilityClass.StrFormat("Required space : {0}MB / Available space : {1}MB / With buffer : {2}MB", IPJKHGDPJFJ, IBCMBJBAJOD, FJIFEIABLFE);
+        UtilityClass.DeviceTestLogger(LHHOMOBODPM, string.Empty);
+        return (iStack_28) - ((int)fStack_34);
+    }
+
 }

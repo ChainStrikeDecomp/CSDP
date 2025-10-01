@@ -358,7 +358,14 @@ public class ImportDePrefab : EditorWindow
                             unityProperty.vector2Value = (Vector2)value;
                             break;
                         case "Vector3":
-                            unityProperty.vector3Value = (Vector3)value;
+                            try 
+                            {
+                                unityProperty.vector3Value = (Vector3)value;
+                            } catch (InvalidCastException)
+                            {
+                                var vec2Value = (Vector2)value;
+                                unityProperty.vector3Value = new Vector3(vec2Value.x, vec2Value.y);
+                            }
                             break;
                         case "Vector4":
                             unityProperty.vector4Value = (Vector4)value;
