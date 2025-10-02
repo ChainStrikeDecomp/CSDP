@@ -95,7 +95,11 @@ public class EditorGameOption : MonoBehaviour
     {
         get
         {
+#if UNITY_EDITOR
+            return NetworkManager.ServerType.DEV;
+#else
             return EditorGameOption._JMNGHHPFDNC_k__BackingField;
+#endif
         }
 
         set
@@ -486,7 +490,11 @@ public class EditorGameOption : MonoBehaviour
     {
         get
         {
+#if UNITY_EDITOR
+            return true;
+#else
             return EditorGameOption._CAPPKEHEGMG_k__BackingField;
+#endif
         }
 
         set
@@ -696,7 +704,7 @@ public class EditorGameOption : MonoBehaviour
         String pSVar7;
         GameObject pGVar8;
 
-        EditorGameOption._JMNGHHPFDNC_k__BackingField = NetworkManager.ServerType.SERVICE;
+        EditorGameOption._JMNGHHPFDNC_k__BackingField = this.mServerType;
         EditorGameOption._OFLECHNGCFH_k__BackingField = true;
         EditorGameOption._EKPNMLCKLKL_k__BackingField = false;
         bVar2 = this.mIsIOSUniversal;

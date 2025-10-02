@@ -470,7 +470,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
 
     public NetworkManager()
     {
-        this.EGNJEEOLBCG = "https://test-projects.com2us.net/Game/gateway.php";
+        this.EGNJEEOLBCG = "http://localhost:8080/Game/gateway.php";
         this.JPJMBJFDEML = "https://testqa-projects.com2us.net/Game/gateway.php";
         this.PHCLANJGKDK = "https://testqa2-projects.com2us.net/Game/gateway.php";
         this.BBDGBIEDJKL = "https://staging-chainstrike-gb.qpyou.cn/Game/gateway.php";
