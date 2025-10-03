@@ -46,6 +46,8 @@ public class EditorGameOption : MonoBehaviour
     public bool mIsForceGuildWar;
     public bool mIsTempDungeonWeek;
 
+    public string mLocalKey;
+
     public static NetworkManager.ServerType _JMNGHHPFDNC_k__BackingField;
     private static bool _OFLECHNGCFH_k__BackingField;
     private static bool _EKPNMLCKLKL_k__BackingField;
@@ -675,7 +677,7 @@ public class EditorGameOption : MonoBehaviour
 
     public void CheckIsShowLog()
     {
-        EditorGameOption._PGKBJBADLPL_k__BackingField = false;
+        EditorGameOption._PGKBJBADLPL_k__BackingField = mIsShowLog;
         return;
     }
 
@@ -711,7 +713,7 @@ public class EditorGameOption : MonoBehaviour
         EditorGameOption._LAHMBCNDGDK_k__BackingField = bVar2;
         bVar2 = this.mIsAbiMode;
         EditorGameOption._PDKPEFJPKNO_k__BackingField = bVar2;
-        EditorGameOption._PGKBJBADLPL_k__BackingField = false;
+        EditorGameOption._PGKBJBADLPL_k__BackingField = mIsShowLog;
         EditorGameOption._EELPIEAEMNH_k__BackingField = ZoneType.REAL;
         bVar2 = this.mShowIngameCharUid;
         EditorGameOption._POJICBKNIFN_k__BackingField = bVar2;

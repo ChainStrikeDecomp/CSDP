@@ -8,6 +8,7 @@ using UnityEngine;
 
 namespace Patch
 {
+    [Serializable]
     public class Form
     {
         public string mName;
@@ -75,6 +76,32 @@ namespace Patch
         {
             return string.Format("{0}/{1}/{2}", Patch.Path.CDN_VERSION_INDEX_PATH, mVersion, mName);
         }
+
+        public bool Equals(Form PHCIOFDAIAM)
+        {
+            bool bVar1;
+            int iVar2;
+
+            if ((PHCIOFDAIAM) != (null))
+            {
+                iVar2 = this.mHash.CompareTo(PHCIOFDAIAM.mHash);
+                if ((iVar2) == (0))
+                {
+                    return true;
+                }
+                bVar1 = string.IsNullOrEmpty(this.mHash128);
+                if (!(bVar1))
+                {
+                    iVar2 = this.mHash128.CompareTo(PHCIOFDAIAM.mHash128);
+                    if ((iVar2) == (0))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
     }
 }
 

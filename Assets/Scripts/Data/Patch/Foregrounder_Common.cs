@@ -93,6 +93,7 @@ public class Foregrounder_Common : Downloader
                 }
                 iVar7 = (piVar9) + (1);
                 piVar9 = iVar7;
+                GKNKCCCADCJ = piVar9;
             }
             else
             {
@@ -252,8 +253,8 @@ public class Foregrounder_Common : Downloader
                                     IPJKHGDPJFJ = iStack_44.ToString();
                                     uStack_48 = 5;
                                     IBCMBJBAJOD = uStack_48.ToString();
-                                    pSVar10 = UtilityClass.StrFormat("2ì´? í?? ì?¬ì??ë?? ({0}/{1})", IPJKHGDPJFJ, IBCMBJBAJOD);
-                                    UtilityClass.DeviceTestLogger("Web Exception ë°?ì?? 2", pSVar10);
+                                    pSVar10 = UtilityClass.StrFormat("Download file ({0}/{1})", IPJKHGDPJFJ, IBCMBJBAJOD);
+                                    UtilityClass.DeviceTestLogger("Web Exception", pSVar10);
                                     this_01 = new(2.0f);
                                     HNDLHAEMIJF = this_01;
                                     DKPPOLODFOJ = 2;

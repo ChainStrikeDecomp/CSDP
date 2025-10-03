@@ -7,6 +7,7 @@ using UnityEngine;
 
 namespace Patch
 {
+    [Serializable]
     public class Information
     {
         public List<Form> files;
@@ -21,6 +22,11 @@ namespace Patch
             get { return files.Count; }
         }
 
+        public bool HasPatchFiles
+        {
+            get => files.Count > 0;
+        }
+
         public long TotalBytes
         {
             get
@@ -30,7 +36,7 @@ namespace Patch
                 while (true)
                 {
                     var iVar1 = files.Count;
-                    if (iVar1 < index)
+                    if (iVar1 <= index)
                     {
                         return lVar3;
                     }
@@ -39,6 +45,12 @@ namespace Patch
                     index += 1;
                 }
             }
+        }
+
+        public Information()
+        {
+            files = new();
+            files.Clear();
         }
 
         public void AddForm(Form NJMKJFAGHOM)
@@ -112,5 +124,45 @@ namespace Patch
             }
             return;
         }
+
+        public void AddFileInfo(FileInfo ENFEJOHFFOH, string MIGCMAOJOLF, string ODFIHABPHEM)
+        {
+            Form this_00;
+            List<Form> this_01;
+
+            this_01 = this.files;
+            this_00 = new(ENFEJOHFFOH, MIGCMAOJOLF, ODFIHABPHEM);
+            this_01.Add(this_00);
+            return;
+        }
+
+        public void Remove(string IBNNNEKJJJF)
+        {
+            int iVar1;
+            Form pDVar2;
+            int index;
+            index = 0;
+            while (true)
+            {
+                iVar1 = this.files.Count;
+                if ((iVar1) <= (index))
+                {
+                    return;
+                }
+                pDVar2 = this.files[index];
+                if ((pDVar2) == (null))
+                {
+                    break;
+                }
+                iVar1 = pDVar2.mName.CompareTo(IBNNNEKJJJF);
+                if ((iVar1) == (0))
+                {
+                    this.files.RemoveAt(index);
+                    return;
+                }
+                index = (index) + (1);
+            }
+        }
+
     }
 }

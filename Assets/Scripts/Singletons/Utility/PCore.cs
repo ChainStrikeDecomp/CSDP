@@ -136,13 +136,31 @@ public class PCore : MonoSingletonT<PCore>
         this.mEvent.Invoke(Patch.Enum.State.Check, null, null, null, null, null, null);
         this_00 = NetworkManager.Instance;
         BMNGCPCMGPJ = new();
-        this_00.SendPacket<HttpData_CheckPatch>(BMNGCPCMGPJ, PCore__CheckPatch_b__21_0, false);
-        return;
-    }
+        this_00.SendPacket<HttpData_CheckPatch>(BMNGCPCMGPJ, (IHDIMAPMCNH) =>
+        {
+            TableManager pTVar1;
+            GameInfo this_00;
+            object pUVar2;
+            string pSVar3;
+            ObscuredString LNENGBAHBKI;
+            IEnumerator routine;
 
-    private void PCore__CheckPatch_b__21_0(Dictionary<string, object> dictionary)
-    {
-        throw new NotImplementedException();
+            pTVar1 = TableManager.Instance;
+            pTVar1.ParseFunctionControl(IHDIMAPMCNH);
+            pTVar1 = TableManager.Instance;
+            pTVar1.SetTestFunctionControlStr();
+            this_00 = GameInfo.Instance;
+            pUVar2 = IHDIMAPMCNH["cdn_url"];
+            pSVar3 = Convert.ToString(pUVar2);
+            LNENGBAHBKI = pSVar3;
+            this_00.CDN_BASE_URL = LNENGBAHBKI;
+            pUVar2 = IHDIMAPMCNH["patch_version"];
+            pSVar3 = Convert.ToString(pUVar2);
+            routine = this.CheckPatchInfo(pSVar3);
+            this.StartCoroutine(routine);
+            return;
+        }, false);
+        return;
     }
 
     public void PrepareGameDataToUseAssetBundleFiles()
@@ -182,7 +200,7 @@ public class PCore : MonoSingletonT<PCore>
         int iVar11;
         GameDefine.VoiceControl GVar12;
         Information auVar12;
-        GameDefine.eDOWNLOAD_VOICE auVar13;
+        GameDefine.DOWNLOAD_VOICE auVar13;
         Form auVar14;
 
         this_00 = GameInfo.Instance;
@@ -196,13 +214,13 @@ public class PCore : MonoSingletonT<PCore>
             GVar12 = this_01.GetVoiceControl(MHNIKAMKINO);
             if (GVar12.mDownload_voice == GameDefine.eDOWNLOAD_VOICE.NONE)
             {
-                LocalPlayerData.SetData_2(LocalPlayerData.Type.DOWNLOAD_VOICE, GameDefine.eDOWNLOAD_VOICE.KOR.ToString());
+                LocalPlayerData.SetData_2(LocalPlayerData.Type.DOWNLOAD_VOICE, GameDefine.DOWNLOAD_VOICE.YES.ToString());
             }
             auVar12 = new();
             pSVar4 = LocalPlayerData.GetString(LocalPlayerData.Type.DOWNLOAD_VOICE);
-            pOVar5 = System.Enum.Parse(typeof(GameDefine.eDOWNLOAD_VOICE), pSVar4);
-            auVar13 = (GameDefine.eDOWNLOAD_VOICE) pOVar5;
-            if (auVar13 == GameDefine.eDOWNLOAD_VOICE.KOR)
+            pOVar5 = System.Enum.Parse(typeof(GameDefine.DOWNLOAD_VOICE), pSVar4);
+            auVar13 = (GameDefine.DOWNLOAD_VOICE) pOVar5;
+            if (auVar13 == GameDefine.DOWNLOAD_VOICE.YES)
             {
                 iVar11 = 0;
                 while (true)
@@ -416,7 +434,7 @@ public class PCore : MonoSingletonT<PCore>
                 separator = new char[1];
                 separator[0] = '/';
                 pSVar6 = pSVar2.Split(separator);
-                x = BundleUtil.LoadAsset<UnityEngine.Object>(pUVar4, pSVar6[(((pSVar6.Length) << (0x20)) + (-(0x100000000))) >> (0x20)]);
+                x = BundleUtil.LoadAsset<UnityEngine.Object>(pUVar4, pSVar6[pSVar6.Length - 1]);
                 bVar1 = x == null;
                 pOVar4 = null;
                 if (!(bVar1))
@@ -463,7 +481,6 @@ public class PCore : MonoSingletonT<PCore>
     {
         bool bVar1;
         int iVar2;
-        object this_00;
         string pSVar3;
         Form this_01;
         Form value;
@@ -502,7 +519,7 @@ public class PCore : MonoSingletonT<PCore>
                             this.KJLLHFMBOAF = true;
                             pOVar7 = ENFEJOHFFOH;
                             pIVar5 = pOVar7.Name;
-                            UtilityClass.DeviceTestLogger("patch downloader file error", pSVar3);
+                            UtilityClass.DeviceTestLogger($"patch downloaded file {pIVar5}", pSVar3);
                         }
                     }
                 }
@@ -694,7 +711,7 @@ public class PCore : MonoSingletonT<PCore>
                 pBVar5 = BundleDataManager.MakeByJson(pSVar4, true);
                 if ((pBVar5) == (null))
                 {
-                    pSVar4 = UtilityClass.StrFormat("[ReadyAssetBundls_New] BundleDataManager ์??์?ฑ์?คํ?จ. {0}", pSVar4);
+                    pSVar4 = UtilityClass.StrFormat("[ReadyAssetBundls_New] BundleDataManager could not convert bundle data. {0}", pSVar4);
                     UtilityClass.DeviceTestLogger(pSVar4, string.Empty);
                     routine = this_02.ReadyAssetBundls();
                     pCVar10 = this_02.StartCoroutine(routine);
@@ -1011,6 +1028,784 @@ public class PCore : MonoSingletonT<PCore>
             });
         }
         return;
+    }
+
+    public IEnumerator CheckPatchInfo(string serverPatchVersion)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+        List<FileInfo> LKCCKDOBMFE = new();
+
+        bool bVar1;
+        int iVar2;
+        string pSVar3;
+        IEnumerator pIVar4;
+        Coroutine pCVar5;
+        Information this_00;
+        Form pFVar6;
+        List<FileInfo> FNCCAKMIHGB;
+        PCore this_01;
+        PatchEventReceiver this_02;
+        int iVar10;
+        long iStack_70;
+        int iStack_64;
+
+        
+        while (true)
+        {
+            iVar10 = DKPPOLODFOJ;
+            this_01 = this;
+            if ((iVar10) == (2))
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_01.GCDENIJIPHK) == (false))
+                {
+                    var pMVar9 = LKCCKDOBMFE;
+                    UnnecessaryFiles(pMVar9);
+                    this_00 = this_01.GetValidPatchInfo();
+                    bVar1 = this_00.HasPatchFiles;
+                    if (bVar1)
+                    {
+                        bVar1 = EditorGameOption.IsShowLog;
+                        if (bVar1)
+                        {
+                            pSVar3 = serverPatchVersion;
+                            var pMVar9_s = UPVersionInfo.ClientPatchVersion;
+                            bVar1 = pSVar3 == pMVar9_s;
+                            if (bVar1)
+                            {
+                                iVar10 = 0;
+                                while (true)
+                                {
+                                    iVar2 = this_00.Count;
+                                    if ((iVar2) <= (iVar10))
+                                    {
+                                        break;
+                                    }
+                                    iStack_64 = iVar10;
+                                    pFVar6 = this_00[iVar10];
+                                    pSVar3 = pFVar6.mName;
+                                    pFVar6 = this_00[iVar10];
+                                    iStack_70 = pFVar6.mSize;
+                                    pSVar3 = UtilityClass.StrFormat("patch file {0}. {1}({2}) ", iStack_64.ToString(), pSVar3, iStack_70.ToString());
+                                    UtilityClass.DeviceTestLogger(pSVar3, string.Empty);
+                                    iVar10 = (iVar10) + (1);
+                                }
+                            }
+                        }
+                        this_02 = this_01.mEvent;
+                        iStack_70 = this_00.TotalBytes;
+                        this_02.Invoke(Patch.Enum.State.Ready, iStack_70, null, null, null, null, null);
+                    }
+                    else
+                    {
+                        UtilityClass.DeviceTestLogger("No patch files in patch bundle!", string.Empty);
+                        this_01.PrepareGameDataToUseAssetBundleFiles();
+                    }
+                }
+            }
+            else if (iVar10 == 1)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_01.GCDENIJIPHK) == (false))
+                {
+                    this_01.BKNEEJLOMCN = new();
+                    this_01.JKMAGJPJNDP = new();
+                    FNCCAKMIHGB = new();
+                    LKCCKDOBMFE = FNCCAKMIHGB;
+                    pIVar4 = this_01.CheckValidPatch(serverPatchVersion, this_01.BKNEEJLOMCN, this_01.JKMAGJPJNDP, FNCCAKMIHGB);
+                    pCVar5 = this_01.StartCoroutine(pIVar4);
+                    HNDLHAEMIJF = pCVar5;
+                    DKPPOLODFOJ = 2;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            else if (iVar10 == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_01) != (null))
+                {
+                    this_01.IJODANMKBLJ = serverPatchVersion;
+                    pSVar3 = Application.version;
+                    pSVar3 = UtilityClass.StrFormat("Application Version : {0}", pSVar3);
+                    UtilityClass.DeviceTestLogger(pSVar3, string.Empty);
+                    pSVar3 = UtilityClass.StrFormat("Server Patch Version : {0}", serverPatchVersion);
+                    UtilityClass.DeviceTestLogger(pSVar3, string.Empty);
+                    pSVar3 = UPVersionInfo.ClientPatchVersion;
+                    pSVar3 = UtilityClass.StrFormat("Client Patch Version : {0}", pSVar3);
+                    UtilityClass.DeviceTestLogger(pSVar3, string.Empty);
+                    pIVar4 = this_01.CheckPatchVersionList(serverPatchVersion);
+                    pCVar5 = this_01.StartCoroutine(pIVar4); 
+                    HNDLHAEMIJF = pCVar5;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+    }
+
+    public IEnumerator CheckPatchVersionList(string serverPatchVersion)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        string pSVar3;
+        string pSVar4;
+        IEnumerator routine;
+        Coroutine pCVar5;
+        int iVar6;
+        PCore this_00;
+
+        while (true)
+        {
+            bVar1 = false;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                iVar6 = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                this_00 = this;
+                pSVar3 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+                bVar1 = Directory.Exists(pSVar3);
+                if (!(bVar1))
+                {
+                    pSVar3 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+                    Directory.CreateDirectory(pSVar3);
+                }
+                pSVar3 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+                pSVar4 = string.Concat(serverPatchVersion, Patch.Path.VERSION_INDEX_FILE_EXTENSION);
+                pSVar3 = string.Format("{0}/{1}", pSVar3, pSVar4);
+                var method_00 = pSVar3.Replace("\\", "/");
+    
+                pSVar3 = Patch.Path.CDN_VERSION_INDEX_PATH;
+                pSVar4 = string.Concat(serverPatchVersion, Patch.Path.VERSION_INDEX_FILE_EXTENSION);
+                pSVar3 = System.IO.Path.Combine(pSVar3, pSVar4);
+                pSVar3 = pSVar3.Replace("\\", "/");
+    
+                routine = this_00.DownloadFile(pSVar3, method_00);
+                pCVar5 = this_00.StartCoroutine(routine);
+                HNDLHAEMIJF = pCVar5;
+                iVar6 = 1;
+                bVar1 = true;
+            }
+            DKPPOLODFOJ = iVar6;
+
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            } else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public IEnumerator DownloadFile(string url, string output_path)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+        WWW JHIOLEAGGEG = null;
+
+        bool bVar1;
+        int uVar2;
+        string pSVar3;
+        FileStream this_00;
+        byte[] pBVar4;
+        WWW this_01;
+        CommonMessageBox this_02;
+        TableManager this_03;
+        PCore pPVar11;
+        string AHFAENKFOJE;
+
+        while (true)
+        {
+            pPVar11 = this;
+            if ((DKPPOLODFOJ) == (0))
+            {
+                DKPPOLODFOJ = -(1);
+                pPVar11.GCDENIJIPHK = false;
+                pSVar3 = url;
+                this_01 = new(pSVar3);
+                bVar1 = true;
+                JHIOLEAGGEG = this_01;
+                HNDLHAEMIJF = this_01;
+                DKPPOLODFOJ = 1;
+            }
+            else if (DKPPOLODFOJ == 1)
+            {
+                DKPPOLODFOJ = -(3);
+                pSVar3 = JHIOLEAGGEG.error;
+                bVar1 = string.IsNullOrEmpty(pSVar3);
+                if (bVar1)
+                {
+                    pSVar3 = output_path;
+                    this_00 = new(pSVar3, FileMode.Create, FileAccess.Write);
+                    pBVar4 = JHIOLEAGGEG.bytes;
+                    uVar2 = JHIOLEAGGEG.bytesDownloaded;
+                    this_00.Write(pBVar4, 0, uVar2);
+                    this_00.Close();
+                }
+                else
+                {
+                    LogClass.DebugLogError($"Error during patch download from {JHIOLEAGGEG.url}: {JHIOLEAGGEG.error}", this);
+                    pPVar11.GCDENIJIPHK = true;
+                    pSVar3 = String.Empty;
+                    this_02 = CommonMessageBox.Instance;
+                    this_03 = TableManager.Instance;
+                    var method_00 = this_03.GetDescription("common_msg0057");
+                    AHFAENKFOJE = String.Empty;
+                    this_02.ShowOk(method_00, pSVar3, AHFAENKFOJE, (PIMCCONDLBI) =>
+                    {
+                        UPSceneManager.Instance.GameStart(true);
+                    });
+                }
+                JHIOLEAGGEG.Dispose();
+                bVar1 = false;
+                JHIOLEAGGEG = null;
+            }
+            else
+            {
+                bVar1 = false;
+            }
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            } else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public void UnnecessaryFiles(List<FileInfo> FNCCAKMIHGB)
+    {
+        int iVar1;
+        FileInfo pDVar2;
+        int index;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = FNCCAKMIHGB.Count;
+            if ((iVar1) <= (index))
+            {
+                GC.Collect();
+                return;
+            }
+            pDVar2 = FNCCAKMIHGB[index];
+            if ((pDVar2) == (null))
+            {
+                break;
+            }
+            pDVar2.Delete();
+            index = (index) + (1);
+        }
+    }
+
+    public IEnumerator CheckValidPatch(string patch_index, Information valid_patch_info, Information valid_patch_info_voice, List<FileInfo> unnecessaryFiles)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+        string FFEKDDIJALJ = null;
+
+        bool bVar1;
+        bool bVar3;
+        int iVar4;
+        SystemLanguage MHNIKAMKINO;
+        string pSVar6;
+        IEnumerator routine;
+        Information pIVar8;
+        Coroutine pCVar9;
+        DirectoryInfo this_00;
+        bool uVar10;
+        FileInfo[] collection;
+        TableManager this_02;
+        Form pFVar14;
+        Form pFVar15;
+        FileInfo pFVar16;
+        Form pPVar17;
+        List<FileInfo> pOVar12;
+        FileInfo pDVar18;
+        string ppSVar21;
+        PCore this_03;
+        string path2;
+        List<FileInfo> pLVar22;
+        List<FileInfo> this_04;
+        int iVar24;
+        List<Form> pLVar25;
+        List<FileInfo> pLVar26;
+        GameDefine.VoiceControl GVar29;
+
+        while (true)
+        {
+            this_03 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_03.GCDENIJIPHK) == (false))
+                {
+                    pIVar8 = Information.DeserializeFromFile(FFEKDDIJALJ);
+                    this_03.FHBPENELEHB = pIVar8;
+                    bVar3 = (this_03.NGEFEJHDPFB) == (null);
+                    if (bVar3)
+                    {
+                        this_03.NGEFEJHDPFB = new();
+                    }
+                    pSVar6 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+                    this_00 = new(pSVar6);
+                    uVar10 = this_00.Exists;
+                    if (!uVar10)
+                    {
+                        pSVar6 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+                        Directory.CreateDirectory(pSVar6);
+                    }
+                    pOVar12 = new();
+                    collection = this_00.GetFiles();
+                    pOVar12.AddRange(collection);
+                    iVar24 = 0;
+                    while (true)
+                    {
+                        pLVar22 = pOVar12;
+                        iVar4 = pLVar22.Count;
+                        if ((iVar4) <= (iVar24))
+                        {
+                            break;
+                        }
+                        pLVar25 = this_03.FHBPENELEHB.files;
+                        var pSVar6_fo = pLVar25.Find((LBMMGPPOFME) => pOVar12[iVar24].Name.Equals(LBMMGPPOFME.mName));
+                        if ((pSVar6_fo) == (null))
+                        {
+                            pLVar22 = pOVar12;
+                            pDVar18 = pLVar22[iVar24];
+                            pSVar6 = pDVar18.Name;
+                            bVar1 = pSVar6.Equals(Patch.Path.DATA_INFO_FILE_NAME_LOCAL);
+                            if (!(bVar1))
+                            {
+                                pLVar26 = unnecessaryFiles;
+                                pLVar22 = pOVar12;
+                                pDVar18 = pLVar22[iVar24];
+                                pLVar26.Add(pDVar18);
+                            }
+                        }
+                        iVar24 = iVar24 + 1;
+                    }
+                    if (bVar3)
+                    {
+                        iVar24 = 0;
+                        while (true)
+                        {
+                            iVar4 = pOVar12.Count;
+                            if ((iVar4) <= (iVar24))
+                            {
+                                break;
+                            }
+                            pDVar18 = pOVar12[iVar24];
+                            pSVar6 = pDVar18.Name;
+                            pSVar6 = System.IO.Path.GetExtension(pSVar6);
+                            iVar4 = pSVar6.CompareTo(".idx");
+                            if ((iVar4) != (0))
+                            {
+                                pDVar18 = pOVar12[iVar24];
+                                pSVar6 = pDVar18.Name;
+                                pSVar6 = System.IO.Path.GetExtension(pSVar6);
+                                iVar4 = pSVar6.CompareTo(".inf");
+                                if ((iVar4) != (0))
+                                {
+                                    pIVar8 = this_03.NGEFEJHDPFB;
+                                    pFVar16 = pOVar12[iVar24];
+                                    pIVar8.AddFileInfo(pFVar16, string.Empty, null);
+                                    this_03.IEAIPNGEDOF = true;
+                                }
+                            }
+                            iVar24 = (iVar24) + (1);
+                        }
+                    }
+                    else
+                    {
+                        iVar24 = 0;
+                        while (true)
+                        {
+                            iVar4 = this_03.NGEFEJHDPFB.Count;
+                            if ((iVar4) <= (iVar24))
+                            {
+                                break;
+                            }
+                            this_04 = pOVar12;
+                            var pSVar6_fi = this_04.Find((LBMMGPPOFME) => LBMMGPPOFME.Name.CompareTo(NGEFEJHDPFB[iVar24].mName) == 0);
+                            if ((pSVar6_fi) == (null))
+                            {
+                                pLVar25 = this_03.NGEFEJHDPFB.files;
+                                pLVar25.RemoveAt(iVar24);
+                                iVar24 = iVar24 - 1;
+                            }
+                            iVar24 = iVar24 + (1);
+                        }
+                        iVar24 = 0;
+                        while (true)
+                        {
+                            pLVar22 = pOVar12;
+                            iVar4 = pLVar22.Count;
+                            if ((iVar4) <= (iVar24))
+                            {
+                                break;
+                            }
+                            pLVar22 = pOVar12;
+                            pDVar18 = pLVar22[iVar24];
+                            pSVar6 = pDVar18.Name;
+                            pSVar6 = System.IO.Path.GetExtension(pSVar6);
+                            iVar4 = pSVar6.CompareTo(".idx");
+                            if ((iVar4) != (0))
+                            {
+                                pLVar22 = pOVar12;
+                                pDVar18 = pLVar22[iVar24];
+                                pSVar6 = pDVar18.Name;
+                                pSVar6 = System.IO.Path.GetExtension(pSVar6);
+                                iVar4 = pSVar6.CompareTo(".inf");
+                                if ((iVar4) != (0))
+                                {
+                                    if ((this_03.NGEFEJHDPFB) != (null))
+                                    {
+                                        // TODO: this is really complicated. come back to it.
+                                        // FUN_01b59004 thru to Application_get_systemLanguage call
+                                        // i ripped this implementation out of old (non-auto) csdp, it is likely wrong.
+                                        if (NGEFEJHDPFB.files.Find(x => x.mName.CompareTo(pDVar18.Name) == 0) == null)
+                                            NGEFEJHDPFB.AddFileInfo(pDVar18, patch_index, null);
+                                        IEAIPNGEDOF = true;
+                                    }
+                                }
+                            }
+                            iVar24 = iVar24 + (1);
+                        }
+                    }
+                    MHNIKAMKINO = Application.systemLanguage;
+                    this_02 = TableManager.Instance;
+                    GVar29 = this_02.GetVoiceControl(MHNIKAMKINO);
+                    var pLVar22_s = new List<string>();
+                    iVar24 = 0;
+                    do
+                    {
+                        iVar4 = this_03.FHBPENELEHB.Count;
+                        if ((iVar4) <= (iVar24))
+                        {
+                            iVar24 = 0;
+                            while (true)
+                            {
+                                iVar4 = pLVar22_s.Count;
+                                if ((iVar4) <= (iVar24))
+                                {
+                                    if ((this_03.IEAIPNGEDOF) == (false))
+                                    {
+                                        yield break;
+                                    }
+                                    this_03.SaveLocalInfo();
+                                    yield break;
+                                }
+                                pIVar8 = this_03.NGEFEJHDPFB;
+                                var pDVar18_s = pLVar22_s[iVar24];
+                                if ((pIVar8) == (null))
+                                {
+                                    break;
+                                }
+                                pIVar8.Remove(pDVar18_s);
+                                iVar24 = (iVar24) + (1);
+                                this_03.IEAIPNGEDOF = true;
+                            }
+                        }
+                        pLVar25 = this_03.NGEFEJHDPFB.files;
+                        pFVar14 = pLVar25.Find((LBMMGPPOFME) => LBMMGPPOFME.mName.CompareTo(FHBPENELEHB[iVar24].mName) == 0);
+                        if ((pFVar14) == (null))
+                        {
+                            pFVar14 = this_03.FHBPENELEHB[iVar24];
+                            bVar3 = pFVar14.mName.Contains("__voice__");
+                            if (bVar3)
+                            {
+                                if ((GVar29.mDownload_voice) == GameDefine.eDOWNLOAD_VOICE.JPN)
+                                {
+                                    pFVar14 = this_03.FHBPENELEHB[iVar24];
+                                    pSVar6 = pFVar14.mName;
+                                    ppSVar21 = "__voice__jpn";
+                                }
+                                else
+                                {
+                                    if ((GVar29.mDownload_voice) != GameDefine.eDOWNLOAD_VOICE.KOR)
+                                    {
+                                        iVar24 = iVar24 + (1);
+                                        continue;
+                                    }
+                                    pFVar14 = this_03.FHBPENELEHB[iVar24];
+                                    pSVar6 = pFVar14.mName;
+                                    ppSVar21 = "__voice__kor";
+                                }
+                                bVar3 = pSVar6.Contains(ppSVar21);
+                                if (!(bVar3))
+                                {
+                                    iVar24 = iVar24 + (1);
+                                    continue;
+                                }
+                                pIVar8 = valid_patch_info_voice;
+                            }
+                            else
+                            {
+                                pPVar17 = this_03.FHBPENELEHB[iVar24];
+                                bVar3 = IsGoodsPopupImg(pPVar17.mName);
+                                if (bVar3)
+                                {
+                                    pPVar17 = this_03.FHBPENELEHB[iVar24];
+                                    bVar3 = IsValidGoodsPopupImg(pPVar17.mName);
+                                    if (!(bVar3))
+                                    {
+                                        iVar24 = iVar24 + (1);
+                                        continue;
+                                    }
+                                }
+                                pIVar8 = valid_patch_info;
+                            }
+                            var pMVar7 = this_03.FHBPENELEHB[iVar24];
+                            pIVar8.AddForm(pMVar7);
+                        }
+                        else
+                        {
+                            pFVar15 = this_03.FHBPENELEHB[iVar24];
+                            bVar3 = pFVar14.Equals(pFVar15);
+                            if (!(bVar3))
+                            {
+                                pSVar6 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+                                pSVar6 = string.Format("{0}/{1}", pSVar6, pFVar14.mName);
+                                pLVar26 = unnecessaryFiles;
+                                pFVar16 = new(pSVar6);
+                                pLVar26.Add(pFVar16);
+                                pFVar14 = this_03.FHBPENELEHB[iVar24];
+                                pLVar22_s.Add(pFVar14.mName);
+                                pFVar14 = this_03.FHBPENELEHB[iVar24];
+                                bVar3 = pFVar14.mName.Contains("__voice__");
+                                if (bVar3)
+                                {
+                                    if ((GVar29.mDownload_voice) == GameDefine.eDOWNLOAD_VOICE.JPN)
+                                    {
+                                        pFVar14 = this_03.FHBPENELEHB[iVar24];
+                                        pSVar6 = pFVar14.mName;
+                                        ppSVar21 = "__voice__jpn";
+                                    }
+                                    else
+                                    {
+                                        if ((GVar29.mDownload_voice) != GameDefine.eDOWNLOAD_VOICE.KOR)
+                                        {
+                                            iVar24 = iVar24 + (1);
+                                            continue;
+                                        }
+                                        pFVar14 = this_03.FHBPENELEHB[iVar24];
+                                        pSVar6 = pFVar14.mName;
+                                        ppSVar21 = "__voice__kor";
+                                    }
+                                    bVar3 = pSVar6.Contains(ppSVar21);
+                                    if (!(bVar3))
+                                    {
+                                        iVar24 = iVar24 + (1);
+                                        continue;
+                                    }
+                                    pIVar8 = valid_patch_info_voice;
+                                }
+                                else
+                                {
+                                    pPVar17 = this_03.FHBPENELEHB[iVar24];
+                                    bVar3 = IsGoodsPopupImg(pPVar17.mName);
+                                    if (bVar3)
+                                    {
+                                        pPVar17 = this_03.FHBPENELEHB[iVar24];
+                                        bVar3 = IsValidGoodsPopupImg(pPVar17.mName);
+                                        if (!(bVar3))
+                                        {
+                                            iVar24 = iVar24 + (1);
+                                            continue;
+                                        }
+                                    }
+                                    pIVar8 = valid_patch_info;
+                                }
+                                var pMVar7 = this_03.FHBPENELEHB[iVar24];
+                                pIVar8.AddForm(pMVar7);
+                                iVar24 = iVar24 + (1);
+                                continue;
+                            }
+                            pFVar15 = this_03.FHBPENELEHB[iVar24];
+                            pFVar14.mHash128 = pFVar15.mHash128;
+                        }
+                        iVar24 = iVar24 + (1);
+                    } while (true);
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                pSVar6 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+                pSVar6 = string.Format("{0}/{1}{2}", pSVar6, patch_index, ".inf");
+                var pMVar7 = pSVar6.Replace("\\", "/");
+                FFEKDDIJALJ = pMVar7;
+                pSVar6 = Patch.Path.CDN_VERSION_INDEX_PATH;
+                path2 = patch_index;
+                pSVar6 = System.IO.Path.Combine(pSVar6, path2);
+                pSVar6 = string.Format("{0}/{1}", pSVar6, Patch.Path.DATA_INFO_FILE_NAME);
+                pMVar7 = null;
+                pSVar6 = pSVar6.Replace("\\", "/");
+                routine = this_03.DownloadFile(pSVar6, FFEKDDIJALJ);
+                pCVar9 = this_03.StartCoroutine(routine);
+                HNDLHAEMIJF = pCVar9;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+    }
+
+    public bool IsValidGoodsPopupImg(string IBNNNEKJJJF)
+    {
+        bool bVar1;
+        GameInfo pGVar2;
+        string pSVar3;
+        string pSVar5;
+
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_kor");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.Korean.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_zhcn");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.ChineseSimplified.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_zhtw");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.ChineseTraditional.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_eng");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.English.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_jpn");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.Japanese.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true; 
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_frn");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.French.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_ger");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.German.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_tha");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.Thai.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_esp");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.Spanish.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_prt");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.Portuguese.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        bVar1 = IBNNNEKJJJF.Contains("atlas_sg_rus");
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            pSVar3 = pGVar2.CurrentLanguage;
+            pSVar5 = GameDefine.ELANGUAGE_TYPE.Russian.ToString();
+            bVar1 = pSVar3 == pSVar5;
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

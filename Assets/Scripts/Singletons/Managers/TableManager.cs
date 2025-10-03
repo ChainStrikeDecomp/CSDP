@@ -14,6 +14,7 @@ using System.Runtime.Serialization.Formatters.Binary;
 using static NetworkManager;
 using static GameDefine.EquipmentCostumeSkillRscTableStr;
 using static GameDefine.StoryTableStr;
+using static UPResourceManager;
 
 public class TableManager : MonoSingletonT<TableManager>
 {
@@ -2205,7 +2206,7 @@ Load_LocalTableData_Binary_Top:
         bool bVar1;
         string pSVar3;
         TableManager this_00;
-        int iStack_34;
+        EConnectDataTableFileName iStack_34;
 
         while (true)
         {
@@ -2220,7 +2221,7 @@ Load_LocalTableData_Binary_Top:
                     pSVar3 = string.Concat("ConnectTableData_", pSVar3);
                     this_00.SendMessage(pSVar3, SendMessageOptions.RequireReceiver);
                     iStack_34 = (iStack_34) + (1);
-                } while ((iStack_34) < (0x1d));
+                } while ((iStack_34) < EConnectDataTableFileName.MAC_COUNT);
                 TableManager.IsLoaded = true;
                 bVar1 = false;
             }
@@ -4161,19 +4162,19 @@ Load_LocalTableData_Binary_Top:
                         iVar17 = int.Parse(this_00[uVar44, 0x13]);
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x16]);
-                        plVar26[4] = pSVar29;
+                        plVar26[0] = pSVar29;
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x17]);
-                        plVar26[5] = pSVar29;
+                        plVar26[1] = pSVar29;
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x18]);
-                        plVar26[6] = pSVar29;
+                        plVar26[2] = pSVar29;
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x19]);
-                        plVar26[7] = pSVar29;
+                        plVar26[3] = pSVar29;
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x1a]);
-                        plVar26[8] = pSVar29;
+                        plVar26[4] = pSVar29;
                         if ((bVar7) != (0))
                         {
                             uVar45 = 0;
@@ -4181,7 +4182,7 @@ Load_LocalTableData_Binary_Top:
                             {
                                 GVar30 = new();
                                 GVar30.mSpellTableIDList = new();
-                                pSVar29 = plVar26[(uVar45) + (4)];
+                                pSVar29 = plVar26[uVar45];
                                 pCVar31 = new char[1];
                                 pCVar31[0] = ';';
                                 pSVar32 = pSVar29.Split(pCVar31);
@@ -4342,26 +4343,26 @@ Load_LocalTableData_Binary_Top:
                         uStack_1d0.mTotalHitValue = byte.Parse(this_00[uVar44, 0x15]);
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x16]);
-                        plVar26[4] = pSVar29;
+                        plVar26[0] = pSVar29;
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x17]);
-                        plVar26[5] = pSVar29;
+                        plVar26[1] = pSVar29;
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x18]);
-                        plVar26[6] = pSVar29;
+                        plVar26[2] = pSVar29;
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x19]);
-                        plVar26[7] = pSVar29;
+                        plVar26[3] = pSVar29;
                         lVar39 = this_00.GetLength(1);
                         pSVar29 = this.SafeToString(this_00[uVar44, 0x1a]);
-                        plVar26[8] = pSVar29;
+                        plVar26[4] = pSVar29;
                         if ((uStack_1d0.mTotalHitValue) != (0))
                         {
                             uVar43 = 0;
                             do
                             {
                                 GVar30.mSpellTableIDList = new();
-                                pSVar29 = plVar26[(uVar43) + (4)];
+                                pSVar29 = plVar26[uVar43];
                                 pCVar31 = new char[1];
                                 pCVar31[0] = ';';
                                 pSVar32 = pSVar29.Split(pCVar31);
@@ -6538,6 +6539,7 @@ Load_LocalTableData_Binary_Top:
                 do
                 {
                     iStack_110 = new();
+                    iStack_110.mMaterialCharGroupID = new();
                     lVar11 = this_00.GetLength(1);
                     key = int.Parse(this_00[uVar13, 0]);
                     iStack_110.mID = key;
@@ -14319,7 +14321,7 @@ Load_LocalTableData_Binary_Top:
         UI_Title JMHCOIGENCD = null;
         float FLFJKLFIKHB = 0;
         int MIHOOCHPFGO = 0;
-        int CDLNJBKJEBL = 0;
+        TableManager.ETableFileName CDLNJBKJEBL = TableManager.ETableFileName.DESCRIPTION;
 
         int iVar1;
         int uVar2;
@@ -14338,7 +14340,7 @@ Load_LocalTableData_Binary_Top:
         Coroutine pCVar15;
         string ppSVar16;
         TableManager this_02;
-        int piVar18;
+        TableManager.ETableFileName piVar18;
         ETableFileName MBPNNAOKPEG;
         string pSVar19;
         string pSVar20;
@@ -14367,26 +14369,9 @@ Load_LocalTableData_Binary_Top:
             if ((iVar1) == (1))
             {
                 DKPPOLODFOJ = -(1);
-                MBPNNAOKPEG = (CDLNJBKJEBL) + (TableManager.ETableFileName.DESCRIPTION_1);
-                CDLNJBKJEBL = (int)MBPNNAOKPEG;
-                pUVar14 = UPResourceManager.Instance;
-                pUVar14.ClearMemoryAndResource();
-                routine = this_02.ConnectTableDatas();
-                pCVar15 = this_02.StartCoroutine(routine);
-                iVar6 = 2;
-                HNDLHAEMIJF = pCVar15;
-                bVar5 = true;
-                DKPPOLODFOJ = iVar6;
-
-                if (bVar5)
-                {
-                    yield return HNDLHAEMIJF;
-                    continue;
-                }
-                else
-                {
-                    yield break;
-                }
+                MBPNNAOKPEG = (CDLNJBKJEBL) + 1;
+                CDLNJBKJEBL = MBPNNAOKPEG;
+                goto TopOfLoop;
             }
             if ((iVar1) != (0))
             {
@@ -14406,9 +14391,10 @@ Load_LocalTableData_Binary_Top:
             FLFJKLFIKHB = fVar21;
             MIHOOCHPFGO = 0;
             CDLNJBKJEBL = 0;
-            piVar18 = CDLNJBKJEBL;
+        TopOfLoop:
             while ((int)MBPNNAOKPEG < 122)
-	        {
+            {
+                piVar18 = CDLNJBKJEBL;
                 bVar5 = this_02.IsNeedLoadClient(MBPNNAOKPEG);
                 if (bVar5)
                 {
@@ -14422,7 +14408,7 @@ Load_LocalTableData_Binary_Top:
                     pSVar8 = IOEIOJKAPIP;
                     GDAPOOBHGNI = pSVar19;
                     pSVar19 = Application.persistentDataPath;
-                    iVar1 = piVar18;
+                    iVar1 = (int)piVar18;
                     if (iVar1 == 70 || iVar1 == 71 || iVar1 == 72 || iVar1 == 73 || iVar1 == 74)
                     {
                         pSVar20 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
@@ -14477,7 +14463,7 @@ Load_LocalTableData_Binary_Top:
                         break;
                     }
                     pSVar19 = GDAPOOBHGNI;
-                    if (piVar18 == 70 || piVar18 == 71 || piVar18 == 72 || piVar18 == 73 || piVar18 == 74)
+                    if ((int)piVar18 == 70 || (int)piVar18 == 71 || (int)piVar18 == 72 || (int)piVar18 == 73 || (int)piVar18 == 74)
                     {
                         pSVar19 = pSVar19.ToUpper();
                         ppSVar16 = "LoadData_Binary_";
@@ -14500,7 +14486,7 @@ Load_LocalTableData_Binary_Top:
                     fVar21 = Time.realtimeSinceStartup;
                     if ((0.15f) < ((fVar21) - (FLFJKLFIKHB)))
                     {
-                        uVar2 = piVar18;
+                        uVar2 = (int)piVar18;
                         fVar21 = Time.realtimeSinceStartup;
                         FLFJKLFIKHB = fVar21;
                         pUVar9 = JMHCOIGENCD;
@@ -14515,12 +14501,12 @@ Load_LocalTableData_Binary_Top:
                             {
                                 fVar21 = 0.0f;
                             }
-                            JMHCOIGENCD.SetLoadingProgress(fVar21, (((piVar18) / (122.0f)) * (0.49f)) + (0.3f));
+                            JMHCOIGENCD.SetLoadingProgress(fVar21, ((((int)piVar18) / (122.0f)) * (0.49f)) + (0.3f));
                         }
                         if ((MIHOOCHPFGO) == (0))
                         {
                             iVar6 = 1;
-                            if ((piVar18) < (0x39))
+                            if (((int)piVar18) < (0x39))
                             {
                                 pCVar15 = null;
                                 goto LAB_01858c20;
@@ -14534,8 +14520,8 @@ Load_LocalTableData_Binary_Top:
                         goto LAB_01858c20;
                     }
                 }
-                MBPNNAOKPEG = (CDLNJBKJEBL) + (TableManager.ETableFileName.DESCRIPTION_1);
-                CDLNJBKJEBL = (int) MBPNNAOKPEG;
+                MBPNNAOKPEG = (CDLNJBKJEBL) + 1;
+                CDLNJBKJEBL = MBPNNAOKPEG;
             }
             pUVar14 = UPResourceManager.Instance;
             pUVar14.ClearMemoryAndResource();
@@ -14561,6 +14547,235 @@ Load_LocalTableData_Binary_Top:
     public List<ContentsDownloadRsc> GetContentsDownloadRscTables()
     {
         return this.HEAMFBJCGOE;
+    }
+
+    public void SetTestFunctionControlStr()
+    {
+        return;
+    }
+
+    public void ParseFunctionControl(Dictionary<string, object> JBMDFANLJNF)
+    {
+        byte bVar1;
+        bool bVar2;
+        int iVar3;
+        Dictionary<string, object> pDVar4;
+        string pSVar4;
+        bool uVar5;
+        Dictionary<string, object> this_00;
+        object pUVar6;
+        List<object> pLVar7;
+        object pDVar8;
+        string pSVar9;
+        char[] pCVar10;
+        string[] pSVar12;
+        List<object> this_01;
+        List<string> this_02;
+        List<int> this_03;
+        List<string> pLVar7_li = new();
+        uint uVar14;
+        int iVar15;
+        KeyValuePair<string, object> KVar16;
+        Dictionary<string, object>.Enumerator auStack_c8;
+        FunctionControlStr auStack_c8_fn;
+        KeyValuePair<string, object> auStack_a0;
+        Dictionary<string, object>.Enumerator pDStack_90;
+
+        if (((JBMDFANLJNF) != (null)) && JBMDFANLJNF.ContainsKey("control_list") && JBMDFANLJNF["control_list"] != null)
+        {
+            pDVar4 = JBMDFANLJNF["control_list"] as Dictionary<string, object>;
+            pSVar4 = SystemInfo.deviceModel;
+            pSVar4 = pSVar4.ToLower();
+            this.OLEMNFFNGHE = pSVar4;
+            pSVar4 = pSVar4.Replace(',', '_');
+            this.OLEMNFFNGHE = pSVar4;
+            this.CBODMJPCIHG.Clear();
+            auStack_c8 = pDVar4.GetEnumerator();
+            pDStack_90 = auStack_c8;
+            uVar5 = pDStack_90.MoveNext();
+            while (uVar5)
+            {
+                KVar16 = pDStack_90.Current;
+                auStack_a0 = KVar16;
+                pSVar4 = auStack_a0.Key;
+                KVar16 = pDStack_90.Current;
+                auStack_a0 = KVar16;
+                this_00 = auStack_a0.Value as Dictionary<string, object>;
+                bVar2 = pSVar4.Equals("Version");
+                if (!(bVar2))
+                {
+                    pUVar6 = this_00["device"];
+                    if ((pUVar6) == (null))
+                    {
+                        this_02 = null;
+                    }
+                    else
+                    {
+                        pLVar7 = this_00["device"] as List<object>;
+                        pDVar8 = pLVar7[0];
+                        pSVar9 = this.SafeToString(pDVar8);
+                        bVar2 = string.IsNullOrEmpty(pSVar9);
+                        this_02 = null;
+                        if (!(bVar2))
+                        {
+                            this_02 = new();
+                            pCVar10 = new char[1];
+                            pCVar10[0] = ';';
+                            pSVar12 = pSVar9.Split(pCVar10);
+                            uVar14 = 0;
+                            while (true)
+                            {
+                                if ((pSVar12.Length) <= (uVar14))
+                                {
+                                    break;
+                                }
+                                var pDVar8_s = pSVar12[uVar14].ToLower();
+                                this_02.Add(pDVar8_s);
+                                uVar14 = (uVar14) + (1);
+                            }
+                        }
+                    }
+                    pUVar6 = this_00["control_int"];
+                    if ((pUVar6) == (null))
+                    {
+                        this_03 = null;
+                    }
+                    else
+                    {
+                        pLVar7 = this_00["control_int"] as List<object>;
+                        this_03 = null;
+                        iVar15 = 0;
+                        while (true)
+                        {
+                            iVar3 = pLVar7.Count;
+                            if ((iVar3) <= (iVar15))
+                            {
+                                break;
+                            }
+                            pDVar8 = pLVar7[iVar15];
+                            pSVar9 = this.SafeToString(pDVar8);
+                            bVar2 = string.IsNullOrEmpty(pSVar9);
+                            if (!(bVar2))
+                            {
+                                if ((this_03) == (null))
+                                {
+                                    this_03 = new();
+                                }
+                                pCVar10 = new char[1];
+                                pCVar10[0] = ';';
+                                pSVar12 = pSVar9.Split(pCVar10);
+                                uVar14 = 0;
+                                while (true)
+                                {
+                                    if ((pSVar12.Length) <= (uVar14))
+                                    {
+                                        break;
+                                    }
+                                    iVar3 = this.SafeToInt32(pSVar12[uVar14]);
+                                    this_03.Add(iVar3);
+                                    uVar14 = (uVar14) + (1);
+                                }
+                            }
+                            iVar15 = (iVar15) + (1);
+                        }
+                    }
+                    pUVar6 = this_00["control_string"];
+                    if ((pUVar6) == (null))
+                    {
+                        pLVar7 = null;
+                    }
+                    else
+                    {
+                        this_01 = this_00["control_string"] as List<object>;
+                        pLVar7_li = null;
+                        iVar15 = 0;
+                        while (true)
+                        {
+                            iVar3 = this_01.Count;
+                            if ((iVar3) <= (iVar15))
+                            {
+                                break;
+                            }
+                            pDVar8 = this_01[iVar15];
+                            pSVar9 = this.SafeToString(pDVar8);
+                            bVar2 = string.IsNullOrEmpty(pSVar9);
+                            if (!(bVar2))
+                            {
+                                if ((pLVar7_li) == (null))
+                                {
+                                    pLVar7_li = new();
+                                }
+                                pCVar10 = new char[1];
+                                pCVar10[0] = ';';
+                                pSVar12 = pSVar9.Split(pCVar10);
+                                uVar14 = 0;
+                                while (true)
+                                {
+                                    if ((pSVar12.Length) <= (uVar14))
+                                    {
+                                        break;
+                                    }
+                                    pLVar7_li.Add(pSVar12[uVar14]);
+                                    uVar14 = (uVar14) + (1);
+                                }
+                            }
+                            iVar15 = (iVar15) + (1);
+                        }
+                    }
+                    bVar2 = this.CBODMJPCIHG.ContainsKey(pSVar4);
+                    if (bVar2)
+                    {
+                        pUVar6 = this_00["control_int"];
+                        if ((pUVar6) != (null))
+                        {
+                            pLVar7 = this_00["control_int"] as List<object>;
+                            iVar15 = 0;
+                            while (true)
+                            {
+                                iVar3 = pLVar7.Count;
+                                if ((iVar3) <= (iVar15))
+                                {
+                                    break;
+                                }
+                                pDVar8 = pLVar7[iVar15];
+                                iVar3 = this.SafeToInt32(pDVar8);
+                                auStack_c8_fn = this.CBODMJPCIHG[pSVar4];
+                                auStack_c8_fn.mListControlInt.Add(iVar3);
+                                iVar15 = (iVar15) + (1);
+                            }
+                        }
+                        pUVar6 = this_00["control_string"];
+                        if ((pUVar6) != (null))
+                        {
+                            pLVar7 = this_00["control_string"] as List<object>;
+                            iVar15 = 0;
+                            while (true)
+                            {
+                                iVar3 = pLVar7.Count;
+                                if ((iVar3) <= (iVar15))
+                                {
+                                    break;
+                                }
+                                pDVar8 = pLVar7[iVar15];
+                                var pDVar8_s = this.SafeToString(pDVar8);
+                                auStack_c8_fn = this.CBODMJPCIHG[pSVar4];
+                                auStack_c8_fn.mListControlString.Add(pDVar8_s);
+                                iVar15 = (iVar15) + (1);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        auStack_c8_fn.mListDevice = this_02;
+                        auStack_c8_fn.mListControlInt = this_03;
+                        auStack_c8_fn.mListControlString = pLVar7_li;
+                        this.CBODMJPCIHG.Add(pSVar4, auStack_c8_fn);
+                    }
+                }
+                uVar5 = pDStack_90.MoveNext();
+            }
+        }
+        return;
     }
 
 }

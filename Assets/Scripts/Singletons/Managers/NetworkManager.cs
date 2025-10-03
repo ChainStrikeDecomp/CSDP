@@ -348,12 +348,11 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         bool uVar5;
         HttpData this_00;
         string pSVar6;
-        Action<Dictionary<string, object>> pDVar7;
-        object FJIFEIABLFE;
+        Delegate pDVar7;
         string ppSVar10;
         float fVar11;
         Queue<HttpData>.Enumerator local_88;
-        int local_87;
+        Queue<HttpData>.Enumerator local_70;
 
         if (((this.ODCMLPPKNCD) == (null)) && (BMFGGHICFHL))
         {
@@ -366,8 +365,8 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
             {
                 if ((DEIHIEHAEBC) != (null))
                 {
-                    pDVar7 = Delegate.Combine(BMNGCPCMGPJ.OnReceiveDataEvent, DEIHIEHAEBC) as Action<Dictionary<string, object>>;
-                    BMNGCPCMGPJ.OnReceiveDataEvent = pDVar7;
+                    pDVar7 = Delegate.Combine(BMNGCPCMGPJ.OnReceiveDataEvent, DEIHIEHAEBC);
+                    BMNGCPCMGPJ.OnReceiveDataEvent = pDVar7 as Action<Dictionary<string, object>>;
                 }
                 this.DKBBPNEHDHE.Enqueue(BMNGCPCMGPJ);
                 fVar11 = Time.realtimeSinceStartup;
@@ -379,26 +378,25 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                 {
                     pSVar4 = BMNGCPCMGPJ.API_Name;
                     pSVar6 = BMNGCPCMGPJ.ToJson();
-                    local_87 = this.DKBBPNEHDHE.Count;
-                    FJIFEIABLFE = local_87.ToString();
-                    pSVar4 = UtilityClass.StrFormat("Send Data [{2}.{0}] : {1}", pSVar4, pSVar6, FJIFEIABLFE);
+                    pSVar4 = UtilityClass.StrFormat("Send Data [{2}.{0}] : {1}", pSVar4, pSVar6, this.DKBBPNEHDHE.Count.ToString());
                     LogClass.DebugLog(pSVar4, LogClass.EDEBUG_CATEGORY.DEBUG_NETWORK, 0, null);
                 }
                 return true;
             }
             local_88 = this.DKBBPNEHDHE.GetEnumerator();
+            local_70 = local_88;
             do
             {
-                uVar5 = local_88.MoveNext();
-                if (uVar5)
+                uVar5 = local_70.MoveNext();
+                if (!uVar5)
                 {
                     fVar11 = Time.realtimeSinceStartup;
-                    if ((0.1f) <= ((fVar11) - (this.IAPGLLJEPLF)))
+                    if ((0.1) <= ((fVar11) - (this.IAPGLLJEPLF)))
                     {
                         if ((DEIHIEHAEBC) != (null))
                         {
-                            pDVar7 = Delegate.Combine(BMNGCPCMGPJ.OnReceiveDataEvent, DEIHIEHAEBC) as Action<Dictionary<string, object>>;
-                            BMNGCPCMGPJ.OnReceiveDataEvent = pDVar7;
+                            pDVar7 = Delegate.Combine(BMNGCPCMGPJ.OnReceiveDataEvent, DEIHIEHAEBC);
+                            BMNGCPCMGPJ.OnReceiveDataEvent = pDVar7 as Action<Dictionary<string, object>>;
                         }
                         this.DKBBPNEHDHE.Enqueue(BMNGCPCMGPJ);
                         fVar11 = Time.realtimeSinceStartup;
@@ -410,9 +408,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                         {
                             pSVar4 = BMNGCPCMGPJ.API_Name;
                             pSVar6 = BMNGCPCMGPJ.ToJson();
-                            local_87 = this.DKBBPNEHDHE.Count;
-                            FJIFEIABLFE = local_87.ToString();
-                            pSVar4 = UtilityClass.StrFormat("Send Data [{2}.{0}] : {1}", pSVar4, pSVar6, FJIFEIABLFE);
+                            pSVar4 = UtilityClass.StrFormat("Send Data [{2}.{0}] : {1}", pSVar4, pSVar6, this.DKBBPNEHDHE.Count.ToString());
                             LogClass.DebugLog(pSVar4, LogClass.EDEBUG_CATEGORY.DEBUG_NETWORK, 0, null);
                         }
                         return true;
@@ -423,8 +419,8 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                     {
                         if ((DEIHIEHAEBC) != (null))
                         {
-                            pDVar7 = Delegate.Combine(BMNGCPCMGPJ.OnReceiveDataEvent, DEIHIEHAEBC) as Action<Dictionary<string, object>>;
-                            BMNGCPCMGPJ.OnReceiveDataEvent = pDVar7;
+                            pDVar7 = Delegate.Combine(BMNGCPCMGPJ.OnReceiveDataEvent, DEIHIEHAEBC);
+                            BMNGCPCMGPJ.OnReceiveDataEvent = pDVar7 as Action<Dictionary<string, object>>;
                         }
                         this.DKBBPNEHDHE.Enqueue(BMNGCPCMGPJ);
                         fVar11 = Time.realtimeSinceStartup;
@@ -436,9 +432,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                         {
                             pSVar4 = BMNGCPCMGPJ.API_Name;
                             pSVar6 = BMNGCPCMGPJ.ToJson();
-                            local_87 = this.DKBBPNEHDHE.Count;
-                            FJIFEIABLFE = local_87.ToString();
-                            pSVar4 = UtilityClass.StrFormat("Send Data [{2}.{0}] : {1}", pSVar4, pSVar6, FJIFEIABLFE);
+                            pSVar4 = UtilityClass.StrFormat("Send Data [{2}.{0}] : {1}", pSVar4, pSVar6, this.DKBBPNEHDHE.Count.ToString());
                             LogClass.DebugLog(pSVar4, LogClass.EDEBUG_CATEGORY.DEBUG_NETWORK, 0, null);
                         }
                         return true;
@@ -446,10 +440,10 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                     pSVar4 = BMNGCPCMGPJ.API_Name;
                     ppSVar10 = "Took too long to send packet ({0})";
                     pSVar4 = UtilityClass.StrFormat(ppSVar10, pSVar4);
-                    UtilityClass.DeviceTestLogger(pSVar4, "");
+                    UtilityClass.DeviceTestLogger(pSVar4, string.Empty);
                     return false;
                 }
-                this_00 = local_88.Current;
+                this_00 = local_70.Current;
                 pSVar4 = this_00.API_Name;
                 pSVar6 = BMNGCPCMGPJ.API_Name;
                 iVar3 = pSVar4.CompareTo(pSVar6);
@@ -458,7 +452,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
             ppSVar10 = "Failed to send packet ({0})";
             pSVar4 = UtilityClass.StrFormat(ppSVar10, pSVar4);
         }
-        UtilityClass.DeviceTestLogger(pSVar4, "");
+        UtilityClass.DeviceTestLogger(pSVar4, string.Empty);
         return false;
     }
 

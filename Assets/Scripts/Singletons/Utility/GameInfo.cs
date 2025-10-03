@@ -218,6 +218,7 @@ public class GameInfo : SingletonT<GameInfo>
     public string CDN_BASE_URL
     {
         get => _JEIHKBKMKAE_k__BackingField;
+        set => _JEIHKBKMKAE_k__BackingField = value;
     }
 
     public GameDefine.StageStr CurrentStage

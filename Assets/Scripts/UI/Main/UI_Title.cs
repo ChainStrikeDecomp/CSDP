@@ -1109,10 +1109,12 @@ public class UI_Title : BaseMainUI
                         pTVar9 = TableManager.Instance;
                         iVar3 = pTVar9.GetBlockedFunctionControlInt("patch_popsize");
                     }
+                    /*
                     else
                     {
                         iVar3 = 1;
                     }
+                    */
                     pGVar17 = this.IKEOOINJFPJ;
                     UtilityClass.SetActiveSafe(pGVar17, (fVar20) < (iVar3));
                     if ((fVar20) < (iVar3))
@@ -1208,7 +1210,7 @@ public class UI_Title : BaseMainUI
                     }
                     else
                     {
-                        fVar20 = (OKOKNBHEDAN) / (CEHKNNDHKHG);
+                        fVar20 = ((float) OKOKNBHEDAN) / ((float) CEHKNNDHKHG);
                     }
                     this.OBDMCCCDIFN.value = fVar20;
                     this_02 = this.IPPJLFDHDHD;
@@ -1226,7 +1228,9 @@ public class UI_Title : BaseMainUI
                             fVar20 = 0.0f;
                             if (DIEIMAPCLDP != null)
                             {
-                                fVar20 = ((long) ODICDFOPJHL) / ((long) DIEIMAPCLDP);
+                                long tODICDFOPJHL = (long)ODICDFOPJHL;
+                                long tDIEIMAPCLDP = (long)DIEIMAPCLDP;
+                                fVar20 = ((float)tODICDFOPJHL) / ((float)tDIEIMAPCLDP);
                             }
                         }
                         if ((this.OPOHODLPIPL) != (null))
