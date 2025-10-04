@@ -27,4 +27,13 @@ public class BattleToolManager : SingletonT<BattleToolManager>
         throw new NotImplementedException();
     }
 
+    internal int GetSceneCharacterTableID()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal int GetSceneCharacterSkillID()
+    {
+        throw new NotImplementedException();
+    }
 }

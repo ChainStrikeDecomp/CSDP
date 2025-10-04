@@ -332,4 +332,29 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
     {
         throw new NotImplementedException();
     }
+
+    public void AddItem(TutorialTableStr FPFPKMALOOM)
+    {
+        int key;
+        bool bVar1;
+        Pack pCVar2;
+        SortedDictionary<int, Pack> this_00;
+        TutorialTableStr GStack_1c0;
+        TutorialTableStr auStack_100;
+
+        bVar1 = this.FNEDCPPCJAL.ContainsKey(FPFPKMALOOM.mID);
+        if (!(bVar1))
+        {
+            this_00 = this.FNEDCPPCJAL;
+            key = FPFPKMALOOM.mID;
+            pCVar2 = new();
+            this_00[key] = pCVar2;
+        }
+        pCVar2 = this.FNEDCPPCJAL[FPFPKMALOOM.mID];
+        auStack_100 = FPFPKMALOOM;
+        GStack_1c0 = auStack_100;
+        pCVar2.Add(GStack_1c0);
+        return;
+    }
+
 }

@@ -335,6 +335,28 @@ namespace Tutorial
                 }
             }
 
+            public void Add(TutorialTableStr FPFPKMALOOM)
+            {
+                int iVar1;
+                Step this_02;
+                List<Step> this_03;
+                List<Step> this_04;
+                TutorialTableStr GStack_1c0;
+                TutorialTableStr auStack_100;
+
+                auStack_100 = FPFPKMALOOM;
+                this_04 = this.mSteps;
+                iVar1 = this_04.FindIndex((LBMMGPPOFME) => auStack_100.mID == LBMMGPPOFME.mID && auStack_100.mOrder == LBMMGPPOFME.mOrder);
+                if ((iVar1) < (0))
+                {
+                    this_03 = this.mSteps;
+                    GStack_1c0 = auStack_100;
+                    this_02 = new(GStack_1c0);
+                    this_03.Add(this_02);
+                }
+                return;
+            }
+
         }
     }
 }

@@ -6539,7 +6539,12 @@ Load_LocalTableData_Binary_Top:
                 do
                 {
                     iStack_110 = new();
+                    iStack_110.mBornGrade = new();
                     iStack_110.mMaterialCharGroupID = new();
+                    iStack_110.mRequiredGrade = new();
+                    iStack_110.mRequiredAwaken = new();
+                    iStack_110.mRequiredTranscendence = new();
+                    iStack_110.mRequiredLegend = new();
                     lVar11 = this_00.GetLength(1);
                     key = int.Parse(this_00[uVar13, 0]);
                     iStack_110.mID = key;
@@ -9907,12 +9912,13 @@ Load_LocalTableData_Binary_Top:
                     ppSVar1 = pGVar5[lVar10];
                     uVar16 = (uVar16) + (3);
                     lVar10 = (lVar10) + 1;
-                    ppSVar1.mSubTitleDescriptionStr = value;
-                    ppSVar1.mDescriptionIDStr = null;
-                    ppSVar1.mDescritionStr = pSVar9;
-                    ppSVar1.mAtlasStr = null;
-                    ppSVar1.mSpriteStr = pSVar12;
-                    ppSVar1.mSubTitleDescriptionIDStr = pSVar14;
+                    ppSVar1.mSubTitleDescriptionIDStr = value;
+                    ppSVar1.mDescriptionIDStr = pSVar9;
+                    ppSVar1.mAtlasStr = pSVar12;
+                    ppSVar1.mSpriteStr = pSVar14;
+                    ppSVar1.mDescritionStr = null;
+                    ppSVar1.mSubTitleDescriptionStr = null;
+                    pGVar5[lVar10 - 1] = ppSVar1;
                 } while ((uVar13) != (5));
                 lVar10 = this_00.GetLength(1);
                 iVar4 = int.Parse(this_00[uVar15, 0x11]);
@@ -14776,6 +14782,2056 @@ Load_LocalTableData_Binary_Top:
             }
         }
         return;
+    }
+
+    public void ConnectTableData_BG_SKIN()
+    {
+        string pSVar3;
+        string pSVar4;
+        int iVar5;
+        Dictionary<int, BG_SkinStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar6;
+        string pSVar7;
+        string pSVar8;
+        int index;
+        Dictionary<int, BG_SkinStr> pDVar9;
+        BG_SkinStr auStack_d0;
+        BG_SkinStr auStack_90;
+
+        collection = this.AMKBEPDCFCF.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar5 = this_00.Count;
+            if ((iVar5) <= (index))
+            {
+                return;
+            }
+            pDVar9 = this.AMKBEPDCFCF;
+            iVar5 = this_00[index];
+            if ((pDVar9) == (null))
+            {
+                break;
+            }
+            auStack_d0 = pDVar9[iVar5];
+            pSVar4 = auStack_d0.mRscStr;
+            pSVar3 = auStack_d0.mThumbNailRscStr;
+            pSVar8 = auStack_d0.mDetailStr;
+            pSVar7 = auStack_d0.mTargetStr;
+            pSVar6 = this.GetDescription(auStack_d0.mTitleStr);
+            pSVar7 = this.GetDescription(pSVar7);
+            pSVar8 = this.GetDescription(pSVar8);
+            pDVar9 = this.AMKBEPDCFCF;
+            iVar5 = this_00[index];
+            auStack_90 = auStack_d0;
+            auStack_90.mRscStr = pSVar4;
+            auStack_90.mThumbNailRscStr = pSVar3;
+            auStack_90.mTitleStr = pSVar6;
+            auStack_90.mTargetStr = pSVar7;
+            auStack_90.mDetailStr = pSVar8;
+            pDVar9[iVar5] = auStack_90;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_CHAR_SPELL()
+    {
+        int iVar17;
+        Dictionary<int, SpellTableStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar18;
+        int index;
+        Dictionary<int, SpellTableStr> pDVar19;
+        SpellTableStr auStack_138;
+        SpellTableStr auStack_b0;
+
+        collection = this.mSpellTableDictionary.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar17 = this_00.Count;
+            if ((iVar17) <= (index))
+            {
+                return;
+            }
+            pDVar19 = this.mSpellTableDictionary;
+            iVar17 = this_00[index];
+            if ((pDVar19) == (null))
+            {
+                break;
+            }
+            auStack_138 = pDVar19[iVar17];
+            pSVar18 = this.GetDescription(auStack_138.mSpellExplanationInDescriptionTableStr);
+            pDVar19 = this.mSpellTableDictionary;
+            iVar17 = this_00[index];
+            auStack_b0.mChangeValue02 = auStack_138.mChangeValue02;
+            auStack_b0.mTextColorEnum = auStack_138.mTextColorEnum;
+            auStack_b0.mTextShowTypeEnum_WhenApplySpell = auStack_138.mTextShowTypeEnum_WhenApplySpell;
+            auStack_b0.mTextShowTypeEnum_WhenDamageState = auStack_138.mTextShowTypeEnum_WhenDamageState;
+            auStack_b0.mTypeEnum = auStack_138.mTypeEnum;
+            auStack_b0.mCategoryTypeEnum01 = auStack_138.mCategoryTypeEnum01;
+            auStack_b0.mFunctionTypeEnum = auStack_138.mFunctionTypeEnum;
+            auStack_b0.mBaseValue01Enum = auStack_138.mBaseValue01Enum;
+            auStack_b0.mBaseValue02Enum = auStack_138.mBaseValue02Enum;
+            auStack_b0.mRemoveTypeEnum = auStack_138.mRemoveTypeEnum;
+            auStack_b0.mKeepTurn = auStack_138.mKeepTurn;
+            auStack_b0.mEquipmentSkillTypeEnum = auStack_138.mEquipmentSkillTypeEnum;
+            auStack_b0.mResistancePriority = auStack_138.mResistancePriority;
+            auStack_b0.mMaxOverlayCount = auStack_138.mMaxOverlayCount;
+            auStack_b0.mTableID = auStack_138.mTableID;
+            auStack_b0.mChangeValue01 = auStack_138.mChangeValue01;
+            auStack_b0.mCategoryTypeEnum02 = auStack_138.mCategoryTypeEnum02;
+            auStack_b0.mCheckSpellValue = auStack_138.mCheckSpellValue;
+            auStack_b0.mResourceTableID = auStack_138.mResourceTableID;
+            auStack_b0.mTermsTypeValue = auStack_138.mTermsTypeValue;
+            auStack_b0.mActiveRate = auStack_138.mActiveRate;
+            auStack_b0.mTargetGroupEnum = auStack_138.mTargetGroupEnum;
+            auStack_b0.mTargetTypeEnum = auStack_138.mTargetTypeEnum;
+            auStack_b0.mTargetCount = auStack_138.mTargetCount;
+            auStack_b0.mIsCanResistance = auStack_138.mIsCanResistance;
+            auStack_b0.mIsCanResistanceBoss = auStack_138.mIsCanResistanceBoss;
+            auStack_b0.mIsCanResistanceGimmick = auStack_138.mIsCanResistanceGimmick;
+            auStack_b0.mIsShowSpellText = auStack_138.mIsShowSpellText;
+            auStack_b0.mIsOverlapApply = auStack_138.mIsOverlapApply;
+            auStack_b0.mTermsTypeEnum = auStack_138.mTermsTypeEnum;
+            auStack_b0.mApplyLimitGroup = auStack_138.mApplyLimitGroup;
+            auStack_b0.mSpellExplanationInDescriptionTableStr = pSVar18;
+            pDVar19[iVar17] = auStack_b0;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_CHEAT()
+    {
+        return;
+    }
+
+    public void ConnectTableData_DUNGEON_CHAPTER()
+    {
+        string DACPJPKFMAG;
+        string pSVar1;
+        string DACPJPKFMAG_00;
+        int iVar2;
+        Dictionary<int, ChapterStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar3;
+        string pSVar4;
+        int index;
+        Dictionary<int, ChapterStr> pDVar6;
+        ChapterStr auStack_1e0;
+        ChapterStr auStack_f0;
+
+        collection = this.EEIMKBHNDOD.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            pDVar6 = this.EEIMKBHNDOD;
+            iVar2 = this_00[index];
+            if ((pDVar6) == (null))
+            {
+                break;
+            }
+            auStack_1e0 = pDVar6[iVar2];
+            DACPJPKFMAG_00 = auStack_1e0.mChapter_nameTableIDStr;
+            pSVar1 = auStack_1e0.mMapResourceName;
+            DACPJPKFMAG = auStack_1e0.mTapNameTableIDStr;
+            pSVar3 = this.GetDescription(DACPJPKFMAG);
+            pSVar4 = this.GetDescription(DACPJPKFMAG_00);
+            pDVar6 = this.EEIMKBHNDOD;
+            iVar2 = this_00[index];
+            auStack_f0 = auStack_1e0;
+            auStack_f0.mTapNameTableIDStr = DACPJPKFMAG;
+            auStack_f0.mMapResourceName = pSVar1;
+            auStack_f0.mChapter_nameTableIDStr = DACPJPKFMAG_00;
+            auStack_f0.mTapNameStr = pSVar3;
+            auStack_f0.mChapter_NameStr = pSVar4;
+            pDVar6[iVar2] = auStack_f0;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_DUNGEON_CLEAR_MISSION()
+    {
+        string pSVar1;
+        int iVar2;
+        Dictionary<int, DungeonClearMissionTableStr>.KeyCollection collection;
+        List<int> this_00;
+        Dictionary<int, List<InnerDungeonClearMissionTableStr>>.KeyCollection collection_00;
+        List<int> this_01;
+        List<InnerDungeonClearMissionTableStr> this_02;
+        string pSVar3;
+        Dictionary<int, List<InnerDungeonClearMissionTableStr>> this_03;
+        Dictionary<int, DungeonClearMissionTableStr> pDVar4;
+        int index;
+        int index_00;
+        int index_01;
+        DungeonClearMissionTableStr value;
+        InnerDungeonClearMissionTableStr GStack_80;
+
+        collection = this.GJMDKNLPMBD.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            pDVar4 = this.GJMDKNLPMBD;
+            iVar2 = this_00[index];
+            if ((pDVar4) == (null))
+            {
+                break;
+            }
+            value = pDVar4[iVar2];
+            this_03 = value.mClearMissionInfoByRoundDictionary;
+            collection_00 = this_03.Keys;
+            this_01 = new(collection_00);
+            index_00 = 0;
+            while (true)
+            {
+                iVar2 = this_01.Count;
+                if ((iVar2) <= (index_00))
+                {
+                    break;
+                }
+                iVar2 = this_01[index_00];
+                this_02 = this_03[iVar2];
+                index_01 = 0;
+                while (true)
+                {
+                    iVar2 = this_02.Count;
+                    if ((iVar2) <= (index_01))
+                    {
+                        break;
+                    }
+                    GStack_80 = this_02[index_01];
+                    iVar2 = GStack_80.mDescriptionTableID.Length;
+                    if ((iVar2) < (2))
+                    {
+                        pSVar3 = String.Empty;
+                        pSVar1 = GStack_80.mDescriptionStr;
+                    }
+                    else
+                    {
+                        pSVar3 = this.GetDescription(GStack_80.mDescriptionTableID);
+                        pSVar1 = GStack_80.mDescriptionStr;
+                    }
+                    GStack_80.mDescriptionStr = pSVar3;
+                    if ((this_02) == (null))
+                    {
+                        GStack_80.mDescriptionStr = pSVar1;
+                    }
+                    this_02[index_01] = GStack_80;
+                    index_01 = (index_01) + (1);
+                }
+                iVar2 = this_01[index_00];
+                this_03[iVar2] = this_02;
+                index_00 = (index_00) + (1);
+            }
+            pDVar4 = this.GJMDKNLPMBD;
+            iVar2 = this_00[index];
+            pDVar4[iVar2] = value;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_DUNGEON_PLACEMENT()
+    {
+        bool bVar3;
+        int iVar4;
+        Dictionary<int, PlacementTableStr>.KeyCollection collection;
+        List<int> this_00;
+        List<CharacterPlacementTableStr> this_01;
+        int index;
+        Dictionary<int, PlacementTableStr> pDVar6;
+        int index_00;
+        PlacementTableStr value;
+        CharacterTableStr GStack_578;
+        CharacterPlacementTableStr auStack_4c0;
+        CharacterPlacementTableStr auStack_1d8;
+
+        collection = this.MMJLINNLMFC.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar4 = this_00.Count;
+            if ((iVar4) <= (index))
+            {
+                return;
+            }
+            pDVar6 = this.MMJLINNLMFC;
+            iVar4 = this_00[index];
+            value = pDVar6[iVar4];
+            this_01 = value.mCharacterPlacementList;
+            index_00 = 0;
+            while (true)
+            {
+                iVar4 = this_01.Count;
+                if ((iVar4) <= (index_00))
+                {
+                    break;
+                }
+                auStack_4c0 = this_01[index_00];
+                iVar4 = auStack_4c0.mCharacterTableID;
+                GStack_578 = this.GetCharacterTable(iVar4);
+                bVar3 = (GStack_578.mCharacterStatType) == ECHARACTER_STAT_TYPE.NEXUS;
+                auStack_1d8 = auStack_4c0;
+                auStack_1d8.mTableID = auStack_4c0.mTableID;
+                auStack_1d8.mSlotNumber = auStack_4c0.mSlotNumber;
+                auStack_1d8.mCharacterTableID = iVar4;
+                auStack_1d8.mIsNexus = bVar3;
+                this_01[index_00] = auStack_1d8;
+                index_00 = (index_00) + (1);
+            }
+            pDVar6 = this.MMJLINNLMFC;
+            iVar4 = this_00[index];
+            if ((pDVar6) == (null))
+            {
+                break;
+            }
+            pDVar6[iVar4] = value;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_DUNGEON_RANK_MISSION()
+    {
+        int iVar1;
+        Dictionary<int, DungeonRankMissionTableStr>.KeyCollection collection;
+        List<int> this_00;
+        List<InnerDungeonRankMissionTableStr> this_01;
+        Dictionary<int, DungeonRankMissionTableStr> pDVar2;
+        int index;
+        int index_00;
+        string pSVar3;
+        string pSVar4;
+        DungeonRankMissionTableStr value;
+        InnerDungeonRankMissionTableStr GStack_a0;
+
+        collection = this.COPPFKAIABA.Keys;
+        this_00 = new(collection);
+        index_00 = 0;
+        do
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index_00))
+            {
+                return;
+            }
+            pDVar2 = this.COPPFKAIABA;
+            iVar1 = this_00[index_00];
+            value = pDVar2[iVar1];
+            this_01 = value.mRankMissionInfoList;
+            index = 0;
+            while (true)
+            {
+                iVar1 = this_01.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                GStack_a0 = this_01[index];
+                iVar1 = GStack_a0.mDescriptionTableID.Length;
+                if ((iVar1) < (2))
+                {
+                    pSVar3 = String.Empty;
+                }
+                else
+                {
+                    pSVar3 = this.GetDescription(GStack_a0.mDescriptionTableID);
+                }
+                iVar1 = GStack_a0.mReadyDescriptionTableID.Length;
+                if ((iVar1) < (2))
+                {
+                    pSVar4 = String.Empty;
+                }
+                else
+                {
+                    pSVar4 = this.GetDescription(GStack_a0.mReadyDescriptionTableID);
+                }
+                GStack_a0.mDescricptionStr = pSVar3;
+                GStack_a0.mReadyDescricptionStr = pSVar4;
+                this_01[index] = GStack_a0;
+                index = (index) + (1);
+            }
+            pDVar2 = this.COPPFKAIABA;
+            iVar1 = this_00[index_00];
+            pDVar2[iVar1] = value;
+            index_00 = (index_00) + (1);
+        } while (true);
+    }
+
+    public void ConnectTableData_DUNGEON_STAGE()
+    {
+        int key;
+        string DACPJPKFMAG;
+        string[] JJIFLGFEMEG;
+        bool bVar3;
+        int key_00;
+        int iVar4;
+        Dictionary<int, StageStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar5;
+        List<StageStr> pLVar6;
+        int index;
+        Dictionary<int, StageStr> pDVar8;
+        StageStr auStack_320;
+        StageStr auStack_158;
+
+        collection = this.CBMFHOBBPGI.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar4 = this_00.Count;
+            if ((iVar4) <= (index))
+            {
+                return;
+            }
+            pDVar8 = this.CBMFHOBBPGI;
+            iVar4 = this_00[index];
+            if ((pDVar8) == (null))
+            {
+                break;
+            }
+            auStack_320 = pDVar8[iVar4];
+            JJIFLGFEMEG = auStack_320.mStage_number;
+            DACPJPKFMAG = auStack_320.mStage_nameTableIDStr;
+            key = auStack_320.mChapter_id;
+            iVar4 = auStack_320.mID;
+            pSVar5 = this.GetDescription(DACPJPKFMAG);
+            pSVar5 = UtilityClass.GetStageDesc(pSVar5, JJIFLGFEMEG);
+            pDVar8 = this.CBMFHOBBPGI;
+            key_00 = this_00[index];
+            auStack_158 = auStack_320;
+            auStack_158.mChapter_id = key;
+            auStack_158.mStage_nameTableIDStr = DACPJPKFMAG;
+            auStack_158.mStage_number = JJIFLGFEMEG;
+            auStack_158.mID = iVar4;
+            auStack_158.mSeason = auStack_320.mSeason;
+            auStack_158.mStage_button = auStack_320.mStage_button;
+            auStack_158.mStage_NameStr = pSVar5;
+            pDVar8[key_00] = auStack_158;
+            if ((this.JBDIBIBPAAF) != (null))
+            {
+                bVar3 = this.JBDIBIBPAAF.ContainsKey(key);
+                if (!(bVar3))
+                {
+                    pLVar6 = new();
+                    this.JBDIBIBPAAF.Add(key, pLVar6);
+                }
+                pLVar6 = this.JBDIBIBPAAF[key];
+                auStack_158 = auStack_320;
+                auStack_158.mChapter_id = key;
+                auStack_158.mStage_nameTableIDStr = DACPJPKFMAG;
+                auStack_158.mStage_number = JJIFLGFEMEG;
+                auStack_158.mID = iVar4;
+                auStack_158.mSeason = auStack_320.mSeason;
+                auStack_158.mStage_button = auStack_320.mStage_button;
+                auStack_158.mStage_NameStr = pSVar5;
+                pLVar6.Add(auStack_158);
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_EQUIPMENT_COSTUME()
+    {
+        string pSVar7;
+        string pSVar8;
+        string pSVar9;
+        string pSVar12;
+        int iVar13;
+        int key;
+        int iVar14;
+        Dictionary<int, EquipmentCostumeTableStr>.KeyCollection collection;
+        List<int> this_00;
+        int index;
+        Dictionary<int, EquipmentCostumeTableStr> pDVar15;
+        EquipmentCostumeTableStr auStack_150;
+        EquipmentCostumeTableStr auStack_b0;
+
+        collection = this.mEquipmentCostumeDictionary.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar14 = this_00.Count;
+            if ((iVar14) <= (index))
+            {
+                return;
+            }
+            pDVar15 = this.mEquipmentCostumeDictionary;
+            iVar14 = this_00[index];
+            if ((pDVar15) == (null))
+            {
+                break;
+            }
+            auStack_150 = pDVar15[iVar14];
+            pSVar12 = auStack_150.mCharRscStr;
+            iVar14 = auStack_150.mSellPrice;
+            pSVar9 = auStack_150.mIcon;
+            pSVar8 = auStack_150.mDescDetail;
+            pSVar7 = auStack_150.mDescTitle;
+            iVar13 = this.GetCharacterResourceTabelID(auStack_150.mCharRscStr);
+            pDVar15 = this.mEquipmentCostumeDictionary;
+            key = this_00[index];
+            auStack_b0 = auStack_150;
+            auStack_b0.mDescTitle = pSVar7;
+            auStack_b0.mMainOptionType = auStack_150.mMainOptionType;
+            auStack_b0.mMainOptionValue = auStack_150.mMainOptionValue;
+            auStack_b0.mIcon = pSVar9;
+            auStack_b0.mDescDetail = pSVar8;
+            auStack_b0.mSlot = auStack_150.mSlot;
+            auStack_b0.mCharGroup = auStack_150.mCharGroup;
+            auStack_b0.mID = auStack_150.mID;
+            auStack_b0.mGrade = auStack_150.mGrade;
+            auStack_b0.mSellPrice = iVar14;
+            auStack_b0.mCharRscStr = pSVar12;
+            auStack_b0.mCharRsc = iVar13;
+            pDVar15[key] = auStack_b0;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_EQUIPMENT_COSTUME_SKILL_RSC()
+    {
+        int iVar1;
+        Dictionary<int, EquipmentCostumeSkillRscTableStr>.KeyCollection collection;
+        List<int> this_00;
+        RscData pDVar2;
+        RscData pDVar3;
+        List<RscData> this_01;
+        Dictionary<int, EquipmentCostumeSkillRscTableStr> pDVar4;
+        int index;
+        int index_00;
+        EquipmentCostumeSkillRscTableStr value;
+
+        collection = this.EEKFADCGCBI.Keys;
+        this_00 = new(collection);
+        index_00 = 0;
+        do
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index_00))
+            {
+                return;
+            }
+            pDVar4 = this.EEKFADCGCBI;
+            iVar1 = this_00[index_00];
+            value = pDVar4[iVar1];
+            this_01 = value.mDataList;
+            index = 0;
+            while (true)
+            {
+                iVar1 = this_01.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                pDVar2 = this_01[index];
+                pDVar3 = this_01[index];
+                iVar1 = this.GetSkillResourceTabelID(pDVar3.mSkillRscIDStr);
+                pDVar2.mSkillRscID = iVar1;
+                pDVar2 = this_01[index];
+                index = (index) + (1);
+                pDVar2.mSkillRscIDStr = String.Empty;
+            }
+            pDVar4 = this.EEKFADCGCBI;
+            iVar1 = this_00[index_00];
+            pDVar4[iVar1] = value;
+            index_00 = (index_00) + (1);
+        } while (true);
+    }
+
+    public void ConnectTableData_EQUIPMENT_MAIN()
+    {
+        string pSVar5;
+        string DACPJPKFMAG;
+        int key;
+        int iVar7;
+        Dictionary<int, EquipmentMainStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar8;
+        int index;
+        Dictionary<int, EquipmentMainStr> pDVar9;
+        EquipmentMainStr auStack_188;
+        EquipmentMainStr auStack_d0;
+
+        collection = this.EGNLNNPMLDC.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar7 = this_00.Count;
+            if ((iVar7) <= (index))
+            {
+                return;
+            }
+            pDVar9 = this.EGNLNNPMLDC;
+            iVar7 = this_00[index];
+            if ((pDVar9) == (null))
+            {
+                break;
+            }
+            auStack_188 = pDVar9[iVar7];
+            DACPJPKFMAG = auStack_188.mNameDesIdStr;
+            pSVar5 = auStack_188.mResourceStr;
+            iVar7 = this.GetCommonRscUID(auStack_188.mResourceStr);
+            pSVar8 = this.GetDescription(DACPJPKFMAG);
+            pDVar9 = this.EGNLNNPMLDC;
+            key = this_00[index];
+            auStack_d0 = auStack_188;
+            auStack_d0.mResourceStr = pSVar5;
+            auStack_d0.mSlot = auStack_188.mSlot;
+            auStack_d0.mID = auStack_188.mID;
+            auStack_d0.mGrade = auStack_188.mGrade;
+            auStack_d0.mNameDesIdStr = DACPJPKFMAG;
+            auStack_d0.mResource = iVar7;
+            auStack_d0.mNameDesStr = pSVar8;
+            pDVar9[key] = auStack_d0;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_GOODS()
+    {
+        string pSVar3;
+        string LHMIFGOPIPP;
+        string DACPJPKFMAG;
+        string DACPJPKFMAG_00;
+        int iVar5;
+        int iVar6;
+        int key;
+        int iVar7;
+        Dictionary<int, GoodsStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar8;
+        string pSVar9;
+        int index;
+        Dictionary<int, GoodsStr> pDVar10;
+        GoodsStr auStack_f0;
+        GoodsStr auStack_a8;
+
+        collection = this.PKIKOOCDKFP.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar7 = this_00.Count;
+            if ((iVar7) <= (index))
+            {
+                return;
+            }
+            pDVar10 = this.PKIKOOCDKFP;
+            iVar7 = this_00[index];
+            if ((pDVar10) == (null))
+            {
+                break;
+            }
+            auStack_f0 = pDVar10[iVar7];
+            DACPJPKFMAG_00 = auStack_f0.mDescriptionIDStr;
+            DACPJPKFMAG = auStack_f0.mNameDesIDStr;
+            iVar7 = auStack_f0.mLimit;
+            LHMIFGOPIPP = auStack_f0.mReward_ResourceIdStr;
+            pSVar3 = auStack_f0.mResourceIDStr;
+            iVar5 = this.GetCommonRscUID(auStack_f0.mResourceIDStr);
+            iVar6 = this.GetCommonRscUID(LHMIFGOPIPP);
+            pSVar8 = this.GetDescription(DACPJPKFMAG);
+            pSVar9 = this.GetDescription(DACPJPKFMAG_00);
+            pDVar10 = this.PKIKOOCDKFP;
+            key = this_00[index];
+            auStack_a8 = auStack_f0;
+            auStack_a8.mReward_ResourceIdStr = LHMIFGOPIPP;
+            auStack_a8.mDescriptionIDStr = DACPJPKFMAG_00;
+            auStack_a8.mID = auStack_f0.mID;
+            auStack_a8.mResourceIDStr = pSVar3;
+            auStack_a8.mLimit = iVar7;
+            auStack_a8.mNameDesIDStr = DACPJPKFMAG;
+            auStack_a8.mResourceID = iVar5;
+            auStack_a8.mReward_ResourceId = iVar6;
+            auStack_a8.mNameDesStr = pSVar8;
+            auStack_a8.mDescriptionStr = pSVar9;
+            pDVar10[key] = auStack_a8;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_GUARDIAN_MISSION()
+    {
+        return;
+    }
+
+    public void ConnectTableData_GUARDIAN_MISSION_REWARD()
+    {
+        return;
+    }
+
+    public void ConnectTableData_GUILD_ATTENDANCE()
+    {
+        string pSVar3;
+        int iVar6;
+        string pSVar7;
+        int index;
+        GuildAttendanceStr GStack_a0;
+        GuildAttendanceStr GStack_80;
+
+        index = 0;
+        while (true)
+        {
+            iVar6 = this.CCMBIGLDABF.Count;
+            if ((iVar6) <= (index))
+            {
+                return;
+            }
+            GStack_a0 = this.CCMBIGLDABF[index];
+            pSVar3 = GStack_a0.mDescriptionId;
+            pSVar7 = this.GetDescription(GStack_a0.mDescriptionId);
+            if ((this.CCMBIGLDABF) == (null))
+            {
+                break;
+            }
+            GStack_80 = GStack_a0;
+            GStack_80.mId = GStack_a0.mId;
+            GStack_80.mNum = GStack_a0.mNum;
+            GStack_80.mDescriptionId = pSVar3;
+            GStack_80.mReward_1 = GStack_a0.mReward_1;
+            GStack_80.mReward_2 = GStack_a0.mReward_2;
+            GStack_80.mDescription = pSVar7;
+            this.CCMBIGLDABF[index] = GStack_80;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_HELP()
+    {
+        bool bVar1;
+        int iVar2;
+        Dictionary<int, HelpStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar3;
+        string pSVar5;
+        string CJKIHDINGAE;
+        InnerHelpStr ppSVar6;
+        int index;
+        Dictionary<int, HelpStr> pDVar7;
+        ulong uVar8;
+        string DACPJPKFMAG;
+        string this_01;
+        string pSVar9;
+        string pSVar10;
+        HelpStr GStack_88;
+
+        collection = this.GJMFBGLICOL.Keys;
+        this_00 = new(collection);
+        index = 0;
+        do
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            pDVar7 = this.GJMFBGLICOL;
+            iVar2 = this_00[index];
+            GStack_88 = pDVar7[iVar2];
+            pSVar3 = this.GetDescription(GStack_88.mHelpTitleDescriptionID);
+            uVar8 = 0;
+            do
+            {
+                ppSVar6 = GStack_88.mInnerDataArray[uVar8];
+                DACPJPKFMAG = ppSVar6.mSubTitleDescriptionIDStr;
+                pSVar10 = ppSVar6.mSpriteStr;
+                pSVar9 = ppSVar6.mAtlasStr;
+                this_01 = ppSVar6.mDescriptionIDStr;
+                pSVar5 = this.GetDescription(DACPJPKFMAG);
+                bVar1 = this_01.Equals("help_161611");
+                CJKIHDINGAE = this.GetDescription(this_01);
+                if (bVar1)
+                {
+                    CJKIHDINGAE = UtilityClass.ChangeText(CJKIHDINGAE);
+                }
+                ppSVar6.mSubTitleDescriptionIDStr = DACPJPKFMAG;
+                ppSVar6.mSubTitleDescriptionStr = pSVar5;
+                ppSVar6.mDescriptionIDStr = this_01;
+                ppSVar6.mDescritionStr = CJKIHDINGAE;
+                uVar8 = (uVar8) + (1);
+                ppSVar6.mSpriteStr = pSVar10;
+                ppSVar6.mAtlasStr = pSVar9;
+            } while ((uVar8) != (5));
+            pDVar7 = this.GJMFBGLICOL;
+            iVar2 = this_00[index];
+            GStack_88.mHelpTitleDescription = pSVar3;
+            pDVar7[iVar2] = GStack_88;
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public void ConnectTableData_ITEM()
+    {
+        string LHMIFGOPIPP;
+        string pSVar4;
+        string DACPJPKFMAG;
+        string DACPJPKFMAG_00;
+        int key;
+        int iVar7;
+        Dictionary<int, ItemTableStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar8;
+        string pSVar9;
+        string pSVar10;
+        int index;
+        Dictionary<int, ItemTableStr> pDVar11;
+        ItemTableStr auStack_100;
+        ItemTableStr auStack_b0;
+
+        collection = this.FBMBIEOKOKO.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar7 = this_00.Count;
+            if ((iVar7) <= (index))
+            {
+                return;
+            }
+            pDVar11 = this.FBMBIEOKOKO;
+            iVar7 = this_00[index];
+            if ((pDVar11) == (null))
+            {
+                break;
+            }
+            auStack_100 = pDVar11[iVar7];
+            DACPJPKFMAG_00 = auStack_100.mDrop_infoTableIdStr;
+            DACPJPKFMAG = auStack_100.mDescriptionTableIDStr;
+            pSVar4 = auStack_100.mNameDescriptionIDStr;
+            LHMIFGOPIPP = auStack_100.mCommonRscTableIDStr;
+            pSVar8 = this.GetDescription(auStack_100.mNameDescriptionIDStr);
+            pSVar9 = this.GetDescription(DACPJPKFMAG);
+            iVar7 = this.GetCommonRscUID(LHMIFGOPIPP);
+            pSVar10 = this.GetDescription(DACPJPKFMAG_00);
+            pDVar11 = this.FBMBIEOKOKO;
+            key = this_00[index];
+            auStack_b0 = auStack_100;
+            auStack_b0.mDrop_infoTableIdStr = DACPJPKFMAG_00;
+            auStack_b0.mTableID = auStack_100.mTableID;
+            auStack_b0.mType = auStack_100.mType;
+            auStack_b0.mCommonRscTableIDStr = LHMIFGOPIPP;
+            auStack_b0.mNameDescriptionIDStr = pSVar4;
+            auStack_b0.mDescriptionTableIDStr = DACPJPKFMAG;
+            auStack_b0.mPackageId = auStack_100.mPackageId;
+            auStack_b0.mCommonRscTableId = iVar7;
+            auStack_b0.mNameStr = pSVar8;
+            auStack_b0.mDescriptionStr = pSVar9;
+            auStack_b0.mDrop_infoStr = pSVar10;
+            pDVar11[key] = auStack_b0;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_LETTER_COLLECTALL()
+    {
+        return;
+    }
+
+    public void ConnectTableData_LOGIN_REWARD()
+    {
+        return;
+    }
+
+    public void ConnectTableData_MANUFACTURING()
+    {
+        string pSVar1;
+        string LHMIFGOPIPP;
+        int iVar2;
+        int key;
+        int iVar3;
+        Dictionary<int, ManufacturingTable>.KeyCollection collection;
+        List<int> this_00;
+        int index;
+        Dictionary<int, ManufacturingTable> pDVar4;
+        ManufacturingTable GStack_140;
+        string pSStack_c8;
+        string pSStack_c0;
+        ManufacturingTable GStack_b0;
+
+        collection = this.AEHDOCPLKEJ.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            pDVar4 = this.AEHDOCPLKEJ;
+            iVar3 = this_00[index];
+            if ((pDVar4) == (null))
+            {
+                break;
+            }
+            GStack_140 = pDVar4[iVar3];
+            LHMIFGOPIPP = GStack_140.mManufacturing_rsc2;
+            pSVar1 = GStack_140.mManufacturing_rsc1;
+            pSStack_c0 = GStack_140.mManufacturing_info;
+            pSStack_c8 = GStack_140.mManufacturing_title;
+            iVar3 = this.GetCommonRscUID(GStack_140.mManufacturing_rsc1);
+            iVar2 = this.GetCommonRscUID(LHMIFGOPIPP);
+            pDVar4 = this.AEHDOCPLKEJ;
+            key = this_00[index];
+            GStack_b0 = GStack_140;
+            GStack_b0.mManufacturing_title = pSStack_c8;
+            GStack_b0.mManufacturing_info = pSStack_c0;
+            GStack_b0.mManufacturing_rsc1 = pSVar1;
+            GStack_b0.mManufacturing_rsc2 = LHMIFGOPIPP;
+            GStack_b0.mManufacturing_rsc1_common = iVar3;
+            GStack_b0.mManufacturing_rsc2_common = iVar2;
+            pDVar4[key] = GStack_b0;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_PACKAGE_RSC()
+    {
+        string pSVar3;
+        string LHMIFGOPIPP;
+        string LHMIFGOPIPP_00;
+        string LHMIFGOPIPP_01;
+        string LHMIFGOPIPP_02;
+        string LHMIFGOPIPP_03;
+        string LHMIFGOPIPP_04;
+        string LHMIFGOPIPP_05;
+        string LHMIFGOPIPP_06;
+        string LHMIFGOPIPP_07;
+        string LHMIFGOPIPP_08;
+        string LHMIFGOPIPP_09;
+        string DACPJPKFMAG;
+        string DACPJPKFMAG_00;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int iVar13;
+        int iVar14;
+        int key;
+        int iVar15;
+        Dictionary<int, PackageRscStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar16;
+        string pSVar17;
+        int index;
+        Dictionary<int, PackageRscStr> pDVar18;
+        PackageRscStr auStack_1d0;
+        PackageRscStr auStack_118;
+
+        collection = this.DODNAAFEBJL.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar15 = this_00.Count;
+            if ((iVar15) <= (index))
+            {
+                return;
+            }
+            pDVar18 = this.DODNAAFEBJL;
+            iVar15 = this_00[index];
+            if ((pDVar18) == (null))
+            {
+                break;
+            }
+            auStack_1d0 = pDVar18[iVar15];
+            DACPJPKFMAG_00 = auStack_1d0.mDescriptionDescriptionTableID;
+            DACPJPKFMAG = auStack_1d0.mNameDescriptionTableID;
+            LHMIFGOPIPP_09 = auStack_1d0.mRscTableID_Tha;
+            LHMIFGOPIPP_08 = auStack_1d0.mRscTableID_Prt;
+            LHMIFGOPIPP_07 = auStack_1d0.mRscTableID_Esp;
+            LHMIFGOPIPP_06 = auStack_1d0.mRscTableID_Rus;
+            LHMIFGOPIPP_05 = auStack_1d0.mRscTableID_Zhtw;
+            LHMIFGOPIPP_04 = auStack_1d0.mRscTableID_Zhcn;
+            LHMIFGOPIPP_03 = auStack_1d0.mRscTableID_Jpn;
+            LHMIFGOPIPP_02 = auStack_1d0.mRscTableID_Ger;
+            LHMIFGOPIPP_01 = auStack_1d0.mRscTableID_Frn;
+            LHMIFGOPIPP_00 = auStack_1d0.mRscTableID_Eng;
+            LHMIFGOPIPP = auStack_1d0.mRscTableID_Kor;
+            pSVar3 = auStack_1d0.mRscTableID;
+            iVar15 = this.GetCommonRscUID(auStack_1d0.mRscTableID);
+            iVar4 = this.GetCommonRscUID(LHMIFGOPIPP);
+            iVar5 = this.GetCommonRscUID(LHMIFGOPIPP_00);
+            iVar6 = this.GetCommonRscUID(LHMIFGOPIPP_01);
+            iVar7 = this.GetCommonRscUID(LHMIFGOPIPP_02);
+            iVar8 = this.GetCommonRscUID(LHMIFGOPIPP_03);
+            iVar9 = this.GetCommonRscUID(LHMIFGOPIPP_04);
+            iVar10 = this.GetCommonRscUID(LHMIFGOPIPP_05);
+            iVar11 = this.GetCommonRscUID(LHMIFGOPIPP_06);
+            iVar12 = this.GetCommonRscUID(LHMIFGOPIPP_07);
+            iVar13 = this.GetCommonRscUID(LHMIFGOPIPP_08);
+            iVar14 = this.GetCommonRscUID(LHMIFGOPIPP_09);
+            pSVar16 = this.GetDescription(DACPJPKFMAG);
+            pSVar17 = this.GetDescription(DACPJPKFMAG_00);
+            pDVar18 = this.DODNAAFEBJL;
+            key = this_00[index];
+            auStack_118 = auStack_1d0;
+            auStack_118.mTableID = auStack_1d0.mTableID;
+            auStack_118.mRscTableID = pSVar3;
+            auStack_118.mRscTableID_Kor = LHMIFGOPIPP;
+            auStack_118.mRscTableID_Eng = LHMIFGOPIPP_00;
+            auStack_118.mRscTableID_Frn = LHMIFGOPIPP_01;
+            auStack_118.mRscTableID_Ger = LHMIFGOPIPP_02;
+            auStack_118.mRscTableID_Jpn = LHMIFGOPIPP_03;
+            auStack_118.mRscTableID_Zhcn = LHMIFGOPIPP_04;
+            auStack_118.mRscTableID_Zhtw = LHMIFGOPIPP_05;
+            auStack_118.mRscTableID_Rus = LHMIFGOPIPP_06;
+            auStack_118.mRscTableID_Esp = LHMIFGOPIPP_07;
+            auStack_118.mRscTableID_Prt = LHMIFGOPIPP_08;
+            auStack_118.mRscTableID_Tha = LHMIFGOPIPP_09;
+            auStack_118.mNameDescriptionTableID = DACPJPKFMAG;
+            auStack_118.mDescriptionDescriptionTableID = DACPJPKFMAG_00;
+            auStack_118.mRscID = iVar15;
+            auStack_118.mRscID_Kor = iVar4;
+            auStack_118.mRscID_Eng = iVar5;
+            auStack_118.mRscID_Frn = iVar6;
+            auStack_118.mRscID_Ger = iVar7;
+            auStack_118.mRscID_Jpn = iVar8;
+            auStack_118.mRscID_Zhcn = iVar9;
+            auStack_118.mRscID_Zhtw = iVar10;
+            auStack_118.mRscID_Rus = iVar11;
+            auStack_118.mRscID_Esp = iVar12;
+            auStack_118.mRscID_Prt = iVar13;
+            auStack_118.mRscID_Tha = iVar14;
+            auStack_118.mNameDescription = pSVar16;
+            auStack_118.mDescription = pSVar17;
+            pDVar18[key] = auStack_118;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_QUEST_ACHIEVEMENT()
+    {
+        int iVar1;
+        int index;
+        QuestArchievementStr GStack_d0;
+        QuestArchievementStr GStack_88;
+
+        Quest.Table.Achievenment.Clear();
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.AANJGHPPAAL.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            GStack_88 = this.AANJGHPPAAL[index];
+            if ((GStack_88.mType) != (0))
+            {
+                GStack_88 = this.AANJGHPPAAL[index];
+                GStack_d0 = GStack_88;
+                Quest.Table.Achievenment.Add(GStack_d0);
+            }
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void ConnectTableData_QUEST_ACHIEVEMENT_SUBJECT()
+    {
+        return;
+    }
+
+    public void ConnectTableData_QUEST_LIMITED()
+    {
+        int iVar1;
+        int index;
+        QuestLimitedStr GStack_d0;
+        QuestLimitedStr GStack_88;
+
+        Quest.Table.Limited.Clear();
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.DHEGLHPLGOB.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            GStack_88 = this.DHEGLHPLGOB[index];
+            if ((GStack_88.mType) != (0))
+            {
+                GStack_88 = this.DHEGLHPLGOB[index];
+                GStack_d0 = GStack_88;
+                Quest.Table.Limited.Add(GStack_d0);
+            }
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void ConnectTableData_QUEST_MAIN()
+    {
+        int iVar1;
+        int index;
+        QuestMainStr GStack_e0;
+        QuestMainStr GStack_90;
+
+        Quest.Table.Main.Clear();
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.EGPEJLJDLCI.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            GStack_90 = this.EGPEJLJDLCI[index];
+            if ((GStack_90.mType) != (0))
+            {
+                GStack_90 = this.EGPEJLJDLCI[index];
+                GStack_e0 = GStack_90;
+                Quest.Table.Main.Add(GStack_e0);
+            }
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void ConnectTableData_SCENARIO()
+    {
+        int uVar1;
+        int iVar2;
+        string pSVar3;
+        string this_00;
+        int this_01;
+        string[] pSVar4;
+        int index;
+        string pSVar6;
+        string pSVar7;
+        StoryTableStr GStack_140;
+        string[] pSStack_f0;
+        Narrator[] pGStack_e8;
+        string[] pSStack_d0;
+        Narrator[] pGStack_c8;
+        StoryTableStr auStack_b0;
+
+        Story.Manager.Release();
+        index = 0;
+        while (true)
+        {
+            iVar2 = this.DDNPKOLJKFD.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            auStack_b0 = this.DDNPKOLJKFD[index];
+            pSVar7 = auStack_b0.mText;
+            pGStack_c8 = auStack_b0.mNarrators;
+            pSStack_d0 = auStack_b0.mValues;
+            pSVar3 = this.GetDescription(auStack_b0.mName);
+            this_00 = this.GetDescription(pSVar7);
+            uVar1 = this_00.IndexOf("[a_yellow]", StringComparison.OrdinalIgnoreCase);
+            this_01 = uVar1;
+            if ((-(1)) < (uVar1))
+            {
+                this_00 = this_00.Replace("[a_yellow]", "[ffef00]");
+            }
+            pSVar4 = SafeToSplit(auStack_b0.mAssetRsc, '#', 2);
+            if ((pSVar4) == (null))
+            {
+                pSVar6 = String.Empty;
+                pSVar7 = pSVar6;
+            }
+            else
+            {
+                uVar1 = pSVar4.Length;
+                pSVar6 = pSVar4[0];
+                pSVar7 = pSVar4[1];
+            }
+            pGStack_e8 = pGStack_c8;
+            pSStack_f0 = pSStack_d0;
+            auStack_b0.mNarrators = pGStack_c8;
+            auStack_b0.mValues = pSStack_d0;
+            auStack_b0.mText = this_00;
+            auStack_b0.mName = pSVar3;
+            auStack_b0.mBgAtalsPath = pSVar6;
+            auStack_b0.mBgSpriteName = pSVar7;
+            this.DDNPKOLJKFD[index] = auStack_b0;
+            if ((this.DDNPKOLJKFD) == (null))
+            {
+                break;
+            }
+            auStack_b0 = this.DDNPKOLJKFD[index];
+            GStack_140 = auStack_b0;
+            Story.Manager.AddStory(GStack_140);
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_SCENARIO_RSC()
+    {
+        int iVar1;
+        int index;
+        StoryRscTableStr GStack_80;
+        StoryRscTableStr GStack_60;
+
+        Story.Manager.ClearRsc();
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.HACDJCIBMGB.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            GStack_60 = this.HACDJCIBMGB[index];
+            GStack_80.mAwakenIDs = GStack_60.mAwakenIDs;
+            GStack_80.textID = GStack_60.textID;
+            GStack_80.mAwakenCharRscID = GStack_60.mAwakenCharRscID;
+            GStack_80.mNormalCharRscID = GStack_60.mNormalCharRscID;
+            Story.Manager.AddStoryRsc(GStack_80);
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void ConnectTableData_SHOP()
+    {
+        string pSVar1;
+        bool bVar2;
+        int iVar3;
+        string pSVar4;
+        int index;
+        List<ShopStr> this_00;
+        ShopStr auStack_360;
+        ShopStr auStack_260;
+        ShopStr GStack_160;
+
+        auStack_260 = new();
+        index = 0;
+        while (true)
+        {
+            iVar3 = this.BNOHKHBEBEI.Count;
+            if ((iVar3) <= (index))
+            {
+                this.SetHideShopProduct();
+                return;
+            }
+            GStack_160 = this.BNOHKHBEBEI[index];
+            auStack_260 = GStack_160;
+            auStack_260.mProductTitle = this.GetDescription(auStack_260.mProductTitleTableId);
+            auStack_260.mProductDescription = this.GetDescription(auStack_260.mProductDescriptionTableId);
+            pSVar1 = auStack_260.mProductDescription2TableId;
+            bVar2 = string.IsNullOrEmpty(auStack_260.mProductDescription2TableId);
+            pSVar4 = string.Empty;
+            if (!(bVar2))
+            {
+                bVar2 = pSVar1.Equals("0");
+                pSVar4 = string.Empty;
+                if (!(bVar2))
+                {
+                    pSVar4 = this.GetDescription(pSVar1);
+                }
+            }
+            pSVar1 = auStack_260.mProductDescription3TableId;
+            auStack_260.mProductDescription2 = pSVar4;
+            bVar2 = string.IsNullOrEmpty(auStack_260.mProductDescription3TableId);
+            pSVar4 = string.Empty;
+            if (!(bVar2))
+            {
+                bVar2 = pSVar1.Equals("0");
+                pSVar4 = string.Empty;
+                if (!(bVar2))
+                {
+                    pSVar4 = this.GetDescription(pSVar1);
+                }
+            }
+            auStack_260.mProductDescription3 = pSVar4;
+            auStack_260.mPopupDescription = this.GetDescription(auStack_260.mPopupDescriptionTableId);
+            auStack_260.mCharacterName = this.GetCostumeCharacterName(auStack_260.mCostume);
+            this_00 = this.BNOHKHBEBEI;
+            auStack_360 = auStack_260;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            GStack_160 = auStack_360;
+            this_00[index] = GStack_160;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_SPECIAL_MISSION()
+    {
+        string pSVar3;
+        string DACPJPKFMAG;
+        int iVar4;
+        string pSVar5;
+        string pSVar6;
+        int index;
+        SpecialMissionStr GStack_118;
+        string pSStack_d0;
+        string pSStack_c8;
+        SpecialMissionStr GStack_a8;
+
+        index = 0;
+        while (true)
+        {
+            iVar4 = this.CGAODGNIEKF.Count;
+            if ((iVar4) <= (index))
+            {
+                return;
+            }
+            GStack_118 = this.CGAODGNIEKF[index];
+            DACPJPKFMAG = GStack_118.mConditionDescId_1;
+            pSVar3 = GStack_118.mConditionDescId;
+            pSStack_c8 = GStack_118.mIconRes_1;
+            pSStack_d0 = GStack_118.mIconRes;
+            pSVar5 = this.GetDescription(GStack_118.mConditionDescId);
+            pSVar6 = this.GetDescription(DACPJPKFMAG);
+            if ((this.CGAODGNIEKF) == (null))
+            {
+                break;
+            }
+            GStack_a8 = GStack_118;
+            GStack_a8.mId = GStack_118.mId;
+            GStack_a8.mClearValue = GStack_118.mClearValue;
+            GStack_a8.mConditionDescId = pSVar3;
+            GStack_a8.mConditionDescId_1 = DACPJPKFMAG;
+            GStack_a8.mIconRes_1 = pSStack_c8;
+            GStack_a8.mIconRes = pSStack_d0;
+            GStack_a8.mCondition = pSVar5;
+            GStack_a8.mCondition_1 = pSVar6;
+            this.CGAODGNIEKF[index] = GStack_a8;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_SUMMON()
+    {
+        List<int> pLVar3;
+        string pSVar14;
+        string DACPJPKFMAG;
+        string DACPJPKFMAG_00;
+        string pSVar20;
+        string LHMIFGOPIPP;
+        int iVar24;
+        int key;
+        int iVar25;
+        Dictionary<int, SummonInfoStr>.KeyCollection collection;
+        List<int> this_00;
+        string pSVar26;
+        string pSVar27;
+        int index;
+        Dictionary<int, SummonInfoStr> pDVar29;
+        SummonInfoStr auStack_220;
+        SummonInfoStr auStack_100;
+
+        collection = this.DFGAGHCLFJP.Keys;
+        this_00 = new(collection);
+        index = 0;
+        while (true)
+        {
+            iVar25 = this_00.Count;
+            if ((iVar25) <= (index))
+            {
+                this.SetEventSummon();
+                return;
+            }
+            pDVar29 = this.DFGAGHCLFJP;
+            iVar25 = this_00[index];
+            if ((pDVar29) == (null))
+            {
+                break;
+            }
+            auStack_220 = pDVar29[iVar25];
+            LHMIFGOPIPP = auStack_220.mShopDimRscTableIDStr;
+            pSVar20 = auStack_220.mResultRscTableIDStr;
+            DACPJPKFMAG_00 = auStack_220.mHavePriceTypeTextDescriptionTableIDStr;
+            DACPJPKFMAG = auStack_220.mTitleDescriptionTableIDStr;
+            pSVar14 = auStack_220.mShopRscTableIDStr;
+            pLVar3 = auStack_220.mRewardProductList;
+            iVar25 = this.GetCommonRscUID(auStack_220.mShopRscTableIDStr);
+            pSVar26 = this.GetDescription(DACPJPKFMAG);
+            pSVar27 = this.GetDescription(DACPJPKFMAG_00);
+            iVar24 = this.GetCommonRscUID(LHMIFGOPIPP);
+            pDVar29 = this.DFGAGHCLFJP;
+            key = this_00[index];
+            auStack_100 = auStack_220;
+            auStack_100.mOrder = auStack_220.mOrder;
+            auStack_100.mTabType = auStack_220.mTabType;
+            auStack_100.mResultEffect = auStack_220.mResultEffect;
+            auStack_100.mTutorialFlag = auStack_220.mTutorialFlag;
+            auStack_100.mGoldValue = auStack_220.mGoldValue;
+            auStack_100.mButtonRepeatValue = auStack_220.mButtonRepeatValue;
+            auStack_100.mPriceType = auStack_220.mPriceType;
+            auStack_100.mPriceValue = auStack_220.mPriceValue;
+            auStack_100.mStartDate = auStack_220.mStartDate;
+            auStack_100.mEndDate = auStack_220.mEndDate;
+            auStack_100.mShopRscTableIDStr = pSVar14;
+            auStack_100.mRewardProductList = pLVar3;
+            auStack_100.mId = auStack_220.mId;
+            auStack_100.mType = auStack_220.mType;
+            auStack_100.mTitleDescriptionTableIDStr = DACPJPKFMAG;
+            auStack_100.mHavePriceTypeTextDescriptionTableIDStr = DACPJPKFMAG_00;
+            auStack_100.mResultRscTableIDStr = pSVar20;
+            auStack_100.mSummonRetry = auStack_220.mSummonRetry;
+            auStack_100.mHide = auStack_220.mHide;
+            auStack_100.mOfferwallHour = auStack_220.mOfferwallHour;
+            auStack_100.mShopDimRscTableIDStr = LHMIFGOPIPP;
+            auStack_100.mShopRsc = iVar25;
+            auStack_100.mTitleStr = pSVar26;
+            auStack_100.mHavePriceTypeTextStr = pSVar27;
+            auStack_100.mShopDimRsc = iVar24;
+            pDVar29[key] = auStack_100;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_TRAINING_MISSION()
+    {
+        string pSVar3;
+        string DACPJPKFMAG;
+        int iVar4;
+        string pSVar5;
+        string pSVar6;
+        int index;
+        TrainingMissionStr GStack_118;
+        string pSStack_d0;
+        TrainingMissionStr GStack_a8;
+        index = 0;
+
+        while (true)
+        {
+            iVar4 = this.PODCKFOCBDD.Count;
+            if ((iVar4) <= (index))
+            {
+                return;
+            }
+            GStack_118 = this.PODCKFOCBDD[index];
+            DACPJPKFMAG = GStack_118.mSubTitle;
+            pSVar3 = GStack_118.mTitle;
+            pSStack_d0 = GStack_118.mIconSprite;
+            pSVar5 = this.GetDescription(GStack_118.mTitle);
+            pSVar6 = this.GetDescription(DACPJPKFMAG);
+            if ((this.PODCKFOCBDD) == (null))
+            {
+                break;
+            }
+            GStack_a8 = GStack_118;
+            GStack_a8.mId = GStack_118.mId;
+            GStack_a8.mGroupId = GStack_118.mGroupId;
+            GStack_a8.mTitle = pSVar3;
+            GStack_a8.mSubTitle = DACPJPKFMAG;
+            GStack_a8.mIconSprite = pSStack_d0;
+            GStack_a8.mTitleDesc = pSVar5;
+            GStack_a8.mSubTitleDesc = pSVar6;
+            this.PODCKFOCBDD[index] = GStack_a8;
+            index = (index) + (1);
+        }
+    }
+
+    public void ConnectTableData_TUTORIAL()
+    {
+        int iVar1;
+        UPTutorialManager pUVar2;
+        int index;
+        TutorialTableStr GStack_1e0;
+        TutorialTableStr GStack_120;
+
+        pUVar2 = UPTutorialManager.Instance;
+        pUVar2.Release();
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.BLDLCGGNDIO.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            pUVar2 = UPTutorialManager.Instance;
+            GStack_120 = this.BLDLCGGNDIO[index];
+            GStack_1e0 = GStack_120;
+            pUVar2.AddItem(GStack_1e0);
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void ConnectTableData_CHAR()
+    {
+        int iVar1;
+        int iVar10;
+        bool bVar11;
+        int iVar12;
+        int uVar13;
+        int uVar14;
+        Dictionary<int, CharacterTableStr>.KeyCollection collection;
+        List<int> this_00;
+        TableManager pTVar15;
+        BattleToolManager pBVar17;
+        List<SkillInfoInCharacterTableStr> this_01;
+        int iVar19;
+        int iVar20;
+        Dictionary<int, CharacterTableStr> pDVar21;
+        Dictionary<int, CharacterTableStr> this_02;
+        SkillInfoInCharacterTableStr item;
+        SkillInfoInCharacterTableStr item_00;
+        SkillInfoInCharacterTableStr item_01;
+        SkillInfoInCharacterTableStr GVar22;
+        CharacterTableStr pDStack_5d0;
+        KeyValuePair<int, CharacterTableStr> GStack_510;
+        Dictionary<int, CharacterTableStr>.Enumerator auStack_450;
+        KeyValuePair<int, CharacterTableStr> auStack_370;
+        Dictionary<int, CharacterTableStr>.Enumerator auStack_1f0;
+
+        collection = this.mCharacterTableDictionary.Keys;
+        this_00 = new(collection);
+        iVar19 = 0;
+        while (true)
+        {
+            iVar12 = this_00.Count;
+            if ((iVar12) <= (iVar19))
+            {
+                bVar11 = EditorGameOption.IsBattleToolMode;
+                if (bVar11)
+                {
+                    auStack_450 = this.mCharacterTableDictionary.GetEnumerator();
+                    auStack_1f0 = auStack_450;
+                    auStack_1f0.MoveNext();
+                    GStack_510 = auStack_1f0.Current;
+                    auStack_370 = GStack_510;
+                    pDStack_5d0 = auStack_370.Value;
+                    var uStack_220 = pDStack_5d0;
+                    pBVar17 = BattleToolManager.Instance;
+                    uVar13 = pBVar17.GetSceneCharacterTableID();
+                    this_01 = new();
+                    iVar19 = 5;
+                    do
+                    {
+                        pBVar17 = BattleToolManager.Instance;
+                        uVar14 = pBVar17.GetSceneCharacterSkillID();
+                        item_01 = new();
+                        item_01.mNaturalTypeEnum = ESKILL_NATURAL_TYPE.NORMAL_SKILL;
+                        item_01.mEquipmentTypeEnum = EEQUIPMENT_SKILLTYPE.NONE;
+                        item_01.mSkillTableID = uVar14;
+                        item_01.mSkillMaxLevel = 1;
+                        this_01.Add(item_01);
+                        iVar19 = (iVar19) + (-(1));
+                    } while ((iVar19) != (0));
+                    this_02 = this.mCharacterTableDictionary;
+                    var auStack_450_c = uStack_220;
+                    auStack_450_c.mID = uVar13;
+                    auStack_450_c.mSkillInfoList = this_01;
+                    this_02[uVar13] = auStack_450_c;
+                }
+                this.SetHideCharDataList();
+                return;
+            }
+            pDVar21 = this.mCharacterTableDictionary;
+            iVar12 = this_00[iVar19];
+            var auStack_450_ct = pDVar21[iVar12];
+            var auStack_118 = auStack_450_ct;
+            auStack_118.mCharNameStr = this.GetDescription(auStack_118.mCharNameStr);
+            auStack_118.mCharSubTitleStr = this.GetDescription(auStack_118.mCharSubTitleStr);
+            auStack_118.mCharInfoStr = this.GetDescription(auStack_118.mCharInfoStr);
+            auStack_118.mCollectionCharStoryDescStr = this.GetDescription(auStack_118.mCollectionCharStoryDescStr);
+            iVar12 = this.GetCharacterResourceTabelID(auStack_118.mResourceTableIDStr);
+            auStack_118._mResourceTableID_k__BackingField = iVar12;
+            iVar20 = 0;
+            while (true)
+            {
+                iVar12 = auStack_118.mNormalSkillTableIDList.Count;
+                iVar10 = auStack_118.mLeaderSkillTableID;
+                if ((iVar12) <= (iVar20))
+                {
+                    break;
+                }
+                iVar12 = auStack_118.mNormalSkillTableIDList[iVar20];
+                pTVar15 = TableManager.Instance;
+                var auStack_450_sk = pTVar15.GetSkillTable(iVar12);
+                iVar1 = auStack_450_sk.mMaxLevel;
+                pTVar15 = TableManager.Instance;
+                var GStack_510_sk = pTVar15.GetSkillTable(iVar12);
+                GVar22.mEquipmentTypeEnum = GStack_510_sk.mEquimentSkillType;
+                GVar22.mNaturalTypeEnum = ESKILL_NATURAL_TYPE.NORMAL_SKILL;
+                GVar22.mSkillMaxLevel = iVar1;
+                GVar22.mSkillTableID = iVar12;
+                auStack_118.mSkillInfoList.Add(GVar22);
+                iVar20 = (iVar20) + (1);
+            }
+            if ((0) < auStack_118.mLeaderSkillTableID)
+            {
+                pTVar15 = TableManager.Instance;
+                var auStack_450_sk = pTVar15.GetSkillTable(auStack_118.mLeaderSkillTableID);
+                iVar12 = auStack_450_sk.mMaxLevel;
+                pTVar15 = TableManager.Instance;
+                var GStack_510_sk = pTVar15.GetSkillTable(auStack_118.mLeaderSkillTableID);
+                item.mEquipmentTypeEnum = GStack_510_sk.mEquimentSkillType;
+                item.mNaturalTypeEnum = ESKILL_NATURAL_TYPE.LEADER_SKILL;
+                item.mSkillMaxLevel = iVar12;
+                item.mSkillTableID = iVar10;
+                auStack_118.mSkillInfoList.Add(item);
+            }
+            if ((0) < auStack_118.mCoopSkillTableID)
+            {
+                auStack_118.mCoopAttackSkill.mSkillTableID = auStack_118.mCoopSkillTableID;
+                GVar22 = auStack_118.mSkillInfoList[0];
+                auStack_118.mCoopAttackSkill.mSkillMaxLevel = this.SafeToInt32(GVar22.mSkillMaxLevel);
+                auStack_118.mCoopAttackSkill.mNaturalTypeEnum = ESKILL_NATURAL_TYPE.NORMAL_SKILL;
+                pTVar15 = TableManager.Instance;
+                var auStack_450_sk = pTVar15.GetSkillTable(auStack_118.mCoopSkillTableID);
+                auStack_118.mCoopAttackSkill.mEquipmentTypeEnum = auStack_450_sk.mEquimentSkillType;
+            }
+            iVar20 = 0;
+            while (true)
+            {
+                iVar12 = auStack_118.mNexusSkillTableIDLIst.Count;
+                if ((iVar12) <= (iVar20))
+                {
+                    break;
+                }
+                iVar12 = auStack_118.mNexusSkillTableIDLIst[iVar20];
+                uVar13 = this.SafeToInt32(iVar12);
+                item_00.mSkillMaxLevel = 0;
+                item_00.mSkillTableID = uVar13;
+                item_00.mNaturalTypeEnum = ESKILL_NATURAL_TYPE.NEXUS_SKILL;
+                item_00.mEquipmentTypeEnum = EEQUIPMENT_SKILLTYPE.NONE;
+                auStack_118.mNexusSkillInfoList.Add(item_00);
+                iVar20 = (iVar20) + (1);
+            }
+            pDVar21 = this.mCharacterTableDictionary;
+            iVar12 = this_00[iVar19];
+            var GStack_510_ct = auStack_118;
+            if ((pDVar21) == (null))
+            {
+                break;
+            }
+            var auStack_450_ct2 = GStack_510_ct;
+            pDVar21[iVar12] = auStack_450_ct2;
+            iVar19 = (iVar19) + (1);
+        }
+    }
+
+    public void ConnectTableData_CHAR_SKILL()
+    {
+        var collection = mSkillTableDictionary.Keys;
+        var this_00 = new List<int>(collection);
+
+        int unaff_w23 = 0;
+        if (this_00.Count <= unaff_w23)
+        {
+            return;
+        }
+
+        var pDVar18 = mSkillTableDictionary;
+        var iVar4 = this_00[unaff_w23];
+        var param_11 = TableManager.Instance;
+        var param_12 = pDVar18[iVar4];
+
+        param_12.mNameStr = param_11.GetDescription(param_12.mNameStr);
+        param_12.mEvoMessageStr = param_11.GetDescription(param_12.mEvoMessageStr);
+        iVar4 = param_11.GetSkillResourceTabelID(param_12.mResourceTableIDStr);
+        param_12.mResourceTableID = iVar4;
+        param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.STAND;
+        iVar4 = param_12.mActiveSkillAnimStateStr.Length;
+        if (iVar4 < 2)
+        {
+            param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.NONE;
+        } else
+        {
+            var pSVar2 = param_12.mActiveSkillAnimStateStr;
+            var pTVar5 = TableManager.Instance;
+            // TODO: confirm 'mRscInfoStr'
+            if (0 < CommonRscEnumData.mStr_AnimStateName_Skill01.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill01.mId).mRscInfoStr))
+            {
+                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL01;
+            }
+            else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill02.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill02.mId).mRscInfoStr))
+            {
+                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL02;
+            }
+            else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill03.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill03.mId).mRscInfoStr))
+            {
+                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL03;
+            }
+            else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill04.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill04.mId).mRscInfoStr))
+            {
+                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL04;
+            }
+            else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill05.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill05.mId).mRscInfoStr))
+            {
+                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL05;
+            }
+        }
+        param_12.mActiveSkillAnimStateStr = string.Empty;
+
+        iVar4 = param_12.mPowerHitSkillReadyAnimStateStr.Length;
+        if (iVar4 < 2 || param_12.mPowerHitSkillReadyAnimStateStr.Equals("ready"))
+        {
+            param_12.mPowerHitSkillReadyAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL_READY;
+        } else if (param_12.mPowerHitSkillReadyAnimStateStr.Equals("ready01"))
+        {
+            param_12.mPowerHitSkillReadyAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL_READY01;
+        }
+        param_12.mPowerHitSkillReadyAnimStateStr = string.Empty;
+
+        var index = 0;
+        while (true)
+        {
+            iVar4 = param_12.mLevelDataList.Count;
+            if (iVar4 <= index)
+            {
+                pDVar18 = mSkillTableDictionary;
+                // TODO: idk
+                return;
+            }
+
+            var param_13 = param_12.mLevelDataList[index];
+
+            var pSVar13 = UtilityClass.SetSkillDesc(TableManager.Instance.GetDescription(param_13.mDescription), param_13.mDesc_val01, param_13.mDesc_val02);
+            var pSVar14 = TableManager.Instance.GetDescription(param_13.mNextLevelExplanationDescriptionTableID);
+            var pSVar15 = TableManager.Instance.GetDescription(param_13.mEvoDescriptionTableID);
+            pSVar15 = UtilityClass.SetSkillDesc(pSVar15, param_13.mDesc_evo_val01, param_13.mDesc_evo_val02);
+
+            param_13.mDescriptionStr = pSVar13;
+            param_13.mNextLevelExplanationDescriptionStr = pSVar14;
+            param_13.mEvoDescriptionStr = pSVar15;
+
+            param_12.mLevelDataList[index] = param_13;
+            index = index + 1;
+        }
+    }
+
+    public int GetCommonRscUID(string LHMIFGOPIPP)
+    {
+        bool bVar1;
+        int iVar2;
+        bVar1 = this.DKKAOCDEGFJ.ContainsKey(LHMIFGOPIPP);
+        if (!(bVar1))
+        {
+            return 0;
+        }
+        iVar2 = this.DKKAOCDEGFJ[LHMIFGOPIPP];
+        return iVar2;
+    }
+
+    public int GetCharacterResourceTabelID(string BJEFENJMLAH)
+    {
+        bool bVar1;
+        int iVar2;
+        bool uVar3;
+        CharRscTableStr auStack_2a8;
+        Dictionary<int, CharRscTableStr>.Enumerator DStack_220;
+        KeyValuePair<int, CharRscTableStr> auStack_178;
+        Dictionary<int, CharRscTableStr>.Enumerator auStack_e8;
+
+        if ((this.mCharacterResourceTableDictionary) != (null))
+        {
+            DStack_220 = this.mCharacterResourceTableDictionary.GetEnumerator();
+            auStack_e8 = DStack_220;
+            while (true)
+            {
+                uVar3 = auStack_e8.MoveNext();
+                if (!uVar3)
+                {
+                    return 0;
+                }
+                var DStack_220_kv = auStack_e8.Current;
+                auStack_178 = DStack_220_kv;
+                auStack_2a8 = auStack_178.Value;
+                if ((auStack_2a8.mTableIDStr) == (null))
+                {
+                    break;
+                }
+                bVar1 = auStack_2a8.mTableIDStr.Equals(BJEFENJMLAH);
+                if (bVar1)
+                {
+                    DStack_220_kv = auStack_e8.Current;
+                    auStack_178 = DStack_220_kv;
+                    iVar2 = auStack_178.Key;
+                    return iVar2;
+                }
+            }
+        }
+
+        return 0;
+    }
+
+    public String GetCostumeCharacterName(int ALDBJDMLJFN)
+    {
+        bool bVar1;
+        string pSVar2;
+        EquipmentCostumeTableStr GStack_80;
+
+        if ((this.mEquipmentCostumeDictionary) != (null))
+        {
+            bVar1 = this.mEquipmentCostumeDictionary.ContainsKey(ALDBJDMLJFN);
+            pSVar2 = string.Empty;
+            if (bVar1)
+            {
+                GStack_80 = this.mEquipmentCostumeDictionary[ALDBJDMLJFN];
+                pSVar2 = this.GetCharacterName(GStack_80.mCharGroup);
+            }
+            return pSVar2;
+        }
+        return string.Empty;
+    }
+
+    public int GetSkillResourceTabelID(string BJEFENJMLAH)
+    {
+        bool bVar1;
+        int iVar2;
+        bool uVar3;
+        Dictionary<int, SkillResourceTableStr>.Enumerator DStack_160;
+
+        if ((this.mSkillResourceTableDictionary) != (null))
+        {
+            DStack_160 = this.mSkillResourceTableDictionary.GetEnumerator();
+            var auStack_a8 = DStack_160;
+            while (true)
+            {
+                uVar3 = auStack_a8.MoveNext();
+                if (!uVar3)
+                {
+                    return 0;
+                }
+                var DStack_160_kv = auStack_a8.Current;
+                var auStack_f8 = DStack_160_kv;
+                var auStack_1a8 = auStack_f8.Value;
+                if ((auStack_1a8.mTableIDStr) == (null))
+                {
+                    break;
+                }
+                bVar1 = auStack_1a8.mTableIDStr.Equals(BJEFENJMLAH);
+                if (bVar1)
+                {
+                    DStack_160_kv = auStack_a8.Current;
+                    auStack_f8 = DStack_160_kv;
+                    iVar2 = auStack_f8.Key;
+                    return iVar2;
+                }
+            }
+        }
+        return 0;
+    }
+
+    public void SetEventSummon()
+    {
+        bool bVar1;
+        int iVar2;
+        string this_00;
+        int index;
+        List<int> this_01;
+        FunctionControlStr GStack_78;
+
+        this.FENCGHJBPKG.Clear();
+        bVar1 = this.CBODMJPCIHG.ContainsKey("event_summon");
+        if (bVar1)
+        {
+            GStack_78 = this.CBODMJPCIHG["event_summon"];
+            index = 0;
+            while (true)
+            {
+                iVar2 = GStack_78.mListControlInt.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                iVar2 = GStack_78.mListControlInt[index];
+                bVar1 = this.IsValidSummonId(iVar2);
+                if (((GStack_78.mListControlString) != (null)) && (bVar1))
+                {
+                    this_00 = GStack_78.mListControlString[index];
+                    bVar1 = this_00.Equals("N");
+                    if (bVar1)
+                    {
+                        this_01 = this.FENCGHJBPKG;
+                        iVar2 = GStack_78.mListControlInt[index];
+                        this_01.Add(iVar2);
+                    }
+                }
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
+    public bool IsValidSummonId(int IMEAMOALBLN)
+    {
+        bool bVar1;
+        bVar1 = this.DFGAGHCLFJP.ContainsKey(IMEAMOALBLN);
+        return bVar1;
+    }
+
+    public void SetHideCharDataList()
+    {
+        bool bVar1;
+        int iVar2;
+        string OPMCNOALDPM;
+        List<int> collection;
+        int index;
+        List<int> this_00;
+        FunctionControlStr GStack_78;
+
+        this.JMHODOPLLGN.Clear();
+        bVar1 = this.CBODMJPCIHG.ContainsKey("new_char_hide");
+        if (bVar1)
+        {
+            GStack_78 = this.CBODMJPCIHG["new_char_hide"];
+            index = 0;
+            while (true)
+            {
+                iVar2 = GStack_78.mListControlInt.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                this_00 = this.JMHODOPLLGN;
+                iVar2 = GStack_78.mListControlInt[index];
+                OPMCNOALDPM = GStack_78.mListControlString[index];
+                collection = this.GetCharacterId(iVar2, OPMCNOALDPM);
+                this_00.AddRange(collection);
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
+    public List<int> GetCharacterId(int PLBNEMIOIHO, string OPMCNOALDPM)
+    {
+        bool bVar1;
+        bool bVar2;
+        List<int> this_00;
+        bool uVar3;
+        int uVar4;
+        Dictionary<int, CharacterTableStr>.Enumerator DStack_2d0;
+
+        this_00 = new();
+        bVar1 = OPMCNOALDPM.Equals("normal");
+        bVar2 = OPMCNOALDPM.Equals("default");
+        uVar4 = 2;
+        if (!(bVar2))
+        {
+            uVar4 = bVar1 ? 1 : 0;
+        }
+        DStack_2d0 = this.mCharacterTableDictionary.GetEnumerator();
+        var auStack_138 = DStack_2d0;
+        uVar3 = auStack_138.MoveNext();
+        do
+        {
+            if (!uVar3)
+            {
+                return this_00;
+            }
+            if ((uVar4) == (0))
+            {
+                var DStack_2d0_kp = auStack_138.Current;
+                var auStack_1f8 = DStack_2d0_kp;
+                var auStack_388 = auStack_1f8.Value;
+                if ((auStack_388.mCharacterGroupUID) == (PLBNEMIOIHO))
+                {
+                    DStack_2d0_kp = auStack_138.Current;
+                    auStack_1f8 = DStack_2d0_kp;
+                    auStack_388 = auStack_1f8.Value;
+                    this_00.Add(auStack_388.mID);
+                }
+            }
+            else
+            {
+                var DStack_2d0_kp = auStack_138.Current;
+                var auStack_1f8 = DStack_2d0_kp;
+                var auStack_388 = auStack_1f8.Value;
+                if ((auStack_388.mCharacterGroupUID) == (PLBNEMIOIHO))
+                {
+                    DStack_2d0_kp = auStack_138.Current;
+                    auStack_1f8 = DStack_2d0_kp;
+                    auStack_388 = auStack_1f8.Value;
+                    if ((auStack_388.mLegendType) == ((ELEGEND_CHAR_TYPE) uVar4))
+                    {
+                        DStack_2d0_kp = auStack_138.Current;
+                        auStack_1f8 = DStack_2d0_kp;
+                        auStack_388 = auStack_1f8.Value;
+                        this_00.Add(auStack_388.mID);
+                    }
+                }
+            }
+            uVar3 = auStack_138.MoveNext();
+        } while (true);
+    }
+
+    public void SetHideShopProduct()
+    {
+        bool bVar1;
+        int iVar2;
+        List<int> collection;
+        int index;
+        List<int> this_00;
+        FunctionControlStr GStack_68;
+
+        this.ELCEFCODIOJ.Clear();
+        bVar1 = this.CBODMJPCIHG.ContainsKey("shop_hide");
+        if (bVar1)
+        {
+            GStack_68 = this.CBODMJPCIHG["shop_hide"];
+            index = 0;
+            while (true)
+            {
+                iVar2 = GStack_68.mListControlInt.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                this_00 = this.ELCEFCODIOJ;
+                iVar2 = GStack_68.mListControlInt[index];
+                collection = this.GetBlockedShopId(iVar2);
+                this_00.AddRange(collection);
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
+    public List<int> GetBlockedShopId(int PLBNEMIOIHO)
+    {
+        int iVar1;
+        List<int> this_00;
+        int index;
+        ShopStr GStack_160;
+
+        this_00 = new();
+        index = 0;
+        do
+        {
+            iVar1 = this.BNOHKHBEBEI.Count;
+            if ((iVar1) <= (index))
+            {
+                return this_00;
+            }
+            GStack_160 = this.BNOHKHBEBEI[index];
+            if ((GStack_160.mHideGroup) == (PLBNEMIOIHO))
+            {
+                GStack_160 = this.BNOHKHBEBEI[index];
+                this_00.Add(GStack_160.mId);
+            }
+            index = (index) + (1);
+        } while (true);
     }
 
 }

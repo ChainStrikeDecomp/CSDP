@@ -32,5 +32,35 @@ namespace Quest.Table
             NPCGMCIPLPE = new();
         }
 
+        public static void Add(QuestMainStr FPFPKMALOOM)
+        {
+            int iVar2;
+            string message;
+            List<QuestMainStr> pLVar3;
+            QuestMainStr GStack_88;
+
+            GStack_88 = FPFPKMALOOM;
+            pLVar3 = Main.NPCGMCIPLPE;
+            iVar2 = pLVar3.FindIndex((LNENGBAHBKI) => LNENGBAHBKI.Equals(GStack_88));
+            if ((iVar2) == (-(1)))
+            {
+                pLVar3 = Main.NPCGMCIPLPE;
+                pLVar3.Add(GStack_88);
+            }
+            else
+            {
+                message = UtilityClass.StrFormat("Quest main already exists with id:{0}", GStack_88.mID);
+                LogClass.DebugLogError(message, null);
+            }
+            return;
+        }
+
+        public static void Clear()
+        {
+            List<QuestMainStr> this_00;
+            this_00 = Main.NPCGMCIPLPE;
+            this_00.Clear();
+            return;
+        }
     }
 }

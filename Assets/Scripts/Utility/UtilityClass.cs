@@ -1163,11 +1163,82 @@ public static class UtilityClass
 
     internal static string ChangeText(string CJKIHDINGAE)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        int length;
+        string pSVar2;
+        string arg1;
+        StringBuilder pSVar3;
+
+        pSVar3 = UtilityClass.BFOLCBLBLGH;
+        iVar1 = pSVar3.Length;
+        pSVar3.Remove(0, iVar1);
+        length = CJKIHDINGAE.IndexOf(' ');
+        if ((-(1)) < (length))
+        {
+            pSVar2 = CJKIHDINGAE.Substring(0, length);
+            iVar1 = CJKIHDINGAE.Length;
+            arg1 = CJKIHDINGAE.Substring((length) + (1), iVar1 - length);
+            pSVar3 = UtilityClass.BFOLCBLBLGH;
+            pSVar3.AppendFormat("{0}[ffffff00]-[-]{1}", pSVar2, arg1);
+            pSVar3 = UtilityClass.BFOLCBLBLGH;
+            pSVar2 = pSVar3.ToString();
+            return pSVar2;
+        }
+        return CJKIHDINGAE;
     }
 
     internal static EquipmentCostumeStr ChangeToInitEquipmentCostumeStr(EquipmentCostumeTableStr GPDLCOMIHMK)
     {
         throw new NotImplementedException();
     }
+
+    public static string GetStageDesc(string DPCALCCKIJP, string[] JJIFLGFEMEG)
+    {
+        bool bVar1;
+        string pSVar2;
+
+        bVar1 = DPCALCCKIJP.Contains("{0}");
+        if (bVar1)
+        {
+            if ((0) < (JJIFLGFEMEG.Length))
+            {
+                DPCALCCKIJP = DPCALCCKIJP.Replace("{0}", JJIFLGFEMEG[0]);
+            }
+        }
+        bVar1 = DPCALCCKIJP.Contains("{1}");
+        if (bVar1)
+        {
+            if ((1) < (JJIFLGFEMEG.Length))
+            {
+                pSVar2 = DPCALCCKIJP.Replace("{1}", JJIFLGFEMEG[1]);
+                return pSVar2;
+            }
+        }
+        return DPCALCCKIJP;
+    }
+
+    public static string SetSkillDesc(string DKEHKIKNFOC, int AJEMJLOCMMM, int KINDEANMHEA)
+    {
+        bool bVar1;
+        string pSVar2;
+        int local_28;
+        int iStack_24;
+
+        local_28 = KINDEANMHEA;
+        iStack_24 = AJEMJLOCMMM;
+        bVar1 = DKEHKIKNFOC.Contains("{0}");
+        if (bVar1)
+        {
+            pSVar2 = iStack_24.ToString();
+            DKEHKIKNFOC = DKEHKIKNFOC.Replace("{0}", pSVar2);
+        }
+        bVar1 = DKEHKIKNFOC.Contains("{1}");
+        if (bVar1)
+        {
+            pSVar2 = local_28.ToString();
+            DKEHKIKNFOC = DKEHKIKNFOC.Replace("{1}", pSVar2);
+        }
+        return DKEHKIKNFOC;
+    }
+
 }

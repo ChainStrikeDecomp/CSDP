@@ -26,5 +26,35 @@ namespace Quest.Table
             return pLVar1;
         }
 
+        public static void Add(QuestLimitedStr FPFPKMALOOM)
+        {
+            int iVar2;
+            string message;
+            List<QuestLimitedStr> pLVar3;
+            QuestLimitedStr GStack_88;
+
+            GStack_88 = FPFPKMALOOM;
+            pLVar3 = Limited.NPCGMCIPLPE;
+            iVar2 = pLVar3.FindIndex((LNENGBAHBKI) => LNENGBAHBKI.Equals(GStack_88));
+            if ((iVar2) == (-(1)))
+            {
+                pLVar3 = Limited.NPCGMCIPLPE;
+                pLVar3.Add(GStack_88);
+            }
+            else
+            {
+                message = UtilityClass.StrFormat("Quest limited already exists with id:{0}", GStack_88.mID);
+                LogClass.DebugLogError(message, null);
+            }
+            return;
+        }
+
+        public static void Clear()
+        {
+            List<QuestLimitedStr> this_00;
+            this_00 = Limited.NPCGMCIPLPE;
+            this_00.Clear();
+            return;
+        }
     }
 }
