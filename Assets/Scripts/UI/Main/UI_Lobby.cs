@@ -154,6 +154,24 @@ public class UI_Lobby : BaseMainUI
         ENUM_COUNT = 3
     }
 
+    public int PageIndex
+    {
+        get
+        {
+            int iVar1;
+
+            if ((UI_Lobby.JNHHAHGGEHA) == ECAMERA_STATE.MAIN)
+            {
+                iVar1 = 1;
+            }
+            else
+            {
+                iVar1 = (UI_Lobby.JNHHAHGGEHA == ECAMERA_STATE.CONTENTS) ? 2 : 0;
+            }
+            return iVar1;
+        }
+    }
+
     public void OnEnable()
     {
         HiveV4Info.SetEngagementReady(true);
@@ -2406,6 +2424,28 @@ public class UI_Lobby : BaseMainUI
     public override void OnRefreshMidNight()
     {
         LocalPlayerData.Clear(LocalPlayerData.Type.LIMITEDGOODS_DAILY_OPEN_ID);
+        return;
+    }
+
+    public void ChangeCameraStateToContents(bool KHPOMPLMDFB)
+    {
+        if (KHPOMPLMDFB)
+        {
+            this.PlayCameraAnimation(UI_Lobby.ECAMERA_STATE.MAIN_TO_CONTENTS);
+            return;
+        }
+        this.PlayCameraAnimation(UI_Lobby.ECAMERA_STATE.CONTENTS_TO_MAIN);
+        return;
+    }
+
+    public bool IsOpenedBottomMenu()
+    {
+        return this.ADIINOANBGL;
+    }
+
+    public void SetCameraStateContents()
+    {
+        UI_Lobby.JNHHAHGGEHA = ECAMERA_STATE.CONTENTS;
         return;
     }
 

@@ -80,6 +80,7 @@ public class BaseMainUI : MonoBehaviour
     public virtual void EndTutorial() { }
     public virtual void UpdateTarget() { }
     public virtual void OnRefreshMidNight() { }
+    public virtual int GetTabType() { return -100; }
 
     public void Awake()
     {

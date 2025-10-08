@@ -1675,4 +1675,22 @@ public class UI_Battle : BaseMainUI
     {
         throw new NotImplementedException();
     }
+
+    public void SetVisible_UI_ForTutorial(bool PDGPAHHFJCA)
+    {
+        this._ILDEJFGEGOP_k__BackingField = PDGPAHHFJCA;
+        this.IJDKOEDNKNK.SetVisible_UI_ForTutorial(PDGPAHHFJCA);
+        this.MGPNDHJMMLA.SetVisible_UI_ForTutorial(PDGPAHHFJCA);
+        return;
+    }
+
+    internal void ShowNotification_NonMove(EPARTY_TYPE KEKGGPKAPND)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ShowTargetMark(BattlePawn IGBLBAECHJP, UI_Battle_Target_Boss.eCOLOR NHIGPGMIFJA)
+    {
+        throw new NotImplementedException();
+    }
 }

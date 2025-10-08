@@ -865,4 +865,9 @@ public class UI_Battle_Goal : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    internal void SetVisible_UI_ForTutorial(bool PDGPAHHFJCA)
+    {
+        throw new NotImplementedException();
+    }
 }

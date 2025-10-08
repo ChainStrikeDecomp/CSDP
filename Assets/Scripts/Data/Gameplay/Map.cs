@@ -183,4 +183,87 @@ public class Map : UnityEngine.Object
     {
         throw new NotImplementedException();
     }
+
+    public void HideTileMarkForTutorial(Vector2 ILFONPCPNGD)
+    {
+        int uVar1;
+        EffectData[] pEVar3;
+
+        if ((this.ICIHDDICGAC) != (null))
+        {
+            uVar1 = this.GetIndex(ILFONPCPNGD);
+            if ((-(1)) < (uVar1))
+            {
+                pEVar3 = this.ICIHDDICGAC;
+                pEVar3[uVar1].Stop(false);
+                return;
+            }
+        }
+        return;
+    }
+
+    public int GetIndex(Vector2 IMPDMNPAFLN)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+
+        iVar1 = Mathf.FloorToInt(IMPDMNPAFLN.x);
+        iVar2 = Mathf.FloorToInt(IMPDMNPAFLN.y);
+        iVar3 = -(1);
+        if (((-(1)) < (iVar1)) && ((iVar1) < (this.HOEBGKOHCJD)))
+        {
+            iVar3 = -1;
+            if (-1 < iVar2 && iVar2 < GPALPMBAOHK)
+            {
+                iVar3 = (iVar1) + ((this.HOEBGKOHCJD) * (iVar2));
+            }
+        }
+        return iVar3;
+    }
+
+    public void ShowTileMarkForTutorial(Vector2 ILFONPCPNGD)
+    {
+        int IDMNGAEOCBB;
+        EffectData[] pEVar3;
+        EffectData this_00;
+        Vector3 VVar6;
+
+        if ((this.ICIHDDICGAC) != (null))
+        {
+            IDMNGAEOCBB = this.GetIndex(ILFONPCPNGD);
+            if ((-(1)) < (IDMNGAEOCBB))
+            {
+                pEVar3 = this.ICIHDDICGAC;
+                this_00 = pEVar3[IDMNGAEOCBB];
+                VVar6 = this.GetTilePosition(IDMNGAEOCBB);
+                this_00.Play_1(null, string.Empty, VVar6, 1.0f, Vector3.zero, false);
+                return;
+            }
+        }
+        return;
+    }
+
+    public Vector3 GetTilePosition(int IDMNGAEOCBB)
+    {
+        int iVar1;
+        int iVar2;
+        Vector3 VVar3;
+        Vector3 other;
+        Vector3 local_20;
+
+        iVar1 = this.HOEBGKOHCJD;
+        iVar2 = 0;
+        if ((iVar1) != (0))
+        {
+            iVar2 = (IDMNGAEOCBB) / (iVar1);
+        }
+        other.x = ((IDMNGAEOCBB) - ((iVar2) * (iVar1))) + (0.5f);
+        other.z = (iVar2) + (0.5f);
+        other.y = 0.01f;
+        local_20 = other;
+        VVar3 = local_20;
+        return VVar3;
+    }
+
 }

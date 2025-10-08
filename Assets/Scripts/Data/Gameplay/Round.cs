@@ -46,4 +46,16 @@ public class Round : UnityEngine.Object
         return;
     }
 
+    public void HideTileMarkForTutorial(Vector2 ILFONPCPNGD)
+    {
+        this.GCHBKAMHCHC.HideTileMarkForTutorial(ILFONPCPNGD);
+        return;
+    }
+
+    public void ShowTileMarkForTutorial(Vector2 ILFONPCPNGD)
+    {
+        this.GCHBKAMHCHC.ShowTileMarkForTutorial(ILFONPCPNGD);
+        return;
+    }
+
 }

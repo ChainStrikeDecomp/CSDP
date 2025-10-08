@@ -1641,4 +1641,36 @@ public class UIManager : MonoSingletonT<UIManager>
     {
         return DOHCFJEIABM;
     }
+
+    public bool IsExistMainUI(eMAIN_UI JJLNFJCBJMO)
+    {
+        bool bVar1;
+        bVar1 = this.AMOOAOLDOJM.Contains(JJLNFJCBJMO);
+        return bVar1;
+    }
+
+    public Vector2 GetFullScreenSize()
+    {
+        Transform this_00;
+        Transform this_01;
+        Vector2 VVar2;
+        UISprite pUVar3;
+        Vector3 VVar4;
+        Vector3 local_40;
+
+        this.mSpFullScreen.ResetAndUpdateAnchors();
+        if ((this._NBOJKCIKEON_k__BackingField.mNotch) != (false))
+        {
+            this_00 = this.mSpFullScreen.transform;
+            this_01 = this.mSpFullScreen.transform;
+            VVar4 = this_01.localPosition;
+            local_40 = new(0, VVar4.y, 0);
+            VVar4 = local_40;
+            this_00.localPosition = VVar4;
+        }
+        pUVar3 = this.mSpFullScreen;
+        VVar2 = pUVar3.localSize;
+        return VVar2;
+    }
+
 }

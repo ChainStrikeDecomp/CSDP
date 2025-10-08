@@ -2373,7 +2373,16 @@ Load_LocalTableData_Binary_Top:
             }
             else
             {
-                pBVar6 = (byte[]) pOVar5;
+                // this try-catch is not in the original.
+                // but with crypto disabled, the `pBVar4.Deserialize` above will deserialize into the target type already instead of byte[].
+                // so to handle this case, catch the cast issue and return the deserialized object.
+                try
+                {
+                    pBVar6 = (byte[])pOVar5;
+                } catch (InvalidCastException)
+                {
+                    return pOVar5;
+                }
             }
             pNVar8 = NetworkManager.Instance;
             pCVar9 = pNVar8.GetDefaultCrypto();
@@ -16832,6 +16841,13 @@ Load_LocalTableData_Binary_Top:
             }
             index = (index) + (1);
         } while (true);
+    }
+
+    public List<Caption> GetCaptionDictionary(string IOGFGAAOCAP)
+    {
+        List<Caption> pLVar1;
+        pLVar1 = this.BKHBHHECJMB[IOGFGAAOCAP];
+        return pLVar1;
     }
 
 }

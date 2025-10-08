@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class BattleParty
@@ -20,7 +18,7 @@ public class BattleParty
     private List<int> LGABNHJKCEG;
     private List<int> PDPINFFHALN;
     private List<int> OGHFENEDLJG;
-    private bool HMJJCCNAMAO;
+    public bool HMJJCCNAMAO;
     private bool LGMJPBGNDOB;
     private bool AEIJALINIAJ;
     private bool JPJEGFMPCKA;
@@ -534,6 +532,11 @@ public class BattleParty
         return this.DEFDPFEDBGL;
     }
 
+    public int GetActionPointDefault()
+    {
+        return this.MFPECPMJAEF;
+    }
+
     public BattleParty GetReference()
     {
         BattleParty pBVar2;
@@ -599,4 +602,177 @@ public class BattleParty
     {
         throw new NotImplementedException();
     }
+
+    public void SetForceClickTilePosForTutorial(Vector2 ILFONPCPNGD)
+    {
+        this.OLLHKJLKODJ.SetForceClickTilePosForTutorial(ILFONPCPNGD);
+        return;
+    }
+
+    public List<int> GetCanActionMemberList()
+    {
+        int iVar1;
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        List<int> this_00;
+        BattlePawn this_01;
+        int IDMNGAEOCBB;
+        List<int> this_02;
+
+        this_00 = new();
+        iVar3 = this.GetMemberCount(false, false);
+        if ((0) < (iVar3))
+        {
+            IDMNGAEOCBB = 0;
+            do
+            {
+                this_01 = this.GetMemberByIndex(IDMNGAEOCBB, false, false);
+                bVar2 = this_01.IsActiveSkillCoolTimeZero();
+                if (bVar2)
+                {
+                    bVar2 = this_01.IsExistTargetActiveSkill();
+                    if (!(bVar2))
+                    {
+                        bVar2 = this_01.IsFixedMoveType();
+                        if (!(bVar2))
+                        {
+                            bVar2 = this_01.IsExistMoveTileInRange();
+                            if (bVar2)
+                            {
+                                bVar2 = this_01.IsMoveLock();
+                                if (!(bVar2))
+                                {
+                                    goto LAB_01a021e4;
+                                }
+                            }
+                        }
+                        IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                        continue;
+                    }
+                    iVar1 = this.DEFDPFEDBGL;
+                    iVar4 = this_01.GetMinimumNeedAP_UsableSkill();
+                    if ((iVar1) < (iVar4))
+                    {
+                        bVar2 = this_01.IsFixedMoveType();
+                        if (!(bVar2))
+                        {
+                            bVar2 = this_01.IsExistMoveTileInRange();
+                            if (bVar2)
+                            {
+                                bVar2 = this_01.IsMoveLock();
+                                if (!(bVar2))
+                                {
+                                    goto LAB_01a021e4;
+                                }
+                            }
+                        }
+                        IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                        continue;
+                    }
+                LAB_01a021e4:
+                    bVar2 = this_01.IsActiveWaitingCoolSkill();
+                    if (!(bVar2))
+                    {
+                        bVar2 = this_01.IsActive_CoopWaitingCoolSkill();
+                        if (!(bVar2))
+                        {
+                            this_02 = this.OGHFENEDLJG;
+                            iVar4 = this_01.GetUID();
+                            bVar2 = this_02.Contains(iVar4);
+                            if (!(bVar2))
+                            {
+                                bVar2 = this_01.IsCanAction();
+                                if (bVar2)
+                                {
+                                    bVar2 = this_01.IsCanUseSkill(false, false);
+                                    if (!(bVar2))
+                                    {
+                                        bVar2 = this_01.IsCanMove();
+                                        if (!(bVar2))
+                                        {
+                                            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                            continue;
+                                        }
+                                    }
+                                    bVar2 = this_01.IsCanUseSkill(false, false);
+                                    if (!(bVar2))
+                                    {
+                                        bVar2 = this_01.IsFixedMoveType();
+                                        if (bVar2)
+                                        {
+                                            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                            continue;
+                                        }
+                                    }
+                                    iVar4 = this_01.GetUID();
+                                    this_00.Add(iVar4);
+                                }
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    bVar2 = this_01.IsFixedMoveType();
+                    if (!(bVar2))
+                    {
+                        bVar2 = this_01.IsExistMoveTileInRange();
+                        if (bVar2)
+                        {
+                            bVar2 = this_01.IsMoveLock();
+                            if (!(bVar2))
+                            {
+                                bVar2 = this_01.IsActiveWaitingCoolSkill();
+                                if (!(bVar2))
+                                {
+                                    bVar2 = this_01.IsActive_CoopWaitingCoolSkill();
+                                    if (!(bVar2))
+                                    {
+                                        this_02 = this.OGHFENEDLJG;
+                                        iVar4 = this_01.GetUID();
+                                        bVar2 = this_02.Contains(iVar4);
+                                        if (!(bVar2))
+                                        {
+                                            bVar2 = this_01.IsCanAction();
+                                            if (bVar2)
+                                            {
+                                                bVar2 = this_01.IsCanUseSkill(false, false);
+                                                if (!(bVar2))
+                                                {
+                                                    bVar2 = this_01.IsCanMove();
+                                                    if (!(bVar2))
+                                                    {
+                                                        IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                        continue;
+                                                    }
+                                                }
+                                                bVar2 = this_01.IsCanUseSkill(false, false);
+                                                if (!(bVar2))
+                                                {
+                                                    bVar2 = this_01.IsFixedMoveType();
+                                                    if (bVar2)
+                                                    {
+                                                        IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                        continue;
+                                                    }
+                                                }
+                                                iVar4 = this_01.GetUID();
+                                                this_00.Add(iVar4);
+                                            }
+                                        }
+                                    }
+                                }
+                                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                continue;
+                            }
+                        }
+                    }
+                }
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            } while ((iVar3) != (IDMNGAEOCBB));
+        }
+        return this_00;
+    }
+
 }

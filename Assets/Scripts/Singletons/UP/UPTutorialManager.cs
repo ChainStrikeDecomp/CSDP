@@ -2,9 +2,11 @@ using Story;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using Tutorial;
 using static GameDefine;
 using static Tutorial.Classes;
+using static UPResourceManager;
 
 public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
 {
@@ -228,12 +230,12 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         return;
     }
 
-    private void SettingPresetBatchDataForStage112()
+    public void SettingPresetBatchDataForStage112()
     {
         throw new NotImplementedException();
     }
 
-    private void SettingPresetBatchDataForStage111()
+    public void SettingPresetBatchDataForStage111()
     {
         throw new NotImplementedException();
     }
@@ -357,4 +359,139 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         return;
     }
 
+    public bool IsCleared(int DACPJPKFMAG)
+    {
+        bool bVar1;
+        Pack this_00;
+
+        if ((DACPJPKFMAG) == (0))
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            bVar1 = this.FNEDCPPCJAL.ContainsKey(DACPJPKFMAG);
+            if (bVar1)
+            {
+                this_00 = this.FNEDCPPCJAL[DACPJPKFMAG];
+                bVar1 = this_00.IsClosed;
+                return bVar1;
+            }
+            bVar1 = true;
+        }
+        return bVar1;
+    }
+
+    public CharacterObj MakeVirtualCharacterForTutorial(int MHCDMLGHPCA)
+    {
+        int iVar1;
+        int uVar2;
+        int length;
+        int iVar3;
+        TableManager pTVar4;
+        Dictionary<string, object> this_00;
+        StringBuilder this_01;
+        string key;
+        bool uVar6;
+        int puVar7;
+        uint uStack_1dc;
+        CharacterTableStr GStack_1d4;
+        CharacterTableStr GStack_118;
+
+        GStack_118 = new();
+        pTVar4 = TableManager.Instance;
+        GStack_1d4 = pTVar4.GetCharacterTable(MHCDMLGHPCA);
+        GStack_118 = GStack_1d4;
+        this_00 = new();
+        this_00.Add("uid", GStack_118.mID);
+        this_00.Add("id", GStack_118.mID);
+        uStack_1dc = GStack_118.mMaxLevel;
+        this_00.Add("level", uStack_1dc);
+        var uStack_1e0 = 0;
+        this_00.Add("char_type", uStack_1e0);
+        this_00.Add("awaken", GStack_118.mIsAwaken);
+        this_00.Add("exp", 0);
+        this_00.Add("upgrade_state", 2);
+        this_00.Add("name", GStack_118.mCharNameStr);
+        this_00.Add("battle_deck", false);
+        this_01 = new();
+        iVar3 = 0;
+        do
+        {
+            length = this_01.Length;
+            this_01.Remove(0, length);
+            iVar1 = (iVar3) + (1);
+            this_01.AppendFormat("skill_{0}_level", iVar1.ToString());
+            if ((iVar3) < (1))
+            {
+                key = this_01.ToString();
+                puVar7 = 1;
+            }
+            else
+            {
+                pTVar4 = TableManager.Instance;
+                // note: this is probably not right.
+                uVar2 = pTVar4.GetSkillTable(iVar3).mLevelDataList[iVar1].mLevel;
+                key = this_01.ToString();
+                puVar7 = uVar2;
+            }
+            this_00.Add(key, puVar7);
+            iVar3 = iVar1;
+        } while ((iVar1) != (7));
+
+        uVar6 = Inlined.FUN_01a25728(GStack_118);
+        if (!uVar6)
+        {
+            this_00.Add("skill_leader", 0);
+            this_00.Add("skill_leader_level", 0);
+        }
+        else
+        {
+            var ls = Inlined.FUN_01a257f8(GStack_118);
+            this_00.Add("skill_leader", ls);
+            this_00.Add("skill_leader_level", 1);
+        }
+        this_00.Add("is_lock", false);
+        this_00.Add("enchant_exp", 0);
+        this_00.Add("enchant_level", 0);
+        this_00.Add("cronus_die", 0);
+        this_00.Add("cronus_hard_die", 0);
+        this_00.Add("lobby_char_num", 0);
+        return ServerObjectParser.ParseCharacterObj(this_00, null);
+    }
+
+    public void SaveArrangedChar(List<ArrangedChar> AOKBDPHONBO)
+    {
+        this.BPJDHEGGLDH.Clear();
+        this.BPJDHEGGLDH.AddRange(AOKBDPHONBO);
+        return;
+    }
+
+    public void SetClear(int DACPJPKFMAG, bool NKFNKIKBGDO)
+    {
+        bool bVar1;
+        Pack this_00;
+
+        bVar1 = this.FNEDCPPCJAL.ContainsKey(DACPJPKFMAG);
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_00 = this.FNEDCPPCJAL[DACPJPKFMAG];
+        this_00.IsClosed = NKFNKIKBGDO;
+        return;
+    }
+
+    public void SetOrder(int IDMNGAEOCBB)
+    {
+        bool bVar1;
+
+        bVar1 = this.IsRunning;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this.AAJDGFMBEOC.SetOrder(IDMNGAEOCBB);
+        return;
+    }
 }

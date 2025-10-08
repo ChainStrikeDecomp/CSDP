@@ -5,6 +5,7 @@ using System.Linq;
 using Tutorial;
 using UnityEngine;
 using static EventDelegate;
+using static GameDefine;
 using static Tutorial.Classes;
 using static UPSceneManager;
 
@@ -544,4 +545,202 @@ public class UI_Tutorial : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    public void ShowDescription(int NELNOEAKPOH)
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager this_00;
+        string value;
+        IEnumerator routine;
+        Coroutine pCVar3;
+        Step pCVar4;
+
+        this_00 = TableManager.Instance;
+        value = this_00.GetDescription(this.AMHMOLPLJAG.mDialogueTextID);
+        bVar1 = string.IsNullOrEmpty(value);
+        if (bVar1)
+        {
+            LogClass.DebugLog("Description value was null for dialogue", LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+            return;
+        }
+        if ((this.PELFDMHLJOI) != (null))
+        {
+            this.StopCoroutine(this.PELFDMHLJOI);
+            this.PELFDMHLJOI = null;
+            this.EGNFNKIKKLI.Reset();
+        }
+        if ((this.AMHMOLPLJAG.mID) != (0xd))
+        {
+            if ((this.AMHMOLPLJAG.mID) != (0xe))
+            {
+                if ((this.AMHMOLPLJAG.mID) != (0xf))
+                {
+                    if ((this.AMHMOLPLJAG.mID) != (0x10))
+                    {
+                        pCVar4 = this.AMHMOLPLJAG;
+                        if ((this.EGNFNKIKKLI) != (null))
+                        {
+                            routine = this.EGNFNKIKKLI.ShowTextDelay(value, pCVar4.mVoiceSoundTableID, pCVar4.mPortraitSpriteName, (int)pCVar4.mDialogueYOffset, NELNOEAKPOH);
+                            pCVar3 = this.StartCoroutine(routine);
+                            this.PELFDMHLJOI = pCVar3;
+                            return;
+                        }
+                        return;
+                    }
+                }
+            }
+        }
+        iVar2 = Flag.GoalReachedCount;
+        if ((3) < (iVar2))
+        {
+            return;
+        }
+        pCVar4 = this.AMHMOLPLJAG;
+        if ((this.EGNFNKIKKLI) != (null))
+        {
+            routine = this.EGNFNKIKKLI.ShowTextDelay(value, pCVar4.mVoiceSoundTableID, pCVar4.mPortraitSpriteName, (int)pCVar4.mDialogueYOffset, NELNOEAKPOH);
+            pCVar3 = this.StartCoroutine(routine);
+            this.PELFDMHLJOI = pCVar3;
+            return;
+        }
+    }
+
+    public void UpdateToServer()
+    {
+        int KAGLLNMMLAM;
+        int GOMAJNBMHGC;
+        NetworkManager this_01;
+        UserInfo this_02;
+        HttpData_SetTutorial this_03;
+        Step pCVar1;
+        UserInfoObj GStack_118;
+
+        LogClass.DebugLog("[Client To Server] Send HttpData_SetTutorial", LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+        this.Init();
+        this._CNDCNEDGJNG_k__BackingField = (0) < (this.AMHMOLPLJAG.mRewardID);
+        this.FNEDCPPCJAL.IsClosed = true;
+        this_01 = NetworkManager.Instance;
+        this_02 = UserInfo.Instance;
+        GStack_118 = this_02.UserInfoObj;
+        pCVar1 = this.AMHMOLPLJAG;
+        KAGLLNMMLAM = pCVar1.mOrder;
+        GOMAJNBMHGC = pCVar1.mID;
+        this_03 = new(GStack_118.mUserId, GOMAJNBMHGC, KAGLLNMMLAM);
+        // this.AMHMOLPLJAG.mID
+        this_01.SendPacket<HttpData_SetTutorial>(this_03, (GDCDAPAAKAG) =>
+        {
+            EGAME_GOODS_TYPE uVar1;
+            byte bVar2;
+            bool bVar3;
+            Dictionary<string, object> GDCDAPAAKAG_00;
+            CommonMessageBox this_00;
+            UserInfo pUVar4;
+            UIManager this_01;
+            UI_Popup_Reward this_02;
+            TableManager pTVar6;
+            string GAFAKDPMIEG;
+            string JOPFAMBEBEI;
+            Action this_03;
+            List<RewardItemObj.Item> this_04;
+            int iVar7;
+            RewardItemObj LDINNJBBFJJ;
+            EquipmentObj GStack_360;
+            CharacterObj GStack_318;
+            EquipmentObj auStack_258;
+            RewardItemObj.Item auStack_198;
+
+            bVar3 = EditorGameOption.IsValid_HiveModule;
+            if (bVar3)
+            {
+                iVar7 = this.AMHMOLPLJAG.mID;
+                if ((iVar7) == (0x8c))
+                {
+                    MarketAnalytics.SendEvent(MarketAnalytics.Event.Tutorial_Complete_1);
+                    iVar7 = this.AMHMOLPLJAG.mID;
+                }
+                if ((iVar7) == (0xaa))
+                {
+                    MarketAnalytics.SendEvent(MarketAnalytics.Event.Tutorial_Complete_2);
+                    iVar7 = this.AMHMOLPLJAG.mID;
+                }
+                if ((iVar7) == (0xbe))
+                {
+                    MarketAnalytics.SendEvent(MarketAnalytics.Event.Tutorial_Complete_3);
+                }
+            }
+            if (this.AMHMOLPLJAG.mID == (99))
+            {
+                Flag.IsEndedOpenningBattle = true;
+            }
+            if (((GDCDAPAAKAG) == (null)) || !GDCDAPAAKAG.ContainsKey("reward_item"))
+            {
+                this_00 = CommonMessageBox.Instance;
+                if ((this_00) != (null))
+                {
+                    this_00.ShowDebug("HttpData_SetTutorial did not provide a reward_item value in the dictionary.", "");
+                    return;
+                }
+            }
+            GDCDAPAAKAG_00 = GDCDAPAAKAG["reward_item"] as Dictionary<string, object>;
+            if ((GDCDAPAAKAG_00) != (null))
+            {
+                LogClass.DebugLog("[Server To Client] Success Reward", LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+                LDINNJBBFJJ = ServerObjectParser.ParseRewardItemObj(GDCDAPAAKAG_00, false);
+                this_04 = LDINNJBBFJJ.mReward_item_obj_list;
+                uVar1 = LDINNJBBFJJ.mItemType;
+                if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                {
+                    pUVar4 = UserInfo.Instance;
+                    auStack_198 = this_04[0];
+                    auStack_258 = auStack_198.mEquipObj;
+                    GStack_360 = auStack_258;
+                    pUVar4.AddNewEquip(GStack_360);
+                }
+                else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                {
+                    pUVar4 = UserInfo.Instance;
+                    auStack_198 = this_04[0];
+                    var auStack_258_ch = auStack_198.mCharObj;
+                    GStack_318 = auStack_258_ch;
+                    pUVar4.AddNewChar(GStack_318);
+                    pUVar4 = UserInfo.Instance;
+                    pUVar4.SetCollectionStoryRewardCount(GDCDAPAAKAG);
+                }
+                this_01 = UIManager.Instance;
+                this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+                bVar3 = this_02 != null;
+                if (bVar3)
+                {
+                    pTVar6 = TableManager.Instance;
+                    GAFAKDPMIEG = pTVar6.GetDescription("tutorial_reward_01");
+                    pTVar6 = TableManager.Instance;
+                    JOPFAMBEBEI = pTVar6.GetDescription("tutorial_reward_02");
+                    this_02.Init(GAFAKDPMIEG, JOPFAMBEBEI, LDINNJBBFJJ, OnClicked_Reward, 0, string.Empty);
+                }
+                this._CNDCNEDGJNG_k__BackingField = true;
+                return;
+            }
+            _CNDCNEDGJNG_k__BackingField = false;
+            LogClass.DebugLog("[Server To Client] No reward info.(Only Update ID)", LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+            return;
+        }, false);
+        return;
+    }
+
+    public void SetOrder(int IDMNGAEOCBB)
+    {
+        this._AOKLCGNDJOD_k__BackingField = IDMNGAEOCBB - 1;
+        return;
+    }
+
+    public void OnClicked_Reward()
+    {
+        this.Init();
+        this._OOGFIOCPJLL_k__BackingField = true;
+        this._CNDCNEDGJNG_k__BackingField = false;
+        return;
+    }
+
+
 }

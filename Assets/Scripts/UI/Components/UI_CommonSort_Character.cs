@@ -273,4 +273,9 @@ public class UI_CommonSort_Character : MonoBehaviour
         }
     }
 
+    public void ColliderOnOff(bool DBFBEFLONCI)
+    {
+        this.JPGCKEKDIGK.enabled = DBFBEFLONCI;
+        return;
+    }
 }

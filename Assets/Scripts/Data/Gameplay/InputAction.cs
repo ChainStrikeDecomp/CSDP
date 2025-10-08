@@ -41,8 +41,50 @@ public class InputAction : UnityEngine.Object
         return;
     }
 
+    public virtual void InnerBeginAction()
+    {
+        return;
+    }
+
+    public virtual void InnerEndAction()
+    {
+        return;
+    }
+
+    public virtual void InnerTickAction()
+    {
+        return;
+    }
+
+    public virtual void InnerTickActionUnConditional()
+    {
+        return;
+    }
+
+    public virtual void InnerDisableInput()
+    {
+        return;
+    }
+
+    public virtual void InnerNotifyPrepareRound()
+    {
+        return;
+    }
+
+    public virtual void InnerSetForceClickTilePosForTutorial(Vector2 ILFONPCPNGD)
+    {
+        return;
+    }
+
     internal void SetPriorityTargetAuto_ByTargetAIOption()
     {
         throw new NotImplementedException();
     }
+
+    public void SetForceClickTilePosForTutorial(Vector2 ILFONPCPNGD)
+    {
+        this.InnerSetForceClickTilePosForTutorial(ILFONPCPNGD);
+        return;
+    }
+
 }

@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using static MediaPlayerCtrl;
 
 [CanBack]
 public class UI_Video : BaseSubUI
@@ -99,5 +102,187 @@ public class UI_Video : BaseSubUI
     public void SetSpeedNormal()
     {
         throw new NotImplementedException();
+    }
+
+    public void PlayVideo(string NODFIHIECAB, string AIAGJMGMGMO, bool EINDPMKDGNN, int OEFDDLGOHAN, int BFDDPJMMLPO, VideoEnd OEBHHOOFGCO)
+    {
+        long lVar1;
+        Vector3 value;
+        Vector3 value_00;
+        bool bVar2;
+        int iVar3;
+        string pSVar4;
+        string pSVar5;
+        GameObject pGVar6;
+        MediaPlayerCtrl pMVar7;
+        Transform pTVar8;
+        VideoFirstFrameReady pMVar9;
+        VideoEnd pMVar11;
+        TableManager this_00;
+        List<GameDefine.Caption> this_01;
+        CommonMessageBox pCVar12;
+        VideoFirstFrameReady a;
+        VideoEnd a_00;
+        int index;
+        GameDefine.Caption local_120;
+        Scene local_b8;
+        Vector3 local_b0;
+
+        pSVar5 = string.Empty;
+        bVar2 = NODFIHIECAB.Contains("://");
+        if (!bVar2)
+        {
+            pSVar5 = NODFIHIECAB;
+            if (EditorGameOption.IsLoadCdn)
+            {
+                local_b8 = SceneManager.GetActiveScene();
+                pSVar4 = local_b8.name;
+                bVar2 = pSVar4 != "Logo";
+                if (bVar2)
+                {
+                    pSVar5 = Application.persistentDataPath;
+                    pSVar4 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
+                    pSVar4 = UtilityClass.StrFormat("{0}/{1}/{2}", pSVar5, pSVar4, NODFIHIECAB);
+                    pSVar5 = Application.persistentDataPath;
+                    pSVar5 = UtilityClass.StrFormat("file:///{0}/{1}/{2}", pSVar5, Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
+                    bVar2 = File.Exists(pSVar4);
+                    if (!bVar2)
+                    {
+                        pSVar5 = NODFIHIECAB;
+                        if (!XFileManager.IsExistStreamingAsset(NODFIHIECAB))
+                        {
+                            pCVar12 = CommonMessageBox.Instance;
+                            pSVar4 = "ReStart";
+                            pSVar5 = "Not exist Movie File";
+                            if ((pCVar12) != (null))
+                            {
+                                pCVar12 = pCVar12.ShowOk(pSVar5, NODFIHIECAB, pSVar4, (HAIGDEJKPGC) =>
+                                {
+                                    UPSceneManager this_00;
+
+                                    if ((HAIGDEJKPGC) != (UI_MessageBox.Action.OKorNO))
+                                    {
+                                        return;
+                                    }
+                                    this_00 = UPSceneManager.Instance;
+                                    this_00.GameStart(true);
+                                    return;
+                                });
+                                if ((pCVar12) != (null))
+                                {
+                                    pCVar12.SetDepthOnce(CommonMessageBox.DepthDefine.Top);
+                                    return;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        pSVar4 = string.Concat("strVideoName ", NODFIHIECAB, " / strUrl ", pSVar5);
+        Debug.Log(pSVar4);
+        this.ODMDKKGAJGM = -1.0f;
+        this.HOEBGKOHCJD = OEFDDLGOHAN;
+        this.GPALPMBAOHK = BFDDPJMMLPO;
+        SoundHelper.StopAll();
+        pGVar6 = this.gameObject;
+        pMVar7 = pGVar6.GetComponentInChildren<MediaPlayerCtrl>();
+        this.EOHIOMCEHJK = pMVar7;
+        pTVar8 = pMVar7.transform;
+        local_b0 = new(OEFDDLGOHAN, BFDDPJMMLPO);
+        value = local_b0;
+        pTVar8.localScale = value;
+        this.EOHIOMCEHJK.Load(pSVar5);
+        this.BKMEDOFGGHA.Clear();
+        bVar2 = string.IsNullOrEmpty(AIAGJMGMGMO);
+        if (!(bVar2))
+        {
+            this_00 = TableManager.Instance;
+            this_01 = this_00.GetCaptionDictionary(AIAGJMGMGMO);
+            this.BKMEDOFGGHA = this_01;
+            index = 0;
+            while (true)
+            {
+                iVar3 = this_01.Count;
+                if ((iVar3) <= (index))
+                {
+                    break;
+                }
+                local_120 = this.BKMEDOFGGHA[index];
+                local_120.mID = local_120.mVoiceSoundTableID;
+                local_120.mCaptionState = GameDefine.ECAPTION_STATE.NONE;
+                this.BKMEDOFGGHA[index] = local_120;
+                this_01 = this.BKMEDOFGGHA;
+                index = (index) + (1);
+            }
+            pGVar6 = this.AFPCJENLKBL.gameObject;
+            UtilityClass.SetActiveSafe(pGVar6, true);
+            pTVar8 = this.AFPCJENLKBL.transform;
+            local_b0 = new(0, (BFDDPJMMLPO * -0.5f) + 70.0f, -2);
+            value_00 = local_b0;
+            pTVar8.localPosition = value_00;
+            this.JJFCAHBCOFO.text = string.Empty;
+        }
+        pGVar6 = this.LPLCCMEDHPI.gameObject;
+        UtilityClass.SetActiveSafe(pGVar6, EINDPMKDGNN);
+        pGVar6 = this.CDLODBBCECN.gameObject;
+        UtilityClass.SetActiveSafe(pGVar6, EINDPMKDGNN);
+        pMVar7 = this.EOHIOMCEHJK;
+        a = pMVar7.OnVideoFirstFrameReady;
+        pMVar9 = (VideoFirstFrameReady) Delegate.Combine(a, (VideoFirstFrameReady) OnVideoPlay);
+        pMVar7.OnVideoFirstFrameReady = pMVar9;
+        pMVar7 = this.EOHIOMCEHJK;
+        a_00 = pMVar7.OnEnd;
+        pMVar11 = (VideoEnd) Delegate.Combine(a_00, (VideoEnd) OnVideoEnd);
+        pMVar7.OnEnd = pMVar11;
+        pMVar11 = (VideoEnd) Delegate.Combine(this.CHJCNIEENHB, OEBHHOOFGCO);
+        this.CHJCNIEENHB = pMVar11;
+        return;
+    }
+
+    public void OnVideoEnd()
+    {
+        bool bVar1;
+        CommonMessageBox this_00;
+        MediaPlayerCtrl x;
+
+        SoundHelper.StopAll();
+        SoundHelper.SetMuteFx(false);
+        SoundHelper.SetMuteBg(false);
+        x = this.EOHIOMCEHJK;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.EOHIOMCEHJK.UnLoad();
+        }
+        this_00 = CommonMessageBox.Instance;
+        this_00.Hide();
+        this.CHJCNIEENHB.Invoke();
+        return;
+    }
+
+    public void OnVideoPlay()
+    {
+        int iVar1;
+        Vector3 value;
+        int iVar2;
+        int iVar3;
+        Transform this_00;
+        float fVolume;
+        Vector3 uStack_50;
+
+        this.ODMDKKGAJGM = 0.0f;
+        fVolume = LocalPlayerData.GetFloat(LocalPlayerData.Type.VOLUME_BG);
+        this.EOHIOMCEHJK.SetVolume(fVolume);
+        iVar1 = this.GPALPMBAOHK;
+        iVar2 = this.EOHIOMCEHJK.GetVideoHeight();
+        iVar3 = this.EOHIOMCEHJK.GetVideoWidth();
+        iVar2 = Mathf.CeilToInt(((iVar1) / (iVar2)) * (iVar3));
+        this.HOEBGKOHCJD = iVar2;
+        this_00 = this.EOHIOMCEHJK.transform;
+        uStack_50 = new(this.HOEBGKOHCJD, this.GPALPMBAOHK);
+        value = uStack_50;
+        this_00.localScale = value;
+        return;
     }
 }

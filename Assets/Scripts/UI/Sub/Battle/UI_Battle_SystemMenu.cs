@@ -332,4 +332,8 @@ public class UI_Battle_SystemMenu : BaseSubUI
         }
     }
 
+    internal void SetVisible_UI_ForTutorial(bool PDGPAHHFJCA)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -1189,4 +1189,149 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
     {
         throw new NotImplementedException();
     }
+
+    public void HideAllPriorityMarkForTutorial(EPARTY_TYPE KJOBEDEELDL)
+    {
+        bool bVar1;
+        int iVar2;
+        BattlePawn pBVar3;
+        int iVar4;
+
+        if (KJOBEDEELDL == (GameDefine.EPARTY_TYPE.USER))
+        {
+            iVar2 = this.HJLFDPCPHNE.GetMemberCount(false, false);
+            if ((0) < (iVar2))
+            {
+                iVar4 = 0;
+                do
+                {
+                    pBVar3 = this.HJLFDPCPHNE.GetMemberByIndex(iVar4, false, false);
+                    bVar1 = pBVar3 != null;
+                    if (bVar1)
+                    {
+                        pBVar3.ResetTargetRimColorValue();
+                        pBVar3.HideTargetMarkAll();
+                    }
+                    iVar4 = (iVar4) + (1);
+                } while ((iVar2) != (iVar4));
+            }
+        }
+        else
+        {
+            iVar2 = this.PEHHOGGPEND.GetMemberCount(false, false);
+            if ((0) < (iVar2))
+            {
+                iVar4 = 0;
+                do
+                {
+                    pBVar3 = this.PEHHOGGPEND.GetMemberByIndex(iVar4, false, false);
+                    bVar1 = pBVar3 != null;
+                    if (bVar1)
+                    {
+                        pBVar3.ResetTargetRimColorValue();
+                        pBVar3.HideTargetMarkAll();
+                    }
+                    iVar4 = (iVar4) + (1);
+                } while ((iVar2) != (iVar4));
+            }
+        }
+        return;
+    }
+
+    public BattleParty GetEnemyParty()
+    {
+        return this.PEHHOGGPEND;
+    }
+
+    public void SetForceClickTilePosForTutorial(Vector2 ILFONPCPNGD)
+    {
+        this.HJLFDPCPHNE.SetForceClickTilePosForTutorial(ILFONPCPNGD);
+        return;
+    }
+
+    public void ShowAllPriorityMarkForTutorial(EPARTY_TYPE KJOBEDEELDL, bool ACLGINEJHLO, bool JCJBCADKMFE)
+    {
+        bool bVar1;
+        int iVar2;
+        BattlePawn pBVar3;
+        int iVar4;
+
+        if (KJOBEDEELDL == (GameDefine.EPARTY_TYPE.USER))
+        {
+            iVar2 = this.HJLFDPCPHNE.GetMemberCount(false, false);
+            if ((0) < (iVar2))
+            {
+                iVar4 = 0;
+                do
+                {
+                    pBVar3 = this.HJLFDPCPHNE.GetMemberByIndex(iVar4, false, false);
+                    bVar1 = pBVar3 != null;
+                    if (bVar1)
+                    {
+                        pBVar3.SetTargetRimColorValue();
+                        pBVar3.SetTargetMark(true, ACLGINEJHLO, JCJBCADKMFE);
+                    }
+                    iVar4 = (iVar4) + (1);
+                } while ((iVar2) != (iVar4));
+            }
+        }
+        else
+        {
+            iVar2 = this.PEHHOGGPEND.GetMemberCount(false, false);
+            if ((0) < (iVar2))
+            {
+                iVar4 = 0;
+                do
+                {
+                    pBVar3 = this.PEHHOGGPEND.GetMemberByIndex(iVar4, false, false);
+                    bVar1 = pBVar3 != null;
+                    if (bVar1)
+                    {
+                        pBVar3.SetTargetRimColorValue();
+                        pBVar3.SetTargetMark(true, ACLGINEJHLO, JCJBCADKMFE);
+                    }
+                    iVar4 = (iVar4) + (1);
+                } while ((iVar2) != (iVar4));
+            }
+        }
+        return;
+    }
+
+    public void EnableController(int AGPPIFAPBJM)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        BattleParty pBVar3;
+        GameInfo this_00;
+        UI_Battle this_01;
+
+        bVar1 = this.LAIMNCMCEOJ.ContainsKey(AGPPIFAPBJM);
+        if (!(bVar1))
+        {
+            LogClass.DebugLog("UID does not exist in EnableController.", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+            return;
+        }
+        GVar2 = this.GetPartyType(AGPPIFAPBJM);
+        if (GVar2 == (GameDefine.EPARTY_TYPE.USER))
+        {
+            pBVar3 = this.GetPartyByUID(AGPPIFAPBJM);
+            if ((pBVar3.HMJJCCNAMAO) != (false))
+            {
+                this_00 = GameInfo.Instance;
+                bVar1 = this_00.IsAutoBattle;
+                if (!(bVar1))
+                {
+                    if ((pBVar3.OLLHKJLKODJ.HFHOBOHMKPC) != BattleController.EControlType.NETWORK)
+                    {
+                        this_01 = UI_Battle.Instance;
+                        this_01.ShowTurnEndButton(true);
+                    }
+                }
+            }
+        }
+        pBVar3 = this.LAIMNCMCEOJ[AGPPIFAPBJM];
+        pBVar3.EnableController();
+        return;
+    }
+
 }

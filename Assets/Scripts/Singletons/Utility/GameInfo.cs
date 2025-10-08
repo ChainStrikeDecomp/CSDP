@@ -192,7 +192,7 @@ public class GameInfo : SingletonT<GameInfo>
     }
 
     public GameDefine.ChapterGroup CurrentChapterGroup { get => _HKEMDKMPFJG_k__BackingField; set => _HKEMDKMPFJG_k__BackingField = value; }
-    public GameDefine.ComplexType CurrentComplex { get => _KMEFIDBPIJO_k__BackingField; }
+    public GameDefine.ComplexType CurrentComplex { get => _KMEFIDBPIJO_k__BackingField; set => _KMEFIDBPIJO_k__BackingField = value; }
 
     public void RollbackScreenSleepTime()
     {
@@ -230,6 +230,7 @@ public class GameInfo : SingletonT<GameInfo>
     public GameDefine.ChapterStr CurrentChapter
     {
         get => ENAGKEIJEAF;
+        set => ENAGKEIJEAF = value;
     }
 
     public GameDefine.ESTAGE_TYPE GetStageType()

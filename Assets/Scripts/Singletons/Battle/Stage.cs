@@ -171,4 +171,41 @@ public class Stage : MonoSingletonT<Stage>
     {
         throw new NotImplementedException();
     }
+
+    public void HideTileMarkForTutorial(Vector2 ILFONPCPNGD)
+    {
+        bool bVar1;
+        Round pRVar2;
+        Vector2 ILFONPCPNGD_00;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = object.Equals(pRVar2, null);
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        ILFONPCPNGD_00 = ILFONPCPNGD;
+        pRVar2.HideTileMarkForTutorial(ILFONPCPNGD_00);
+        return;
+    }
+
+    public void ShowTileMarkForTutorial(Vector2 ILFONPCPNGD)
+    {
+        bool bVar1;
+        Round pRVar2;
+        Vector2 ILFONPCPNGD_00;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = object.Equals(pRVar2, null);
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        ILFONPCPNGD_00 = ILFONPCPNGD;
+        pRVar2.ShowTileMarkForTutorial(ILFONPCPNGD_00);
+        return;
+    }
+
 }

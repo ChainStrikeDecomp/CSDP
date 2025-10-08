@@ -1177,7 +1177,7 @@ public static class UtilityClass
         {
             pSVar2 = CJKIHDINGAE.Substring(0, length);
             iVar1 = CJKIHDINGAE.Length;
-            arg1 = CJKIHDINGAE.Substring((length) + (1), iVar1 - length);
+            arg1 = CJKIHDINGAE.Substring((length) + (1), iVar1 - length - 1);
             pSVar3 = UtilityClass.BFOLCBLBLGH;
             pSVar3.AppendFormat("{0}[ffffff00]-[-]{1}", pSVar2, arg1);
             pSVar3 = UtilityClass.BFOLCBLBLGH;

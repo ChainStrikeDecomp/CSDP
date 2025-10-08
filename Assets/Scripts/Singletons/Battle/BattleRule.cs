@@ -781,4 +781,270 @@ public class BattleRule : MonoSingletonT<BattleRule>
     {
         throw new NotImplementedException();
     }
+
+    public List<int> GetTutorialUserPartyDidActionPawnUIDList()
+    {
+        int iVar1;
+        Stage this_00;
+        List<int> this_01;
+
+        if ((this.LLHFKBLOJPI) != (false))
+        {
+            this_00 = Stage.Instance;
+            iVar1 = this_00.CurrentRoundIndex;
+            if ((iVar1) == (0))
+            {
+                return this.CLNPDGIIHKA;
+            }
+        }
+        this_01 = new();
+        return this_01;
+    }
+
+    public bool IsExistBossInUserPartyForTutorial()
+    {
+        bool bVar1;
+        int iVar2;
+        GameDefine.EDIRECTION KDKICOPMFKN;
+        EPARTY_TYPE KJOBEDEELDL;
+        int iVar3;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        BattlePawn pBVar4;
+        List<BattlePawn> this_02;
+        int IDMNGAEOCBB;
+        int index;
+        Vector2 VVar5;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetUserParty();
+        iVar2 = this_01.GetMemberCount(false, false);
+        if ((0) < (iVar2))
+        {
+            IDMNGAEOCBB = 0;
+            do
+            {
+                pBVar4 = this_01.GetMemberByIndex(IDMNGAEOCBB, false, false);
+                VVar5 = pBVar4.GetStandTile();
+                KDKICOPMFKN = pBVar4.GetCurrentDirection();
+                KJOBEDEELDL = pBVar4.GetPartyType();
+                iVar3 = pBVar4.GetAttackRangeTableID();
+                this_02 = BattleUtility.GetTargetListInRange(VVar5, KDKICOPMFKN, KJOBEDEELDL, iVar3, true, GameDefine.ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE, GameDefine.ESKILL_TARGET_TYPE.ENEMY);
+                index = 0;
+                while (true)
+                {
+                    iVar3 = this_02.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        break;
+                    }
+                    pBVar4 = this_02[index];
+                    bVar1 = pBVar4.GetIsBoss();
+                    index = (index) + (1);
+                    if (bVar1)
+                    {
+                        return true;
+                    }
+                }
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            } while ((IDMNGAEOCBB) < (iVar2));
+        }
+        return false;
+    }
+
+    public bool IsMinHPMemberInUserPartyForTutorial(int JGFEFMGJIAI)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        BattlePawn this_02;
+        BattlePawnStatus pBVar5;
+        int IDMNGAEOCBB;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetUserParty();
+        iVar2 = this_01.GetMemberCount(false, false);
+        if ((0) < (iVar2))
+        {
+            IDMNGAEOCBB = 0;
+            do
+            {
+                this_02 = this_01.GetMemberByIndex(IDMNGAEOCBB, false, false);
+                pBVar5 = this_02.GetStatus();
+                iVar3 = pBVar5.GetHPValue_Current();
+                pBVar5 = this_02.GetStatus();
+                iVar4 = pBVar5.GetHPValue_Origin();
+                iVar1 = 0;
+                if ((iVar4) != (0))
+                {
+                    iVar1 = (iVar3) / (iVar4);
+                }
+                if (((iVar1) * (100)) < (JGFEFMGJIAI))
+                {
+                    return true;
+                }
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            } while ((IDMNGAEOCBB) < (iVar2));
+        }
+        return false;
+    }
+
+    public void RunDecideForTutorial()
+    {
+        bool bVar1;
+        int iVar2;
+        EBATTLE_RULE_STATE eVar2;
+        BattlePartyManager this_00;
+        EBATTLE_RULE_STATE BJEPGOLHPMH;
+
+        if ((this.DOFFJJFNMBE) != (false))
+        {
+            this.DOFFJJFNMBE = false;
+            if (((this.BKAFKPIDALF) == (false)) && ((this.IMAEGAIDDAA) == (false)))
+            {
+                bVar1 = this.IsAllMemberNotAction();
+                if (!(bVar1))
+                {
+                    this_00 = BattlePartyManager.Instance;
+                    iVar2 = this.ECHLHPKPELI.GetCurrentTurnPartyUID();
+                    this_00.EnableController(iVar2);
+                    return;
+                }
+                if ((this.LKMMLKABHEH) <= (0.0f))
+                {
+                    BJEPGOLHPMH = BattleRule.EBATTLE_RULE_STATE.ActivePassive_TurnEnd1;
+                    this.SetState(BJEPGOLHPMH);
+                    return;
+                }
+                eVar2 = EBATTLE_RULE_STATE.ActivePassive_TurnEnd1;
+            }
+            else
+            {
+                if ((this.LKMMLKABHEH) <= (0.0f))
+                {
+                    BJEPGOLHPMH = BattleRule.EBATTLE_RULE_STATE.Check_EndRound;
+                    this.SetState(BJEPGOLHPMH);
+                    return;
+                }
+                eVar2 = EBATTLE_RULE_STATE.Check_EndRound;
+            }
+            this.MHGKEHIOKCN = eVar2;
+        }
+        return;
+    }
+
+    public bool IsAllMemberNotAction()
+    {
+        bool bVar1;
+        int iVar2;
+        EPARTY_TYPE KEKGGPKAPND;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        List<int> this_02;
+        UI_Battle this_03;
+
+        this_00 = BattlePartyManager.Instance;
+        iVar2 = this.ECHLHPKPELI.GetCurrentTurnPartyUID();
+        this_01 = this_00.GetPartyByUID(iVar2);
+        this_02 = this_01.GetCanActionMemberList();
+        iVar2 = this_02.Count;
+        if ((iVar2) == (0))
+        {
+            bVar1 = this.IsShowTurnSkipMessage();
+            if (bVar1)
+            {
+                this_03 = UI_Battle.Instance;
+                KEKGGPKAPND = this_01.GetPartyType();
+                this_03.ShowNotification_NonMove(KEKGGPKAPND);
+            }
+            bVar1 = true;
+        }
+        else
+        {
+            bVar1 = false;
+        }
+        return bVar1;
+    }
+
+    public bool IsShowTurnSkipMessage()
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        List<int> this_02;
+        BattlePawn this_03;
+        int IDMNGAEOCBB;
+
+        this_00 = BattlePartyManager.Instance;
+        iVar2 = this.ECHLHPKPELI.GetCurrentTurnPartyUID();
+        this_01 = this_00.GetPartyByUID(iVar2);
+        iVar2 = this_01.GetMemberCount(false, false);
+        iVar3 = this_01.GetMemberCount(false, false);
+        if ((iVar3) < (1))
+        {
+            return false;
+        }
+        this_02 = this_01.GetDidActionPawnUIDList();
+        iVar3 = this_02.Count;
+        if ((iVar3) == (0))
+        {
+            iVar3 = this_01.GetActionPoint();
+            iVar4 = this_01.GetActionPointDefault();
+            if ((iVar3) == (iVar4))
+            {
+                return true;
+            }
+            if ((iVar2) < (1))
+            {
+                return true;
+            }
+        }
+        else if (iVar2 < 1)
+        {
+            return true;
+        }
+        IDMNGAEOCBB = 0;
+        while (true)
+        {
+            this_03 = this_01.GetMemberByIndex(IDMNGAEOCBB, false, false);
+            bVar1 = this_03.IsAppliedSpell_NotAction();
+            if (!(bVar1))
+            {
+                break;
+            }
+            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            if ((iVar2) <= (IDMNGAEOCBB))
+            {
+                return true;
+            }
+        }
+        bVar1 = this_03.IsAppliedSpell_NotMove();
+        if (bVar1)
+        {
+            bVar1 = this_03.IsAppliedSpell_NotSkill();
+            if (bVar1)
+            {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public void SetWaitingDecideForTutorial()
+    {
+        if ((this.DOFFJJFNMBE) != (false))
+        {
+            return;
+        }
+        this.DOFFJJFNMBE = true;
+        return;
+    }
+
 }

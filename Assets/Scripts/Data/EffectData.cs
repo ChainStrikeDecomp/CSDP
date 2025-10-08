@@ -884,8 +884,41 @@ public class EffectData : MonoBehaviour
         throw new NotImplementedException();
     }
 
-    internal void Play(MonoBehaviour CJLGMOCBDOH, string ENJMEJBJNEL, Vector3 KPJMPKCIFPB, MonoBehaviour OEOJJLABFMK = null, MonoBehaviour LBGLNKLKCMK = null, float APOEDBONDJF = 1f, Vector3 GHAOEPKGFLJ = default, bool IKIAJKBLMEA = false, string LFMBEOFLOJM = null)
+    public void Play(float APOEDBONDJF = 1f, Vector3 GHAOEPKGFLJ = default, bool IKIAJKBLMEA = false, string LFMBEOFLOJM = null)
     {
         throw new NotImplementedException();
     }
+
+    internal void Play_2(MonoBehaviour CJLGMOCBDOH, string ENJMEJBJNEL, Vector3 KPJMPKCIFPB, MonoBehaviour OEOJJLABFMK = null, MonoBehaviour LBGLNKLKCMK = null, float APOEDBONDJF = 1f, Vector3 GHAOEPKGFLJ = default, bool IKIAJKBLMEA = false, string LFMBEOFLOJM = null)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Play_1(MonoBehaviour CJLGMOCBDOH, string ENJMEJBJNEL, Vector3 ELKGHHPHIHC, float APOEDBONDJF, Vector3 GHAOEPKGFLJ, bool IKIAJKBLMEA)
+    {
+        bool bVar1;
+        Transform x;
+        CallbackInfoStr local_88;
+        MonoBehaviour pMStack_80;
+        string local_78;
+
+        local_88 = new()
+        {
+            timer = 0,
+            cbTarget = CJLGMOCBDOH,
+            cbMethodName = ENJMEJBJNEL
+        };
+        pMStack_80 = CJLGMOCBDOH;
+        local_78 = ENJMEJBJNEL;
+        this.EPEJCKHHLJP.Add(local_88);
+        this.Play(APOEDBONDJF, GHAOEPKGFLJ, IKIAJKBLMEA, null);
+        x = this.HFPOFOKKJBH;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.HFPOFOKKJBH.position = ELKGHHPHIHC;
+        }
+        return;
+    }
+
 }

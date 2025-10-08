@@ -303,4 +303,9 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     {
         throw new NotImplementedException();
     }
+
+    internal bool GetThreeGradeBattle()
+    {
+        throw new NotImplementedException();
+    }
 }

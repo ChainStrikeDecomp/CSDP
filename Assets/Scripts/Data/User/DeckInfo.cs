@@ -171,4 +171,106 @@ public class DeckInfo
     {
         throw new NotImplementedException();
     }
+
+    public void AddNewChar(int AHJAPNIPEPO)
+    {
+        UserInfo this_00;
+        string HHHAAPFAKPI;
+        NewCharInfo local_108;
+        UserInfoObj local_f8;
+
+        this_00 = UserInfo.Instance;
+        local_f8 = this_00.UserInfoObj;
+        local_108.mNewChars = this_00.GetNewChars();
+        local_108.mNewChars.Add(AHJAPNIPEPO);
+        local_108.mGameUid = local_f8.mUserId;
+        HHHAAPFAKPI = JsonUtility.ToJson(local_108);
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_CHAR, HHHAAPFAKPI);
+        return;
+    }
+
+    public void AddNewEquip(int AHJAPNIPEPO)
+    {
+        UserInfo this_00;
+        string HHHAAPFAKPI;
+        NewEquipInfo local_108;
+        UserInfoObj local_f8;
+
+        this_00 = UserInfo.Instance;
+        local_f8 = this_00.UserInfoObj;
+        local_108.mNewEquips = this_00.GetNewEquips();
+        local_108.mNewEquips.Add(AHJAPNIPEPO);
+        local_108.mGameUid = local_f8.mUserId;
+        HHHAAPFAKPI = JsonUtility.ToJson(local_108);
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_EQUIP, HHHAAPFAKPI);
+        return;
+    }
+
+    public List<int> GetNewEquips()
+    {
+        bool bVar1;
+        string value;
+        UserInfo this_00;
+        List<int> this_01;
+        NewEquipInfo GVar2;
+        UserInfoObj local_f8;
+
+        value = LocalPlayerData.GetString(LocalPlayerData.Type.NEW_EQUIP);
+        bVar1 = string.IsNullOrEmpty(value);
+        if (!(bVar1))
+        {
+            GVar2 = JsonUtility.FromJson<NewEquipInfo>(value);
+            this_00 = UserInfo.Instance;
+            local_f8 = this_00.UserInfoObj;
+            if ((GVar2.mGameUid) == (local_f8.mUserId))
+            {
+                return GVar2.mNewEquips;
+            }
+        }
+        this_01 = new();
+        return this_01;
+    }
+
+    public List<int> GetNewChars()
+    {
+        bool bVar1;
+        string value;
+        UserInfo this_00;
+        List<int> this_01;
+        NewCharInfo GVar2;
+        UserInfoObj local_f8;
+
+        value = LocalPlayerData.GetString(LocalPlayerData.Type.NEW_CHAR);
+        bVar1 = string.IsNullOrEmpty(value);
+        if (!(bVar1))
+        {
+            GVar2 = JsonUtility.FromJson<NewCharInfo>(value);
+            this_00 = UserInfo.Instance;
+            local_f8 = this_00.UserInfoObj;
+            if ((GVar2.mGameUid) == (local_f8.mUserId))
+            {
+                return GVar2.mNewChars;
+            }
+        }
+        this_01 = new();
+        return this_01;
+    }
+
+    public void ClearAllNewChar()
+    {
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_CHAR, string.Empty);
+        return;
+    }
+
+    public void ClearAllNewEquip()
+    {
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_EQUIP, string.Empty);
+        return;
+    }
+
+    public void ClearAllNewCostume()
+    {
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_COSTUME, string.Empty);
+        return;
+    }
 }

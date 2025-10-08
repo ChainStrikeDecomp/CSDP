@@ -2895,4 +2895,71 @@ public class UI_Ready : Base_UI_Ready
             yield break;
         }
     }
+
+    public void RemoveCharForTutorial(int LNNEJFGDNIM)
+    {
+        bool bVar1;
+        int iVar2;
+        bool uVar6;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar8;
+        UI_Ready_Arrangement_Slot_MyCharacter this_00;
+        long lVar9;
+        uint uVar10;
+        uint uVar11;
+        CharacterObj GStack_360;
+        CharacterObj aEStack_2a0;
+        CharacterObj GStack_1e0;
+        CharacterObj aEStack_120;
+
+        aEStack_120 = new();
+        uVar10 = 0;
+        while (true)
+        {
+            iVar2 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar2) <= (uVar10))
+            {
+                break;
+            }
+            uVar11 = 0;
+            while (true)
+            {
+                iVar2 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar2) <= (uVar11))
+                {
+                    break;
+                }
+                pUVar8 = this.MHDLOBAJGLM;
+                lVar9 = pUVar8.GetLength(1);
+                this_00 = pUVar8[uVar10, uVar11];
+                bVar1 = this_00 != null;
+                if (bVar1)
+                {
+                    GStack_1e0 = this_00.mCharObj;
+                    aEStack_120 = GStack_1e0;
+                    aEStack_2a0 = new();
+                    uVar6 = aEStack_120.Equals(aEStack_2a0);
+                    if (!uVar6)
+                    {
+                        GStack_1e0 = this_00.mCharObj;
+                        if ((GStack_1e0.mID) == (LNNEJFGDNIM))
+                        {
+                            aEStack_120 = new();
+                            GStack_1e0 = new();
+                            GStack_360 = GStack_1e0;
+                            this_00.SetCharacter(GStack_360);
+                            this_00.SetInAttackRange(false);
+                        }
+                    }
+                }
+                uVar11 = (uVar11) + (1);
+            }
+            uVar10 = (uVar10) + (1);
+        }
+        if ((this.OKANNJAGFLH) != (null))
+        {
+            this.OKANNJAGFLH.UpdateSlotDatas(this.FKMGCHPHCGI.Length);
+            return;
+        }
+    }
+
 }

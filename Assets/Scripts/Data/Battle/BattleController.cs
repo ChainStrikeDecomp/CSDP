@@ -596,4 +596,14 @@ public class BattleController : UnityEngine.Object
         pOVar1.SetPriorityTargetAuto_ByTargetAIOption();
         return;
     }
+
+    public void SetForceClickTilePosForTutorial(Vector2 ILFONPCPNGD)
+    {
+        InputAction this_00;
+
+        this_00 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
+        this_00.SetForceClickTilePosForTutorial(ILFONPCPNGD);
+        return;
+    }
+
 }
