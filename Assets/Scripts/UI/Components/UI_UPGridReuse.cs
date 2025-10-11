@@ -387,4 +387,18 @@ public class UI_UPGridReuse : UIWidgetContainer
     {
         throw new NotImplementedException();
     }
+
+    public bool IsDragging()
+    {
+        bool bVar1;
+        bVar1 = this.IHNKHGMGELB.isDragging;
+        return bVar1;
+    }
+
+    public void StopDrag()
+    {
+        this.IHNKHGMGELB.StopScroll();
+        return;
+    }
+
 }

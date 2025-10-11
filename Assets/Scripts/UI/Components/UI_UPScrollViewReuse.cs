@@ -37,6 +37,15 @@ public class UI_UPScrollViewReuse : MonoBehaviour
     protected bool KILMCNLKPDL;
     private ESPRING_DIRECTION DMAPNNJMKEC;
 
+    public bool isDragging
+    {
+        get
+        {
+            if (HLIBEJKOICI) return KILMCNLKPDL;
+            return false;
+        }
+    }
+
     public enum Movement
     {
         Horizontal = 0,
@@ -323,4 +332,27 @@ public class UI_UPScrollViewReuse : MonoBehaviour
     {
         throw new NotImplementedException();
     }
+
+    public void StopScroll()
+    {
+        this.OCGMMNLEKLN = false;
+        this.DisableSpring();
+        return;
+    }
+
+    public void DisableSpring()
+    {
+        bool bVar1;
+        SpringPanel x;
+
+        x = this.GetComponent<SpringPanel>();
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            x.enabled = false;
+        }
+        this.DMAPNNJMKEC = 0;
+        return;
+    }
+
 }

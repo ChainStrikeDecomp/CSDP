@@ -338,4 +338,8 @@ public class SystemOption : MonoSingletonT<SystemOption>
         }
     }
 
+    internal bool IsEnableBloom()
+    {
+        throw new NotImplementedException();
+    }
 }

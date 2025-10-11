@@ -8,6 +8,7 @@ using static UPResourceManager;
 using System.Collections;
 using MiniJSON;
 using static UI_Battle_Timebar;
+using Google.Protobuf.WellKnownTypes;
 
 public class UserInfo : SingletonT<UserInfo>
 {
@@ -2716,4 +2717,55 @@ public class UserInfo : SingletonT<UserInfo>
         return bVar1;
     }
 
+    public EquipmentCostumeStr GetEquipCostumeStr(int LHKPECKFEBM)
+    {
+        bool uVar1;
+        EquipmentCostumeStr auStack_130;
+        Dictionary<int, EquipmentCostumeStr>.Enumerator local_108;
+        Dictionary<int, EquipmentCostumeStr>.Enumerator local_c0;
+        KeyValuePair<int, EquipmentCostumeStr> local_108_c;
+
+        if ((this.CLEAKNGIEPO) != (null))
+        {
+            local_108 = this.CLEAKNGIEPO.GetEnumerator();
+            local_c0 = local_108;
+            do
+            {
+                uVar1 = local_c0.MoveNext();
+                if (!uVar1)
+                {
+                    return new();
+                }
+                local_108_c = local_c0.Current;
+                auStack_130 = local_108_c.Value;
+            } while ((auStack_130.mOwnerCharUID) != (LHKPECKFEBM));
+            local_108_c = local_c0.Current;
+            return local_108_c.Value;
+        }
+        return new();
+    }
+
+    internal List<int> GetNewCostumes()
+    {
+        throw new NotImplementedException();
+    }
+
+    public EquipmentCostumeStr GetCostumeStr(int PGGFKLCBGHP)
+    {
+        bool bVar1;
+        if ((0) < (PGGFKLCBGHP))
+        {
+            bVar1 = this.CLEAKNGIEPO.ContainsKey(PGGFKLCBGHP);
+            if (bVar1)
+            {
+                return this.CLEAKNGIEPO[PGGFKLCBGHP];
+            }
+        }
+        return new();
+    }
+
+    internal UI_CommonSort_Costume.eMENU LoadCostumeSortType()
+    {
+        throw new NotImplementedException();
+    }
 }

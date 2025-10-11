@@ -758,25 +758,7 @@ namespace Tutorial
 
                 public override bool IsMatch()
                 {
-                    bool bVar2;
-                    UIManager this_00;
-                    BaseMainUI x;
-                    GameObject this_01;
-
-                    this_00 = UIManager.Instance;
-                    x = this_00.GetCurrentMainUI() as UI_WorldMap;
-                    bVar2 = x != null;
-                    if (!(bVar2))
-                    {
-                        return false;
-                    }
-                    this_01 = x.gameObject;
-                    if ((this_01) != (null))
-                    {
-                        bVar2 = this_01.activeSelf;
-                        return bVar2;
-                    }
-                    return false;
+                    throw new NotImplementedException();
                 }
             }
             class TuCondition_UI_Open_Battle_Ready : TuCondition
@@ -814,65 +796,7 @@ namespace Tutorial
 
                 public override bool IsMatch()
                 {
-                    bool bVar2;
-                    int iVar3;
-                    TableManager this_00;
-                    UIManager pUVar4;
-                    UI_Ready_Guild_Battle_Stone x;
-                    GameObject pGVar5;
-                    UI_Ready_Guild_Battle_God this_01;
-                    object value;
-
-                    bVar2 = this.IsValueZeroOrEmpty();
-                    if (bVar2)
-                    {
-                        iVar3 = 0;
-                    }
-                    else
-                    {
-                        value = this.LNENGBAHBKI;
-                        iVar3 = Convert.ToInt32(value);
-                    }
-                    this_00 = TableManager.Instance;
-                    bVar2 = this_00.IsBlockedFunctionControl("9001");
-                    if (bVar2)
-                    {
-                        return false;
-                    }
-                    if ((iVar3) != (2))
-                    {
-                        if ((iVar3) != (1))
-                        {
-                            return false;
-                        }
-                        pUVar4 = UIManager.Instance;
-                        x = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Ready_Guild_Battle_Stone) as UI_Ready_Guild_Battle_Stone;
-                        bVar2 = x != null;
-                        if (!(bVar2))
-                        {
-                            return false;
-                        }
-                        pGVar5 = x.gameObject;
-                        if ((pGVar5) != (null))
-                        {
-                            bVar2 = pGVar5.activeSelf;
-                            return bVar2;
-                        }
-                    }
-                    pUVar4 = UIManager.Instance;
-                    this_01 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Ready_Guild_Battle_God) as UI_Ready_Guild_Battle_God;
-                    bVar2 = this_01 != null;
-                    if (bVar2)
-                    {
-                        pGVar5 = this_01.gameObject;
-                        bVar2 = pGVar5.activeSelf;
-                        if (bVar2)
-                        {
-                            bVar2 = this_01.IsPractice;
-                            return !(bVar2);
-                        }
-                    }
-                    return false;
+                    throw new NotImplementedException();
                 }
             }
             class TuCondition_UI_Open_Equipment : TuCondition
@@ -1819,26 +1743,7 @@ namespace Tutorial
 
                 public override bool IsMatch()
                 {
-                    bool bVar2;
-                    UIManager this_00;
-                    UI_Combination x;
-                    GameObject this_01;
-
-                    bVar2 = IsBattleInGame();
-                    if (bVar2)
-                    {
-                        return false;
-                    }
-                    this_00 = UIManager.Instance;
-                    x = this_00.GetCurrentMainUI() as UI_Combination;
-                    bVar2 = x != null;
-                    if (!(bVar2))
-                    {
-                        return false;
-                    }
-                    this_01 = x.gameObject;
-                    bVar2 = this_01.activeSelf;
-                    return bVar2;
+                    throw new NotImplementedException();
                 }
             }
             class TuCondition_UI_Open_Nexus_Popup : TuCondition
@@ -3513,28 +3418,7 @@ namespace Tutorial
 
                 public override void Execute()
                 {
-                    int iVar2;
-                    eMAIN_UI UVar3;
-                    string s;
-                    UIManager pUVar4;
-                    UI_Dungeon_Evolution this_00;
-                    object value;
-
-                    value = this.LNENGBAHBKI;
-                    s = Convert.ToString(value);
-                    iVar2 = int.Parse(s);
-                    if ((iVar2) == (1))
-                    {
-                        pUVar4 = UIManager.Instance;
-                        UVar3 = pUVar4.GetCurrentMainUiType();
-                        if ((UVar3) == (UIManager.eMAIN_UI.UI_Dungeon_Evolution))
-                        {
-                            pUVar4 = UIManager.Instance;
-                            this_00 = pUVar4.GetCurrentMainUI() as UI_Dungeon_Evolution;
-                            this_00.CloseAllChapter();
-                        }
-                    }
-                    return;
+                    throw new NotImplementedException();
                 }
             }
         }

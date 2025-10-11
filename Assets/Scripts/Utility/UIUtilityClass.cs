@@ -2643,4 +2643,11 @@ public class UIUtilityClass
     {
         throw new NotImplementedException();
     }
+
+    public static UISprite SetTextImageSprite_1(Transform t) => SetTextImageSprite(t);
+
+    internal static string GetCostumeSortName(UI_CommonSort_Costume.eMENU EODEHPPLFGM)
+    {
+        throw new NotImplementedException();
+    }
 }

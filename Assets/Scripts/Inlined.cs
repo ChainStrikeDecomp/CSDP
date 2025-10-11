@@ -1,4 +1,5 @@
 
+using System;
 using static GameDefine;
 
 /** Use this for anything which was fully inlined (i.e. converted to a FUN_ call) */
@@ -186,5 +187,15 @@ public static class Inlined
     public static bool FUN_024e5400(short param_1, short param_2)
     {
         return param_1 == param_2;
+    }
+
+    internal static int FUN_01a25718(CharacterTableStr gStack_108)
+    {
+        return gStack_108._mResourceTableID_k__BackingField;
+    }
+
+    internal static EquipmentCostumeStr FUN_01a25344(CharacterObj eANLOPNHBIE)
+    {
+        return eANLOPNHBIE.mEquipmentCostume;
     }
 }

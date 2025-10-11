@@ -631,7 +631,6 @@ public class UI_Tutorial : BaseSubUI
         this_01.SendPacket<HttpData_SetTutorial>(this_03, (GDCDAPAAKAG) =>
         {
             EGAME_GOODS_TYPE uVar1;
-            byte bVar2;
             bool bVar3;
             Dictionary<string, object> GDCDAPAAKAG_00;
             CommonMessageBox this_00;
@@ -641,7 +640,6 @@ public class UI_Tutorial : BaseSubUI
             TableManager pTVar6;
             string GAFAKDPMIEG;
             string JOPFAMBEBEI;
-            Action this_03;
             List<RewardItemObj.Item> this_04;
             int iVar7;
             RewardItemObj LDINNJBBFJJ;

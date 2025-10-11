@@ -901,8 +901,8 @@ public class GameInfo : SingletonT<GameInfo>
                 pTVar4 = TableManager.Instance;
                 GStack_320 = pTVar4.GetStage(BIAOMOGDAED, GameDefine.StageIndex.Stage9);
                 GStack_418 = GStack_320;
-                // TODO: ??
-                if (GStack_418.mNext_stage == 0)
+                uVar3 = GStack_418.Equals(new StageStr());
+                if (uVar3)
                 {
                     return GameDefine.ComplexType.HELL;
                 }

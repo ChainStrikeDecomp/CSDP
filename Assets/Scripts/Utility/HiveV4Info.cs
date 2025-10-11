@@ -42,12 +42,12 @@ public static class HiveV4Info
 
     public class Account
     {
-        public long ID;
-        public string Token;
-        public string DID;
-        public string Name;
-        public string ImageUrl;
-        public string LangCode;
+        public long ID = 0;
+        public string Token = EditorGameOption.LocalKey;
+        public string DID = "0";
+        public string Name = string.Empty;
+        public string ImageUrl = string.Empty;
+        public string LangCode = string.Empty;
     }
 
     public struct BandBanner

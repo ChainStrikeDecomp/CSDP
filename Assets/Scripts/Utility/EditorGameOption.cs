@@ -45,7 +45,6 @@ public class EditorGameOption : MonoBehaviour
     public string mServerAppVersion;
     public bool mIsForceGuildWar;
     public bool mIsTempDungeonWeek;
-
     public string mLocalKey;
 
     public static NetworkManager.ServerType _JMNGHHPFDNC_k__BackingField;
@@ -82,6 +81,8 @@ public class EditorGameOption : MonoBehaviour
     private static string _NEBIFOJOPBA_k__BackingField;
     private static bool _KCJAOHMPOBI_k__BackingField;
     private static bool _AACGAJHJPAE_k__BackingField;
+
+    public static string LocalKey { get; set; }
 
     public static bool IsValid_HiveModule
     {
@@ -773,6 +774,8 @@ public class EditorGameOption : MonoBehaviour
         EditorGameOption._LBBCCKNJBLG_k__BackingField = pSVar7;
         pSVar7 = this.mServerAppVersion;
         EditorGameOption._NEBIFOJOPBA_k__BackingField = pSVar7;
+
+        EditorGameOption.LocalKey = mLocalKey;
         return;
     }
 

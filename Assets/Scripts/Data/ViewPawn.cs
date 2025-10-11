@@ -83,4 +83,19 @@ public class ViewPawn : Pawn
     {
         throw new NotImplementedException();
     }
+
+    internal void StartAnimation_Idle()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsAnimationTransition()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void StartAnimation_Stand()
+    {
+        throw new NotImplementedException();
+    }
 }
