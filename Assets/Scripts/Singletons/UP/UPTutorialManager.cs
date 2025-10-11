@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Tutorial;
+using UnityEngine;
 using static GameDefine;
 using static Tutorial.Classes;
 using static UPResourceManager;
@@ -494,4 +495,61 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         this.AAJDGFMBEOC.SetOrder(IDMNGAEOCBB);
         return;
     }
+
+    public void Init(List<int> MGFHPNCJCOC, int NHLPEMOMMLI, int MJPJNPPHDMD)
+    {
+        bool bVar2;
+        int iVar3;
+        GameObject target;
+        Pack this_00;
+        UIManager this_01;
+        UI_Tutorial this_02;
+        int index;
+
+        target = this.gameObject;
+        GameObject.DontDestroyOnLoad(target);
+        index = 0;
+        while (true)
+        {
+            iVar3 = MGFHPNCJCOC.Count;
+            if ((iVar3) <= (index))
+            {
+                break;
+            }
+            iVar3 = MGFHPNCJCOC[index];
+            bVar2 = this.FNEDCPPCJAL.ContainsKey(iVar3);
+            if (bVar2)
+            {
+                this_00 = this.FNEDCPPCJAL[iVar3];
+                this_00.Release();
+                this.FNEDCPPCJAL.Remove(iVar3);
+            }
+            index = (index) + (1);
+        }
+        bVar2 = this.IsReady;
+        if (bVar2)
+        {
+            this_02 = this.AAJDGFMBEOC;
+            this_02.Init();
+            UPTutorialManager._DMJJDNOFCDN_k__BackingField = 0;
+            this._JOPDAGONPBP_k__BackingField = NHLPEMOMMLI;
+            this._PLLHELAKEAM_k__BackingField = MJPJNPPHDMD;
+            Flag.IsOpenning = false;
+            Flag.EnumBattleResult = GameDefine.EBATTLE_RESULT_TYPE.NONE;
+            this.Check();
+            return;
+        }
+        this_01 = UIManager.Instance;
+        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Tutorial) as UI_Tutorial;
+        this.AAJDGFMBEOC = this_02;
+        this_02.Init();
+        UPTutorialManager._DMJJDNOFCDN_k__BackingField = 0;
+        this._JOPDAGONPBP_k__BackingField = NHLPEMOMMLI;
+        this._PLLHELAKEAM_k__BackingField = MJPJNPPHDMD;
+        Flag.IsOpenning = false;
+        Flag.EnumBattleResult = GameDefine.EBATTLE_RESULT_TYPE.NONE;
+        this.Check();
+        return;
+    }
+
 }

@@ -16850,4 +16850,8 @@ Load_LocalTableData_Binary_Top:
         return pLVar1;
     }
 
+    public Dictionary<int, SummonInfoStr> GetSummonTableInfo()
+    {
+        return this.DFGAGHCLFJP;
+    }
 }

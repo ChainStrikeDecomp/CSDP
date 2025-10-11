@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.TerrainUtils;
 using static GameDefine;
 using static UPSceneManager;
 
@@ -99,6 +100,18 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     public RealTimeBattleRankObj MyOrWatchUserInfo
     {
         get => this.OPBBDHNLDMM;
+    }
+
+    public RealTimePvPManager()
+    {
+        CMAHGBLPKCE = EREALTIMEPVP_STATE.NONE;
+        THREEGRADEBATTLE_GRADE = 3;
+        POLIMJIFNIF = ETURN_ORDER.SECOND;
+        OOOBOLJFIBM = -1;
+        PCKFFCLAMCM = -1;
+        PDBANPNNLFL = -1;
+        NKNBKLGFELH = -1;
+        KBILDKMEKDO = string.Empty;
     }
 
     public void ShowRealTimePvpUI()
@@ -307,5 +320,109 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     internal bool GetThreeGradeBattle()
     {
         throw new NotImplementedException();
+    }
+
+    public void Awake()
+    {
+        GameObject target;
+
+        target = this.gameObject;
+        GameObject.DontDestroyOnLoad(target);
+        return;
+    }
+
+    public void OnApplicationPause(bool PHFCNFINDBI)
+    {
+        TCPRealTimePVPClient this_00;
+        int key;
+        Dictionary<int, TCPRealTimePVPClient> this_01;
+
+        this_01 = this.PCFNFIBLOLH;
+        if ((this_01) != (null))
+        {
+            key = 0;
+            while (true)
+            {
+                this_00 = this_01[key];
+                this_00.OnApplicationPause(PHFCNFINDBI);
+                if ((key) == (1))
+                {
+                    break;
+                }
+                this_01 = this.PCFNFIBLOLH;
+                key = (key) + (1);
+            }
+        }
+        if (PHFCNFINDBI)
+        {
+            CancelMatching();
+            return;
+        }
+        return;
+    }
+
+    public new void OnApplicationQuit()
+    {
+        TCPRealTimePVPClient pTVar1;
+        int key;
+        Dictionary<int, TCPRealTimePVPClient> this_00;
+
+        CancelMatching();
+        this_00 = this.PCFNFIBLOLH;
+        if ((this_00) != (null))
+        {
+            key = 0;
+            while (true)
+            {
+                pTVar1 = this_00[key];
+                pTVar1.OnApplicationQuit();
+                if ((key) == (1))
+                {
+                    break;
+                }
+                this_00 = this.PCFNFIBLOLH;
+                key = (key) + (1);
+            }
+        }
+        return;
+    }
+
+    public void Update()
+    {
+        // this is converted, but to avoid a bunch of NotImplementedException on each Update,
+        // will comment it out for now.
+        /*
+        TCPRealTimePVPClient this_00;
+        int key;
+        Dictionary<int, TCPRealTimePVPClient> this_01;
+
+        this_01 = this.PCFNFIBLOLH;
+        if ((this_01) != (null))
+        {
+            key = 0;
+            while (true)
+            {
+                this_00 = this_01[key];
+                this_00.OnUpdate();
+                if ((key) == (1))
+                {
+                    break;
+                }
+                this_01 = this.PCFNFIBLOLH;
+                key = (key) + (1);
+            }
+        }
+        this.UpdateArrangeWaitingTime();
+        this.UpdateBattleTurnWaitingTime();
+        this.UpdateArenaBlock();
+        this.UpdateCharArrangeOverTime();
+        if (((this.FBIDNGJPBIN) != (false)) && ((this.NAKJHHNEFDP) == (false)))
+        {
+            this.FBIDNGJPBIN = false;
+            this.EndRealTimePvp();
+            return;
+        }
+        return;
+        */
     }
 }

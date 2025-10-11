@@ -198,4 +198,9 @@ public static class Inlined
     {
         return eANLOPNHBIE.mEquipmentCostume;
     }
+
+    internal static string FUN_01240194(bool acStack_24)
+    {
+        return acStack_24 ? "True" : "False";
+    }
 }

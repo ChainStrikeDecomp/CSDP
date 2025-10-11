@@ -519,7 +519,13 @@ public static class UtilityClass
             mAttackValue = OVar5,
             mDefenseValue = OVar6,
             mHPValue = OVar7,
-            mCoopAttackValue = OVar8
+            mCoopAttackValue = OVar8,
+            mCriticalDamageDecreaseRate = 0,
+            mCriticalDamageRate = 0,
+            mCriticalDefenseRate = 0,
+            mCriticalRate = 0,
+            mSpellHitRate = 0,
+            mSpellResistanceRate = 0
         };
     }
 

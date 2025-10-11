@@ -1,5 +1,7 @@
 using hive;
 using System;
+using System.Collections.Generic;
+using static GameDefine;
 
 public class PushManager : SingletonT<PushManager>
 {
@@ -83,8 +85,199 @@ public class PushManager : SingletonT<PushManager>
         return;
     }
 
-    internal void UpdateLocalPush()
+    public void UpdateLocalPush()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        bool bVar2;
+        TableManager pTVar3;
+        UserInfo pUVar4;
+        UserGoodsObj pGVar5;
+        string pSVar6;
+        string pSVar7;
+        Dictionary<int, SummonInfoStr> this_00;
+        bool uVar8;
+        GameTableDataStr GVar10;
+        SummonInfoStr GStack_470;
+        UserExpStr local_3d0;
+        SummonInfoStr local_3d0_sm;
+        UserInfoObj GStack_330;
+        KeyValuePair<int, SummonInfoStr> auStack_268;
+        Dictionary<int, SummonInfoStr>.Enumerator auStack_1c0;
+        SummonInfoStr auStack_100;
+
+        bVar2 = EditorGameOption.IsValid_HiveModule;
+        if (bVar2)
+        {
+            Push.unregisterLocalPush(0x2774);
+        }
+        bVar2 = EditorGameOption.IsValid_HiveModule;
+        if (bVar2)
+        {
+            Push.unregisterLocalPush(0x4ee8);
+        }
+        if ((this._FNMJCEEDFLP_k__BackingField) != (false))
+        {
+            pTVar3 = TableManager.Instance;
+            pUVar4 = UserInfo.Instance;
+            GStack_330 = pUVar4.UserInfoObj;
+            local_3d0 = pTVar3.GetUserLevel(GStack_330.mLevel);
+            pUVar4 = UserInfo.Instance;
+            pGVar5 = pUVar4.Goods;
+            iVar1 = pGVar5.mPveTicket;
+            pTVar3 = TableManager.Instance;
+            GVar10 = pTVar3.GetGameInfo(0x30da8, 0);
+            iVar1 = ((local_3d0.mPVE_Ticket_Max) - (iVar1)) * (GVar10.mValue01);
+            if ((0) < (iVar1))
+            {
+                pTVar3 = TableManager.Instance;
+                pSVar6 = pTVar3.GetDescription("game_title_001");
+                pTVar3 = TableManager.Instance;
+                pSVar7 = pTVar3.GetDescription("game_option_039");
+                this.RegistLocalPush(PushManager.IDs.PVE_PUSH_ID, pSVar6, pSVar7, "bar", (iVar1) + (300));
+            }
+            pUVar4 = UserInfo.Instance;
+            pGVar5 = pUVar4.Goods;
+            iVar1 = pGVar5.mPvpTicket;
+            pTVar3 = TableManager.Instance;
+            GVar10 = pTVar3.GetGameInfo(0x30da7, 0);
+            iVar1 = ((local_3d0.mPVP_Ticket_Max) - (iVar1)) * (GVar10.mValue01);
+            if ((0) < (iVar1))
+            {
+                pTVar3 = TableManager.Instance;
+                pSVar6 = pTVar3.GetDescription("game_title_001");
+                pTVar3 = TableManager.Instance;
+                pSVar7 = pTVar3.GetDescription("game_option_040");
+                this.RegistLocalPush(PushManager.IDs.PVP_PUSH_ID, pSVar6, pSVar7, "bar", (iVar1) + (300));
+            }
+            auStack_100 = new();
+            pTVar3 = TableManager.Instance;
+            this_00 = pTVar3.GetSummonTableInfo();
+            var GStack_330_en = this_00.GetEnumerator();
+            auStack_1c0 = GStack_330_en;
+            do
+            {
+                uVar8 = auStack_1c0.MoveNext();
+                if (!uVar8)
+                {
+                    GStack_470 = auStack_100;
+                    this.UpdateSummonLocalPush(GStack_470);
+                    return;
+                }
+                var GStack_330_kp = auStack_1c0.Current;
+                auStack_268 = GStack_330_kp;
+                local_3d0_sm = auStack_268.Value;
+            } while ((local_3d0_sm.mId) != (0x3ea));
+            var GStack_330_kp2 = auStack_1c0.Current;
+            auStack_268 = GStack_330_kp2;
+            local_3d0_sm = auStack_268.Value;
+            auStack_100 = local_3d0_sm;
+            GStack_470 = auStack_100;
+            this.UpdateSummonLocalPush(GStack_470);
+        }
+        return;
     }
+
+    public void RegistLocalPush(PushManager.IDs PFEALHCPLIB, string AHFAENKFOJE, string MFAICJHGAMD, string PAOCFJLIHDE, long GDGMOHJIFDG)
+    {
+        bool bVar1;
+        LocalPush this_00;
+
+        bVar1 = EditorGameOption.IsValid_HiveModule;
+        if (bVar1)
+        {
+            if ((this._FNMJCEEDFLP_k__BackingField) == (false))
+            {
+                bVar1 = EditorGameOption.IsValid_HiveModule;
+                if (bVar1)
+                {
+                    Push.unregisterLocalPush((int) PFEALHCPLIB);
+                    return;
+                }
+            }
+            else
+            {
+                bVar1 = string.IsNullOrEmpty(AHFAENKFOJE);
+                if ((!(bVar1)) && !string.IsNullOrEmpty(MFAICJHGAMD))
+                {
+                    this_00 = new((int) PFEALHCPLIB, AHFAENKFOJE, MFAICJHGAMD, GDGMOHJIFDG);
+                    this_00.type = PAOCFJLIHDE;
+                    Push.registerLocalPush(this_00, (NOOCCCJJMLB, ODOIGFBMDFN) =>
+                    {
+                        bool bVar1;
+                        string pSVar2;
+
+                        pSVar2 = NOOCCCJJMLB.toString();
+                        UtilityClass.DeviceTestLogger("registerLocalPush result ", pSVar2);
+                        bVar1 = NOOCCCJJMLB.isSuccess();
+                        if (!(bVar1))
+                        {
+                            return;
+                        }
+                        pSVar2 = ODOIGFBMDFN.toString();
+                        UtilityClass.DeviceTestLogger("push info", pSVar2);
+                        return;
+                    });
+                    return;
+                }
+            }
+        }
+        return;
+    }
+
+    public void UpdateSummonLocalPush(SummonInfoStr CAMNACADNEC)
+    {
+        bool bVar1;
+        bool uVar4;
+        UserInfo this_00;
+        TableManager pTVar6;
+        string pSVar7;
+        string MFAICJHGAMD;
+        object IPJKHGDPJFJ;
+        double dVar8;
+        SummonInfoStr GStack_180;
+        SummonInfoStr auStack_e0;
+        TimeSpan local_38;
+
+        bVar1 = EditorGameOption.IsValid_HiveModule;
+        if (bVar1)
+        {
+            Push.unregisterLocalPush(0x765d);
+        }
+        if ((this._FNMJCEEDFLP_k__BackingField) != (false))
+        {
+            auStack_e0 = new();
+            uVar4 = CAMNACADNEC.Equals(auStack_e0);
+            if ((!uVar4) && ((CAMNACADNEC.mId) == (0x3ea)) && ((0) < (CAMNACADNEC.mOfferwallHour)))
+            {
+                this_00 = UserInfo.Instance;
+                auStack_e0 = CAMNACADNEC;
+                GStack_180 = auStack_e0;
+                local_38 = this_00.GetRemainSummonOfferWallTime(GStack_180);
+                dVar8 = local_38.Ticks;
+                if ((dVar8) <= (0.0f))
+                {
+                    bVar1 = EditorGameOption.IsValid_HiveModule;
+                    if (bVar1)
+                    {
+                        Push.unregisterLocalPush(0x765d);
+                    }
+                    pSVar7 = "summon offer wall time expired";
+                }
+                else
+                {
+                    pTVar6 = TableManager.Instance;
+                    pSVar7 = pTVar6.GetDescription("game_title_001");
+                    pTVar6 = TableManager.Instance;
+                    MFAICJHGAMD = pTVar6.GetDescription("game_option_065");
+                    dVar8 = local_38.Ticks;
+                    this.RegistLocalPush(PushManager.IDs.FREE_SPECIAL_SUMMON_PUSH_ID, pSVar7, MFAICJHGAMD, "bar", ((long)dVar8) + (300));
+                    IPJKHGDPJFJ = local_38.ToString();
+                    pSVar7 = UtilityClass.StrFormat("{0} offer is valid, push made", IPJKHGDPJFJ);
+                }
+                UtilityClass.DeviceTestLogger("FREE_SPECIAL_SUMMON_PUSH_ID", pSVar7);
+            }
+        }
+        return;
+    }
+
 }

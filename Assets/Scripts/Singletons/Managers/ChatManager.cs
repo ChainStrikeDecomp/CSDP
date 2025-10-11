@@ -317,6 +317,16 @@ public class ChatManager : MonoSingletonT<ChatManager>
         this.MPBPFHKHCHO = pLVar1;
         pLVar1 = new();
         this.FGGGFONMJLO = pLVar1;
+
+        // FUN_0175d008
+        BFLMAANJMBN = new();
+        KCOEGDNPFJE = new(1.0f);
+        GPEJMJEMAJF = new();
+        AJPMPBHBDLC = new();
+        EKGPKBJOIPC = new();
+        GNKDBDPNBGH = new();
+        ELFMMBCFMGH = new();
+        KEPBIBAPLMB = string.Empty;
         return;
     }
 
@@ -401,7 +411,6 @@ public class ChatManager : MonoSingletonT<ChatManager>
 
     public void MakeDisconnectAlarm()
     {
-        byte bVar1;
         bool bVar2;
         UIManager this_00;
         UI_Community_Chat this_01;

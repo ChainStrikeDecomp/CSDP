@@ -1389,10 +1389,161 @@ public class UI_Title : BaseMainUI
 
     }
 
-    private void StartGotoLobby()
+    public void StartGotoLobby()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        int iVar3;
+        int MJPJNPPHDMD;
+        NetworkManager pNVar4;
+        HttpData_SetCalculateAllBattle pHVar5;
+        HttpData_CollectionInfo pHVar5_1;
+        PvPManager this_01;
+        UIManager this_02;
+        Dictionary<string, object> this_03;
+        UPCrashReport this_04;
+        object value;
+        string message;
+        UPTutorialManager this_05;
+        IEnumerator routine;
+        int index;
+        List<object> this_06;
+        int iStack_64;
+
+        pNVar4 = NetworkManager.Instance;
+        pHVar5 = new();
+        pNVar4.SendPacket<HttpData_SetCalculateAllBattle>(pHVar5, null, true);
+        pNVar4 = NetworkManager.Instance;
+        pHVar5_1 = new();
+        pNVar4.SendPacket<HttpData_CollectionInfo>(pHVar5_1, ReceiveGetCharCollectionRange, false);
+        this_01 = PvPManager.Instance;
+        this_01.SendGetBattleDeck();
+        SoundHelper.Stop(UPSoundManager.Type.Bg);
+        this_02 = UIManager.Instance;
+        this_02.DeleteSubUI(UIManager.eSUB_UI.UI_InputNickName);
+        bVar2 = EditorGameOption.IsValidTutorial;
+        if (bVar2)
+        {
+            var method_00 = new List<int>();
+            this_06 = this.LDBGMMNJDKE;
+            if ((this_06) != (null))
+            {
+                index = 0;
+                while (true)
+                {
+                    iVar3 = this_06.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        break;
+                    }
+                    this_03 = this.LDBGMMNJDKE[index] as Dictionary<string, object>;
+                    if ((this_03) == (null))
+                    {
+                        this_04 = UPCrashReport.Instance;
+                        this_04.RequestCrashReport("Couldn't get details out of login response!");
+                    }
+                    else
+                    {
+                        bVar2 = this_03.ContainsKey("tutorial_id");
+                        if (bVar2)
+                        {
+                            value = this_03["tutorial_id"];
+                            iVar3 = Convert.ToInt32(value);
+                            method_00.Add(iVar3);
+                            iStack_64 = iVar3;
+                            message = UtilityClass.StrFormat("[tutorial clear id] {0}", iStack_64.ToString());
+                            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+                            if ((iVar3) == (99))
+                            {
+                                bVar2 = method_00.Contains(10);
+                                if (!(bVar2))
+                                {
+                                    UtilityClass.DeviceTestLogger("missing tutorial ID 10 in list, adding", "");
+                                    method_00.Add(10);
+                                }
+                            }
+                        }
+                    }
+                    this_06 = this.LDBGMMNJDKE;
+                    index = (index) + (1);
+                }
+            }
+            this_05 = UPTutorialManager.Instance;
+            iVar3 = EditorGameOption.TutorialCustomNumberMin;
+            MJPJNPPHDMD = EditorGameOption.TutorialCustomNumberMax;
+            this_05.Init(method_00, iVar3, MJPJNPPHDMD);
+        }
+        routine = this.GoToLobby();
+        this.StartCoroutine(routine);
+        return;
     }
+
+    public IEnumerator GoToLobby()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        UPSceneManager this_00;
+        UI_Title this_01;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                this_01 = this;
+                DKPPOLODFOJ = -(1);
+                bVar1 = Flag.IsOpenning;
+                if (bVar1)
+                {
+                    BGPFPBHEKJL = this_01.gameObject;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                }
+                else
+                {
+                    this_00 = UPSceneManager.Instance;
+                    this_00.ChangeScene(UPSceneManager.SceneType.Lobby, true, null);
+                }
+                this_01.GyroStop();
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+    }
+
+    public void GyroStop()
+    {
+        Gyroscope this_00;
+
+        this.StopAllCoroutines();
+        this._JEEKCDOFJBD_k__BackingField = true;
+        this_00 = Input.gyro;
+        this._PBDPDHNAFFF_k__BackingField = false;
+        this_00.enabled = false;
+        return;
+    }
+
+
+    public void ReceiveGetCharCollectionRange(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        UserInfo pUVar1;
+        UserInfo this_00;
+        Dictionary<int, List<int>> IOGPDGMAHAP;
+
+        pUVar1 = UserInfo.Instance;
+        pUVar1.SetCharGroupIDDirectionList(GDCDAPAAKAG);
+        pUVar1 = UserInfo.Instance;
+        this_00 = UserInfo.Instance;
+        IOGPDGMAHAP = this_00.GetCharGroupIDDirectionList();
+        pUVar1.AllCharDirectionSetting(IOGPDGMAHAP);
+        return;
+    }
+
 
     public IEnumerator PreLoadResources()
     {

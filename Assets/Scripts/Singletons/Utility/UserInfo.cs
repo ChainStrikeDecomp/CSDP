@@ -2768,4 +2768,69 @@ public class UserInfo : SingletonT<UserInfo>
     {
         throw new NotImplementedException();
     }
+
+    public Dictionary<int, List<int>> GetCharGroupIDDirectionList()
+    {
+        return this.MAGPJIILIKG;
+    }
+
+    public void SetCharGroupIDDirectionList(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_00;
+        object value;
+        TableManager this_01;
+        List<int> pLVar4;
+        int index;
+        int item;
+        int key;
+        CharacterTableStr GStack_118;
+
+        bVar2 = LKOBEGMOCCD.ContainsKey("character_id_list");
+        if (!(bVar2))
+        {
+            return;
+        }
+        this.MAGPJIILIKG.Clear();
+        this_00 = LKOBEGMOCCD["character_id_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            value = this_00[index];
+            iVar3 = Convert.ToInt32(value);
+            this_01 = TableManager.Instance;
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            GStack_118 = this_01.GetCharacterTable(iVar3);
+            item = GStack_118.mAttackRangeTableID;
+            key = GStack_118.mCharacterGroupUID;
+            bVar2 = this.MAGPJIILIKG.ContainsKey(key);
+            if (bVar2)
+            {
+                pLVar4 = this.MAGPJIILIKG[key];
+                bVar2 = pLVar4.Contains(item);
+                if (!(bVar2))
+                {
+                    pLVar4 = this.MAGPJIILIKG[key];
+                    pLVar4.Add(item);
+                }
+            }
+            else
+            {
+                pLVar4 = new();
+                pLVar4.Add(item);
+                this.MAGPJIILIKG.Add(key, pLVar4);
+            }
+            index = (index) + (1);
+        }
+    }
+
 }

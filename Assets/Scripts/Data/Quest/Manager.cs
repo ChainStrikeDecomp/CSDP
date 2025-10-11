@@ -18,6 +18,13 @@ namespace Quest
         private static Dictionary<HighCond, List<CountSet>> PFCELJJIAIJ;
         private static GameDefine.QuestMainStr KDOPJHHICBB;
 
+        static Manager()
+        {
+            JCNLENIGIDB = 0xc3b4;
+            GINANJDKLAK = new();
+            PFCELJJIAIJ = new();
+        }
+
         public static void Update(Dictionary<string, object> GDCDAPAAKAG)
         {
             List<object> pUVar2;

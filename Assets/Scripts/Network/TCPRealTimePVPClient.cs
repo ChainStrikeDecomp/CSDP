@@ -354,4 +354,31 @@ public class TCPRealTimePVPClient : UnityEngine.Object
         return;
     }
 
+    public void OnApplicationPause(bool PHFCNFINDBI)
+    {
+        bool bVar1;
+        string pSVar2;
+        UIManager this_00;
+        BaseSubUI x;
+        string str1;
+        bool acStack_24;
+
+        acStack_24 = PHFCNFINDBI;
+        str1 = this.PHEAINKOBAG;
+        pSVar2 = Inlined.FUN_01240194(acStack_24);
+        pSVar2 = string.Concat("PvpClient.guid: ", str1, "[TcpManager] Called OnApplicationPause : ", pSVar2);
+        LogClass.DebugLog(pSVar2, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+        if (acStack_24)
+        {
+            this_00 = UIManager.Instance;
+            x = this_00.GetSubUI(UIManager.eSUB_UI.UI_Arena_Matching);
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                this.Disconnect();
+            }
+        }
+        return;
+    }
+
 }

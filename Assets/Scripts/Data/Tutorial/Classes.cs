@@ -326,7 +326,10 @@ namespace Tutorial
                     }
                 } else
                 {
-                    LogClass.DebugLogWarning($"Couldn't parse {pSVar3} to TuCondition type", null);
+                    if (!string.IsNullOrEmpty(pSVar3))
+                    {
+                        LogClass.DebugLogWarning($"Couldn't parse {pSVar3} to TuCondition type", null);
+                    }
                 }
                 return result;
             }
@@ -2562,7 +2565,10 @@ namespace Tutorial
                 }
                 else
                 {
-                    LogClass.DebugLogWarning($"Couldn't parse {pSVar3} to TuAction type", null);
+                    if (!string.IsNullOrEmpty(pSVar3))
+                    {
+                        LogClass.DebugLogWarning($"Couldn't parse {pSVar3} to TuAction type", null);
+                    }
                 }
 
                 return result;

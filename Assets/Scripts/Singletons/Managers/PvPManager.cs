@@ -94,4 +94,56 @@ public class PvPManager : MonoSingletonT<PvPManager>
         }
         return;
     }
+
+    public void SendGetBattleDeck()
+    {
+        NetworkManager this_00;
+        HttpData_GetBattleDeck this_01;
+
+        this_00 = NetworkManager.Instance;
+        this_01 = new(-1);
+        this_00.SendPacket<HttpData_GetBattleDeck>(this_01, (JPEKCBHCIFE) =>
+        {
+            List<BattleDeckObj> pLVar1;
+            pLVar1 = this.ParseBattleDeck(JPEKCBHCIFE);
+            this.NKENIOAGGJJ = pLVar1;
+            return;
+        }, false);
+        return;
+    }
+
+    public List<BattleDeckObj> ParseBattleDeck(Dictionary<string, object> BHPBBCJHJLN)
+    {
+        bool bVar2;
+        int iVar3;
+        List<BattleDeckObj> this_00;
+        List<object> this_01;
+        Dictionary<string, object> GDCDAPAAKAG;
+        int index;
+        BattleDeckObj auStack_88;
+        BattleDeckObj auStack_70;
+
+        this_00 = new();
+        bVar2 = BHPBBCJHJLN.ContainsKey("deck_list");
+        if (bVar2)
+        {
+            this_01 = BHPBBCJHJLN["deck_list"] as List<object>;
+            index = 0;
+            while (true)
+            {
+                iVar3 = this_01.Count;
+                if ((iVar3) <= (index))
+                {
+                    break;
+                }
+                GDCDAPAAKAG = this_01[index] as Dictionary<string, object>;
+                auStack_88 = ServerObjectParser.ParseBattleDeckObj(GDCDAPAAKAG);
+                auStack_70 = auStack_88;
+                this_00.Add(auStack_70);
+                index = (index) + (1);
+            }
+        }
+        return this_00;
+    }
+
 }
