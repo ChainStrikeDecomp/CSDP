@@ -409,7 +409,7 @@ public class LocalPlayerData
             case Type.SHOP_NEW_BADGE_LIST:
             case Type.QA_TEST_REPLAY_EMAIL:
             default:
-                LogClass.DebugLog(UtilityClass.StrFormat("Local NoData Type({0})", OMFLOJFMKNO.ToString()), LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                //LogClass.DebugLog(UtilityClass.StrFormat("Local NoData Type({0})", OMFLOJFMKNO.ToString()), LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
                 return string.Empty;
             case Type.EVOLUTION_DUNGEON_BASIC_TYPE:
             case Type.DIMENSION_SHIFT_RESULT_CHARACTER_ID:

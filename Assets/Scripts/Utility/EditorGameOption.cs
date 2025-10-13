@@ -56,7 +56,7 @@ public class EditorGameOption : MonoBehaviour
     private static bool _GOPCLJJECFB_k__BackingField;
     private static string _FPADLENFOLL_k__BackingField;
     private static string _OFCJDJLFPOL_k__BackingField;
-    private static bool _MLPPGBJPKGB_k__BackingField;
+    public static bool _MLPPGBJPKGB_k__BackingField;
     private static bool _PEICHBEAIPB_k__BackingField;
     private static bool _FACEHKNEPOL_k__BackingField;
     private static bool _ABPKAEIBDDM_k__BackingField;

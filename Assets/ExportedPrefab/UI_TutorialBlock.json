@@ -1,0 +1,131 @@
+{
+    "assetName": "UI_TutorialBlock",
+    "collection": "975e508bf93b48e4ca5015bd27c57ecb",
+    "pathId": "2",
+    "enabled": true,
+    "layer": 5,
+    "children": [
+        {
+            "assetName": "Block",
+            "collection": "975e508bf93b48e4ca5015bd27c57ecb",
+            "pathId": "1",
+            "enabled": true,
+            "layer": 5,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "975e508bf93b48e4ca5015bd27c57ecb",
+                    "pathId": "4",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)"
+                    }
+                },
+                {
+                    "className": "BoxCollider",
+                    "collection": "975e508bf93b48e4ca5015bd27c57ecb",
+                    "pathId": "5",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Center": "vec3(0, 0, 0)",
+                        "m_Enabled": "bool(true)",
+                        "m_IsTrigger": "bool(true)",
+                        "m_Material": "",
+                        "m_Size": "vec3(4989, 4997, 0)"
+                    }
+                },
+                {
+                    "className": "UIWidget",
+                    "collection": "975e508bf93b48e4ca5015bd27c57ecb",
+                    "pathId": "6",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "leftAnchor.target": "ref(975e508bf93b48e4ca5015bd27c57ecb, 3, UI_TutorialBlock)",
+                        "leftAnchor.relative": "float(0)",
+                        "leftAnchor.absolute": "int(-2495)",
+                        "rightAnchor.target": "ref(975e508bf93b48e4ca5015bd27c57ecb, 3, UI_TutorialBlock)",
+                        "rightAnchor.relative": "float(1)",
+                        "rightAnchor.absolute": "int(2495)",
+                        "bottomAnchor.target": "ref(975e508bf93b48e4ca5015bd27c57ecb, 3, UI_TutorialBlock)",
+                        "bottomAnchor.relative": "float(0)",
+                        "bottomAnchor.absolute": "int(-2498)",
+                        "topAnchor.target": "ref(975e508bf93b48e4ca5015bd27c57ecb, 3, UI_TutorialBlock)",
+                        "topAnchor.relative": "float(1)",
+                        "topAnchor.absolute": "int(2498)",
+                        "updateAnchors": "int(2)",
+                        "mColor": "color(1, 1, 1, 1)",
+                        "mPivot": "int(4)",
+                        "mWidth": "int(4989)",
+                        "mHeight": "int(4997)",
+                        "mDepth": "int(0)",
+                        "mMat": "asset(invalid)",
+                        "autoResizeBoxCollider": "bool(true)",
+                        "hideIfOffScreen": "bool(false)",
+                        "keepAspectRatio": "int(0)",
+                        "aspectRatio": "float(0.9983994)"
+                    }
+                }
+            ]
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "975e508bf93b48e4ca5015bd27c57ecb",
+            "pathId": "3",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                "m_LocalPosition": "vec3(0, 0, 0)",
+                "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                "m_LocalScale": "vec3(1, 1, 1)"
+            }
+        },
+        {
+            "className": "UIPanel",
+            "collection": "975e508bf93b48e4ca5015bd27c57ecb",
+            "pathId": "7",
+            "builtin": false,
+            "propertyReprs": {
+                "leftAnchor.target": "ref(invalid)",
+                "leftAnchor.relative": "float(0)",
+                "leftAnchor.absolute": "int(0)",
+                "rightAnchor.target": "ref(invalid)",
+                "rightAnchor.relative": "float(1)",
+                "rightAnchor.absolute": "int(0)",
+                "bottomAnchor.target": "ref(invalid)",
+                "bottomAnchor.relative": "float(0)",
+                "bottomAnchor.absolute": "int(0)",
+                "topAnchor.target": "ref(invalid)",
+                "topAnchor.relative": "float(1)",
+                "topAnchor.absolute": "int(0)",
+                "updateAnchors": "int(1)",
+                "showInPanelTool": "bool(true)",
+                "generateNormals": "bool(false)",
+                "generateUV2": "bool(false)",
+                "shadowMode": "int(0)",
+                "widgetsAreStatic": "bool(false)",
+                "cullWhileDragging": "bool(true)",
+                "alwaysOnScreen": "bool(false)",
+                "anchorOffset": "bool(false)",
+                "softBorderPadding": "bool(true)",
+                "renderQueue": "int(0)",
+                "startingRenderQueue": "int(3000)",
+                "mClipTexture": "asset(invalid)",
+                "mAlpha": "float(1)",
+                "mClipping": "int(0)",
+                "mClipRange": "vec4(0, 0, 300, 200)",
+                "mClipSoftness": "vec2(4, 4)",
+                "mDepth": "int(1000)",
+                "mSortingOrder": "int(0)",
+                "mSortingLayerName": "string()",
+                "mClipOffset": "vec2(0, 0)",
+                "useSortingOrder": "bool(false)"
+            }
+        }
+    ]
+}

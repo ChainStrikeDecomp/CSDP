@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using static GameDefine;
 using static MediaPlayerCtrl;
 
 [CanBack]
@@ -27,10 +28,186 @@ public class UI_Video : BaseSubUI
         throw new NotImplementedException();
     }
 
-    public void Update()
+    public void Update() => UpdateCaption();
+
+    public void UpdateCaption()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        Vector3 value;
+        Vector3 value_00;
+        string pSVar2;
+        int iVar3;
+        TableManager this_00;
+        string LNENGBAHBKI;
+        Transform pTVar4;
+        Transform pTVar5;
+        int index;
+        List<Caption> this_01;
+        UILabel pUVar6;
+        float fVar7;
+        float fVar8;
+        float fVar9;
+        Vector3 VVar10;
+        Vector3 other;
+        Caption GStack_d8;
+
+        if ((0.0f) <= (this.ODMDKKGAJGM))
+        {
+            iVar3 = this.BKMEDOFGGHA.Count;
+            if ((0) < (iVar3))
+            {
+                fVar9 = this.ODMDKKGAJGM;
+                fVar7 = Time.unscaledDeltaTime;
+                index = 0;
+                this.ODMDKKGAJGM = (fVar9) + ((fVar7) * (this.FMEDNIFHDEK));
+                while (true)
+                {
+                    iVar3 = this.BKMEDOFGGHA.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        break;
+                    }
+                    GStack_d8 = this.BKMEDOFGGHA[index];
+                    fVar7 = GStack_d8.mSyncStart;
+                    pSVar2 = GStack_d8.mID;
+                    if ((GStack_d8.mCaptionState) == (0))
+                    {
+                        if (((this.ODMDKKGAJGM) * (1000.0f)) <= (GStack_d8.mSyncStart))
+                        {
+                            index = (index) + (1);
+                            continue;
+                        }
+                        pUVar6 = this.JJFCAHBCOFO;
+                        this_00 = TableManager.Instance;
+                        LNENGBAHBKI = this_00.GetDescription(GStack_d8.mDescription);
+                        pUVar6.text = LNENGBAHBKI;
+                        this.JJFCAHBCOFO.fontSize = GStack_d8.mSize;
+                        SoundHelper.Play(GStack_d8.mVoiceSoundTableID, 0.0f);
+                        if ((GStack_d8.mVerticalAlign) == EVERICAL_ALIGN.VERICAL_BOTTOM)
+                        {
+                            pTVar4 = this.AFPCJENLKBL.transform;
+                            pTVar5 = this.AFPCJENLKBL.transform;
+                            VVar10 = pTVar5.localPosition;
+                            fVar9 = VVar10.x;
+                            fVar8 = ((this.GPALPMBAOHK) * (-(0.5f))) + (160.0f);
+                            GStack_d8.mSyncStart = 0;
+                            GStack_d8.mID = null;
+                            VVar10.y = fVar8;
+                            VVar10.x = fVar9;
+                            VVar10.z = -(2.0f);
+                            value = VVar10;
+                            pTVar4.localPosition = value;
+                        }
+                        else
+                        {
+                            if ((GStack_d8.mVerticalAlign) == EVERICAL_ALIGN.VERICAL_CENTER)
+                            {
+                                pTVar4 = this.AFPCJENLKBL.transform;
+                                pTVar5 = this.AFPCJENLKBL.transform;
+                                VVar10 = pTVar5.localPosition;
+                                fVar9 = VVar10.x;
+                                fVar8 = 0.0f;
+                                GStack_d8.mSyncStart = 0;
+                                GStack_d8.mID = null;
+                                VVar10.y = fVar8;
+                                VVar10.x = fVar9;
+                                VVar10.z = -(2.0f);
+                                value = VVar10;
+                                pTVar4.localPosition = value;
+                            } 
+                            else if ((GStack_d8.mVerticalAlign) == EVERICAL_ALIGN.VERICAL_TOP)
+                            {
+                                pTVar4 = this.AFPCJENLKBL.transform;
+                                pTVar5 = this.AFPCJENLKBL.transform;
+                                VVar10 = pTVar5.localPosition;
+                                fVar9 = VVar10.x;
+                                fVar8 = ((this.GPALPMBAOHK) * (0.5f)) + (-(80.0f));
+                                GStack_d8.mSyncStart = 0;
+                                GStack_d8.mID = null;
+                                VVar10.y = fVar8;
+                                VVar10.x = fVar9;
+                                VVar10.z = -(2.0f);
+                                value = VVar10;
+                                pTVar4.localPosition = value;
+                            }
+                        }
+                        if ((GStack_d8.mHorizontalAlign) == EHORIZONTAL_ALIGN.HORIZONTAL_RIGHT)
+                        {
+                            pTVar4 = this.AFPCJENLKBL.transform;
+                            pUVar6 = this.JJFCAHBCOFO;
+                            iVar1 = this.HOEBGKOHCJD;
+                            fVar9 = pUVar6.localSize.x;
+                            pTVar5 = this.AFPCJENLKBL.transform;
+                            VVar10 = pTVar5.localPosition;
+                            fVar8 = VVar10.y;
+                            fVar9 = (((iVar1) * (0.5f)) - ((fVar9) * (0.5f))) + (-(30.0f));
+                            GStack_d8.mSyncStart = 0;
+                            GStack_d8.mID = null;
+                            other.y = fVar8;
+                            other.x = fVar9;
+                            other.z = -(2.0f);
+                            value_00 = other;
+                            pTVar4.localPosition = value_00;
+                        }
+                        else
+                        {
+                            if ((GStack_d8.mHorizontalAlign) == EHORIZONTAL_ALIGN.HORIZONTAL_CENTER)
+                            {
+                                pTVar4 = this.AFPCJENLKBL.transform;
+                                pTVar5 = this.AFPCJENLKBL.transform;
+                                VVar10 = pTVar5.localPosition;
+                                fVar8 = VVar10.y;
+                                fVar9 = 0.0f;
+                                GStack_d8.mSyncStart = 0;
+                                GStack_d8.mID = null;
+                                other.y = fVar8;
+                                other.x = fVar9;
+                                other.z = -(2.0f);
+                                value_00 = other;
+                                pTVar4.localPosition = value_00;
+                            }
+                            else if ((GStack_d8.mHorizontalAlign) == EHORIZONTAL_ALIGN.HORIZONTAL_LEFT)
+                            {
+                                pTVar4 = this.AFPCJENLKBL.transform;
+                                pUVar6 = this.JJFCAHBCOFO;
+                                iVar1 = this.HOEBGKOHCJD;
+                                fVar9 = pUVar6.localSize.x;
+                                pTVar5 = this.AFPCJENLKBL.transform;
+                                VVar10 = pTVar5.localPosition;
+                                fVar8 = VVar10.y;
+                                fVar9 = (((fVar9) * (0.5f)) - ((iVar1) * (0.5f))) + (30.0f);
+                                GStack_d8.mSyncStart = 0;
+                                GStack_d8.mID = null;
+                                other.y = fVar8;
+                                other.x = fVar9;
+                                other.z = -(2.0f);
+                                value_00 = other;
+                                pTVar4.localPosition = value_00;
+                            }
+                        }
+                        this.GPMKINFCEPO.PlayForward();
+                        this_01 = this.BKMEDOFGGHA;
+                        GStack_d8.mCaptionState = ECAPTION_STATE.PLAYING;
+                        GStack_d8.mID = pSVar2;
+                        GStack_d8.mSyncStart = (int)fVar7;
+                        this_01[index] = GStack_d8;
+                    }
+                    else if ((GStack_d8.mCaptionState == ECAPTION_STATE.PLAYING) && ((float)GStack_d8.mSyncEnd < this.ODMDKKGAJGM * 1000.0f))
+                    {
+                        this.GPMKINFCEPO.PlayReverse();
+                        this_01 = this.BKMEDOFGGHA;
+                        GStack_d8.mCaptionState = ECAPTION_STATE.END;
+                        GStack_d8.mID = pSVar2;
+                        GStack_d8.mSyncStart = (int)fVar7;
+                        this_01[index] = GStack_d8;
+                    }
+                    index = (index) + (1);
+                }
+            }
+        }
+        return;
     }
+
 
     public new void Awake()
     {
@@ -106,7 +283,6 @@ public class UI_Video : BaseSubUI
 
     public void PlayVideo(string NODFIHIECAB, string AIAGJMGMGMO, bool EINDPMKDGNN, int OEFDDLGOHAN, int BFDDPJMMLPO, VideoEnd OEBHHOOFGCO)
     {
-        long lVar1;
         Vector3 value;
         Vector3 value_00;
         bool bVar2;
@@ -144,7 +320,11 @@ public class UI_Video : BaseSubUI
                     pSVar4 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
                     pSVar4 = UtilityClass.StrFormat("{0}/{1}/{2}", pSVar5, pSVar4, NODFIHIECAB);
                     pSVar5 = Application.persistentDataPath;
+#if UNITY_EDITOR
+                    pSVar5 = UtilityClass.StrFormat("file://{0}/{1}/{2}", pSVar5, Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
+#else
                     pSVar5 = UtilityClass.StrFormat("file:///{0}/{1}/{2}", pSVar5, Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
+#endif
                     bVar2 = File.Exists(pSVar4);
                     if (!bVar2)
                     {

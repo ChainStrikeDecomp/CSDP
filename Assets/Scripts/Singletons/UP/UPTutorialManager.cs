@@ -238,8 +238,90 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
 
     public void SettingPresetBatchDataForStage111()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        List<ArrangedChar> this_00;
+        TableManager pTVar2;
+        UserInfo pUVar4;
+        string pSVar6;
+        bool uVar7;
+        GameInfo pGVar8;
+        string ppSVar11;
+        int LCGDOCKGKMG;
+        GameTableDataStr GVar12;
+        StageStr GStack_648;
+        StageStr GStack_550;
+        CharacterObj iStack_228;
+        CharacterObj auStack_168;
+        int aiStack_458;
+        StageStr auStack_320;
+        int iStack_324;
+
+        iStack_228 = new();
+        this_00 = new();
+        pTVar2 = TableManager.Instance;
+        GVar12 = pTVar2.GetGameInfo(0x186a4, 0);
+        LCGDOCKGKMG = GVar12.mValue02;
+        aiStack_458 = LCGDOCKGKMG;
+        pUVar4 = UserInfo.Instance;
+        bVar1 = pUVar4.HasCheckChar(LCGDOCKGKMG);
+        pSVar6 = UtilityClass.StrFormat("charID({0}), hasChar({1})", aiStack_458, bVar1);
+        UtilityClass.DeviceTestLogger("fetch preset batch data for 111", pSVar6);
+        pTVar2 = TableManager.Instance;
+        GVar12 = pTVar2.GetGameInfo(0x186a3, 0);
+        pUVar4 = UserInfo.Instance;
+        auStack_168 = pUVar4.GetCharObj(GVar12.mValue01);
+        iStack_228 = auStack_168;
+        uVar7 = Inlined.FUN_01a25264(iStack_228);
+        if (uVar7 && (((iStack_228.mID) == (LCGDOCKGKMG)) || ((iStack_228.mID) == (0x26d3a))))
+        {
+            var auStack_168_arr = new ArrangedChar();
+            auStack_168_arr.mX = GVar12.mValue02;
+            auStack_168_arr.mCharUid = iStack_228.mUID;
+            auStack_168_arr.mY = GVar12.mValue03;
+            auStack_168_arr.mCharObj = iStack_228;
+            auStack_168_arr.mNexusObj = new();
+            auStack_168_arr.mIsNexus = false;
+            auStack_168_arr.mIsLeader = true;
+            auStack_168_arr.mIsFriend = false;
+            auStack_168_arr.mPartyTypeForBattleTool = EPARTY_TYPE.NEUTRAL;
+            this_00.Add(auStack_168_arr);
+            LogClass.DebugLog("Set Preset Batch Data For Stage 1-1", LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+        }
+        LocalPlayerData.Clear(LocalPlayerData.Type.SLOT_BATCH_NORMAL);
+        pGVar8 = GameInfo.Instance;
+        var auStack_168_stg = pGVar8.CurrentStage;
+        auStack_320 = auStack_168_stg;
+        aiStack_458 = new();
+        uVar7 = auStack_320.Equals(aiStack_458);
+        if (!uVar7)
+        {
+            pUVar4 = UserInfo.Instance;
+            pUVar4.SaveArrangedChar(this_00);
+            iStack_324 = this_00.Count;
+            pSVar6 = Inlined.FUN_024e61d4(iStack_324);
+            ppSVar11 = "(Overlap) preload stage data overlaps with CurrentStage";
+        }
+        else
+        {
+            pGVar8 = GameInfo.Instance;
+            pTVar2 = TableManager.Instance;
+            auStack_168_stg = pTVar2.GetStage_1(0x6f);
+            GStack_550 = auStack_168_stg;
+            pGVar8.CurrentStage = GStack_550;
+            pUVar4 = UserInfo.Instance;
+            pUVar4.SaveArrangedChar(this_00);
+            pGVar8 = GameInfo.Instance;
+            auStack_320 = new();
+            GStack_648 = new();
+            pGVar8.CurrentStage = GStack_648;
+            iStack_324 = this_00.Count;
+            pSVar6 = Inlined.FUN_024e61d4(iStack_324);
+            ppSVar11 = "(New) preload stage data applied to CurrentStage";
+        }
+        UtilityClass.DeviceTestLogger(ppSVar11, pSVar6);
+        return;
     }
+
 
     private new void OnDestroy()
     {
@@ -423,7 +505,8 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
             this_01.Remove(0, length);
             iVar1 = (iVar3) + (1);
             this_01.AppendFormat("skill_{0}_level", iVar1.ToString());
-            if ((iVar3) < (1))
+            var iVar3_check = Inlined.FUN_01a259a0(GStack_118, iVar3);
+            if ((iVar3_check) < (1))
             {
                 key = this_01.ToString();
                 puVar7 = 1;
@@ -432,7 +515,7 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
             {
                 pTVar4 = TableManager.Instance;
                 // note: this is probably not right.
-                uVar2 = pTVar4.GetSkillTable(iVar3).mLevelDataList[iVar1].mLevel;
+                uVar2 = pTVar4.GetSkillTable(iVar3_check).mMaxLevel;
                 key = this_01.ToString();
                 puVar7 = uVar2;
             }

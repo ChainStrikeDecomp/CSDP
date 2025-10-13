@@ -273,4 +273,79 @@ public class DeckInfo
         LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_COSTUME, string.Empty);
         return;
     }
+
+    public void Save(List<ArrangedChar> AOKBDPHONBO)
+    {
+        bool bVar1;
+        string pSVar2;
+        AllSaveData this_00;
+        AllSaveData this_01;
+        SaveData MDDAJLPGJNB;
+
+        pSVar2 = LocalPlayerData.GetString(LocalPlayerData.Type.SLOT_BATCH_NORMAL);
+        bVar1 = string.IsNullOrEmpty(pSVar2);
+        if (bVar1)
+        {
+            this_00.mUserDatas = new();
+            this_01.mUserDatas = this_00.mUserDatas;
+        }
+        else
+        {
+            this_01 = JsonUtility.FromJson<AllSaveData>(pSVar2);
+            this_00 = this_01;
+        }
+        MDDAJLPGJNB = GetMySaveData(this_00.mUserDatas);
+        AddToSaveData(MDDAJLPGJNB, AOKBDPHONBO);
+        pSVar2 = JsonUtility.ToJson(this_00.mUserDatas);
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.SLOT_BATCH_NORMAL, pSVar2);
+        return;
+    }
+
+    public void AddToSaveData(SaveData MDDAJLPGJNB, List<ArrangedChar> AOKBDPHONBO)
+    {
+        int uVar1;
+        int iVar2;
+        GameInfo this_00;
+        List<SaveSlot> this_01;
+        int index;
+        SaveSlot GVar3;
+        StageStr GStack_148;
+
+        this_01 = MDDAJLPGJNB.mSlots;
+        this_00 = GameInfo.Instance;
+        GStack_148 = this_00.CurrentStage;
+        index = 0;
+        uVar1 = 0x98967e;
+        if ((EditorGameOption._MLPPGBJPKGB_k__BackingField) == (false))
+        {
+            uVar1 = GStack_148.mSave_slot;
+        }
+        do
+        {
+            iVar2 = this_01.Count;
+            if ((iVar2) <= (index))
+            {
+                GVar3.mSlotNum = uVar1;
+                if ((this_01) != (null))
+                {
+                    GVar3.mArrangedChars = AOKBDPHONBO;
+                    this_01.Add(GVar3);
+                    return;
+                }
+            }
+            GVar3 = this_01[index];
+            if ((uVar1) == (GVar3.mSlotNum))
+            {
+                this_01.RemoveAt(index);
+                GVar3.mSlotNum = uVar1;
+                if ((this_01) != (null))
+                {
+                    GVar3.mArrangedChars = AOKBDPHONBO;
+                    this_01.Add(GVar3);
+                    return;
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
 }

@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 using System.Reflection;
 using Unity.VisualScripting;
 using System.Linq;
+using System.Collections;
 
 public class ImportDePrefab : EditorWindow
 {
@@ -124,14 +125,14 @@ public class ImportDePrefab : EditorWindow
                     if (createdObjectMap.ContainsKey(targetID))
                     {
                         var targetType = RecursiveSetProperty(property.Key, sourceComponent, createdObjectMap[targetID]);
-                        Debug.Log($"Successfully linked Component {targetType.FullName} on GameObject {asset.assetName} with target GameObject {createdObjectMap[targetID].name}.");
+                        Debug.Log($"Successfully linked Component {targetType.GetType().FullName} on GameObject {asset.assetName} with target GameObject {createdObjectMap[targetID].name}.");
                     }
 
                     // Component ref
                     if (createdComponentMap.ContainsKey(targetID))
                     {
                         var targetType = RecursiveSetProperty(property.Key, sourceComponent, createdComponentMap[targetID]);
-                        Debug.Log($"Successfully linked Component {targetType.FullName} on GameObject {asset.assetName} with target Component {createdComponentMap[targetID].GetType().FullName} on GameObject {createdComponentMap[targetID].gameObject.name}.");
+                        Debug.Log($"Successfully linked Component {targetType.GetType().FullName} on GameObject {asset.assetName} with target Component {createdComponentMap[targetID].GetType().FullName} on GameObject {createdComponentMap[targetID].gameObject.name}.");
                     }
                 }
                 // set a direct reference to a resource
@@ -294,30 +295,70 @@ public class ImportDePrefab : EditorWindow
         }
     }
 
-    private Type RecursiveSetProperty(string propertyName, object target, object value)
+    private object RecursiveSetProperty(string propertyName, object target, object value)
     {
         try
         {
             var currentProperty = propertyName.Split('.');
 
+            // handle list writes.
+            var innerPropertyName = currentProperty[0];
+            var isListAccess = false;
+            if (innerPropertyName.EndsWith("]"))
+            {
+                innerPropertyName = innerPropertyName[..innerPropertyName.IndexOf("[")];
+                isListAccess = true;
+            }
+
             var targetType = target.GetType();
-            Debug.Log($"Target type is {targetType.FullName}, attempt to set key {currentProperty[0]}");
+            Debug.Log($"Target type is {targetType.FullName}, attempt to set key {innerPropertyName}");
 
-            var memberInfo = targetType.GetField(currentProperty[0], BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+            var memberInfo = targetType.GetField(innerPropertyName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
             Debug.Log($"Target property is {memberInfo.Name}");
+            
+            if (currentProperty.Length > 1 && isListAccess)
+            {
+                var fieldValue = memberInfo.GetValue(target);
+                if (fieldValue == null)
+                {
+                    throw new Exception($"List field {memberInfo.Name} was null at rebuild time.");
+                }
 
-            if (currentProperty.Length > 1)
+                var startIndex = propertyName.IndexOf('[') + 1;
+                var indexLen = propertyName.IndexOf(']') - startIndex;
+                var fieldIndexStr = propertyName.Substring(startIndex, indexLen);
+                if (!int.TryParse(fieldIndexStr, out var fieldNumber))
+                {
+                    throw new Exception($"List field {memberInfo.Name} references invalid field number {propertyName.Substring(propertyName.IndexOf('['), propertyName.IndexOf(']'))}.");
+                }
+
+                var genericType = fieldValue.GetType().GenericTypeArguments[0];
+                if (fieldValue is not IList listValue)
+                {
+                    throw new Exception($"List field {memberInfo.Name} was null when converting to IList.");
+                }
+                while (listValue.Count < (fieldNumber + 1))
+                {
+                    dynamic newItem = Activator.CreateInstance(genericType);
+                    listValue.Add(newItem);
+                    Debug.Log($"Added new item to list {memberInfo.Name}.");
+                }
+
+                var subPropertyName = string.Join(".", currentProperty[1..]);
+                Debug.Log($"Total property name is {propertyName}, property is list, target index is {fieldNumber}, recursing to handle sub-property {subPropertyName} on next type {listValue[fieldNumber].GetType().FullName}");
+
+                listValue[fieldNumber] = RecursiveSetProperty(subPropertyName, listValue[fieldNumber], value);
+                Debug.Log(listValue[fieldNumber]);
+                return listValue[fieldNumber];
+            }
+            else if (currentProperty.Length > 1)
             {
                 var subPropertyName = string.Join(".", currentProperty[1..]);
                 Debug.Log($"Total property name is {propertyName}, recursing to handle sub-property {subPropertyName} on next type {memberInfo.GetValue(target).GetType().FullName}");
-                RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);
+                return RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);
             }
             else
             {
-                if (memberInfo.Name == "mFont")
-                {
-                    Debug.Log("temp");
-                }
                 if (value is GameObject goValue && typeof(Component).IsAssignableFrom(memberInfo.FieldType))
                 {
                     var componentTarget = goValue.GetComponent(memberInfo.FieldType);
@@ -328,8 +369,8 @@ public class ImportDePrefab : EditorWindow
                     memberInfo.SetValue(target, value);
                 }    
                 Debug.Log($"Successfully set target property {memberInfo.Name} to new value {value}.");
+                return target;
             }
-            return targetType;
         } catch (Exception e)
         {
             // attempt to set the value with SerializedObject instead.
@@ -358,7 +399,7 @@ public class ImportDePrefab : EditorWindow
                             unityProperty.vector2Value = (Vector2)value;
                             break;
                         case "Vector3":
-                            try 
+                            try
                             {
                                 unityProperty.vector3Value = (Vector3)value;
                             } catch (InvalidCastException)
@@ -385,6 +426,14 @@ public class ImportDePrefab : EditorWindow
                         case "string":
                             unityProperty.stringValue = (string)value;
                             break;
+                        case "vector":
+                            // unityProperty is a list. add this value to the list.
+                            if (unityProperty.isArray)
+                            {
+                                unityProperty.InsertArrayElementAtIndex(unityProperty.arraySize);
+                                Debug.LogError("WARN: don't know how to handle List in reflection");
+                            }
+                            break;
                         default:
                             Debug.LogWarning($"Did not understand type of field {propertyName}: {unityProperty.type}.");
                             return null;
@@ -392,6 +441,7 @@ public class ImportDePrefab : EditorWindow
 
                     serializedObject.ApplyModifiedProperties();
                     Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
+                    return serializedObject;
                 } else
                 {
                     Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");

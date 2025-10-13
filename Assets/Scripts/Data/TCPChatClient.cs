@@ -5,6 +5,8 @@ using System.Net;
 using System;
 using UnityEngine;
 using System.Threading;
+using static TCPDefine;
+using System.Linq;
 
 public class TCPChatClient : MonoBehaviour
 {
@@ -259,4 +261,236 @@ public class TCPChatClient : MonoBehaviour
             CJDKBBEHMPP.GetStream().EndWrite(NOOCCCJJMLB);
         }
     }
+
+    public void Connect()
+    {
+        int port;
+        LingerOption this_00;
+        IPAddress address;
+        TcpClient this_02;
+        int iStack_48;
+        int iStack_44;
+        int iStack_38;
+        int iStack_34;
+
+        if ((this._CPJFEBFEEMN_k__BackingField) != (false))
+        {
+            iStack_34 = this.NPKIENNJJDE.mResult;
+            string.Concat("[Connect] Result : ", iStack_34.ToString());
+            iStack_38 = this.NPKIENNJJDE.mGameServerID;
+            string.Concat("[Connect] ID : ", iStack_38.ToString());
+            string.Concat("[Connect] IP : ", this.NPKIENNJJDE.mServerIP);
+            iStack_44 = this.NPKIENNJJDE.mPort;
+            string.Concat("[Connect] PORT : ", iStack_44.ToString());
+            iStack_48 = this.NPKIENNJJDE.mLoginKey;
+            string.Concat("[Connect] LoginKey : ", iStack_48.ToString());
+            this_00 = new(true, 0);
+            this.CJDKBBEHMPP.LingerState = this_00;
+            this_02 = this.CJDKBBEHMPP;
+            address = this.GDMFDEPNDII;
+            port = this.NPKIENNJJDE.mPort;
+            this_02.BeginConnect(address, port, OnConnected, null);
+            string.Concat("[Chat] BeginConnect ip : ", this.GDMFDEPNDII);
+        }
+        return;
+    }
+
+    public void OnConnected(IAsyncResult NOOCCCJJMLB)
+    {
+        this.ANBJIOCIJAH.Add("OnConnect");
+        this.CJDKBBEHMPP.EndConnect(NOOCCCJJMLB);
+        if ((this.mOnConnectedAction) != (null))
+        {
+            NOOCCCJJMLB = null;
+            this.mOnConnectedAction.Invoke();
+        }
+        this.BeginRecv();
+        return;
+    }
+
+    public void BeginRecv()
+    {
+        NetworkStream pNVar3;
+        MemoryStream plVar4;
+        byte[] uVar5;
+        int uVar6;
+        BinaryReader pBVar7;
+
+        if (((this.CJDKBBEHMPP) == (null)) || !CJDKBBEHMPP.Connected)
+        {
+            return;
+        }
+        pNVar3 = this.CJDKBBEHMPP.GetStream();
+        pBVar7 = this.JNJBMBLMGNC;
+        if ((pBVar7) != (null))
+        {
+            plVar4 = pBVar7.BaseStream as MemoryStream;
+            uVar5 = plVar4.GetBuffer();
+            uVar6 = plVar4.Capacity;
+            if ((pNVar3) != (null))
+            {
+                pNVar3.BeginRead(uVar5, 0, uVar6, OnReadCallback, uVar5);
+                return;
+            }
+        }
+    }
+
+    public void OnReadCallback(IAsyncResult NOOCCCJJMLB)
+    {
+        bool bVar1;
+        int uVar2;
+        NetworkStream pNVar3;
+        MemoryStream plVar4;
+        byte[] uVar5;
+        string message;
+        BinaryReader obj;
+        BinaryReader pBVar6;
+        int uStack_48;
+        int uStack_44;
+        bool abStack_34;
+
+        abStack_34 = false;
+        bVar1 = this.CJDKBBEHMPP.Connected;
+        if (bVar1)
+        {
+            pNVar3 = this.CJDKBBEHMPP.GetStream();
+            uVar2 = pNVar3.EndRead(NOOCCCJJMLB);
+            if ((0) < (uVar2))
+            {
+                if ((0x1000) < (uVar2))
+                {
+                    uStack_44 = uVar2;
+                    uStack_48 = 0x1000;
+                    message = string.Format("recv packet size too bigger({0}bytes) than MAX_PACK_SIZE({1}bytes)", uStack_44, uStack_48);
+                    throw new Exception(message);
+                }
+                obj = this.DKGDIMJEPOK;
+                abStack_34 = false;
+                Monitor.Enter(obj, ref abStack_34);
+                pBVar6 = this.JNJBMBLMGNC;
+                plVar4 = pBVar6.BaseStream as MemoryStream;
+                plVar4.Position = 0;
+                pBVar6 = this.JNJBMBLMGNC;
+                uVar5 = pBVar6.ReadBytes(uVar2);
+                pBVar6 = this.DKGDIMJEPOK;
+                plVar4 = pBVar6.BaseStream as MemoryStream;
+                plVar4.Write(uVar5, 0, uVar2);
+                if (abStack_34 != (false))
+                {
+                    Monitor.Exit(obj);
+                }
+            }
+            this.BeginRecv();
+        }
+        return;
+    }
+
+
+    public bool Initialize(ChatServerInfoStr OLPFONMJOEE)
+    {
+        IPAddress address;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        bool bVar8;
+        AddressFamily family;
+        bool uVar9;
+        string pSVar10;
+        IPHostEntry this_00;
+        IPAddress[] pIVar11;
+        TcpClient this_01;
+        MemoryStream pMVar13;
+        BinaryReader pBVar14;
+        BinaryWriter this_02;
+        MemoryStream plVar15;
+        List<object> this_03;
+        IPAddress this_04;
+        string pSVar17;
+        string pSVar18;
+        bool auStack_34;
+
+        auStack_34 = false;
+        uVar9 = Inlined.FUN_01967254(OLPFONMJOEE);
+        if (!uVar9)
+        {
+            return false;
+        }
+        pSVar17 = OLPFONMJOEE.mServerDNS;
+        pSVar10 = OLPFONMJOEE.mServerIP;
+        iVar2 = OLPFONMJOEE.mLoginKey;
+        iVar3 = OLPFONMJOEE.mWaitSeconds;
+        iVar4 = OLPFONMJOEE.mPort;
+        iVar5 = OLPFONMJOEE.mGameServerID;
+        pSVar18 = OLPFONMJOEE.mMessage;
+        iVar6 = OLPFONMJOEE.mResult;
+        this.NPKIENNJJDE.mGameServerName = OLPFONMJOEE.mGameServerName;
+        this.NPKIENNJJDE.mLoginKey = iVar2;
+        this.NPKIENNJJDE.mWaitSeconds = iVar3;
+        this.NPKIENNJJDE.mPort = iVar4;
+        this.NPKIENNJJDE.mGameServerID = iVar5;
+        this.NPKIENNJJDE.mServerDNS = pSVar17;
+        this.NPKIENNJJDE.mServerIP = pSVar10;
+        this.NPKIENNJJDE.mMessage = pSVar18;
+        this.NPKIENNJJDE.mResult = iVar6;
+        auStack_34 = Socket.OSSupportsIPv6;
+        pSVar10 = Inlined.FUN_01240194(auStack_34);
+        string.Concat("OS IPv6 Enable : ", pSVar10);
+        pSVar10 = OLPFONMJOEE.mServerDNS;
+        address = this.GDMFDEPNDII;
+        bVar8 = IPAddress.TryParse(pSVar10, out address);
+        if (bVar8)
+        {
+            this_04 = address;
+        }
+        else
+        {
+            pSVar10 = OLPFONMJOEE.mServerDNS;
+            this_00 = Dns.GetHostEntry(pSVar10);
+            pIVar11 = this_00.AddressList;
+            this_04 = pIVar11[0];
+            address = this_04;
+        }
+        family = this_04.AddressFamily;
+        this_01 = new(family);
+        this.CJDKBBEHMPP = this_01;
+        this.mOnReceiveEventHandler = null;
+        pMVar13 = new();
+        pBVar14 = new(pMVar13);
+        this.DKGDIMJEPOK = pBVar14;
+        pMVar13 = new();
+        this_02 = new(pMVar13);
+        this.HGLHPJJMGCD = this_02;
+        if ((this_02) != (null))
+        {
+            plVar15 = this_02.BaseStream as MemoryStream;
+            if ((plVar15) != (null))
+            {
+                plVar15.Capacity = 0x1000;
+                pMVar13 = new();
+                pBVar14 = new(pMVar13);
+                this.JNJBMBLMGNC = pBVar14;
+                if ((pBVar14) != (null))
+                {
+                    plVar15 = pBVar14.BaseStream as MemoryStream;
+                    if ((plVar15) != (null))
+                    {
+                        plVar15.Capacity = 0x1000;
+                        plVar15.SetLength(0x1000);
+                        if ((this.ANBJIOCIJAH) == (null))
+                        {
+                            this_03 = new();
+                            this.ANBJIOCIJAH = this_03;
+                        }
+                        bVar8 = (this.CJDKBBEHMPP) != (null);
+                        this._CPJFEBFEEMN_k__BackingField = bVar8;
+                        return bVar8;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
 }

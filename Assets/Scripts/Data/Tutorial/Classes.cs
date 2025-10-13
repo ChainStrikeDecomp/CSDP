@@ -3453,6 +3453,11 @@ namespace Tutorial
                 get => mInputState != Enum.InputType.None && mInputState != Enum.InputType.NoMessage;
             }
 
+            public bool IsShow_UI
+            {
+                get => mInputState != Enum.InputType.None && mInputState != Enum.InputType.NoMessage;
+            }
+
             public void ExecuteEnterActions()
             {
                 int iVar1;

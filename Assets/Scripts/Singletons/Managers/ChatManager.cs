@@ -9,6 +9,7 @@ using static GameDefine;
 using System.Net;
 using MiniJSON;
 using static UPResourceManager;
+using static TCPDefine;
 
 public class ChatManager : MonoSingletonT<ChatManager>
 {
@@ -250,10 +251,100 @@ public class ChatManager : MonoSingletonT<ChatManager>
                     pUVar1 = UserInfo.Instance;
                     local_1d0 = pUVar1.UserInfoObj;
                     this_02 = new(local_1d0.mUserId);
-                    this_01.SendPacket<HttpData_GetChatServerInfo>(this_02, (a) =>
+                    this_01.SendPacket<HttpData_GetChatServerInfo>(this_02, (OLPFONMJOEE) =>
                     {
-                        // ChatManager__Init_b__63_0
-                        throw new NotImplementedException();
+                        int iVar1;
+                        int iVar2;
+                        int iVar3;
+                        bool bVar4;
+                        IEnumerator routine;
+                        UserInfo pUVar5;
+                        Transform this_00;
+                        TCPChatClient pTVar6;
+                        GameObject this_01;
+                        MemoryStream this_02;
+                        BinaryReader this_03;
+                        string this_05;
+                        string BGJPPJGAGKJ;
+                        ChatServerInfoStr auStack_190;
+                        ChatServerInfoStr TStack_c0;
+                        ChatServerInfoStr uStack80 = new();
+
+                        auStack_190 = Inlined.FUN_01968820(uStack80, OLPFONMJOEE);
+                        this.NPKIENNJJDE = auStack_190;
+                        if ((((this.NPKIENNJJDE.mResult) == (100)) || ((this.NPKIENNJJDE.mWaitSeconds) < (1))) || ((this.LOACONEHGNL) == (null)))
+                        {
+                            pUVar5 = UserInfo.Instance;
+                            var auStack_190_guild = pUVar5.mGuildUserInfo;
+                            iVar3 = this.NPKIENNJJDE.mResult;
+                            this.AMGHMBMKLIA = (int)auStack_190_guild.mGuildUID;
+                            if ((iVar3) == (100))
+                            {
+                                this_00 = this.transform;
+                                pTVar6 = this_00.GetComponent<TCPChatClient>();
+                                this.CJDKBBEHMPP = pTVar6;
+                                bVar4 = pTVar6 == null;
+                                if (bVar4)
+                                {
+                                    this_01 = this.gameObject;
+                                    pTVar6 = this_01.AddComponent<TCPChatClient>();
+                                    this.CJDKBBEHMPP = pTVar6;
+                                    pTVar6.mOnConnectedAction = null;
+                                    this.CJDKBBEHMPP.mOnReceiveEventHandler = null;
+                                }
+                                pTVar6 = this.CJDKBBEHMPP;
+                                bVar4 = pTVar6 != null;
+                                if (bVar4)
+                                {
+                                    auStack_190 = this.NPKIENNJJDE;
+                                    TStack_c0 = auStack_190;
+                                    bVar4 = this.CJDKBBEHMPP.Initialize(TStack_c0);
+                                    if (bVar4)
+                                    {
+                                        this_02 = new();
+                                        this_03 = new(this_02);
+                                        iVar1 = this.NPKIENNJJDE.mGameServerID;
+                                        iVar2 = this.NPKIENNJJDE.mLoginKey;
+                                        this.GIKMGBFMIIM = this_03;
+                                        this.MGHNOINFHGE = 1;
+                                        this.KCODIHEFHPB = iVar1;
+                                        this.BBPFGHKIIJK = iVar2;
+                                        pUVar5 = UserInfo.Instance;
+                                        var auStack_190_user = pUVar5.UserInfoObj;
+                                        pTVar6 = this.CJDKBBEHMPP;
+                                        this.JOGMCOHGNON = auStack_190_user.mUserId;
+                                        if ((pTVar6) != (null))
+                                        {
+                                            pTVar6.mOnConnectedAction = (Action) Delegate.Combine(pTVar6.mOnConnectedAction, (Action) OnConnected);
+                                            pTVar6 = this.CJDKBBEHMPP;
+                                            if ((pTVar6) != (null))
+                                            {
+                                                pTVar6.mOnReceiveEventHandler = (Action<byte[]>)Delegate.Combine(pTVar6.mOnReceiveEventHandler, (Action<byte[]>)OnEventHandler_Receive);
+                                                if ((this.CJDKBBEHMPP) != (null))
+                                                {
+                                                    this.CJDKBBEHMPP.Connect();
+                                                    return;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                BGJPPJGAGKJ = "TCPChatClient is not initialized?";
+                            }
+                            else
+                            {
+                                this_05 = UtilityClass.StrFormat("Error when connecting to chat server! Code : {0}", iVar3.ToString());
+                                BGJPPJGAGKJ = this_05;
+                            }
+                            DebugLog(BGJPPJGAGKJ);
+                        }
+                        else
+                        {
+                            routine = this.ChatServerReconnection();
+                            this.LOACONEHGNL = routine;
+                            this.StartCoroutine(routine);
+                        }
+                        return;
                     }, false);
                 }
             }
@@ -262,6 +353,108 @@ public class ChatManager : MonoSingletonT<ChatManager>
         {
             LogClass.DebugLog("ChatManager Init result was not successful", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
         }
+        return;
+    }
+
+    public void OnEventHandler_Receive(byte[] HHHAAPFAKPI)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerator ChatServerReconnection()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        WaitForSeconds this_00;
+        ChatManager this_01;
+        int iVar1;
+
+        while (true)
+        {
+            this_01 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_01.LOACONEHGNL = null;
+                this_01.NPKIENNJJDE.mWaitSeconds = 0;
+                this_01.ReConnect(true);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_01) != (null))
+                {
+                    iVar1 = this_01.NPKIENNJJDE.mWaitSeconds;
+                    this_00 = new(iVar1);
+                    HNDLHAEMIJF = this_00;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+    }
+
+    public void OnConnected()
+    {
+        int LIAENGNIAKF;
+        int MJFNDOOFDLO;
+        int GOHJHOGGJHF;
+        int EPDMKHIJJIG;
+        ELANGUAGE_TYPE LFANJNNBBJA;
+        UserInfo this_00;
+        long FDGPNENJPBH;
+        UserInfoObj GStack_1e0;
+        UserInfoObj GStack_118;
+
+        GStack_118 = new();
+        GOHJHOGGJHF = this.MGHNOINFHGE;
+        FDGPNENJPBH = this.JOGMCOHGNON;
+        LIAENGNIAKF = this.KCODIHEFHPB;
+        MJFNDOOFDLO = this.BBPFGHKIIJK;
+        EPDMKHIJJIG = this.KFKPBDBNEDG;
+        this_00 = UserInfo.Instance;
+        GStack_1e0 = this_00.UserInfoObj;
+        GStack_118 = GStack_1e0;
+        LFANJNNBBJA = GStack_118.GetLanguage();
+        this.SendLogin(GOHJHOGGJHF, FDGPNENJPBH, LIAENGNIAKF, MJFNDOOFDLO, EPDMKHIJJIG, (int)LFANJNNBBJA, this.AMGHMBMKLIA);
+        return;
+    }
+
+    public void SendLogin(int GOHJHOGGJHF, long FDGPNENJPBH, int LIAENGNIAKF, int MJFNDOOFDLO, int EPDMKHIJJIG, int LFANJNNBBJA, int AJCAHKJMNJA)
+    {
+        int FFKGAOKGKID;
+        int FFKGAOKGKID_00;
+        int FFKGAOKGKID_01;
+        int FFKGAOKGKID_02;
+        int FFKGAOKGKID_03;
+        int FFKGAOKGKID_04;
+        long FFKGAOKGKID_05;
+
+        FFKGAOKGKID = IPAddress.HostToNetworkOrder(GOHJHOGGJHF);
+        FFKGAOKGKID_05 = IPAddress.HostToNetworkOrder(FDGPNENJPBH);
+        FFKGAOKGKID_00 = IPAddress.HostToNetworkOrder(LIAENGNIAKF);
+        FFKGAOKGKID_01 = IPAddress.HostToNetworkOrder(MJFNDOOFDLO);
+        FFKGAOKGKID_02 = IPAddress.HostToNetworkOrder(EPDMKHIJJIG);
+        FFKGAOKGKID_03 = IPAddress.HostToNetworkOrder(LFANJNNBBJA);
+        FFKGAOKGKID_04 = IPAddress.HostToNetworkOrder(AJCAHKJMNJA);
+        this.CJDKBBEHMPP.BeginPack(TCPDefine.PACKET_ID.LOGIN_V2_REQ);
+        this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID);
+        this.CJDKBBEHMPP.PackInt64(FFKGAOKGKID_05);
+        this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_00);
+        this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_01);
+        this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_02);
+        this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_03);
+        this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_04);
+        this.CJDKBBEHMPP.EndPack();
+        this.SendPacket();
+        return;
+    }
+
+    public void DebugLog(string BGJPPJGAGKJ)
+    {
+        LogClass.DebugLogWarning(BGJPPJGAGKJ, null);
         return;
     }
 

@@ -165,4 +165,9 @@ public class UI_Char_Grow : BaseSubUI
         this.HCDHMPIPBEL = true;
         return;
     }
+
+    internal bool GetIsValidUltimate()
+    {
+        throw new NotImplementedException();
+    }
 }

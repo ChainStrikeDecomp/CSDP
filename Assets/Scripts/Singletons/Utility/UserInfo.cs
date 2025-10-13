@@ -195,7 +195,7 @@ public class UserInfo : SingletonT<UserInfo>
         return;
     }
 
-    public UserInfo()
+    public UserInfo() : base()
     {
         Dictionary<int, EquipmentObj> this_00;
         Dictionary<int, CharacterObj> this_01;
@@ -2833,4 +2833,94 @@ public class UserInfo : SingletonT<UserInfo>
         }
     }
 
+    public void SaveArrangedChar(List<ArrangedChar> AOKBDPHONBO)
+    {
+        DeckInfo this_00;
+
+        this_00 = this.NMKJEBAPNAP;
+        this_00.Save(AOKBDPHONBO);
+        this.SavePreLoadChar(AOKBDPHONBO);
+        return;
+    }
+
+    public void SavePreLoadChar(List<ArrangedChar> AOKBDPHONBO)
+    {
+        bool bVar1;
+        int iVar2;
+        List<int> this_00;
+        string HHHAAPFAKPI;
+        int index;
+        ArrangedChar local_168;
+
+        bVar1 = EditorGameOption.IsBattleToolMode;
+        if (!(bVar1))
+        {
+            this_00 = LoadPreLoadChar();
+            while (true)
+            {
+                iVar2 = this_00.Count;
+                if ((iVar2) < (6))
+                {
+                    break;
+                }
+                this_00.RemoveAt(0);
+            }
+            index = 0;
+            while (true)
+            {
+                iVar2 = AOKBDPHONBO.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                local_168 = AOKBDPHONBO[index];
+                if ((0) < (local_168.mCharObj.mID))
+                {
+                    iVar2 = this_00.Count;
+                    if ((4) < (iVar2))
+                    {
+                        this_00.RemoveAt(0);
+                    }
+                    local_168 = AOKBDPHONBO[index];
+                    this_00.Add(local_168.mCharObj.mID);
+                }
+                index = (index) + (1);
+            }
+            var local_168_pl = new PreLoadCharData()
+            {
+                mPreLoadCharDatas = this_00
+            };
+            HHHAAPFAKPI = JsonUtility.ToJson(local_168_pl);
+            LocalPlayerData.SetData_2(LocalPlayerData.Type.SLOT_BATCH_CHAR_PRELOADING, HHHAAPFAKPI);
+        }
+        return;
+    }
+
+    public bool HasCheckChar(int LCGDOCKGKMG)
+    {
+        bool uVar1;
+        CharacterObj auStack_388;
+        Dictionary<int, CharacterObj>.Enumerator DStack_2c8;
+        KeyValuePair<int, CharacterObj> auStack_1e8;
+        Dictionary<int, CharacterObj>.Enumerator auStack_120;
+
+        if ((this.LEKFEIDPLPI) != (null))
+        {
+            DStack_2c8 = this.LEKFEIDPLPI.GetEnumerator();
+            auStack_120 = DStack_2c8;
+            do
+            {
+                uVar1 = auStack_120.MoveNext();
+                if (!uVar1)
+                {
+                    return false;
+                }
+                var DStack_2c8_kp = auStack_120.Current;
+                auStack_1e8 = DStack_2c8_kp;
+                auStack_388 = auStack_1e8.Value;
+            } while (auStack_388.mID != (LCGDOCKGKMG));
+            return true;
+        }
+        return false;
+    }
 }

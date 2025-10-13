@@ -420,8 +420,664 @@ public class UI_Tutorial : BaseSubUI
 
     private void Show(Classes.Step BCNHBNINJPN, GameObject DAPDGJDNJHE = null, List<GameObject> MNGAHALLHNK = null)
     {
-        throw new NotImplementedException();
+        Tutorial.Enum.InputType piVar1;
+        Tutorial.Enum.UIFocusType piVar2;
+        Tutorial.Enum.InputType JMDCIGGGIBF;
+        bool bVar4;
+        SceneType UVar5;
+        int iVar7;
+        UI_Tutorial pUVar8;
+        object FJIFEIABLFE;
+        object KJBEPNIOLDN;
+        int iVar6;
+        string pSVar10;
+        UPSceneManager pUVar11;
+        BattlePartyManager pBVar12;
+        Transform pTVar13;
+        Transform[] pTVar14;
+        BoxCollider pMVar16;
+        Camera pCVar17;
+        UIManager pUVar18;
+        UICamera pUVar20;
+        Camera pUVar19;
+        char[] separator;
+        string[] pSVar21;
+        Camera this_01;
+        Vector2[] FLHHFGNJAJF;
+        Vector2[] IBEJCJOEGFO;
+        BoxCollider[] plVar10;
+        BoxCollider[] plVar22;
+        GameObject pDVar23;
+        TableManager this_02;
+        Step method_00;
+        uint uVar25;
+        Vector2 pVVar26;
+        int uVar27;
+        float pfVar28;
+        long lVar29;
+        BoxCollider pOVar30;
+        BoxCollider ppBVar31;
+        GUIInputSet pGVar32;
+        float fVar33;
+        float fVar34;
+        float fVar39;
+        float fVar49;
+        float uVar15;
+        Vector2 VVar50;
+        Vector2 VVar51;
+        Vector3 VVar52;
+        Vector3 VVar53;
+        Vector3 VVar54;
+        Vector3 value;
+        Vector3 a;
+        Vector3 a_00;
+        Vector3 a_01;
+        Vector2 IBEJCJOEGFO_00;
+        Vector2 IBEJCJOEGFO_01;
+        Vector2 b;
+        Vector2 b_00;
+        Vector2 VStack_c8;
+        Vector2 VStack_c0;
+        Vector2 VStack_b8;
+        Vector2 VStack_b0;
+        Vector2 VStack_a8;
+
+        float uVar36;
+        float uVar35;
+        float uVar40;
+
+        method_00 = BCNHBNINJPN;
+        pUVar8 = this;
+        this.Init();
+        this._CNDCNEDGJNG_k__BackingField = false;
+        this._HONPDFGGOOM_k__BackingField = true;
+        pUVar8.SetBlock(false);
+        if ((BCNHBNINJPN) == (null))
+        {
+            LogClass.DebugLog("[Show] tutorial step is null", LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+            return;
+        }
+        piVar1 = BCNHBNINJPN.mInputState;
+        FJIFEIABLFE = piVar1.ToString();
+        piVar2 = BCNHBNINJPN.mFocusType;
+        KJBEPNIOLDN = piVar2.ToString();
+        pSVar10 = UtilityClass.StrFormat("[Info] ID({0}), Order({1}), InputType({2}), FocusType({3})", BCNHBNINJPN.mID, BCNHBNINJPN.mOrder, FJIFEIABLFE, KJBEPNIOLDN);
+        LogClass.DebugLog(pSVar10, LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+        pUVar11 = UPSceneManager.Instance;
+        UVar5 = pUVar11.CurrentSceneType;
+        if ((UVar5) == (UPSceneManager.SceneType.Battle))
+        {
+            pBVar12 = BattlePartyManager.Instance;
+            bVar4 = (piVar2) != Tutorial.Enum.UIFocusType.Brim;
+        }
+        else
+        {
+            pBVar12 = BattlePartyManager.Instance;
+            bVar4 = false;
+        }
+        pBVar12.SetForcePlayerInputOffForTutorial(bVar4);
+        bVar4 = BCNHBNINJPN.IsShow_UI;
+        if (!(bVar4))
+        {
+            return;
+        }
+        VStack_a8 = Vector2.zero;
+        VStack_b0 = new(30.0f, 30.0f);
+        bVar4 = DAPDGJDNJHE != null;
+        if (bVar4)
+        {
+            VVar52 = Vector3.zero;
+            fVar49 = VVar52.y;
+            fVar33 = VVar52.x;
+            uVar15 = VVar52.z;
+            iVar6 = DAPDGJDNJHE.layer;
+            pSVar10 = LayerMask.LayerToName(iVar6);
+            iVar6 = pSVar10.CompareTo("MapObject");
+            pTVar13 = DAPDGJDNJHE.transform;
+            if ((iVar6) == (0))
+            {
+                VVar52 = pTVar13.position;
+                pCVar17 = Camera.main;
+                VVar52 = pCVar17.WorldToScreenPoint(VVar52);
+                pUVar18 = UIManager.Instance;
+                pUVar20 = pUVar18.mUiCamera;
+                pUVar19 = pUVar20.GetComponent<Camera>();
+                VVar52 = pUVar19.ScreenToWorldPoint(VVar52);
+                VVar53 = new(VVar52.x, VVar52.y, 0);
+                this.LCOAPFFMBFK.position = VVar53;
+                VVar52 = this.LCOAPFFMBFK.localPosition;
+                VStack_a8 = new(VVar52.x, VVar52.y);
+                VStack_b0 = new(50.0f, 50.0f);
+            }
+            else
+            {
+                pTVar14 = pTVar13.GetComponentsInParent<Transform>();
+                uVar27 = 0;
+                while (true)
+                {
+                    if ((pTVar14.Length) <= (uVar27))
+                    {
+                        break;
+                    }
+                    pTVar13 = pTVar14[uVar27].transform;
+                    VVar52 = pTVar13.localPosition;
+                    VVar54.y = fVar49;
+                    VVar54.x = fVar33;
+                    VVar54.z = uVar15;
+                    VVar54 += VVar52;
+                    uVar27 = (uVar27) + (1);
+                }
+                VStack_a8 = new(fVar33, fVar49);
+                pMVar16 = DAPDGJDNJHE.GetComponentInChildren<BoxCollider>();
+                bVar4 = pMVar16 != null;
+                if (bVar4)
+                {
+                    VVar52 = pMVar16.size;
+                    VVar53 = pMVar16.size;
+                    VVar54 = pMVar16.center;
+                    VStack_b0 = new(VVar52.x, (VVar53.y) + (VVar54.y));
+                    fVar33 = VStack_a8.x;
+                    VVar52 = pMVar16.center;
+                    fVar49 = VStack_a8.y;
+                    VVar53 = pMVar16.center;
+                    VStack_a8 = new((fVar33) + (VVar52.x), (fVar49) + (VVar53.y));
+                }
+                if ((piVar2) != Tutorial.Enum.UIFocusType.Brim)
+                {
+                    JMDCIGGGIBF = piVar1;
+                    bVar4 = SetEventToTutorial(DAPDGJDNJHE, JMDCIGGGIBF, OnClicked_Step);
+                    if (!(bVar4))
+                    {
+                        MonoBehaviour.print("Failed to send event to tutorial. UITriggerEvent or UIButton");
+                    }
+                }
+            }
+        }
+        this.LBMNPGNJJHB.Show_InputLayer_Click = true;
+        this.LBMNPGNJJHB.Show_InputLayer_Motion = false;
+        switch (piVar2)
+        {
+            case Tutorial.Enum.UIFocusType.Area:
+                pGVar32 = this.LBMNPGNJJHB;
+                fVar33 = VStack_a8.x;
+                fVar49 = VStack_a8.y;
+                fVar34 = VStack_b0.x;
+                fVar39 = VStack_b0.y;
+                break;
+            case Tutorial.Enum.UIFocusType.Brim:
+                bVar4 = DAPDGJDNJHE != null;
+                VVar51 = VStack_a8;
+                VVar50 = VStack_b0;
+                if (bVar4)
+                {
+                    pGVar32 = this.LBMNPGNJJHB;
+                    VStack_c0 = new(25.0f, 25.0f);
+                    uVar35 = VVar50.x;
+                    VVar50 += VStack_c0;
+                    IBEJCJOEGFO_01.x = uVar35;
+                    IBEJCJOEGFO_01.y = VStack_b0.y;
+                    pGVar32.ShowBrim(VVar51, IBEJCJOEGFO_01);
+                }
+                pGVar32 = this.LBMNPGNJJHB;
+                bVar4 = true;
+                pGVar32.Show_InputLayer_Click = bVar4;
+                goto LAB_01afbc80;
+            case Tutorial.Enum.UIFocusType.Tile:
+                pUVar11 = UPSceneManager.Instance;
+                UVar5 = pUVar11.CurrentSceneType;
+                if ((UVar5) != (UPSceneManager.SceneType.Battle))
+                {
+                    goto LAB_01afbc80;
+                }
+                pSVar10 = BCNHBNINJPN.mTargetObjectName;
+                pSVar10 = Convert.ToString(pSVar10);
+                separator = new char[1];
+                separator[0] = ';';
+                pSVar21 = pSVar10.Split(separator);
+                if ((pSVar21.Length) < (2))
+                {
+                    goto LAB_01afbc80;
+                }
+                iVar6 = int.Parse(pSVar21[0]);
+                iVar7 = int.Parse(pSVar21[1]);
+                VStack_b8 = new(iVar6, iVar7);
+                pBVar12 = BattlePartyManager.Instance;
+                pBVar12.SetForceClickTilePosForTutorial(VStack_b8);
+                VVar50 = VStack_b8;
+                VVar52 = BattleUtility.ConvertTileToWorldPos(VVar50);
+                pCVar17 = Camera.main;
+                VVar52 = pCVar17.WorldToScreenPoint(VVar52);
+                pUVar18 = UIManager.Instance;
+                pUVar20 = pUVar18.mUiCamera;
+                this_01 = pUVar20.GetComponent<Camera>();
+                VVar52 = this_01.ScreenToWorldPoint(VVar52);
+                value = new(VVar52.x, VVar52.y);
+                this.LCOAPFFMBFK.position = value;
+                VVar52 = this.LCOAPFFMBFK.localPosition;
+                VStack_a8 = VVar52;
+                pGVar32 = this.LBMNPGNJJHB;
+                VStack_c0 = new(VStack_a8.x, VStack_a8.y);
+                VStack_c8 = new(100.0f, 100.0f);
+                fVar33 = VStack_c0.x;
+                fVar49 = VStack_c0.y;
+                fVar34 = VStack_c8.x;
+                fVar39 = VStack_c8.y;
+                break;
+            case Tutorial.Enum.UIFocusType.MultiBrim:
+                pGVar32 = this.LBMNPGNJJHB;
+                iVar6 = MNGAHALLHNK.Count;
+                pGVar32.InitMultiBrim(iVar6);
+                VVar52 = Vector3.zero;
+                iVar6 = MNGAHALLHNK.Count;
+                FLHHFGNJAJF = new Vector2[iVar6];
+                iVar6 = MNGAHALLHNK.Count;
+                IBEJCJOEGFO = new Vector2[iVar6];
+                iVar6 = MNGAHALLHNK.Count;
+                plVar10 = new BoxCollider[iVar6];
+                uVar27 = 0;
+                while (true)
+                {
+                    iVar6 = MNGAHALLHNK.Count;
+                    if ((iVar6) <= (uVar27))
+                    {
+                        break;
+                    }
+                    VVar52 = Vector3.zero;
+                    uVar15 = VVar52.z;
+                    fVar49 = VVar52.y;
+                    fVar33 = VVar52.x;
+                    pDVar23 = MNGAHALLHNK[uVar27];
+                    pTVar13 = pDVar23.transform;
+                    pTVar14 = pTVar13.GetComponentsInParent<Transform>();
+                    uVar25 = 0;
+                    while (true)
+                    {
+                        if ((pTVar14.Length) <= (uVar25))
+                        {
+                            break;
+                        }
+                        pTVar13 = pTVar14[uVar25].transform;
+                        VVar52 = pTVar13.localPosition;
+                        a.y = fVar49;
+                        a.x = fVar33;
+                        a.z = uVar15;
+                        a += VVar52;
+                        // WARN: this was added by hand. a guess at the correct functionality.
+                        fVar33 = a.x;
+                        fVar49 = a.y;
+                        uVar15 = a.z;
+                        uVar25 = (uVar25) + (1);
+                    }
+                    VStack_c0 = new(fVar33, fVar49);
+                    FLHHFGNJAJF[uVar27].x = VStack_c0.x;
+                    FLHHFGNJAJF[uVar27].y = VStack_c0.y;
+                    pDVar23 = MNGAHALLHNK[uVar27];
+                    pMVar16 = pDVar23.GetComponentInChildren<BoxCollider>();
+                    plVar10[uVar27] = pMVar16;
+                    ppBVar31 = plVar10[uVar27];
+                    VVar52 = ppBVar31.size;
+                    VVar53 = ppBVar31.size;
+                    VVar54 = ppBVar31.center;
+                    VStack_c0 = new(VVar52.x, (VVar53.y) + (VVar54.y));
+                    IBEJCJOEGFO[uVar27].x = VStack_c0.x;
+                    IBEJCJOEGFO[uVar27].y = VStack_c0.y;
+                    fVar33 = FLHHFGNJAJF[uVar27].x;
+                    VVar52 = ppBVar31.center;
+                    fVar49 = FLHHFGNJAJF[uVar27].y;
+                    VVar53 = ppBVar31.center;
+                    VStack_c8 = new((fVar33) + (VVar52.x), (fVar49) + (VVar53.y));
+                    pVVar26.x = VStack_c8.x;
+                    pfVar28 = VStack_c8.y;
+                    uVar27 = (uVar27) + (1);
+                }
+                if ((MNGAHALLHNK) != (null))
+                {
+                    this.LBMNPGNJJHB.ShowMultiBrim(FLHHFGNJAJF, IBEJCJOEGFO);
+                }
+                pGVar32 = this.LBMNPGNJJHB;
+                bVar4 = true;
+                pGVar32.Show_InputLayer_Click = bVar4;
+                goto LAB_01afbc80;
+            case Tutorial.Enum.UIFocusType.ObjAtoZBrim:
+                VVar52 = Vector3.zero;
+                VVar50 = Vector2.zero;
+                iVar6 = MNGAHALLHNK.Count;
+                plVar22 = new BoxCollider[iVar6];
+                uVar27 = 0;
+                uVar15 = 0;
+                uVar40 = 0;
+                uVar35 = 0;
+                uVar36 = 0;
+                float uVar45 = 0;
+                while (true)
+                {
+                    iVar6 = MNGAHALLHNK.Count;
+                    if ((iVar6) <= (uVar27))
+                    {
+                        break;
+                    }
+                    pDVar23 = MNGAHALLHNK[uVar27];
+                    pTVar13 = pDVar23.transform;
+                    pTVar14 = pTVar13.GetComponentsInParent<Transform>();
+                    uVar25 = 0;
+                    while (true)
+                    {
+                        if ((pTVar14.Length) <= (uVar25))
+                        {
+                            break;
+                        }
+                        pTVar13 = pTVar14[uVar25].transform;
+                        VVar52 = pTVar13.localPosition;
+                        a_00.x = uVar15;
+                        a_00.y = uVar40;
+                        a_00.z = uVar45;
+                        a_00 += VVar52;
+                        // WARN: this was added by hand. a guess at the correct functionality.
+                        uVar15 = a_00.x;
+                        uVar40 = a_00.y;
+                        uVar45 = a_00.z;
+                        uVar25 = (uVar25) + (1);
+                    }
+                    pDVar23 = MNGAHALLHNK[uVar27];
+                    pMVar16 = pDVar23.GetComponentInChildren<BoxCollider>();
+                    lVar29 = uVar27;
+                    uVar27 = (uVar27) + (1);
+                    plVar22[(lVar29) + (4)] = pMVar16;
+                }
+                pOVar30 = plVar22[4];
+                bVar4 = pOVar30 != null;
+                if (bVar4)
+                {
+                    pTVar13 = plVar22[4].transform;
+                    VVar52 = pTVar13.localPosition;
+                    VVar50 = VVar52;
+                    pTVar13 = plVar22[5].transform;
+                    VVar52 = pTVar13.localPosition;
+                    VVar51 = VVar52;
+                    b = VVar51;
+                    fVar33 = Vector2.Distance(VVar50, b);
+                    pTVar13 = plVar22[4].transform;
+                    VVar52 = pTVar13.localPosition;
+                    pTVar13 = plVar22[5].transform;
+                    VVar53 = pTVar13.localPosition;
+                    fVar49 = UtilityClass.GetMinusAbsResult(Mathf.Abs(VVar52.x), Mathf.Abs(VVar53.x));
+                    fVar34 = 0.0f;
+                    if ((5.0) <= (fVar49))
+                    {
+                        VVar52 = plVar22[4].size;
+                        fVar34 = VVar52.x;
+                    }
+                    pTVar13 = plVar22[4].transform;
+                    VVar52 = pTVar13.localPosition;
+                    pTVar13 = plVar22[5].transform;
+                    VVar53 = pTVar13.localPosition;
+                    fVar49 = UtilityClass.GetMinusAbsResult(Mathf.Abs(VVar52.y), Mathf.Abs(VVar53.y));
+                    fVar39 = 0.0f;
+                    if ((5.0) <= (fVar49))
+                    {
+                        VVar52 = plVar22[4].size;
+                        fVar39 = VVar52.y;
+                        fVar49 = VVar52.x;
+                    }
+                    uVar35 = fVar49;
+                    if ((5.0) <= (fVar34))
+                    {
+                        uVar36 = (fVar33) + (fVar34);
+                    }
+                    else
+                    {
+                        VVar52 = plVar22[4].size;
+                        uVar35 = VVar52.x;
+                        uVar36 = uVar35;
+                    }
+                    if ((5.0) <= (fVar39))
+                    {
+                        uVar35 = (fVar33) + (fVar39);
+                    }
+                    else
+                    {
+                        VVar52 = plVar22[4].size;
+                        uVar35 = VVar52.y;
+                    }
+                }
+                if (MNGAHALLHNK != null)
+                {
+                    pGVar32 = this.LBMNPGNJJHB;
+                    iVar6 = MNGAHALLHNK.Count;
+                    iVar7 = MNGAHALLHNK.Count;
+                    VStack_c0 = new((uVar15) / (iVar6), (uVar40) / (iVar7));
+                    VVar50.x = uVar36;
+                    VVar50.y = uVar35;
+                    pGVar32.ShowBrim(VStack_c0, VVar50);
+                }
+                pGVar32 = this.LBMNPGNJJHB;
+                bVar4 = true;
+                pGVar32.Show_InputLayer_Click = bVar4;
+                goto LAB_01afbc80;
+            case Tutorial.Enum.UIFocusType.ObjAtoZBrimOverSize:
+                VVar52 = Vector3.zero;
+                VVar50 = Vector2.zero;
+                iVar6 = MNGAHALLHNK.Count;
+                plVar22 = new BoxCollider[iVar6];
+                uVar27 = 0;
+                uVar15 = 0;
+                uVar40 = 0;
+                uVar45 = 0;
+                uVar35 = 0;
+                uVar36 = 0;
+                while (true)
+                {
+                    iVar6 = MNGAHALLHNK.Count;
+                    if ((iVar6) <= (uVar27))
+                    {
+                        break;
+                    }
+                    pDVar23 = MNGAHALLHNK[uVar27];
+                    pTVar13 = pDVar23.transform;
+                    pTVar14 = pTVar13.GetComponentsInParent<Transform>();
+                    uVar25 = 0;
+                    while (true)
+                    {
+                        if ((pTVar14.Length) <= (uVar25))
+                        {
+                            break;
+                        }
+                        pTVar13 = pTVar14[uVar25].transform;
+                        VVar52 = pTVar13.localPosition;
+                        a_01.x = uVar15;
+                        a_01.y = uVar40;
+                        a_01.z = uVar45;
+                        a_01 += VVar52;
+                        // WARN: this was added by hand. a guess at the correct functionality.
+                        uVar15 = a_01.x;
+                        uVar40 = a_01.y;
+                        uVar45 = a_01.z;
+                        uVar25 = (uVar25) + (1);
+                    }
+                    pDVar23 = MNGAHALLHNK[uVar27];
+                    pMVar16 = pDVar23.GetComponentInChildren<BoxCollider>();
+                    lVar29 = uVar27;
+                    uVar27 = (uVar27) + (1);
+                    plVar22[(lVar29) + (4)] = pMVar16;
+                }
+                pOVar30 = plVar22[4];
+                bVar4 = pOVar30 != null;
+                if (bVar4)
+                {
+                    pTVar13 = plVar22[4].transform;
+                    VVar52 = pTVar13.localPosition;
+                    VVar50 = VVar52;
+                    pTVar13 = plVar22[5].transform;
+                    VVar52 = pTVar13.localPosition;
+                    VVar51 = VVar52;
+                    b_00 = VVar51;
+                    fVar33 = Vector2.Distance(VVar50, b_00);
+                    pTVar13 = plVar22[4].transform;
+                    VVar52 = pTVar13.localPosition;
+                    pTVar13 = plVar22[5].transform;
+                    VVar53 = pTVar13.localPosition;
+                    fVar34 = UtilityClass.GetMinusAbsResult(Mathf.Abs(VVar52.x), Mathf.Abs(VVar53.x));
+                    fVar49 = 0.0f;
+                    if ((5.0) <= (fVar34))
+                    {
+                        VVar52 = plVar22[4].size;
+                        fVar49 = VVar52.x;
+                    }
+                    pTVar13 = plVar22[4].transform;
+                    VVar52 = pTVar13.localPosition;
+                    pTVar13 = plVar22[5].transform;
+                    VVar53 = pTVar13.localPosition;
+                    fVar34 = UtilityClass.GetMinusAbsResult(Mathf.Abs(VVar52.y), Mathf.Abs(VVar53.y));
+                    fVar39 = 0.0f;
+                    if ((5.0) <= (fVar34))
+                    {
+                        VVar52 = plVar22[4].size;
+                        fVar39 = VVar52.y;
+                        fVar34 = VVar52.x;
+                    }
+                    if ((5.0) <= (fVar49))
+                    {
+                        fVar49 = (fVar33) + (fVar49);
+                    }
+                    else
+                    {
+                        VVar52 = plVar22[4].size;
+                        fVar34 = VVar52.x;
+                        fVar49 = fVar34;
+                    }
+                    if ((5.0) <= (fVar39))
+                    {
+                        fVar33 = (fVar33) + (fVar39);
+                    }
+                    else
+                    {
+                        VVar52 = plVar22[4].size;
+                        fVar33 = VVar52.y;
+                    }
+                    uVar36 = (fVar49) + (50.0f);
+                    uVar35 = (fVar33) + (50.0f);
+                }
+                if (MNGAHALLHNK != null)
+                {
+                    pGVar32 = this.LBMNPGNJJHB;
+                    iVar6 = MNGAHALLHNK.Count;
+                    iVar7 = MNGAHALLHNK.Count;
+                    VStack_c0 = new((uVar15) / (iVar6), (uVar40) / (iVar7));
+                    VVar50.x = uVar36;
+                    VVar50.y = uVar35;
+                    pGVar32.ShowBrim(VStack_c0, VVar50);
+                }
+                pGVar32 = this.LBMNPGNJJHB;
+                bVar4 = true;
+                pGVar32.Show_InputLayer_Click = bVar4;
+                goto LAB_01afbc80;
+            default:
+                goto LAB_01afbc80;
+        }
+        VVar51.y = fVar49;
+        VVar51.x = fVar33;
+        IBEJCJOEGFO_00.y = fVar39;
+        IBEJCJOEGFO_00.x = fVar34;
+        pGVar32.ShowDimmers(VVar51, IBEJCJOEGFO_00);
+        pGVar32 = this.LBMNPGNJJHB;
+        bVar4 = false;
+        pGVar32.Show_InputLayer_Click = bVar4;
+    LAB_01afbc80:
+        if (piVar1 == Tutorial.Enum.InputType.FlickDown)
+        {
+            this.LBMNPGNJJHB.Show_InputLayer_Click = false;
+            this.LBMNPGNJJHB.Show_InputLayer_Motion = true;
+        }
+        bVar4 = Tutorial.Const.IsNotNone(BCNHBNINJPN.mIndicatorType);
+        if (bVar4)
+        {
+            if ((BCNHBNINJPN.mIndicatorType) == (2))
+            {
+                this.LBMNPGNJJHB.ShowLongTouch(VStack_a8);
+            }
+            else if (BCNHBNINJPN.mIndicatorType == 1)
+            {
+                this.LBMNPGNJJHB.ShowTouch(VStack_a8);
+            }
+        }
+        this_02 = TableManager.Instance;
+        if ((this_02) != (null))
+        {
+            pSVar10 = this_02.GetDescription(BCNHBNINJPN.mDialogueTextID);
+            bVar4 = string.IsNullOrEmpty(pSVar10);
+            if (bVar4)
+            {
+                LogClass.DebugLog("No dialogue text for description", LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+            }
+            else
+            {
+                this.EGNFNKIKKLI.ShowText(pSVar10, BCNHBNINJPN.mPortraitSpriteName, (int)BCNHBNINJPN.mDialogueYOffset);
+                SoundHelper.Play(BCNHBNINJPN.mVoiceSoundTableID, 0.0f);
+            }
+            bVar4 = string.IsNullOrEmpty(BCNHBNINJPN.mPopupImage);
+            if (!(bVar4))
+            {
+                this.NAGFLMFJENJ.ShowPopup(BCNHBNINJPN.mPopupImage);
+            }
+            return;
+        }
     }
+
+    public bool SetEventToTutorial(GameObject JKGLKJNPHNO, Tutorial.Enum.InputType JMDCIGGGIBF, Callback OMONMPKPNFA)
+    {
+        bool bVar1;
+        UIEventTrigger pMVar2;
+        string pSVar3;
+        List<EventDelegate> GKMEFHBPPKM;
+
+        if ((JMDCIGGGIBF) == (Tutorial.Enum.InputType.Click))
+        {
+            pMVar2 = JKGLKJNPHNO.GetComponentInChildren<UIEventTrigger>();
+            bVar1 = pMVar2 != null;
+            if (bVar1)
+            {
+                pSVar3 = pMVar2.name;
+                pSVar3 = string.Concat("[UIEventTrigger] Add post-processing for the input event : ", pSVar3);
+                LogClass.DebugLog(pSVar3, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                GKMEFHBPPKM = pMVar2.onClick;
+            }
+            else
+            {
+                var pMVar2_bt = JKGLKJNPHNO.GetComponentInChildren<UIButton>();
+                bVar1 = pMVar2_bt != null;
+                if (!(bVar1))
+                {
+                    return false;
+                }
+                pSVar3 = pMVar2_bt.name;
+                pSVar3 = string.Concat("[UIButton] Add post-processing for the input event : ", pSVar3);
+                LogClass.DebugLog(pSVar3, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                GKMEFHBPPKM = pMVar2_bt.onClick;
+            }
+            EventDelegate.Add(GKMEFHBPPKM, OMONMPKPNFA);
+            bVar1 = true;
+        }
+        else
+        {
+            if ((JMDCIGGGIBF) == (Tutorial.Enum.InputType.LongTouch))
+            {
+                pMVar2 = JKGLKJNPHNO.GetComponentInChildren<UIEventTrigger>();
+                bVar1 = pMVar2 != null;
+                if (bVar1)
+                {
+                    pSVar3 = pMVar2.name;
+                    pSVar3 = string.Concat("[UIEventTrigger] Add post-processing for the input event : ", pSVar3);
+                    LogClass.DebugLog(pSVar3, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                    //GKMEFHBPPKM = pMVar2.onLongTouch;
+                    //EventDelegate.Add(GKMEFHBPPKM, OMONMPKPNFA);
+                    //return true;
+                }
+            }
+            bVar1 = false;
+        }
+        return bVar1;
+    }
+
 
     public void Init()
     {
@@ -538,8 +1194,51 @@ public class UI_Tutorial : BaseSubUI
 
     private void OnClicked_Step()
     {
-        throw new NotImplementedException();
+        this.DoInput(Tutorial.Enum.InputType.Click);
+        return;
     }
+
+    public bool DoInput(Tutorial.Enum.InputType IINBFAGPPKF)
+    {
+        string pSVar2;
+        string ppSVar4;
+        string ppSVar5;
+        bool local_28;
+        Tutorial.Enum.InputType local_24;
+
+        local_24 = IINBFAGPPKF;
+        local_28 = false;
+        pSVar2 = local_24.ToString();
+        UtilityClass.DeviceTestLogger("Tutorial DoInput Function - parameter", pSVar2);
+        local_28 = this._HONPDFGGOOM_k__BackingField;
+        pSVar2 = Inlined.FUN_01240194(local_28);
+        UtilityClass.DeviceTestLogger("Tutorial DoInput Function - can input?", pSVar2);
+        if ((this.AMHMOLPLJAG) == (null))
+        {
+            ppSVar4 = "Tutorial DoInput Function - falied #1";
+            ppSVar5 = "mCurrentStep-value is null";
+        }
+        else
+        {
+            if ((this.AMHMOLPLJAG.mInputState) == (local_24))
+            {
+                local_28 = this._HONPDFGGOOM_k__BackingField;
+                this._OOGFIOCPJLL_k__BackingField = local_28;
+                if ((local_28) != (false))
+                {
+                    this._HONPDFGGOOM_k__BackingField = false;
+                }
+                pSVar2 = Inlined.FUN_01240194(local_28);
+                UtilityClass.DeviceTestLogger("Tutorial DoInput Function - is next?", pSVar2);
+                return (this._OOGFIOCPJLL_k__BackingField) != (false);
+            }
+            ppSVar4 = "Tutorial DoInput Function - falied #2";
+            ppSVar5 = "current-state and param-state are different";
+        }
+        UtilityClass.DeviceTestLogger(ppSVar4, ppSVar5);
+        return false;
+    }
+
 
     internal bool IsInputType(Tutorial.Enum.InputType IINBFAGPPKF, string IDOAPEIBAAG = "")
     {

@@ -3949,6 +3949,107 @@ public class GameDefine
         public int mPushState;
         public long mCreateTime;
         public string mCountry;
+
+        public GameDefine.ELANGUAGE_TYPE GetLanguage()
+        {
+            bool bVar1;
+            GameInfo pPVar2;
+            string pSVar3;
+            ELANGUAGE_TYPE GVar5;
+            string this_00;
+            ELANGUAGE_TYPE local_34;
+
+            pPVar2 = GameInfo.Instance;
+            this_00 = pPVar2.AHENHAPBAPI;
+            local_34 = GameDefine.ELANGUAGE_TYPE.Korean;
+            pSVar3 = local_34.ToString();
+            bVar1 = this_00.Equals(pSVar3);
+            if (bVar1)
+            {
+                GVar5 = GameDefine.ELANGUAGE_TYPE.Korean;
+            }
+            else
+            {
+                local_34 = GameDefine.ELANGUAGE_TYPE.Japanese;
+                pSVar3 = local_34.ToString();
+                bVar1 = this_00.Equals(pSVar3);
+                if (bVar1)
+                {
+                    GVar5 = GameDefine.ELANGUAGE_TYPE.Japanese;
+                }
+                else
+                {
+                    local_34 = GameDefine.ELANGUAGE_TYPE.Thai;
+                    pSVar3 = local_34.ToString();
+                    bVar1 = this_00.Equals(pSVar3);
+                    GVar5 = GameDefine.ELANGUAGE_TYPE.Thai;
+                    if (!(bVar1))
+                    {
+                        local_34 = GameDefine.ELANGUAGE_TYPE.ChineseSimplified;
+                        pSVar3 = local_34.ToString();
+                        bVar1 = this_00.Equals(pSVar3);
+                        GVar5 = GameDefine.ELANGUAGE_TYPE.ChineseSimplified;
+                        if (!(bVar1))
+                        {
+                            local_34 = GameDefine.ELANGUAGE_TYPE.ChineseTraditional;
+                            pSVar3 = local_34.ToString();
+                            bVar1 = this_00.Equals(pSVar3);
+                            if (bVar1)
+                            {
+                                GVar5 = GameDefine.ELANGUAGE_TYPE.ChineseTraditional;
+                            }
+                            else
+                            {
+                                local_34 = GameDefine.ELANGUAGE_TYPE.German;
+                                pSVar3 = local_34.ToString();
+                                bVar1 = this_00.Equals(pSVar3);
+                                if (bVar1)
+                                {
+                                    GVar5 = GameDefine.ELANGUAGE_TYPE.German;
+                                }
+                                else
+                                {
+                                    local_34 = GameDefine.ELANGUAGE_TYPE.Spanish;
+                                    pSVar3 = local_34.ToString();
+                                    bVar1 = this_00.Equals(pSVar3);
+                                    if (bVar1)
+                                    {
+                                        GVar5 = GameDefine.ELANGUAGE_TYPE.Spanish;
+                                    }
+                                    else
+                                    {
+                                        local_34 = GameDefine.ELANGUAGE_TYPE.French;
+                                        pSVar3 = local_34.ToString();
+                                        bVar1 = this_00.Equals(pSVar3);
+                                        if (!(bVar1))
+                                        {
+                                            local_34 = GameDefine.ELANGUAGE_TYPE.Portuguese;
+                                            pSVar3 = local_34.ToString();
+                                            bVar1 = this_00.Equals(pSVar3);
+                                            if (bVar1)
+                                            {
+                                                GVar5 = GameDefine.ELANGUAGE_TYPE.Portuguese;
+                                            }
+                                            else
+                                            {
+                                                local_34 = GameDefine.ELANGUAGE_TYPE.Russian;
+                                                pSVar3 = local_34.ToString();
+                                                bVar1 = this_00.Equals(pSVar3);
+                                                if (!(bVar1))
+                                                {
+                                                    GVar5 = GameDefine.ELANGUAGE_TYPE.Russian;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return GVar5;
+        }
     }
 
     public class UserGoodsObj

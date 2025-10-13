@@ -1247,4 +1247,15 @@ public static class UtilityClass
         return DKEHKIKNFOC;
     }
 
+    public static float GetMinusAbsResult(float OAOFHECPFFP, float MMPNOKBLHED)
+    {
+        float fVar1;
+        fVar1 = (OAOFHECPFFP) - (MMPNOKBLHED);
+        if ((OAOFHECPFFP) < (MMPNOKBLHED))
+        {
+            fVar1 = (MMPNOKBLHED) - (OAOFHECPFFP);
+        }
+        return fVar1;
+    }
+
 }

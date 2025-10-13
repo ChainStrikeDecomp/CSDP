@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Tutorial
@@ -61,6 +62,39 @@ namespace Tutorial
             pTVar1 = this.LOGKECEGFMB.Find("hand_flick_reverse");
             pGVar2 = pTVar1.gameObject;
             this.HJJDAEFNBOM = pGVar2;
+            return;
+        }
+
+        public void ShowPopup(string NHJIJMKCMLJ)
+        {
+            this.Visible = false;
+            this.SetPopupItem(this.HPOIKPDHGLI, NHJIJMKCMLJ);
+            this.SetPopupItem(this.KHNIDDEHHDE, NHJIJMKCMLJ);
+            this.SetPopupItem(this.HJJDAEFNBOM, NHJIJMKCMLJ);
+            return;
+        }
+
+        public void SetPopupItem(GameObject BGPFPBHEKJL, string CMIAOECMBIL)
+        {
+            bool bVar1;
+            int iVar2;
+            string this_00;
+            TutorialExplainObject this_01;
+
+            this_00 = BGPFPBHEKJL.name;
+            iVar2 = this_00.CompareTo(CMIAOECMBIL);
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, (iVar2) == (0));
+            if ((iVar2) != (0))
+            {
+                return;
+            }
+            this_01 = BGPFPBHEKJL.GetComponent<TutorialExplainObject>();
+            bVar1 = this_01 != null;
+            if (bVar1)
+            {
+                this_01.Localization();
+            }
+            this.Visible = true;
             return;
         }
 

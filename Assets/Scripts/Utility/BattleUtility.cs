@@ -323,4 +323,18 @@ public class BattleUtility
     {
         throw new NotImplementedException();
     }
+
+    public static Vector3 ConvertTileToWorldPos(Vector2 IMPDMNPAFLN)
+    {
+        Vector3 VVar1;
+        Vector3 other;
+        Vector3 local_20;
+
+        other.x = (IMPDMNPAFLN.x) + (0.5f);
+        other.z = (IMPDMNPAFLN.y) + (0.5f);
+        local_20 = new(other.x, 0, other.z);
+        VVar1 = local_20;
+        return VVar1;
+    }
+
 }
