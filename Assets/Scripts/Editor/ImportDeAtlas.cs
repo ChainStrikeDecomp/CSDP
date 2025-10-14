@@ -76,7 +76,7 @@ public class ImportDeAtlas : EditorWindow
         if (resourceMap[$"Shader {inputAsset.shader.shaderName}"] == "Create New")
         {
             // create shader
-            string shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", "", "NewShader.shader", "shader");
+            string shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", "", $"{inputAsset.shader.shaderPath}.shader", "shader");
             if (shaderPath == "")
             {
                 Debug.LogWarning("You must provide a path for the shader output.");
@@ -340,6 +340,7 @@ public class ImportDeAtlas : EditorWindow
     public class SerializedShader
     {
         public string shaderName;
+        public string shaderPath;
         public Dictionary<string, string> shaderProperties;
     }
 

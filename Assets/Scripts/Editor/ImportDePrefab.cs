@@ -8,6 +8,9 @@ using System.Reflection;
 using Unity.VisualScripting;
 using System.Linq;
 using System.Collections;
+using static ImportDeAtlas;
+using System.Security.Cryptography;
+using NUnit.Framework.Internal;
 
 public class ImportDePrefab : EditorWindow
 {
@@ -16,7 +19,10 @@ public class ImportDePrefab : EditorWindow
     bool disableImportButton = true;
     List<string> dependencyText = new() { "Select input script." };
     Dictionary<string, string> assetMap = new();
+    Dictionary<string, string> resourceMap = new();
     Dictionary<string, TypeInfo> typeMap = new();
+
+    Dictionary<string, SerializedMaterialDependency> materialDeps = new();
 
     Dictionary<string, GameObject> createdObjectMap = new();
     Dictionary<string, UnityEngine.Component> createdComponentMap = new();
@@ -73,6 +79,10 @@ public class ImportDePrefab : EditorWindow
         {
             assetsMapped.Add($"MonoBehaviour {type.Key} = {type.Value.FullName}");
         }
+        foreach (var asset in resourceMap)
+        {
+            assetsMapped.Add($"{asset.Key} = {asset.Value.Replace("\\", "/")}");
+        }
         EditorGUILayout.TextArea(string.Join('\n', assetsMapped));
         EditorGUI.EndDisabledGroup();
 
@@ -94,6 +104,126 @@ public class ImportDePrefab : EditorWindow
         }
         createdComponentMap = new();
         createdObjectMap = new();
+
+        // for any shader dependencies added to resourceMap, create them first.
+        foreach(var dep in resourceMap)
+        {
+            if (dep.Key.StartsWith("Shader ") && dep.Value == "Create New")
+            {
+                var shader = materialDeps[dep.Key].shader;
+
+                // create shader
+                string shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", "", $"{shader.shaderPath}.shader", "shader");
+                if (shaderPath == "")
+                {
+                    Debug.LogWarning("You must provide a path for the shader output.");
+                    return;
+                }
+
+                var propertyLines = new List<string>();
+                foreach (var property in shader.shaderProperties)
+                {
+                    var propertyText = $"\t\t{property.Key}(\"{property.Key}\", {property.Value}) = ";
+
+                    var propertyValue = property.Value.Split("(")[0];
+
+                    switch (propertyValue)
+                    {
+                        case "Color":
+                            propertyText += "(1, 1, 1, 1)";
+                            break;
+                        case "Int":
+                        case "Integer":
+                            propertyText += "1";
+                            break;
+                        case "Float":
+                            propertyText += "1.0";
+                            break;
+                        case "2D":
+                        case "2DArray":
+                        case "3D":
+                        case "Cube":
+                        case "CubeArray":
+                            propertyText += "\"\" {}";
+                            break;
+                        case "Vector":
+                            propertyText += "(1, 1, 1, 1)";
+                            break;
+                        case "Range":
+                            propertyText += property.Value.Split("(")[1].Split(",")[0];
+                            break;
+                        default:
+                            Debug.LogWarning($"Did not recognize shader property type {property.Value}.");
+                            break;
+                    }
+
+                    propertyLines.Add(propertyText);
+                }
+
+                var shaderText = string.Format(ShaderTemplate, shader.shaderName, string.Join('\n', propertyLines)).Replace("\r\n", "\n");
+                File.WriteAllText(shaderPath, shaderText);
+            }
+        }
+
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+        // also handle any material dependencies.
+        foreach (var dep in resourceMap)
+        {
+            if (dep.Key.StartsWith("Material ") && dep.Value == "Create New")
+            {
+                var material = materialDeps[dep.Key].material;
+                var shader = materialDeps[dep.Key].shader;
+
+                // create material
+                string materialPath = EditorUtility.SaveFilePanel("Select Material Output", "", $"{material.materialName}.mat", "mat");
+                if (materialPath == "")
+                {
+                    Debug.LogWarning("You must provide a path for the material output.");
+                    return;
+                }
+
+                var shd = Shader.Find(shader.shaderName);
+                if (shd == null)
+                {
+                    throw new Exception($"Shader {shader.shaderName} is missing for material {material.materialName}.");
+                }
+                Material newMaterial = new(shd);
+                foreach (var property in material.materialOverrides)
+                {
+                    if (property.Value.StartsWith("texture("))
+                    {
+                        string[] textureValues = property.Value[8..^1].Split(',');
+                        string texturePath = assetMap[textureValues[0]].Substring(0, assetMap[textureValues[0]].LastIndexOf('.')).Replace('\\', '/').Replace("Assets/Resources/", "");
+                        var textureAsset = Resources.Load<Texture>(texturePath);
+
+                        newMaterial.SetTexture(property.Key, textureAsset);
+                        newMaterial.SetTextureScale(property.Key, new Vector2(float.Parse(textureValues[1].Trim()), float.Parse(textureValues[2].Trim())));
+                        newMaterial.SetTextureOffset(property.Key, new Vector2(float.Parse(textureValues[3].Trim()), float.Parse(textureValues[4].Trim())));
+                    }
+                    else if (property.Value.StartsWith("color("))
+                    {
+                        string[] colorValues = property.Value[6..^1].Split(',');
+                        newMaterial.SetColor(property.Key, new Color(float.Parse(colorValues[0].Trim()), float.Parse(colorValues[1].Trim()), float.Parse(colorValues[2].Trim()), float.Parse(colorValues[3].Trim())));
+                    }
+                    else if (property.Value.StartsWith("float("))
+                    {
+                        newMaterial.SetFloat(property.Key, float.Parse(property.Value[6..^1]));
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"Could not determine how to assign value of {property.Value} to material override {property.Key}.");
+                    }
+                }
+
+                AssetDatabase.CreateAsset(newMaterial, materialPath.Substring(materialPath.IndexOf("Assets/")));
+                AssetDatabase.SaveAssets();
+                //resourceMap[$"Material {material.materialName}"] = materialPath;
+                assetMap[material.materialName] = materialPath;
+            }
+        }
+
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
         // 1. recreate the GameObject structure inside the currently-open scene. tag all GOs with the collection and path ID to easily find them later.
         var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabAsset>(File.ReadAllText(inputFile));
@@ -377,78 +507,121 @@ public class ImportDePrefab : EditorWindow
             if (target is UnityEngine.Object unityObject)
             {
                 Debug.Log($"Could not set field {propertyName} via reflection, will try with SerializedObject instead.");
-                var serializedObject = new SerializedObject(unityObject);
-                serializedObject.Update();
-                var unityProperty = serializedObject.FindProperty(propertyName);
-                if (unityProperty != null)
-                {
-                    switch (unityProperty.type)
-                    {
-                        case "int":
-                        case "Enum":
-                        case "LayerMask":
-                            unityProperty.intValue = Convert.ToInt32(value);
-                            break;
-                        case "float":
-                            unityProperty.floatValue = Convert.ToSingle(value);
-                            break;
-                        case "bool":
-                            unityProperty.boolValue = Convert.ToBoolean(value); ;
-                            break;
-                        case "Vector2":
-                            unityProperty.vector2Value = (Vector2)value;
-                            break;
-                        case "Vector3":
-                            try
-                            {
-                                unityProperty.vector3Value = (Vector3)value;
-                            } catch (InvalidCastException)
-                            {
-                                var vec2Value = (Vector2)value;
-                                unityProperty.vector3Value = new Vector3(vec2Value.x, vec2Value.y);
-                            }
-                            break;
-                        case "Vector4":
-                            unityProperty.vector4Value = (Vector4)value;
-                            break;
-                        case "Quaternion":
-                            if (value is Vector4 vec4Value)
-                                unityProperty.quaternionValue = new Quaternion(vec4Value.x, vec4Value.y, vec4Value.z, vec4Value.w);
-                            else
-                                Debug.LogWarning($"Could not construct Quaternion value from input value {value}.");
-                            break;
-                        case "Rect":
-                            unityProperty.rectValue = (Rect)value;
-                            break;
-                        case "Color":
-                            unityProperty.colorValue = (Color)value;
-                            break;
-                        case "string":
-                            unityProperty.stringValue = (string)value;
-                            break;
-                        case "vector":
-                            // unityProperty is a list. add this value to the list.
-                            if (unityProperty.isArray)
-                            {
-                                unityProperty.InsertArrayElementAtIndex(unityProperty.arraySize);
-                                Debug.LogError("WARN: don't know how to handle List in reflection");
-                            }
-                            break;
-                        default:
-                            Debug.LogWarning($"Did not understand type of field {propertyName}: {unityProperty.type}.");
-                            return null;
-                    }
-
-                    serializedObject.ApplyModifiedProperties();
-                    Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
-                    return serializedObject;
-                } else
-                {
-                    Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
-                }
+                return SetViaSerializedObject(propertyName, unityObject, value);
             }
             return null;
         }
+    }
+
+    private bool SetSerializedProperty(SerializedProperty unityProperty, object value, bool isArray, int targetIndex)
+    {
+        string unityPropertyNonGeneric = unityProperty.type.Split('<')[0];
+        switch (unityPropertyNonGeneric)
+        {
+            case "int":
+            case "byte":
+            case "Enum":
+            case "LayerMask":
+                unityProperty.intValue = Convert.ToInt32(value);
+                break;
+            case "float":
+                unityProperty.floatValue = Convert.ToSingle(value);
+                break;
+            case "bool":
+                unityProperty.boolValue = Convert.ToBoolean(value);
+                break;
+            case "Vector2":
+                unityProperty.vector2Value = (Vector2)value;
+                break;
+            case "Vector3":
+                try
+                {
+                    unityProperty.vector3Value = (Vector3)value;
+                }
+                catch (InvalidCastException)
+                {
+                    var vec2Value = (Vector2)value;
+                    unityProperty.vector3Value = new Vector3(vec2Value.x, vec2Value.y);
+                }
+                break;
+            case "Vector4":
+                unityProperty.vector4Value = (Vector4)value;
+                break;
+            case "Quaternion":
+                if (value is Vector4 vec4Value)
+                    unityProperty.quaternionValue = new Quaternion(vec4Value.x, vec4Value.y, vec4Value.z, vec4Value.w);
+                else
+                    Debug.LogWarning($"Could not construct Quaternion value from input value {value}.");
+                break;
+            case "Rect":
+                unityProperty.rectValue = (Rect)value;
+                break;
+            case "Color":
+                unityProperty.colorValue = (Color)value;
+                break;
+            case "string":
+                unityProperty.stringValue = (string)value;
+                break;
+            case "uint":
+                unityProperty.uintValue = Convert.ToUInt32(value);
+                break;
+            case "vector":
+                // unityProperty is a list. add this value to the list.
+                if (unityProperty.isArray && isArray)
+                {
+                    try 
+                    {
+                        unityProperty.DeleteArrayElementAtIndex(targetIndex);
+                    } catch
+                    {
+                        
+                    }
+                    unityProperty.InsertArrayElementAtIndex(targetIndex);
+                    var inArrayProperty = unityProperty.GetArrayElementAtIndex(targetIndex);
+                    SetSerializedProperty(inArrayProperty, value, false, 0);
+                    Debug.Log($"Successfully set in-array property for index {targetIndex} on {unityProperty.name}");
+                }
+                break;
+            case "PPtr":
+                unityProperty.objectReferenceValue = (UnityEngine.Object) value;
+                break;
+            default:
+                Debug.LogWarning($"Did not understand type of field {unityProperty.name}: {unityProperty.type}.");
+                return false;
+        }
+        return true;
+    }
+
+    private object SetViaSerializedObject(string propertyName, UnityEngine.Object unityObject, object value)
+    {
+        var serializedObject = new SerializedObject(unityObject);
+        serializedObject.Update();
+
+        var isArray = false;
+        var targetPropertyName = propertyName;
+        var targetIndex = 0;
+
+        if (propertyName.Contains('[') && propertyName.EndsWith(']'))
+        {
+            isArray = true;
+            targetPropertyName = propertyName.Split('[')[0];
+            targetIndex = int.Parse(propertyName.Split('[')[1].Split(']')[0]);
+        }
+
+        var unityProperty = serializedObject.FindProperty(targetPropertyName);
+        if (unityProperty != null)
+        {
+            if (!SetSerializedProperty(unityProperty, value, isArray, targetIndex)) return null;
+            serializedObject.ApplyModifiedProperties();
+            Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
+            return serializedObject;
+        }
+        else
+        {
+            Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
+        }
+
+        return null;
     }
 
     private void CreateComponentsRecursive(SerializedPrefabAsset asset)
@@ -587,6 +760,9 @@ public class ImportDePrefab : EditorWindow
         // TODO: this MUST consider the type of the asset.
         if (assetMap.ContainsKey(filename)) return true;
 
+        if (extension == ".mat" && resourceMap.ContainsKey($"Material {filename}") && resourceMap[$"Material {filename}"] == "Create New") return true;
+        if (extension == ".shader" && resourceMap.ContainsKey($"Shader {filename}") && resourceMap[$"Shader {filename}"] == "Create New") return true;
+
         foreach (string file in Directory.EnumerateFiles("Assets/Resources", extension != null ? $"*{extension}" : "*.*", SearchOption.AllDirectories))
         {
             if (Path.GetFileNameWithoutExtension(file) == filename)
@@ -600,6 +776,66 @@ public class ImportDePrefab : EditorWindow
 
     private void RecursiveCheckAssets(SerializedPrefabAsset current)
     {
+        foreach (var dep in current.materialDeps)
+        {
+            var shader = Shader.Find(dep.shader.shaderName);
+            var materialExists = FindAssetByFilename(dep.material.materialName, ".mat");
+
+            if (shader != null)
+            {
+                Debug.Log($"Asset reference to shader {dep.shader.shaderName} on {current.assetName} exists.");
+                assetMap[dep.shader.shaderName] = shader.ToString();
+            }
+
+            if (materialExists)
+            {
+                Debug.Log($"Found existing material {assetMap[dep.material.materialName]} for asset {current.assetName}.");
+                if (shader == null) Debug.Log($"Material {current.assetName} exists, but required shader is missing.");
+            }
+
+            // check shader props
+            if (shader != null)
+            {
+                foreach (var property in dep.shader.shaderProperties)
+                {
+                    if (shader.FindPropertyIndex(property.Key) == -1) dependencyText.Add($"Shader for atlas {current.assetName} exists, but required shader property {property.Key} is missing.");
+                }
+            }
+
+            // map missing as NEW
+            if (!materialExists)
+            {
+                resourceMap[$"Material {dep.material.materialName}"] = "Create New";
+                materialDeps[$"Material {dep.material.materialName}"] = dep;
+            }
+            else
+                resourceMap[$"Material {dep.material.materialName}"] = assetMap[dep.material.materialName];
+
+            if (shader == null)
+            {
+                resourceMap[$"Shader {dep.shader.shaderName}"] = "Create New";
+                materialDeps[$"Shader {dep.shader.shaderName}"] = dep;
+            }
+            else
+                resourceMap[$"Shader {dep.shader.shaderName}"] = assetMap[dep.shader.shaderName];
+
+            foreach (var materialProperty in dep.material.materialOverrides)
+            {
+                if (materialProperty.Value.StartsWith("texture("))
+                {
+                    var texturePath = materialProperty.Value[8..].Split(',')[0];
+                    if (!FindAssetByFilename(texturePath, ".png"))
+                    {
+                        dependencyText.Add($"Texture {texturePath} for material {dep.material.materialName} does not exist.");
+                    }
+                    else
+                    {
+                        resourceMap[$"Texture {texturePath}"] = assetMap[texturePath];
+                    }
+                }
+            }
+        }
+
         foreach (var component in current.components)
         {
             foreach (var property in component.propertyReprs)
@@ -662,6 +898,13 @@ public class ImportDePrefab : EditorWindow
     }
 
     [Serializable]
+    public class SerializedMaterialDependency
+    {
+        public SerializedMaterial material;
+        public SerializedShader shader;
+    }
+
+    [Serializable]
     public class SerializedPrefabAsset
     {
         public string assetName;
@@ -674,5 +917,38 @@ public class ImportDePrefab : EditorWindow
         public List<SerializedPrefabAsset> children;
         // components attached to this asset
         public List<SerializedPrefabComponent> components;
+        public List<SerializedMaterialDependency> materialDeps;
     }
+
+    private static string ShaderTemplate = @"
+Shader ""{0}""
+{{
+    Properties
+    {{
+{1}
+    }}
+    SubShader
+    {{
+        Pass
+        {{
+            CGPROGRAM
+
+            #pragma vertex vert 
+            #pragma fragment frag
+
+            float4 vert(float4 vertexPos : POSITION) : SV_POSITION 
+            {{
+                return UnityObjectToClipPos(vertexPos);
+            }}
+
+            float4 frag(void) : COLOR
+            {{
+                return float4(1.0, 0.0, 0.0, 1.0); 
+            }}
+
+            ENDCG
+        }}
+    }}
+}}
+    ";
 }
