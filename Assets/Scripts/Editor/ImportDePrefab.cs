@@ -194,6 +194,7 @@ public class ImportDePrefab : EditorWindow
                     if (property.Value.StartsWith("texture("))
                     {
                         string[] textureValues = property.Value[8..^1].Split(',');
+                        if (string.IsNullOrEmpty(textureValues[0])) continue;
                         string texturePath = assetMap[textureValues[0]].Substring(0, assetMap[textureValues[0]].LastIndexOf('.')).Replace('\\', '/').Replace("Assets/Resources/", "");
                         var textureAsset = Resources.Load<Texture>(texturePath);
 
@@ -219,7 +220,7 @@ public class ImportDePrefab : EditorWindow
                 AssetDatabase.CreateAsset(newMaterial, materialPath.Substring(materialPath.IndexOf("Assets/")));
                 AssetDatabase.SaveAssets();
                 //resourceMap[$"Material {material.materialName}"] = materialPath;
-                assetMap[material.materialName] = materialPath;
+                assetMap[material.materialName] = materialPath.Substring(materialPath.IndexOf("Assets/"));
             }
         }
 
@@ -824,6 +825,7 @@ public class ImportDePrefab : EditorWindow
                 if (materialProperty.Value.StartsWith("texture("))
                 {
                     var texturePath = materialProperty.Value[8..].Split(',')[0];
+                    if (string.IsNullOrEmpty(texturePath)) continue;
                     if (!FindAssetByFilename(texturePath, ".png"))
                     {
                         dependencyText.Add($"Texture {texturePath} for material {dep.material.materialName} does not exist.");

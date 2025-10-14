@@ -671,10 +671,13 @@ public class GameInfo : SingletonT<GameInfo>
         this.mGMSChatFixObj = new();
         this_00 = UIManager.Instance;
         this_01 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Community_Chat) as UI_Community_Chat;
-        bVar2 = this_01.IsActive();
-        if (bVar2)
+        if (this_01 != null)
         {
-            this_01.AddNoticeChat(this.mGMSChatFixObj.mMessage);
+            bVar2 = this_01.IsActive();
+            if (bVar2)
+            {
+                this_01.AddNoticeChat(this.mGMSChatFixObj.mMessage);
+            }
         }
         return;
     }
@@ -709,10 +712,13 @@ public class GameInfo : SingletonT<GameInfo>
         this.mGMSChatFixObj = auStack_68;
         this_00 = UIManager.Instance;
         this_01 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Community_Chat) as UI_Community_Chat;
-        bVar2 = this_01.IsActive();
-        if (bVar2)
+        if (this_01 != null)
         {
-            this_01.AddNoticeChat(this.mGMSChatFixObj.mMessage);
+            bVar2 = this_01.IsActive();
+            if (bVar2)
+            {
+                this_01.AddNoticeChat(this.mGMSChatFixObj.mMessage);
+            }
         }
         return;
     }

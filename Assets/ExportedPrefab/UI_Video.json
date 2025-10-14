@@ -86,7 +86,8 @@
                         "mFillCenter": "bool(true)"
                     }
                 }
-            ]
+            ],
+            "materialDeps": []
         },
         {
             "assetName": "VideoManager",
@@ -139,7 +140,7 @@
                     "pathId": "24",
                     "builtin": true,
                     "propertyReprs": {
-                        "m_Mesh": ""
+                        "m_Mesh": "asset(Quad, asset)"
                     }
                 },
                 {
@@ -163,7 +164,7 @@
                         "m_LightmapTilingOffsetDynamic": "vec4(1, 1, 0, 0)",
                         "m_LightProbeUsage": "int(0)",
                         "m_LightProbeVolumeOverride": "",
-                        "m_Materials": "",
+                        "m_Materials[0]": "asset(VideoMaterial, mat)",
                         "m_MinimumChartSize": "int(4)",
                         "m_MotionVectors": "int(1)",
                         "m_PreserveUVs": "bool(false)",
@@ -180,6 +181,24 @@
                         "m_StaticBatchInfo": "dict(m_FirstSubMesh = 0, m_SubMeshCount = 0)",
                         "m_StaticBatchRoot": "",
                         "m_StitchLightmapSeams": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": [
+                {
+                    "material": {
+                        "materialName": "VideoMaterial",
+                        "materialOverrides": {
+                            "_Color": "color(1, 1, 1, 1)",
+                            "_MainTex": "texture(Dummy, 1, 1, 0, 0)"
+                        }
+                    },
+                    "shader": {
+                        "shaderName": "Unlit/Texture",
+                        "shaderPath": "Unlit/Texture",
+                        "shaderProperties": {
+                            "_MainTex": "2D"
+                        }
                     }
                 }
             ]
@@ -314,7 +333,8 @@
                                 "to": "float(1)"
                             }
                         }
-                    ]
+                    ],
+                    "materialDeps": []
                 }
             ],
             "components": [
@@ -378,7 +398,8 @@
                         "mFillCenter": "bool(true)"
                     }
                 }
-            ]
+            ],
+            "materialDeps": []
         },
         {
             "assetName": "Group_Skip",
@@ -462,7 +483,8 @@
                                         "mFillCenter": "bool(true)"
                                     }
                                 }
-                            ]
+                            ],
+                            "materialDeps": []
                         },
                         {
                             "assetName": "Label",
@@ -548,7 +570,8 @@
                                         "mMultiline": "bool(true)"
                                     }
                                 }
-                            ]
+                            ],
+                            "materialDeps": []
                         }
                     ],
                     "components": [
@@ -658,7 +681,8 @@
                                 "mFillCenter": "bool(true)"
                             }
                         }
-                    ]
+                    ],
+                    "materialDeps": []
                 },
                 {
                     "assetName": "Button_Skip_Whole",
@@ -735,7 +759,8 @@
                                 "onDragOut[0].oneShot": "bool(false)"
                             }
                         }
-                    ]
+                    ],
+                    "materialDeps": []
                 }
             ],
             "components": [
@@ -751,7 +776,8 @@
                         "m_LocalScale": "vec3(1, 1, 1)"
                     }
                 }
-            ]
+            ],
+            "materialDeps": []
         },
         {
             "assetName": "Label_Time",
@@ -837,7 +863,8 @@
                         "mMultiline": "bool(true)"
                     }
                 }
-            ]
+            ],
+            "materialDeps": []
         }
     ],
     "components": [
@@ -911,5 +938,6 @@
                 "m_UseGravity": "bool(false)"
             }
         }
-    ]
+    ],
+    "materialDeps": []
 }

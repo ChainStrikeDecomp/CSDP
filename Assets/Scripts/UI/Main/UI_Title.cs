@@ -2507,7 +2507,9 @@ public class UI_Title : BaseMainUI
         int iStack_24;
 
         iStack_24 = GFFPNHPIELE;
-#if UNITY_ANDROID
+#if UNITY_EDITOR
+        iStack_28 = DiskUtils.CheckAvailableSpace();
+#elif UNITY_ANDROID
         iStack_28 = DiskUtils.CheckAvailableSpace(true);
 #else
         iStack_28 = DiskUtils.CheckAvailableSpace();
