@@ -6048,7 +6048,7 @@ Load_LocalTableData_Binary_Top:
                     pSVar5 = string.Concat("No value provided for description in row : ", iStack_64.ToString());
                     LogClass.DebugLogWarning(pSVar5, null);
                 }
-                value.mText = pSVar4.Replace('#', ',');
+                value.mText = pSVar4.Replace('#', ',').Replace("\\n", "\n");
                 bVar1 = this.OPGEHBMFCID.ContainsKey(this_02);
                 if (bVar1)
                 {
@@ -6115,7 +6115,7 @@ Load_LocalTableData_Binary_Top:
                     message = string.Concat("No value provided for description in row : ", iStack_64.ToString());
                     LogClass.DebugLogWarning(message, null);
                 }
-                value.mText = pSVar4.Replace('#', ',');
+                value.mText = pSVar4.Replace('#', ',').Replace("\\n", "\n");
                 bVar1 = this.OPGEHBMFCID.ContainsKey(this_02);
                 this_03 = this.OPGEHBMFCID;
                 if (bVar1)

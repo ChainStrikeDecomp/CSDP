@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static GameDefine;
 
 public class BattleParty
 {
@@ -20,7 +22,7 @@ public class BattleParty
     private List<int> OGHFENEDLJG;
     public bool HMJJCCNAMAO;
     private bool LGMJPBGNDOB;
-    private bool AEIJALINIAJ;
+    public bool AEIJALINIAJ;
     private bool JPJEGFMPCKA;
     private int DEFDPFEDBGL;
     private int MFPECPMJAEF;
@@ -31,8 +33,8 @@ public class BattleParty
     private bool KEGCPGBKMAD;
     public bool FCFJANJDLCN;
     private bool NLHDENBIAKF;
-    private GameDefine.ObjectBuffInfoStr FLHEBFNEFHG;
-    private GameDefine.ObjectBuffInfoStr GDIBNNELOEC;
+    public GameDefine.ObjectBuffInfoStr FLHEBFNEFHG;
+    public GameDefine.ObjectBuffInfoStr GDIBNNELOEC;
     private int PDPODKMDLOD;
     private int NBHFPHBGCBC;
     private List<int> IEHGODOGFPJ;
@@ -775,4 +777,526 @@ public class BattleParty
         return this_00;
     }
 
+    public BattlePawnStatStr GetAddStatByLeaderSkill()
+    {
+        return this.PFILMOFNBNE;
+    }
+
+    public void Create(EPARTY_TYPE KJOBEDEELDL, int AGPPIFAPBJM, List<JoinBattleCharacterStr> KCBJJNFDEAN, Dictionary<int, List<JoinBattleCharacterStr>> HAAMPIOOBFH)
+    {
+        ECHAR_ATTACK_RANGE_TYPE bVar1;
+        int NJDCKGCDKJM;
+        int POPKGMBANNF;
+        EPARTY_TYPE uVar2;
+        bool bVar3;
+        bool bVar4;
+        int iVar5;
+        GameDefine.EFRIEND_FOE_TYPE GVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        GameDefine.ESTAGE_TYPE GVar10;
+        TableManager pTVar11;
+        TableManager this_00;
+        bool uVar12;
+        List<JoinBattleCharacterStr> pLVar13;
+        GameInfo this_01;
+        UserInfo pUVar14;
+        List<ObjectBuffObj> this_02;
+        ObjectBuffObj GVar15;
+        List<int> pLVar16;
+        KeyValuePair<int, List<JoinBattleCharacterStr>> KVar17;
+        GameTableDataStr GVar18;
+        NexusBuffObj GVar19;
+        BattlePawnStatStr GStack_1058;
+        CharacterAttackRangeTableStr GStack_fb8;
+        CharacterTableStr GStack_f88;
+        JoinBattleCharacterStr local_ed0;
+        JoinBattleCharacterStr local_ba0;
+        JoinBattleCharacterStr auStack_870;
+        JoinBattleCharacterStr local_540;
+        CharacterTableStr auStack_158;
+        KeyValuePair<int, List<JoinBattleCharacterStr>> local_a0;
+        Dictionary<int, List<JoinBattleCharacterStr>>.Enumerator local_90;
+
+        this.FAAMEPPGLAJ = AGPPIFAPBJM;
+        this.LOHAAKJEKDK = KJOBEDEELDL;
+        this.BHJLJAGLKLO = KJOBEDEELDL;
+        pTVar11 = TableManager.Instance;
+        GVar18 = pTVar11.GetGameInfo(0x927c5, 0);
+        this.GCHKLJCILNK = GVar18.mValue01;
+        pTVar11 = TableManager.Instance;
+        GVar18 = pTVar11.GetGameInfo(0x927c6, 0);
+        this.HBCEKNIMMEA = GVar18.mValue01;
+        iVar9 = 0;
+        while (true)
+        {
+            iVar5 = KCBJJNFDEAN.Count;
+            if ((iVar5) <= (iVar9))
+            {
+                break;
+            }
+            local_540 = KCBJJNFDEAN[iVar9];
+            if ((local_540.mIsLeader) != (false))
+            {
+                local_540 = KCBJJNFDEAN[iVar9];
+                iVar5 = local_540.mLeaderSkillTableID;
+                auStack_870 = KCBJJNFDEAN[iVar9];
+                POPKGMBANNF = auStack_870.mLeaderSkillLevel;
+                local_ba0 = KCBJJNFDEAN[iVar9];
+                NJDCKGCDKJM = local_ba0.mCharacterTableID;
+                pTVar11 = TableManager.Instance;
+                this_00 = TableManager.Instance;
+                local_ed0 = KCBJJNFDEAN[iVar9];
+                GStack_f88 = this_00.GetCharacterTable(local_ed0.mCharacterTableID);
+                GStack_fb8 = pTVar11.GetAttackRangeTable(GStack_f88.mAttackRangeTableID);
+                bVar1 = GStack_fb8.mAttackRangeTypeEnum;
+                GStack_1058 = BattleUtility.GetAddStatByLeaderSkill(bVar1, NJDCKGCDKJM, iVar5, POPKGMBANNF);
+                this.PFILMOFNBNE = GStack_1058;
+            }
+            iVar9 = (iVar9) + (1);
+        }
+        if (KJOBEDEELDL == GameDefine.EPARTY_TYPE.NEUTRAL || KJOBEDEELDL == GameDefine.EPARTY_TYPE.USER || KJOBEDEELDL == GameDefine.EPARTY_TYPE.ENEMY)
+        {
+            var local_540_en = HAAMPIOOBFH.GetEnumerator();
+            local_90 = local_540_en;
+            uVar12 = local_90.MoveNext();
+            if (uVar12)
+            {
+                bVar3 = false;
+            LAB_019fc2b4:
+                iVar9 = 0;
+                do
+                {
+                    KVar17 = local_90.Current;
+                    local_a0 = KVar17;
+                    pLVar13 = local_a0.Value;
+                    iVar5 = pLVar13.Count;
+                    if ((iVar5) <= (iVar9))
+                    {
+                        uVar12 = local_90.MoveNext();
+                        if (!uVar12)
+                        {
+                            bVar4 = EditorGameOption.IsBattleToolMode;
+                            if ((KJOBEDEELDL == (GameDefine.EPARTY_TYPE.USER)) && !bVar3 && !bVar4)
+                            {
+                                pUVar14 = UserInfo.Instance;
+                                var auStack_870_nexus = pUVar14.GetNexusObj();
+                                pTVar11 = TableManager.Instance;
+                                var local_540_chara = pTVar11.GetCharacterTable(auStack_870_nexus.mId);
+                                var auStack_210 = local_540_chara;
+                                iVar9 = Inlined.FUN_01a25ba4(auStack_210);
+                                if ((0) < (iVar9))
+                                {
+                                    iVar9 = 0;
+                                    do
+                                    {
+                                        iVar5 = Inlined.FUN_01a25c04(auStack_210, iVar9, 0);
+                                        pLVar16 = this.FLHEBFNEFHG.mSkillTableIDList;
+                                        pLVar16.Add(iVar5);
+                                        if (auStack_870_nexus.mBuff_list == null)
+                                        {
+                                            iVar5 = 1;
+                                        }
+                                        else
+                                        {
+                                            bVar3 = auStack_870_nexus.mBuff_list.ContainsKey(iVar5);
+                                            if (!(bVar3))
+                                            {
+                                                iVar5 = 1;
+                                            }
+                                            else
+                                            {
+                                                GVar19 = auStack_870_nexus.mBuff_list[iVar5];
+                                                iVar5 = GVar19.mLevel;
+                                            }
+                                        }
+                                        pLVar16 = this.FLHEBFNEFHG.mSkillLevelList;
+                                        pLVar16.Add(iVar5);
+                                        iVar9 = (iVar9) + (1);
+                                        iVar7 = Inlined.FUN_01a25ba4(auStack_210, 0);
+                                    } while ((iVar9) < (iVar7));
+                                }
+                            }
+                            this_01 = GameInfo.Instance;
+                            GVar10 = this_01.GetStageType();
+                            if (KJOBEDEELDL == (GameDefine.EPARTY_TYPE.USER) && (GVar10 == ESTAGE_TYPE.GUILD_WAR_BOSS))
+                            {
+                                pUVar14 = UserInfo.Instance;
+                                this_02 = pUVar14.mBuffObjs_Totem;
+                                if ((this_02) != (null))
+                                {
+                                    iVar5 = this_02.Count;
+                                    if ((0) < (iVar5))
+                                    {
+                                        iVar9 = 0;
+                                        do
+                                        {
+                                            pLVar16 = this.GDIBNNELOEC.mSkillTableIDList;
+                                            GVar15 = this_02[iVar9];
+                                            pLVar16.Add(GVar15.mId);
+                                            pLVar16 = this.GDIBNNELOEC.mSkillLevelList;
+                                            GVar15 = this_02[iVar9];
+                                            pLVar16.Add(GVar15.mLevel);
+                                            iVar9 = (iVar9) + (1);
+                                            iVar5 = this_02.Count;
+                                        } while ((iVar9) < (iVar5));
+                                    }
+                                }
+                            }
+                            this.CreatePawns(KCBJJNFDEAN, ref this.FLHEBFNEFHG, ref this.GDIBNNELOEC);
+                            return;
+                        }
+                        goto LAB_019fc2b4;
+                    }
+                    KVar17 = local_90.Current;
+                    local_a0 = KVar17;
+                    pLVar13 = local_a0.Value;
+                    local_540 = pLVar13[iVar9];
+                    if ((local_540.mIsNexus) != (false))
+                    {
+                        KVar17 = local_90.Current;
+                        local_a0 = KVar17;
+                        pLVar13 = local_a0.Value;
+                        local_540 = pLVar13[iVar9];
+                        uVar2 = local_540.mPartyTypeEnum;
+                        GVar6 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, uVar2);
+                        if (GVar6 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                        {
+                            pTVar11 = TableManager.Instance;
+                            KVar17 = local_90.Current;
+                            local_a0 = KVar17;
+                            pLVar13 = local_a0.Value;
+                            local_540 = pLVar13[iVar9];
+                            var auStack_870_chara = pTVar11.GetCharacterTable(local_540.mCharacterTableID);
+                            auStack_158 = auStack_870_chara;
+                            iVar7 = Inlined.FUN_01a25ba4(auStack_158, 0);
+                            if ((0) < (iVar7))
+                            {
+                                iVar7 = 0;
+                                do
+                                {
+                                    iVar5 = Inlined.FUN_01a25c04(auStack_158, iVar7, 0);
+                                    pLVar16 = this.FLHEBFNEFHG.mSkillTableIDList;
+                                    pLVar16.Add(iVar5);
+                                    KVar17 = local_90.Current;
+                                    local_a0 = KVar17;
+                                    pLVar13 = local_a0.Value;
+                                    local_540 = pLVar13[iVar9];
+                                    if ((local_540.mNexusBuffSkillDictionary) == (null))
+                                    {
+                                        iVar5 = 1;
+                                    }
+                                    else
+                                    {
+                                        KVar17 = local_90.Current;
+                                        local_a0 = KVar17;
+                                        pLVar13 = local_a0.Value;
+                                        local_540 = pLVar13[iVar9];
+                                        bVar3 = local_540.mNexusBuffSkillDictionary.ContainsKey(iVar5);
+                                        if (!(bVar3))
+                                        {
+                                            iVar5 = 1;
+                                        } else
+                                        {
+                                            KVar17 = local_90.Current;
+                                            local_a0 = KVar17;
+                                            pLVar13 = local_a0.Value;
+                                            local_540 = pLVar13[iVar9];
+                                            GVar19 = local_540.mNexusBuffSkillDictionary[iVar5];
+                                            iVar5 = GVar19.mLevel;
+                                        }
+                                    }
+                                    pLVar16 = this.FLHEBFNEFHG.mSkillLevelList;
+                                    pLVar16.Add(iVar5);
+                                    iVar7 = (iVar7) + (1);
+                                    iVar8 = Inlined.FUN_01a25ba4(auStack_158, 0);
+                                } while ((iVar7) < (iVar8));
+                            }
+                            uVar12 = local_90.MoveNext();
+                            bVar3 = true;
+                            if (!uVar12)
+                            {
+                                //EditorGameOption.IsBattleToolMode;
+                                this_01 = GameInfo.Instance;
+                                GVar10 = this_01.GetStageType();
+                                if (KJOBEDEELDL == (GameDefine.EPARTY_TYPE.USER) && (GVar10 == ESTAGE_TYPE.GUILD_WAR_BOSS))
+                                {
+                                    pUVar14 = UserInfo.Instance;
+                                    this_02 = pUVar14.mBuffObjs_Totem;
+                                    if ((this_02) != (null))
+                                    {
+                                        iVar5 = this_02.Count;
+                                        if ((0) < (iVar5))
+                                        {
+                                            iVar9 = 0;
+                                            do
+                                            {
+                                                pLVar16 = this.GDIBNNELOEC.mSkillTableIDList;
+                                                GVar15 = this_02[iVar9];
+                                                pLVar16.Add(GVar15.mId);
+                                                pLVar16 = this.GDIBNNELOEC.mSkillLevelList;
+                                                GVar15 = this_02[iVar9];
+                                                pLVar16.Add(GVar15.mLevel);
+                                                iVar9 = (iVar9) + (1);
+                                                iVar5 = this_02.Count;
+                                            } while ((iVar9) < (iVar5));
+                                        }
+                                    }
+                                }
+                                this.CreatePawns(KCBJJNFDEAN, ref this.FLHEBFNEFHG, ref this.GDIBNNELOEC);
+                                return;
+                            }
+                            goto LAB_019fc2b4;
+                        }
+                    }
+                    iVar9 = (iVar9) + (1);
+                } while (true);
+            }
+        }
+        bVar3 = false;
+        bVar4 = EditorGameOption.IsBattleToolMode;
+        if ((KJOBEDEELDL == (GameDefine.EPARTY_TYPE.USER)) && !bVar3 && !bVar4)
+        {
+            pUVar14 = UserInfo.Instance;
+            var auStack_870_nexus = pUVar14.GetNexusObj();
+            pTVar11 = TableManager.Instance;
+            var local_540_chara = pTVar11.GetCharacterTable(auStack_870_nexus.mId);
+            var auStack_210 = local_540_chara;
+            iVar9 = Inlined.FUN_01a25ba4(auStack_210, 0);
+            if ((0) < (iVar9))
+            {
+                iVar9 = 0;
+                do
+                {
+                    iVar5 = Inlined.FUN_01a25c04(auStack_210, iVar9, 0);
+                    pLVar16 = this.FLHEBFNEFHG.mSkillTableIDList;
+                    pLVar16.Add(iVar5);
+                    if (auStack_870_nexus.mBuff_list == null)
+                    {
+                        iVar5 = 1;
+                    }
+                    else
+                    {
+                        bVar3 = auStack_870_nexus.mBuff_list.ContainsKey(iVar5);
+                        if (!(bVar3))
+                        {
+                            iVar5 = 1;
+                        } else
+                        {
+                            GVar19 = auStack_870_nexus.mBuff_list[iVar5];
+                            iVar5 = GVar19.mLevel;
+                        }
+                    }
+                    pLVar16 = this.FLHEBFNEFHG.mSkillLevelList;
+                    pLVar16.Add(iVar5);
+                    iVar9 = (iVar9) + (1);
+                    iVar7 = Inlined.FUN_01a25ba4(auStack_210, 0);
+                } while ((iVar9) < (iVar7));
+            }
+        }
+        this_01 = GameInfo.Instance;
+        GVar10 = this_01.GetStageType();
+        if (KJOBEDEELDL == (GameDefine.EPARTY_TYPE.USER) && (GVar10 == ESTAGE_TYPE.GUILD_WAR_BOSS))
+        {
+            pUVar14 = UserInfo.Instance;
+            this_02 = pUVar14.mBuffObjs_Totem;
+            if ((this_02) != (null))
+            {
+                iVar5 = this_02.Count;
+                if ((0) < (iVar5))
+                {
+                    iVar9 = 0;
+                    do
+                    {
+                        pLVar16 = this.GDIBNNELOEC.mSkillTableIDList;
+                        GVar15 = this_02[iVar9];
+                        pLVar16.Add(GVar15.mId);
+                        pLVar16 = this.GDIBNNELOEC.mSkillLevelList;
+                        GVar15 = this_02[iVar9];
+                        pLVar16.Add(GVar15.mLevel);
+                        iVar9 = (iVar9) + (1);
+                        iVar5 = this_02.Count;
+                    } while ((iVar9) < (iVar5));
+                }
+            }
+        }
+        this.CreatePawns(KCBJJNFDEAN, ref this.FLHEBFNEFHG, ref this.GDIBNNELOEC);
+        return;
+    }
+
+    public void CreatePawns(List<JoinBattleCharacterStr> AMFBKIGILNH, ref ObjectBuffInfoStr EMIPIOCDLDA, ref ObjectBuffInfoStr FDPMMOGAEEH)
+    {
+        ECHARACTER_TYPE uVar1;
+        int iVar2;
+        TableManager this_00;
+        BattlePartyManager this_01;
+        BattlePawn this_02;
+        BattleParty pBVar3;
+        BattleController this_03;
+        int index;
+        JoinBattleCharacterStr GStack_dd8;
+        JoinBattleCharacterStr GStack_aa8;
+        CharacterTableStr GStack_778;
+        JoinBattleCharacterStr local_6c0;
+        JoinBattleCharacterStr GStack_390;
+
+        GStack_390 = new();
+        index = 0;
+        while (true)
+        {
+            iVar2 = AMFBKIGILNH.Count;
+            if ((iVar2) <= (index))
+            {
+                this.LoadPartyResource();
+                pBVar3 = this.GetReference();
+                this_03 = new(pBVar3);
+                this.OLLHKJLKODJ = this_03;
+                return;
+            }
+            this_00 = TableManager.Instance;
+            local_6c0 = AMFBKIGILNH[index];
+            GStack_778 = this_00.GetCharacterTable(local_6c0.mCharacterTableID);
+            uVar1 = GStack_778.mCharacterTypeEnum;
+            if ((AMFBKIGILNH) == (null))
+            {
+                break;
+            }
+            GStack_aa8 = AMFBKIGILNH[index];
+            GStack_390 = GStack_aa8;
+            this_01 = BattlePartyManager.Instance;
+            pBVar3 = this.GetReference();
+            this_02 = this_01.CreatePawn(pBVar3, ref GStack_390, ref this.PFILMOFNBNE, ref EMIPIOCDLDA, ref FDPMMOGAEEH);
+            iVar2 = this_02.GetUID();
+            this.AddMember(iVar2, true);
+            GStack_dd8 = AMFBKIGILNH[index];
+            if ((GStack_dd8.mIsLeader) != (false))
+            {
+                iVar2 = this_02.GetUID();
+                this.NGIGBBMBJFB = iVar2;
+            }
+            if ((uVar1) == ECHARACTER_TYPE.BOSS)
+            {
+                this.DNIKGCOGGJD = true;
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public void AddMember(int LAGADCPBHJG, bool HJADNHHFABG)
+    {
+        bool bVar1;
+        if (HJADNHHFABG)
+        {
+            bVar1 = this.DGMCDKPANPE.Contains(LAGADCPBHJG);
+            if (!(bVar1))
+            {
+                this.DGMCDKPANPE.Add(LAGADCPBHJG);
+            }
+        }
+        bVar1 = this.LGABNHJKCEG.Contains(LAGADCPBHJG);
+        if (bVar1)
+        {
+            return;
+        }
+        this.LGABNHJKCEG.Add(LAGADCPBHJG);
+        return;
+    }
+
+    public void LoadPartyResource()
+    {
+        UPResourceManager pUVar1;
+        TableManager pTVar2;
+        EffectData pEVar3;
+        GameObject pAVar4;
+        Transform pTVar6;
+        string pSVar7;
+        SkinnedMeshRenderer pMVar8;
+        GameObject BGPFPBHEKJL;
+        CommonRscEnumData.Data pCVar10;
+        SkinnedMeshRenderer[] pSVar11;
+        GameObject[] pGVar12;
+        Transform[] pTVar13;
+        ulong uVar14;
+        CommonRscStr GStack_80;
+
+        if ((this.LOHAAKJEKDK) == EPARTY_TYPE.ENEMY)
+        {
+            pUVar1 = UPResourceManager.Instance;
+            pTVar2 = TableManager.Instance;
+            pCVar10 = CommonRscEnumData.mResourceName_TurnSelect_Enemy;
+            GStack_80 = pTVar2.GetCommonRscInfo(pCVar10.mId);
+            pEVar3 = pUVar1.LoadComponent<EffectData>(GStack_80.mRsc1, 1, null);
+            this.OBMIMKKGFKO = pEVar3;
+            if ((this.DNIKGCOGGJD) != (false))
+            {
+                pUVar1 = UPResourceManager.Instance;
+                pTVar2 = TableManager.Instance;
+                pCVar10 = CommonRscEnumData.mResourceName_TurnSelect_Boss;
+                GStack_80 = pTVar2.GetCommonRscInfo(pCVar10.mId);
+                pEVar3 = pUVar1.LoadComponent<EffectData>(GStack_80.mRsc1, 1, null);
+                this.MCNEOIBBMAK = pEVar3;
+            }
+        }
+        else if (this.LOHAAKJEKDK == EPARTY_TYPE.USER)
+        {
+            pUVar1 = UPResourceManager.Instance;
+            pTVar2 = TableManager.Instance;
+            pCVar10 = CommonRscEnumData.mResourceName_TurnSelect_Player;
+            GStack_80 = pTVar2.GetCommonRscInfo(pCVar10.mId);
+            pEVar3 = pUVar1.LoadComponent<EffectData>(GStack_80.mRsc1, 1, null);
+            this.OBMIMKKGFKO = pEVar3;
+        }
+        pUVar1 = UPResourceManager.Instance;
+        pTVar2 = TableManager.Instance;
+        pCVar10 = CommonRscEnumData.mResourceName_DestinationIndicator;
+        GStack_80 = pTVar2.GetCommonRscInfo(pCVar10.mId);
+        pEVar3 = pUVar1.LoadComponent<EffectData>(GStack_80.mRsc1, 1, null);
+        this.NLJIICHJONN = pEVar3;
+        if (this.LOHAAKJEKDK == EPARTY_TYPE.NEUTRAL || LOHAAKJEKDK == EPARTY_TYPE.USER || LOHAAKJEKDK == EPARTY_TYPE.ENEMY)
+        {
+            pTVar2 = TableManager.Instance;
+            pCVar10 = CommonRscEnumData.mStr_CoopGuideMarkBoneName;
+            GStack_80 = pTVar2.GetCommonRscInfo(pCVar10.mId);
+            uVar14 = 0;
+            do
+            {
+                pTVar2 = TableManager.Instance;
+                pCVar10 = CommonRscEnumData.mResourceName_ShareDamageGuide;
+                GStack_80 = pTVar2.GetCommonRscInfo(pCVar10.mId);
+                pSVar7 = GStack_80.mRsc1;
+                pGVar12 = this.mShareDamageObjectArray;
+                pUVar1 = UPResourceManager.Instance;
+                pAVar4 = pUVar1.LoadResourceLimit<GameObject>(pSVar7, null, 5, null);
+                pGVar12[uVar14] = pAVar4;
+                pGVar12 = this.mShareDamageObjectArray;
+                BGPFPBHEKJL = pGVar12[uVar14];
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                pGVar12 = this.mShareDamageObjectArray;
+                pTVar13 = this.mShareDamageLineTransformArray;
+                pTVar6 = pGVar12[uVar14].transform;
+                pSVar7 = UtilityClass.StrFormat("attackGuide_range00/root_bone/{0}", GStack_80.mRscInfoStr);
+                pTVar6 = pTVar6.Find(pSVar7);
+                pTVar13[uVar14] = pTVar6;
+                pGVar12 = this.mShareDamageObjectArray;
+                pMVar8 = pGVar12[uVar14].GetComponentInChildren<SkinnedMeshRenderer>();
+                pSVar11 = this.mShareDamageLineSkinnedMeshRendererArray;
+                pSVar11[uVar14] = pMVar8;
+                pGVar12 = this.mShareDamageObjectArray;
+                UtilityClass.SetActiveSafe(pGVar12[uVar14], false);
+                uVar14 = (uVar14) + (1);
+            } while ((uVar14) != (10));
+        }
+        return;
+    }
+
+    public BattlePawn GetLeader()
+    {
+        BattlePartyManager this_00;
+        BattlePawn pBVar1;
+
+        this_00 = BattlePartyManager.Instance;
+        pBVar1 = this_00.GetPawnByUID(this.NGIGBBMBJFB, false);
+        return pBVar1;
+    }
 }

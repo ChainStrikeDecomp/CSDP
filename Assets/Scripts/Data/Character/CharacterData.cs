@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using static GameDefine;
+using static UPSceneManager;
 
 public class CharacterData : MonoBehaviour
 {
@@ -316,6 +317,31 @@ public class CharacterData : MonoBehaviour
         return;
     }
 
+    public Vector3 GetAttackGuideOffset()
+    {
+        return this.AttackGuideOffset;
+    }
+
+    public float GetEffectScale()
+    {
+        return this.EffectScale;
+    }
+
+    public bool GetIsTransparentForOverlap()
+    {
+        return this.IsTransparentForOverlap;
+    }
+
+    public float GetRunSpeed()
+    {
+        return this.RunSpeed;
+    }
+
+    public Vector3 GetScale_Big()
+    {
+        return this.mScale_Big;
+    }
+
     public CharacterData()
     {
         List<Transform> this_00;
@@ -397,4 +423,137 @@ public class CharacterData : MonoBehaviour
     {
         return this.mBossTargetMarkUIOffset;
     }
+
+    public void InitAnimationEffectData(bool PLFFFFOBLHL)
+    {
+        SceneType UVar1;
+        int iVar2;
+        Dictionary<EANIMATION_TYPE_EFFECT, PawnAnimationEffectDataInfo> pDVar3;
+        UPSceneManager pUVar4;
+        ScriptableObject pSVar5;
+        int index;
+        PawnAnimationEffectDataInfo GVar6;
+        PawnAnimationEffectDataInfo value;
+
+        if ((this.HMMHMBLIGOF) != (null))
+        {
+            this.HMMHMBLIGOF.Clear();
+        }
+        if ((this.AnimationEffectData) != (null))
+        {
+            pDVar3 = new();
+            this.HMMHMBLIGOF = pDVar3;
+            index = 0;
+            while (true)
+            {
+                iVar2 = this.AnimationEffectData.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                pUVar4 = UPSceneManager.Instance;
+                UVar1 = pUVar4.CurrentSceneType;
+                if ((UVar1) == (UPSceneManager.SceneType.Battle))
+                {
+                    GVar6 = this.AnimationEffectData[index];
+                    pSVar5 = GVar6.Object;
+                    if (GVar6.type != EANIMATION_TYPE_EFFECT.IDLE_LOBBY)
+                    {
+                        if (PLFFFFOBLHL)
+                        {
+                            goto LAB_0174d99c;
+                        }
+                        GVar6 = this.AnimationEffectData[index];
+                        if (GVar6.type != EANIMATION_TYPE_EFFECT.WAITSTART)
+                        {
+                            GVar6 = this.AnimationEffectData[index];
+                            if (GVar6.type != EANIMATION_TYPE_EFFECT.WAITLOOP)
+                            {
+                                GVar6 = this.AnimationEffectData[index];
+                                if (GVar6.type != EANIMATION_TYPE_EFFECT.PATTERNSTART)
+                                {
+                                    GVar6 = this.AnimationEffectData[index];
+                                    if (GVar6.type != EANIMATION_TYPE_EFFECT.PATTERNLOOP)
+                                    {
+                                        GVar6 = this.AnimationEffectData[index];
+                                        pSVar5 = GVar6.Object;
+                                        if (GVar6.type != EANIMATION_TYPE_EFFECT.PATTERNEND)
+                                        {
+                                            pDVar3 = this.HMMHMBLIGOF;
+                                            GVar6 = this.AnimationEffectData[index];
+                                            value = this.AnimationEffectData[index];
+                                            pDVar3.Add(GVar6.type, value);
+                                            index = index + 1;
+                                            continue;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    pUVar4 = UPSceneManager.Instance;
+                    UVar1 = pUVar4.CurrentSceneType;
+                    if ((UVar1) == (UPSceneManager.SceneType.BattleLoading))
+                    {
+                        GVar6 = this.AnimationEffectData[index];
+                        pSVar5 = GVar6.Object;
+                        if (GVar6.type != EANIMATION_TYPE_EFFECT.IDLE_LOBBY)
+                        {
+                            if (PLFFFFOBLHL)
+                            {
+                                pDVar3 = this.HMMHMBLIGOF;
+                                GVar6 = this.AnimationEffectData[index];
+                                value = this.AnimationEffectData[index];
+                                pDVar3.Add(GVar6.type, value);
+                                index = index + 1;
+                                continue;
+                            }
+                            GVar6 = this.AnimationEffectData[index];
+                            if (GVar6.type != EANIMATION_TYPE_EFFECT.WAITSTART)
+                            {
+                                GVar6 = this.AnimationEffectData[index];
+                                if (GVar6.type != EANIMATION_TYPE_EFFECT.WAITLOOP)
+                                {
+                                    GVar6 = this.AnimationEffectData[index];
+                                    if (GVar6.type != EANIMATION_TYPE_EFFECT.PATTERNSTART)
+                                    {
+                                        GVar6 = this.AnimationEffectData[index];
+                                        if (GVar6.type != EANIMATION_TYPE_EFFECT.PATTERNLOOP)
+                                        {
+                                            GVar6 = this.AnimationEffectData[index];
+                                            pSVar5 = GVar6.Object;
+                                            if (GVar6.type != EANIMATION_TYPE_EFFECT.PATTERNEND)
+                                            {
+                                                pDVar3 = this.HMMHMBLIGOF;
+                                                GVar6 = this.AnimationEffectData[index];
+                                                value = this.AnimationEffectData[index];
+                                                pDVar3.Add(GVar6.type, value);
+                                                index = index + 1;
+                                                continue;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    GVar6 = this.AnimationEffectData[index];
+                    pSVar5 = GVar6.Object;
+                    if (GVar6.type == EANIMATION_TYPE_EFFECT.IDLE_LOBBY)
+                    {
+                        pDVar3 = this.HMMHMBLIGOF;
+                        GVar6 = this.AnimationEffectData[index];
+                        value = this.AnimationEffectData[index];
+                        pDVar3.Add(GVar6.type, value);
+                    }
+                }
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
 }

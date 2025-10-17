@@ -1015,4 +1015,12 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         bVar2 = x != null;
         return bVar2;
     }
+
+    public void RequestManaged(Transform LFHPDGDKLJK)
+    {
+        Transform value;
+        value = this.transform;
+        LFHPDGDKLJK.parent = value;
+        return;
+    }
 }

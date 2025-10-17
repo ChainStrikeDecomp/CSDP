@@ -2,9 +2,9 @@ using System;
 
 public class RandomClass : SingletonT<RandomClass>
 {
-    private Random EKPHGOBFGHH;
-    private Random EKMBJMEIONP;
-    private int INJKMNLFELG;
+    public Random EKPHGOBFGHH;
+    public Random EKMBJMEIONP;
+    public int INJKMNLFELG;
 
     public int GetRandomSeed_Battle()
     {

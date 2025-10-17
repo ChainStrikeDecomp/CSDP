@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using static GameDefine;
@@ -329,5 +330,91 @@ public class Pawn : MonoBehaviour
     internal int GetSkillIndex(BattlePawn aJJEPFPPHON)
     {
         throw new NotImplementedException();
+    }
+
+    public void SetActive(bool POCNBNHDDBG)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+        this.SetVisible(POCNBNHDDBG);
+        return;
+    }
+
+    public void SetCharacterTable(int BPFMJAGIOGM, bool GFAKFHCILAJ)
+    {
+        EquipmentCostumeStr pGVar1;
+        bool bVar2;
+        int iVar3;
+        TableManager pTVar4;
+        UPResourceManager this_00;
+        GameObject this_01;
+        bool uVar5;
+        EffectData pEVar7;
+        CharacterTableStr GStack_108;
+
+        this.PPBLMDNHDHG = BPFMJAGIOGM;
+        pTVar4 = TableManager.Instance;
+        GStack_108 = pTVar4.GetCharacterTable(this.PPBLMDNHDHG);
+        this.DINHEABPNFO = GStack_108.mCharacterGroupUID;
+        this.GPCFMINAABB = GStack_108.mLegendType;
+        if ((GStack_108.mLegendType) == ELEGEND_CHAR_TYPE.NONE)
+        {
+            bVar2 = false;
+        }
+        else
+        {
+            pTVar4 = TableManager.Instance;
+            var GStack_108_rsc = pTVar4.GetCharRscTable(BPFMJAGIOGM);
+            bVar2 = string.IsNullOrEmpty(GStack_108_rsc.mLegendLoopEffectStr);
+            if (!(bVar2))
+            {
+                iVar3 = GStack_108_rsc.mLegendLoopEffectStr.Length;
+                if ((1) < (iVar3))
+                {
+                    pEVar7 = this.BLEGCNLMCKN;
+                    bVar2 = pEVar7 == null;
+                    if (bVar2)
+                    {
+                        this_00 = UPResourceManager.Instance;
+                        this_01 = this_00.LoadResource<GameObject>(GStack_108_rsc.mLegendLoopEffectStr, null, -(1), null, UPSoundManager.Type.None);
+                        pEVar7 = this_01.GetComponent<EffectData>();
+                        this.BLEGCNLMCKN = pEVar7;
+                        this.AddPlayEffectDataToList(pEVar7);
+                        this.StartLegendLoopEffect();
+                    }
+                }
+            }
+            pTVar4 = TableManager.Instance;
+            bVar2 = pTVar4.IsBlockedFunctionControl("133_8_1");
+            pGVar1 = this.NFKJJIJFEDH;
+            uVar5 = Inlined.FUN_01a26c44(pGVar1);
+            if (bVar2)
+            {
+                if (uVar5 && !Inlined.FUN_01a26c1c(pGVar1))
+                {
+                    bVar2 = false;
+                } else
+                {
+                    bVar2 = true;
+                }
+            }
+            else if (uVar5 && Inlined.FUN_01a25c7c(pGVar1))
+            {
+                bVar2 = false;
+            }
+            else
+            {
+                bVar2 = true;
+            }
+        }
+        this.SetActiveLegendEffect(bVar2);
+        return;
+    }
+
+    public void SetCostume(EquipmentCostumeStr CDFDNGMFLDD)
+    {
+        this.NFKJJIJFEDH = CDFDNGMFLDD;
+        return;
     }
 }

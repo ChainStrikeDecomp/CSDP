@@ -35,4 +35,122 @@ public class ReplayManager : SingletonT<ReplayManager>
         Buffer.BlockCopy(NPCKOKDABMB, 0, dst, 0, dst.Length);
         return dst;
     }
+
+    public void InitReplay()
+    {
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        int iVar3;
+        TCPRealTimePVPData this_00;
+        GameInfo this_01;
+        ReplayManager pRVar4;
+        RandomClass pPVar5;
+        TCPRealTimePVPData pTVar6;
+        RealTimePvPManager pAVar7;
+        Random plVar8;
+        RandomClass this_02;
+        bool uVar9;
+        Dictionary<int, List<JoinBattleCharacterStr>> pDVar11;
+        List<JoinBattleCharacterStr> pLVar12;
+
+        bVar1 = EditorGameOption.IsReplayMode;
+        if (bVar1)
+        {
+            return;
+        }
+        this.FBOLKABCJGF = 0;
+        this_00 = new TCPRealTimePVPData_Stage();
+        this.AddReplayBuffer(this_00);
+        this_01 = GameInfo.Instance;
+        GVar2 = this_01.GetStageType();
+        if (GVar2 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            pRVar4 = ReplayManager.Instance;
+            pPVar5 = RandomClass.Instance;
+            iVar3 = pPVar5.INJKMNLFELG;
+            pTVar6 = new TCPRealTimePVPData_RandomSeed(iVar3);
+            pRVar4.AddReplayBuffer(pTVar6);
+            pAVar7 = RealTimePvPManager.Instance;
+            if ((pAVar7.POLIMJIFNIF) != RealTimePvPManager.ETURN_ORDER.FIRST)
+            {
+                goto LAB_017f2598;
+            }
+            pRVar4 = ReplayManager.Instance;
+            pTVar6 = new TCPRealTimePVPData_SetFirstTurn();
+        }
+        else
+        {
+            pPVar5 = RandomClass.Instance;
+            plVar8 = pPVar5.EKPHGOBFGHH;
+            iVar3 = plVar8.Next(0, 0x7fffffff);
+            this_02 = RandomClass.Instance;
+            this_02.SetRandomSeed_Battle(iVar3);
+            pRVar4 = ReplayManager.Instance;
+            pTVar6 = new TCPRealTimePVPData_RandomSeed(iVar3);
+        }
+        pRVar4.AddReplayBuffer(pTVar6);
+    LAB_017f2598:
+        var auStack_138 = this.FIAHDCHDHKO.GetEnumerator();
+        var pDStack_90 = auStack_138;
+        uVar9 = pDStack_90.MoveNext();
+        while (uVar9)
+        {
+            var auVar14 = pDStack_90.Current;
+            var auStack_d0 = auVar14;
+            var pDVar10 = auStack_d0.Value;
+            var auStack_138_1 = pDVar10.GetEnumerator();
+            var pDStack_c0 = auStack_138_1;
+            while (true)
+            {
+                uVar9 = pDStack_c0.MoveNext();
+                if (!uVar9)
+                {
+                    break;
+                }
+                var auVar14_1 = pDStack_c0.Current;
+                var auStack_e0 = auVar14_1;
+                pLVar12 = auStack_e0.Value;
+                pLVar12.Clear();
+            }
+            auVar14 = pDStack_90.Current;
+            auStack_d0 = auVar14;
+            pDVar11 = auStack_d0.Value;
+            pDVar11.Clear();
+            uVar9 = pDStack_90.MoveNext();
+        }
+        this.FIAHDCHDHKO.Clear();
+        auStack_138 = this.BJNEEKCNFGB.GetEnumerator();
+        pDStack_90 = auStack_138;
+        uVar9 = pDStack_90.MoveNext();
+        while (uVar9)
+        {
+            var auVar14 = pDStack_90.Current;
+            var auStack_d0 = auVar14;
+            var pDVar10 = auStack_d0.Value;
+            var auStack_138_1 = pDVar10.GetEnumerator();
+            var pDStack_110 = auStack_138_1;
+            while (true)
+            {
+                uVar9 = pDStack_110.MoveNext();
+                if (!uVar9)
+                {
+                    break;
+                }
+                var auVar14_1 = pDStack_110.Current;
+                var auStack_e0 = auVar14_1;
+                pLVar12 = auStack_e0.Value;
+                pLVar12.Clear();
+            }
+            auVar14 = pDStack_90.Current;
+            auStack_d0 = auVar14;
+            pDVar11 = auStack_d0.Value;
+            pDVar11.Clear();
+            uVar9 = pDStack_90.MoveNext();
+        }
+        if ((this.BJNEEKCNFGB) != (null))
+        {
+            this.BJNEEKCNFGB.Clear();
+            return;
+        }
+    }
 }

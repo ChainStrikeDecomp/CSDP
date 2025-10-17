@@ -19,7 +19,7 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     private List<GameDefine.PvPBattleCharacterInfoStr> HMODHCFHBMO;
     private int BIFEPFPMFGE;
     private int PFKGJBLKNCN;
-    private ETURN_ORDER POLIMJIFNIF;
+    public ETURN_ORDER POLIMJIFNIF;
     private bool NAKADMPHACE;
     private float IEAKAELCGJO;
     private int OOOBOLJFIBM;
@@ -425,4 +425,60 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         return;
         */
     }
+
+    public List<ArrangedChar> GetUserArrangedCharList()
+    {
+        float fVar1;
+        bool bVar16;
+        int iVar17;
+        List<ArrangedChar> this_00;
+        int index;
+        float iVar18;
+        PvPBattleCharacterInfoStr GStack_7c8;
+        PvPBattleCharacterInfoStr GStack_6b8;
+        PvPBattleCharacterInfoStr GStack_5a8;
+        PvPBattleCharacterInfoStr GStack_498;
+        PvPBattleCharacterInfoStr local_388;
+        NexusObj local_270;
+        ArrangedChar local_178;
+
+        this_00 = new();
+        index = 0;
+        while (true)
+        {
+            iVar17 = this.PKJEBJLGLLB.Count;
+            if ((iVar17) <= (index))
+            {
+                return this_00;
+            }
+            local_388 = this.PKJEBJLGLLB[index];
+            iVar17 = local_388.mCharObj.mUID;
+            GStack_498 = this.PKJEBJLGLLB[index];
+            local_270 = GStack_498.mNexusObj;
+            GStack_5a8 = this.PKJEBJLGLLB[index];
+            fVar1 = GStack_5a8.mDeckLocation.mLocation.x;
+            GStack_6b8 = this.PKJEBJLGLLB[index];
+            iVar18 = GStack_6b8.mDeckLocation.mLocation.y;
+            GStack_7c8 = this.PKJEBJLGLLB[index];
+            bVar16 = (GStack_7c8.mDeckLocation.mIsLeader) != (false);
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            local_178 = new();
+            local_178.mCharUid = iVar17;
+            local_178.mCharObj = local_388.mCharObj;
+            local_178.mX = (int)fVar1;
+            local_178.mY = (int)iVar18;
+            local_178.mIsNexus = false;
+            local_178.mNexusObj = local_270;
+            local_178.mIsFriend = false;
+            local_178.mPartyTypeForBattleTool = EPARTY_TYPE.NEUTRAL;
+            local_178.mIsLeader = bVar16;
+            this_00.Add(local_178);
+            index = (index) + (1);
+        }
+        return this_00;
+    }
+
 }

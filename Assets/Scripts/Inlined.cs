@@ -2,11 +2,14 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+using UnityEngine;
 using UnityEngine.Events;
 using static GameDefine;
 using static UPResourceManager;
 
-/** Use this for anything which was fully inlined (i.e. converted to a FUN_ call) */
+/** This class is a misnomer. It's used for anything which is exported out of a source function into an anonymous (FUN_) call.
+ *  (By the time I realized the name was a mistake, it was too much effort to fix. Fix once decomp is done). */
 public static class Inlined
 {
     public static int UserInfoObj_GetLanguageCode(UserInfoObj param_1)
@@ -387,4 +390,526 @@ public static class Inlined
         return !uVar1;
     }
 
+    internal static JoinBattleCharacterStr FUN_01b270e0(JoinBattleCharacterStr param_1)
+    {
+        param_1.mNormalSkillLevelList = new();
+        param_1.mChainSkillLevelList = new();
+        param_1.mNexusBuffSkillDictionary = new();
+        param_1.mEquipmentTableIDList = new();
+        param_1.mEquipmentList = new();
+        param_1.mAddSkillTableIDList = new();
+        param_1.mCostumeInfo = Inlined.FUN_01a2538c(param_1.mCostumeInfo);
+        return param_1;
+    }
+
+    private static EquipmentCostumeStr FUN_01a2538c(EquipmentCostumeStr mCostumeInfo)
+    {
+        mCostumeInfo.mUID = 0;
+        mCostumeInfo.mTableID = 0;
+        mCostumeInfo.mOwnerCharUID = 0;
+        mCostumeInfo.mVisibleType = ECOSTUME_VISIBLE_TYPE.MESH_AND_SHADER;
+        return mCostumeInfo;
+    }
+
+    internal static int FUN_0160dca8(AnimatorStateInfo uStack_80)
+    {
+        return uStack_80.fullPathHash;
+    }
+
+    internal static void FUN_0161fc44(ParticleSystem.EmissionModule pStack_58, bool v)
+    {
+        pStack_58.enabled = v;
+    }
+
+    internal static BattlePawnSkillStr FUN_01a241ac(int param_2, int param_3, ESKILL_NATURAL_TYPE param_4, int param_5, int param_6, EquipmentCostumeStr param_7)
+    {
+        BattlePawnSkillStr param_1;
+
+        int iVar2;
+        TableManager pTVar3;
+        string pSVar4;
+        List<List<BattlePawnSpellStr>> pLVar5;
+        List<SkillHitInfoStr> this_00;
+        List<BattlePawnSpellStr> pLVar6;
+        SkillHitInfoStr GVar7;
+        int iVar8;
+        int iVar9;
+        SkillResourceTableStr GStack_358;
+        EquipmentCostumeStr local_310;
+        SkillTableLevelDataStr GStack_2e0;
+        SkillTableStr GStack_258;
+        BattlePawnSpellStr GStack_1f0;
+        BattlePawnSpellStr GStack_1a0;
+        SkillTableLevelDataStr auStack_150;
+        SkillTableStr local_c8;
+
+        local_c8 = new();
+        auStack_150 = new();
+        GStack_1a0 = new();
+        GStack_1f0 = new();
+        param_1 = new();
+        pTVar3 = TableManager.Instance;
+        GStack_258 = pTVar3.GetSkillTable(param_2);
+        local_c8 = GStack_258;
+        param_1.mTableID = param_2;
+        param_1.mLevel = param_3;
+        pTVar3 = TableManager.Instance;
+        GStack_2e0 = pTVar3.GetSkillTableLevelData(param_2, param_3);
+        auStack_150 = GStack_2e0;
+        pTVar3 = TableManager.Instance;
+        local_310 = param_7;
+        iVar2 = Inlined.FUN_01b2897c(local_c8, local_310);
+        if ((pTVar3) != (null))
+        {
+            GStack_358 = pTVar3.GetSkillResourceTable(iVar2);
+            param_1.mIsPassive = (local_c8.mIsPassive) != (false);
+            param_1.mTotalHitValue = local_c8.mTotalHitValue;
+            param_1.mTermsEnum = local_c8.mTermsTypeEnum;
+            param_1.mPowerHitRate = auStack_150.mPowerHitRate;
+            param_1.mCoolTime_Origin = auStack_150.mCoolTime;
+            iVar2 = 0;
+            if ((local_c8.mIsFullCoolTime) != (false))
+            {
+                iVar2 = auStack_150.mCoolTime;
+            }
+            param_1.mCoolTime_Current = iVar2;
+            param_1.mObjectBuffType = local_c8.mObjectBuffType;
+            param_1.mIsFixedCoolTime = (local_c8.mIsFixedCoolTime) != (false);
+            param_1.mWaitingCoolTime_Origin = auStack_150.mAdditionalCoolTime;
+            param_1.mWaitingCoolTime_Current = auStack_150.mAdditionalCoolTime;
+            param_1.mRangeTypeEnum = auStack_150.mRangeTypeEnum;
+            param_1.mTargetTypeEnum = auStack_150.mTargetTypeEnum;
+            param_1.mTargetCount = auStack_150.mTargetCount;
+            param_1.mReachTypeEnum = GStack_358.mSkillReachTypeEnum;
+            param_1.mTypeEnum = auStack_150.mSkillTypeEnum;
+            param_1.mEquipmentTypeEnum = local_c8.mEquimentSkillType;
+            param_1.mActiveRate_Origin = auStack_150.mActiveRate;
+            param_1.mActiveRate_Current = auStack_150.mActiveRate;
+            param_1.mAnimationTypeEnum = local_c8.mActiveSkillAnimStateTypeEnum;
+            param_1.mNaturalTypeEnum = param_4;
+            param_1.mPowerHitSkillReadyAnimStateTypeEnum = local_c8.mPowerHitSkillReadyAnimStateTypeEnum;
+            param_1.mUseLimitCount = auStack_150.mUseLimitCount;
+            param_1.mTimingTypeEnum = local_c8.mTimingTypeEnum;
+            param_1.mUseAP = local_c8.mUseAP;
+            param_1.mIsCharacterUseAgain = (local_c8.mIsCharacterUseAgain) != (false);
+            param_1.mReActTermsTypeEnum = local_c8.mReActTermsTypeEnum;
+            param_1.mReActRate = auStack_150.mReActRate;
+            var local_380 = param_7;
+            pSVar4 = Inlined.FUN_01b28a60(local_c8, local_380);
+            param_1.mDamageApplyTypeEnum = GStack_358.mDamageApplyTypeEnum;
+            param_1.mDamageApplyDelay = GStack_358.mDamageDelay;
+            param_1.mFixDirectionTypeEnum = GStack_358.mFixDirectionTypeEnum;
+            param_1.mIconNameStr = pSVar4;
+            param_1.mNameStr = local_c8.mNameStr;
+            param_1.mDescriptionStr = auStack_150.mDescriptionStr;
+            param_1.mIsHideSkill = (local_c8.mIsHideSkill) != (false);
+            param_1.mIsContinuePrepareWaitingCoolSkill = (local_c8.mIsContinuePrepareWaitingCoolSkill) != (false);
+            param_1.mChainSkillType = local_c8.mChainSkillType;
+            param_1.mAppliedCount = 0;
+            param_1.mCoolTimeDownByReset = 0;
+            param_1.mChainSkillActiveChapterTypeEnum = local_c8.mChainSkillActiveChapterTypeEnum;
+            if ((((param_3) < (1)) || ((param_6) < (local_c8.mCharNeedGrade))) || ((local_c8.mCharNeedGrade) == (1)))
+            {
+                pLVar5 = new();
+                param_1.mSpellList = pLVar5;
+                iVar8 = 0;
+                while (true)
+                {
+                    iVar2 = auStack_150.mHitInfoList.Count;
+                    if ((iVar2) <= (iVar8))
+                    {
+                        break;
+                    }
+                    pLVar6 = new();
+                    iVar9 = 0;
+                    while (true)
+                    {
+                        GVar7 = auStack_150.mHitInfoList[iVar8];
+                        iVar2 = GVar7.mSpellTableIDList.Count;
+                        if ((iVar2) <= (iVar9))
+                        {
+                            break;
+                        }
+                        GVar7 = auStack_150.mHitInfoList[iVar8];
+                        iVar2 = GVar7.mSpellTableIDList[iVar9];
+                        GStack_1a0 = Inlined.FUN_01a24854(iVar2, param_5);
+                        GStack_1a0.mIsPassiveSkill = param_1.mIsPassive;
+                        var GStack_258_bpsp = GStack_1a0;
+                        var GStack_2e0_bpsp = GStack_258_bpsp;
+                        pLVar6.Add(GStack_2e0_bpsp);
+                        iVar9 = (iVar9) + (1);
+                    }
+                    param_1.mSpellList.Add(pLVar6);
+                    iVar8 = (iVar8) + (1);
+                }
+            }
+            else
+            {
+                pLVar5 = new();
+                param_1.mSpellList = pLVar5;
+                this_00 = Inlined.FUN_01b285f8(auStack_150);
+                iVar8 = 0;
+                while (true)
+                {
+                    iVar2 = this_00.Count;
+                    if ((iVar2) <= (iVar8))
+                    {
+                        break;
+                    }
+                    pLVar6 = new();
+                    iVar9 = 0;
+                    while (true)
+                    {
+                        GVar7 = this_00[iVar8];
+                        iVar2 = GVar7.mSpellTableIDList.Count;
+                        if ((iVar2) <= (iVar9))
+                        {
+                            break;
+                        }
+                        GVar7 = this_00[iVar8];
+                        iVar2 = GVar7.mSpellTableIDList[iVar9];
+                        GStack_1f0 = Inlined.FUN_01a24854(iVar2, param_5);
+                        GStack_1f0.mIsPassiveSkill = param_1.mIsPassive;
+                        var GStack_258_bpsp = GStack_1f0;
+                        var GStack_2e0_bpsp = GStack_258_bpsp;
+                        pLVar6.Add(GStack_2e0_bpsp);
+                        iVar9 = (iVar9) + (1);
+                    }
+                    param_1.mSpellList.Add(pLVar6);
+                    iVar8 = (iVar8) + (1);
+                }
+            }
+        }
+        return param_1;
+    }
+
+    public static BattlePawnSpellStr FUN_01a24854(int param_2, int param_3)
+    {
+        BattlePawnSpellStr param_1;
+        TableManager this_00;
+        SpellTableStr local_78;
+
+        param_1 = new();
+        param_1.mActiveRate = new();
+        param_1.mTableID = param_2;
+        this_00 = TableManager.Instance;
+        local_78 = this_00.GetSpellTable(param_2);
+        param_1.mTermsValue = local_78.mTermsTypeValue;
+        param_1.mIsCanResistanceBoss = local_78.mIsCanResistanceBoss;
+        param_1.mIsCanResistanceGimmick = local_78.mIsCanResistanceGimmick;
+        param_1.mIsPassiveSkill = false;
+        param_1.mActiveRate = local_78.mActiveRate;
+        param_1.mTypeEnum = local_78.mTypeEnum;
+        param_1.mTargetGroupEnum = local_78.mTargetGroupEnum;
+        param_1.mTargetEnum = local_78.mTargetTypeEnum;
+        param_1.mTargetCount = local_78.mTargetCount;
+        param_1.mCategory01Enum = local_78.mCategoryTypeEnum01;
+        param_1.mCategory02Enum = local_78.mCategoryTypeEnum02;
+        param_1.mFunctionEnum = local_78.mFunctionTypeEnum;
+        param_1.mResistancePriority = local_78.mResistancePriority;
+        param_1.mKeepTurn = local_78.mKeepTurn;
+        param_1.mMaxOverlayCount = local_78.mMaxOverlayCount;
+        param_1.mApplyLimitGroup = local_78.mApplyLimitGroup;
+        param_1.mSourcePawnUID = param_3;
+        param_1.mEquipmentSkillTypeEnum = local_78.mEquipmentSkillTypeEnum;
+        param_1.mChangeValue01 = local_78.mChangeValue01;
+        param_1.mChangeValue02 = local_78.mChangeValue02;
+        param_1.mCheckSpellValue = local_78.mCheckSpellValue;
+        param_1.mTextShowTypeEnum_WhenApplySpell = local_78.mTextShowTypeEnum_WhenApplySpell;
+        param_1.mTextShowTypeEnum_WhenDamageState = local_78.mTextShowTypeEnum_WhenDamageState;
+        param_1.mTermsEnum = local_78.mTermsTypeEnum;
+        param_1.mIsCanResistance = local_78.mIsCanResistance;
+        param_1.mIsOverlapApply = local_78.mIsOverlapApply;
+        return param_1;
+    }
+
+    public static int FUN_01a25488(CharacterTableStr param_1, EquipmentCostumeStr param_2)
+    {
+        TableManager this_00;
+        EquipmentCostumeTableStr GStack_80;
+
+        if (((param_2.mTableID) < (1)) || ((param_2.mVisibleType) == (0)))
+        {
+            GStack_80.mCharRsc = param_1._mResourceTableID_k__BackingField;
+        }
+        else
+        {
+            this_00 = TableManager.Instance;
+            GStack_80 = this_00.GetEquipmentCostumeTable(param_2.mTableID);
+        }
+        return GStack_80.mCharRsc;
+    }
+
+    public static int FUN_01a258dc(CharacterTableStr param_1)
+    {
+        int iVar1;
+        int iVar2;
+        int index;
+        SkillInfoInCharacterTableStr GVar3;
+
+        index = 0;
+        iVar2 = 0;
+        while (true)
+        {
+            iVar1 = param_1.mSkillInfoList.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            GVar3 = param_1.mSkillInfoList[index];
+            if (GVar3.mNaturalTypeEnum == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
+            {
+                iVar2 = (iVar2) + (1);
+            }
+            index = (index) + (1);
+        }
+        return iVar2;
+    }
+
+    public static int FUN_01a25aac(CharacterTableStr param_1)
+    {
+        int iVar1;
+        iVar1 = param_1.mSkillInfoList.Count;
+        return iVar1;
+    }
+
+    public static SkillInfoInCharacterTableStr FUN_01a25b0c(CharacterTableStr param_1, int param_2)
+    {
+        SkillInfoInCharacterTableStr GVar1;
+
+        GVar1 = param_1.mSkillInfoList[param_2];
+        return GVar1;
+    }
+
+    public static int FUN_01a25ba4(CharacterTableStr param_1)
+    {
+        int iVar1;
+        iVar1 = param_1.mNexusSkillInfoList.Count;
+        return iVar1;
+    }
+
+    public static SkillInfoInCharacterTableStr FUN_01a25c04(CharacterTableStr param_1, int param_2)
+    {
+        SkillInfoInCharacterTableStr GVar1;
+        GVar1 = param_1.mNexusSkillInfoList[param_2];
+        return GVar1;
+    }
+
+    public static bool FUN_01a25c7c(EquipmentCostumeStr param_1)
+    {
+        if (((0) < (param_1.mTableID)) && ((param_1.mVisibleType) != ECOSTUME_VISIBLE_TYPE.NONE))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public static bool FUN_01a26c1c(EquipmentCostumeStr param_1)
+    {
+        if (((0) < (param_1.mTableID)) && ((param_1.mVisibleType) == ECOSTUME_VISIBLE_TYPE.MESH_AND_SHADER))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public static bool FUN_01a26c44(EquipmentCostumeStr param_1)
+    {
+        return (0) < (param_1.mTableID);
+    }
+
+    public static CharRscTableStr FUN_01b271f0(JoinBattleCharacterStr param_2)
+    {
+        TableManager this_00;
+        EquipmentCostumeStr local_1e0;
+        CharacterTableStr GStack_1b0;
+        CharacterTableStr GStack_f8;
+
+        GStack_f8 = new();
+        this_00 = TableManager.Instance;
+        GStack_1b0 = this_00.GetCharacterTable(param_2.mCharacterTableID);
+        GStack_f8 = GStack_1b0;
+        local_1e0 = param_2.mCostumeInfo;
+        return FUN_01a25648(GStack_f8, local_1e0);
+    }
+
+    public static CharRscTableStr FUN_01a25648(CharacterTableStr param_2, EquipmentCostumeStr param_3)
+    {
+        int BNIBFABJFMI;
+        TableManager this_00;
+        EquipmentCostumeStr local_60;
+        CharRscTableStr param_1;
+
+        local_60 = param_3;
+        BNIBFABJFMI = FUN_01a25488(param_2, local_60);
+        this_00 = TableManager.Instance;
+        param_1 = this_00.GetCharResourceTable(BNIBFABJFMI);
+        return param_1;
+    }
+
+    public static int FUN_01b27328(NexusObj param_1)
+    {
+        return (param_1.mAttack_level) + (param_1.mCritical_damage_rate_level) + (param_1.mCritical_rate_level) + (param_1.mDefense_level) + (param_1.mHp_level) + (param_1.mSpell_resistance_rate_level) + -6;
+    }
+
+    public static bool FUN_01b27a88(PlacementTableStr param_1)
+    {
+        return (param_1.mTableID) != (0);
+    }
+
+    public static List<SkillHitInfoStr> FUN_01b285f8(SkillTableLevelDataStr param_1)
+    {
+        int iVar1;
+        List<SkillHitInfoStr> this_01;
+        SkillHitInfoStr item;
+        SkillHitInfoStr GVar2;
+        List<int> pLVar3;
+        int index;
+        int iVar4;
+        List<SkillHitInfoStr> this_00;
+
+        this_01 = new();
+        item = new();
+        index = 0;
+        do
+        {
+            iVar1 = param_1.mHitInfoList.Count;
+            if ((iVar1) <= (index))
+            {
+                return this_01;
+            }
+            item.mSpellTableIDList = new();
+            iVar4 = 0;
+            while (true)
+            {
+                GVar2 = param_1.mHitInfoList[index];
+                iVar1 = GVar2.mSpellTableIDList.Count;
+                this_00 = param_1.mHitInfoList;
+                if ((iVar1) <= (iVar4))
+                {
+                    break;
+                }
+                GVar2 = this_00[index];
+                iVar1 = GVar2.mSpellTableIDList[iVar4];
+                item.mSpellTableIDList.Add((iVar1) + (1000));
+                iVar4 = (iVar4) + (1);
+            }
+            iVar1 = this_00.Count;
+            if ((index) == (iVar1 - 1))
+            {
+                pLVar3 = param_1.mHitInfo_EvoAddSpell.mSpellTableIDList;
+                if (pLVar3 != null)
+                {
+                    iVar1 = pLVar3.Count;
+                    if (0 < iVar1)
+                    {
+                        iVar4 = 0;
+                        while (true)
+                        {
+                            pLVar3 = param_1.mHitInfo_EvoAddSpell.mSpellTableIDList;
+                            iVar1 = pLVar3.Count;
+                            if ((iVar1) <= (iVar4))
+                            {
+                                break;
+                            }
+                            pLVar3 = param_1.mHitInfo_EvoAddSpell.mSpellTableIDList;
+                            iVar1 = pLVar3[iVar4];
+                            item.mSpellTableIDList.Add(iVar1);
+                            iVar4 = (iVar4) + (1);
+                        }
+                    }
+                }
+            }
+            this_01.Add(item);
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public static int FUN_01b2897c(SkillTableStr param_1, EquipmentCostumeStr param_2)
+    {
+        int iVar1;
+        bool uVar2;
+        TableManager this_00;
+        EquipmentCostumeSkillRscTableStr.RscData lVar3;
+        int piVar4;
+        EquipmentCostumeSkillRscTableStr local_40;
+
+        uVar2 = FUN_01a25c7c(param_2);
+        if (uVar2)
+        {
+            iVar1 = param_1.mTableID;
+            this_00 = TableManager.Instance;
+            local_40 = this_00.GetEquipmentCostumeSkillRsc(param_2.mTableID);
+            lVar3 = FUN_01a26b18(local_40, iVar1);
+            if ((lVar3) != null)
+            {
+                piVar4 = lVar3.mSkillRscID;
+                return piVar4;
+            }
+        }
+        piVar4 = param_1._mResourceTableID_k__BackingField;
+        return piVar4;
+    }
+
+    public static EquipmentCostumeSkillRscTableStr.RscData FUN_01a26b18(EquipmentCostumeSkillRscTableStr param_1, int param_2)
+    {
+        int iVar1;
+        EquipmentCostumeSkillRscTableStr.RscData pDVar3;
+        EquipmentCostumeSkillRscTableStr.RscData pDVar2;
+        int index;
+        List<EquipmentCostumeSkillRscTableStr.RscData> this_00;
+
+        this_00 = param_1.mDataList;
+        if ((this_00) == (null))
+        {
+            return null;
+        }
+        else
+        {
+            index = 0;
+            while (true)
+            {
+                iVar1 = this_00.Count;
+                if ((iVar1) <= (index))
+                {
+                    return null;
+                }
+                pDVar3 = param_1.mDataList[index];
+                if ((pDVar3.mSkillID) == (param_2))
+                {
+                    break;
+                }
+                this_00 = param_1.mDataList;
+                index = (index) + (1);
+            }
+            pDVar2 = param_1.mDataList[index];
+        }
+        return pDVar2;
+    }
+
+    public static string FUN_01b28a60(SkillTableStr param_1, EquipmentCostumeStr param_2)
+    {
+        int iVar1;
+        bool uVar2;
+        TableManager this_00;
+        EquipmentCostumeSkillRscTableStr.RscData lVar3;
+        string ppSVar4;
+        EquipmentCostumeSkillRscTableStr local_40;
+
+        uVar2 = FUN_01a25c7c(param_2);
+        if (uVar2)
+        {
+            iVar1 = param_1.mTableID;
+            this_00 = TableManager.Instance;
+            local_40 = this_00.GetEquipmentCostumeSkillRsc(param_2.mTableID);
+            lVar3 = FUN_01a26b18(local_40, iVar1);
+            if ((lVar3) != null)
+            {
+                ppSVar4 = lVar3.mSkillIcon;
+                return ppSVar4;
+            }
+        }
+        ppSVar4 = param_1._mIconSprite_k__BackingField;
+        return ppSVar4;
+    }
 }

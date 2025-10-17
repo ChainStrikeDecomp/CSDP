@@ -2603,7 +2603,7 @@ namespace Tutorial
                     StageStr GStack_2a8;
                     ArrangedChar auStack_178;
 
-                    //MarketAnalytics.SendEvent(MarketAnalytics.Event.Additional_Download);
+                    MarketAnalytics.SendEvent(MarketAnalytics.Event.Additional_Download);
                     Flag._EFNADKFDPBN_k__BackingField = true;
                     pGVar13 = GameInfo.Instance;
                     pGVar13.RemoveMyPartyMemberAll();
@@ -2652,12 +2652,12 @@ namespace Tutorial
                     this_02 = TimeController.Instance;
                     this_02.NotifyChangeGameSpeedFromUI(GameDefine.EGAME_SPEED.GAME_SPEED_NORMAL);
                     pUVar16 = UIManager.Instance;
-                    pUVar16.GetFullScreenSize();
+                    var VVar22 = pUVar16.GetFullScreenSize();
                     pUVar16 = UIManager.Instance;
                     this_03 = pUVar16.CreateSubUI(UIManager.eSUB_UI.UI_Video) as UI_Video;
                     AIAGJMGMGMO = "intro_1";
                     NODFIHIECAB = "intro_1.mp4";
-                    this_03.PlayVideo(NODFIHIECAB, AIAGJMGMGMO, true, 0, 0, () =>
+                    this_03.PlayVideo(NODFIHIECAB, AIAGJMGMGMO, true, (int)VVar22.x, (int)VVar22.y, () =>
                     {
                         UIManager this_00;
                         TimeController this_01;

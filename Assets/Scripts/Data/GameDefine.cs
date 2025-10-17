@@ -2444,6 +2444,15 @@ public class GameDefine
         public Color mColor;
         [SerializeField]
         public string mSpriteName;
+
+        public bool IsActive()
+        {
+            if (((this.mInTime) <= (0.0f)) && ((this.mKeepTime) <= (0.0f)))
+            {
+                return (0.0f) < (this.mOutTime);
+            }
+            return true;
+        }
     }
 
     public struct AttackEffectInfoStr
@@ -2953,6 +2962,11 @@ public class GameDefine
         public string mIconNameStr;
         public string mNameStr;
         public string mDescriptionStr;
+
+        public BattlePawnSkillStr(int JLOFOOFNILA, int INFBGBKDHFE, ESKILL_NATURAL_TYPE EELGGEOGOAC, int GAOMHIDIAED, int KPDFEDKECAH, EquipmentCostumeStr CDFDNGMFLDD = default)
+        {
+            throw new NotImplementedException();
+        }
     }
 
     public struct BattlePawnSpellStr
@@ -3368,7 +3382,7 @@ public class GameDefine
         public ESKILL_REACT_TERMS_TYPE mReActTermsTypeEnum;
         public int mTableID;
         [CompilerGenerated]
-        private int _mResourceTableID_k__BackingField;
+        public int _mResourceTableID_k__BackingField;
         public EPAWN_ANIMATION_TYPE mActiveSkillAnimStateTypeEnum;
         public EPAWN_ANIMATION_TYPE mPowerHitSkillReadyAnimStateTypeEnum;
         public bool mIsLegend;
@@ -3376,7 +3390,7 @@ public class GameDefine
         public string mNameStr;
         public string mEvoMessageStr;
         [CompilerGenerated]
-        private string _mIconSprite_k__BackingField;
+        public string _mIconSprite_k__BackingField;
         public string mActiveSkillAnimStateStr;
         public string mPowerHitSkillReadyAnimStateStr;
         public string mResourceTableIDStr;

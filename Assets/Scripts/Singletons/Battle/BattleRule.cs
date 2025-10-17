@@ -1047,4 +1047,9 @@ public class BattleRule : MonoSingletonT<BattleRule>
         return;
     }
 
+    public void SetTutorialPrequelBattleMode(bool KFANMCOGEGM)
+    {
+        this.LLHFKBLOJPI = KFANMCOGEGM;
+        return;
+    }
 }

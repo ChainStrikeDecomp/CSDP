@@ -637,7 +637,7 @@ public class EffectData : MonoBehaviour
         }
     }
 
-    public void Init()
+    public void Init(float APOEDBONDJF = 1f)
     {
         bool bVar1;
         int iVar2;
@@ -921,4 +921,164 @@ public class EffectData : MonoBehaviour
         return;
     }
 
+    public void PreLoadingEffect_InDungeon()
+    {
+        bool bVar1;
+        int iVar2;
+        Transform PNCGDCPMCDN;
+        Animator this_00;
+        Animator this_01;
+        int iVar3;
+        ParticleInfoStr EStack_188;
+        ParticleInfoStr EStack_130;
+        AnimatorStateInfo auStack_d8;
+        ParticleInfoStr auStack_d8_ptc;
+
+        this.Init(0.0f);
+        this.Show();
+        PNCGDCPMCDN = this.transform;
+        this.ShowChildActiveRecursive(PNCGDCPMCDN);
+        iVar3 = 0;
+        while (true)
+        {
+            iVar2 = this.FIEKEHJBGIE.Count;
+            if ((iVar2) <= (iVar3))
+            {
+                iVar3 = 0;
+                while (true)
+                {
+                    iVar2 = this.OEBKLGOOHHK.Count;
+                    if ((iVar2) <= (iVar3))
+                    {
+                        bVar1 = string.IsNullOrEmpty(this.SoundTableID);
+                        if (!(bVar1))
+                        {
+                            SoundHelper.PreLoadingResource(this.SoundTableID);
+                        }
+                        return;
+                    }
+                    this_00 = this.OEBKLGOOHHK[iVar3];
+                    if ((this.OEBKLGOOHHK) == (null))
+                    {
+                        break;
+                    }
+                    this_01 = this.OEBKLGOOHHK[iVar3];
+                    auStack_d8 = this_01.GetCurrentAnimatorStateInfo(0);
+                    var uStack_80 = auStack_d8;
+                    iVar2 = Inlined.FUN_0160dca8(uStack_80);
+                    this_00.Play(iVar2, 0, 0.0f);
+                    iVar3 = (iVar3) + (1);
+                }
+            }
+            auStack_d8_ptc = this.FIEKEHJBGIE[iVar3];
+            auStack_d8_ptc.ParticleInfo.startDelay = 0.0f;
+            EStack_130 = this.FIEKEHJBGIE[iVar3];
+            if ((EStack_130.ParticleInfo) == (null))
+            {
+                break;
+            }
+            var PStack_58 = EStack_130.ParticleInfo.emission;
+            Inlined.FUN_0161fc44(PStack_58, true);
+            EStack_188 = this.FIEKEHJBGIE[iVar3];
+            EStack_188.ParticleInfo.Play();
+            iVar3 = (iVar3) + (1);
+        }
+    }
+
+    public void PreLoadingEffect_InDungeonEnd()
+    {
+        ParticleSystem this_00;
+        int iVar1;
+        Transform PNCGDCPMCDN;
+        GameObject BGPFPBHEKJL;
+        int index;
+        ParticleInfoStr EStack_108;
+        ParticleInfoStr EStack_b0;
+        int iStack_54;
+
+        this.Stop(true);
+        iStack_54 = 0;
+        PNCGDCPMCDN = this.transform;
+        this.ResetChildActiveListRecursive(PNCGDCPMCDN, iStack_54);
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.FIEKEHJBGIE.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            EStack_b0 = this.FIEKEHJBGIE[index];
+            this_00 = EStack_b0.ParticleInfo;
+            if ((this.FIEKEHJBGIE) == (null))
+            {
+                break;
+            }
+            EStack_108 = this.FIEKEHJBGIE[index];
+            this_00.startDelay = EStack_108.StartDelayBackup;
+            index = (index) + (1);
+        }
+    }
+
+    public void ResetChildActiveListRecursive(Transform PNCGDCPMCDN, int GBMCLLKIKIM)
+    {
+        bool LNENGBAHBKI;
+        int iVar1;
+        GameObject BGPFPBHEKJL;
+        Transform PNCGDCPMCDN_00;
+        int index;
+
+        BGPFPBHEKJL = PNCGDCPMCDN.gameObject;
+        LNENGBAHBKI = this.JJAMICKJEKJ[GBMCLLKIKIM];
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, LNENGBAHBKI);
+        index = 0;
+        while (true)
+        {
+            iVar1 = PNCGDCPMCDN.childCount;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            GBMCLLKIKIM = (GBMCLLKIKIM) + (1);
+            PNCGDCPMCDN_00 = PNCGDCPMCDN.GetChild(index);
+            this.ResetChildActiveListRecursive(PNCGDCPMCDN_00, GBMCLLKIKIM);
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void Show()
+    {
+        GameObject BGPFPBHEKJL;
+        this.ENHNOMCPAAA = true;
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        return;
+    }
+
+    public void ShowChildActiveRecursive(Transform PNCGDCPMCDN)
+    {
+        int iVar1;
+        GameObject BGPFPBHEKJL;
+        Transform PNCGDCPMCDN_00;
+        int index;
+
+        BGPFPBHEKJL = PNCGDCPMCDN.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        index = 0;
+        while (true)
+        {
+            iVar1 = PNCGDCPMCDN.childCount;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            PNCGDCPMCDN_00 = PNCGDCPMCDN.GetChild(index);
+            this.ShowChildActiveRecursive(PNCGDCPMCDN_00);
+            index = (index) + (1);
+        }
+        return;
+    }
 }

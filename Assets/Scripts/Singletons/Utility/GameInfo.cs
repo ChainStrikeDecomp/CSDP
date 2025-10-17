@@ -7,6 +7,7 @@ using UnityEngine;
 using static GameDefine;
 using static LogClass;
 using static UPResourceManager;
+using static UPSceneManager;
 
 public class GameInfo : SingletonT<GameInfo>
 {
@@ -188,6 +189,32 @@ public class GameInfo : SingletonT<GameInfo>
         {
             this.EMNAHGMDMDE = value;
             LocalPlayerData.SetData_1(LocalPlayerData.Type.SKILL_DIRECTION, value);
+        }
+    }
+
+    public int TotalRoundCount
+    {
+        get
+        {
+            SceneType UVar1;
+            int iVar2;
+            UPSceneManager pUVar3;
+            List<int> this_00;
+
+            pUVar3 = UPSceneManager.Instance;
+            UVar1 = pUVar3.CurrentSceneType;
+            if ((UVar1) != (UPSceneManager.SceneType.Battle))
+            {
+                pUVar3 = UPSceneManager.Instance;
+                UVar1 = pUVar3.CurrentSceneType;
+                if ((UVar1) != (UPSceneManager.SceneType.BattleLoading))
+                {
+                    return 1;
+                }
+            }
+            this_00 = this._IFIBMNKBJKJ_k__BackingField.mRoundTableIDList;
+            iVar2 = this_00.Count;
+            return iVar2;
         }
     }
 
@@ -1241,4 +1268,59 @@ public class GameInfo : SingletonT<GameInfo>
     {
         throw new NotImplementedException();
     }
+
+    public int MaxTileCountOfAllRound()
+    {
+        SceneType UVar1;
+        int iVar2;
+        UPSceneManager pUVar3;
+        TableManager this_00;
+        int iVar5;
+        int iVar6;
+        int LILCPCEJMAP;
+        MapTableStr GStack_88;
+
+        pUVar3 = UPSceneManager.Instance;
+        UVar1 = pUVar3.CurrentSceneType;
+        if ((UVar1) != (UPSceneManager.SceneType.Battle))
+        {
+            pUVar3 = UPSceneManager.Instance;
+            UVar1 = pUVar3.CurrentSceneType;
+            if ((UVar1) != (UPSceneManager.SceneType.BattleLoading))
+            {
+                return 1;
+            }
+        }
+        iVar2 = this.TotalRoundCount;
+        if ((iVar2) < (1))
+        {
+            iVar6 = 0;
+        }
+        else
+        {
+            LILCPCEJMAP = 0;
+            iVar5 = 0;
+            do
+            {
+                this_00 = TableManager.Instance;
+                GStack_88 = this_00.GetMapTableByRound(LILCPCEJMAP);
+                LILCPCEJMAP = (LILCPCEJMAP) + (1);
+                iVar6 = (GStack_88.mHeight) * (GStack_88.mWidth);
+                if (((GStack_88.mHeight) * (GStack_88.mWidth)) <= (iVar5))
+                {
+                    iVar6 = iVar5;
+                }
+                iVar2 = this.TotalRoundCount;
+                iVar5 = iVar6;
+            } while ((LILCPCEJMAP) < (iVar2));
+        }
+        return iVar6;
+    }
+
+    public void SetScreenSleepTime_Never()
+    {
+        Screen.sleepTimeout = -(1);
+        return;
+    }
+
 }

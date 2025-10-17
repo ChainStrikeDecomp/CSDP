@@ -36,4 +36,19 @@ public class BattleToolManager : SingletonT<BattleToolManager>
     {
         throw new NotImplementedException();
     }
+
+    internal void AddBattleCharcterDictionary_1(Dictionary<int, List<GameDefine.JoinBattleCharacterStr>> AALPLANCKGO)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal List<GameDefine.ArrangedChar> GetArrangedCharPlayerList()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal GameDefine.PlacementTableStr GetPlacementTableEnemy()
+    {
+        throw new NotImplementedException();
+    }
 }

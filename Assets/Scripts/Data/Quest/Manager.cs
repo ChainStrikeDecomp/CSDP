@@ -329,7 +329,7 @@ namespace Quest
                             pTVar12 = TableManager.Instance;
                             auStack_e0 = pTVar12.GetTrainingMission(auStack_88.mID);
                             auStack_88.mGoalValue = auStack_e0.mConditionValue;
-                            auStack_88.mCondition_Mode = (HighCond) auStack_e0.mConditionMode;
+                            auStack_88.mCondition_Mode = (HighCond)auStack_e0.mConditionMode;
                             auStack_88.mCondition_Type = auStack_e0.mConditionType;
                         }
                         else
@@ -450,7 +450,7 @@ namespace Quest
                     auStack_e0_1 = this_01[iVar18];
                     iVar5 = auStack_e0_1.mID;
                     auStack_e0_1 = this_01[iVar18];
-                    iVar16 = (int) auStack_e0_1.mCondition_Mode;
+                    iVar16 = (int)auStack_e0_1.mCondition_Mode;
                     auStack_e0_1 = this_01[iVar18];
                     iVar3 = auStack_e0_1.mCondition_Type;
                     pCVar13 = new(iVar5, 0, iVar16, iVar3, WorkType.Achievement);
@@ -458,7 +458,7 @@ namespace Quest
                     iVar18 = (iVar18) + (1);
                 }
                 pTVar12 = TableManager.Instance;
-                this_02 = pTVar12.GetTrainingMissionTable((int) pHVar14);
+                this_02 = pTVar12.GetTrainingMissionTable((int)pHVar14);
                 iVar18 = 0;
                 while (true)
                 {
@@ -468,7 +468,7 @@ namespace Quest
                         break;
                     }
                     auStack_e0 = this_02[iVar18];
-                    iVar5_1 = (HighCond) auStack_e0.mConditionMode;
+                    iVar5_1 = (HighCond)auStack_e0.mConditionMode;
                     pDVar17 = Manager.PFCELJJIAIJ;
                     bVar4 = pDVar17.ContainsKey(iVar5_1);
                     if (!(bVar4))
@@ -704,5 +704,248 @@ namespace Quest
             return (iVar12) - (GVar13.mValue01);
         }
 
+        public static void InitCounter()
+        {
+            int iVar1;
+            bool uVar2;
+            CountSet this_01;
+            List<CountSet> pLVar3;
+            int index;
+            Dictionary<HighCond, List<CountSet>> this_00;
+
+            this_00 = PFCELJJIAIJ;
+            var auStack_78 = this_00.GetEnumerator();
+            uVar2 = auStack_78.MoveNext();
+            do
+            {
+                if (!uVar2)
+                {
+                    return;
+                }
+                index = 0;
+                while (true)
+                {
+                    var auVar4 = auStack_78.Current;
+                    var auStack_88 = auVar4;
+                    pLVar3 = auStack_88.Value;
+                    iVar1 = pLVar3.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        break;
+                    }
+                    auVar4 = auStack_78.Current;
+                    auStack_88 = auVar4;
+                    pLVar3 = auStack_88.Value;
+                    this_01 = pLVar3[index];
+                    this_01.ResetValue();
+                    index = (index) + (1);
+                }
+                uVar2 = auStack_78.MoveNext();
+            } while (true);
+        }
+
+        public void Counting(HighCond JFJENMNBEAN, int LNENGBAHBKI)
+        {
+            short sVar1;
+            bool bVar2;
+            int iVar3;
+            bool uVar6;
+            CountSet pDVar8;
+            TableManager pTVar9;
+            CountSet pCVar11;
+            List<CountSet> pLVar12;
+            int index;
+            Dictionary<HighCond, List<CountSet>> pDVar13;
+            HighCond local_64;
+
+            local_64 = JFJENMNBEAN;
+            pDVar13 = PFCELJJIAIJ;
+            bVar2 = pDVar13.ContainsKey(JFJENMNBEAN);
+            if (bVar2)
+            {
+                index = 0;
+                while (true)
+                {
+                    pDVar13 = Manager.PFCELJJIAIJ;
+                    pLVar12 = pDVar13[local_64];
+                    iVar3 = pLVar12.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        break;
+                    }
+                    uVar6 = local_64.Equals(HighCond._103);
+                    if (!uVar6)
+                    {
+                        uVar6 = local_64.Equals(HighCond._124);
+                        if (uVar6)
+                        {
+                            pDVar13 = Manager.PFCELJJIAIJ;
+                            pLVar12 = pDVar13[local_64];
+                            pCVar11 = pLVar12[index];
+                            iVar3 = 1;
+                            pCVar11.Count(iVar3);
+                            index = (index) + (1);
+                            continue;
+                        }
+                        uVar6 = local_64.Equals(HighCond._142);
+                        if (!uVar6)
+                        {
+                            uVar6 = local_64.Equals(HighCond._144);
+                            if (!uVar6)
+                            {
+                                uVar6 = local_64.Equals(HighCond._145);
+                                if (!uVar6)
+                                {
+                                    uVar6 = local_64.Equals(HighCond._189);
+                                    if (uVar6)
+                                    {
+                                        pDVar13 = Manager.PFCELJJIAIJ;
+                                        pLVar12 = pDVar13[local_64];
+                                        pCVar11 = pLVar12[index];
+                                        iVar3 = 1;
+                                        pCVar11.Count(iVar3);
+                                        index = (index) + (1);
+                                        continue;
+                                    }
+                                    uVar6 = local_64.Equals(HighCond._200);
+                                    if (uVar6)
+                                    {
+                                        pDVar13 = Manager.PFCELJJIAIJ;
+                                        pLVar12 = pDVar13[local_64];
+                                        pCVar11 = pLVar12[index];
+                                        iVar3 = 1;
+                                        pCVar11.Count(iVar3);
+                                        index = (index) + (1);
+                                        continue;
+                                    }
+                                    uVar6 = local_64.Equals(HighCond._201);
+                                    if (uVar6)
+                                    {
+                                        pDVar13 = Manager.PFCELJJIAIJ;
+                                        pLVar12 = pDVar13[local_64];
+                                        pCVar11 = pLVar12[index];
+                                        iVar3 = 1;
+                                        pCVar11.Count(iVar3);
+                                        index = (index) + (1);
+                                        continue;
+                                    }
+                                    uVar6 = local_64.Equals(HighCond._202);
+                                    if (uVar6)
+                                    {
+                                        pDVar13 = Manager.PFCELJJIAIJ;
+                                        pLVar12 = pDVar13[local_64];
+                                        pCVar11 = pLVar12[index];
+                                        iVar3 = 1;
+                                        pCVar11.Count(iVar3);
+                                        index = (index) + (1);
+                                        continue;
+                                    }
+                                    uVar6 = local_64.Equals(HighCond._203);
+                                    if (uVar6)
+                                    {
+                                        pDVar13 = Manager.PFCELJJIAIJ;
+                                        pLVar12 = pDVar13[local_64];
+                                        pCVar11 = pLVar12[index];
+                                        iVar3 = 1;
+                                        pCVar11.Count(iVar3);
+                                        index = (index) + (1);
+                                        continue;
+                                    }
+                                    uVar6 = local_64.Equals(HighCond._188);
+                                    if (uVar6)
+                                    {
+                                        pDVar13 = Manager.PFCELJJIAIJ;
+                                        pLVar12 = pDVar13[local_64];
+                                        pCVar11 = pLVar12[index];
+                                        iVar3 = 1;
+                                        pCVar11.Count(iVar3);
+                                        index = (index) + (1);
+                                        continue;
+                                    }
+                                    local_64.Equals(HighCond._187);
+                                    pDVar13 = Manager.PFCELJJIAIJ;
+                                    pLVar12 = pDVar13[local_64];
+                                    pCVar11 = pLVar12[index];
+                                    iVar3 = LNENGBAHBKI;
+                                    pCVar11.Count(iVar3);
+                                    index = (index) + (1);
+                                    continue;
+                                }
+                                pDVar13 = Manager.PFCELJJIAIJ;
+                                pLVar12 = pDVar13[local_64];
+                                pCVar11 = pLVar12[index];
+                                pCVar11.Update(LNENGBAHBKI);
+                            }
+                            else
+                            {
+                                pDVar13 = Manager.PFCELJJIAIJ;
+                                pLVar12 = pDVar13[local_64];
+                                pDVar8 = pLVar12[index];
+                                if ((pDVar8.mCondType) <= (LNENGBAHBKI))
+                                {
+                                    pDVar13 = Manager.PFCELJJIAIJ;
+                                    pLVar12 = pDVar13[local_64];
+                                    pCVar11 = pLVar12[index];
+                                    iVar3 = 1;
+                                    pCVar11.Count(iVar3);
+                                    index = (index) + (1);
+                                    continue;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            pDVar13 = Manager.PFCELJJIAIJ;
+                            pLVar12 = pDVar13[local_64];
+                            pDVar8 = pLVar12[index];
+                            if ((0) < pDVar8.mCondValue)
+                            {
+                                pTVar9 = TableManager.Instance;
+                                var local_1d8 = pTVar9.GetCharacterTable(LNENGBAHBKI);
+                                var auStack_120 = local_1d8;
+                                uVar6 = auStack_120.mCharacterTypeEnum.Equals(ECHARACTER_TYPE.GIMMICK_TOWER);
+                                if (uVar6)
+                                {
+                                    pDVar13 = Manager.PFCELJJIAIJ;
+                                    pLVar12 = pDVar13[local_64];
+                                    pCVar11 = pLVar12[index];
+                                    iVar3 = 1;
+                                    pCVar11.Count(iVar3);
+                                    index = (index) + (1);
+                                    continue;
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        pDVar13 = Manager.PFCELJJIAIJ;
+                        pLVar12 = pDVar13[local_64];
+                        pDVar8 = pLVar12[index];
+                        if ((0) < (pDVar8.mCondType))
+                        {
+                            pTVar9 = TableManager.Instance;
+                            var local_1d8 = pTVar9.GetCharacterTable(LNENGBAHBKI);
+                            sVar1 = local_1d8.mCharacterGroupUID;
+                            pDVar13 = Manager.PFCELJJIAIJ;
+                            pLVar12 = pDVar13[local_64];
+                            pDVar8 = pLVar12[index];
+                            if ((pDVar8.mCondType) != (sVar1))
+                            {
+                                index = (index) + (1);
+                                continue;
+                            }
+                        }
+                        pDVar13 = Manager.PFCELJJIAIJ;
+                        pLVar12 = pDVar13[local_64];
+                        pCVar11 = pLVar12[index];
+                        iVar3 = 1;
+                        pCVar11.Count(iVar3);
+                    }
+                    index = (index) + (1);
+                }
+            }
+            return;
+        }
     }
 }

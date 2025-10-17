@@ -110,4 +110,35 @@ public class EffectDataManager : SingletonT<EffectDataManager>
         }
     }
 
+    public void PreLoadingEffect_InDungeon(bool KFANMCOGEGM)
+    {
+        bool bVar1;
+        int iVar2;
+        EffectData this_00;
+        int index;
+        index = 0;
+        while (true)
+        {
+            iVar2 = this.OLOFHJLHGEM.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            this_00 = this.OLOFHJLHGEM[index];
+            bVar1 = this_00 != null;
+            if (bVar1)
+            {
+                if (KFANMCOGEGM)
+                {
+                    this_00.PreLoadingEffect_InDungeon();
+                }
+                else
+                {
+                    this_00.PreLoadingEffect_InDungeonEnd();
+                }
+            }
+            index = (index) + (1);
+        }
+        return;
+    }
 }

@@ -59,11 +59,11 @@ public class MediaPlayerCtrl : MonoBehaviour
 
 
 
-#if UNITY_ANDROID && !UNITY_EDITOR && UNITY_5
+#if UNITY_ANDROID && !UNITY_EDITOR && (UNITY_5 || UNITY_5_3_OR_NEWER)
 	[DllImport ("BlueDoveMediaRender")]
 	private static extern void InitNDK();
 
-#if UNITY_5_2
+#if (UNITY_5_2 || UNITY_5_3_OR_NEWER)
 	[DllImport ("BlueDoveMediaRender")]
 	private static extern IntPtr EasyMovieTextureRender();
 #endif
@@ -71,7 +71,7 @@ public class MediaPlayerCtrl : MonoBehaviour
 
 
 #if (UNITY_STANDALONE_WIN || UNITY_EDITOR_WIN)
-	[DllImport ("EasyMovieTexture")]
+    [DllImport ("EasyMovieTexture")]
     private static extern void SetTextureFromUnity(System.IntPtr texture, int w, int h,byte[] data);
 	
 	
@@ -252,14 +252,14 @@ public class MediaPlayerCtrl : MonoBehaviour
     {
 
 #if UNITY_STANDALONE || UNITY_EDITOR
-			//RegisterDebugCallback(new DebugCallback(DebugMethod));
+        //RegisterDebugCallback(new DebugCallback(DebugMethod));
         //threadVideo = new Thread(ThreadUpdate);
         //threadVideo.Start();
 #endif
 
 #if UNITY_ANDROID && !UNITY_EDITOR
 		
-#if UNITY_5
+#if UNITY_5 || UNITY_5_3_OR_NEWER
 		if( SystemInfo.graphicsMultiThreaded == true)
 			InitNDK();
 #endif
@@ -425,8 +425,8 @@ public class MediaPlayerCtrl : MonoBehaviour
 				m_VideoTexture.filterMode = FilterMode.Bilinear;
 				m_VideoTexture.wrapMode = TextureWrapMode.Clamp;
 
-#if UNITY_5_2
-				Call_SetUnityTexture((int)m_VideoTexture.GetNativeTexturePtr());
+#if UNITY_5_2 || UNITY_5_3_OR_NEWER
+                Call_SetUnityTexture((int)m_VideoTexture.GetNativeTexturePtr());
 #else
 				Call_SetUnityTexture(m_VideoTexture.GetNativeTextureID());
 #endif
@@ -934,10 +934,10 @@ public class MediaPlayerCtrl : MonoBehaviour
 	
 	private void Call_Destroy()
 	{
-#if UNITY_5
+#if UNITY_5 || UNITY_5_3_OR_NEWER
 		if( SystemInfo.graphicsMultiThreaded == true)
 		{
-#if UNITY_5_2
+#if UNITY_5_2 || UNITY_5_3_OR_NEWER
 			GL.IssuePluginEvent(EasyMovieTextureRender(), 5 + m_iAndroidMgrID * 10 + 7000);
 #else
 			GL.IssuePluginEvent(5 + m_iAndroidMgrID * 10 + 7000);
@@ -958,12 +958,12 @@ public class MediaPlayerCtrl : MonoBehaviour
 	
 	private void Call_UnLoad()
 	{
-#if UNITY_5
+#if UNITY_5 || UNITY_5_3_OR_NEWER
 		if( SystemInfo.graphicsMultiThreaded == true)
 		{
 
 
-#if UNITY_5_2
+#if UNITY_5_2 || UNITY_5_3_OR_NEWER
 			GL.IssuePluginEvent(EasyMovieTextureRender(), 4 + m_iAndroidMgrID * 10 + 7000);
 #else
 			GL.IssuePluginEvent(4 + m_iAndroidMgrID * 10 + 7000);
@@ -982,12 +982,12 @@ public class MediaPlayerCtrl : MonoBehaviour
 	
 	private bool Call_Load(string strFileName, int iSeek)
 	{
-#if UNITY_5
+#if UNITY_5 || UNITY_5_3_OR_NEWER
 		if( SystemInfo.graphicsMultiThreaded == true)
 		{
 			GetJavaObject().Call("NDK_SetFileName", strFileName);
 
-#if UNITY_5_2
+#if UNITY_5_2 || UNITY_5_3_OR_NEWER
 			GL.IssuePluginEvent(EasyMovieTextureRender(), 1 + m_iAndroidMgrID * 10 + 7000);
 #else
 			GL.IssuePluginEvent(1+ m_iAndroidMgrID * 10 + 7000);
@@ -1066,10 +1066,10 @@ public class MediaPlayerCtrl : MonoBehaviour
 		}
 
 		
-#if UNITY_5
+#if UNITY_5 || UNITY_5_3_OR_NEWER
 		if( SystemInfo.graphicsMultiThreaded == true)
 		{
-#if UNITY_5_2
+#if UNITY_5_2 || UNITY_5_3_OR_NEWER
 			GL.IssuePluginEvent(EasyMovieTextureRender(), 3 + m_iAndroidMgrID * 10 + 7000);
 #else
 			GL.IssuePluginEvent(3+ m_iAndroidMgrID * 10 + 7000);
@@ -1164,12 +1164,12 @@ public class MediaPlayerCtrl : MonoBehaviour
 	private void Call_SetWindowSize()
 	{
 		
-#if UNITY_5
+#if UNITY_5 || UNITY_5_3_OR_NEWER
 		if( SystemInfo.graphicsMultiThreaded == true)
 		{
 
 
-#if UNITY_5_2
+#if UNITY_5_2 || UNITY_5_3_OR_NEWER
 			GL.IssuePluginEvent(EasyMovieTextureRender(), 2 + m_iAndroidMgrID * 10 + 7000);
 #else
 			GL.IssuePluginEvent(2+ m_iAndroidMgrID * 10 + 7000);
@@ -1227,10 +1227,10 @@ public class MediaPlayerCtrl : MonoBehaviour
 		AndroidJavaObject jo = jc.GetStatic<AndroidJavaObject>("currentActivity");
 		GetJavaObject().Call("SetUnityActivity", jo);
 		
-#if UNITY_5
+#if UNITY_5 || UNITY_5_3_OR_NEWER
 		if( SystemInfo.graphicsMultiThreaded == true)
 		{
-#if UNITY_5_2
+#if UNITY_5_2 || UNITY_5_3_OR_NEWER
 			GL.IssuePluginEvent(EasyMovieTextureRender(), 0 + m_iAndroidMgrID * 10 + 7000);
 #else
 			GL.IssuePluginEvent(0+ m_iAndroidMgrID * 10 + 7000);
@@ -1263,7 +1263,7 @@ public class MediaPlayerCtrl : MonoBehaviour
 	
 	
 	
-#elif UNITY_IPHONE  || UNITY_TVOS
+#elif UNITY_IPHONE || UNITY_TVOS
 	[DllImport("__Internal")]
 	private static extern int VideoPlayerPluginCreateInstance();
 	[DllImport("__Internal")]
@@ -1636,9 +1636,9 @@ public class MediaPlayerCtrl : MonoBehaviour
 	}
 #endif
 #else
-	
-		
-	AVFrame* pConvertedFrame = null;
+
+
+    AVFrame* pConvertedFrame = null;
 	sbyte* pConvertedFrameBuffer = null;
 	SwsContext* pConvertContext = null;
 	AVCodecContext* pCodecContext = null;
@@ -2784,7 +2784,7 @@ void LoadVideoPart2 ()
 
 				//do
 				{
-            #if (UNITY_5_2 || UNITY_5_3)
+            #if (UNITY_5_2 || UNITY_5_3 || UNITY_5_3_OR_NEWER)
           
             if( listVideo.Count > 0)
             {

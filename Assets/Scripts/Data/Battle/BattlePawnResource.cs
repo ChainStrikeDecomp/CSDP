@@ -1,6 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Unity.VisualScripting;
 using UnityEngine;
+using static GameDefine;
+using static UPSceneManager;
 
 public class BattlePawnResource : PawnResource
 {
@@ -106,4 +111,1641 @@ public class BattlePawnResource : PawnResource
         public int mProjectileIndex;
         public ScreenEffectInfoStr mScreenEffectInfo;
     }
+
+    public BattlePawnResource(Pawn JOLNENHDAAN, ref GameDefine.JoinBattleCharacterStr GBOKKMKAPFM, GameDefine.EPARTY_TYPE ALPCFOBOJJK) : base(JOLNENHDAAN, ref GBOKKMKAPFM, ALPCFOBOJJK)
+    {
+        Dictionary<int, PawnSkillResourceStr> this_00;
+        Dictionary<int, List<SpellResourceStr>> this_01;
+        List<CustomSpellResourceStr> this_02;
+        LoadingTimeProfiler pLVar2;
+        object[] pGVar3;
+        string pSVar4;
+
+        this_00 = new();
+        this.ODMLOHAHPMI = this_00;
+        this_01 = new();
+        this.HDNKLENGNAN = this_01;
+        this_02 = new();
+        this.JJIBKEJDINO = this_02;
+        this.PODKGCPKEGF = JOLNENHDAAN;
+        this.DFCHAKNAAID = JOLNENHDAAN as BattlePawn;
+        this.SetResourceID_CommonResource(ALPCFOBOJJK);
+        pLVar2 = LoadingTimeProfiler.Instance;
+        pGVar3 = Array.Empty<object>();
+        pSVar4 = UtilityClass.StrFormat("Pawn Skill", pGVar3);
+        if ((pLVar2) != (null))
+        {
+            pLVar2.ProfilingLoad(pSVar4);
+            this.SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType.Base, GBOKKMKAPFM);
+            this.SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType.Coop, GBOKKMKAPFM);
+            this.SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType.Equipment, GBOKKMKAPFM);
+            this.MakeCustomSpellEffect();
+            pLVar2 = LoadingTimeProfiler.Instance;
+            pGVar3 = Array.Empty<object>();
+            pSVar4 = UtilityClass.StrFormat("Pawn Skill", pGVar3);
+            if ((pLVar2) != (null))
+            {
+                pLVar2.ProfilingLoad(pSVar4);
+                return;
+            }
+        }
+    }
+
+    public void MakeCustomSpellEffect()
+    {
+        bool bVar1;
+        int iVar2;
+        CharacterDataExtend x;
+        CustomSpellResourceData pDVar3;
+        UPResourceManager pUVar4;
+        EffectData pOVar5;
+        GameObject pAVar6;
+        BattlePawn x_00;
+        int index;
+        List<CustomSpellResourceStr> this_00;
+        string pSVar7;
+        EffectData pEVar8;
+        EffectData pEVar9;
+        EffectData pEVar10;
+        EffectData pEVar11;
+        short iVar12;
+        CustomSpellResourceStr local_88;
+
+        x_00 = this.DFCHAKNAAID;
+        bVar1 = x_00 == null;
+        if (!(bVar1))
+        {
+            x = this.DFCHAKNAAID.GetCharacterExtendData();
+            bVar1 = x == null;
+            if (!(bVar1))
+            {
+                index = 0;
+                while (true)
+                {
+                    iVar2 = x.customSpellResDataList.Count;
+                    if ((iVar2) <= (index))
+                    {
+                        break;
+                    }
+                    pDVar3 = x.customSpellResDataList[index];
+                    if (pDVar3.mSpellTypeValue == (0))
+                    {
+                        iVar12 = pDVar3.mSpellType;
+                    }
+                    else
+                    {
+                        iVar12 = pDVar3.mSpellTypeValue;
+                    }
+                    bVar1 = pDVar3.mOnce != null;
+                    pEVar8 = null;
+                    if (bVar1)
+                    {
+                        pUVar4 = UPResourceManager.Instance;
+                        pSVar7 = pDVar3.mOnce.name;
+                        pOVar5 = pDVar3.mOnce.gameObject;
+                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5, 5, null);
+                        pEVar8 = pAVar6.GetComponent<EffectData>();
+                    }
+                    pOVar5 = pDVar3.mKeep;
+                    bVar1 = pOVar5 != null;
+                    pEVar9 = null;
+                    if (bVar1)
+                    {
+                        pUVar4 = UPResourceManager.Instance;
+                        pSVar7 = pDVar3.mKeep.name;
+                        pOVar5 = pDVar3.mKeep.gameObject;
+                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5, 5, null);
+                        pEVar9 = pAVar6.GetComponent<EffectData>();
+                    }
+                    var x_01 = pDVar3.mDestroy;
+                    bVar1 = x_01 != null;
+                    pEVar10 = null;
+                    if (bVar1)
+                    {
+                        pUVar4 = UPResourceManager.Instance;
+                        pSVar7 = pDVar3.mDestroy.name;
+                        pOVar5 = pDVar3.mDestroy.gameObject;
+                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5, 5, null);
+                        pEVar10 = pAVar6.GetComponent<EffectData>();
+                    }
+                    pOVar5 = pDVar3.mDamage;
+                    bVar1 = pOVar5 != null;
+                    pEVar11 = null;
+                    if (bVar1)
+                    {
+                        pUVar4 = UPResourceManager.Instance;
+                        pSVar7 = pDVar3.mDamage.name;
+                        pOVar5 = pDVar3.mDamage.gameObject;
+                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5, 5, null);
+                        pEVar11 = pAVar6.GetComponent<EffectData>();
+                    }
+                    this_00 = this.JJIBKEJDINO;
+                    local_88.mSpellType = (GameDefine.ESPELL_TYPE)iVar12;
+                    local_88.mSpellResource.mOnce = pEVar8;
+                    local_88.mSpellResource.mKeep = pEVar9;
+                    local_88.mSpellResource.mDestroy = pEVar10;
+                    local_88.mSpellResource.mDamage = pEVar11;
+                    this_00.Add(local_88);
+                    index = (index) + (1);
+                }
+            }
+        }
+        return;
+    }
+
+    public void SetResourceID_CommonResource(EPARTY_TYPE ALPCFOBOJJK, JoinBattleCharacterStr GBOKKMKAPFM)
+    {
+        float fVar1;
+        ushort uVar2;
+        int iVar3;
+        bool bVar4;
+        int iVar5;
+        int uVar6;
+        int CKNCLBKBLOG;
+        GameObject this_00;
+        Animator this_01;
+        RuntimeAnimatorController pOVar7;
+        string pSVar8;
+        StringBuilder this_02;
+        StringBuilder this_03;
+        object pOVar9;
+        UPResourceManager pUVar10;
+        RuntimeAnimatorController pAVar11;
+        TableManager pTVar12;
+        EffectData pEVar13;
+        EffectData[] pEVar14;
+        long lVar15;
+        Stage pSVar17;
+        EffectData[,] pEVar18;
+        int uVar19;
+        EPAWN_ANIMATION_TYPE CKPLHNKMJAN;
+        string pSVar20;
+        string ppSVar21;
+        int iVar22;
+        CommonRscEnumData.Data pCVar23;
+        EPAWN_ANIMATION_TYPE cVar24;
+        Pawn pPVar25;
+        List<AnimationEffectData> pLVar26;
+        int uVar27;
+        ulong uVar28;
+        CharacterAttackRangeTableStr GStack_280;
+        CharRscTableStr auStack_250;
+        CommonRscStr GStack_198;
+        CommonRscStr GStack_178;
+        CommonRscStr GStack_158;
+        CommonRscStr GStack_138;
+        CharacterTableStr GStack_118;
+
+        GStack_118 = new();
+        auStack_250 = Inlined.FUN_01b271f0(GBOKKMKAPFM);
+        pSVar20 = auStack_250.mSkillAnimatorControllerNameStr;
+        bVar4 = this.DFCHAKNAAID.IsBattleToolSceneCharacter();
+        pSVar8 = auStack_250.mAnimatorControllerNameStr;
+        if (bVar4)
+        {
+            this_00 = this.DFCHAKNAAID.gameObject;
+            this_01 = this_00.GetComponentInChildren<Animator>();
+            pOVar7 = this_01.runtimeAnimatorController;
+            pSVar8 = pOVar7.name;
+            this_02 = new(pSVar8);
+            this_02.Replace("_lobby", string.Empty);
+            this_02.Replace("(Clone)", string.Empty);
+            this_03 = new();
+            pOVar9 = this_02.ToString();
+            this_03.AppendFormat("Char/Animation/Controller/{0}", pOVar9);
+            pSVar8 = this_03.ToString();
+        }
+        pUVar10 = UPResourceManager.Instance;
+        pAVar11 = pUVar10.LoadResourceLimit<RuntimeAnimatorController>(pSVar8, null, 5, null);
+        this.MIJHJOGNFMD.mController = pAVar11;
+        iVar5 = pSVar20.Length;
+        pAVar11 = null;
+        if ((1) < (iVar5))
+        {
+            pUVar10 = UPResourceManager.Instance;
+            pAVar11 = pUVar10.LoadResourceLimit<RuntimeAnimatorController>(pSVar20, null, 5, null);
+        }
+        this.MIJHJOGNFMD.mSkillController = pAVar11;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar12 = TableManager.Instance;
+        pCVar23 = CommonRscEnumData.mResourceName_Appear;
+        var auStack_250_rsc = pTVar12.GetCommonRscInfo(pCVar23.mId);
+        pEVar13 = pUVar10.LoadComponentLimit<EffectData>(auStack_250_rsc.mRsc1, 5, "mResourceName_Appear");
+        this.MIJHJOGNFMD.mAppear = pEVar13;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar12 = TableManager.Instance;
+        pCVar23 = CommonRscEnumData.mResourceName_TargetMark_Friend;
+        var GStack_280_rsc = pTVar12.GetCommonRscInfo(pCVar23.mId);
+        pEVar13 = pUVar10.LoadComponentLimit<EffectData>(GStack_280_rsc.mRsc1, 0x10, "mResourceName_TargetMark_Friend");
+        this.MIJHJOGNFMD.mBeTargetedBuff_GroundEffect = pEVar13;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar12 = TableManager.Instance;
+        pCVar23 = CommonRscEnumData.mResourceName_TargetMark_All_Friend;
+        GStack_138 = pTVar12.GetCommonRscInfo(pCVar23.mId);
+        pEVar13 = pUVar10.LoadComponentLimit<EffectData>(GStack_138.mRsc1, 0x10, "mResourceName_TargetMark_All_Friend");
+        this.MIJHJOGNFMD.mBeTargetedBuff_GroundEffect_All = pEVar13;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar12 = TableManager.Instance;
+        pCVar23 = CommonRscEnumData.mResourceName_TargetMark_Enemy;
+        GStack_158 = pTVar12.GetCommonRscInfo(pCVar23.mId);
+        pEVar13 = pUVar10.LoadComponentLimit<EffectData>(GStack_158.mRsc1, 0x10, "mResourceName_TargetMark_Enemy");
+        this.MIJHJOGNFMD.mBeTargetedDebuff_GroundEffect = pEVar13;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar12 = TableManager.Instance;
+        pCVar23 = CommonRscEnumData.mResourceName_TargetMark_All_Enemy;
+        GStack_178 = pTVar12.GetCommonRscInfo(pCVar23.mId);
+        pEVar13 = pUVar10.LoadComponentLimit<EffectData>(GStack_178.mRsc1, 0x10, "mResourceName_TargetMark_All_Enemy");
+        this.MIJHJOGNFMD.mBeTargetedDebuff_GroundEffect_All = pEVar13;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar12 = TableManager.Instance;
+        pCVar23 = CommonRscEnumData.mResourceName_KnockBack;
+        GStack_198 = pTVar12.GetCommonRscInfo(pCVar23.mId);
+        pEVar13 = pUVar10.LoadComponentLimit<EffectData>(GStack_198.mRsc1, 7, "mResourceName_KnockBack");
+        this.MIJHJOGNFMD.mKnockBack = pEVar13;
+        pEVar14 = new EffectData[3];
+        this.MIJHJOGNFMD.mDamages = pEVar14;
+        uVar28 = 0;
+        while (true)
+        {
+            pUVar10 = UPResourceManager.Instance;
+            pTVar12 = TableManager.Instance;
+            pCVar23 = CommonRscEnumData.mResourceName_Common_Damage;
+            auStack_250_rsc = pTVar12.GetCommonRscInfo(pCVar23.mId);
+            pEVar13 = pUVar10.LoadComponentLimit<EffectData>(auStack_250_rsc.mRsc1, 7, "mResourceName_Common_Damage");
+            pEVar14[uVar28] = pEVar13;
+            if ((uVar28) == (2))
+            {
+                break;
+            }
+            pEVar14 = this.MIJHJOGNFMD.mDamages;
+            uVar28 = (uVar28) + (1);
+        }
+        pSVar17 = Stage.Instance;
+        iVar5 = pSVar17.TotalRoundCount;
+        this.MIJHJOGNFMD.mFootStepCount_First = iVar5;
+        this.MIJHJOGNFMD.mFootStepCount_Second = 5;
+        pEVar18 = new EffectData[iVar5, 5];
+        uVar6 = 0;
+        this.MIJHJOGNFMD.mFootSteps = pEVar18;
+        while (true)
+        {
+            pSVar17 = Stage.Instance;
+            iVar5 = pSVar17.TotalRoundCount;
+            if ((iVar5) <= (uVar6))
+            {
+                break;
+            }
+            pTVar12 = TableManager.Instance;
+            var auStack_250_map = pTVar12.GetMapTableByRound(uVar6);
+            pSVar20 = auStack_250_map.mFootStepEffectNameStr;
+            uVar28 = 0;
+            do
+            {
+                pEVar18 = this.MIJHJOGNFMD.mFootSteps;
+                pUVar10 = UPResourceManager.Instance;
+                pEVar13 = pUVar10.LoadComponentLimit<EffectData>(pSVar20, 5, null);
+                pEVar18[uVar6, uVar28] = pEVar13;
+                uVar28 = (uVar28) + (1);
+            } while ((uVar28) != (5));
+            uVar6 = (uVar6) + (1);
+        }
+        pTVar12 = TableManager.Instance;
+        var auStack_250_character = pTVar12.GetCharacterTable(GBOKKMKAPFM.mCharacterTableID);
+        GStack_118 = auStack_250_character;
+        if (ALPCFOBOJJK == (EPARTY_TYPE.ENEMY))
+        {
+            if ((GStack_118.mCharacterTypeEnum) == ECHARACTER_TYPE.BOSS)
+            {
+                pUVar10 = UPResourceManager.Instance;
+                pTVar12 = TableManager.Instance;
+                pCVar23 = CommonRscEnumData.mResourceName_TurnEnable_Boss;
+                auStack_250_rsc = pTVar12.GetCommonRscInfo(pCVar23.mId);
+                iVar5 = 1;
+                pSVar20 = null;
+                goto LAB_01dfef14;
+            }
+            pUVar10 = UPResourceManager.Instance;
+            pTVar12 = TableManager.Instance;
+            pCVar23 = CommonRscEnumData.mResourceName_TurnEnable_Enemy;
+            auStack_250_rsc = pTVar12.GetCommonRscInfo(pCVar23.mId);
+            ppSVar21 = "mResourceName_TurnEnable_Enemy";
+        }
+        else
+        {
+            if (ALPCFOBOJJK != (EPARTY_TYPE.USER))
+            {
+                pUVar10 = UPResourceManager.Instance;
+                pTVar12 = TableManager.Instance;
+                pCVar23 = CommonRscEnumData.mResourceName_TurnEnable_Enemy;
+                auStack_250_rsc = pTVar12.GetCommonRscInfo(pCVar23.mId);
+                ppSVar21 = "mResourceName_TurnEnable_Enemy";
+            } else
+            {
+                pUVar10 = UPResourceManager.Instance;
+                pTVar12 = TableManager.Instance;
+                pCVar23 = CommonRscEnumData.mResourceName_TurnEnable_Player;
+                auStack_250_rsc = pTVar12.GetCommonRscInfo(pCVar23.mId);
+                ppSVar21 = "mResourceName_TurnEnable_Player";
+            }
+        }
+        pSVar20 = ppSVar21;
+        iVar5 = 5;
+    LAB_01dfef14:
+        pEVar13 = pUVar10.LoadComponentLimit<EffectData>(auStack_250_rsc.mRsc1, iVar5, pSVar20);
+        this.MIJHJOGNFMD.mTurnEnable = pEVar13;
+        uVar6 = Inlined.FUN_01a258dc(GStack_118);
+        if ((0) < (uVar6))
+        {
+            iVar22 = 0;
+            uVar27 = 0;
+            do
+            {
+                uVar19 = uVar27;
+                CKNCLBKBLOG = Inlined.FUN_01a259a0(GStack_118, uVar27);
+                iVar3 = iVar22;
+                if (((uVar19) & (0xff)) == (1))
+                {
+                    pTVar12 = TableManager.Instance;
+                    var auStack_250_skill = pTVar12.GetSkillTableLevelData(CKNCLBKBLOG, 1);
+                    if ((0) < (auStack_250_skill.mAdditionalCoolTime))
+                    {
+                        pTVar12 = TableManager.Instance;
+                        auStack_250_skill = pTVar12.GetSkillTableLevelData(CKNCLBKBLOG, 1);
+                        iVar5 = (int)auStack_250_skill.mRangeTypeEnum;
+                        pTVar12 = TableManager.Instance;
+                        GStack_280 = pTVar12.GetAttackRangeTable(iVar5);
+                        iVar3 = GStack_280.mMaxTileCount;
+                        if ((GStack_280.mMaxTileCount) <= (iVar22))
+                        {
+                            iVar3 = iVar22;
+                        }
+                    }
+                }
+                iVar22 = iVar3;
+                uVar27 = (uVar27) + (1);
+            } while ((uVar6) != (uVar27));
+            if ((0) < (iVar22))
+            {
+                pSVar17 = Stage.Instance;
+                pSVar17.CreateWarningTileEffect();
+            }
+        }
+        pPVar25 = this.PODKGCPKEGF;
+        pOVar7 = pPVar25.GetSummonGimmickChangePositionEffect();
+        bVar4 = pOVar7 != null;
+        if (bVar4)
+        {
+            pPVar25 = this.PODKGCPKEGF;
+            pOVar7 = pPVar25.GetSummonGimmickChangePositionEffect();
+            pUVar10 = UPResourceManager.Instance;
+            pSVar20 = pOVar7.name;
+            pEVar13 = pUVar10.LoadComponentLimit<EffectData>(pSVar20, pOVar7, 1, null);
+            this.MIJHJOGNFMD.mSummonGimmickChangePositionEffect = pEVar13;
+        }
+        cVar24 = EPAWN_ANIMATION_TYPE.APPEAR;
+        CKPLHNKMJAN = EPAWN_ANIMATION_TYPE.APPEAR;
+        do
+        {
+            if (CKPLHNKMJAN != EPAWN_ANIMATION_TYPE.IDLE_LOBBY)
+            {
+                this.LoadAnimationEffectData(CKPLHNKMJAN);
+            }
+            cVar24 = cVar24 + 1;
+            CKPLHNKMJAN = cVar24;
+        } while ((CKPLHNKMJAN) < EPAWN_ANIMATION_TYPE.MAX);
+        bVar4 = string.IsNullOrEmpty(auStack_250.mScreenEffectAppear);
+        if (!(bVar4))
+        {
+            pUVar10 = UPResourceManager.Instance;
+            var pAVar11_scr = pUVar10.LoadResourceLimit<ScreenFlashEffectScriptableObjectData>(auStack_250.mScreenEffectAppear, null, 1, null);
+            bVar4 = pAVar11 != null;
+            if (bVar4)
+            {
+                bVar4 = pAVar11_scr.mSkillDamageScreenFlash.IsActive();
+                if (bVar4)
+                {
+                    this.MLCCDGHJDGC.mInTime = pAVar11_scr.mSkillDamageScreenFlash.mInTime;
+                    this.MLCCDGHJDGC.mKeepTime = pAVar11_scr.mSkillDamageScreenFlash.mKeepTime;
+                    this.MLCCDGHJDGC.mOutTime = pAVar11_scr.mSkillDamageScreenFlash.mOutTime;
+                    this.MLCCDGHJDGC.mColor = pAVar11_scr.mSkillDamageScreenFlash.mColor;
+                    this.MLCCDGHJDGC.mSpriteName = pAVar11_scr.mSkillDamageScreenFlash.mSpriteName;
+                }
+            }
+        }
+        return;
+    }
+
+    public void SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType OAHNMHADEGA, JoinBattleCharacterStr GBOKKMKAPFM)
+    {
+        float fVar1;
+        float fVar2;
+        float fVar3;
+        List<string> this_00;
+        bool bVar7;
+        int iVar9;
+        int uVar15;
+        int iVar16;
+        ESKILL_RANGE_TYPE iVar16_e;
+        ESKILL_NATURAL_TYPE uVar17;
+        bool bVar8;
+        int uVar10;
+        int iVar11;
+        int JAGEBEIHFIP;
+        TableManager pTVar18;
+        string pSVar19;
+        SkillAttackEffectData pDVar21;
+        SkillAttackEffectData pDVar22;
+        SkillAttackEffectData pDVar26;
+        SkillAttackEffectData pDVar27;
+        SkillAttackEffectData pDVar28;
+        SkillAttackEffectData pDVar29;
+        EffectData pEVar20;
+        SkillAttackEffectData pDVar30;
+        SkillAttackEffectData pDVar31;
+        EffectData pUVar40;
+        SkillAttackEffectData pDVar32;
+        int JNKMCIBLHJE;
+        SkillAttackEffectData pDVar33;
+        SkillAttackEffectData pDVar34;
+        GameObject pAVar22_go;
+        SkillAttackEffectData pDVar35;
+        SkillAttackEffectData pDVar24;
+        Transform pTVar23;
+        SkillAttackEffectData pDVar25;
+        SkillAttackEffectData pDVar24_00;
+        SkillAttackEffectData pDVar24_01;
+        SkillAttackEffectData pDVar24_02;
+        int uVar12;
+        DamageEffectInfoStr[] lVar23;
+        BattlePawnBattleToolScript pBVar24;
+        string pDVar24_03_str;
+        string pSVar25;
+        SkillDamageEffectScriptableObjectData pAVar39;
+        int iVar13;
+        ESKILL_RANGE_TYPE iVar13_e;
+        int iVar14;
+        List<EffectResourceInfoStr> pLVar27;
+        GameInfo pGVar28;
+        EffectData pUVar29;
+        EffectResourceInfoStr[] pGVar30;
+        Projectile[,] lVar30;
+        SkillAttackEffectData pDVar36;
+        string pDVar36_s;
+        Projectile pPVar37;
+        UPResourceManager pUVar38;
+        ScreenFlashEffectScriptableObjectData pAVar40_scr;
+        SkillAttackEffectScriptableObjectData pAVar40_attackeff;
+        Dictionary<int, PawnSkillResourceStr>.KeyCollection this_02;
+        List<SkillHitInfoStr> this_03;
+        SkillHitInfoStr GVar41;
+        Stage this_04;
+        AttackEffectInfoStr pGVar42;
+        long lVar44;
+        int uVar45;
+        BattlePawn x;
+        AttackEffectInfoStr[] lVar39;
+        GameObject pOVar47;
+        SkillDamageScreenFlash pGVar49;
+        int uVar50;
+        SkillDamageDirectionData pGVar51;
+        int iVar54;
+        int iVar55;
+        SkillDamageEffectData pGVar56;
+        int uVar58;
+        List<EffectResourceInfoStr> ppLVar60;
+        EffectResourceInfoStr[] ppGVar61;
+        EquipmentCostumeStr local_310;
+        BattlePawnSkillStr local_2e0;
+        PawnSkillResourceStr local_2e0_skillrsc;
+        EffectResourceInfoStr local_2e0_effrsc;
+        SkillTableStr auStack_180;
+        CharacterTableStr GStack_118;
+        int pMVar57;
+        SkillInfoInCharacterTableStr auVar63;
+        List<string> this_01;
+        string uVar26;
+        string local_3a8;
+        string in_x4;
+        SkillTableLevelDataStr local_2e0_skilldata;
+        GameObject pAVar40_go;
+        SkillResourceTableStr local_2e0_rsc;
+
+        x = this.DFCHAKNAAID;
+        bVar7 = x == null;
+        if (bVar7)
+        {
+            return;
+        }
+        if ((OAHNMHADEGA) == (BattlePawnResource.ESkillResourceLoadType.Coop))
+        {
+            local_2e0 = this.DFCHAKNAAID.GetCoopAttackSkill();
+            if ((local_2e0.mTableID) < (1))
+            {
+                return;
+            }
+            bVar7 = false;
+        }
+        else if (OAHNMHADEGA == BattlePawnResource.ESkillResourceLoadType.Equipment)
+        {
+            iVar9 = this.DFCHAKNAAID.GetEquipmentSkillCount();
+            if ((iVar9) < (1))
+            {
+                return;
+            }
+            bVar7 = true;
+        } else
+        {
+            bVar7 = false;
+        }
+        pTVar18 = TableManager.Instance;
+        var local_2e0_chara = pTVar18.GetCharacterTable(GBOKKMKAPFM.mCharacterTableID);
+        GStack_118 = local_2e0_chara;
+        if ((OAHNMHADEGA) == (BattlePawnResource.ESkillResourceLoadType.Base))
+        {
+            uVar10 = Inlined.FUN_01a25aac(GStack_118);
+        }
+        else
+        {
+            uVar10 = (OAHNMHADEGA) == (BattlePawnResource.ESkillResourceLoadType.Coop) ? 1 : 0;
+            if (((OAHNMHADEGA) != (BattlePawnResource.ESkillResourceLoadType.Coop)) && (bVar7))
+            {
+                uVar10 = this.DFCHAKNAAID.GetEquipmentSkillCount();
+            }
+        }
+        if ((0) < (uVar10))
+        {
+            int local_364 = 0;
+            uVar45 = 10;
+            if ((OAHNMHADEGA) != (BattlePawnResource.ESkillResourceLoadType.Coop))
+            {
+                uVar45 = 1;
+            }
+            do
+            {
+                if ((OAHNMHADEGA) == (BattlePawnResource.ESkillResourceLoadType.Base))
+                {
+                    auVar63 = Inlined.FUN_01a25b0c(GStack_118, local_364);
+                    uVar17 = auVar63.mNaturalTypeEnum;
+                    auVar63 = Inlined.FUN_01a25b0c(GStack_118, local_364);
+                    pMVar57 = auVar63.mSkillTableID;
+                }
+                else if (OAHNMHADEGA == BattlePawnResource.ESkillResourceLoadType.Coop)
+                {
+                    pMVar57 = GStack_118.mCoopAttackSkill.mSkillTableID;
+                    uVar17 = GStack_118.mCoopAttackSkill.mNaturalTypeEnum;
+                }
+                else if (bVar7)
+                {
+                    local_2e0 = this.DFCHAKNAAID.GetEquipmentSkill(local_364);
+                    pMVar57 = local_2e0.mTableID;
+                    uVar17 = ESKILL_NATURAL_TYPE.EQUIPMENTSET_SKILL;
+                }
+                else
+                {
+                    pMVar57 = 0;
+                    uVar17 = ESKILL_NATURAL_TYPE.NONE;
+                }
+                pTVar18 = TableManager.Instance;
+                iVar9 = pMVar57;
+                var local_2e0_skill = pTVar18.GetSkillTable(iVar9);
+                auStack_180 = local_2e0_skill;
+                local_310 = GBOKKMKAPFM.mCostumeInfo;
+                iVar11 = Inlined.FUN_01b2897c(auStack_180, local_310);
+                if ((uVar17 != ESKILL_NATURAL_TYPE.LEADER_SKILL) && ((iVar11) != (0)))
+                {
+                    pTVar18 = TableManager.Instance;
+                    local_2e0_rsc = pTVar18.GetSkillResourceTable(iVar11);
+                    this_01 = local_2e0_rsc.mHitDamageDataNameStrList;
+                    uVar26 = local_2e0_rsc.mScreenEffectDataNameStr;
+                    pSVar25 = local_2e0_rsc.mAttackEffectDataNameStr;
+                    this_00 = local_2e0_rsc.mProjectileDataNameStrList;
+                    if ((OAHNMHADEGA) == (BattlePawnResource.ESkillResourceLoadType.Base))
+                    {
+                        if (uVar17 == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
+                        {
+                            JAGEBEIHFIP = GBOKKMKAPFM.mNormalSkillLevelList[local_364];
+                        }
+                        else
+                        {
+                            JAGEBEIHFIP = 0;
+                        }
+                        pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                        bVar8 = pBVar24 != null;
+                        if (bVar8)
+                        {
+                            pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                            pSVar19 = pBVar24.GetSkillAttackEffectDataName(local_364);
+                            bVar8 = string.IsNullOrEmpty(pSVar19);
+                            if (!(bVar8))
+                            {
+                                pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                pSVar25 = pBVar24.GetSkillAttackEffectDataName(local_364);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if ((OAHNMHADEGA) != (BattlePawnResource.ESkillResourceLoadType.Coop))
+                        {
+                            if (!(bVar7))
+                            {
+                                JAGEBEIHFIP = 0;
+                                pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                bVar8 = pBVar24 != null;
+                                if (bVar8)
+                                {
+                                    pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                    pSVar19 = pBVar24.GetSkillAttackEffectDataName(local_364);
+                                    bVar8 = string.IsNullOrEmpty(pSVar19);
+                                    if (!(bVar8))
+                                    {
+                                        pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                        pSVar25 = pBVar24.GetSkillAttackEffectDataName(local_364);
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                local_2e0 = this.DFCHAKNAAID.GetEquipmentSkill(local_364);
+                                JAGEBEIHFIP = local_2e0.mLevel;
+                                pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                bVar8 = pBVar24 != null;
+                                if (bVar8)
+                                {
+                                    pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                    pSVar19 = pBVar24.GetSkillAttackEffectDataName(local_364);
+                                    bVar8 = string.IsNullOrEmpty(pSVar19);
+                                    if (!(bVar8))
+                                    {
+                                        pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                        pSVar25 = pBVar24.GetSkillAttackEffectDataName(local_364);
+                                    }
+                                }
+                            }
+                        } else
+                        {
+                            JAGEBEIHFIP = GBOKKMKAPFM.mNormalSkillLevelList[0];
+                            pSVar25 = string.Empty;
+                        }
+                    }
+                    bVar8 = string.IsNullOrEmpty(pSVar25);
+                    if (bVar8)
+                    {
+                        local_3a8 = null;
+                        lVar39 = null;
+                    }
+                    else
+                    {
+                        pUVar38 = UPResourceManager.Instance;
+                        pAVar40_attackeff = pUVar38.LoadResourceLimit<SkillAttackEffectScriptableObjectData>(pSVar25, null, 5, null);
+                        bVar8 = pAVar40_attackeff == null;
+                        if (bVar8)
+                        {
+                            local_364 = (local_364) + (1);
+                            continue;
+                        }
+                        uVar12 = pAVar40_attackeff.mAttackEffectDataList.Count;
+                        local_3a8 = pAVar40_attackeff.name;
+                        lVar39 = new AttackEffectInfoStr[uVar12];
+                        if ((0) < (uVar12))
+                        {
+                            uVar58 = 0;
+                            do
+                            {
+                                iVar16 = uVar58;
+                                pDVar21 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                pOVar47 = pDVar21.mPrefabObject;
+                                bVar8 = pOVar47 == null;
+                                if (bVar8)
+                                {
+                                    lVar39[uVar58].effectDatas = null;
+                                    uVar58 = (uVar58) + (1);
+                                    continue;
+                                }
+                                pGVar42 = lVar39[uVar58];
+                                lVar39[uVar58].mAnimationEventName = null;
+                                pGVar42.effectDatas = null;
+                                lVar39[uVar58].mOffsetPosition = Vector3.zero;
+                                lVar39[uVar58].mBasePositionTypeEnum = 0;
+                                lVar39[uVar58].mBaseTransform = null;
+                                pDVar22 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                
+                                switch (pDVar22.mBasePositionTypeEnum)
+                                {
+                                    case ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ATTACKER:
+                                        pGVar30 = new EffectResourceInfoStr[1];
+                                        pGVar42.effectDatas = pGVar30;
+                                        pUVar38 = UPResourceManager.Instance;
+                                        pDVar26 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                        pSVar25 = pDVar26.mPrefabObject.name;
+                                        pDVar27 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                        pOVar47 = pDVar27.mPrefabObject;
+                                        in_x4 = UtilityClass.StrFormat("ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ATTACKER_{0}", iVar16);
+                                        pAVar22_go = pUVar38.LoadResourceLimit<GameObject>(pSVar25, pOVar47, uVar45, in_x4);
+                                        pEVar20 = pAVar22_go.GetComponent<EffectData>();
+                                        pDVar30 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                        fVar2 = pDVar30.mOffsetPosition.x;
+                                        fVar1 = pDVar30.mOffsetPosition.y;
+                                        fVar3 = pDVar30.mOffsetPosition.z;
+                                        pGVar30 = pGVar42.effectDatas;
+                                        pGVar30[0].mEffectRes = pEVar20;
+                                        pGVar30[0].mOffset.x = fVar2;
+                                        pGVar30[0].mOffset.y = fVar1;
+                                        pGVar30[0].mOffset.z = fVar3;
+                                        pGVar30[0].mIsFollowOffsetByRotation = false;
+                                        break;
+                                    case ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.SELECT_TARGET:
+                                        pGVar30 = new EffectResourceInfoStr[1];
+                                        pGVar42.effectDatas = pGVar30;
+                                        pUVar38 = UPResourceManager.Instance;
+                                        pDVar28 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                        pSVar25 = pDVar28.mPrefabObject.name;
+                                        pDVar29 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                        pOVar47 = pDVar29.mPrefabObject;
+                                        in_x4 = UtilityClass.StrFormat("ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.SELECT_TARGET_{0}", iVar16);
+                                        pAVar22_go = pUVar38.LoadResourceLimit<GameObject>(pSVar25, pOVar47, 1, in_x4);
+                                        pEVar20 = pAVar22_go.GetComponent<EffectData>();
+                                        pDVar30 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                        fVar2 = pDVar30.mOffsetPosition.x;
+                                        fVar1 = pDVar30.mOffsetPosition.y;
+                                        fVar3 = pDVar30.mOffsetPosition.z;
+                                        pGVar30 = pGVar42.effectDatas;
+                                        pGVar30[0].mEffectRes = pEVar20;
+                                        pGVar30[0].mOffset.x = fVar2;
+                                        pGVar30[0].mOffset.y = fVar1;
+                                        pGVar30[0].mOffset.z = fVar3;
+                                        pGVar30[0].mIsFollowOffsetByRotation = false;
+                                        break;
+                                    case ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ALL_TARGET:
+                                        uVar15 = this.GetAllPartyMaxCharacterCount();
+                                        pGVar30 = new EffectResourceInfoStr[uVar15];
+                                        pGVar42.effectDatas = pGVar30;
+                                        if ((0) < (uVar15))
+                                        {
+                                            lVar44 = 0;
+                                            do
+                                            {
+                                                pUVar38 = UPResourceManager.Instance;
+                                                pDVar31 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                                pSVar25 = pDVar31.mPrefabObject.name;
+                                                pDVar36 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                                var pSVar19_go = pDVar36.mPrefabObject;
+                                                in_x4 = UtilityClass.StrFormat("ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ALL_TARGET_{0}", iVar16);
+                                                pAVar22_go = pUVar38.LoadResourceLimit<GameObject>(pSVar25, pSVar19_go, uVar15, in_x4);
+                                                pUVar40 = pAVar22_go.GetComponent<EffectData>();
+                                                pDVar32 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                                pGVar30 = pGVar42.effectDatas;
+                                                pGVar30[lVar44].mEffectRes = pUVar40;
+                                                pGVar30[lVar44].mOffset = pDVar32.mOffsetPosition;
+                                                pGVar30[lVar44].mIsFollowOffsetByRotation = false;
+                                                lVar44 = (lVar44) + 1;
+                                            } while (uVar15 != lVar44);
+                                        }
+                                        break;
+                                    case ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ALL_ATTACK_RANGE:
+                                        pTVar18 = TableManager.Instance;
+                                        local_2e0_skilldata = pTVar18.GetSkillTableLevelData(iVar9, JAGEBEIHFIP);
+                                        iVar13_e = local_2e0_skilldata.mRangeTypeEnum;
+                                        iVar14 = this.DFCHAKNAAID.GetAttackRangeTableID();
+                                        pGVar28 = GameInfo.Instance;
+                                        JNKMCIBLHJE = pGVar28.MaxTileCountOfAllRound();
+                                        uVar15 = BattleUtility.CalculateAttackRangeTotalCount(iVar14, iVar13_e, JNKMCIBLHJE);
+                                        pGVar30 = new EffectResourceInfoStr[uVar15];
+                                        pGVar42.effectDatas = pGVar30;
+                                        if ((0) < (uVar15))
+                                        {
+                                            lVar44 = 0;
+                                            do
+                                            {
+                                                pUVar38 = UPResourceManager.Instance;
+                                                pDVar33 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                                pSVar25 = pDVar33.mPrefabObject.name;
+                                                pDVar34 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                                pOVar47 = pDVar34.mPrefabObject;
+                                                in_x4 = UtilityClass.StrFormat("ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ALL_ATTACK_RANGE_{0}", iVar16);
+                                                pAVar22_go = pUVar38.LoadResourceLimit<GameObject>(pSVar25, pOVar47, uVar15, in_x4);
+                                                pUVar29 = pAVar22_go.GetComponent<EffectData>();
+                                                pDVar35 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                                pGVar30 = pGVar42.effectDatas;
+                                                pGVar30[lVar44].mEffectRes = pUVar29;
+                                                pGVar30[lVar44].mOffset = pDVar35.mOffsetPosition;
+                                                pGVar30[lVar44].mIsFollowOffsetByRotation = false;
+                                                lVar44 = (lVar44) + (0x18);
+                                            } while (lVar44 != uVar15);
+                                        }
+                                        break;
+                                }
+                                pDVar24 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                bVar8 = string.IsNullOrEmpty(pDVar24.mBaseTransformPath);
+                                if (!(bVar8))
+                                {
+                                    pTVar23 = this.PODKGCPKEGF.GetTransform();
+                                    pDVar25 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                    pTVar23 = pTVar23.Find(pDVar25.mBaseTransformPath);
+                                    lVar39[uVar58].mBaseTransform = pTVar23;
+                                }
+                                pDVar24_00 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                lVar39[uVar58].mOffsetPosition = pDVar24_00.mOffsetPosition;
+                                pDVar24_01 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                lVar39[uVar58].mAnimationEventName = pDVar24_01.mEventName;
+                                pDVar24_02 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
+                                lVar39[uVar58].mBasePositionTypeEnum = pDVar24_02.mBasePositionTypeEnum;
+                                uVar58 = (uVar58) + (1);
+                            } while ((uVar58) != (uVar12));
+                        }
+                    }
+                    uVar12 = this_01.Count;
+                    lVar23 = new DamageEffectInfoStr[uVar12];
+                    if ((0) < (uVar12))
+                    {
+                        int local_338 = 0;
+                        do
+                        {
+                            iVar16 = local_338;
+                            pDVar24_03_str = this_01[iVar16];
+                            pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                            bVar8 = pBVar24 != null;
+                            if (bVar8)
+                            {
+                                pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                pSVar25 = pBVar24.GetSkillDamageEffectDataName(local_364, iVar16);
+                                bVar8 = string.IsNullOrEmpty(pSVar25);
+                                if (!(bVar8))
+                                {
+                                    pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                    pDVar24_03_str = pBVar24.GetSkillDamageEffectDataName(local_364, iVar16);
+                                }
+                            }
+                            bVar8 = string.IsNullOrEmpty(pDVar24_03_str);
+                            if (bVar8)
+                            {
+                                uVar15 = lVar23.Length;
+                                lVar23[local_338].mEffectDatas = null;
+                                lVar23[local_338].mDamageDirection = new();
+                                lVar23[local_338].mDamageDirection.mIsActive = false;
+                                lVar23[local_338].mDamageDirection.mIsApplyMe = false;
+                                lVar23[local_338].mDamageDirection.mMoveCurve = null;
+                                lVar23[local_338].mDamageDirection.mLandingCameraAnimEventName = null;
+                                lVar23[local_338].mDamageDirection.mDurationOfFlight = 0.0f;
+                                lVar23[local_338].mDamageDirection.mVelocity_Down = 0.0f;
+                                lVar23[local_338].mDamageDirection.mVelocity_Up = 0.0f;
+                                lVar23[local_338].mDamageDirection.mMaxHeight = 0.0f;
+                                lVar23[local_338].mDamageScreenFlashStr = new();
+                                lVar23[local_338].mDamageScreenFlashStr.mSpriteName = null;
+                                lVar23[local_338].mDamageScreenFlashStr.mColor = new(0, 0, 0, 0);
+                                lVar23[local_338].mDamageScreenFlashStr.mOutTime = 0.0f;
+                                lVar23[local_338].mDamageScreenFlashStr.mInTime = 0.0f;
+                                lVar23[local_338].mDamageScreenFlashStr.mKeepTime = 0.0f;
+                            }
+                            else
+                            {
+                                pUVar38 = UPResourceManager.Instance;
+                                pAVar39 = pUVar38.LoadResourceLimit<SkillDamageEffectScriptableObjectData>(pDVar24_03_str, null, 5, null);
+                                lVar23[local_338].mDamageDirection.mDurationOfFlight = 0.0f;
+                                lVar23[local_338].mDamageDirection.mVelocity_Down = 0.0f;
+                                lVar23[local_338].mDamageDirection.mVelocity_Up = 0.0f;
+                                lVar23[local_338].mDamageDirection.mMaxHeight = 0.0f;
+                                lVar23[local_338].mDamageDirection.mLandingEffectList = null;
+                                lVar23[local_338].mDamageDirection.mIsActive = false;
+                                lVar23[local_338].mDamageDirection.mIsApplyMe = false;
+                                lVar23[local_338].mDamageDirection.mMoveCurve = null;
+                                lVar23[local_338].mDamageDirection.mLandingCameraAnimEventName = null;
+                                lVar23[local_338].mDamageDirection.mVelocity_Up = pAVar39.mDamageDirectionData.mVelocity_Up;
+                                lVar23[local_338].mDamageDirection.mMaxHeight = pAVar39.mDamageDirectionData.mMaxHeight;
+                                lVar23[local_338].mDamageDirection.mDurationOfFlight = pAVar39.mDamageDirectionData.mDurationOfFlight;
+                                lVar23[local_338].mDamageDirection.mVelocity_Down = pAVar39.mDamageDirectionData.mVelocity_Down;
+                                lVar23[local_338].mDamageDirection.mIsActive = pAVar39.mDamageDirectionData.mIsActive;
+                                lVar23[local_338].mDamageDirection.mIsApplyMe = pAVar39.mDamageDirectionData.mIsApplyMe;
+                                lVar23[local_338].mDamageDirection.mLandingCameraAnimEventName = pAVar39.mDamageDirectionData.mLandingCameraAnimEventName;
+                                lVar23[local_338].mDamageDirection.mMoveCurve = pAVar39.mDamageDirectionData.mMoveCurve;
+                                pOVar47 = pAVar39.mDamageDirectionData.mLandingEffectPrefab;
+                                bVar8 = pOVar47 != null;
+                                if (bVar8)
+                                {
+                                    pTVar18 = TableManager.Instance;
+                                    local_2e0_skilldata = pTVar18.GetSkillTableLevelData(iVar9, JAGEBEIHFIP);
+                                    iVar16_e = local_2e0_skilldata.mRangeTypeEnum;
+                                    iVar13 = local_2e0_skilldata.mTargetCount;
+                                    pLVar27 = new();
+                                    ppLVar60 = lVar23[local_338].mDamageDirection.mLandingEffectList;
+                                    ppLVar60 = pLVar27;
+                                    int pMVar43;
+                                    if ((iVar13) == (1))
+                                    {
+                                        pMVar43 = 1;
+                                    }
+                                    else
+                                    {
+                                        iVar13 = this.DFCHAKNAAID.GetAttackRangeTableID();
+                                        pGVar28 = GameInfo.Instance;
+                                        iVar14 = pGVar28.MaxTileCountOfAllRound();
+                                        uVar15 = BattleUtility.CalculateAttackRangeTotalCount(iVar13, iVar16, iVar14);
+                                        pMVar43 = uVar15;
+                                        if ((uVar15) < (1))
+                                        {
+                                            goto LAB_01dfc630;
+                                        }
+                                    }
+                                    do
+                                    {
+                                        pUVar38 = UPResourceManager.Instance;
+                                        pOVar47 = pAVar39.mDamageDirectionData.mLandingEffectPrefab;
+                                        pSVar25 = pOVar47.name;
+                                        in_x4 = null;
+                                        pAVar40_go = pUVar38.LoadResourceLimit<GameObject>(pSVar25, pAVar39.mDamageDirectionData.mLandingEffectPrefab, pMVar43, null);
+                                        pUVar29 = pAVar40_go.GetComponent<EffectData>();
+                                        pGVar51 = pAVar39.mDamageDirectionData;
+                                        pLVar27 = ppLVar60;
+                                        local_2e0_effrsc = new();
+                                        local_2e0_effrsc.mOffset = pGVar51.mLandingEffectOffset;
+                                        local_2e0_effrsc.mEffectRes = pUVar29;
+                                        local_2e0_effrsc.mIsFollowOffsetByRotation = false;
+                                        pLVar27.Add(local_2e0_effrsc);
+                                        uVar15 = pMVar43 - (1);
+                                        pMVar43 = uVar15;
+                                    } while ((uVar15) != (0));
+                                }
+                            LAB_01dfc630:
+                                bVar8 = pAVar39.mSkillDamageScreenFlash.IsActive();
+                                if (bVar8)
+                                {
+                                    lVar23[local_338].mDamageScreenFlashStr = new();
+                                    lVar23[local_338].mDamageScreenFlashStr.mInTime = pAVar39.mSkillDamageScreenFlash.mInTime;
+                                    lVar23[local_338].mDamageScreenFlashStr.mKeepTime = pAVar39.mSkillDamageScreenFlash.mKeepTime;
+                                    lVar23[local_338].mDamageScreenFlashStr.mOutTime = pAVar39.mSkillDamageScreenFlash.mOutTime;
+                                    pGVar49 = pAVar39.mSkillDamageScreenFlash;
+                                    lVar23[local_338].mDamageScreenFlashStr.mColor = pGVar49.mColor;
+                                    lVar23[local_338].mDamageScreenFlashStr.mSpriteName = pAVar39.mSkillDamageScreenFlash.mSpriteName;
+                                }
+                                bVar8 = string.IsNullOrEmpty(pAVar39.mHitCameraAnimEventName);
+                                if (!(bVar8))
+                                {
+                                    iVar16 = pAVar39.mHitCameraAnimEventName.Length;
+                                    if ((1) < (iVar16))
+                                    {
+                                        lVar23[local_338].mHitCameraAnimEventName = pAVar39.mHitCameraAnimEventName;
+                                    }
+                                }
+                                pOVar47 = pAVar39.mDamageEffectData.mPrefabObject;
+                                bVar8 = pOVar47 == null;
+                                if (bVar8)
+                                {
+                                    lVar23[local_338].mEffectDatas = null;
+                                }
+                                else
+                                {
+                                    pTVar18 = TableManager.Instance;
+                                    int pMVar43 = pMVar57;
+                                    local_2e0_skilldata = pTVar18.GetSkillTableLevelData(iVar9, JAGEBEIHFIP);
+                                    if ((local_2e0_skilldata.mTargetCount) == (1))
+                                    {
+                                        pMVar43 = 2;
+                                    }
+                                    else
+                                    {
+                                        iVar16 = this.GetEnemyPartyMaxCharacterCount();
+                                        pMVar43 = (iVar16) + (1);
+                                    }
+                                    pGVar30 = new EffectResourceInfoStr[pMVar43];
+                                    ppGVar61 = lVar23[local_338].mEffectDatas;
+                                    ppGVar61 = pGVar30;
+                                    if ((0) < (pMVar43))
+                                    {
+                                        lVar44 = 0;
+                                        do
+                                        {
+                                            pUVar38 = UPResourceManager.Instance;
+                                            pOVar47 = pAVar39.mDamageEffectData.mPrefabObject;
+                                            pSVar25 = pOVar47.name;
+                                            pAVar40_go = pUVar38.LoadResourceLimit<GameObject>(pSVar25, pAVar39.mDamageEffectData.mPrefabObject, pMVar43, null);
+                                            pUVar29 = pAVar40_go.GetComponent<EffectData>();
+                                            pGVar56 = pAVar39.mDamageEffectData;
+                                            pGVar30 = ppGVar61;
+                                            pGVar30[lVar44].mEffectRes = pUVar29;
+                                            pGVar30[lVar44].mOffset = pGVar56.mOffsetPosition;
+                                            pGVar30[lVar44].mIsFollowOffsetByRotation = false;
+                                            lVar44 = (lVar44) + 1;
+                                        } while ((pMVar43) != (lVar44));
+                                    }
+                                }
+                            }
+                            local_338 = (local_338) + (1);
+                        } while ((local_338) != (uVar12));
+                    }
+                    if (uVar17 == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
+                    {
+                        pTVar18 = TableManager.Instance;
+                        local_2e0_skilldata = pTVar18.GetSkillTableLevelData(iVar9, JAGEBEIHFIP);
+                        uVar58 = 0x10;
+                        if ((local_2e0_skilldata.mTargetCount) == (1))
+                        {
+                            uVar58 = 1;
+                        }
+                        lVar30 = new Projectile[uVar12, uVar58];
+                        if ((0) < (uVar12))
+                        {
+                            int uVar62 = 0;
+                            do
+                            {
+                                iVar16 = uVar62;
+                                pDVar36_s = this_00[iVar16];
+                                pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                bVar8 = pBVar24 != null;
+                                if (bVar8)
+                                {
+                                    pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                    pSVar25 = pBVar24.GetSkillDamageProjectileDataName(local_364, iVar16);
+                                    bVar8 = string.IsNullOrEmpty(pSVar25);
+                                    if (!(bVar8))
+                                    {
+                                        pBVar24 = this.DFCHAKNAAID.GetBattleToolScript();
+                                        pDVar36_s = pBVar24.GetSkillDamageProjectileDataName(local_364, iVar16);
+                                    }
+                                }
+                                bVar8 = string.IsNullOrEmpty(pDVar36_s);
+                                uVar50 = 0;
+                                if (bVar8)
+                                {
+                                    do
+                                    {
+                                        lVar30[uVar62, uVar50] = null;
+                                        uVar50 = (uVar50) + (1);
+                                    } while ((uVar50) < (uVar58));
+                                }
+                                else
+                                {
+                                    do
+                                    {
+                                        pUVar38 = UPResourceManager.Instance;
+                                        pMVar57 = uVar50;
+                                        pAVar40_go = pUVar38.LoadResourceLimit<GameObject>(pDVar36_s, null, uVar50, null);
+                                        pPVar37 = pAVar40_go.GetComponent<Projectile>();
+                                        lVar30[uVar62, uVar50] = pPVar37;
+                                        pPVar37 = pAVar40_go.GetComponent<Projectile>();
+                                        pPVar37.SetLoadResourceCountMax(uVar58);
+                                        uVar50 = (uVar50) + (1);
+                                    } while ((uVar50) < (uVar58));
+                                }
+                                uVar62 = (uVar62) + (1);
+                            } while ((uVar62) != (uVar12));
+                        }
+                    }
+                    else
+                    {
+                        lVar30 = null;
+                        uVar12 = 0;
+                        uVar58 = 0;
+                    }
+                    bVar8 = string.IsNullOrEmpty(uVar26);
+                    if (!(bVar8))
+                    {
+                        pUVar38 = UPResourceManager.Instance;
+                        in_x4 = null;
+                        pAVar40_scr = pUVar38.LoadResourceLimit<ScreenFlashEffectScriptableObjectData>(uVar26, null, 1, null);
+                        bVar8 = pAVar40_scr != null;
+                        if (bVar8)
+                        {
+                            bVar8 = pAVar40_scr.mSkillDamageScreenFlash.IsActive();
+                            if (bVar8)
+                            {
+                                this.DADODJNMGBE.mInTime = pAVar40_scr.mSkillDamageScreenFlash.mInTime;
+                                this.DADODJNMGBE.mKeepTime = pAVar40_scr.mSkillDamageScreenFlash.mKeepTime;
+                                this.DADODJNMGBE.mOutTime = pAVar40_scr.mSkillDamageScreenFlash.mOutTime;
+                                this.DADODJNMGBE.mColor = pAVar40_scr.mSkillDamageScreenFlash.mColor;
+                                this.DADODJNMGBE.mSpriteName = pAVar40_scr.mSkillDamageScreenFlash.mSpriteName;
+                            }
+                        }
+                    }
+                    uVar15 = local_364;
+                    if (((int)OAHNMHADEGA - 1) < (2))
+                    {
+                        this_02 = this.ODMLOHAHPMI.Keys;
+                        uVar15 = this_02.Count;
+                    }
+                    local_2e0_skillrsc = new();
+                    local_2e0_skillrsc.mProjectileArrayCount_First = uVar12;
+                    local_2e0_skillrsc.mProjectileArrayCount_Second = uVar58;
+                    local_2e0_skillrsc.mProjectile = lVar30;
+                    local_2e0_skillrsc.mProjectileIndex = 0;
+                    local_2e0_skillrsc.mDamageEffectInfo = lVar23;
+                    local_2e0_skillrsc.mAttackEffectInfo = lVar39;
+                    local_2e0_skillrsc.mAttackEffectResName = local_3a8;
+                    local_2e0_skillrsc.mSkillIndex = local_364;
+                    local_2e0_skillrsc.mScreenEffectInfo = new();
+                    this.ODMLOHAHPMI.Add(uVar15, local_2e0_skillrsc);
+                    if ((0) < (JAGEBEIHFIP))
+                    {
+                        pTVar18 = TableManager.Instance;
+                        local_2e0_skilldata = pTVar18.GetSkillTableLevelData(iVar9, JAGEBEIHFIP);
+                        var auStack_228 = local_2e0_skilldata;
+                        iVar16 = this.DFCHAKNAAID.GetGrade();
+                        if (((iVar16) < (auStack_180.mCharNeedGrade)) || ((auStack_180.mCharNeedGrade) == (1)))
+                        {
+                            iVar54 = 0;
+                            while (true)
+                            {
+                                iVar16 = auStack_228.mHitInfoList.Count;
+                                if ((iVar16) <= (iVar54))
+                                {
+                                    break;
+                                }
+                                GVar41 = auStack_228.mHitInfoList[iVar54];
+                                iVar55 = 0;
+                                while (true)
+                                {
+                                    iVar16 = GVar41.mSpellTableIDList.Count;
+                                    if ((iVar16) <= (iVar55))
+                                    {
+                                        break;
+                                    }
+                                    var iVar17 = GVar41.mSpellTableIDList[iVar55];
+                                    this.SetResourceID_SpellResource(iVar9, JAGEBEIHFIP, iVar17);
+                                    iVar55 = (iVar55) + (1);
+                                }
+                                iVar54 = (iVar54) + (1);
+                            }
+                        }
+                        else
+                        {
+                            this_03 = Inlined.FUN_01b285f8(auStack_228);
+                            iVar54 = 0;
+                            while (true)
+                            {
+                                iVar16 = this_03.Count;
+                                if ((iVar16) <= (iVar54))
+                                {
+                                    break;
+                                }
+                                GVar41 = this_03[iVar54];
+                                iVar55 = 0;
+                                while (true)
+                                {
+                                    iVar16 = GVar41.mSpellTableIDList.Count;
+                                    if ((iVar16) <= (iVar55))
+                                    {
+                                        break;
+                                    }
+                                    var iVar17 = GVar41.mSpellTableIDList[iVar55];
+                                    this.SetResourceID_SpellResource(iVar9, JAGEBEIHFIP, iVar17);
+                                    iVar55 = (iVar55) + (1);
+                                }
+                                iVar54 = (iVar54) + (1);
+                            }
+                        }
+                    }
+                    pTVar18 = TableManager.Instance;
+                    local_2e0_rsc = pTVar18.GetSkillResourceTable(iVar11);
+                    SoundHelper.PreLoadingResource(local_2e0_rsc.mBossSkillSound);
+                }
+                local_364 = (local_364) + (1);
+            } while ((local_364) != (uVar10));
+        }
+        if ((OAHNMHADEGA) == (BattlePawnResource.ESkillResourceLoadType.Base))
+        {
+            uVar10 = this.DFCHAKNAAID.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+        }
+        else
+        {
+            uVar10 = (OAHNMHADEGA) == (BattlePawnResource.ESkillResourceLoadType.Coop) ? 1 : 0;
+            if (((OAHNMHADEGA) != (BattlePawnResource.ESkillResourceLoadType.Coop)) && (bVar7))
+            {
+                uVar10 = this.DFCHAKNAAID.GetEquipmentSkillCount();
+            }
+        }
+        if ((0) < (uVar10))
+        {
+            iVar11 = 0;
+            do
+            {
+                if ((OAHNMHADEGA) == (BattlePawnResource.ESkillResourceLoadType.Base))
+                {
+                    local_2e0 = this.DFCHAKNAAID.GetNormalSkill(iVar11, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                    if ((local_2e0.mTargetTypeEnum) == ESKILL_TARGET_TYPE.EMPTY_TILE_IN_ATTACK_RANGE)
+                    {
+                        this_04 = Stage.Instance;
+                        if ((this_04) != (null))
+                        {
+                            this_04.CreateTileTargetMarkEffect();
+                            return;
+                        }
+                    }
+                }
+                else
+                {
+                    if ((OAHNMHADEGA) == (BattlePawnResource.ESkillResourceLoadType.Coop))
+                    {
+                        local_2e0 = this.DFCHAKNAAID.GetCoopAttackSkill();
+                        if ((local_2e0.mTargetTypeEnum) == ESKILL_TARGET_TYPE.EMPTY_TILE_IN_ATTACK_RANGE)
+                        {
+                            this_04 = Stage.Instance;
+                            if ((this_04) != (null))
+                            {
+                                this_04.CreateTileTargetMarkEffect();
+                                return;
+                            }
+                        }
+                    }
+                    else if (bVar7)
+                    {
+                        local_2e0 = this.DFCHAKNAAID.GetEquipmentSkill(iVar11);
+                        if ((local_2e0.mTargetTypeEnum) == ESKILL_TARGET_TYPE.EMPTY_TILE_IN_ATTACK_RANGE)
+                        {
+                            this_04 = Stage.Instance;
+                            if ((this_04) != (null))
+                            {
+                                this_04.CreateTileTargetMarkEffect();
+                                return;
+                            }
+                        }
+                    }
+                }
+                iVar11 = (iVar11) + (1);
+            } while ((iVar11) < (uVar10));
+        }
+        return;
+    }
+
+    public int GetAllPartyMaxCharacterCount()
+    {
+        bool bVar1;
+        SceneType UVar2;
+        int iVar3;
+        int iVar4;
+        UPSceneManager pUVar5;
+        BattlePawn x;
+
+        pUVar5 = UPSceneManager.Instance;
+        UVar2 = pUVar5.CurrentSceneType;
+        if ((UVar2) != (UPSceneManager.SceneType.Battle))
+        {
+            pUVar5 = UPSceneManager.Instance;
+            UVar2 = pUVar5.CurrentSceneType;
+            if ((UVar2) != (UPSceneManager.SceneType.BattleLoading))
+            {
+                return 1;
+            }
+        }
+        x = this.DFCHAKNAAID;
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            return 1;
+        }
+        iVar3 = this.Inner_GetMyPartyMaxCharacterCount();
+        iVar4 = this.Inner_GetEnemyPartyMaxCharacterCount();
+        return (iVar4) + (iVar3);
+    }
+
+    public int GetEnemyPartyMaxCharacterCount()
+    {
+        bool bVar1;
+        SceneType UVar2;
+        EPARTY_TYPE GVar3;
+        int iVar4;
+        UPSceneManager pUVar5;
+        BattlePawn x;
+
+        pUVar5 = UPSceneManager.Instance;
+        UVar2 = pUVar5.CurrentSceneType;
+        if ((UVar2) != (UPSceneManager.SceneType.Battle))
+        {
+            pUVar5 = UPSceneManager.Instance;
+            UVar2 = pUVar5.CurrentSceneType;
+            if ((UVar2) != (UPSceneManager.SceneType.BattleLoading))
+            {
+                return 1;
+            }
+        }
+        x = this.DFCHAKNAAID;
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            return 1;
+        }
+        GVar3 = this.DFCHAKNAAID.GetPartyType();
+        if (GVar3 != (GameDefine.EPARTY_TYPE.USER))
+        {
+            GVar3 = this.DFCHAKNAAID.GetPartyType();
+            if (GVar3 != (GameDefine.EPARTY_TYPE.USER_FRIEND))
+            {
+                iVar4 = this.Inner_GetMyPartyMaxCharacterCount();
+                return iVar4;
+            }
+        }
+        iVar4 = this.Inner_GetEnemyPartyMaxCharacterCount();
+        return iVar4;
+    }
+
+    public int Inner_GetEnemyPartyMaxCharacterCount()
+    {
+        bool bVar1;
+        SceneType UVar2;
+        int iVar3;
+        int iVar4;
+        UPSceneManager pUVar5;
+        TableManager this_00;
+        bool uVar6;
+        GameInfo pGVar7;
+        int iVar8;
+        BattlePawn x;
+        int NIAOLDPKEHA;
+        StageStr GStack_260;
+        StageStr GStack_168;
+        PlacementTableStr local_70;
+
+        pUVar5 = UPSceneManager.Instance;
+        UVar2 = pUVar5.CurrentSceneType;
+        if ((UVar2) != (UPSceneManager.SceneType.Battle))
+        {
+            pUVar5 = UPSceneManager.Instance;
+            UVar2 = pUVar5.CurrentSceneType;
+            if ((UVar2) != (UPSceneManager.SceneType.BattleLoading))
+            {
+                return 1;
+            }
+        }
+        x = this.DFCHAKNAAID;
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            return 1;
+        }
+        NIAOLDPKEHA = 0;
+        iVar8 = 0;
+        while (true)
+        {
+            pGVar7 = GameInfo.Instance;
+            iVar4 = pGVar7.TotalRoundCount;
+            if ((iVar4) <= (NIAOLDPKEHA))
+            {
+                return iVar8;
+            }
+            this_00 = TableManager.Instance;
+            pGVar7 = GameInfo.Instance;
+            if ((pGVar7) == (null))
+            {
+                break;
+            }
+            GStack_168 = pGVar7.CurrentStage;
+            GStack_260 = GStack_168;
+            local_70 = this_00.GetPlacementTable(GStack_260, NIAOLDPKEHA);
+            uVar6 = Inlined.FUN_01b27a88(local_70);
+            iVar3 = iVar8;
+            if (uVar6)
+            {
+                iVar3 = local_70.mCharacterPlacementList.Count;
+                if ((iVar3) <= (iVar8))
+                {
+                    iVar3 = iVar8;
+                }
+            }
+            iVar8 = iVar3;
+            NIAOLDPKEHA = (NIAOLDPKEHA) + (1);
+        }
+        return 0;
+    }
+
+    public int Inner_GetMyPartyMaxCharacterCount()
+    {
+        int iVar1;
+        bool bVar2;
+        SceneType UVar3;
+        int iVar4;
+        GameDefine.ESTAGE_TYPE GVar5;
+        UPSceneManager pUVar6;
+        UserInfo this_00;
+        List<ArrangedChar> this_01;
+        GameInfo this_02;
+        BattlePawn x;
+
+        pUVar6 = UPSceneManager.Instance;
+        UVar3 = pUVar6.CurrentSceneType;
+        if ((UVar3) != (UPSceneManager.SceneType.Battle))
+        {
+            pUVar6 = UPSceneManager.Instance;
+            UVar3 = pUVar6.CurrentSceneType;
+            if ((UVar3) != (UPSceneManager.SceneType.BattleLoading))
+            {
+                return 1;
+            }
+        }
+        x = this.DFCHAKNAAID;
+        bVar2 = x == null;
+        if (bVar2)
+        {
+            return 1;
+        }
+        this_00 = UserInfo.Instance;
+        this_01 = this_00.LoadArrangedChars(false);
+        iVar4 = this_01.Count;
+        iVar1 = 5;
+        if ((iVar4) != (0))
+        {
+            iVar1 = iVar4;
+        }
+        this_02 = GameInfo.Instance;
+        GVar5 = this_02.GetStageType();
+        if (GVar5 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            return (iVar1) + (1);
+        }
+        return iVar1;
+    }
+
+    public void SetResourceID_SpellResource(int JLOFOOFNILA, int INFBGBKDHFE, int GIPOKAFEPMB)
+    {
+        int MCEKLEHKBAF;
+        int iVar2;
+        string pSVar1;
+        string value;
+        string value_00;
+        string value_01;
+        bool bVar3;
+        int iVar4;
+        TableManager pTVar5;
+        GameObject this_00;
+        Transform pTVar6;
+        UPResourceManager pUVar7;
+        List<SpellResourceStr> pLVar8;
+        CommonRscEnumData.Data pCVar9;
+        EffectData pUVar10;
+        Dictionary<int, List<SpellResourceStr>> this_01;
+        EffectData pUVar11;
+        EffectData pUVar12;
+        EffectData pUVar13;
+        int iVar14;
+        SpellTableStr GStack_130;
+        SkillTableLevelDataStr local_e8;
+        CommonRscStr local_e8_rsc;
+        SpellResourceTableStr local_e8_spell;
+        SpellResourceStr local_e8_spellrsc;
+
+        pTVar5 = TableManager.Instance;
+        local_e8 = pTVar5.GetSkillTableLevelData(JLOFOOFNILA, INFBGBKDHFE);
+        pTVar5 = TableManager.Instance;
+        GStack_130 = pTVar5.GetSpellTable(GIPOKAFEPMB);
+        iVar2 = local_e8.mTargetCount;
+        if ((GStack_130.mTypeEnum) == ESPELL_TYPE.PROVOCATION)
+        {
+            pTVar5 = TableManager.Instance;
+            pCVar9 = CommonRscEnumData.mResourceName_ProvocationGuide;
+            local_e8_rsc = pTVar5.GetCommonRscInfo(pCVar9.mId);
+            pUVar7 = UPResourceManager.Instance;
+            this_00 = pUVar7.LoadResource<GameObject>(local_e8_rsc.mRsc1, null, -(1), null, UPSoundManager.Type.None);
+            this.KCKJNCNJJLC = this_00;
+            pTVar6 = this_00.transform;
+            pTVar6 = UtilityClass.FindRecursiveChildTransform(pTVar6, "bone_point");
+            this.IEAAMEHGJLF = pTVar6;
+            UtilityClass.SetActiveSafe(this.KCKJNCNJJLC, false);
+        }
+        else if (GStack_130.mTypeEnum == ESPELL_TYPE.MAKE_BLANK_TILE)
+        {
+            this.DFCHAKNAAID.MakeBlankTileResource();
+        }
+        if (((GStack_130.mTargetGroupEnum) == ESPELL_TARGET_GROUP_TYPE.IN_SKILL_TARGET) && ((iVar2) == (1)))
+        {
+            iVar4 = 1;
+        } else
+        {
+            iVar4 = 1;
+            switch (GStack_130.mTargetTypeEnum)
+            {
+                case ESPELL_TARGET_TYPE.ME:
+                case ESPELL_TARGET_TYPE.SELECT_TARGET:
+                case ESPELL_TARGET_TYPE.BOSS:
+                case ESPELL_TARGET_TYPE.HP_PERCENT_LOWEST_IN_SOURCE_PARTY:
+                case ESPELL_TARGET_TYPE.CURRENT_ATTACK_VALUE_HIGHEST_IN_SOURCE_PARTY:
+                case ESPELL_TARGET_TYPE.RANDOM_IN_SOURCE_PARTY:
+                case ESPELL_TARGET_TYPE.HP_PERCENT_LOWEST:
+                case ESPELL_TARGET_TYPE.ATTACK_VALUE_HIGHEST:
+                case ESPELL_TARGET_TYPE.RANDOM:
+                    break;
+                default:
+                    iVar4 = this.GetAllPartyMaxCharacterCount();
+                    iVar4 = (iVar4) + (1);
+                    break;
+                case ESPELL_TARGET_TYPE.MY_PARTY:
+                    iVar4 = this.GetMyPartyMaxCharacterCount();
+                    iVar4 = (iVar4) + (1);
+                    break;
+                case ESPELL_TARGET_TYPE.ENEMY_PARTY:
+                    iVar4 = this.GetEnemyPartyMaxCharacterCount();
+                    iVar4 = (iVar4) + (1);
+                    break;
+                case ESPELL_TARGET_TYPE.ME_AND_TARGET:
+                    iVar4 = 2;
+                    break;
+            }
+        }
+        if (iVar4 == 0)
+        {
+            iVar4 = 1;
+        }
+        if (GStack_130.mTypeEnum == ESPELL_TYPE.CHANGE_POSITION
+            || GStack_130.mTypeEnum == ESPELL_TYPE.CHANGE_POSITION_RETURN
+            || GStack_130.mTypeEnum == ESPELL_TYPE.CHANGE_POSITION_DIRECTION
+            || GStack_130.mTypeEnum == ESPELL_TYPE.CHANGE_POSITION_RETURN_DIRECTION)
+        {
+            iVar4 = (iVar4) + (1);
+        }
+        if ((0) < (iVar4))
+        {
+            iVar14 = 0;
+            MCEKLEHKBAF = (iVar4) + (1);
+            do
+            {
+                pTVar5 = TableManager.Instance;
+                local_e8_spell = pTVar5.GetSpellResourceTableBySpellTableID(GIPOKAFEPMB);
+                value_01 = local_e8_spell.mDamageEffectStr;
+                value_00 = local_e8_spell.mDestroyEffectStr;
+                value = local_e8_spell.mKeepEffectStr;
+                pSVar1 = local_e8_spell.mOnceEffectStr;
+                bVar3 = string.IsNullOrEmpty(local_e8_spell.mOnceEffectStr);
+                pUVar10 = null;
+                if (!(bVar3))
+                {
+                    pUVar7 = UPResourceManager.Instance;
+                    pUVar10 = pUVar7.LoadComponentLimit<EffectData>(pSVar1, MCEKLEHKBAF, "mOnceEffectStr");
+                }
+                bVar3 = string.IsNullOrEmpty(value);
+                pUVar11 = null;
+                if (!(bVar3))
+                {
+                    pUVar7 = UPResourceManager.Instance;
+                    pUVar11 = pUVar7.LoadComponentLimit<EffectData>(value, MCEKLEHKBAF, "mKeepEffectStr");
+                }
+                bVar3 = string.IsNullOrEmpty(value_00);
+                pUVar13 = null;
+                if (!(bVar3))
+                {
+                    pUVar7 = UPResourceManager.Instance;
+                    pUVar13 = pUVar7.LoadComponentLimit<EffectData>(value_00, MCEKLEHKBAF, "mDestroyEffectStr");
+                }
+                bVar3 = string.IsNullOrEmpty(value_01);
+                pUVar12 = null;
+                if (!(bVar3))
+                {
+                    pUVar7 = UPResourceManager.Instance;
+                    pUVar12 = pUVar7.LoadComponentLimit<EffectData>(value_01, MCEKLEHKBAF, "mDamageEffectStr");
+                }
+                bVar3 = this.HDNKLENGNAN.ContainsKey(GIPOKAFEPMB);
+                if (!(bVar3))
+                {
+                    this_01 = this.HDNKLENGNAN;
+                    pLVar8 = new();
+                    this_01.Add(GIPOKAFEPMB, pLVar8);
+                }
+                pLVar8 = this.HDNKLENGNAN[GIPOKAFEPMB];
+                local_e8_spellrsc = new();
+                local_e8_spellrsc.mOnce = pUVar10;
+                local_e8_spellrsc.mKeep = pUVar11;
+                local_e8_spellrsc.mDamage = pUVar12;
+                local_e8_spellrsc.mDestroy = pUVar13;
+                pLVar8.Add(local_e8_spellrsc);
+                iVar14 = (iVar14) + (1);
+            } while ((iVar14) < (iVar4));
+        }
+        return;
+    }
+
+    public int GetMyPartyMaxCharacterCount()
+    {
+        bool bVar1;
+        SceneType UVar2;
+        EPARTY_TYPE GVar3;
+        int iVar4;
+        UPSceneManager pUVar5;
+        BattlePawn x;
+
+        pUVar5 = UPSceneManager.Instance;
+        UVar2 = pUVar5.CurrentSceneType;
+        if ((UVar2) != (UPSceneManager.SceneType.Battle))
+        {
+            pUVar5 = UPSceneManager.Instance;
+            UVar2 = pUVar5.CurrentSceneType;
+            if ((UVar2) != (UPSceneManager.SceneType.BattleLoading))
+            {
+                return 1;
+            }
+        }
+        x = this.DFCHAKNAAID;
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            return 1;
+        }
+        GVar3 = this.DFCHAKNAAID.GetPartyType();
+        if (GVar3 != (GameDefine.EPARTY_TYPE.USER))
+        {
+            GVar3 = this.DFCHAKNAAID.GetPartyType();
+            if (GVar3 != (GameDefine.EPARTY_TYPE.USER_FRIEND))
+            {
+                iVar4 = this.Inner_GetEnemyPartyMaxCharacterCount();
+                return iVar4;
+            }
+        }
+        iVar4 = this.Inner_GetMyPartyMaxCharacterCount();
+        return iVar4;
+    }
+
 }

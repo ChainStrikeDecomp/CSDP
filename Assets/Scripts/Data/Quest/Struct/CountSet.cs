@@ -19,5 +19,12 @@ namespace Quest.Struct
             mCondValue = BMANPJIDLIO;
             mWorkType = BJNMJLJEPAF;
         }
+
+        public void ResetValue()
+        {
+            this.mValue = 0;
+            return;
+        }
+
     }
 }

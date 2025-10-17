@@ -457,7 +457,7 @@ public class UI_Video : BaseSubUI
         iVar1 = this.GPALPMBAOHK;
         iVar2 = this.EOHIOMCEHJK.GetVideoHeight();
         iVar3 = this.EOHIOMCEHJK.GetVideoWidth();
-        iVar2 = Mathf.CeilToInt(((iVar1) / (iVar2)) * (iVar3));
+        iVar2 = Mathf.CeilToInt((((float)iVar1) / ((float)iVar2)) * ((float)iVar3));
         this.HOEBGKOHCJD = iVar2;
         this_00 = this.EOHIOMCEHJK.transform;
         uStack_50 = new(this.HOEBGKOHCJD, this.GPALPMBAOHK);

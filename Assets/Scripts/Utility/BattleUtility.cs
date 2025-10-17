@@ -337,4 +337,68 @@ public class BattleUtility
         return VVar1;
     }
 
+    public static int CalculateAttackRangeTotalCount(int FGGGBHAEMIN, GameDefine.ESKILL_RANGE_TYPE DMAOBFPEHBO, int JNKMCIBLHJE)
+    {
+        int iVar2;
+        TableManager this_00;
+        uint uVar4;
+        long lVar5;
+        int index;
+        float fVar6;
+        float fVar7;
+        Vector2 VVar8;
+        Vector2 local_90;
+
+        if (((int)DMAOBFPEHBO) < (3))
+        {
+            this_00 = TableManager.Instance;
+        }
+        else
+        {
+            this_00 = TableManager.Instance;
+            FGGGBHAEMIN = (int)DMAOBFPEHBO;
+        }
+        var local_90_range = this_00.GetAttackRangeTable(FGGGBHAEMIN);
+        if (local_90_range.mAttackRangeTypeEnum == ECHAR_ATTACK_RANGE_TYPE.ROOK
+            || local_90_range.mAttackRangeTypeEnum == ECHAR_ATTACK_RANGE_TYPE.BISHOP
+            || local_90_range.mAttackRangeTypeEnum == ECHAR_ATTACK_RANGE_TYPE.KING
+            || local_90_range.mAttackRangeTypeEnum == ECHAR_ATTACK_RANGE_TYPE.QUEEN
+            || local_90_range.mAttackRangeTypeEnum == ECHAR_ATTACK_RANGE_TYPE.WIDE_QUEEN
+            || local_90_range.mAttackRangeTypeEnum == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_DIAGONAL
+            || local_90_range.mAttackRangeTypeEnum == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_JUMP)
+        {
+            uVar4 = 0;
+            JNKMCIBLHJE = 1;
+            while (true)
+            {
+                if ((local_90_range.mCheckDirectionValue.Length) <= (uVar4))
+                {
+                    break;
+                }
+                lVar5 = uVar4;
+                uVar4 = (uVar4) + (1);
+                JNKMCIBLHJE = (local_90_range.mCheckDirectionValue[lVar5]) + (JNKMCIBLHJE);
+            }
+        }
+        else if (DMAOBFPEHBO != GameDefine.ESKILL_RANGE_TYPE.ALL)
+        {
+            index = 0;
+            JNKMCIBLHJE = 1;
+            while (true)
+            {
+                iVar2 = local_90_range.mCheckPositionXList.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                fVar6 = local_90_range.mCheckPositionXList[index];
+                fVar7 = local_90_range.mCheckPositionYList[index];
+                local_90 = new(fVar6, fVar7);
+                VVar8 = BattleUtility.ConvertVector2ToInt(local_90);
+                JNKMCIBLHJE = (JNKMCIBLHJE) + ((((VVar8.x) < (100.0f)) && ((VVar8.y) < (100.0f))) ? 1 : 0);
+                index = (index) + (1);
+            }
+        }
+        return JNKMCIBLHJE;
+    }
 }

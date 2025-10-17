@@ -93,6 +93,40 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         public InnerCameraParamFloat mPhaseChangeSpell;
     }
 
+    public float DungeonIntroEnd_Time
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr GStack_138;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                GStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mDungeonIntroEnd_Time.mIsOverride)
+                {
+                    return BStack_1f8.mDungeonIntroEnd_Time.mValue;
+                }
+            }
+            if ((this.OOJHBADHOKK) != (null))
+            {
+                var GStack_138_cam = this.OOJHBADHOKK[0];
+                return GStack_138_cam.mDungeonIntroEnd_Time.mValue;
+            }
+            return 0;
+        }
+    }
+
     public int DungeonIntroFovFrom
     {
         get

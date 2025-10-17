@@ -1,0 +1,35 @@
+{
+    "sceneName": "BattleLoading",
+    "objects": [
+        {
+            "assetName": "BattleLoadingSceneController",
+            "collection": "level5",
+            "pathId": "1",
+            "enabled": true,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "level5",
+                    "pathId": "2",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)"
+                    }
+                },
+                {
+                    "className": "BattleLoadingSceneController",
+                    "collection": "level5",
+                    "pathId": "5",
+                    "builtin": false,
+                    "propertyReprs": {}
+                }
+            ],
+            "materialDeps": []
+        }
+    ]
+}
