@@ -52,7 +52,7 @@ public class UI_WorldBoss_Attack : BaseMainUI
         public eTYPE mType;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         TweenPosition this_00;

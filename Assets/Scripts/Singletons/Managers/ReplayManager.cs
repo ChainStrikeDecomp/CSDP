@@ -153,4 +153,9 @@ public class ReplayManager : SingletonT<ReplayManager>
             return;
         }
     }
+
+    internal Dictionary<int, List<JoinBattleCharacterStr>> GetBattleJoinCharacterInfo(bool EDKAPBPKMJD, int NMAOPELFPDP)
+    {
+        throw new NotImplementedException();
+    }
 }

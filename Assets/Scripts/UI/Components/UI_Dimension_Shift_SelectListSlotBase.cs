@@ -10,7 +10,7 @@ public class UI_Dimension_Shift_SelectListSlotBase : MonoBehaviour
     public Action<GameDefine.DimensionShiftTableDataStr> mCallback_click;
     protected GameObject MEALKGLPBFJ;
 
-    public void Awake()
+    public virtual void Awake()
     {
         int iVar1;
         Transform pTVar2;
@@ -72,7 +72,7 @@ public class UI_Dimension_Shift_SelectListSlotBase : MonoBehaviour
         }
     }
 
-    private void DoClick()
+    protected virtual void DoClick()
     {
         throw new NotImplementedException();
     }

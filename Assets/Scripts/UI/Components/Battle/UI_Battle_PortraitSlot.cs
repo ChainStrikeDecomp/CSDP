@@ -5,7 +5,7 @@ using static GameDefine;
 
 public class UI_Battle_PortraitSlot : MonoBehaviour
 {
-    private int _BMEKKHBMEKE_k__BackingField;
+    public int _BMEKKHBMEKE_k__BackingField;
     private UISprite ADPGKHJFOIO;
     private UISprite GBACGFILNNI;
     private UILabel JNOCGLGJCKH;

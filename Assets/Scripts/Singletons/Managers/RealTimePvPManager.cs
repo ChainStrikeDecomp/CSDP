@@ -481,4 +481,23 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         return this_00;
     }
 
+    internal bool GetMatchingUserDungeonLoadingComplete()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal List<EquipmentObj> GetUserInstalledEquipList(int FCPIJADDPDE)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool GetDoingSynchronization()
+    {
+        return this.NAKJHHNEFDP;
+    }
+
+    public RealTimePvPManager.ETURN_ORDER GetTurnOrder()
+    {
+        return this.POLIMJIFNIF;
+    }
 }

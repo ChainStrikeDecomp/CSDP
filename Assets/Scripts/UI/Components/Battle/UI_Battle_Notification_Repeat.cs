@@ -175,4 +175,13 @@ public class UI_Battle_Notification_Repeat : MonoBehaviour
         return;
     }
 
+    public void SetLayer(int NLMDKEGPCAH)
+    {
+        Transform AFLMBLNFPKE;
+        string IBNNNEKJJJF;
+        AFLMBLNFPKE = this.transform;
+        IBNNNEKJJJF = LayerMask.LayerToName(NLMDKEGPCAH);
+        UtilityClass.ChangeLayersRecursively(AFLMBLNFPKE, IBNNNEKJJJF);
+        return;
+    }
 }

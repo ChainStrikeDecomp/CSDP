@@ -22,7 +22,7 @@ public class UI_Dimension_Shift_SelectListSlot_Born : UI_Dimension_Shift_SelectL
         this.AEFFFFDHIHL = -(1);
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         Transform pTVar2;

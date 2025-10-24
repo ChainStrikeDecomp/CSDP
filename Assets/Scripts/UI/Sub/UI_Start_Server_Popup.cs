@@ -16,7 +16,7 @@ public class UI_Start_Server_Popup : BaseSubUI
         GGELHKCFNAA = new();
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         bool bVar1;
         Transform pTVar2;

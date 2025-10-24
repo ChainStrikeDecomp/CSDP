@@ -76,7 +76,7 @@ public class InputAction : UnityEngine.Object
         return;
     }
 
-    internal void SetPriorityTargetAuto_ByTargetAIOption()
+    internal virtual void SetPriorityTargetAuto_ByTargetAIOption()
     {
         throw new NotImplementedException();
     }
@@ -87,4 +87,9 @@ public class InputAction : UnityEngine.Object
         return;
     }
 
+    public void NotifyPrepareRound()
+    {
+        this.InnerNotifyPrepareRound();
+        return;
+    }
 }

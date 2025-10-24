@@ -1,6 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static GameDefine;
 
 public class UI_Battle_DamageGroup : BaseSubUI
 {
@@ -57,5 +60,92 @@ public class UI_Battle_DamageGroup : BaseSubUI
             }
         }
     }
+
+    public void SetStrikeMode(bool KEFOPNLKPKH, int NLMDKEGPCAH)
+    {
+        int iVar1;
+        UI_Battle_Damage pDVar2;
+        Transform AFLMBLNFPKE;
+        string IBNNNEKJJJF;
+        int index;
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.ECFIIOHDFNL.Count;
+            if ((iVar1) <= (index))
+            {
+                AFLMBLNFPKE = this.transform;
+                IBNNNEKJJJF = LayerMask.LayerToName(NLMDKEGPCAH);
+                UtilityClass.ChangeLayersRecursively(AFLMBLNFPKE, IBNNNEKJJJF);
+                return;
+            }
+            pDVar2 = this.ECFIIOHDFNL[index];
+            if ((pDVar2) == (null))
+            {
+                break;
+            }
+            index = (index) + (1);
+            pDVar2._EHMACIIIMED_k__BackingField = KEFOPNLKPKH;
+        }
+    }
+
+    public void ShowDamage(BattlePawn AJJEPFPPHON, DamageStr JLEKDMHMOMJ)
+    {
+        UI_Battle_Damage this_00;
+        DamageStr GStack_c0;
+        DamageStr auStack_78;
+
+        this_00 = this.GetFirstUI();
+        auStack_78 = JLEKDMHMOMJ;
+        GStack_c0 = auStack_78;
+        this_00.ShowDamage(AJJEPFPPHON, GStack_c0);
+        return;
+    }
+
+    public void ShowSpell(BattlePawn AJJEPFPPHON, SpellTableStr JKAPBKMDFHI, int GJFGDJHLAGM)
+    {
+        bool bVar1;
+        List<Action> pLVar3;
+        IEnumerator routine;
+        BattlePawn key;
+        Dictionary<BattlePawn, List<Action>> this_01;
+        Dictionary<BattlePawn, List<Action>> ppDVar5;
+        SpellTableStr auStack_88;
+        UI_Battle_Damage pOVar2;
+
+        auStack_88 = JKAPBKMDFHI;
+        pOVar2 = this.GetFirstUI();
+        ppDVar5 = this.JCBCMEKMNKL;
+        bVar1 = ppDVar5.ContainsKey(AJJEPFPPHON);
+        this_01 = ppDVar5;
+        key = AJJEPFPPHON;
+        if (!(bVar1))
+        {
+            pLVar3 = new();
+            this_01.Add(key, pLVar3);
+            pLVar3 = ppDVar5[AJJEPFPPHON];
+            // binds: AJJEPFPPHON, GJFGDJHLAGM, auStack_88, pOVar2
+            pLVar3.Add(UI_Battle_DamageGroup_c_DisplayClass7_0__ShowSpell_b__0);
+            routine = this.CheckAppliedSpells(AJJEPFPPHON);
+            this.StartCoroutine(routine);
+            return;
+        }
+        pLVar3 = this_01[key];
+        // binds: AJJEPFPPHON, GJFGDJHLAGM, auStack_88, pOVar2
+        pLVar3.Add(UI_Battle_DamageGroup_c_DisplayClass7_0__ShowSpell_b__1);
+        return;
+    }
+
+    public void ShowText(BattlePawn AJJEPFPPHON, SpellTableStr PDJEHDKOFFI)
+    {
+        int FGNBLEPEEJI;
+        UI_Battle_Damage this_00;
+
+        this_00 = this.GetFirstUI();
+        FGNBLEPEEJI = this.GetIndex(AJJEPFPPHON);
+        this_00.ShowText(AJJEPFPPHON, PDJEHDKOFFI, FGNBLEPEEJI);
+        return;
+    }
+
 
 }

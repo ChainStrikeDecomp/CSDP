@@ -972,4 +972,120 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         this.StartCoroutine(routine);
         return;
     }
+
+    public void LoadPlayScene(string MIKHKKCGIMP, Action CEHDOIIFLBC)
+    {
+        SceneType iVar1;
+        UPResourceManager this_01;
+        IEnumerator routine;
+
+        this_01 = UPResourceManager.Instance;
+        this_01.CheckOverAssetsOnMemory();
+        iVar1 = this._HHHPCDLDNOP_k__BackingField;
+        this._HHHPCDLDNOP_k__BackingField = SceneType.Battle;
+        this.DCLNBFFHNEK = iVar1;
+        routine = this.LoadSceneAsync("Change", () =>
+        {
+            EDevicePerformanceType GVar1;
+            UPResourceManager this_00;
+            IEnumerator routine;
+
+            GVar1 = DeviceInfo.GetDeviceMemoryType();
+            if ((GVar1) < (GameDefine.EDevicePerformanceType.Normal))
+            {
+                this_00 = UPResourceManager.Instance;
+                this_00.ClearMemoryAndResource();
+            }
+
+            routine = this.LoadSceneAsync(MIKHKKCGIMP, () =>
+            {
+                bool bVar1;
+                GameDefine.ESTAGE_TYPE GVar2;
+                GameInfo this_00;
+                RealTimePvPManager this_01;
+                TimeController this_02;
+                IEnumerator routine;
+
+                this._KLKFKHIODIG_k__BackingField = SceneType.Battle;
+                this.SceneChanged(UPSceneManager.SceneType.Battle);
+                this_00 = GameInfo.Instance;
+                GVar2 = this_00.GetStageType();
+                if (GVar2 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                {
+                    this_01 = RealTimePvPManager.Instance;
+                    bVar1 = this_01.GetDoingSynchronization();
+                    if (bVar1)
+                    {
+                        this_02 = TimeController.Instance;
+                        this_02.SetFastMode(true);
+                    }
+                }
+                if (CEHDOIIFLBC != (null))
+                {
+                    CEHDOIIFLBC.Invoke();
+                }
+                if ((this._HHHPCDLDNOP_k__BackingField) == SceneType.Battle)
+                {
+                    if ((this.LDAMCNHHLOH) != (false))
+                    {
+                        routine = this.CoroutineGameStart();
+                        this.StartCoroutine(routine);
+                        return;
+                    }
+                }
+                return;
+            });
+            this.StartCoroutine(routine);
+            return;
+        });
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    public IEnumerator CoroutineGameStart()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        WaitForSecondsRealtime this_00;
+        UIManager this_01;
+        UPSceneManager this_02;
+        AssetBundle x;
+        float fVar2;
+        float GKPDDKJCDHD = 1.0f;
+
+        while (true)
+        {
+            this_02 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                Time.timeScale = GKPDDKJCDHD;
+                this_02.LDAMCNHHLOH = false;
+                this_02.GameStart(true);
+                this_01 = UIManager.Instance;
+                this_01.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                x = this_02.BCNHBBFEDCM;
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    this_02.BCNHBBFEDCM.Unload(true);
+                    this_02.BCNHBBFEDCM = null;
+                }
+                fVar2 = Time.timeScale;
+                GKPDDKJCDHD = fVar2;
+                Time.timeScale = 0.0001f;
+                this_00 = new(1.0f);
+                HNDLHAEMIJF = this_00;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+    }
 }

@@ -18,7 +18,7 @@ public class UI_Ready_Arena : Base_UI_Ready
         throw new NotImplementedException();
     }
 
-    protected new void Awake()
+    public override void Awake()
     {
         throw new NotImplementedException();
     }

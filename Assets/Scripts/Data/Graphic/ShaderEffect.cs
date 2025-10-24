@@ -32,4 +32,20 @@ public class ShaderEffect
         this.mTo = 1.0f;
         this.mPropertyName = "_DissolveVal";
     }
+
+    public void Init(Pawn AJJEPFPPHON)
+    {
+        int iVar1;
+        this.mPawn = AJJEPFPPHON;
+        iVar1 = Shader.PropertyToID(this.mPropertyName);
+        this.mIDProperty = iVar1;
+        return;
+    }
+
+    public void Play()
+    {
+        this.mPlayTime = 0.0f;
+        this.mPlay = true;
+        return;
+    }
 }

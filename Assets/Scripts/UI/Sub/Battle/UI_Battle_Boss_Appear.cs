@@ -14,7 +14,7 @@ public class UI_Battle_Boss_Appear : BaseSubUI
     private WaitForSeconds IOGJAPNPEBD;
     private WaitForSeconds CGHIBKNHPKD;
 
-    public new void Awake()
+    public override void Awake()
     {
         UIManager this_00;
         Transform OHJPMCMDAFE;

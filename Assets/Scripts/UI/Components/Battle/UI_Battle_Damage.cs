@@ -16,7 +16,7 @@ public class UI_Battle_Damage : MonoBehaviour
     private bool GHFBFNBOAMI;
     private BattlePawn FILHEECGAEO;
     private int LAKCHBIFDOA;
-    private bool _EHMACIIIMED_k__BackingField;
+    public bool _EHMACIIIMED_k__BackingField;
 
     public struct Spell_WithValue
     {

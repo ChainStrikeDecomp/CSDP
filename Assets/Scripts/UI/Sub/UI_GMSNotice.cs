@@ -4,7 +4,7 @@ public class UI_GMSNotice : BaseSubUI
 {
     private UILabel BJBLIMPOEOH;
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         UILabel pUVar2;

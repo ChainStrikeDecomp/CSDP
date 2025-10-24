@@ -289,8 +289,7 @@ public class UI_Community_Chat : BaseSubUI
         }
     }
 
-
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         GameObject pGVar2;

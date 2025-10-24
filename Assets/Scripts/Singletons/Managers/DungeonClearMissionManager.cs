@@ -57,4 +57,41 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
         }
         return;
     }
+
+    public void NotifyPrepareRound(int NIAOLDPKEHA)
+    {
+        int iVar1;
+        List<InnerDungeonClearMissionTableStr> pLVar2;
+        GameInfo this_00;
+        int index;
+        Dictionary<int, List<InnerDungeonClearMissionTableStr>> this_01;
+        InnerDungeonClearMissionTableStr local_180;
+        InnerDungeonClearMissionTableStr local_160;
+        StageStr local_160_stage;
+
+        this_01 = this.AIJOMDMLLJG.mClearMissionInfoByRoundDictionary;
+        pLVar2 = this_01[(NIAOLDPKEHA) + (1)];
+        this.BDCIKPJIBDN = pLVar2;
+        this_00 = GameInfo.Instance;
+        local_160_stage = this_00.CurrentStage;
+        if (local_160_stage.mBattle_mode == ESTAGE_BATTLE_TYPE.WAVE)
+        {
+            index = 0;
+            while (true)
+            {
+                iVar1 = this.BDCIKPJIBDN.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                local_180 = this.BDCIKPJIBDN[index];
+                local_160 = local_180;
+                local_160.mIsClear = false;
+                this.BDCIKPJIBDN[index] = local_160;
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
 }

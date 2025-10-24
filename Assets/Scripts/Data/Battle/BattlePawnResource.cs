@@ -129,7 +129,7 @@ public class BattlePawnResource : PawnResource
         this.JJIBKEJDINO = this_02;
         this.PODKGCPKEGF = JOLNENHDAAN;
         this.DFCHAKNAAID = JOLNENHDAAN as BattlePawn;
-        this.SetResourceID_CommonResource(ALPCFOBOJJK);
+        this.SetResourceID_CommonResource(ALPCFOBOJJK, GBOKKMKAPFM);
         pLVar2 = LoadingTimeProfiler.Instance;
         pGVar3 = Array.Empty<object>();
         pSVar4 = UtilityClass.StrFormat("Pawn Skill", pGVar3);
@@ -159,6 +159,7 @@ public class BattlePawnResource : PawnResource
         CustomSpellResourceData pDVar3;
         UPResourceManager pUVar4;
         EffectData pOVar5;
+        GameObject pOVar5_go;
         GameObject pAVar6;
         BattlePawn x_00;
         int index;
@@ -168,7 +169,7 @@ public class BattlePawnResource : PawnResource
         EffectData pEVar9;
         EffectData pEVar10;
         EffectData pEVar11;
-        short iVar12;
+        int iVar12;
         CustomSpellResourceStr local_88;
 
         x_00 = this.DFCHAKNAAID;
@@ -190,7 +191,7 @@ public class BattlePawnResource : PawnResource
                     pDVar3 = x.customSpellResDataList[index];
                     if (pDVar3.mSpellTypeValue == (0))
                     {
-                        iVar12 = pDVar3.mSpellType;
+                        iVar12 = (int)pDVar3.mSpellType;
                     }
                     else
                     {
@@ -202,8 +203,8 @@ public class BattlePawnResource : PawnResource
                     {
                         pUVar4 = UPResourceManager.Instance;
                         pSVar7 = pDVar3.mOnce.name;
-                        pOVar5 = pDVar3.mOnce.gameObject;
-                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5, 5, null);
+                        pOVar5_go = pDVar3.mOnce.gameObject;
+                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5_go, 5, null);
                         pEVar8 = pAVar6.GetComponent<EffectData>();
                     }
                     pOVar5 = pDVar3.mKeep;
@@ -213,8 +214,8 @@ public class BattlePawnResource : PawnResource
                     {
                         pUVar4 = UPResourceManager.Instance;
                         pSVar7 = pDVar3.mKeep.name;
-                        pOVar5 = pDVar3.mKeep.gameObject;
-                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5, 5, null);
+                        pOVar5_go = pDVar3.mKeep.gameObject;
+                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5_go, 5, null);
                         pEVar9 = pAVar6.GetComponent<EffectData>();
                     }
                     var x_01 = pDVar3.mDestroy;
@@ -224,8 +225,8 @@ public class BattlePawnResource : PawnResource
                     {
                         pUVar4 = UPResourceManager.Instance;
                         pSVar7 = pDVar3.mDestroy.name;
-                        pOVar5 = pDVar3.mDestroy.gameObject;
-                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5, 5, null);
+                        pOVar5_go = pDVar3.mDestroy.gameObject;
+                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5_go, 5, null);
                         pEVar10 = pAVar6.GetComponent<EffectData>();
                     }
                     pOVar5 = pDVar3.mDamage;
@@ -235,8 +236,8 @@ public class BattlePawnResource : PawnResource
                     {
                         pUVar4 = UPResourceManager.Instance;
                         pSVar7 = pDVar3.mDamage.name;
-                        pOVar5 = pDVar3.mDamage.gameObject;
-                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5, 5, null);
+                        pOVar5_go = pDVar3.mDamage.gameObject;
+                        pAVar6 = pUVar4.LoadResourceLimit<GameObject>(pSVar7, pOVar5_go, 5, null);
                         pEVar11 = pAVar6.GetComponent<EffectData>();
                     }
                     this_00 = this.JJIBKEJDINO;
@@ -255,8 +256,6 @@ public class BattlePawnResource : PawnResource
 
     public void SetResourceID_CommonResource(EPARTY_TYPE ALPCFOBOJJK, JoinBattleCharacterStr GBOKKMKAPFM)
     {
-        float fVar1;
-        ushort uVar2;
         int iVar3;
         bool bVar4;
         int iVar5;
@@ -265,6 +264,7 @@ public class BattlePawnResource : PawnResource
         GameObject this_00;
         Animator this_01;
         RuntimeAnimatorController pOVar7;
+        GameObject pOVar7_go;
         string pSVar8;
         StringBuilder this_02;
         StringBuilder this_03;
@@ -274,7 +274,6 @@ public class BattlePawnResource : PawnResource
         TableManager pTVar12;
         EffectData pEVar13;
         EffectData[] pEVar14;
-        long lVar15;
         Stage pSVar17;
         EffectData[,] pEVar18;
         int uVar19;
@@ -285,7 +284,6 @@ public class BattlePawnResource : PawnResource
         CommonRscEnumData.Data pCVar23;
         EPAWN_ANIMATION_TYPE cVar24;
         Pawn pPVar25;
-        List<AnimationEffectData> pLVar26;
         int uVar27;
         ulong uVar28;
         CharacterAttackRangeTableStr GStack_280;
@@ -297,7 +295,8 @@ public class BattlePawnResource : PawnResource
         CharacterTableStr GStack_118;
 
         GStack_118 = new();
-        auStack_250 = Inlined.FUN_01b271f0(GBOKKMKAPFM);
+        auStack_250 = new();
+        Inlined.FUN_01b271f0(ref auStack_250, GBOKKMKAPFM);
         pSVar20 = auStack_250.mSkillAnimatorControllerNameStr;
         bVar4 = this.DFCHAKNAAID.IsBattleToolSceneCharacter();
         pSVar8 = auStack_250.mAnimatorControllerNameStr;
@@ -491,15 +490,15 @@ public class BattlePawnResource : PawnResource
             }
         }
         pPVar25 = this.PODKGCPKEGF;
-        pOVar7 = pPVar25.GetSummonGimmickChangePositionEffect();
-        bVar4 = pOVar7 != null;
+        pOVar7_go = pPVar25.GetSummonGimmickChangePositionEffect();
+        bVar4 = pOVar7_go != null;
         if (bVar4)
         {
             pPVar25 = this.PODKGCPKEGF;
-            pOVar7 = pPVar25.GetSummonGimmickChangePositionEffect();
+            pOVar7_go = pPVar25.GetSummonGimmickChangePositionEffect();
             pUVar10 = UPResourceManager.Instance;
-            pSVar20 = pOVar7.name;
-            pEVar13 = pUVar10.LoadComponentLimit<EffectData>(pSVar20, pOVar7, 1, null);
+            pSVar20 = pOVar7_go.name;
+            pEVar13 = pUVar10.LoadComponentLimit<EffectData>(pSVar20, pOVar7_go, 1, null);
             this.MIJHJOGNFMD.mSummonGimmickChangePositionEffect = pEVar13;
         }
         cVar24 = EPAWN_ANIMATION_TYPE.APPEAR;
@@ -1039,7 +1038,7 @@ public class BattlePawnResource : PawnResource
                                         iVar13 = this.DFCHAKNAAID.GetAttackRangeTableID();
                                         pGVar28 = GameInfo.Instance;
                                         iVar14 = pGVar28.MaxTileCountOfAllRound();
-                                        uVar15 = BattleUtility.CalculateAttackRangeTotalCount(iVar13, iVar16, iVar14);
+                                        uVar15 = BattleUtility.CalculateAttackRangeTotalCount(iVar13, iVar16_e, iVar14);
                                         pMVar43 = uVar15;
                                         if ((uVar15) < (1))
                                         {
@@ -1748,4 +1747,348 @@ public class BattlePawnResource : PawnResource
         return iVar4;
     }
 
+    public EffectData GetSpellEffect(int GIPOKAFEPMB, BattlePawnResource.ESpellEffectTimingType MOKODHJDIMO)
+    {
+        bool bVar1;
+        int iVar2;
+        List<SpellResourceStr> pLVar3;
+        int index;
+        EffectData this_00;
+        SpellResourceStr local_80;
+
+        bVar1 = this.HDNKLENGNAN.ContainsKey(GIPOKAFEPMB);
+        if (bVar1)
+        {
+            index = 0;
+            while (true)
+            {
+                pLVar3 = this.HDNKLENGNAN[GIPOKAFEPMB];
+                iVar2 = pLVar3.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                switch (MOKODHJDIMO)
+                {
+                    case BattlePawnResource.ESpellEffectTimingType.Once:
+                        pLVar3 = this.HDNKLENGNAN[GIPOKAFEPMB];
+                        local_80 = pLVar3[index];
+                        this_00 = local_80.mOnce;
+                        break;
+                    case BattlePawnResource.ESpellEffectTimingType.Keep:
+                        pLVar3 = this.HDNKLENGNAN[GIPOKAFEPMB];
+                        local_80 = pLVar3[index];
+                        this_00 = local_80.mKeep;
+                        break;
+                    case BattlePawnResource.ESpellEffectTimingType.Destroy:
+                        pLVar3 = this.HDNKLENGNAN[GIPOKAFEPMB];
+                        local_80 = pLVar3[index];
+                        this_00 = local_80.mDestroy;
+                        break;
+                    case BattlePawnResource.ESpellEffectTimingType.Damage:
+                        pLVar3 = this.HDNKLENGNAN[GIPOKAFEPMB];
+                        local_80 = pLVar3[index];
+                        this_00 = local_80.mDamage;
+                        break;
+                    default:
+                        this_00 = null;
+                        break;
+                }
+                bVar1 = this_00 == null;
+                if (!(bVar1))
+                {
+                    bVar1 = this_00.GetIsPlaying();
+                    if (!(bVar1))
+                    {
+                        return this_00;
+                    }
+                }
+                index = (index) + (1);
+            }
+        }
+        return null;
+    }
+
+    public void PlayScreenEffect(BattlePawn MBNAGAINMGP, int CGJMPPHBDIJ)
+    {
+        bool bVar1;
+        int iVar2;
+        int item;
+        BattleCamera this_00;
+        List<int> this_01;
+        BattlePartyManager this_02;
+        Stage this_03;
+        int IDMNGAEOCBB;
+        PawnSkillResourceStr BStack_c0;
+
+        bVar1 = this.ODMLOHAHPMI.ContainsKey(CGJMPPHBDIJ);
+        if (bVar1)
+        {
+            BStack_c0 = this.ODMLOHAHPMI[CGJMPPHBDIJ];
+            if ((BStack_c0.mScreenEffectInfo.mIsSetData) != (false))
+            {
+                BStack_c0 = this.ODMLOHAHPMI[CGJMPPHBDIJ];
+                this_00 = BattleCamera.Instance;
+                this_00.SetScreenEffect(BStack_c0.mScreenEffectInfo.mBackColor);
+                this_01 = new();
+                iVar2 = MBNAGAINMGP.GetUID();
+                this_01.Add(iVar2);
+                iVar2 = MBNAGAINMGP.GetTargetUIDCount();
+                IDMNGAEOCBB = 0;
+                while (true)
+                {
+                    if ((iVar2) <= (IDMNGAEOCBB))
+                    {
+                        break;
+                    }
+                    item = MBNAGAINMGP.GetTargetUID(IDMNGAEOCBB);
+                    this_01.Add(item);
+                    IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                }
+                iVar2 = MBNAGAINMGP.GetUID();
+                bVar1 = this_01.Contains(iVar2);
+                if (!(bVar1))
+                {
+                    iVar2 = MBNAGAINMGP.GetUID();
+                    this_01.Add(iVar2);
+                }
+                this_02 = BattlePartyManager.Instance;
+                this_02.SetScreenEffect(BStack_c0.mScreenEffectInfo.mDirectionType, this_01);
+                this_03 = Stage.Instance;
+                this_03.SetScreenEffect(BStack_c0.mScreenEffectInfo.mDirectionType);
+            }
+        }
+        return;
+    }
+
+    public EffectData GetCurrent_SpecialDamage(BattlePawn FMDACMJKPGK, int CGJMPPHBDIJ, int BPBEAEPEJDM, Vector3 LOAFJAFLDFN)
+    {
+        int uVar1;
+        int iVar2;
+        bool bVar3;
+        int iVar4;
+        List<int> this_00;
+        EffectResourceInfoStr[] pGVar6;
+        int iVar7;
+        Vector3 VVar8;
+        PawnSkillResourceStr BStack_158;
+        BattlePawnSkillStr auStack_108;
+        PawnSkillResourceStr auStack_108_rsc;
+
+        VVar8 = Vector3.zero;
+        LOAFJAFLDFN = VVar8;
+        this_00 = new();
+        iVar7 = 0;
+        while (true)
+        {
+            iVar4 = FMDACMJKPGK.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if ((iVar4) <= (iVar7))
+            {
+                break;
+            }
+            auStack_108 = FMDACMJKPGK.GetNormalSkill(iVar7, GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if (auStack_108.mIsPassive == (false))
+            {
+                this_00.Add(iVar7);
+            }
+            iVar7 = (iVar7) + (1);
+        }
+        iVar4 = this_00[CGJMPPHBDIJ];
+        bVar3 = this.ODMLOHAHPMI.ContainsKey(iVar4);
+        if (bVar3)
+        {
+            auStack_108_rsc = this.ODMLOHAHPMI[iVar4];
+            if ((BPBEAEPEJDM) < (0))
+            {
+                return null;
+            }
+            if (auStack_108_rsc.mDamageEffectInfo.Length <= (BPBEAEPEJDM))
+            {
+                return null;
+            }
+            auStack_108_rsc = this.ODMLOHAHPMI[iVar4];
+            uVar1 = auStack_108_rsc.mDamageEffectInfo[BPBEAEPEJDM].useIndex;
+            BStack_158 = this.ODMLOHAHPMI[iVar4];
+            if ((BStack_158.mDamageEffectInfo[BPBEAEPEJDM].mEffectDatas) == (null))
+            {
+                iVar7 = 1;
+            }
+            else
+            {
+                auStack_108_rsc = this.ODMLOHAHPMI[iVar4];
+                pGVar6 = auStack_108_rsc.mDamageEffectInfo[BPBEAEPEJDM].mEffectDatas;
+                iVar7 = pGVar6.Length;
+            }
+            auStack_108_rsc = this.ODMLOHAHPMI[iVar4];
+            iVar2 = 0;
+            if ((iVar7) != (0))
+            {
+                iVar2 = ((uVar1) + (1)) / (iVar7);
+            }
+            auStack_108_rsc.mDamageEffectInfo[BPBEAEPEJDM].useIndex = ((uVar1) + (1)) - ((iVar2) * (iVar7));
+            BStack_158 = this.ODMLOHAHPMI[iVar4];
+            if ((BStack_158.mDamageEffectInfo[BPBEAEPEJDM].mEffectDatas) != (null))
+            {
+                auStack_108_rsc = this.ODMLOHAHPMI[iVar4];
+                pGVar6 = auStack_108_rsc.mDamageEffectInfo[BPBEAEPEJDM].mEffectDatas;
+                if ((pGVar6) != (null))
+                {
+                    if ((uVar1) < (pGVar6.Length))
+                    {
+                        return pGVar6[uVar1].mEffectRes;
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    public EffectData GetCustomSpellEffect(ESPELL_TYPE BCOMEAPPIDP, BattlePawnResource.ESpellEffectTimingType MOKODHJDIMO)
+    {
+        int iVar1;
+        int index;
+        CustomSpellResourceStr local_78;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.JJIBKEJDINO.Count;
+            if ((iVar1) <= (index))
+            {
+                return null;
+            }
+            local_78 = this.JJIBKEJDINO[index];
+            if ((local_78.mSpellType) == BCOMEAPPIDP)
+            {
+                break;
+            }
+            index = (index) + (1);
+        }
+        switch (MOKODHJDIMO)
+        {
+            case BattlePawnResource.ESpellEffectTimingType.Once:
+                break;
+            case BattlePawnResource.ESpellEffectTimingType.Keep:
+                if ((this.JJIBKEJDINO) != (null))
+                {
+                    local_78 = this.JJIBKEJDINO[index];
+                    return local_78.mSpellResource.mKeep;
+                }
+                break;
+            case BattlePawnResource.ESpellEffectTimingType.Destroy:
+                if ((this.JJIBKEJDINO) != (null))
+                {
+                    local_78 = this.JJIBKEJDINO[index];
+                    return local_78.mSpellResource.mDestroy;
+                }
+                break;
+            case BattlePawnResource.ESpellEffectTimingType.Damage:
+                if ((this.JJIBKEJDINO) != (null))
+                {
+                    local_78 = this.JJIBKEJDINO[index];
+                    return local_78.mSpellResource.mDamage;
+                }
+                break;
+            default:
+                return null;
+        }
+        if ((this.JJIBKEJDINO) != (null))
+        {
+            local_78 = this.JJIBKEJDINO[index];
+            return local_78.mSpellResource.mOnce;
+        }
+        return null;
+    }
+
+    public String GetDamageCameraAnim(BattlePawn FMDACMJKPGK, int CGJMPPHBDIJ, int BPBEAEPEJDM)
+    {
+        bool bVar1;
+        int iVar2;
+        List<int> this_00;
+        string pSVar4;
+        int IDMNGAEOCBB;
+        BattlePawnSkillStr auStack_108;
+        PawnSkillResourceStr auStack_108_rsc;
+
+        pSVar4 = String.Empty;
+        this_00 = new();
+        IDMNGAEOCBB = 0;
+        while (true)
+        {
+            iVar2 = FMDACMJKPGK.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if ((iVar2) <= (IDMNGAEOCBB))
+            {
+                break;
+            }
+            auStack_108 = FMDACMJKPGK.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if (auStack_108.mIsPassive == (false))
+            {
+                this_00.Add(IDMNGAEOCBB);
+            }
+            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+        }
+        iVar2 = this_00[CGJMPPHBDIJ];
+        bVar1 = this.ODMLOHAHPMI.ContainsKey(iVar2);
+        if (bVar1)
+        {
+            auStack_108_rsc = this.ODMLOHAHPMI[iVar2];
+            if (((-(1)) < (BPBEAEPEJDM)) && ((BPBEAEPEJDM) < auStack_108_rsc.mDamageEffectInfo.Length))
+            {
+                auStack_108_rsc = this.ODMLOHAHPMI[iVar2];
+                pSVar4 = auStack_108_rsc.mDamageEffectInfo[BPBEAEPEJDM].mHitCameraAnimEventName;
+            }
+        }
+        return pSVar4;
+    }
+
+    public DamageScreenFlashStr GetDamageScreenFlash(BattlePawn FMDACMJKPGK, int CGJMPPHBDIJ, int BPBEAEPEJDM)
+    {
+        bool bVar4;
+        int iVar5;
+        List<int> this_00;
+        int IDMNGAEOCBB;
+        BattlePawnSkillStr auStack_108;
+        PawnSkillResourceStr auStack_108_rsc;
+
+        this_00 = new();
+        IDMNGAEOCBB = 0;
+        while (true)
+        {
+            iVar5 = FMDACMJKPGK.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if ((iVar5) <= (IDMNGAEOCBB))
+            {
+                break;
+            }
+            auStack_108 = FMDACMJKPGK.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if (auStack_108.mIsPassive == (false))
+            {
+                this_00.Add(IDMNGAEOCBB);
+            }
+            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+        }
+        iVar5 = this_00[CGJMPPHBDIJ];
+        bVar4 = this.ODMLOHAHPMI.ContainsKey(iVar5);
+        if (bVar4)
+        {
+            auStack_108_rsc = this.ODMLOHAHPMI[iVar5];
+            if (((BPBEAEPEJDM) < auStack_108_rsc.mDamageEffectInfo.Length) && ((-(1)) < (BPBEAEPEJDM)))
+            {
+                auStack_108_rsc = this.ODMLOHAHPMI[iVar5];
+                if (auStack_108_rsc.mDamageEffectInfo != (null))
+                {
+                    if ((BPBEAEPEJDM) < auStack_108_rsc.mDamageEffectInfo.Length)
+                    {
+                        return auStack_108_rsc.mDamageEffectInfo[BPBEAEPEJDM].mDamageScreenFlashStr;
+                    }
+                }
+            }
+        }
+        return new();
+    }
+
+    public void SetResourceSpecialDamage(EffectData HHHAAPFAKPI)
+    {
+        this.OIEMGIJDJJI = HHHAAPFAKPI;
+        return;
+    }
 }

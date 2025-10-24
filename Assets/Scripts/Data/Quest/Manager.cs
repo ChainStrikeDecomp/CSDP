@@ -11,7 +11,7 @@ using static UPResourceManager;
 
 namespace Quest
 {
-    public class Manager
+    public static class Manager
     {
         private static readonly int JCNLENIGIDB;
         private static List<GameDefine.QuestAchievementObj> GINANJDKLAK;
@@ -744,7 +744,7 @@ namespace Quest
             } while (true);
         }
 
-        public void Counting(HighCond JFJENMNBEAN, int LNENGBAHBKI)
+        public static void Counting(HighCond JFJENMNBEAN, int LNENGBAHBKI)
         {
             short sVar1;
             bool bVar2;

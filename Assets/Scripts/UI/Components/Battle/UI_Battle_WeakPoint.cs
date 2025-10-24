@@ -10,7 +10,7 @@ public class UI_Battle_WeakPoint : MonoBehaviour
     private int HJBAKMCLLNM;
     private string PDDCFLLLGBN;
 
-    public void Awake()
+    public virtual void Awake()
     {
         InitResolution();
     }

@@ -208,4 +208,436 @@ public class BattlePawnStatus : UnityEngine.Object
         }
     }
 
+    public void SetHPValue_Current(int LEAMPJFHAOA)
+    {
+        bool bVar1;
+        int iVar2;
+        int LNENGBAHBKI;
+        int iVar3;
+        GameInfo this_00;
+        UI_Battle this_01;
+        ObscuredInt OVar4;
+
+        OVar4 = this.GJDOHNNONPF.mHPValue;
+        LNENGBAHBKI = LEAMPJFHAOA;
+        if (9999998 < (LNENGBAHBKI))
+        {
+            LNENGBAHBKI = 9999999;
+        }
+        iVar2 = (OVar4);
+        if (((LNENGBAHBKI) == (0)) && ((0) < (iVar2)))
+        {
+            this.PODKGCPKEGF.SetDieThisTurn(true);
+        }
+        OVar4 = this.BFIPKDKNEIG.mHPValue;
+        iVar2 = (OVar4);
+        if ((iVar2) < (LNENGBAHBKI))
+        {
+            OVar4 = this.BFIPKDKNEIG.mHPValue;
+            LNENGBAHBKI = (OVar4);
+        }
+        this.PODKGCPKEGF.CheckHPSharePawn(LNENGBAHBKI);
+        OVar4 = (LNENGBAHBKI);
+        this.GJDOHNNONPF.mHPValue = OVar4;
+        iVar2 = (OVar4);
+        iVar3 = (this.BFIPKDKNEIG.mHPValue);
+        if ((iVar2) == (iVar3))
+        {
+            this.PODKGCPKEGF.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.CHARACTER_FULL_HP);
+        }
+        this_00 = GameInfo.Instance;
+        bVar1 = this_00.IsAutoBattle;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_01 = UI_Battle.Instance;
+        this_01.ShowPortraits(true);
+        return;
+    }
+
+    public int GetAttackValue_Current()
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        AppliedSpellStr GStack_1e8;
+
+        bVar1 = this.PODKGCPKEGF.IsAppliedSpell(GameDefine.ESPELL_TYPE.FIXED_STAT_ATTACK, false);
+        if (!(bVar1))
+        {
+            value = this.GJDOHNNONPF.mAttackValue;
+            iVar2 = value;
+            return iVar2;
+        }
+        GStack_1e8 = this.PODKGCPKEGF.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.FIXED_STAT_ATTACK);
+        return GStack_1e8.mSpellInfo.mChangeValue01;
+    }
+
+    public int GetAttackValue_Origin()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.BFIPKDKNEIG.mAttackValue;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetCoopAttackValue_Current()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.GJDOHNNONPF.mCoopAttackValue;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetCoopAttackValue_Origin()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.BFIPKDKNEIG.mCoopAttackValue;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetCriticalDamageDecreaseRate_Current()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.GJDOHNNONPF.mCriticalDamageDecreaseRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetCriticalDamageRate_Current()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.GJDOHNNONPF.mCriticalDamageRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetCriticalDamageRate_Origin()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.BFIPKDKNEIG.mCriticalDamageRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetCriticalDefenseRate_Current()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.GJDOHNNONPF.mCriticalDefenseRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetCriticalRate_Current()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.GJDOHNNONPF.mCriticalRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetCriticalRate_Origin()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.BFIPKDKNEIG.mCriticalRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetDefenseValue_Current()
+    {
+        ObscuredInt value;
+        bool bVar1;
+        int iVar2;
+        AppliedSpellStr GStack_1e8;
+
+        bVar1 = this.PODKGCPKEGF.IsAppliedSpell(GameDefine.ESPELL_TYPE.FIXED_STAT_DEFENSE, false);
+        if (!(bVar1))
+        {
+            value = this.GJDOHNNONPF.mDefenseValue;
+            iVar2 = (value);
+            return iVar2;
+        }
+        GStack_1e8 = this.PODKGCPKEGF.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.FIXED_STAT_DEFENSE);
+        return GStack_1e8.mSpellInfo.mChangeValue01;
+    }
+
+    public int GetDefenseValue_Origin()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.BFIPKDKNEIG.mDefenseValue;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetSpellHitRate_Current()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.GJDOHNNONPF.mSpellHitRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetSpellHitRate_Origin()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.BFIPKDKNEIG.mSpellHitRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetSpellResistanceRate_Current()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.GJDOHNNONPF.mSpellResistanceRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public int GetSpellResistanceRate_Origin()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.BFIPKDKNEIG.mSpellResistanceRate;
+        iVar1 = (value);
+        return iVar1;
+    }
+
+    public void SetAttackValue_Current(int LEAMPJFHAOA)
+    {
+        bool bVar1;
+        int value;
+        BattlePawn x;
+        ObscuredInt OVar2;
+
+        x = this.PODKGCPKEGF;
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            bVar1 = this.PODKGCPKEGF.IsMutation();
+            if ((0) >= (LEAMPJFHAOA) && bVar1)
+            {
+                value = 1;
+            }
+        }
+        OVar2 = (value);
+        this.GJDOHNNONPF.mAttackValue = OVar2;
+        return;
+    }
+
+    public void SetCoopAttackValue_Current(int LEAMPJFHAOA)
+    {
+        bool bVar1;
+        int value;
+        BattlePawn x;
+        ObscuredInt OVar2;
+        x = this.PODKGCPKEGF;
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            bVar1 = this.PODKGCPKEGF.IsMutation();
+            if ((0) >= (LEAMPJFHAOA) && bVar1)
+            {
+                value = 1;
+            }
+        }
+        OVar2 = (value);
+        this.GJDOHNNONPF.mCoopAttackValue = OVar2;
+        return;
+    }
+
+    public void SetCriticalDamageDecreaseRate_Current(int LEAMPJFHAOA)
+    {
+        ObscuredInt OVar1;
+        OVar1 = (LEAMPJFHAOA);
+        this.GJDOHNNONPF.mCriticalDamageDecreaseRate = OVar1;
+        return;
+    }
+
+    public void SetCriticalDamageRate_Current(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+        value = UtilityClass.CheckMinMax_CriticalDamageRate(LEAMPJFHAOA);
+        OVar1 = (value);
+        this.GJDOHNNONPF.mCriticalDamageRate = OVar1;
+        return;
+    }
+
+    public void SetCriticalDefenseRate_Current(int LEAMPJFHAOA)
+    {
+        ObscuredInt OVar1;
+        OVar1 = (LEAMPJFHAOA);
+        this.GJDOHNNONPF.mCriticalDefenseRate = OVar1;
+        return;
+    }
+
+    public void SetCriticalRate_Current(int LEAMPJFHAOA)
+    {
+        ObscuredInt OVar1;
+        OVar1 = (LEAMPJFHAOA);
+        this.GJDOHNNONPF.mCriticalRate = OVar1;
+        return;
+    }
+
+    public void SetDefenseValue_Current(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = (value);
+        this.GJDOHNNONPF.mDefenseValue = OVar1;
+        return;
+    }
+
+    public void SetHPValue_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = (value);
+        this.BFIPKDKNEIG.mHPValue = OVar1;
+        return;
+    }
+
+    public void SetHPValue_Zero()
+    {
+        ObscuredInt OVar1;
+
+        OVar1 = (0);
+        this.GJDOHNNONPF.mHPValue = OVar1;
+        return;
+    }
+
+    public void SetSpellHitRate_Current(int LEAMPJFHAOA)
+    {
+        ObscuredInt OVar1;
+        OVar1 = (LEAMPJFHAOA);
+        this.GJDOHNNONPF.mSpellHitRate = OVar1;
+        return;
+    }
+
+    public void SetSpellResistanceRate_Current(int LEAMPJFHAOA)
+    {
+        ObscuredInt OVar1;
+        OVar1 = (LEAMPJFHAOA);
+        this.GJDOHNNONPF.mSpellResistanceRate = OVar1;
+        return;
+    }
+
+    public void ResetWaveBattlePawnStatus(int BPFACAFDGBG, WaveTableStr LFFIFAEIBNB, int ABHFMFJJJKM)
+    {
+        int a;
+        int iVar1;
+        WaveManager this_00;
+        TableManager pTVar2;
+        int iVar3;
+        BattlePawnStatStr GStack_2f8;
+        CharacterTableStr GStack_258;
+        BattlePawnStatStr local_1a0;
+        BattlePawnStatStr GStack_100;
+
+        GStack_100 = new();
+        local_1a0 = new();
+        this_00 = WaveManager.Instance;
+        iVar1 = this_00.GetCurrentRepeatWaveCount();
+        ABHFMFJJJKM = (ABHFMFJJJKM) + ((LFFIFAEIBNB.mLevelUp) * (iVar1));
+        pTVar2 = TableManager.Instance;
+        GStack_258 = pTVar2.GetCharacterTable(BPFACAFDGBG);
+        a = ABHFMFJJJKM;
+        iVar3 = (a) - (GStack_258.mMaxLevel);
+        iVar1 = Mathf.Min(a, GStack_258.mMaxLevel);
+        ABHFMFJJJKM = iVar1;
+        pTVar2 = TableManager.Instance;
+        GStack_2f8 = pTVar2.GetCharStat(BPFACAFDGBG, ABHFMFJJJKM, 0);
+        GStack_100 = GStack_2f8;
+        this.CopyStatusStr(GStack_100);
+        if ((0) < (iVar3))
+        {
+            local_1a0 = new();
+            iVar1 = LFFIFAEIBNB.mStatUpAttack;
+            local_1a0.mAttackValue = (iVar1);
+            local_1a0.mDefenseValue = (LFFIFAEIBNB.mStatUpDefense);
+            local_1a0.mHPValue = (LFFIFAEIBNB.mStatUpHp);
+            local_1a0.mCoopAttackValue = (LFFIFAEIBNB.mStatUpCoopAttack);
+            do
+            {
+                this.PlusStat(GStack_100, local_1a0);
+                iVar3 = (iVar3) + (-(1));
+            } while ((iVar3) != (0));
+        }
+        return;
+    }
+
+    public void SetHPValue_Share(int LNENGBAHBKI)
+    {
+        int iVar1;
+        int iVar2;
+        ObscuredInt OVar3;
+        OVar3 = this.GJDOHNNONPF.mHPValue;
+        iVar1 = (OVar3);
+        if (((LNENGBAHBKI) == (0)) && ((0) < (iVar1)))
+        {
+            this.PODKGCPKEGF.SetDieThisTurn(true);
+        }
+        OVar3 = (LNENGBAHBKI);
+        this.GJDOHNNONPF.mHPValue = OVar3;
+        iVar1 = (OVar3);
+        iVar2 = (this.BFIPKDKNEIG.mHPValue);
+        if ((iVar1) == (iVar2))
+        {
+            this.PODKGCPKEGF.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.CHARACTER_FULL_HP);
+            return;
+        }
+        return;
+    }
+
+
 }

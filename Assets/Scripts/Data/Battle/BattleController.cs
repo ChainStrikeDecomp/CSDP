@@ -606,4 +606,29 @@ public class BattleController : UnityEngine.Object
         return;
     }
 
+    public void NotifyPrepareRound()
+    {
+        bool uVar1;
+        InputAction this_00;
+
+        this.BHFAOMOJMAL = this.HFHOBOHMKPC;
+        var local_58 = this.JNOFPEBKJHB.GetEnumerator();
+        uVar1 = local_58.MoveNext();
+        while (true)
+        {
+            if (!uVar1)
+            {
+                return;
+            }
+            var auVar2 = local_58.Current;
+            var local_68 = auVar2;
+            this_00 = local_68.Value;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.NotifyPrepareRound();
+            uVar1 = local_58.MoveNext();
+        }
+    }
 }

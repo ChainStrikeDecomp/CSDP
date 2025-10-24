@@ -134,7 +134,7 @@ public class UI_Collection_Info_Popup : BaseSubUI
         return;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         int uVar1;
         bool bVar3;

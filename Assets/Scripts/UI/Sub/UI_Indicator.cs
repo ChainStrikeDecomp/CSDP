@@ -1,6 +1,6 @@
 public class UI_Indicator : BaseSubUI
 {
-    public new void Awake()
+    public override void Awake()
     {
         UIManager this_00;
 

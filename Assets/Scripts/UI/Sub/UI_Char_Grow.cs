@@ -28,7 +28,7 @@ public class UI_Char_Grow : BaseSubUI
         ULTIMATE = 7
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         base.Awake();
         this.InitTabs();

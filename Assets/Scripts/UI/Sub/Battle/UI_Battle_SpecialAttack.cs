@@ -30,4 +30,34 @@ public class UI_Battle_SpecialAttack : BaseSubUI
         return;
     }
 
+    public void Show(bool ONABENKMFJP)
+    {
+        GameObject BGPFPBHEKJL;
+        ParticleSystem[] pPVar3;
+        int uVar4;
+
+        BGPFPBHEKJL = this.KBAIKKALGIM.gameObject;
+        if (!(ONABENKMFJP))
+        {
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            return;
+        }
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this.KBAIKKALGIM.Play(true);
+        uVar4 = 0;
+        while (true)
+        {
+            if ((this.GLODAFGNEEK.Length) <= (uVar4))
+            {
+                return;
+            }
+            pPVar3 = this.GLODAFGNEEK;
+            if ((pPVar3.Length) <= (uVar4))
+            {
+                break;
+            }
+            pPVar3[uVar4].Play();
+            uVar4 = (uVar4) + (1);
+        }
+    }
 }

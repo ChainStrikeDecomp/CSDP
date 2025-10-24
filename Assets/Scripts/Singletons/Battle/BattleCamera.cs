@@ -1240,4 +1240,215 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         this.mParams = this_01;
         return;
     }
+
+    public Camera GetDecoCamera()
+    {
+        return this.GOAHOHDKBLB;
+    }
+
+    public void ResetAdditionalEffectObject(GameObject KPABBBGBLAP)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        this.LGMEMPDDHLL = KPABBBGBLAP;
+        bVar1 = KPABBBGBLAP != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.LGMEMPDDHLL;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            return;
+        }
+        return;
+    }
+
+    public void NotifyPrepareRound(int LILCPCEJMAP)
+    {
+        int iVar1;
+        int iVar2;
+        Stage pSVar3;
+        Vector2 local_48;
+        Vector2 local_28;
+
+        pSVar3 = Stage.Instance;
+        iVar1 = pSVar3.GetCurrentMapWidth();
+        pSVar3 = Stage.Instance;
+        iVar2 = pSVar3.GetCurrentMapHeight();
+        local_28 = new((iVar1) * (0.5f), (iVar2) * (0.5f));
+        this.OFMAHHFLNOP = local_28;
+        local_48 = new((0.75f) / (iVar1), (0.75f) / (iVar2));
+        this.PFEDCMEJBFF = local_48;
+        this.Init();
+        return;
+    }
+
+    public void Init()
+    {
+        bool bVar1;
+        GameObject pGVar2;
+        UPResourceManager pUVar3;
+        Bloom x;
+        Stage pSVar4;
+        Transform pTVar5;
+        Bloom pBVar6;
+        string pSVar7;
+        float fVar8;
+        Vector3 VVar9;
+
+        VVar9 = Vector3.zero;
+        this.ACFCKNABAJM = VVar9;
+        pTVar5 = this.GPICDGDIBDH;
+        bVar1 = pTVar5 == null;
+        if (bVar1)
+        {
+            pSVar7 = this.KNFEODOGKGF;
+            pGVar2 = new(pSVar7);
+            pTVar5 = pGVar2.transform;
+            this.GPICDGDIBDH = pTVar5;
+            pUVar3 = UPResourceManager.Instance;
+            pUVar3.RequestManaged(this.GPICDGDIBDH);
+        }
+        pTVar5 = this.FCDLMHNDHGO;
+        bVar1 = pTVar5 == null;
+        if (bVar1)
+        {
+            pSVar7 = this.BDCJHIGNLBM;
+            pGVar2 = new(pSVar7);
+            pTVar5 = pGVar2.transform;
+            this.FCDLMHNDHGO = pTVar5;
+            pUVar3 = UPResourceManager.Instance;
+            pUVar3.RequestManaged(this.FCDLMHNDHGO);
+        }
+        this.MoveToDefault();
+        pTVar5 = this.CGAPJBPGKGO;
+        bVar1 = pTVar5 != null;
+        if (bVar1)
+        {
+            x = this.CGAPJBPGKGO.GetComponent<Bloom>();
+            this.ECEFEMFHPML = x;
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                pBVar6 = this.ECEFEMFHPML;
+                pSVar4 = Stage.Instance;
+                fVar8 = pSVar4.GetMapBloom_ThresholdGamma();
+                pBVar6.thresholdGamma = fVar8;
+                pBVar6 = this.ECEFEMFHPML;
+                pSVar4 = Stage.Instance;
+                fVar8 = pSVar4.GetMapBloom_SoftKnee();
+                pBVar6.softKnee = fVar8;
+                pBVar6 = this.ECEFEMFHPML;
+                pSVar4 = Stage.Instance;
+                fVar8 = pSVar4.GetMapBloom_Intensity();
+                pBVar6.intensity = fVar8;
+                pBVar6 = this.ECEFEMFHPML;
+                pSVar4 = Stage.Instance;
+                fVar8 = pSVar4.GetMapBloom_Radius();
+                pBVar6.radius = fVar8;
+                pBVar6 = this.ECEFEMFHPML;
+                pSVar4 = Stage.Instance;
+                bVar1 = pSVar4.IsMapBloom_AntiFlicker();
+                pBVar6.antiFlicker = bVar1;
+                return;
+            }
+        }
+        return;
+    }
+
+    public void MoveToDefault()
+    {
+        string MOIMOPLJOOJ;
+        int local_24;
+
+        local_24 = 30;
+        MOIMOPLJOOJ = UtilityClass.StrFormat("{0}_{1}", "zoomend", local_24);
+        this.PlayAnimation(MOIMOPLJOOJ);
+        return;
+    }
+
+    public void DungeonIntroEffect()
+    {
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        UI_Battle this_00;
+        GameInfo this_01;
+        FollowCharacterBoneCamera this_02;
+        TweenFOV x;
+        Transform x_00;
+        float MJAFHDDBMID;
+        float BEJJHEMFKDB;
+        Color EBABLLOEBML;
+
+        x = this.IFDJAEKANBK;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.IFDJAEKANBK.ResetToBeginning();
+            this.IFDJAEKANBK.PlayForward();
+        }
+        this_00 = UI_Battle.Instance;
+        MJAFHDDBMID = this.DungeonIntroFirstFade_Alpha;
+        BEJJHEMFKDB = this.DungeonIntroFirstFade_Time;
+        EBABLLOEBML = Color.black;
+        this_00.SetScreenFlash(1.0f, MJAFHDDBMID, BEJJHEMFKDB, EBABLLOEBML, string.Empty);
+        this_01 = GameInfo.Instance;
+        GVar2 = this_01.GetStageType();
+        if (GVar2 == ESTAGE_TYPE.GUILD_WAR_BOSS)
+        {
+            x_00 = this.CGAPJBPGKGO;
+            bVar1 = x_00 != null;
+            if (bVar1)
+            {
+                this_02 = FollowCharacterBoneCamera.Instance;
+                this_02.Init(this.CGAPJBPGKGO, 0.3f);
+                return;
+            }
+        }
+        return;
+    }
+
+    public void SetScreenEffect(Color LIJIGIIHPAI)
+    {
+        Camera this_00;
+        this_00 = Camera.main;
+        this_00.backgroundColor = LIJIGIIHPAI;
+        return;
+    }
+
+    public void BlendingGuildBossCameraFov()
+    {
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        GameInfo this_00;
+        BattlePartyManager pBVar3;
+        Camera pCVar4;
+        TweenFOV pTVar5;
+        float fVar6;
+
+        pTVar5 = this.IFDJAEKANBK;
+        bVar1 = pTVar5 == null;
+        if (!(bVar1))
+        {
+            this_00 = GameInfo.Instance;
+            GVar2 = this_00.GetStageType();
+            if (GVar2 == ESTAGE_TYPE.GUILD_WAR_BOSS)
+            {
+                pBVar3 = BattlePartyManager.Instance;
+                pCVar4 = pBVar3.GetCurSkillCamera();
+                bVar1 = pCVar4 == null;
+                if (!(bVar1))
+                {
+                    pTVar5 = this.IFDJAEKANBK;
+                    pBVar3 = BattlePartyManager.Instance;
+                    pCVar4 = pBVar3.GetCurSkillCamera();
+                    fVar6 = pCVar4.fieldOfView;
+                    pTVar5.from = fVar6;
+                    this.IFDJAEKANBK.duration = 1.0f;
+                    this.IFDJAEKANBK.ResetToBeginning();
+                    this.IFDJAEKANBK.PlayForward();
+                    return;
+                }
+            }
+        }
+        return;
+    }
 }

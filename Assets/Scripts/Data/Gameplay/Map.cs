@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using static GameDefine;
 
 public class Map : UnityEngine.Object
 {
@@ -266,4 +267,640 @@ public class Map : UnityEngine.Object
         return VVar3;
     }
 
+    public void CreateTileMarkEffectForTutorial()
+    {
+        bool bVar1;
+        EffectData[] pEVar2;
+        TableManager this_00;
+        UPResourceManager this_01;
+        EffectData pEVar3;
+        Transform this_02;
+        string pSVar6;
+        int IDMNGAEOCBB;
+        CommonRscEnumData.Data pCVar7;
+        Vector3 value;
+        CommonRscStr local_a0;
+
+        if ((this.ICIHDDICGAC) == (null))
+        {
+            pEVar2 = new EffectData[(this.GPALPMBAOHK) * (this.HOEBGKOHCJD)];
+            this.ICIHDDICGAC = pEVar2;
+            IDMNGAEOCBB = 0;
+            while (true)
+            {
+                if ((pEVar2.Length) <= (IDMNGAEOCBB))
+                {
+                    break;
+                }
+                this_00 = TableManager.Instance;
+                pCVar7 = CommonRscEnumData.mResourceName_Mark_GoalCell;
+                local_a0 = this_00.GetCommonRscInfo(pCVar7.mId);
+                pSVar6 = local_a0.mRsc1;
+                pEVar2 = this.ICIHDDICGAC;
+                this_01 = UPResourceManager.Instance;
+                pEVar3 = this_01.LoadComponent<EffectData>(pSVar6, this.ICIHDDICGAC.Length, "mResourceName_Mark_GoalCell");
+                pEVar2[IDMNGAEOCBB] = pEVar3;
+                pEVar2 = this.ICIHDDICGAC;
+                pEVar3 = pEVar2[IDMNGAEOCBB];
+                bVar1 = pEVar3 != null;
+                if (bVar1)
+                {
+                    pEVar2 = this.ICIHDDICGAC;
+                    this_02 = pEVar2[IDMNGAEOCBB].transform;
+                    value = this.GetTilePosition(IDMNGAEOCBB);
+                    this_02.position = value;
+                    pEVar2 = this.ICIHDDICGAC;
+                    pEVar3 = pEVar2[IDMNGAEOCBB];
+                    pSVar6 = UtilityClass.StrFormat("Tile_GoalMark_{0:00}", IDMNGAEOCBB);
+                    pEVar3.name = pSVar6;
+                }
+                pEVar2 = this.ICIHDDICGAC;
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            }
+        }
+        return;
+    }
+
+    public void CreateTileTargetMarkEffect()
+    {
+        int MCEKLEHKBAF;
+        EffectData[] pEVar1;
+        UPResourceManager this_00;
+        TableManager this_01;
+        EffectData pEVar2;
+        Transform this_02;
+        string value;
+        int IDMNGAEOCBB;
+        CommonRscEnumData.Data pCVar5;
+        Vector3 value_00;
+        CommonRscStr GStack_a0;
+
+        if ((this.BIOMMDAMBGL) == (null))
+        {
+            pEVar1 = new EffectData[(this.GPALPMBAOHK) * (this.HOEBGKOHCJD)];
+            this.BIOMMDAMBGL = pEVar1;
+            IDMNGAEOCBB = 0;
+            while (true)
+            {
+                if ((pEVar1.Length) <= (IDMNGAEOCBB))
+                {
+                    break;
+                }
+                pEVar1 = this.BIOMMDAMBGL;
+                this_00 = UPResourceManager.Instance;
+                this_01 = TableManager.Instance;
+                pCVar5 = CommonRscEnumData.mResourceName_TargetMark_EmptyTile;
+                GStack_a0 = this_01.GetCommonRscInfo(pCVar5.mId);
+                MCEKLEHKBAF = this.BIOMMDAMBGL.Length;
+                pEVar2 = this_00.LoadComponent<EffectData>(GStack_a0.mRsc1, MCEKLEHKBAF, "mResourceName_TargetMark_EmptyTile");
+                pEVar1[IDMNGAEOCBB] = pEVar2;
+                pEVar1 = this.BIOMMDAMBGL;
+                this_02 = pEVar1[IDMNGAEOCBB].transform;
+                value_00 = this.GetTilePosition(IDMNGAEOCBB);
+                this_02.position = value_00;
+                pEVar1 = this.BIOMMDAMBGL;
+                pEVar2 = pEVar1[IDMNGAEOCBB];
+                value = UtilityClass.StrFormat("Tile_TargetMark_{0:00}", IDMNGAEOCBB);
+                pEVar2.name = value;
+                pEVar1 = this.BIOMMDAMBGL;
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            }
+        }
+        return;
+    }
+
+    public void CreateWarningTileEffect()
+    {
+        int MCEKLEHKBAF;
+        WarningTileInfo[] pMVar1;
+        UPResourceManager this_00;
+        TableManager this_01;
+        EffectData pEVar2;
+        Transform this_02;
+        string value;
+        List<int> this_03;
+        int IDMNGAEOCBB;
+        CommonRscEnumData.Data pCVar4;
+        Vector3 value_00;
+        CommonRscStr GStack_a0;
+
+        if ((this.IJKCBJOLJEB) == (null))
+        {
+            pMVar1 = new WarningTileInfo[(this.GPALPMBAOHK) * (this.HOEBGKOHCJD)];
+            this.IJKCBJOLJEB = pMVar1;
+            IDMNGAEOCBB = 0;
+            while (true)
+            {
+                if ((pMVar1.Length) <= (IDMNGAEOCBB))
+                {
+                    break;
+                }
+                pMVar1 = this.IJKCBJOLJEB;
+                this_00 = UPResourceManager.Instance;
+                this_01 = TableManager.Instance;
+                pCVar4 = CommonRscEnumData.mResourceName_PatternReady;
+                GStack_a0 = this_01.GetCommonRscInfo(pCVar4.mId);
+                MCEKLEHKBAF = this.IJKCBJOLJEB.Length;
+                pEVar2 = this_00.LoadComponent<EffectData>(GStack_a0.mRsc1, MCEKLEHKBAF, "mResourceName_PatternReady");
+                pMVar1[IDMNGAEOCBB].mWarningTileEffect = pEVar2;
+                pMVar1 = this.IJKCBJOLJEB;
+                pEVar2 = pMVar1[IDMNGAEOCBB].mWarningTileEffect;
+                this_02 = pEVar2.transform;
+                value_00 = this.GetTilePosition(IDMNGAEOCBB);
+                this_02.position = value_00;
+                pMVar1 = this.IJKCBJOLJEB;
+                pEVar2 = pMVar1[IDMNGAEOCBB].mWarningTileEffect;
+                value = UtilityClass.StrFormat("Tile_Warning_{0:00}", IDMNGAEOCBB);
+                pEVar2.name = value;
+                pMVar1 = this.IJKCBJOLJEB;
+                this_03 = new();
+                pMVar1[IDMNGAEOCBB].mListPawnUID = this_03;
+                pMVar1 = this.IJKCBJOLJEB;
+                pMVar1[IDMNGAEOCBB].mIsScreenDirectionHide = false;
+                pMVar1 = this.IJKCBJOLJEB;
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            }
+        }
+        return;
+    }
+
+    public void SetActive_Resource(bool KFANMCOGEGM)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.FKDEHPCOFPC;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, KFANMCOGEGM);
+        return;
+    }
+
+    public void HideTileMarkAllForTutorial()
+    {
+        EffectData[] pEVar2;
+        uint uVar3;
+
+        pEVar2 = this.ICIHDDICGAC;
+        if ((pEVar2) != (null))
+        {
+            uVar3 = 0;
+            while (true)
+            {
+                if ((pEVar2.Length) <= (uVar3))
+                {
+                    break;
+                }
+                pEVar2 = this.ICIHDDICGAC;
+                pEVar2[uVar3].Stop(false);
+                pEVar2 = this.ICIHDDICGAC;
+                uVar3 = (uVar3) + (1);
+            }
+        }
+        return;
+    }
+
+    public BackImage GetBackImage()
+    {
+        return this.HMDDIDAANFA;
+    }
+
+    public void NotifyPrepare()
+    {
+        bool bVar1;
+        int iVar2;
+        MapData pMVar3;
+        MapData_Extend pMVar3_ext;
+        MeshRenderer pMVar3_mesh;
+        BackImage pUVar4;
+        GameObject pDVar5;
+        MapAnimation this_00;
+        BattleCamera this_01;
+        GameObject pOVar6;
+        GameObject pGVar7;
+        Transform pTVar8;
+        List<GameObject> pLVar9;
+        List<Animator> pLVar9_anim;
+        int iVar10;
+        List<GameObject> this_02;
+        MapData pMVar11;
+        Animator pMVar3_anim;
+        EffectData pMVar3_eff;
+
+        pOVar6 = this.FKDEHPCOFPC;
+        bVar1 = pOVar6 == null;
+        if (bVar1)
+        {
+            LogClass.DebugLogError("NotifyPrepare map", null);
+            return;
+        }
+        pGVar7 = this.FKDEHPCOFPC;
+        UtilityClass.SetActiveSafe(pGVar7, true);
+        pMVar3 = this.FKDEHPCOFPC.GetComponentInChildren<MapData>();
+        this.FBOEEPOKGLK = pMVar3;
+        bVar1 = pMVar3 != null;
+        if (bVar1)
+        {
+            pTVar8 = this.FBOEEPOKGLK.TileObject;
+            bVar1 = pTVar8 != null;
+            if (bVar1)
+            {
+                pGVar7 = pTVar8.gameObject;
+                pMVar3_mesh = pGVar7.GetComponentInChildren<MeshRenderer>();
+                this.ABLFIKDPHPO = pMVar3_mesh;
+            }
+            pTVar8 = this.FBOEEPOKGLK.BackImage;
+            bVar1 = pTVar8 != null;
+            if (bVar1)
+            {
+                pOVar6 = pTVar8.gameObject;
+                bVar1 = pOVar6 != null;
+                if (bVar1)
+                {
+                    pGVar7 = pTVar8.gameObject;
+                    pGVar7.AddComponent<BackImage>();
+                    pGVar7 = pTVar8.gameObject;
+                    pUVar4 = pGVar7.GetComponent<BackImage>();
+                    this.HMDDIDAANFA = pUVar4;
+                }
+            }
+            pLVar9 = this.FBOEEPOKGLK.Animation_RoundStart;
+            if ((pLVar9) != (null))
+            {
+                iVar2 = pLVar9.Count;
+                if ((0) < (iVar2))
+                {
+                    iVar10 = 0;
+                    do
+                    {
+                        pDVar5 = pLVar9[iVar10];
+                        pMVar3_anim = pDVar5.GetComponentInChildren<Animator>();
+                        bVar1 = pMVar3_anim != null;
+                        if (bVar1)
+                        {
+                            this.HGCMEFPEDDD.Add(pMVar3_anim);
+                        }
+                        iVar10 = (iVar10) + (1);
+                        iVar2 = pLVar9.Count;
+                    } while ((iVar10) < (iVar2));
+                }
+            }
+            pLVar9 = this.FBOEEPOKGLK.Effect_RoundStart;
+            if ((pLVar9) != (null))
+            {
+                iVar2 = pLVar9.Count;
+                if ((0) < (iVar2))
+                {
+                    iVar10 = 0;
+                    do
+                    {
+                        this_02 = this.MDGMKJFHNJH;
+                        pDVar5 = pLVar9[iVar10];
+                        this_02.Add(pDVar5);
+                        pDVar5 = pLVar9[iVar10];
+                        UtilityClass.SetActiveSafe(pDVar5, true);
+                        pDVar5 = pLVar9[iVar10];
+                        pMVar3_eff = pDVar5.GetComponentInChildren<EffectData>();
+                        bVar1 = pMVar3_eff != null;
+                        if (bVar1)
+                        {
+                            pMVar3_eff.Play(1.0f, Vector3.zero, false, null);
+                            this.BBPJEICENJD.Add(pMVar3_eff);
+                        }
+                        iVar10 = (iVar10) + (1);
+                        iVar2 = pLVar9.Count;
+                    } while ((iVar10) < (iVar2));
+                }
+            }
+            pLVar9_anim = this.FBOEEPOKGLK.MapAnimComponentList;
+            iVar2 = pLVar9_anim.Count;
+            if ((0) < (iVar2))
+            {
+                pGVar7 = this.FBOEEPOKGLK.gameObject;
+                this_00 = pGVar7.AddComponent<MapAnimation>();
+                pMVar11 = this.FBOEEPOKGLK;
+                this.IOAOBINFGJN = this_00;
+                this_00.Init(pMVar11.MapAnimComponentList, pMVar11.HJDNJHHJIPG, pMVar11.DGHHOCOBKAL, pMVar11.COBJJJIKOHC, pMVar11.JDIFOIAACNI);
+            }
+        }
+        pMVar3_ext = this.FKDEHPCOFPC.GetComponentInChildren<MapData_Extend>();
+        this.ACKAFMACNJB = pMVar3_ext;
+        this_01 = BattleCamera.Instance;
+        this_01.ResetAdditionalEffectObject(this.KPEELIOAEIA);
+        return;
+    }
+
+    public int GetMapHeight()
+    {
+        return this.GPALPMBAOHK;
+    }
+
+    public int GetMapWidth()
+    {
+        return this.HOEBGKOHCJD;
+    }
+
+    public void NotifyPrepareRound()
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        bool bVar4;
+        int iVar5;
+        Stage pSVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        int iVar11;
+        int iVar12;
+        int local_84;
+        IntRect local_80;
+        Vector2 local_80_vec;
+
+        local_80 = new();
+        Inlined.FUN_01a2743c(local_80, int.MinValue, int.MinValue, int.MaxValue, int.MaxValue);
+        iVar7 = this.HOEBGKOHCJD;
+        this.BGCNKKNPJMA = local_80;
+        if ((iVar7) < (1))
+        {
+            iVar5 = this.GPALPMBAOHK;
+        }
+        else
+        {
+            iVar5 = this.GPALPMBAOHK;
+            iVar8 = 0;
+            do
+            {
+                if ((0) < (iVar5))
+                {
+                    iVar12 = 0;
+                    iVar11 = int.MaxValue;
+                    iVar10 = int.MinValue;
+                    iVar9 = -(1);
+                    while (true)
+                    {
+                        iVar7 = (iVar8) + ((iVar7) * (iVar12));
+                        pSVar6 = Stage.Instance;
+                        iVar1 = this.HOEBGKOHCJD;
+                        iVar2 = 0;
+                        if ((iVar1) != (0))
+                        {
+                            iVar2 = (iVar7) / (iVar1);
+                        }
+                        local_80_vec = new((iVar7) - ((iVar2) * (iVar1)), iVar2);
+                        iVar5 = pSVar6.GetCurrentMapTile(local_80_vec);
+                        if (((iVar5) != (10000)) && !IsBigBossTile(iVar7))
+                        {
+                            iVar11 = iVar12;
+                        }
+                        iVar7 = (iVar9) + (this.GPALPMBAOHK);
+                        iVar1 = (iVar8) + ((this.HOEBGKOHCJD) * (iVar7));
+                        pSVar6 = Stage.Instance;
+                        iVar2 = this.HOEBGKOHCJD;
+                        iVar3 = 0;
+                        if ((iVar2) != (0))
+                        {
+                            iVar3 = (iVar1) / (iVar2);
+                        }
+                        local_80_vec = new((iVar1) - ((iVar3) * (iVar2)), iVar3);
+                        iVar5 = pSVar6.GetCurrentMapTile(local_80_vec);
+                        if (((iVar5) != (10000)) && !IsBigBossTile(iVar1))
+                        {
+                            iVar10 = iVar7;
+                        }
+                        iVar5 = this.GPALPMBAOHK;
+                        iVar12 = (iVar12) + (1);
+                        if ((iVar5) <= (iVar12))
+                        {
+                            break;
+                        }
+                        iVar7 = this.HOEBGKOHCJD;
+                        iVar9 = (iVar9) + (-(1));
+                    }
+                    if ((iVar11) < (this.BGCNKKNPJMA.mMaxY))
+                    {
+                        this.BGCNKKNPJMA.mMaxY = iVar11;
+                    }
+                    if ((this.BGCNKKNPJMA.mMinY) < (iVar10))
+                    {
+                        this.BGCNKKNPJMA.mMinY = iVar10;
+                    }
+                }
+                iVar7 = this.HOEBGKOHCJD;
+                iVar8 = (iVar8) + (1);
+            } while ((iVar8) < (iVar7));
+        }
+        if ((0) < (iVar5))
+        {
+            iVar8 = 0;
+            iVar12 = 1;
+            do
+            {
+                if ((0) < (iVar7))
+                {
+                    iVar9 = 0;
+                    iVar10 = int.MaxValue;
+                    local_84 = int.MinValue;
+                    iVar11 = -(1);
+                    do
+                    {
+                        iVar7 = (iVar9) + ((iVar8) * (iVar7));
+                        pSVar6 = Stage.Instance;
+                        iVar1 = this.HOEBGKOHCJD;
+                        iVar2 = 0;
+                        if ((iVar1) != (0))
+                        {
+                            iVar2 = (iVar7) / (iVar1);
+                        }
+                        local_80_vec = new((iVar7) - ((iVar2) * (iVar1)), iVar2);
+                        iVar5 = pSVar6.GetCurrentMapTile(local_80_vec);
+                        if (((iVar5) != (10000)) && !IsBigBossTile(iVar7))
+                        {
+                            iVar10 = iVar9;
+                        }
+                        iVar7 = this.HOEBGKOHCJD;
+                        iVar1 = (iVar11) + ((iVar12) * (iVar7));
+                        pSVar6 = Stage.Instance;
+                        iVar2 = this.HOEBGKOHCJD;
+                        iVar3 = 0;
+                        if ((iVar2) != (0))
+                        {
+                            iVar3 = (iVar1) / (iVar2);
+                        }
+                        local_80_vec = new((iVar1) - ((iVar3) * (iVar2)), iVar3);
+                        iVar5 = pSVar6.GetCurrentMapTile(local_80_vec);
+                        if ((iVar5) != (10000))
+                        {
+                            bVar4 = this.IsBigBossTile(iVar1);
+                            if (!(bVar4))
+                            {
+                                local_84 = (iVar11) + (iVar7);
+                            }
+                        }
+                        iVar7 = this.HOEBGKOHCJD;
+                        iVar9 = (iVar9) + (1);
+                        iVar11 = (iVar11) + (-(1));
+                    } while ((iVar9) < (iVar7));
+                    if ((iVar10) < (this.BGCNKKNPJMA.mMaxX))
+                    {
+                        this.BGCNKKNPJMA.mMaxX = iVar10;
+                    }
+                    if ((this.BGCNKKNPJMA.mMinX) < (local_84))
+                    {
+                        this.BGCNKKNPJMA.mMinX = local_84;
+                    }
+                }
+                iVar8 = (iVar8) + (1);
+                iVar12 = (iVar12) + (1);
+            } while ((iVar8) < (this.GPALPMBAOHK));
+        }
+        return;
+    }
+
+    public float GetCharacterLightProbeSetValue()
+    {
+        bool bVar1;
+        MapData x;
+        float fVar2;
+
+        x = this.FBOEEPOKGLK;
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            fVar2 = 1.0f;
+        }
+        else
+        {
+            fVar2 = this.FBOEEPOKGLK.CharacterLightProbeSetValue;
+        }
+        return fVar2;
+    }
+
+    public Color GetCharacterOutRimColor()
+    {
+        bool bVar1;
+        MapData x;
+        Color CVar2;
+
+        x = this.FBOEEPOKGLK;
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            CVar2 = Color.white;
+            return CVar2;
+        }
+        return this.FBOEEPOKGLK.CharacterOutRimColor;
+    }
+
+    public float GetCharacterShadowLengthX()
+    {
+        bool bVar1;
+        MapData x;
+        float fVar2;
+
+        x = this.FBOEEPOKGLK;
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            fVar2 = 1.0f;
+        }
+        else
+        {
+            fVar2 = this.FBOEEPOKGLK.CharacterShadowLengthX;
+        }
+        return fVar2;
+    }
+
+    public float GetCharacterShadowLengthY()
+    {
+        bool bVar1;
+        MapData x;
+        float fVar2;
+
+        x = this.FBOEEPOKGLK;
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            fVar2 = 1.0f;
+        }
+        else
+        {
+            fVar2 = this.FBOEEPOKGLK.CharacterShadowLengthY;
+        }
+        return fVar2;
+    }
+
+    public float GetCharacterShadowPower()
+    {
+        bool bVar1;
+        MapData x;
+        float fVar2;
+
+        x = this.FBOEEPOKGLK;
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            fVar2 = 1.0f;
+        }
+        else
+        {
+            fVar2 = this.FBOEEPOKGLK.CharacterShadowPower;
+        }
+        return fVar2;
+    }
+
+    public float GetMapBloom_Intensity()
+    {
+        return this.FBOEEPOKGLK.intensity_Bloom;
+    }
+
+    public float GetMapBloom_Radius()
+    {
+        return this.FBOEEPOKGLK.radius_Bloom;
+    }
+
+    public float GetMapBloom_SoftKnee()
+    {
+        return this.FBOEEPOKGLK.softKnee_Bloom;
+    }
+
+    public float GetMapBloom_ThresholdGamma()
+    {
+        return this.FBOEEPOKGLK.threshold_Bloom;
+    }
+
+    public bool IsBigBossTile(int FGNBLEPEEJI)
+    {
+        int iVar1;
+        int iVar2;
+        bool bVar3;
+        int LAGADCPBHJG;
+        Stage this_00;
+        BattlePartyManager this_01;
+        BattlePawn this_02;
+        Vector2 local_28;
+
+        this_00 = Stage.Instance;
+        iVar1 = this.HOEBGKOHCJD;
+        iVar2 = 0;
+        if ((iVar1) != (0))
+        {
+            iVar2 = (FGNBLEPEEJI) / (iVar1);
+        }
+        local_28 = new((FGNBLEPEEJI) - ((iVar2) * (iVar1)), iVar2);
+        LAGADCPBHJG = this_00.GetCurrentMapTile(local_28);
+        if (((0) < (LAGADCPBHJG)) && ((LAGADCPBHJG) != (10000)))
+        {
+            this_01 = BattlePartyManager.Instance;
+            this_02 = this_01.GetPawnByUID(LAGADCPBHJG, false);
+            bVar3 = this_02.GetBigBossShape();
+            if (bVar3)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public bool IsMapBloom_AntiFlicker()
+    {
+        return this.FBOEEPOKGLK.antiFlicker_Bloom;
+    }
 }

@@ -10,7 +10,7 @@ public class UI_Logo : BaseMainUI
     private UISprite JJGJFBPCPGP;
     private UISprite CBPGLPPJNOK;
 
-    public new void Awake()
+    public override void Awake()
     {
         float iVar1;
         float iVar2;

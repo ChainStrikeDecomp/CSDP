@@ -364,4 +364,10 @@ public class Projectile : MonoBehaviour
             yield return HNDLHAEMIJF;
         }
     }
+
+    public void SetLoadResourceCountMax(int NPKGEJBHFOE)
+    {
+        this.PDEPCOFLGNK = NPKGEJBHFOE;
+        return;
+    }
 }

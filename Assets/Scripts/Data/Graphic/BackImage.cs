@@ -60,4 +60,11 @@ public class BackImage : MonoBehaviour
         this.PercentRevertMoveFromCameraDelta = 0.3f;
         this.BackImageMoveVelocity = 2.0f;
     }
+
+    public void SetVisible(bool FMJMPNAMHEN)
+    {
+        this.OCPEGOJOBGN.enabled = FMJMPNAMHEN;
+        return;
+    }
+
 }

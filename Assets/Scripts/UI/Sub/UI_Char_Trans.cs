@@ -62,7 +62,7 @@ public class UI_Char_Trans : BaseSubUI
         return;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar2;
         GameObject pGVar3;

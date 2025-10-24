@@ -55,7 +55,7 @@ public class UI_Title : BaseMainUI
         LOGIN = 12
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         TableManager this_00;
         UIManager this_01;

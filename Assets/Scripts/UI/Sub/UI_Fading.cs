@@ -37,7 +37,7 @@ public class UI_Fading : BaseSubUI
         }
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         TweenAlpha pTVar2;

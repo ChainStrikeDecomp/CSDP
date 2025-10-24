@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static GameDefine;
 
@@ -401,4 +402,153 @@ public class BattleUtility
         }
         return JNKMCIBLHJE;
     }
+
+    public static Vector2 GetClosestTargetTile(BattlePawn PCOADJCPOEN, BattlePawn EDCIMDLOCGM)
+    {
+        float fVar1;
+        float fVar2;
+        bool bVar3;
+        int iVar4;
+        List<Vector2> this_01;
+        List<Vector2> this_00;
+        int iVar5;
+        float fVar6;
+        float fVar7;
+        float uVar8;
+        float uVar10;
+        float fVar11;
+        Vector2 VVar12;
+        Vector2 VVar13;
+        Vector2 VVar14;
+        Vector3 VVar15;
+        Vector2 local_88;
+        float fVar9;
+
+        bVar3 = PCOADJCPOEN == null;
+        if (!(bVar3))
+        {
+            bVar3 = EDCIMDLOCGM == null;
+            if (!(bVar3))
+            {
+                VVar15 = PCOADJCPOEN.GetCurrentPosition();
+                VVar12 = BattleUtility.ConvertWorldPosToTile(VVar15);
+                VVar15 = EDCIMDLOCGM.GetCurrentPosition();
+                VVar13 = BattleUtility.ConvertWorldPosToTile(VVar15);
+                uVar10 = VVar13.y;
+                uVar8 = VVar13.x;
+                this_01 = EDCIMDLOCGM.GetShape();
+                this_00 = new();
+                iVar4 = this_01.Count;
+                if ((iVar4) < (2))
+                {
+                    iVar5 = 0;
+                    while (true)
+                    {
+                        iVar4 = this_01.Count;
+                        if ((iVar4) <= (iVar5))
+                        {
+                            break;
+                        }
+                        VVar14 = this_01[iVar5];
+                        VVar14 = VVar13 + VVar14;
+                        this_00.Add(VVar14);
+                        iVar5 = (iVar5) + (1);
+                    }
+                }
+                else
+                {
+                    iVar5 = 0;
+                    while (true)
+                    {
+                        iVar4 = this_01.Count;
+                        if ((iVar4) <= (iVar5))
+                        {
+                            break;
+                        }
+                        VVar14 = this_01[iVar5];
+                        VVar14 = VVar13 + VVar14;
+                        this_00.Add(VVar14);
+                        iVar5 = (iVar5) + (1);
+                    }
+                }
+                iVar5 = 0;
+                fVar11 = 1000.0f;
+                while (true)
+                {
+                    fVar9 = uVar10;
+                    fVar6 = uVar8;
+                    iVar4 = this_00.Count;
+                    if ((iVar4) <= (iVar5))
+                    {
+                        break;
+                    }
+                    VVar13 = this_00[iVar5];
+                    local_88 = VVar12 - VVar13;
+                    fVar7 = Inlined.FUN_031e90b0(local_88);
+                    fVar1 = VVar13.x;
+                    fVar2 = fVar7;
+                    if ((fVar11) <= (fVar7))
+                    {
+                        fVar1 = fVar6;
+                        fVar2 = fVar11;
+                    }
+                    uVar8 = fVar1;
+                    fVar6 = VVar13.y;
+                    if ((fVar11) <= (fVar7))
+                    {
+                        fVar6 = fVar9;
+                    }
+                    uVar10 = fVar6;
+                    iVar5 = (iVar5) + (1);
+                    fVar11 = fVar2;
+                }
+                VVar12.y = fVar9;
+                VVar12.x = fVar6;
+                return VVar12;
+            }
+        }
+        VVar12 = Vector2.zero;
+        fVar9 = VVar12.y;
+        fVar6 = VVar12.x;
+        VVar12.y = fVar9;
+        VVar12.x = fVar6;
+        return VVar12;
+    }
+
+    public static int ClampShieldHP(int EJMHNPHBIGB, int IAKGLOBBFMN)
+    {
+        int iVar1;
+        TableManager this_00;
+        GameTableDataStr GVar3;
+
+        this_00 = TableManager.Instance;
+        if ((this_00) != (null))
+        {
+            GVar3 = this_00.GetGameInfo(0x927f0, 0);
+            iVar1 = IAKGLOBBFMN;
+            if ((GVar3.mValue01) != (0))
+            {
+                iVar1 = BattleUtility.CalculatePercent(EJMHNPHBIGB, GVar3.mValue01);
+                if ((IAKGLOBBFMN) <= (iVar1))
+                {
+                    iVar1 = IAKGLOBBFMN;
+                }
+            }
+            return iVar1;
+        }
+        return 0;
+    }
+
+    public Vector2 ConvertWorldPosToTile(Vector3 COCDDHKLANB)
+    {
+        int iVar1;
+        int iVar2;
+        Vector2 local_38;
+
+        iVar1 = Mathf.RoundToInt((COCDDHKLANB.x) + (-(0.5f)));
+        iVar2 = Mathf.RoundToInt((COCDDHKLANB.z) + (-(0.5f)));
+        local_38 = new(iVar1, iVar2);
+        return local_38;
+    }
+
 }

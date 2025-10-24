@@ -16854,4 +16854,188 @@ Load_LocalTableData_Binary_Top:
     {
         return this.DFGAGHCLFJP;
     }
+
+    public Char_Chainskill GetChainSkillTable(int KKANDMEGDON)
+    {
+        List<Char_Chainskill> this_02;
+        Char_Chainskill GVar1;
+
+        this_02 = this.LPOLCJKHLBD;
+        GVar1 = this_02.Find((LGMPNDOONNL) => KKANDMEGDON == LGMPNDOONNL.mId);
+        return GVar1;
+    }
+
+    public DungeonClearMissionTableStr GetDungeonClearMissionTable(int NBFKAKBLABM)
+    {
+        DungeonClearMissionTableStr GVar1;
+
+        GVar1 = this.GJMDKNLPMBD[NBFKAKBLABM];
+        return GVar1;
+    }
+
+    public EquipmentCostumeSkillRscTableStr GetEquipmentCostumeSkillRsc(int DACPJPKFMAG)
+    {
+        bool bVar1;
+        EquipmentCostumeSkillRscTableStr GVar2;
+        bVar1 = this.EEKFADCGCBI.ContainsKey(DACPJPKFMAG);
+        if (bVar1)
+        {
+            GVar2 = this.EEKFADCGCBI[DACPJPKFMAG];
+        }
+        else
+        {
+            GVar2 = new();
+        }
+        return GVar2;
+    }
+
+    public int GetNexusAttack(int IHPAGGKEFLD, int OMAHPJCPLCM)
+    {
+        int iVar1;
+        NexusStatTableStr GStack_d8;
+        GStack_d8 = this.GetNexusStatTableStr(IHPAGGKEFLD, OMAHPJCPLCM);
+        iVar1 = (GStack_d8.mStatTableInfo.mAttackValue);
+        return iVar1;
+    }
+
+    public int GetNexusCriticalDamageRate(int IHPAGGKEFLD, int OMAHPJCPLCM)
+    {
+        int iVar1;
+        NexusStatTableStr GStack_d8;
+        GStack_d8 = this.GetNexusStatTableStr(IHPAGGKEFLD, OMAHPJCPLCM);
+        iVar1 = (GStack_d8.mStatTableInfo.mCriticalDamageRate);
+        return iVar1;
+    }
+
+    public int GetNexusCriticalRate(int IHPAGGKEFLD, int OMAHPJCPLCM)
+    {
+        int iVar1;
+        NexusStatTableStr GStack_d8;
+        GStack_d8 = this.GetNexusStatTableStr(IHPAGGKEFLD, OMAHPJCPLCM);
+        iVar1 = (GStack_d8.mStatTableInfo.mCriticalRate);
+        return iVar1;
+    }
+
+    public int GetNexusDefense(int IHPAGGKEFLD, int OMAHPJCPLCM)
+    {
+        int iVar1;
+        NexusStatTableStr GStack_d8;
+        GStack_d8 = this.GetNexusStatTableStr(IHPAGGKEFLD, OMAHPJCPLCM);
+        iVar1 = (GStack_d8.mStatTableInfo.mDefenseValue);
+        return iVar1;
+    }
+
+    public int GetNexusHP(int IHPAGGKEFLD, int OMAHPJCPLCM)
+    {
+        int iVar1;
+        NexusStatTableStr GStack_d8;
+        GStack_d8 = this.GetNexusStatTableStr(IHPAGGKEFLD, OMAHPJCPLCM);
+        iVar1 = (GStack_d8.mStatTableInfo.mHPValue);
+        return iVar1;
+    }
+
+    public int GetNexusSpellResistanceRate(int IHPAGGKEFLD, int OMAHPJCPLCM)
+    {
+        int iVar1;
+        NexusStatTableStr GStack_d8;
+        GStack_d8 = this.GetNexusStatTableStr(IHPAGGKEFLD, OMAHPJCPLCM);
+        iVar1 = (GStack_d8.mStatTableInfo.mSpellResistanceRate);
+        return iVar1;
+    }
+
+    public SkillResourceTableStr GetSkillResourceTable(int BNIBFABJFMI)
+    {
+        bool bVar1;
+        string message;
+        int local_34;
+
+        bVar1 = this.mSkillResourceTableDictionary.ContainsKey(BNIBFABJFMI);
+        if (!(bVar1))
+        {
+            local_34 = BNIBFABJFMI;
+            message = UtilityClass.StrFormat("GetSkillResourceTable ID not Found : {0}", local_34);
+            LogClass.DebugLogError(message, null);
+        }
+        return this.mSkillResourceTableDictionary[BNIBFABJFMI];
+    }
+
+    public SpellResourceTableStr GetSpellResourceTableBySpellTableID(int CKNCLBKBLOG)
+    {
+        bool bVar1;
+        string message;
+        Dictionary<int, SpellResourceTableStr> pDVar2;
+        SpellTableStr GStack_88;
+
+        pDVar2 = this.mSpellResourceTableDictionary;
+        GStack_88 = this.GetSpellTable(CKNCLBKBLOG);
+        bVar1 = pDVar2.ContainsKey(GStack_88.mResourceTableID);
+        if (bVar1)
+        {
+            pDVar2 = this.mSpellResourceTableDictionary;
+            GStack_88 = this.GetSpellTable(CKNCLBKBLOG);
+            return pDVar2[GStack_88.mResourceTableID];
+        }
+        else
+        {
+            GStack_88 = this.GetSpellTable(CKNCLBKBLOG);
+            message = UtilityClass.StrFormat("GetSpellResourceTableBySpellTableID ID not Found : {0}", GStack_88.mResourceTableID);
+            LogClass.DebugLogError(message, null);
+            return new();
+        }
+    }
+
+    public GameDefine.EDIRECTION GetStageUserInitRotation(int DFBGOIHJNKO, Vector2 AOBHAHKJLNJ)
+    {
+        bool bVar1;
+        EDIRECTION IVar2;
+        Dictionary<UPVector2, EDIRECTION> this_00;
+        StageUserPlacementTableStr GVar3;
+        UPVector2 local_28;
+
+        local_28 = new();
+        GVar3 = this.BFMBPMNEKGL[DFBGOIHJNKO];
+        this_00 = GVar3.mLocationInfoDictionary;
+        Inlined.FUN_01b28c18(AOBHAHKJLNJ.x, AOBHAHKJLNJ.y, ref local_28);
+        bVar1 = this_00.ContainsKey(local_28);
+        if (bVar1)
+        {
+            IVar2 = this_00[local_28];
+        }
+        else
+        {
+            IVar2 = 0;
+        }
+        return IVar2;
+    }
+
+    public NexusStatTableStr GetNexusStatTableStr(int IHPAGGKEFLD, int OMAHPJCPLCM)
+    {
+        int iVar1;
+        int index;
+        NexusStatTableStr local_108;
+
+        index = 0;
+        do
+        {
+            iVar1 = this.KIGEACBMLHO.Count;
+            if ((iVar1) <= (index))
+            {
+                return new();
+            }
+            local_108 = this.KIGEACBMLHO[index];
+            if ((local_108.mGrade) == (IHPAGGKEFLD))
+            {
+                local_108 = this.KIGEACBMLHO[index];
+                if ((local_108.mLevel) == (OMAHPJCPLCM))
+                {
+                    if ((this.KIGEACBMLHO) != (null))
+                    {
+                        return this.KIGEACBMLHO[index];
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
 }

@@ -32,7 +32,7 @@ public class UI_Char_Costume_List_Costume : BaseSubUI
         return;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         Transform pTVar2;

@@ -28,7 +28,7 @@ public class UI_Char_Info : BaseSubUI
         public UILabel mLbPlus;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         UILabel pUVar2;

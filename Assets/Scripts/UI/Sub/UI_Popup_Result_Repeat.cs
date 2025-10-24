@@ -31,7 +31,7 @@ public class UI_Popup_Result_Repeat : BaseSubUI
         SELECT = 1
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         UILabel pUVar2;

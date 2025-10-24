@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -32,5 +33,95 @@ public class MapAnimation : MonoBehaviour
     public MapAnimation()
     {
         throw new NotImplementedException();
+    }
+
+    public void Init(List<Animator> BGBLDIJEEIA, List<EffectData> FPPFEBCGKKC, List<EffectData> DNEAPLDNMEM, List<EffectData> CEAHOOOPGDC, List<EffectData> COFINJJJLAO)
+    {
+        int iVar1;
+        IEnumerator routine;
+
+        this.AGFBKBCOHON = BGBLDIJEEIA;
+        iVar1 = BGBLDIJEEIA.Count;
+        if ((0) < (iVar1))
+        {
+            this.KGMOLOHHAEF = FPPFEBCGKKC;
+            this.GAHFPBNBBHN = DNEAPLDNMEM;
+            this.AGIGKBCNFEH = EMAP_ANIM_STATE.Stand;
+            this.HFGPPCLLPIB = CEAHOOOPGDC;
+            this.PFCNNPOBOHE = COFINJJJLAO;
+            routine = this.FSM();
+            this.StartCoroutine(routine);
+            return;
+        }
+        return;
+    }
+
+    public IEnumerator FSM()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        EMAP_ANIM_STATE piVar1;
+        int iVar2;
+        bool uVar5;
+        string methodName;
+        Coroutine pCVar7;
+        int iVar8;
+        MapAnimation this_00;
+
+        while (true)
+        {
+            iVar2 = DKPPOLODFOJ;
+            this_00 = this;
+            if ((iVar2) == (2))
+            {
+                DKPPOLODFOJ = -(1);
+                piVar1 = this_00.AGIGKBCNFEH;
+                uVar5 = piVar1.Equals(EMAP_ANIM_STATE.None);
+                if (!uVar5)
+                {
+                    methodName = piVar1.ToString();
+                    pCVar7 = this_00.StartCoroutine(methodName);
+                    iVar8 = 1;
+                    HNDLHAEMIJF = pCVar7;
+                    DKPPOLODFOJ = iVar8;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            else
+            {
+                if ((iVar2) != (1))
+                {
+                    if ((iVar2) != (0))
+                    {
+                        yield break;
+                    }
+                    DKPPOLODFOJ = -(1);
+                    piVar1 = this_00.AGIGKBCNFEH;
+                    uVar5 = piVar1.Equals(EMAP_ANIM_STATE.None);
+                    if (!uVar5)
+                    {
+                        methodName = piVar1.ToString();
+                        pCVar7 = this_00.StartCoroutine(methodName);
+                        iVar8 = 1;
+                        HNDLHAEMIJF = pCVar7;
+                        DKPPOLODFOJ = iVar8;
+                        yield return HNDLHAEMIJF; continue;
+                    }
+                    pCVar7 = null;
+                    iVar8 = 2;
+                    HNDLHAEMIJF = pCVar7;
+                    DKPPOLODFOJ = iVar8;
+                    yield return HNDLHAEMIJF; continue;
+                }
+                DKPPOLODFOJ = -(1);
+            }
+            pCVar7 = null;
+            iVar8 = 2;
+            HNDLHAEMIJF = pCVar7;
+            DKPPOLODFOJ = iVar8;
+            yield return HNDLHAEMIJF; continue;
+        }
+
     }
 }

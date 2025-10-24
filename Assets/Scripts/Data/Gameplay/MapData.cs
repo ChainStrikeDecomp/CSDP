@@ -19,10 +19,10 @@ public class MapData : MonoBehaviour
     public List<GameObject> StartEffectList;
     public List<GameObject> LoopEffectList;
     public List<GameObject> EndEffectList;
-    private List<EffectData> HJDNJHHJIPG;
-    private List<EffectData> DGHHOCOBKAL;
-    private List<EffectData> COBJJJIKOHC;
-    private List<EffectData> JDIFOIAACNI;
+    public List<EffectData> HJDNJHHJIPG;
+    public List<EffectData> DGHHOCOBKAL;
+    public List<EffectData> COBJJJIKOHC;
+    public List<EffectData> JDIFOIAACNI;
     public HideObjectByGraphicQuality_Map HideObject_GraphicQualityOption;
     public List<GameObject> GuildbossPhasechangeShaderList;
     public float threshold_Bloom;

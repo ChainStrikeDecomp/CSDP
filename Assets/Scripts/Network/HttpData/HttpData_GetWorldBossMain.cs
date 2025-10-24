@@ -5,7 +5,7 @@ public class HttpData_GetWorldBossMain : HttpData
         base.Init();
     }
 
-    public new void SetSpecificData()
+    protected override void SetSpecificData()
     {
         this.GKKBDGHNDAL["api_name"] = "GetWorldBossMain";
         return;

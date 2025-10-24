@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using static GameDefine;
 
 public class TimeController : MonoSingletonT<TimeController>
 {
@@ -142,4 +143,41 @@ public class TimeController : MonoSingletonT<TimeController>
         return;
     }
 
+    public void Init()
+    {
+        int iVar1;
+        float fVar2;
+
+        iVar1 = LocalPlayerData.GetInt(LocalPlayerData.Type.GAME_SPEED_TYPE);
+        this.GIFKKLOKOIJ = (EGAME_SPEED) iVar1;
+        fVar2 = this.GetCurrentGameSpeed();
+        this.ONCKOLBDBCM = fVar2;
+        this.ApplyGameSpeed();
+        return;
+    }
+
+    public void SetFastMode(bool MIBJGLBGPCC)
+    {
+        float fVar1;
+
+        this.OACGMMMCHIP = MIBJGLBGPCC;
+        fVar1 = this.GetCurrentGameSpeed();
+        this.ONCKOLBDBCM = fVar1;
+        this.ApplyGameSpeed();
+        return;
+    }
+
+    public void NotifyChangeSlow(float AKJBMEFCMLL)
+    {
+        float fVar1;
+        this.CLNLKKFFEAB = AKJBMEFCMLL;
+        fVar1 = this.GetCurrentGameSpeed();
+        this.ONCKOLBDBCM = fVar1;
+        if ((this.CNJFHHJJKHC) != (false))
+        {
+            return;
+        }
+        this.ApplyGameSpeed();
+        return;
+    }
 }

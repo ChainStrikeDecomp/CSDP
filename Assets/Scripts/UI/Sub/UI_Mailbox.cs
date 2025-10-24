@@ -48,7 +48,7 @@ public class UI_Mailbox : BaseSubUI
         return;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         UIToggle pUVar2;

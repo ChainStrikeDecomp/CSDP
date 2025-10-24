@@ -270,7 +270,8 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         ChatServerInfoStr TStack_c0;
                         ChatServerInfoStr uStack80 = new();
 
-                        auStack_190 = Inlined.FUN_01968820(uStack80, OLPFONMJOEE);
+                        auStack_190 = new();
+                        Inlined.FUN_01968820(ref auStack_190, uStack80, OLPFONMJOEE);
                         this.NPKIENNJJDE = auStack_190;
                         if ((((this.NPKIENNJJDE.mResult) == (100)) || ((this.NPKIENNJJDE.mWaitSeconds) < (1))) || ((this.LOACONEHGNL) == (null)))
                         {

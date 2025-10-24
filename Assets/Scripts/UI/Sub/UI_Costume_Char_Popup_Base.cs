@@ -35,7 +35,7 @@ public class UI_Costume_Char_Popup_Base : BaseSubUI
         LKBAIPPCCDJ = 1;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         GameObject this_00;

@@ -2923,4 +2923,10 @@ public class UserInfo : SingletonT<UserInfo>
         }
         return false;
     }
+
+    public NexusObj GetNexusObj()
+    {
+        return this._GEJLMHPBGFE_k__BackingField;
+    }
+
 }

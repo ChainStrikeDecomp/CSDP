@@ -50,7 +50,7 @@ public class UI_MessageBox : BaseSubUI
         TWO_SELECT = 4
     }
 
-    private new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         GameObject pGVar2;

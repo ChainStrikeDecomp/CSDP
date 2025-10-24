@@ -45,7 +45,7 @@ public class UI_Char_Trans_Ultimate : BaseSubUI
         public TweenAlpha mTa;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         byte bVar1;
         Transform pTVar2;

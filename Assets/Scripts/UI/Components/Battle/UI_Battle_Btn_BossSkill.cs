@@ -213,7 +213,13 @@ public class UI_Battle_Btn_BossSkill : MonoBehaviour
                 }
             }
         }
-        
     }
 
+    public void SetBossPawn(BattlePawn NNLFILHJENA)
+    {
+        int iVar1;
+        iVar1 = NNLFILHJENA.GetUID();
+        this.NMBHBDKBNGN = iVar1;
+        return;
+    }
 }

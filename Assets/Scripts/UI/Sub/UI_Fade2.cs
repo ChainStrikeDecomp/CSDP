@@ -11,7 +11,7 @@ public class UI_Fade2 : BaseSubUI
     private readonly float JCOLIPEMHEB;
     private UITexture LHBJCMOBJLN;
 
-    public new void Awake()
+    public override void Awake()
     {
         UI_AnimationCurve pUVar1;
         AnimationCurve pDVar2;

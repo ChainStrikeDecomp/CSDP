@@ -209,7 +209,7 @@ public class UI_Video : BaseSubUI
     }
 
 
-    public new void Awake()
+    public override void Awake()
     {
         List<GameDefine.Caption> this_00;
         Transform pTVar1;

@@ -19,7 +19,7 @@ public class UI_ChatBar : BaseSubUI
         throw new NotImplementedException();
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         int iVar1;
         List<UI_Community_Chat.ChatLabel> pLVar2;

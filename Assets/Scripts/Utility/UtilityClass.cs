@@ -1258,4 +1258,44 @@ public static class UtilityClass
         return fVar1;
     }
 
+    public static void PrecacheFontGlyphs(Font CJJNMJHGPGH, int DFLMGBHKEEH, FontStyle PBAIINBAKHH, string HEGPGFLGLGJ)
+    {
+        bool bVar1;
+        int iVar2;
+        string characters;
+        int index;
+        char auStack_44;
+
+        index = 0;
+        while (true)
+        {
+            iVar2 = HEGPGFLGLGJ.Length;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            bVar1 = CJJNMJHGPGH == null;
+            if ((!(bVar1)) && !string.IsNullOrEmpty(HEGPGFLGLGJ))
+            {
+                //HEGPGFLGLGJ.Length; ??
+            }
+            if ((HEGPGFLGLGJ) == (null))
+            {
+                break;
+            }
+            auStack_44 = HEGPGFLGLGJ[index];
+            characters = Inlined.FUN_01242e4c(auStack_44);
+            CJJNMJHGPGH.RequestCharactersInTexture(characters, DFLMGBHKEEH, PBAIINBAKHH);
+            index = (index) + (1);
+        }
+    }
+
+    public static int CheckMinMax_CriticalDamageRate(int JGFEFMGJIAI)
+    {
+        if ((1000) < (JGFEFMGJIAI))
+        {
+            return 1000;
+        }
+        return JGFEFMGJIAI;
+    }
 }

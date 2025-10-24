@@ -6,6 +6,7 @@ using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using static GameDefine;
+using static UPResourceManager;
 
 public class Pawn : MonoBehaviour
 {
@@ -273,7 +274,7 @@ public class Pawn : MonoBehaviour
         return;
     }
 
-    public Transform GetRootBoneTransform()
+    public virtual Transform GetRootBoneTransform()
     {
         Transform pTVar1;
         pTVar1 = this.EHOLBFPCOKE.GetRootBoneTransform();
@@ -417,4 +418,1186 @@ public class Pawn : MonoBehaviour
         this.NFKJJIJFEDH = CDFDNGMFLDD;
         return;
     }
+
+    public void AddPlayEffectDataToList(EffectData FIKNACCLJFO)
+    {
+        this.GKPOKGOGDDH.Add(FIKNACCLJFO);
+        return;
+    }
+
+    public PawnAnimationEffectDataInfo GetAnimationEffectDataInfo(EPAWN_ANIMATION_TYPE EPBKNNCHPCA)
+    {
+        PawnAnimationEffectDataInfo GVar1;
+        GVar1 = this.EHOLBFPCOKE.GetAnimationEffectDataInfo(EPBKNNCHPCA);
+        return GVar1;
+    }
+
+    public virtual GameObject GetSummonGimmickChangePositionEffect()
+    {
+        return null;
+    }
+
+    public Transform GetTransform()
+    {
+        GameObject this_00;
+        Transform pTVar1;
+        this_00 = this.gameObject;
+        pTVar1 = this_00.transform;
+        return pTVar1;
+    }
+
+    public void SetActiveLegendEffect(bool KFANMCOGEGM)
+    {
+        SkinnedMeshRenderer pOVar1;
+        Shader pOVar1_shader;
+        bool bVar2;
+        int iVar3;
+        List<PawnMeshRendererInfoStr> pLVar4;
+        int iVar5;
+        List<PawnShaderInfoStr> pLVar6;
+        PawnMeshRendererInfoStr local_f8;
+        PawnShaderInfoStr local_90;
+
+        this.MNKBEBCIFLA = KFANMCOGEGM;
+        pLVar4 = this.EHOLBFPCOKE.GetWeaponSkinnedMeshRendererList();
+        iVar3 = pLVar4.Count;
+        if ((0) < (iVar3))
+        {
+            local_f8 = pLVar4[0];
+            pOVar1 = local_f8.mSkinnedMeshRenderer;
+            bVar2 = pOVar1 != null;
+            if ((bVar2) && ((this.GOKCONGOAIH) != (null)))
+            {
+                local_f8 = pLVar4[0];
+                pOVar1_shader = local_f8.mLegendShaderInfo.mBaseShader;
+                bVar2 = pOVar1_shader != null;
+                if (bVar2)
+                {
+                    this.GOKCONGOAIH.Clear();
+                    iVar5 = 0;
+                    if (KFANMCOGEGM)
+                    {
+                        while (true)
+                        {
+                            iVar3 = pLVar4.Count;
+                            if ((iVar3) <= (iVar5))
+                            {
+                                break;
+                            }
+                            pLVar6 = this.GOKCONGOAIH;
+                            local_f8 = pLVar4[iVar5];
+                            local_90 = local_f8.mLegendShaderInfo;
+                            pLVar6.Add(local_90);
+                            iVar5 = (iVar5) + (1);
+                        }
+                    }
+                    else
+                    {
+                        while (true)
+                        {
+                            iVar3 = pLVar4.Count;
+                            if ((iVar3) <= (iVar5))
+                            {
+                                break;
+                            }
+                            pLVar6 = this.GOKCONGOAIH;
+                            local_f8 = pLVar4[iVar5];
+                            local_90 = local_f8.mShaderInfo;
+                            pLVar6.Add(local_90);
+                            iVar5 = (iVar5) + (1);
+                        }
+                    }
+                }
+            }
+        }
+        pLVar4 = this.EHOLBFPCOKE.GetCharacterSkinnedMeshRenderer();
+        if ((pLVar4) != (null))
+        {
+            iVar3 = pLVar4.Count;
+            if ((0) < (iVar3))
+            {
+                local_f8 = pLVar4[0];
+                bVar2 = local_f8.mSkinnedMeshRenderer != null;
+                if ((bVar2) && ((this.BFNNNHOODEO) != (null)))
+                {
+                    local_f8 = pLVar4[0];
+                    pOVar1_shader = local_f8.mLegendShaderInfo.mBaseShader;
+                    bVar2 = pOVar1_shader != null;
+                    if (bVar2)
+                    {
+                        this.BFNNNHOODEO.Clear();
+                        if (KFANMCOGEGM)
+                        {
+                            iVar5 = 0;
+                            while (true)
+                            {
+                                iVar3 = pLVar4.Count;
+                                if ((iVar3) <= (iVar5))
+                                {
+                                    break;
+                                }
+                                pLVar6 = this.BFNNNHOODEO;
+                                local_f8 = pLVar4[iVar5];
+                                local_90 = local_f8.mLegendShaderInfo;
+                                pLVar6.Add(local_90);
+                                iVar5 = (iVar5) + (1);
+                            }
+                        }
+                        else
+                        {
+                            iVar5 = 0;
+                            while (true)
+                            {
+                                iVar3 = pLVar4.Count;
+                                if ((iVar3) <= (iVar5))
+                                {
+                                    break;
+                                }
+                                pLVar6 = this.BFNNNHOODEO;
+                                local_f8 = pLVar4[iVar5];
+                                local_90 = local_f8.mShaderInfo;
+                                pLVar6.Add(local_90);
+                                iVar5 = (iVar5) + (1);
+                            }
+                        }
+                    }
+                }
+            }
+            this.SetShaders();
+            return;
+        }
+    }
+
+    public void SetShaders()
+    {
+        bool bVar1;
+        bool bVar2;
+        bool bVar3;
+        int iVar4;
+        Shader pOVar5;
+        SkinnedMeshRenderer pDVar6;
+        Material pMVar7;
+        Shader pSVar8;
+        TableManager pTVar9;
+        UPResourceManager pUVar10;
+        Texture pTVar11;
+        int index;
+        CharacterData pCVar12;
+        List<SkinnedMeshRenderer> this_00;
+        CommonRscEnumData.Data pCVar13;
+        CommonRscStr GStack_d0;
+        CommonRscStr GStack_b0;
+        PawnShaderInfoStr local_90;
+        CommonRscStr local_90_rsc;
+
+        pOVar5 = this.EHOLBFPCOKE.GetShader_Base();
+        bVar1 = pOVar5 == null;
+        if (bVar1)
+        {
+            if (((this.BFNNNHOODEO) == (null)) || BFNNNHOODEO.Count < 1)
+            {
+                this_00 = this.LHFOMFAIACE;
+            }
+            else
+            {
+                local_90 = this.BFNNNHOODEO[0];
+                pOVar5 = local_90.mBaseShader;
+                bVar1 = pOVar5 != null;
+                if (!(bVar1))
+                {
+                    this_00 = this.LHFOMFAIACE;
+                } else
+                {
+                    index = 0;
+                    while (true)
+                    {
+                        iVar4 = this.BFNNNHOODEO.Count;
+                        this_00 = this.LHFOMFAIACE;
+                        if ((iVar4) <= (index))
+                        {
+                            break;
+                        }
+                        pDVar6 = this_00[index];
+                        pMVar7 = pDVar6.material;
+                        local_90 = this.BFNNNHOODEO[index];
+                        pMVar7.shader = local_90.mBaseShader;
+                        index = (index) + (1);
+                    }
+                }
+            }
+            pDVar6 = this_00[0];
+            pMVar7 = pDVar6.material;
+            pSVar8 = pMVar7.shader;
+        }
+        else
+        {
+            pSVar8 = this.EHOLBFPCOKE.GetShader_Base();
+        }
+        this.JICEAJHPAKN.mBaseShader = pSVar8;
+        pTVar9 = TableManager.Instance;
+        pCVar13 = CommonRscEnumData.mStr_CharacterFreeze_ShaderName;
+        local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+        pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+        this.JICEAJHPAKN.mFreezeShader = pSVar8;
+        pTVar9 = TableManager.Instance;
+        pCVar13 = CommonRscEnumData.mStr_CharacterStone_ShaderName;
+        GStack_b0 = pTVar9.GetCommonRscInfo(pCVar13.mId);
+        pSVar8 = Shader.Find(GStack_b0.mRscInfoStr);
+        this.JICEAJHPAKN.mStoneShader = pSVar8;
+        pTVar9 = TableManager.Instance;
+        pCVar13 = CommonRscEnumData.mStr_CharacterTransparent_ShaderName;
+        GStack_d0 = pTVar9.GetCommonRscInfo(pCVar13.mId);
+        pSVar8 = Shader.Find(GStack_d0.mRscInfoStr);
+        this.JICEAJHPAKN.mTransparentShader = pSVar8;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar11 = pUVar10.LoadResource<Texture>(GameDefine.TEXTURE_FREEZE_STATE, null, -(1), null, UPSoundManager.Type.None);
+        this.HJPKPMPIGAA.mFreezeStateTexture = pTVar11;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar11 = pUVar10.LoadResource<Texture>(GameDefine.TEXTURE_FREEZE_BUMPMAP, null, -(1), null, UPSoundManager.Type.None);
+        this.HJPKPMPIGAA.mFreezeBumpMap = pTVar11;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar11 = pUVar10.LoadResource<Texture>(GameDefine.TEXTURE_STONE_STATE, null, -(1), null, UPSoundManager.Type.None);
+        this.HJPKPMPIGAA.mStoneStateTexture = pTVar11;
+        pUVar10 = UPResourceManager.Instance;
+        pTVar11 = pUVar10.LoadResource<Texture>(GameDefine.TEXTURE_STONE_BUMPMAP, null, -(1), null, UPSoundManager.Type.None);
+        pCVar12 = this.EHOLBFPCOKE;
+        this.HJPKPMPIGAA.mStoneBumpMap = pTVar11;
+        bVar1 = pCVar12.IsShouldApplyAlphaTest();
+        bVar2 = this.EHOLBFPCOKE.IsShouldApplyShader_Blend();
+        bVar3 = this.EHOLBFPCOKE.IsShouldApplyShader_Appear();
+        if (bVar1)
+        {
+            if (bVar2)
+            {
+                if (bVar3)
+                {
+                    pOVar5 = this.EHOLBFPCOKE.GetShader_Appear();
+                    bVar1 = pOVar5 == null;
+                    if (bVar1)
+                    {
+                        pTVar9 = TableManager.Instance;
+                        pCVar13 = CommonRscEnumData.mStr_CharacterCutOutDissolveBlend_ShaderName;
+                        local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                        pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                    }
+                    else
+                    {
+                        pSVar8 = this.EHOLBFPCOKE.GetShader_Appear();
+                    }
+                    this.JICEAJHPAKN.mAppearShader = pSVar8;
+                }
+                bVar1 = this.EHOLBFPCOKE.IsShouldApplyShader_Die();
+                if (bVar1)
+                {
+                    pOVar5 = this.EHOLBFPCOKE.GetShader_Die();
+                    bVar1 = pOVar5 == null;
+                    if (!(bVar1))
+                    {
+                        pSVar8 = this.EHOLBFPCOKE.GetShader_Die();
+                        this.JICEAJHPAKN.mDieShader = pSVar8;
+                    } else
+                    {
+                        pTVar9 = TableManager.Instance;
+                        pCVar13 = CommonRscEnumData.mStr_CharacterCutOutDissolveBlend_ShaderName;
+                        local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                        pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                        this.JICEAJHPAKN.mDieShader = pSVar8;
+                    }
+                }
+            }
+            else
+            {
+                if (bVar3)
+                {
+                    pOVar5 = this.EHOLBFPCOKE.GetShader_Appear();
+                    bVar1 = pOVar5;
+                    if (bVar1)
+                    {
+                        pTVar9 = TableManager.Instance;
+                        pCVar13 = CommonRscEnumData.mStr_CharacterCutOutDissolve_ShaderName;
+                        local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                        pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                    }
+                    else
+                    {
+                        pSVar8 = this.EHOLBFPCOKE.GetShader_Appear();
+                    }
+                    this.JICEAJHPAKN.mAppearShader = pSVar8;
+                }
+                bVar1 = this.EHOLBFPCOKE.IsShouldApplyShader_Die();
+                if (bVar1)
+                {
+                    pOVar5 = this.EHOLBFPCOKE.GetShader_Die();
+                    bVar1 = pOVar5 == null;
+                    if (bVar1)
+                    {
+                        pTVar9 = TableManager.Instance;
+                        pCVar13 = CommonRscEnumData.mStr_CharacterCutOutDissolve_ShaderName;
+                        local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                        pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                        this.JICEAJHPAKN.mDieShader = pSVar8;
+                    } else
+                    {
+                        pSVar8 = this.EHOLBFPCOKE.GetShader_Die();
+                        this.JICEAJHPAKN.mDieShader = pSVar8;
+                    }
+                }
+            }
+        }
+        else if (bVar2)
+        {
+            if (bVar3)
+            {
+                pOVar5 = this.EHOLBFPCOKE.GetShader_Appear();
+                bVar1 = pOVar5 == null;
+                if (bVar1)
+                {
+                    pTVar9 = TableManager.Instance;
+                    pCVar13 = CommonRscEnumData.mStr_CharacterBaseDissolveBlend_ShaderName;
+                    local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                    pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                }
+                else
+                {
+                    pSVar8 = this.EHOLBFPCOKE.GetShader_Appear();
+                }
+                this.JICEAJHPAKN.mAppearShader = pSVar8;
+            }
+            bVar1 = this.EHOLBFPCOKE.IsShouldApplyShader_Die();
+            if (bVar1)
+            {
+                pOVar5 = this.EHOLBFPCOKE.GetShader_Die();
+                bVar1 = pOVar5 == null;
+                if (bVar1)
+                {
+                    pTVar9 = TableManager.Instance;
+                    pCVar13 = CommonRscEnumData.mStr_CharacterBaseDissolveBlend_ShaderName;
+                    local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                    pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                    this.JICEAJHPAKN.mDieShader = pSVar8;
+                }
+                else
+                {
+                    pSVar8 = this.EHOLBFPCOKE.GetShader_Die();
+                    this.JICEAJHPAKN.mDieShader = pSVar8;
+                }
+            }
+        }
+        else
+        {
+            if (bVar3)
+            {
+                pOVar5 = this.EHOLBFPCOKE.GetShader_Appear();
+                bVar1 = pOVar5 == null;
+                if (bVar1)
+                {
+                    pTVar9 = TableManager.Instance;
+                    pCVar13 = CommonRscEnumData.mStr_CharacterBaseDissolve_ShaderName;
+                    local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                    pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                }
+                else
+                {
+                    pSVar8 = this.EHOLBFPCOKE.GetShader_Appear();
+                }
+                this.JICEAJHPAKN.mAppearShader = pSVar8;
+            }
+            bVar1 = this.EHOLBFPCOKE.IsShouldApplyShader_Die();
+            if (bVar1)
+            {
+                pOVar5 = this.EHOLBFPCOKE.GetShader_Die();
+                bVar1 = pOVar5 == null;
+                if (bVar1)
+                {
+                    pTVar9 = TableManager.Instance;
+                    pCVar13 = CommonRscEnumData.mStr_CharacterBaseDissolve_ShaderName;
+                    local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                    pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                    this.JICEAJHPAKN.mDieShader = pSVar8;
+                } 
+                else
+                {
+                    pSVar8 = this.EHOLBFPCOKE.GetShader_Die();
+                    this.JICEAJHPAKN.mDieShader = pSVar8;
+                }
+            }
+        }
+        iVar4 = this.HCFKIGPIGOO.Count;
+        if ((iVar4) < (1))
+        {
+            return;
+        }
+        pOVar5 = this.EHOLBFPCOKE.GetWeaponShader_Base();
+        bVar1 = pOVar5 == null;
+        if (bVar1)
+        {
+            if ((this.MNKBEBCIFLA) == (false))
+            {
+                pDVar6 = this.HCFKIGPIGOO[0];
+                pMVar7 = pDVar6.material;
+                pSVar8 = pMVar7.shader;
+                this.GCPJBDHNMLL.mBaseShader = pSVar8;
+            }
+            else
+            {
+                iVar4 = this.GOKCONGOAIH.Count;
+                if ((iVar4) < (1))
+                {
+                    pDVar6 = this.HCFKIGPIGOO[0];
+                    pMVar7 = pDVar6.material;
+                    pSVar8 = pMVar7.shader;
+                    this.GCPJBDHNMLL.mBaseShader = pSVar8;
+                } else
+                {
+                    local_90 = this.GOKCONGOAIH[0];
+                    pOVar5 = local_90.mBaseShader;
+                    bVar1 = pOVar5 != null;
+                    if (!(bVar1))
+                    {
+                        pDVar6 = this.HCFKIGPIGOO[0];
+                        pMVar7 = pDVar6.material;
+                        pSVar8 = pMVar7.shader;
+                        this.GCPJBDHNMLL.mBaseShader = pSVar8;
+                    } 
+                    else
+                    {
+                        local_90 = this.GOKCONGOAIH[0];
+                        this.GCPJBDHNMLL.mBaseShader = local_90.mBaseShader;
+                    }
+                }
+            }
+        }
+        else
+        {
+            pSVar8 = this.EHOLBFPCOKE.GetWeaponShader_Base();
+            this.GCPJBDHNMLL.mBaseShader = pSVar8;
+        }
+        pTVar9 = TableManager.Instance;
+        pCVar13 = CommonRscEnumData.mStr_CharacterFreeze_ShaderName;
+        local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+        pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+        this.GCPJBDHNMLL.mFreezeShader = pSVar8;
+        pTVar9 = TableManager.Instance;
+        pCVar13 = CommonRscEnumData.mStr_CharacterStone_ShaderName;
+        GStack_b0 = pTVar9.GetCommonRscInfo(pCVar13.mId);
+        pSVar8 = Shader.Find(GStack_b0.mRscInfoStr);
+        this.GCPJBDHNMLL.mStoneShader = pSVar8;
+        pTVar9 = TableManager.Instance;
+        pCVar13 = CommonRscEnumData.mStr_CharacterTransparent_ShaderName;
+        GStack_d0 = pTVar9.GetCommonRscInfo(pCVar13.mId);
+        pSVar8 = Shader.Find(GStack_d0.mRscInfoStr);
+        pCVar12 = this.EHOLBFPCOKE;
+        this.GCPJBDHNMLL.mTransparentShader = pSVar8;
+        bVar1 = pCVar12.IsShouldApplyAlphaTest();
+        bVar2 = this.EHOLBFPCOKE.IsShouldApplyShader_Blend();
+        bVar3 = this.EHOLBFPCOKE.IsShouldApplyShader_Appear();
+        if (bVar1)
+        {
+            if (bVar2)
+            {
+                if (bVar3)
+                {
+                    pOVar5 = this.EHOLBFPCOKE.GetWeaponShader_Appear();
+                    bVar1 = pOVar5 == null;
+                    if (bVar1)
+                    {
+                        pTVar9 = TableManager.Instance;
+                        pCVar13 = CommonRscEnumData.mStr_CharacterCutOutDissolveBlend_ShaderName;
+                        local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                        pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                    }
+                    else
+                    {
+                        pSVar8 = this.EHOLBFPCOKE.GetWeaponShader_Appear();
+                    }
+                    this.GCPJBDHNMLL.mAppearShader = pSVar8;
+                }
+                bVar1 = this.EHOLBFPCOKE.IsShouldApplyShader_Die();
+                if (!(bVar1))
+                {
+                    return;
+                }
+                pOVar5 = this.EHOLBFPCOKE.GetWeaponShader_Die();
+                bVar1 = pOVar5 == null;
+                if (bVar1)
+                {
+                    pTVar9 = TableManager.Instance;
+                    pCVar13 = CommonRscEnumData.mStr_CharacterCutOutDissolveBlend_ShaderName;
+                    local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                    pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                    this.GCPJBDHNMLL.mDieShader = pSVar8;
+                    return;
+                }
+            }
+            else
+            {
+                if (bVar3)
+                {
+                    pOVar5 = this.EHOLBFPCOKE.GetWeaponShader_Appear();
+                    bVar1 = pOVar5 == null;
+                    if (bVar1)
+                    {
+                        pTVar9 = TableManager.Instance;
+                        pCVar13 = CommonRscEnumData.mStr_CharacterCutOutDissolve_ShaderName;
+                        local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                        pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                    }
+                    else
+                    {
+                        pSVar8 = this.EHOLBFPCOKE.GetWeaponShader_Appear();
+                    }
+                    this.GCPJBDHNMLL.mAppearShader = pSVar8;
+                }
+                bVar1 = this.EHOLBFPCOKE.IsShouldApplyShader_Die();
+                if (!(bVar1))
+                {
+                    return;
+                }
+                pOVar5 = this.EHOLBFPCOKE.GetWeaponShader_Die();
+                bVar1 = pOVar5 == null;
+                if (bVar1)
+                {
+                    pTVar9 = TableManager.Instance;
+                    pCVar13 = CommonRscEnumData.mStr_CharacterCutOutDissolve_ShaderName;
+                    local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                    pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                    this.GCPJBDHNMLL.mDieShader = pSVar8;
+                    return;
+                }
+            }
+        }
+        else if (bVar2)
+        {
+            if (bVar3)
+            {
+                pOVar5 = this.EHOLBFPCOKE.GetWeaponShader_Appear();
+                bVar1 = pOVar5 == null;
+                if (bVar1)
+                {
+                    pTVar9 = TableManager.Instance;
+                    pCVar13 = CommonRscEnumData.mStr_CharacterBaseDissolveBlend_ShaderName;
+                    local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                    pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                }
+                else
+                {
+                    pSVar8 = this.EHOLBFPCOKE.GetWeaponShader_Appear();
+                }
+                this.GCPJBDHNMLL.mAppearShader = pSVar8;
+            }
+            bVar1 = this.EHOLBFPCOKE.IsShouldApplyShader_Die();
+            if (!(bVar1))
+            {
+                return;
+            }
+            pOVar5 = this.EHOLBFPCOKE.GetWeaponShader_Die();
+            bVar1 = pOVar5 == null;
+            if (bVar1)
+            {
+                pTVar9 = TableManager.Instance;
+                pCVar13 = CommonRscEnumData.mStr_CharacterBaseDissolveBlend_ShaderName;
+                local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                this.GCPJBDHNMLL.mDieShader = pSVar8;
+                return;
+            }
+        }
+        else
+        {
+            if (bVar3)
+            {
+                pOVar5 = this.EHOLBFPCOKE.GetWeaponShader_Appear();
+                bVar1 = pOVar5 == null;
+                if (bVar1)
+                {
+                    pTVar9 = TableManager.Instance;
+                    pCVar13 = CommonRscEnumData.mStr_CharacterBaseDissolve_ShaderName;
+                    local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                    pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                }
+                else
+                {
+                    pSVar8 = this.EHOLBFPCOKE.GetWeaponShader_Appear();
+                }
+                this.GCPJBDHNMLL.mAppearShader = pSVar8;
+            }
+            bVar1 = this.EHOLBFPCOKE.IsShouldApplyShader_Die();
+            if (!(bVar1))
+            {
+                return;
+            }
+            pOVar5 = this.EHOLBFPCOKE.GetWeaponShader_Die();
+            bVar1 = pOVar5 == null;
+            if (bVar1)
+            {
+                pTVar9 = TableManager.Instance;
+                pCVar13 = CommonRscEnumData.mStr_CharacterBaseDissolve_ShaderName;
+                local_90_rsc = pTVar9.GetCommonRscInfo(pCVar13.mId);
+                pSVar8 = Shader.Find(local_90_rsc.mRscInfoStr);
+                this.GCPJBDHNMLL.mDieShader = pSVar8;
+                return;
+            }
+        }
+        pSVar8 = this.EHOLBFPCOKE.GetWeaponShader_Die();
+        this.GCPJBDHNMLL.mDieShader = pSVar8;
+        return;
+    }
+
+    public virtual void SetVisible(bool FMJMPNAMHEN)
+    {
+        bool bVar1;
+        int iVar2;
+        SkinnedMeshRenderer pDVar3;
+        int iVar4;
+        EffectData pEVar5;
+
+        iVar4 = 0;
+        while (true)
+        {
+            iVar2 = this.LHFOMFAIACE.Count;
+            if ((iVar2) <= (iVar4))
+            {
+                break;
+            }
+            pDVar3 = this.LHFOMFAIACE[iVar4];
+            pDVar3.enabled = FMJMPNAMHEN;
+            iVar4 = (iVar4) + (1);
+        }
+        iVar4 = 0;
+        while (true)
+        {
+            iVar2 = this.HCFKIGPIGOO.Count;
+            if ((iVar2) <= (iVar4))
+            {
+                break;
+            }
+            pDVar3 = this.HCFKIGPIGOO[iVar4];
+            pDVar3.enabled = FMJMPNAMHEN;
+            iVar4 = (iVar4) + (1);
+        }
+        pEVar5 = this.BLEGCNLMCKN;
+        bVar1 = pEVar5 != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        pEVar5 = this.BLEGCNLMCKN;
+        if (FMJMPNAMHEN)
+        {
+            pEVar5.ResetShowHide();
+            return;
+        }
+        pEVar5.ShowHide();
+        return;
+    }
+
+    public virtual void StartLegendLoopEffect()
+    {
+        IEnumerator routine;
+        routine = this.InnerPlayLegendLoopEffect();
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    public void PlayAnimationByName(EPAWN_ANIMATION_TYPE JCNKPBENKJK, bool MDDBAJEJDCF, int NLMDKEGPCAH, float GAFCMCNAFPO)
+    {
+        int iVar1;
+        EPAWN_ANIMATION_TYPE bVar2;
+        bool bVar3;
+        int iVar4;
+        bool uVar5;
+        string message;
+        GameObject context;
+        Animator this_00;
+
+        if ((this.GMEKPJMJDBJ) != EPAWN_ANIMATION_TYPE.FAIL)
+        {
+            bVar3 = this.BAEAFMCBAOD.ContainsKey(JCNKPBENKJK);
+            if (bVar3)
+            {
+                if (!(MDDBAJEJDCF))
+                {
+                    iVar1 = this.OJELNAJCAIK;
+                    iVar4 = this.BAEAFMCBAOD[JCNKPBENKJK];
+                    if ((iVar1) == (iVar4))
+                    {
+                        return;
+                    }
+                }
+                iVar4 = this.BAEAFMCBAOD[JCNKPBENKJK];
+                bVar2 = this.GMEKPJMJDBJ;
+                this.OJELNAJCAIK = iVar4;
+                this.GMEKPJMJDBJ = JCNKPBENKJK;
+                this.DGIAMMEIALM = bVar2;
+                this.RemoveAnimationEffectDict(bVar2);
+                if ((this.OLJJMNCCJCD) != (null))
+                {
+                    this.OLJJMNCCJCD.enabled = true;
+                    uVar5 = this.IsCrossFade();
+                    this_00 = this.OLJJMNCCJCD;
+                    if (!uVar5)
+                    {
+                        this_00.Play(this.OJELNAJCAIK, NLMDKEGPCAH, GAFCMCNAFPO);
+                    }
+                    else
+                    {
+                        this_00.CrossFadeInFixedTime(this.OJELNAJCAIK, this.AELEKEIHNMD);
+                    }
+                    if ((this.OLJJMNCCJCD) != (null))
+                    {
+                        this.OLJJMNCCJCD.Update(0.0f);
+                        return;
+                    }
+                }
+            }
+            message = UtilityClass.StrFormat("No Exist Animation [{0}]", JCNKPBENKJK.ToString());
+            context = this.gameObject;
+            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_PAWN, 0, context);
+        }
+        return;
+    }
+
+    public IEnumerator InnerPlayLegendLoopEffect()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        GameObject BGPFPBHEKJL;
+        Pawn OEOJJLABFMK;
+        Pawn LBGLNKLKCMK;
+        Pawn this_00;
+        string ENJMEJBJNEL;
+        EffectData this_01;
+        Vector3 KPJMPKCIFPB;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                this_00 = this;
+                DKPPOLODFOJ = -(1);
+                BGPFPBHEKJL = this_00.BLEGCNLMCKN.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                this_01 = this_00.BLEGCNLMCKN;
+                ENJMEJBJNEL = String.Empty;
+                KPJMPKCIFPB = Vector3.zero;
+                OEOJJLABFMK = this_00.GetPawnReference();
+                LBGLNKLKCMK = this_00.GetPawnReference();
+                this_01.Play_2(null, ENJMEJBJNEL, KPJMPKCIFPB, OEOJJLABFMK, LBGLNKLKCMK, this_00.HNCFEPOAJJP, Vector3.zero, false, null);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+    }
+
+    public void RemoveAnimationEffectDict(EPAWN_ANIMATION_TYPE CKPLHNKMJAN)
+    {
+        bool bVar1;
+        int iVar2;
+        Dictionary<string, List<EffectData>> this_00;
+        bool uVar3;
+        List<EffectData> this_01;
+        EffectData x;
+        EffectData pEVar4;
+        Dictionary<string, List<EffectData>> this_02;
+        int index;
+
+        bVar1 = this.DILJGHGPEMP.ContainsKey(CKPLHNKMJAN);
+        if (bVar1)
+        {
+            this_00 = this.DILJGHGPEMP[CKPLHNKMJAN];
+            var local_88 = this_00.GetEnumerator();
+            uVar3 = local_88.MoveNext();
+            while (uVar3)
+            {
+                var auVar5 = local_88.Current;
+                var local_98 = auVar5;
+                this_01 = local_98.Value;
+                if ((this_01) != (null))
+                {
+                    iVar2 = this_01.Count;
+                    if ((0) < (iVar2))
+                    {
+                        index = 0;
+                        do
+                        {
+                            x = this_01[index];
+                            bVar1 = x != null;
+                            if (bVar1)
+                            {
+                                pEVar4 = this_01[index];
+                                bVar1 = pEVar4.GetIsLooping();
+                                if (bVar1)
+                                {
+                                    pEVar4 = this_01[index];
+                                    pEVar4.Stop(false);
+                                }
+                            }
+                            this_01[index] = null;
+                            index = (index) + (1);
+                            iVar2 = this_01.Count;
+                        } while ((index) < (iVar2));
+                    }
+                    this_01.Clear();
+                }
+                uVar3 = local_88.MoveNext();
+            }
+            this_02 = this.DILJGHGPEMP[CKPLHNKMJAN];
+            this_02.Clear();
+            this.DILJGHGPEMP.Remove(CKPLHNKMJAN);
+        }
+        return;
+    }
+
+    public void PlayShader_Appear()
+    {
+        bool bVar1;
+        int iVar2;
+        SkinnedMeshRenderer pDVar3;
+        Material pMVar4;
+        Shader pOVar5;
+        int index;
+        Shader x;
+        PawnShaderInfoStr GStack_80;
+
+        index = 0;
+        do
+        {
+            iVar2 = this.LHFOMFAIACE.Count;
+            if ((iVar2) <= (index))
+            {
+                this.SetWeaponShader_Appear();
+                this.SetVisibleFX(false, GameDefine.EBATTLE_PAWN_STATE.APPEAR);
+                return;
+            }
+            x = this.JICEAJHPAKN.mAppearShader;
+            if ((this.BFNNNHOODEO) != (null))
+            {
+                GStack_80 = this.BFNNNHOODEO[index];
+                pOVar5 = GStack_80.mAppearShader;
+                bVar1 = pOVar5 != null;
+                if (bVar1)
+                {
+                    GStack_80 = this.BFNNNHOODEO[index];
+                    x = GStack_80.mAppearShader;
+                }
+            }
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                pDVar3 = this.LHFOMFAIACE[index];
+                pMVar4 = pDVar3.material;
+                pOVar5 = pMVar4.shader;
+                bVar1 = pOVar5 != x;
+                if (bVar1)
+                {
+                    pDVar3 = this.LHFOMFAIACE[index];
+                    pMVar4 = pDVar3.material;
+                    pMVar4.shader = x;
+                    this.SetCharacterShadowShaderValueFromMap();
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public virtual void PlayShader_Base()
+    {
+        bool bVar1;
+        int iVar2;
+        GameDefine.ESCREEN_DIRECTION_TYPE GVar3;
+        SkinnedMeshRenderer pDVar4;
+        Material pMVar5;
+        Shader pOVar6;
+        ScreenDirectionManager this_00;
+        int index;
+        Shader x;
+        PawnShaderInfoStr local_80;
+
+        index = 0;
+        do
+        {
+            iVar2 = this.LHFOMFAIACE.Count;
+            if ((iVar2) <= (index))
+            {
+                this.SetWeaponShader_Base();
+                this_00 = ScreenDirectionManager.Instance;
+                GVar3 = this_00.GetCurrentDirectionType();
+                if (GVar3 != (GameDefine.ESCREEN_DIRECTION_TYPE.HIDE))
+                {
+                    this.SetVisibleFX(true, GameDefine.EBATTLE_PAWN_STATE.NONE);
+                }
+                return;
+            }
+            x = this.JICEAJHPAKN.mBaseShader;
+            if ((this.BFNNNHOODEO) != (null))
+            {
+                local_80 = this.BFNNNHOODEO[index];
+                pOVar6 = local_80.mBaseShader;
+                bVar1 = pOVar6 != null;
+                if (bVar1)
+                {
+                    local_80 = this.BFNNNHOODEO[index];
+                    x = local_80.mBaseShader;
+                }
+            }
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                pDVar4 = this.LHFOMFAIACE[index];
+                pMVar5 = pDVar4.material;
+                pOVar6 = pMVar5.shader;
+                bVar1 = pOVar6 != x;
+                if (bVar1)
+                {
+                    pDVar4 = this.LHFOMFAIACE[index];
+                    pMVar5 = pDVar4.material;
+                    pMVar5.shader = x;
+                    this.SetCharacterShadowShaderValueFromMap();
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public void SetCurrentPosition(Vector3 IIPMGNBFIEK)
+    {
+        this.HFPOFOKKJBH.position = IIPMGNBFIEK;
+        return;
+    }
+
+    public void SetCurrentRotation(Vector3 KHLOENHANCG)
+    {
+        Transform this_00;
+        Quaternion value;
+
+        this_00 = this.HFPOFOKKJBH;
+        value = Quaternion.Euler(KHLOENHANCG);
+        this_00.rotation = value;
+        return;
+    }
+
+    public Pawn GetPawnReference()
+    {
+        Pawn pPVar2;
+        WeakReference pWVar3;
+
+        pWVar3 = this.PNJNKEPBPEK;
+        if ((pWVar3) != (null))
+        {
+            pPVar2 = pWVar3.Target as Pawn;
+            return pPVar2;
+        }
+        return null;
+    }
+
+    public void SetCharacterShadowShaderValueFromMap()
+    {
+        return;
+    }
+
+    public void SetVisibleFX(bool FMJMPNAMHEN, EBATTLE_PAWN_STATE CKPLHNKMJAN)
+    {
+        bool bVar1;
+        int iVar2;
+        List<PawnFXInfo> this_00;
+        GameObject BGPFPBHEKJL;
+        ELEGEND_CHAR_TYPE iVar3;
+        int index;
+        EffectData pEVar4;
+        PawnFXInfo GVar5;
+
+        this_00 = this.EHOLBFPCOKE.GetCharacterFXList();
+        index = 0;
+        do
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            GVar5 = this_00[index];
+            iVar3 = this.GPCFMINAABB;
+            if (((iVar3) != ELEGEND_CHAR_TYPE.NONE) == (GVar5.mIsLegend))
+            {
+                if (FMJMPNAMHEN)
+                {
+                    if ((iVar3) == ELEGEND_CHAR_TYPE.NORMAL)
+                    {
+                        pEVar4 = this.BLEGCNLMCKN;
+                        bVar1 = pEVar4 != null;
+                        if (bVar1)
+                        {
+                            pEVar4 = this.BLEGCNLMCKN;
+                            if (FMJMPNAMHEN)
+                            {
+                                pEVar4.ResetShowHide();
+                            }
+                            else
+                            {
+                                pEVar4.ShowHide();
+                            }
+                        }
+                    }
+                    else
+                    {
+                        GVar5 = this_00[index];
+                        BGPFPBHEKJL = GVar5.mTransform.gameObject;
+                        UtilityClass.SetActiveSafe(BGPFPBHEKJL, FMJMPNAMHEN);
+                    }
+                }
+                else
+                {
+                    GVar5 = this_00[index];
+                    if ((CKPLHNKMJAN != EBATTLE_PAWN_STATE.APPEAR) || (!GVar5.mIsShowAppearAni))
+                    {
+                        GVar5 = this_00[index];
+                        if ((CKPLHNKMJAN != EBATTLE_PAWN_STATE.DIE) || (!GVar5.mIsShowDieAni))
+                        {
+                            GVar5 = this_00[index];
+                            if ((CKPLHNKMJAN != EBATTLE_PAWN_STATE.FREEZE) || (!GVar5.mIsShowFreezeAni))
+                            {
+                                GVar5 = this_00[index];
+                                if ((CKPLHNKMJAN != EBATTLE_PAWN_STATE.STONE) || (!GVar5.mIsShowStoneAni))
+                                {
+                                    iVar3 = this.GPCFMINAABB;
+                                    if ((iVar3) == ELEGEND_CHAR_TYPE.NORMAL)
+                                    {
+                                        pEVar4 = this.BLEGCNLMCKN;
+                                        bVar1 = pEVar4 != null;
+                                        if (bVar1)
+                                        {
+                                            pEVar4 = this.BLEGCNLMCKN;
+                                            if (FMJMPNAMHEN)
+                                            {
+                                                pEVar4.ResetShowHide();
+                                            }
+                                            else
+                                            {
+                                                pEVar4.ShowHide();
+                                            }
+                                        }
+                                    }
+                                    else
+                                    {
+                                        GVar5 = this_00[index];
+                                        BGPFPBHEKJL = GVar5.mTransform.gameObject;
+                                        UtilityClass.SetActiveSafe(BGPFPBHEKJL, FMJMPNAMHEN);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public void SetWeaponShader_Appear()
+    {
+        bool bVar1;
+        int iVar2;
+        SkinnedMeshRenderer pDVar3;
+        Material pMVar4;
+        Shader pOVar5;
+        int index;
+        Shader x;
+        PawnShaderInfoStr GStack_80;
+
+        index = 0;
+        do
+        {
+            iVar2 = this.HCFKIGPIGOO.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            x = this.GCPJBDHNMLL.mAppearShader;
+            if ((this.GOKCONGOAIH) != (null))
+            {
+                GStack_80 = this.GOKCONGOAIH[index];
+                pOVar5 = GStack_80.mAppearShader;
+                bVar1 = pOVar5 != null;
+                if (bVar1)
+                {
+                    GStack_80 = this.GOKCONGOAIH[index];
+                    x = GStack_80.mAppearShader;
+                }
+            }
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                pDVar3 = this.HCFKIGPIGOO[index];
+                pMVar4 = pDVar3.material;
+                pOVar5 = pMVar4.shader;
+                bVar1 = pOVar5 != x;
+                if (bVar1)
+                {
+                    pDVar3 = this.HCFKIGPIGOO[index];
+                    pMVar4 = pDVar3.material;
+                    pMVar4.shader = x;
+                    this.SetCharacterShadowShaderValueFromMap();
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public void SetWeaponShader_Base()
+    {
+        bool bVar1;
+        int iVar2;
+        SkinnedMeshRenderer pDVar3;
+        Material pMVar4;
+        Shader pOVar5;
+        int index;
+        Shader x;
+        PawnShaderInfoStr local_80;
+
+        index = 0;
+        do
+        {
+            iVar2 = this.HCFKIGPIGOO.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            x = this.GCPJBDHNMLL.mBaseShader;
+            if ((this.GOKCONGOAIH) != (null))
+            {
+                local_80 = this.GOKCONGOAIH[index];
+                pOVar5 = local_80.mBaseShader;
+                bVar1 = pOVar5 != null;
+                if (bVar1)
+                {
+                    local_80 = this.GOKCONGOAIH[index];
+                    x = local_80.mBaseShader;
+                }
+            }
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                pDVar3 = this.HCFKIGPIGOO[index];
+                pMVar4 = pDVar3.material;
+                pOVar5 = pMVar4.shader;
+                bVar1 = pOVar5 != x;
+                if (bVar1)
+                {
+                    pDVar3 = this.HCFKIGPIGOO[index];
+                    pMVar4 = pDVar3.material;
+                    pMVar4.shader = x;
+                    this.SetCharacterShadowShaderValueFromMap();
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+
 }

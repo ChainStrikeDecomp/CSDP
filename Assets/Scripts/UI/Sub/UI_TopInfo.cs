@@ -129,7 +129,7 @@ public class UI_TopInfo : BaseSubUI
         return;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         TableManager pTVar1;
         UserInfo this_00;

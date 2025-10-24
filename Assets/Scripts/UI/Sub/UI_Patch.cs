@@ -22,7 +22,7 @@ public class UI_Patch : BaseSubUI
     private UISprite OHEFADAIDCL;
     private UILabel[] HAMKBPFANHC;
 
-    public new void Awake()
+    public override void Awake()
     {
         int NPKGEJBHFOE;
         TableManager pTVar1;

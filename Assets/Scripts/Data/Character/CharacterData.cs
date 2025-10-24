@@ -461,7 +461,12 @@ public class CharacterData : MonoBehaviour
                     {
                         if (PLFFFFOBLHL)
                         {
-                            goto LAB_0174d99c;
+                            pDVar3 = this.HMMHMBLIGOF;
+                            GVar6 = this.AnimationEffectData[index];
+                            value = this.AnimationEffectData[index];
+                            pDVar3.Add(GVar6.type, value);
+                            index = index + 1;
+                            continue;
                         }
                         GVar6 = this.AnimationEffectData[index];
                         if (GVar6.type != EANIMATION_TYPE_EFFECT.WAITSTART)
@@ -554,6 +559,166 @@ public class CharacterData : MonoBehaviour
             }
         }
         return;
+    }
+
+    public PawnAnimationEffectDataInfo GetAnimationEffectDataInfo(EPAWN_ANIMATION_TYPE EPBKNNCHPCA)
+    {
+        bool bVar1;
+        Dictionary<EANIMATION_TYPE_EFFECT, PawnAnimationEffectDataInfo> this_00;
+        EANIMATION_TYPE_EFFECT key;
+        PawnAnimationEffectDataInfo GVar2;
+
+        if (EPBKNNCHPCA == EPAWN_ANIMATION_TYPE.APPEAR)
+        {
+            key = EANIMATION_TYPE_EFFECT.APPEAR;
+        }
+        else
+        {
+            switch (EPBKNNCHPCA)
+            {
+                case EPAWN_ANIMATION_TYPE.SUCCESS:
+                    key = EANIMATION_TYPE_EFFECT.SUCCESS;
+                    break;
+                case EPAWN_ANIMATION_TYPE.FAIL:
+                    key = EANIMATION_TYPE_EFFECT.FAIL;
+                    break;
+                case EPAWN_ANIMATION_TYPE.ADJUST:
+                    key = EANIMATION_TYPE_EFFECT.ADJUST;
+                    break;
+                case EPAWN_ANIMATION_TYPE.PREPARE_START:
+                    key = EANIMATION_TYPE_EFFECT.WAITSTART;
+                    break;
+                case EPAWN_ANIMATION_TYPE.PREPARE_LOOP:
+                    key = EANIMATION_TYPE_EFFECT.WAITLOOP;
+                    break;
+                case EPAWN_ANIMATION_TYPE.STARTWITHPATTERN:
+                    key = EANIMATION_TYPE_EFFECT.PATTERNSTART;
+                    break;
+                case EPAWN_ANIMATION_TYPE.RUNWITHPATTERN:
+                    key = EANIMATION_TYPE_EFFECT.PATTERNLOOP;
+                    break;
+                case EPAWN_ANIMATION_TYPE.ENDRUNWITHPATTERN:
+                    key = EANIMATION_TYPE_EFFECT.PATTERNEND;
+                    break;
+                case EPAWN_ANIMATION_TYPE.IDLE_LOBBY:
+                    key = EANIMATION_TYPE_EFFECT.IDLE_LOBBY;
+                    break;
+                default:
+                    if ((EPBKNNCHPCA) == EPAWN_ANIMATION_TYPE.IDLE)
+                    {
+                        key = EANIMATION_TYPE_EFFECT.IDLE;
+                    }
+                    else
+                    {
+                        key = EANIMATION_TYPE_EFFECT.NONE;
+                    }
+                    break;
+            }
+        }
+        this_00 = this.HMMHMBLIGOF;
+        if ((this_00) != (null))
+        {
+            bVar1 = this_00.ContainsKey(key);
+            if (bVar1)
+            {
+                GVar2 = this.HMMHMBLIGOF[key];
+                return GVar2;
+            }
+            this_00 = null;
+        }
+
+        GVar2 = new();
+        return GVar2;
+    }
+
+    public GameObject GetSummonGimmickChangePositionEffect()
+    {
+        return this.mSummonGimmickChangePositionEffect;
+    }
+
+    public List<PawnMeshRendererInfoStr> GetCharacterSkinnedMeshRenderer()
+    {
+        return this.mCharacterSkinnedMeshRenderer;
+    }
+
+    public List<PawnMeshRendererInfoStr> GetWeaponSkinnedMeshRendererList()
+    {
+        return this.mWeaponSkinnedMeshRendererList;
+    }
+
+    public Shader GetShader_Appear()
+    {
+        return this.mShader_Appear;
+    }
+
+    public Shader GetShader_Base()
+    {
+        return this.mShader_Base;
+    }
+
+    public Shader GetShader_Die()
+    {
+        return this.mShader_Die;
+    }
+
+    public Shader GetWeaponShader_Appear()
+    {
+        return this.mWeaponShader_Appear;
+    }
+
+    public Shader GetWeaponShader_Base()
+    {
+        return this.mWeaponShader_Base;
+    }
+
+    public Shader GetWeaponShader_Die()
+    {
+        return this.mWeaponShader_Die;
+    }
+
+    public bool IsShouldApplyAlphaTest()
+    {
+        return this.Apply_AlphaTest;
+    }
+
+    public bool IsShouldApplyShader_Appear()
+    {
+        return this.Apply_AppearShader;
+    }
+
+    public bool IsShouldApplyShader_Blend()
+    {
+        return this.Apply_BlendShader;
+    }
+
+    public bool IsShouldApplyShader_Die()
+    {
+        return this.Apply_DieShader;
+    }
+
+    public List<PawnFXInfo> GetCharacterFXList()
+    {
+        return this.mCharacterFXList;
+    }
+
+    public bool GetIsAppearEffectPlay()
+    {
+        return this.IsAppearEffectPlay;
+    }
+
+    public bool GetIsPlayDamageAni()
+    {
+        return this.IsPlayDamageAni;
+    }
+
+    public AnimationCurve GetPatternJumpCurve()
+    {
+        return this.PatternJumpCurve;
+    }
+
+    public float GetPatternJumpRunSpeed()
+    {
+        return this.PatternJumpRunSpeed;
     }
 
 }

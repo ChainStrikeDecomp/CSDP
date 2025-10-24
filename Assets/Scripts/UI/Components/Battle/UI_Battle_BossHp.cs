@@ -1128,6 +1128,132 @@ public class UI_Battle_BossHp : MonoBehaviour
                 }
             }
         }
-
     }
+
+    public void SetShield(int AEFDBCOBABA, bool OHEFFFCCAHP)
+    {
+        GameObject BGPFPBHEKJL;
+        int iVar1;
+        BGPFPBHEKJL = this.KCKDADJIIEE.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, (AEFDBCOBABA) != (0));
+        if (OHEFFFCCAHP)
+        {
+            this.MDAIDABPPII = AEFDBCOBABA;
+            iVar1 = AEFDBCOBABA;
+        }
+        else
+        {
+            iVar1 = this.MDAIDABPPII;
+        }
+        this.KCKDADJIIEE.value = (AEFDBCOBABA) / (iVar1);
+        return;
+    }
+
+    public void SetSpell(BattlePawn AJJEPFPPHON)
+    {
+        bool bVar1;
+        int iVar2;
+        List<AppliedSpellStr> this_00;
+        TableManager this_01;
+        GameObject pGVar5;
+        int index;
+        int uVar7;
+        UI_Battle_AppliedSpell[] pUVar8;
+        UI_Battle_AppliedSpell pUVar9;
+        Dictionary<int, AppliedSpellStr> pDVar10;
+        AppliedSpellStr GStack_8f8;
+        AppliedSpellStr GStack_740;
+        AppliedSpellStr local_588;
+        AppliedSpellStr GStack_3d0;
+        AppliedSpellStr local_218;
+
+        this_00 = UIUtilityClass.GetSortedAppliedSpells(AJJEPFPPHON);
+        uVar7 = 0;
+        while (true)
+        {
+            if ((this.PIOLBHIEADE.Length) <= (uVar7))
+            {
+                break;
+            }
+            pUVar8 = this.PIOLBHIEADE;
+            pGVar5 = pUVar8[uVar7].gameObject;
+            UtilityClass.SetActiveSafe(pGVar5, false);
+            uVar7 = (uVar7) + (1);
+        }
+        this_01 = TableManager.Instance;
+        bVar1 = this_01.IsBlockedFunctionControl("103003");
+        if (bVar1)
+        {
+            uVar7 = 0;
+            while (true)
+            {
+                iVar2 = this_00.Count;
+                if (((0xb) < (uVar7)) || ((iVar2) <= (uVar7)))
+                {
+                    break;
+                }
+                pUVar8 = this.PIOLBHIEADE;
+                pUVar9 = pUVar8[uVar7];
+                local_218 = this_00[uVar7];
+                GStack_8f8 = local_218;
+                pUVar9.SetData(GStack_8f8, UI_Battle_BossHp_ShowSpellInfo);
+                pDVar10 = this.KJPKJOHFADL;
+                local_588 = this_00[uVar7];
+                bVar1 = pDVar10.ContainsKey(local_588.mUID);
+                if (!(bVar1))
+                {
+                    pDVar10 = this.KJPKJOHFADL;
+                    local_588 = this_00[uVar7];
+                    iVar2 = local_588.mUID;
+                    GStack_740 = this_00[uVar7];
+                    local_218 = GStack_740;
+                    pDVar10.Add(iVar2, local_218);
+                }
+                pUVar8 = this.PIOLBHIEADE;
+                pGVar5 = pUVar8[uVar7].gameObject;
+                UtilityClass.SetActiveSafe(pGVar5, true);
+                uVar7 = (uVar7) + (1);
+            }
+        }
+        else
+        {
+            index = 0;
+            uVar7 = 0;
+            while (true)
+            {
+                iVar2 = this_00.Count;
+                if (((0xb) < (uVar7)) || ((iVar2) <= (index)))
+                {
+                    break;
+                }
+                pUVar8 = this.PIOLBHIEADE;
+                pUVar9 = pUVar8[uVar7];
+                local_218 = this_00[index];
+                GStack_3d0 = local_218;
+                bVar1 = pUVar9.SetData(GStack_3d0, UI_Battle_BossHp_ShowSpellInfo);
+                if (bVar1)
+                {
+                    pUVar8 = this.PIOLBHIEADE;
+                    pGVar5 = pUVar8[uVar7].gameObject;
+                    UtilityClass.SetActiveSafe(pGVar5, true);
+                    uVar7 = (uVar7) + (1);
+                }
+                pDVar10 = this.KJPKJOHFADL;
+                local_218 = this_00[index];
+                bVar1 = pDVar10.ContainsKey(local_218.mUID);
+                if (!(bVar1))
+                {
+                    pDVar10 = this.KJPKJOHFADL;
+                    local_588 = this_00[index];
+                    iVar2 = local_588.mUID;
+                    GStack_740 = this_00[index];
+                    local_218 = GStack_740;
+                    pDVar10.Add(iVar2, local_218);
+                }
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
 }

@@ -157,7 +157,7 @@ public class UI_Shop : BaseMainUI
         private GameDefine.Shop_Tab_Tmp PONNLKIGMLG;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Vector3 value;
         Vector3 value_00;

@@ -536,7 +536,7 @@ public class UI_Battle_Hp : MonoBehaviour
         }
     }
 
-    private void SetLevel(int ABHFMFJJJKM)
+    public void SetLevel(int ABHFMFJJJKM)
     {
         throw new NotImplementedException();
     }
@@ -973,4 +973,256 @@ public class UI_Battle_Hp : MonoBehaviour
         return;
     }
 
+    public void SetShield(int KKFEJJCHOKI, bool OHEFFFCCAHP)
+    {
+        GameObject BGPFPBHEKJL;
+        int iVar1;
+        BGPFPBHEKJL = this.KCKDADJIIEE.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, (KKFEJJCHOKI) != (0));
+        if (OHEFFFCCAHP)
+        {
+            this.MDAIDABPPII = KKFEJJCHOKI;
+            iVar1 = KKFEJJCHOKI;
+        }
+        else
+        {
+            iVar1 = this.MDAIDABPPII;
+        }
+        this.KCKDADJIIEE.value = (KKFEJJCHOKI) / (iVar1);
+        return;
+    }
+
+    public void SetSpell(BattlePawn IGBLBAECHJP, bool ABGFFMBNPMC)
+    {
+        bool bVar1;
+        int uVar2;
+        TableManager this_00;
+        bool uVar4;
+        string value;
+        int index;
+        GameObject pGVar6;
+        GameObject this_01;
+        UISprite pUVar7;
+        int uVar8;
+        UI_Battle_AppliedSpell[] pUVar9;
+        UI_Battle_AppliedSpell pUVar10;
+        AppliedSpellStr GStack_5f8;
+        AppliedSpellStr GStack_440;
+        List<AppliedSpellStr> method_00;
+        AppliedSpellStr auStack_288;
+        SpellResourceTableStr auStack_288_rsc;
+        SpellResourceTableStr? NStack_d0;
+
+        NStack_d0 = new();
+        this.SetHp(IGBLBAECHJP, true);
+        method_00 = UIUtilityClass.GetSortedAppliedSpells(IGBLBAECHJP);
+        this.SetRange(IGBLBAECHJP, this.LLADDCOAGMM);
+        uVar8 = 0;
+        while (true)
+        {
+            if ((this.PIOLBHIEADE.Length) <= (uVar8))
+            {
+                break;
+            }
+            pUVar9 = this.PIOLBHIEADE;
+            pGVar6 = pUVar9[uVar8].gameObject;
+            UtilityClass.SetActiveSafe(pGVar6, false);
+            uVar8 = (uVar8) + (1);
+        }
+        pGVar6 = this.NJKNBGPHDNC;
+        UtilityClass.SetActiveSafe(pGVar6, false);
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("103003");
+        index = 0;
+        uVar8 = 0;
+        if (bVar1)
+        {
+            while (true)
+            {
+                uVar2 = method_00.Count;
+                if ((uVar2) <= (index))
+                {
+                    break;
+                }
+                if ((2) < (uVar8))
+                {
+                    this_01 = this.NJKNBGPHDNC;
+                    UtilityClass.SetActiveSafe(this_01, true);
+                    NStack_d0 = GetSpellTableByPriority(method_00);
+                    pGVar6 = this.CFDPECDBBDP.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar6, false);
+                    pGVar6 = this.CBMKGGDGOED.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar6, false);
+                    uVar4 = NStack_d0.HasValue;
+                    if (uVar4)
+                    {
+                        if ((this.LLADDCOAGMM) == eSTATE._2)
+                        {
+                            pGVar6 = this.CBMKGGDGOED.gameObject;
+                            UtilityClass.SetActiveSafe(pGVar6, true);
+                            pUVar7 = this.CBMKGGDGOED;
+                            auStack_288_rsc = NStack_d0.Value;
+                            pUVar7.spriteName = auStack_288_rsc.mSubIconRsc;
+                            pUVar7 = this.CBMKGGDGOED;
+                        }
+                        else
+                        {
+                            pGVar6 = this.CFDPECDBBDP.gameObject;
+                            UtilityClass.SetActiveSafe(pGVar6, true);
+                            pUVar7 = this.CFDPECDBBDP;
+                            auStack_288_rsc = NStack_d0.Value;
+                            pUVar7.spriteName = auStack_288_rsc.mSubIconRsc;
+                            pUVar7 = this.CFDPECDBBDP;
+                        }
+                        value = pUVar7.spriteName;
+                        bVar1 = string.IsNullOrEmpty(value);
+                        pUVar7.enabled = !bVar1;
+                    }
+                    this.SetInvincible(method_00);
+                    this.SetPriorityPos();
+                    return;
+                }
+                auStack_288 = method_00[index];
+                if ((0) < (auStack_288.mKeepTurn_Current))
+                {
+                    auStack_288 = method_00[index];
+                    if ((auStack_288.mKeepTurn_Origin) < (100))
+                    {
+                        pUVar9 = this.PIOLBHIEADE;
+                        pUVar10 = pUVar9[uVar8];
+                        auStack_288 = method_00[index];
+                        GStack_5f8 = auStack_288;
+                        bVar1 = pUVar10.SetData(GStack_5f8, null);
+                        pUVar9 = this.PIOLBHIEADE;
+                        pGVar6 = pUVar9[uVar8].gameObject;
+                        UtilityClass.SetActiveSafe(pGVar6, true);
+                        uVar8 = (uVar8) + (1);
+                    }
+                }
+                index = (index) + (1);
+            }
+        }
+        else
+        {
+            while (true)
+            {
+                uVar2 = method_00.Count;
+                if ((uVar2) <= (index))
+                {
+                    break;
+                }
+                if ((2) < (uVar8))
+                {
+                    this_01 = this.NJKNBGPHDNC;
+                    UtilityClass.SetActiveSafe(this_01, true);
+                    NStack_d0 = GetSpellTableByPriority(method_00);
+                    pGVar6 = this.CFDPECDBBDP.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar6, false);
+                    pGVar6 = this.CBMKGGDGOED.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar6, false);
+                    uVar4 = NStack_d0.HasValue;
+                    if (uVar4)
+                    {
+                        if ((this.LLADDCOAGMM) == eSTATE._2)
+                        {
+                            pGVar6 = this.CBMKGGDGOED.gameObject;
+                            UtilityClass.SetActiveSafe(pGVar6, true);
+                            pUVar7 = this.CBMKGGDGOED;
+                            auStack_288_rsc = NStack_d0.Value;
+                            pUVar7.spriteName = auStack_288_rsc.mSubIconRsc;
+                            pUVar7 = this.CBMKGGDGOED;
+                        }
+                        else
+                        {
+                            pGVar6 = this.CFDPECDBBDP.gameObject;
+                            UtilityClass.SetActiveSafe(pGVar6, true);
+                            pUVar7 = this.CFDPECDBBDP;
+                            auStack_288_rsc = NStack_d0.Value;
+                            pUVar7.spriteName = auStack_288_rsc.mSubIconRsc;
+                            pUVar7 = this.CFDPECDBBDP;
+                        }
+                        value = pUVar7.spriteName;
+                        bVar1 = string.IsNullOrEmpty(value);
+                        pUVar7.enabled = !bVar1;
+                    }
+                    this.SetInvincible(method_00);
+                    this.SetPriorityPos();
+                    return;
+                }
+                auStack_288 = method_00[index];
+                if ((0) < (auStack_288.mKeepTurn_Current))
+                {
+                    auStack_288 = method_00[index];
+                    if ((auStack_288.mKeepTurn_Origin) < (100))
+                    {
+                        pUVar9 = this.PIOLBHIEADE;
+                        pUVar10 = pUVar9[uVar8];
+                        auStack_288 = method_00[index];
+                        GStack_440 = auStack_288;
+                        bVar1 = pUVar10.SetData(GStack_440, null);
+                        if (bVar1)
+                        {
+                            pUVar9 = this.PIOLBHIEADE;
+                            pGVar6 = pUVar9[uVar8].gameObject;
+                            UtilityClass.SetActiveSafe(pGVar6, true);
+                            uVar8 = (uVar8) + (1);
+                        }
+                    }
+                }
+                index = (index) + (1);
+            }
+        }
+        NStack_d0 = GetSpellTableByPriority(method_00);
+        pGVar6 = this.CFDPECDBBDP.gameObject;
+        UtilityClass.SetActiveSafe(pGVar6, false);
+        pGVar6 = this.CBMKGGDGOED.gameObject;
+        UtilityClass.SetActiveSafe(pGVar6, false);
+        uVar4 = NStack_d0.HasValue;
+        if (uVar4)
+        {
+            if ((this.LLADDCOAGMM) == eSTATE._2)
+            {
+                pGVar6 = this.CBMKGGDGOED.gameObject;
+                UtilityClass.SetActiveSafe(pGVar6, true);
+                pUVar7 = this.CBMKGGDGOED;
+                auStack_288_rsc = NStack_d0.Value;
+                pUVar7.spriteName = auStack_288_rsc.mSubIconRsc;
+                pUVar7 = this.CBMKGGDGOED;
+            }
+            else
+            {
+                pGVar6 = this.CFDPECDBBDP.gameObject;
+                UtilityClass.SetActiveSafe(pGVar6, true);
+                pUVar7 = this.CFDPECDBBDP;
+                auStack_288_rsc = NStack_d0.Value;
+                pUVar7.spriteName = auStack_288_rsc.mSubIconRsc;
+                pUVar7 = this.CFDPECDBBDP;
+            }
+            value = pUVar7.spriteName;
+            bVar1 = string.IsNullOrEmpty(value);
+            pUVar7.enabled = !bVar1;
+        }
+        this.SetInvincible(method_00);
+        this.SetPriorityPos();
+        return;
+    }
+
+    public void ShowSpellEffect(SpellTableStr PDJEHDKOFFI)
+    {
+        bool bVar1;
+        TableManager this_01;
+        Queue<Action> this_03;
+        SpellResourceTableStr GStack_98;
+
+        this_01 = TableManager.Instance;
+        GStack_98 = this_01.GetSpellResourceTableBySpellTableID(PDJEHDKOFFI.mTableID);
+        bVar1 = string.IsNullOrEmpty(GStack_98.mSpecial_effect);
+        if (!(bVar1))
+        {
+            this_03 = this.NKFEPELACOL;
+            // binds: GStack_98
+            this_03.Enqueue(UI_Battle_Hp_c_DisplayClass68_0__ShowSpellEffect_b__0);
+        }
+        return;
+    }
 }

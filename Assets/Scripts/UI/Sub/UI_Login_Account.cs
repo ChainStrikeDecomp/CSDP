@@ -15,7 +15,7 @@ public class UI_Login_Account : BaseSubUI
         return;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         bool bVar1;
         bool bVar2;

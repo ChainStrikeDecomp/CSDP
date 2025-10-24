@@ -825,6 +825,12 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         return LoadComponent<T>(HCHAAJELBLG, MCEKLEHKBAF, JJJKABBKKNJ);
     }
 
+    public T LoadComponentLimit<T>(string HCHAAJELBLG, UnityEngine.Object MOAJPKNKHGK, int MCEKLEHKBAF = 5, string JJJKABBKKNJ = null)
+        where T : Component
+    {
+        return LoadComponent<T>(HCHAAJELBLG, MOAJPKNKHGK, MCEKLEHKBAF, JJJKABBKKNJ);
+    }
+
     public T LoadComponent<T>(string HCHAAJELBLG, int MCEKLEHKBAF = -1, string JJJKABBKKNJ = null)
         where T : Component
     {

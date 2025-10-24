@@ -54,7 +54,7 @@ public class UI_Guild_Battle : BaseMainUI
         return;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         GuildWarManager pAVar2;
         GuildWarManager pAVar3;

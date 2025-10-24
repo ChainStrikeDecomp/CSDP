@@ -635,4 +635,8 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         return;
     }
 
+    public List<ArrangedChar> LoadArrangedChars()
+    {
+        return this.BPJDHEGGLDH;
+    }
 }

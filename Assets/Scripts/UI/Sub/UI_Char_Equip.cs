@@ -97,7 +97,7 @@ public class UI_Char_Equip : BaseSubUI
 
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         bool bVar1;
         int iVar2;

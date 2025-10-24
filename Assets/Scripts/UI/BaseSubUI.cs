@@ -9,7 +9,7 @@ public class BaseSubUI : MonoBehaviour
     public IWhisperBadge mWhisper;
     protected Transform LOOBBJGDEEF;
 
-    public void Awake()
+    public virtual void Awake()
     {
         Transform pTVar1;
         this.InitResolution();

@@ -12,7 +12,7 @@ public class UI_Mailbox_SettingPopup : BaseSubUI
     private UIToggle CDAILNOOCKD;
     public Action<bool, bool> ALENGOLELHN;
 
-    public new void Awake()
+    public override void Awake()
     {
         SaveData_MailOption GVar1;
         Transform this_00;

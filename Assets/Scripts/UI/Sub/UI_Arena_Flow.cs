@@ -43,7 +43,7 @@ public class UI_Arena_Flow : BaseSubUI
         public UIPlayTween mPt;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         GameObject BGPFPBHEKJL;

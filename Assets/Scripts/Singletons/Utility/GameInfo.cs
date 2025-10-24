@@ -91,6 +91,7 @@ public class GameInfo : SingletonT<GameInfo>
     public bool IsAutoBattle
     {
         get => FMKDKNINPJJ;
+        set => FMKDKNINPJJ = value;
     }
 
     public string CurrentLanguage
@@ -190,6 +191,11 @@ public class GameInfo : SingletonT<GameInfo>
             this.EMNAHGMDMDE = value;
             LocalPlayerData.SetData_1(LocalPlayerData.Type.SKILL_DIRECTION, value);
         }
+    }
+
+    public bool IsRepeatStory
+    {
+        get => _GJEJIJGEPEO_k__BackingField;
     }
 
     public int TotalRoundCount

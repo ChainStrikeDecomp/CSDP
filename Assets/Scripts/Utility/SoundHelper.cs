@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static GameDefine;
 
 public static class SoundHelper
 {
@@ -220,4 +221,107 @@ public static class SoundHelper
         }
         return;
     }
+
+    public static bool PreLoadingResource(string IKDDFLFAMGN)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        TableManager pTVar4;
+        string message;
+        string pDVar5;
+        UPSoundManager pUVar6;
+        Stage this_00;
+        int iVar7;
+        int index;
+        SoundStr local_a8;
+        MapTableStr local_a8_map;
+
+        pTVar4 = TableManager.Instance;
+        bVar1 = pTVar4.IsBlockedFunctionControl("sound");
+        if ((!(bVar1)) && !string.IsNullOrEmpty(IKDDFLFAMGN))
+        {
+            pTVar4 = TableManager.Instance;
+            local_a8 = pTVar4.GetSoundTable(IKDDFLFAMGN);
+            bVar1 = string.IsNullOrEmpty(local_a8.mTextID);
+            if (bVar1)
+            {
+                message = string.Concat("find not id in sound.xlsx table!! - ", IKDDFLFAMGN);
+                LogClass.DebugLogWarning(message, null);
+            }
+            else if (local_a8.mListFileName != null)
+            {
+                iVar2 = local_a8.mListFileName.Count;
+                if ((iVar2) != (0))
+                {
+                    if ((local_a8.mMapProperty) == (false))
+                    {
+                        if ((local_a8.mUseRandom) < (1))
+                        {
+                            pUVar6 = UPSoundManager.Instance;
+                            pDVar5 = local_a8.mListFileName[0];
+                            pUVar6.LoadResource(pDVar5, local_a8.mType);
+                        }
+                        else
+                        {
+                            iVar2 = local_a8.mListFileName.Count;
+                            if ((0) < (iVar2))
+                            {
+                                iVar7 = 0;
+                                do
+                                {
+                                    pUVar6 = UPSoundManager.Instance;
+                                    pDVar5 = local_a8.mListFileName[iVar7];
+                                    pUVar6.LoadResource(pDVar5, local_a8.mType);
+                                    iVar7 = (iVar7) + (1);
+                                    iVar3 = local_a8.mListFileName.Count;
+                                    iVar2 = 1;
+                                } while ((iVar7) < (iVar3));
+                                return iVar2 != 0;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        iVar7 = 0;
+                        while (true)
+                        {
+                            this_00 = Stage.Instance;
+                            iVar2 = this_00.TotalRoundCount;
+                            if ((iVar2) <= (iVar7))
+                            {
+                                break;
+                            }
+                            iVar2 = local_a8.mListFileName.Count;
+                            if ((0) < (iVar2))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    pDVar5 = local_a8.mListFileName[index];
+                                    pTVar4 = TableManager.Instance;
+                                    local_a8_map = pTVar4.GetMapTableByRound(iVar7);
+                                    bVar1 = pDVar5.Contains(local_a8_map.mSoundSuffix);
+                                    if (bVar1)
+                                    {
+                                        pUVar6 = UPSoundManager.Instance;
+                                        pUVar6.LoadResource(local_a8.mListFileName[index], local_a8.mType);
+                                        break;
+                                    }
+                                    index = (index) + (1);
+                                    iVar2 = local_a8.mListFileName.Count;
+                                } while ((index) < (iVar2));
+                            }
+                            iVar7 = (iVar7) + (1);
+                        }
+                    }
+                    iVar2 = 1;
+                }
+                return iVar2 != 0;
+            }
+        }
+        iVar2 = 0;
+        return iVar2 != 0;
+    }
+
 }

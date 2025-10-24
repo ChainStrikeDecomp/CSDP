@@ -20,7 +20,7 @@ public class UI_Guild_Battle_Ready : BaseSubUI
     private UISprite IHAGMCPKNBF;
     private bool OJCIEDJBMAP;
 
-    public new void Awake()
+    public override void Awake()
     {
         throw new NotImplementedException();
     }

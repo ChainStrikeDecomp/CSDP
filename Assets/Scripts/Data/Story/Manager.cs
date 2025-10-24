@@ -1,8 +1,11 @@
+using Quest;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using UnityEngine;
 using static GameDefine;
+using static MediaPlayerCtrl;
 using static Story.Enum;
 
 namespace Story
@@ -257,6 +260,158 @@ namespace Story
                 }
             }
             return false;
+        }
+
+        public static void Check(MainType OMFLOJFMKNO, Action CLMJEMIFADL)
+        {
+            string AIAGJMGMGMO;
+            int key;
+            MainType iVar5;
+            bool bVar6;
+            int iVar7;
+            EDevicePerformanceType GVar8;
+            string pSVar10;
+            GameInfo pGVar12;
+            List<StoryTableStr> pLVar14;
+            BattleCamera this_05;
+            UPResourceManager this_00;
+            UIManager pUVar16;
+            UI_Video this_01;
+            UI_Story this_02;
+            ChatManager this_03;
+            Dictionary<int, Dictionary<MainType, List<StoryTableStr>>> pDVar21;
+            Vector2 VVar22;
+            StageStr local_170;
+            Dictionary<MainType, List<StoryTableStr>> pDVar13;
+            MainType local_74;
+            StoryTableStr local_170_story;
+
+            local_74 = OMFLOJFMKNO;
+            pSVar10 = OMFLOJFMKNO.ToString();
+            pSVar10 = string.Concat("Check StoryEvent : ", pSVar10);
+            LogClass.DebugLog(pSVar10, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+            Manager.BDCDACHIIOE = CLMJEMIFADL;
+            pGVar12 = GameInfo.Instance;
+            local_170 = pGVar12.CurrentStage;
+            key = local_170.mID;
+            pDVar21 = Manager.FLLIHNPKMPI;
+            bVar6 = pDVar21.ContainsKey(local_170.mID);
+            if (bVar6)
+            {
+                pDVar21 = Manager.FLLIHNPKMPI;
+                pDVar13 = pDVar21[key];
+                bVar6 = pDVar13.ContainsKey(local_74);
+                if (!(bVar6))
+                {
+                    Manager.Close();
+                    return;
+                }
+                pDVar21 = Manager.FLLIHNPKMPI;
+                pDVar13 = pDVar21[key];
+                pLVar14 = pDVar13[local_74];
+                local_170_story = pLVar14[0];
+                iVar5 = local_170_story.mMainType;
+                bVar6 = string.IsNullOrEmpty(local_170_story.mValues[1]);
+                if (bVar6)
+                {
+                    pGVar12 = GameInfo.Instance;
+                    bVar6 = pGVar12.IsRepeatStory;
+                    if (!bVar6)
+                    {
+                        pGVar12 = GameInfo.Instance;
+                        bVar6 = pGVar12.IsClearedStage(key, false);
+                        if (bVar6)
+                        {
+                            Manager.Close();
+                            return;
+                        }
+                    }
+                }
+                else
+                {
+                    pSVar10 = local_170_story.mValues[1];
+                    iVar7 = Convert.ToInt32(pSVar10);
+                    if ((iVar7) == (0))
+                    {
+                        pGVar12 = GameInfo.Instance;
+                        bVar6 = pGVar12.IsRepeatStory;
+                        if (!bVar6)
+                        {
+                            pGVar12 = GameInfo.Instance;
+                            bVar6 = pGVar12.IsClearedStage(key, false);
+                            if (bVar6)
+                            {
+                                Manager.Close();
+                                return;
+                            }
+                        }
+                    }
+                }
+
+                if ((iVar5) == MainType.GameLeave_Movie)
+                {
+                    Manager.IsPlay = true;
+                    GVar8 = DeviceInfo.GetDeviceMemoryType();
+                    if ((GVar8) < (GameDefine.EDevicePerformanceType.Normal))
+                    {
+                        pGVar12 = GameInfo.Instance;
+                        local_170 = pGVar12.CurrentStage;
+                        if ((local_170.mID) == (0xbd))
+                        {
+                            this_05 = BattleCamera.Instance;
+                            this_05.Release();
+                            BattleComponents.Release();
+                            this_00 = UPResourceManager.Instance;
+                            this_00.ResetResource(true);
+                        }
+                    }
+                    pUVar16 = UIManager.Instance;
+                    VVar22 = pUVar16.GetFullScreenSize();
+                    pUVar16 = UIManager.Instance;
+                    this_01 = pUVar16.CreateSubUI(UIManager.eSUB_UI.UI_Video) as UI_Video;
+                    pSVar10 = local_170_story.mValues[0];
+                    AIAGJMGMGMO = "ending";
+                    this_01.PlayVideo(pSVar10, AIAGJMGMGMO, true, VVar22.x, VVar22.y, Manager_c__Check_b__9_0);
+                    return;
+                }
+                pUVar16 = UIManager.Instance;
+                this_02 = pUVar16.CreateSubUI(UIManager.eSUB_UI.UI_Story) as UI_Story;
+                bVar6 = this_02 != null;
+                if (bVar6)
+                {
+                    Manager.IsPlay = true;
+                    this_03 = ChatManager.Instance;
+                    this_03.CloseMainUI();
+                    pSVar10 = local_74.ToString();
+                    pSVar10 = string.Concat("Run StoryEvent : ", pSVar10);
+                    LogClass.DebugLog(pSVar10, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                    var pAVar17 = Delegate.Combine(this_02.DoCloser, Manager_Close);
+                    var OMFLOJFMKNO_00 = local_74;
+                    this_02.DoCloser = (Action)pAVar17;
+                    pDVar21 = Manager.FLLIHNPKMPI;
+                    pDVar13 = pDVar21[key];
+                    if ((pDVar13) != (null))
+                    {
+                        pLVar14 = pDVar13[local_74];
+                        this_02.Run(OMFLOJFMKNO_00, pLVar14);
+                        return;
+                    }
+                }
+                LogClass.DebugLogError("Failed create UI_Story", null);
+            }
+            Manager.Close();
+            return;
+        }
+
+        public static void Close()
+        {
+            IsPlay = false;
+            if ((BDCDACHIIOE) != (null))
+            {
+                BDCDACHIIOE.Invoke();
+                return;
+            }
+            return;
         }
 
     }

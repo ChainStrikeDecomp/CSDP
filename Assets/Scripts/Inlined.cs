@@ -242,7 +242,7 @@ public static class Inlined
         return GVar3.mSkillTableID;
     }
 
-    internal static TCPDefine.ChatServerInfoStr FUN_01968820(TCPDefine.ChatServerInfoStr param_2, Dictionary<string, object> param_3)
+    internal static void FUN_01968820(ref TCPDefine.ChatServerInfoStr param_1, TCPDefine.ChatServerInfoStr param_2, Dictionary<string, object> param_3)
     {
         int iVar1;
         int iVar2;
@@ -251,8 +251,6 @@ public static class Inlined
         object pUVar5;
         string pSVar6;
         string ppSVar7;
-
-        TCPDefine.ChatServerInfoStr param_1 = new();
 
         if ((param_3) == (null))
         {
@@ -268,7 +266,7 @@ public static class Inlined
                 pSVar6 = null;
                 param_1 = new();
                 param_1.mMessage = pSVar6;
-                return param_1;
+                return;
             }
             pUVar5 = param_3["result"];
             iVar4 = Convert.ToInt32(pUVar5);
@@ -330,7 +328,7 @@ public static class Inlined
                                 param_1.mServerIP = pSVar6;
                                 pSVar6 = param_2.mMessage;
                                 param_1.mMessage = pSVar6;
-                                return param_1;
+                                return;
                             }
                         }
                     }
@@ -358,7 +356,7 @@ public static class Inlined
                     param_1.mServerIP = pSVar6;
                     pSVar6 = param_2.mMessage;
                     param_1.mMessage = pSVar6;
-                    return param_1;
+                    return;
                 }
                 ppSVar7 = "[ChatServerInfoStr::Parse] parse error!(remain_sec)";
             }
@@ -367,7 +365,7 @@ public static class Inlined
         pSVar6 = null;
         param_1 = new();
         param_1.mMessage = pSVar6;
-        return param_1;
+        return;
     }
 
     internal static bool FUN_01967254(TCPDefine.ChatServerInfoStr param_1)
@@ -390,7 +388,7 @@ public static class Inlined
         return !uVar1;
     }
 
-    internal static JoinBattleCharacterStr FUN_01b270e0(JoinBattleCharacterStr param_1)
+    internal static void FUN_01b270e0(ref JoinBattleCharacterStr param_1)
     {
         param_1.mNormalSkillLevelList = new();
         param_1.mChainSkillLevelList = new();
@@ -398,17 +396,17 @@ public static class Inlined
         param_1.mEquipmentTableIDList = new();
         param_1.mEquipmentList = new();
         param_1.mAddSkillTableIDList = new();
-        param_1.mCostumeInfo = Inlined.FUN_01a2538c(param_1.mCostumeInfo);
-        return param_1;
+        FUN_01a2538c(ref param_1.mCostumeInfo);
+        return;
     }
 
-    private static EquipmentCostumeStr FUN_01a2538c(EquipmentCostumeStr mCostumeInfo)
+    private static void FUN_01a2538c(ref EquipmentCostumeStr mCostumeInfo)
     {
         mCostumeInfo.mUID = 0;
         mCostumeInfo.mTableID = 0;
         mCostumeInfo.mOwnerCharUID = 0;
         mCostumeInfo.mVisibleType = ECOSTUME_VISIBLE_TYPE.MESH_AND_SHADER;
-        return mCostumeInfo;
+        return;
     }
 
     internal static int FUN_0160dca8(AnimatorStateInfo uStack_80)
@@ -416,15 +414,13 @@ public static class Inlined
         return uStack_80.fullPathHash;
     }
 
-    internal static void FUN_0161fc44(ParticleSystem.EmissionModule pStack_58, bool v)
+    internal static void FUN_0161fc44(ref ParticleSystem.EmissionModule pStack_58, bool v)
     {
         pStack_58.enabled = v;
     }
 
-    internal static BattlePawnSkillStr FUN_01a241ac(int param_2, int param_3, ESKILL_NATURAL_TYPE param_4, int param_5, int param_6, EquipmentCostumeStr param_7)
+    internal static void FUN_01a241ac(ref BattlePawnSkillStr param_1, int param_2, int param_3, ESKILL_NATURAL_TYPE param_4, int param_5, int param_6, EquipmentCostumeStr param_7)
     {
-        BattlePawnSkillStr param_1;
-
         int iVar2;
         TableManager pTVar3;
         string pSVar4;
@@ -532,7 +528,7 @@ public static class Inlined
                         }
                         GVar7 = auStack_150.mHitInfoList[iVar8];
                         iVar2 = GVar7.mSpellTableIDList[iVar9];
-                        GStack_1a0 = Inlined.FUN_01a24854(iVar2, param_5);
+                        FUN_01a24854(ref GStack_1a0, iVar2, param_5);
                         GStack_1a0.mIsPassiveSkill = param_1.mIsPassive;
                         var GStack_258_bpsp = GStack_1a0;
                         var GStack_2e0_bpsp = GStack_258_bpsp;
@@ -568,7 +564,7 @@ public static class Inlined
                         }
                         GVar7 = this_00[iVar8];
                         iVar2 = GVar7.mSpellTableIDList[iVar9];
-                        GStack_1f0 = Inlined.FUN_01a24854(iVar2, param_5);
+                        FUN_01a24854(ref GStack_1f0, iVar2, param_5);
                         GStack_1f0.mIsPassiveSkill = param_1.mIsPassive;
                         var GStack_258_bpsp = GStack_1f0;
                         var GStack_2e0_bpsp = GStack_258_bpsp;
@@ -580,12 +576,11 @@ public static class Inlined
                 }
             }
         }
-        return param_1;
+        return;
     }
 
-    public static BattlePawnSpellStr FUN_01a24854(int param_2, int param_3)
+    public static void FUN_01a24854(ref BattlePawnSpellStr param_1, int param_2, int param_3)
     {
-        BattlePawnSpellStr param_1;
         TableManager this_00;
         SpellTableStr local_78;
 
@@ -620,7 +615,7 @@ public static class Inlined
         param_1.mTermsEnum = local_78.mTermsTypeEnum;
         param_1.mIsCanResistance = local_78.mIsCanResistance;
         param_1.mIsOverlapApply = local_78.mIsOverlapApply;
-        return param_1;
+        return;
     }
 
     public static int FUN_01a25488(CharacterTableStr param_1, EquipmentCostumeStr param_2)
@@ -718,7 +713,7 @@ public static class Inlined
         return (0) < (param_1.mTableID);
     }
 
-    public static CharRscTableStr FUN_01b271f0(JoinBattleCharacterStr param_2)
+    public static void FUN_01b271f0(ref CharRscTableStr param_1, JoinBattleCharacterStr param_2)
     {
         TableManager this_00;
         EquipmentCostumeStr local_1e0;
@@ -730,21 +725,21 @@ public static class Inlined
         GStack_1b0 = this_00.GetCharacterTable(param_2.mCharacterTableID);
         GStack_f8 = GStack_1b0;
         local_1e0 = param_2.mCostumeInfo;
-        return FUN_01a25648(GStack_f8, local_1e0);
+        FUN_01a25648(ref param_1, GStack_f8, local_1e0);
+        return;
     }
 
-    public static CharRscTableStr FUN_01a25648(CharacterTableStr param_2, EquipmentCostumeStr param_3)
+    public static void FUN_01a25648(ref CharRscTableStr param_1, CharacterTableStr param_2, EquipmentCostumeStr param_3)
     {
         int BNIBFABJFMI;
         TableManager this_00;
         EquipmentCostumeStr local_60;
-        CharRscTableStr param_1;
 
         local_60 = param_3;
         BNIBFABJFMI = FUN_01a25488(param_2, local_60);
         this_00 = TableManager.Instance;
         param_1 = this_00.GetCharResourceTable(BNIBFABJFMI);
-        return param_1;
+        return;
     }
 
     public static int FUN_01b27328(NexusObj param_1)
@@ -911,5 +906,176 @@ public static class Inlined
         }
         ppSVar4 = param_1._mIconSprite_k__BackingField;
         return ppSVar4;
+    }
+
+    internal static void FUN_01df8d68(ref BattlePawn.Attack_EachHitStr param_1)
+    {
+        param_1.mIsDamageHit = false;
+        param_1.mIsCriticalDamageHit = false;
+        param_1.mTargetDead = false;
+        param_1.mTargetUIDList.Clear();
+        param_1.mEquipmentSkillTypeList.Clear();
+        param_1.mCurrentHitSpellTargetUIDListForChangeAction.Clear();
+        param_1.mTotalDamageDictionary.Clear();
+        param_1.mAddSpellTableTypeList.Clear();
+        return;
+    }
+
+    internal static void FUN_01df8e60(ref BattlePawn.Attack_EachTurnStr param_1)
+    {
+        param_1.mDamagedTargetUIDList.Clear();
+        param_1.mCoopJoinTargetUIDList.Clear();
+        param_1.mDieTargetUIDList.Clear();
+        param_1.mIsForceMove = false;
+        param_1.mIsDoingAttack = false;
+        param_1.mIsDoingDelayDamage = false;
+        param_1.mAverageHpRate = 0;
+        param_1.mFireProjectileList.Clear();
+        param_1.mIsActivePowerHit = false;
+        param_1.mIsUseDamageSkill = false;
+        param_1.mIsHide = false;
+        param_1.mTotalDamage = 0;
+        param_1.mTotalDamageInOneSkill = 0;
+        return;
+    }
+
+    public static void FUN_01a25f10(ref DamageStr param_1)
+    {
+        Dictionary<int, int> this_00;
+        Vector2 local_28;
+
+        param_1.mSourcePawnUID = 0;
+        param_1.mDamageValue = 0;
+        param_1.mIsCritical = false;
+        param_1.mSpellTableID = 0;
+        param_1.mIsDestroyShield = false;
+        param_1.mIsCoopAttack = false;
+        param_1.mIsRealCoopAttack = false;
+        param_1.mIgnoreDamageEffect = false;
+        param_1.mIsReflectDamage = false;
+        param_1.mIsShareDamage = false;
+        param_1.mIsPassiveSkill = false;
+        param_1.mHitIndex = -(1);
+        param_1.mSkillPawnUID = -(1);
+        param_1.mSkillIndex = -(1);
+        param_1.mSpellTypeEnum = 0;
+        param_1.mSpellCategoryType02Enum = 0;
+        local_28 = new(-1, -1);
+        this_00 = param_1.mShowSpellTextDictionary;
+        param_1.mTile.x = local_28.x;
+        param_1.mTile.y = local_28.y;
+        if ((this_00) != (null))
+        {
+            this_00.Clear();
+        }
+        return;
+    }
+
+    public static void FUN_01df8f40(ref BattlePawn.Damage_EachHitStr param_1)
+    {
+        param_1.mIsDamaged = false;
+        param_1.mIsCriticalDamaged = false;
+        param_1.mIsReflectDamaged = false;
+        param_1.mAppliedSpellList.Clear();
+        param_1.mIsFinalDamage = false;
+        param_1.mIsFreeze = false;
+        param_1.mIsStun = false;
+        param_1.mIsStone = false;
+        param_1.mAddSpellTypeList.Clear();
+        param_1.mBloodSuckValue = 0;
+        param_1.mDamageValue = 0;
+        param_1.mAttackerPawnUID = 0;
+        param_1.mDamageSkillAttackerUID = 0;
+        param_1.mShareDamageValue = 0;
+        return;
+    }
+
+    public static void FUN_01df8fe4(ref BattlePawn.Damage_EachTurnStr param_1)
+    {
+        param_1.mIsDamaged = false;
+        param_1.mIsCriticalDamaged = false;
+        param_1.mFreezeCount = 0;
+        param_1.mStunCount = 0;
+        param_1.mStoneCount = 0;
+        param_1.mIsDie = false;
+        param_1.mDamageSkillAttackerUID = 0;
+        param_1.mIsKeepDamage = false;
+        param_1.mIsBombDamage = false;
+        param_1.mIsDamageAction = false;
+        param_1.mIsForceMove = false;
+        return;
+    }
+
+    public static void FUN_01a249d4(ref BattlePawnSkillStr param_1)
+    {
+        param_1.mAppliedCount = 0;
+        param_1.mCoolTimeDownByReset = 0;
+        return;
+    }
+
+    internal static void FUN_018ca23c(ref DungeonRankMissionManager.OneTurnSaveInfoStr param_1)
+    {
+        param_1.mDieMyPartyMemberUIDList.Clear();
+        param_1.mKillEnemyGimmickCount = 0;
+        param_1.mKillEnemyCharacterAndBossCount = 0;
+        param_1.mKillEnemyCharacterCount = 0;
+        param_1.mUsedSkillCount = 0;
+        param_1.mIsDoneUseAllAP = false;
+        param_1.mDamagedCoopAttackCount = 0;
+        param_1.mIsKillEnemyByCoopAttack = false;
+    }
+
+    internal static void FUN_01b28c18(float x, float y, ref UPVector2 local_28)
+    {
+        local_28.x = x;
+        local_28.y = y;
+    }
+
+    internal static bool CompareFloat(float param_1, float param_2)
+    {
+        if (param_1 == param_2) return true;
+        if (float.IsNaN(param_1) || param_1 == 0)
+        {
+            return float.IsNaN(param_2) || param_2 == 0;
+        }
+        return false;
+    }
+
+    internal static int FUN_012083ac(float param_1)
+    {
+        if (param_1 == 0.0) return 0;
+        return (int)param_1;
+    }
+
+    public static int FUN_01a25f04(DamageStr param_1)
+    {
+        return (param_1.mBossShieldDamageValue) + (param_1.mDamageValue);
+    }
+
+    public static Vector3 FUN_031e9e08(Vector3 param_1)
+    {
+        Vector3 VVar1;
+        VVar1 = param_1;
+        VVar1 = Vector3.Normalize(VVar1);
+        return VVar1;
+    }
+
+    internal static string FUN_01242e4c(char auStack_44)
+    {
+        return new(auStack_44, 1);
+    }
+
+    internal static bool FUN_031e904c(Vector2 param_1, Vector2 param_2)
+    {
+        if (CompareFloat(param_1.x, param_2.x))
+        {
+            return CompareFloat(param_1.y, param_2.y);
+        }
+        return false;
+    }
+
+    internal static float FUN_031e90b0(Vector2 param_1)
+    {
+        return param_1.x * param_1.x + param_1.y * param_1.y;
     }
 }

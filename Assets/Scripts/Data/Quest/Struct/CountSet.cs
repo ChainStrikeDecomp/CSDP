@@ -26,5 +26,16 @@ namespace Quest.Struct
             return;
         }
 
+        public void Count(int LNENGBAHBKI)
+        {
+            this.mValue = (this.mValue) + (LNENGBAHBKI);
+            return;
+        }
+
+        public void Update(int LNENGBAHBKI)
+        {
+            this.mValue = LNENGBAHBKI;
+            return;
+        }
     }
 }

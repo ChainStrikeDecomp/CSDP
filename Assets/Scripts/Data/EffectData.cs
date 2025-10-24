@@ -978,7 +978,7 @@ public class EffectData : MonoBehaviour
                 break;
             }
             var PStack_58 = EStack_130.ParticleInfo.emission;
-            Inlined.FUN_0161fc44(PStack_58, true);
+            Inlined.FUN_0161fc44(ref PStack_58, true);
             EStack_188 = this.FIEKEHJBGIE[iVar3];
             EStack_188.ParticleInfo.Play();
             iVar3 = (iVar3) + (1);
@@ -1081,4 +1081,131 @@ public class EffectData : MonoBehaviour
         }
         return;
     }
+
+    public void ResetShowHide()
+    {
+        int iVar1;
+        int index;
+        MeshRenderer[] pMVar3;
+        uint uVar4;
+        ParticleInfoStr EStack_98;
+
+        if ((this.ENHNOMCPAAA) != (false))
+        {
+            uVar4 = 0;
+            while (true)
+            {
+                if ((this.NPGDGLJNFNA.Length) <= (uVar4))
+                {
+                    break;
+                }
+                pMVar3 = this.NPGDGLJNFNA;
+                pMVar3[uVar4].enabled = true;
+                uVar4 = (uVar4) + (1);
+            }
+            index = 0;
+            while (true)
+            {
+                iVar1 = this.FIEKEHJBGIE.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                EStack_98 = this.FIEKEHJBGIE[index];
+                if ((EStack_98.IsRendererEnable) != (false))
+                {
+                    EStack_98 = this.FIEKEHJBGIE[index];
+                    EStack_98.Renderer.enabled = true;
+                }
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
+    public void ShowHide()
+    {
+        int iVar1;
+        int index;
+        MeshRenderer[] pMVar3;
+        uint uVar4;
+        ParticleInfoStr EStack_98;
+
+        uVar4 = 0;
+        while (true)
+        {
+            if ((this.NPGDGLJNFNA.Length) <= (uVar4))
+            {
+                break;
+            }
+            pMVar3 = this.NPGDGLJNFNA;
+            pMVar3[uVar4].enabled = false;
+            uVar4 = (uVar4) + (1);
+        }
+        index = 0;
+        do
+        {
+            iVar1 = this.FIEKEHJBGIE.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            EStack_98 = this.FIEKEHJBGIE[index];
+            if ((EStack_98.IsRendererEnable) != (false))
+            {
+                EStack_98 = this.FIEKEHJBGIE[index];
+                EStack_98.Renderer.enabled = false;
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public bool GetIsLooping()
+    {
+        return this.OCGMFMKLJPJ;
+    }
+
+    public void ResetDimmed()
+    {
+        int iVar1;
+        Material pMVar3;
+        int index;
+        MeshRenderer[] pMVar4;
+        uint uVar5;
+        ParticleInfoStr EStack_a8;
+
+        uVar5 = 0;
+        while (true)
+        {
+            if ((this.NPGDGLJNFNA.Length) <= (uVar5))
+            {
+                index = 0;
+                do
+                {
+                    iVar1 = this.FIEKEHJBGIE.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        return;
+                    }
+                    EStack_a8 = this.FIEKEHJBGIE[index];
+                    if ((EStack_a8.IsRendererEnable) != (false))
+                    {
+                        EStack_a8 = this.FIEKEHJBGIE[index];
+                        pMVar3 = EStack_a8.Renderer.material;
+                        pMVar3.SetFloat(CommonRscEnumData.mID_DimmedShaderVariableName, 1.0f);
+                    }
+                    index = (index) + (1);
+                } while (true);
+            }
+            pMVar4 = this.NPGDGLJNFNA;
+            pMVar3 = pMVar4[uVar5].material;
+            if ((pMVar3) == (null))
+            {
+                break;
+            }
+            pMVar3.SetFloat(CommonRscEnumData.mID_DimmedShaderVariableName, 1.0f);
+            uVar5 = (uVar5) + (1);
+        }
+    }
+
 }
