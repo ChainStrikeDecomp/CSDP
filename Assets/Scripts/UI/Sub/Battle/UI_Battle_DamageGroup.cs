@@ -125,14 +125,56 @@ public class UI_Battle_DamageGroup : BaseSubUI
             this_01.Add(key, pLVar3);
             pLVar3 = ppDVar5[AJJEPFPPHON];
             // binds: AJJEPFPPHON, GJFGDJHLAGM, auStack_88, pOVar2
-            pLVar3.Add(UI_Battle_DamageGroup_c_DisplayClass7_0__ShowSpell_b__0);
+            pLVar3.Add(() =>
+            {
+                int GJFGDJHLAGM_00;
+                int FGNBLEPEEJI;
+                UI_Battle_Damage this_00;
+                BattlePawn IGBLBAECHJP;
+                SpellTableStr GStack_c0;
+                SpellTableStr auStack_78;
+
+                BattlePawn pawn = AJJEPFPPHON;
+                SpellTableStr spell = auStack_88;
+                UI_Battle_Damage damage = pOVar2;
+
+                this_00 = damage;
+                IGBLBAECHJP = pawn;
+                auStack_78 = spell;
+                GJFGDJHLAGM_00 = GJFGDJHLAGM;
+                FGNBLEPEEJI = GetIndex(IGBLBAECHJP);
+                GStack_c0 = auStack_78;
+                this_00.ShowAppliedSpell(IGBLBAECHJP, GStack_c0, GJFGDJHLAGM, FGNBLEPEEJI);
+                return;
+            });
             routine = this.CheckAppliedSpells(AJJEPFPPHON);
             this.StartCoroutine(routine);
             return;
         }
         pLVar3 = this_01[key];
         // binds: AJJEPFPPHON, GJFGDJHLAGM, auStack_88, pOVar2
-        pLVar3.Add(UI_Battle_DamageGroup_c_DisplayClass7_0__ShowSpell_b__1);
+        pLVar3.Add(() =>
+        {
+            int GJFGDJHLAGM_00;
+            int FGNBLEPEEJI;
+            UI_Battle_Damage this_00;
+            BattlePawn IGBLBAECHJP;
+            SpellTableStr GStack_c0;
+            SpellTableStr auStack_78;
+
+            BattlePawn pawn = AJJEPFPPHON;
+            SpellTableStr spell = auStack_88;
+            UI_Battle_Damage damage = pOVar2;
+
+            this_00 = damage;
+            IGBLBAECHJP = pawn;
+            auStack_78 = spell;
+            GJFGDJHLAGM_00 = GJFGDJHLAGM;
+            FGNBLEPEEJI = GetIndex(IGBLBAECHJP);
+            GStack_c0 = auStack_78;
+            this_00.ShowAppliedSpell(IGBLBAECHJP, GStack_c0, GJFGDJHLAGM, FGNBLEPEEJI);
+            return;
+        });
         return;
     }
 
@@ -147,5 +189,97 @@ public class UI_Battle_DamageGroup : BaseSubUI
         return;
     }
 
+    public IEnumerator CheckAppliedSpells(BattlePawn pawn)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        int iVar2;
+        List<Action> pLVar3;
+        Action this_00;
+        WaitForSeconds pWVar4;
+        UI_Battle_DamageGroup pUVar5;
+
+        while (true)
+        {
+            pUVar5 = this;
+            if ((DKPPOLODFOJ) == (0))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (1))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                pLVar3 = pUVar5.JCBCMEKMNKL[pawn];
+                iVar2 = pLVar3.Count;
+                if ((iVar2) == (0))
+                {
+                    pUVar5.JCBCMEKMNKL.Remove(pawn);
+                }
+            }
+            bVar1 = pUVar5.JCBCMEKMNKL.ContainsKey(pawn);
+            if (!(bVar1))
+            {
+                yield break;
+            }
+            pLVar3 = pUVar5.JCBCMEKMNKL[pawn];
+            if ((pLVar3) != (null))
+            {
+                this_00 = pLVar3[0];
+                this_00.Invoke();
+                pLVar3 = pUVar5.JCBCMEKMNKL[pawn];
+                pLVar3.RemoveAt(0);
+                pWVar4 = pUVar5.HHICBLDKILG;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar4;
+                yield return HNDLHAEMIJF; continue;
+            }
+        }
+    }
+
+    public UI_Battle_Damage GetFirstUI()
+    {
+        UI_Battle_Damage this_00;
+
+        this_00 = this.ECFIIOHDFNL[0];
+        this.ECFIIOHDFNL.RemoveAt(0);
+        this.ECFIIOHDFNL.Add(this_00);
+        this_00.Refresh();
+        return this_00;
+    }
+
+    public int GetIndex(BattlePawn IGBLBAECHJP)
+    {
+        bool bVar1;
+        int iVar2;
+        UI_Battle_Damage this_00;
+        int iVar3;
+        int index;
+
+        index = 0;
+        iVar3 = 0;
+        while (true)
+        {
+            iVar2 = this.ECFIIOHDFNL.Count;
+            if ((iVar2) <= (index))
+            {
+                return iVar3;
+            }
+            this_00 = this.ECFIIOHDFNL[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            bVar1 = this_00.IsPlaying(IGBLBAECHJP);
+            iVar3 = (iVar3) + (bVar1 ? 1 : 0);
+            index = (index) + (1);
+        }
+        return 0;
+    }
 
 }

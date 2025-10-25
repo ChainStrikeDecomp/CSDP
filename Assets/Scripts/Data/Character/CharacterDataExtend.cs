@@ -63,4 +63,40 @@ public class CharacterDataExtend : MonoBehaviour
         return null;
     }
 
+    public CustomPawnStateData GetCustomPawnStateData(EBATTLE_PAWN_STATE IKGONAGAGMB)
+    {
+        int iVar1;
+        CustomPawnStateData pDVar2;
+        int index;
+
+        if (IKGONAGAGMB == EBATTLE_PAWN_STATE.NONE)
+        {
+            pDVar2 = null;
+        }
+        else
+        {
+            index = 0;
+            while (true)
+            {
+                iVar1 = this.customPawnStateDataList.Count;
+                if ((iVar1) <= (index))
+                {
+                    return null;
+                }
+                pDVar2 = this.customPawnStateDataList[index];
+                if ((pDVar2.mPawnState) == IKGONAGAGMB)
+                {
+                    break;
+                }
+                pDVar2 = this.customPawnStateDataList[index];
+                if ((pDVar2.mPawnState2) == IKGONAGAGMB)
+                {
+                    break;
+                }
+                index = (index) + (1);
+            }
+            pDVar2 = this.customPawnStateDataList[index];
+        }
+        return pDVar2;
+    }
 }

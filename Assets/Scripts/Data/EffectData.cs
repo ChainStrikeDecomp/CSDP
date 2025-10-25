@@ -1208,4 +1208,52 @@ public class EffectData : MonoBehaviour
         }
     }
 
+    public MonoBehaviour GetParentObject()
+    {
+        return this.OKJLCCNJICF;
+    }
+
+    public void SetDimmed()
+    {
+        int iVar1;
+        Material pMVar3;
+        int index;
+        MeshRenderer[] pMVar4;
+        int uVar5;
+        ParticleInfoStr EStack_a8;
+
+        uVar5 = 0;
+        while (true)
+        {
+            if ((this.NPGDGLJNFNA.Length) <= (uVar5))
+            {
+                index = 0;
+                do
+                {
+                    iVar1 = this.FIEKEHJBGIE.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        return;
+                    }
+                    EStack_a8 = this.FIEKEHJBGIE[index];
+                    if ((EStack_a8.IsRendererEnable) != (false))
+                    {
+                        EStack_a8 = this.FIEKEHJBGIE[index];
+                        pMVar3 = EStack_a8.Renderer.material;
+                        pMVar3.SetFloat(CommonRscEnumData.mID_DimmedShaderVariableName, 0.3f);
+                    }
+                    index = (index) + (1);
+                } while (true);
+            }
+            pMVar4 = this.NPGDGLJNFNA;
+            pMVar3 = pMVar4[uVar5].material;
+            if ((pMVar3) == (null))
+            {
+                break;
+            }
+            pMVar3.SetFloat(CommonRscEnumData.mID_DimmedShaderVariableName, 0.3f);
+            uVar5 = (uVar5) + (1);
+        }
+    }
+
 }

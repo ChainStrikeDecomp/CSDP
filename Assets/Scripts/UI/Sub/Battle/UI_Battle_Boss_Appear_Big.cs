@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class UI_Battle_Boss_Appear_Big : BaseSubUI
@@ -46,4 +47,69 @@ public class UI_Battle_Boss_Appear_Big : BaseSubUI
         return;
     }
 
+    public void Show(BattlePawn IGBLBAECHJP, Action IFPABIPOPIC)
+    {
+        GameObject BGPFPBHEKJL;
+        IEnumerator routine;
+        string LNENGBAHBKI;
+        UILabel this_00;
+
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        SoundHelper.Play("se_ui_dungeon_cinema_02", 0.0f);
+        this.MCFJIPGEHJB = IFPABIPOPIC;
+        routine = this.StartEffect();
+        this.StartCoroutine(routine);
+        this_00 = this.LJGPIBIDCMC;
+        LNENGBAHBKI = IGBLBAECHJP.GetName();
+        this_00.text = LNENGBAHBKI;
+        return;
+    }
+
+    public IEnumerator StartEffect()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        GameObject BGPFPBHEKJL;
+        WaitForSeconds pWVar2;
+        UI_Battle_Boss_Appear_Big this_00;
+        ParticleSystem[] pPVar3;
+        int uVar4;
+
+        while (true)
+        {
+            this_00 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_00.MCFJIPGEHJB.Invoke();
+                BGPFPBHEKJL = this_00.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                uVar4 = 0;
+                DKPPOLODFOJ = -(1);
+                while (true)
+                {
+                    if ((this_00.GLODAFGNEEK.Length) <= (uVar4))
+                    {
+                        pWVar2 = this_00.CGHIBKNHPKD;
+                        DKPPOLODFOJ = 1;
+                        HNDLHAEMIJF = pWVar2;
+                        yield return HNDLHAEMIJF; continue;
+                    }
+                    pPVar3 = this_00.GLODAFGNEEK;
+                    if ((pPVar3) == (null))
+                    {
+                        break;
+                    }
+                    pPVar3[uVar4].Play(false);
+                    uVar4 = (uVar4) + (1);
+                }
+            }
+            yield break;
+        }
+    }
 }

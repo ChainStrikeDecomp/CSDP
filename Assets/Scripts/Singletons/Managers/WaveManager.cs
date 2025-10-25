@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using static GameDefine;
 using System.Linq;
+using UnityEngine;
 
 public class WaveManager : SingletonT<WaveManager>
 {
@@ -264,5 +265,24 @@ public class WaveManager : SingletonT<WaveManager>
         LAB_018fb118:
             iVar9 = (iVar9) + (1);
         } while (true);
+    }
+
+    public int GetCurrentRepeatWaveCount()
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        Stage this_00;
+
+        this_00 = Stage.Instance;
+        iVar3 = this_00.CurrentWaveIndex;
+        iVar1 = this.NPDAOHMAILO;
+        iVar2 = 0;
+        if ((iVar1) != (0))
+        {
+            iVar2 = (iVar3) / (iVar1);
+        }
+        iVar3 = Mathf.FloorToInt(iVar2);
+        return iVar3;
     }
 }

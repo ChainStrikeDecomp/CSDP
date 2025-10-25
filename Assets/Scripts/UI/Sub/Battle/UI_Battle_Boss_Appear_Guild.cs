@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using UnityEngine;
+using static GameDefine;
 
 public class UI_Battle_Boss_Appear_Guild : BaseSubUI
 {
@@ -51,4 +53,81 @@ public class UI_Battle_Boss_Appear_Guild : BaseSubUI
         return;
     }
 
+    public void Show(BattlePawn IGBLBAECHJP, Action IFPABIPOPIC)
+    {
+        GameObject BGPFPBHEKJL;
+        IEnumerator routine;
+        string LNENGBAHBKI;
+        GuildWarManager pGVar1;
+        UI_GuildEmblem this_00;
+        UILabel pUVar2;
+        GuildBattleStepBattle GStack_c0;
+        GuildBattleStepBattle GStack_78;
+
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        SoundHelper.Play("se_ui_dungeon_cinema_02", 0.0f);
+        this.MCFJIPGEHJB = IFPABIPOPIC;
+        routine = this.StartEffect();
+        this.StartCoroutine(routine);
+        pUVar2 = this.ILMMOFAFBLH;
+        LNENGBAHBKI = IGBLBAECHJP.GetName();
+        pUVar2.text = LNENGBAHBKI;
+        pUVar2 = this.OECLEKLIFKP;
+        pGVar1 = GuildWarManager.Instance;
+        GStack_78 = pGVar1.GetGuildBattleStepBattle();
+        pUVar2.text = GStack_78.mTopBannerInfo.mOpponentGuildName;
+        this_00 = this.KCCIFKADEKC;
+        pGVar1 = GuildWarManager.Instance;
+        GStack_c0 = pGVar1.GetGuildBattleStepBattle();
+        this_00.Set(GStack_c0.mTopBannerInfo.mOppenentGuildMark);
+        return;
+    }
+
+    public IEnumerator StartEffect()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        GameObject BGPFPBHEKJL;
+        WaitForSeconds pWVar2;
+        UI_Battle_Boss_Appear_Guild this_00;
+        ParticleSystem[] pPVar3;
+        int uVar4;
+
+        while (true)
+        {
+            this_00 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_00.MCFJIPGEHJB.Invoke();
+                BGPFPBHEKJL = this_00.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                uVar4 = 0;
+                DKPPOLODFOJ = -(1);
+                while (true)
+                {
+                    if ((this_00.GLODAFGNEEK.Length) <= (uVar4))
+                    {
+                        pWVar2 = this_00.CGHIBKNHPKD;
+                        DKPPOLODFOJ = 1;
+                        HNDLHAEMIJF = pWVar2;
+                        yield return HNDLHAEMIJF; continue;
+                    }
+                    pPVar3 = this_00.GLODAFGNEEK;
+                    if ((pPVar3) == (null))
+                    {
+                        break;
+                    }
+                    pPVar3[uVar4].Play(false);
+                    uVar4 = (uVar4) + (1);
+                }
+            }
+            yield break;
+        }
+    }
 }

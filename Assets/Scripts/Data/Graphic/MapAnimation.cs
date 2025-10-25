@@ -122,6 +122,30 @@ public class MapAnimation : MonoBehaviour
             DKPPOLODFOJ = iVar8;
             yield return HNDLHAEMIJF; continue;
         }
-
     }
+
+    public void GotoState_End()
+    {
+        int iVar1;
+
+        iVar1 = this.AGFBKBCOHON.Count;
+        if ((0) < (iVar1))
+        {
+            this.AGIGKBCNFEH = EMAP_ANIM_STATE.End;
+        }
+        return;
+    }
+
+    public void GotoState_Start()
+    {
+        int iVar1;
+
+        iVar1 = this.AGFBKBCOHON.Count;
+        if ((0) < (iVar1))
+        {
+            this.AGIGKBCNFEH = EMAP_ANIM_STATE.Begin;
+        }
+        return;
+    }
+
 }

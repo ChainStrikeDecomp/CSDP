@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class UI_Battle_MidBoss_Appear : MonoBehaviour
@@ -26,4 +27,34 @@ public class UI_Battle_MidBoss_Appear : MonoBehaviour
         return;
     }
 
+    public void Show(BattlePawn HLIPFBEGJFP, Action IFPABIPOPIC)
+    {
+        GameObject BGPFPBHEKJL;
+        string LNENGBAHBKI;
+        UILabel this_02;
+        ParticleSystem[] pPVar2;
+        uint uVar3;
+
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this.KBAIKKALGIM.Play(true);
+        // binds: IFPABIPOPIC
+        EventDelegate.Set(this.KBAIKKALGIM.onFinished, () => IFPABIPOPIC.Invoke());
+        uVar3 = 0;
+        while (true)
+        {
+            if ((this.GLODAFGNEEK.Length) <= (uVar3))
+            {
+                break;
+            }
+            pPVar2 = this.GLODAFGNEEK;
+            pPVar2[uVar3].Play();
+            uVar3 = (uVar3) + (1);
+        }
+        this_02 = this.LJGPIBIDCMC;
+        LNENGBAHBKI = HLIPFBEGJFP.GetName();
+        this_02.text = LNENGBAHBKI;
+        SoundHelper.Play("se_ui_adventure_mid_boss", 0.0f);
+        return;
+    }
 }

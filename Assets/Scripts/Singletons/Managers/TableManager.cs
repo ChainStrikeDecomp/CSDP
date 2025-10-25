@@ -17038,4 +17038,19 @@ Load_LocalTableData_Binary_Top:
         } while (true);
     }
 
+    public List<Loading_rscTable> GetLoading_rscTables()
+    {
+        return this.CIJHLNAJAIB;
+    }
+
+    public SubTitle GetSubTitle(int JCCKOJJLIHL)
+    {
+        bool bVar1;
+        bVar1 = this.DBHGOGKNFKI.ContainsKey(JCCKOJJLIHL);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.DBHGOGKNFKI[JCCKOJJLIHL];
+    }
 }

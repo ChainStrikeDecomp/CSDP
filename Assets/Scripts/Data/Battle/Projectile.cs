@@ -3,6 +3,7 @@ using System;
 using UnityEngine;
 using System.Linq;
 using System.Collections;
+using static GameDefine;
 
 public class Projectile : MonoBehaviour
 {
@@ -369,5 +370,223 @@ public class Projectile : MonoBehaviour
     {
         this.PDEPCOFLGNK = NPKGEJBHFOE;
         return;
+    }
+
+    public void Play(int GAOMHIDIAED, int NOEMIBLBOMB, Vector2 MACPLHLJBKI, int PBEINHFNOPI, int CGJMPPHBDIJ, bool KIHKGKNPMND, bool BFCBEMBLHAG, int JBKFDPICLOB)
+    {
+        bool bVar1;
+        BattlePartyManager pBVar2;
+        BattlePawn this_00;
+        BattlePawn pBVar3;
+        Transform pTVar4;
+        BoneSocketInfo pGVar5;
+        float fVar7;
+        float fVar9;
+        float fVar11;
+        float fVar12;
+        float fVar13;
+        Vector3 VVar14;
+        Vector3 VVar15;
+        Quaternion QVar16;
+        Vector3 b;
+        BattlePawnSkillStr GStack_148;
+        float fVar8;
+        float fVar10;
+
+        fVar9 = MACPLHLJBKI.y;
+        fVar7 = fVar9;
+        this.LHCDPIOFCHH = GAOMHIDIAED;
+        this.KAMNGIFFIAF = CGJMPPHBDIJ;
+        this.JELFAOMPFFM = JBKFDPICLOB;
+        this.PLBNBOAOLCE = PBEINHFNOPI;
+        this.BCBOKLOEEOD = NOEMIBLBOMB;
+        this.IBBIFKACJDO = KIHKGKNPMND;
+        this.OCAHLKDCOPK = BFCBEMBLHAG;
+        pBVar2 = BattlePartyManager.Instance;
+        this_00 = pBVar2.GetPawnByUID(GAOMHIDIAED, false);
+        if ((this.JELFAOMPFFM) == (0))
+        {
+            bVar1 = string.IsNullOrEmpty(this.mStartBoneName);
+            if (!(bVar1))
+            {
+                pBVar2 = BattlePartyManager.Instance;
+                pBVar3 = pBVar2.GetPawnByUID(GAOMHIDIAED, false);
+                pTVar4 = pBVar3.FindBone(this.mStartBoneName);
+                bVar1 = pTVar4 != null;
+                if (bVar1)
+                {
+                    VVar14 = pTVar4.position;
+                    fVar10 = VVar14.z;
+                    fVar8 = VVar14.y;
+                    fVar7 = VVar14.x;
+                    fVar13 = this.mStartOffset.x;
+                    fVar11 = this.mStartOffset.y;
+                    fVar12 = this.mStartOffset.z;
+                    goto LAB_00fbf470;
+                }
+            }
+            VVar14 = this_00.GetCurrentRotation();
+            VVar14 = Vector3.up;
+            VVar15 = VVar14;
+            QVar16 = Quaternion.AngleAxis(fVar7, VVar15);
+            VVar14 = QVar16 * this.mStartOffset;
+            this.mStartOffset = VVar14;
+            VVar14 = this_00.GetCurrentPosition();
+            fVar10 = VVar14.z;
+            fVar8 = VVar14.y;
+            fVar7 = VVar14.x;
+            fVar13 = this.mStartOffset.x;
+            fVar11 = this.mStartOffset.y;
+            fVar12 = this.mStartOffset.z;
+        LAB_00fbf470:
+            VVar14.y = fVar8;
+            VVar14.x = fVar7;
+            VVar14.z = fVar10;
+            b.y = fVar11;
+            b.x = fVar13;
+            b.z = fVar12;
+            VVar14 = VVar14 + b;
+            fVar10 = VVar14.z;
+            fVar8 = VVar14.y;
+            fVar7 = VVar14.x;
+            this.MMOPFNDCFEL.x = fVar7;
+            this.MMOPFNDCFEL.y = fVar8;
+            this.MMOPFNDCFEL.z = fVar10;
+        }
+        else
+        {
+            pBVar2 = BattlePartyManager.Instance;
+            pBVar3 = pBVar2.GetPawnByUID(this.JELFAOMPFFM, false);
+            if ((this.mDestinationTypeEnum) == EPROJECTILE_DEST_TYPE.DAMAGE_BONE)
+            {
+                pGVar5 = pBVar3.GetDamageSocketInfo();
+                VVar14 = pGVar5.BaseBoneTransform.position;
+                fVar10 = VVar14.z;
+                fVar8 = VVar14.y;
+                fVar7 = VVar14.x;
+                pGVar5 = pBVar3.GetDamageSocketInfo();
+                fVar13 = pGVar5.OffsetValue.x;
+                fVar11 = pGVar5.OffsetValue.y;
+                fVar12 = pGVar5.OffsetValue.z;
+                VVar14.y = fVar8;
+                VVar14.x = fVar7;
+                VVar14.z = fVar10;
+                b.y = fVar11;
+                b.x = fVar13;
+                b.z = fVar12;
+                VVar14 = VVar14 + b;
+                fVar10 = VVar14.z;
+                fVar8 = VVar14.y;
+                fVar7 = VVar14.x;
+                this.MMOPFNDCFEL.x = fVar7;
+                this.MMOPFNDCFEL.y = fVar8;
+                this.MMOPFNDCFEL.z = fVar10;
+            } 
+            else if ((this.mDestinationTypeEnum) == (0))
+            {
+                VVar14 = pBVar3.GetStandPosition();
+                fVar10 = VVar14.z;
+                fVar8 = VVar14.y;
+                fVar7 = VVar14.x;
+                this.MMOPFNDCFEL.x = fVar7;
+                this.MMOPFNDCFEL.y = fVar8;
+                this.MMOPFNDCFEL.z = fVar10;
+            }
+        }
+        pBVar2 = BattlePartyManager.Instance;
+        pBVar3 = pBVar2.GetPawnByUID(this.BCBOKLOEEOD, false);
+        GStack_148 = this_00.GetNormalSkill(this.KAMNGIFFIAF, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+        if (((MACPLHLJBKI.x) < (0.0)) || ((fVar9) < (0.0)))
+        {
+            if ((GStack_148.mWaitingCoolTime_Origin) < (1))
+            {
+                if ((this.mDestinationTypeEnum) == EPROJECTILE_DEST_TYPE.DAMAGE_BONE)
+                {
+                    pGVar5 = pBVar3.GetDamageSocketInfo();
+                    VVar14 = pGVar5.BaseBoneTransform.position;
+                    pGVar5 = pBVar3.GetDamageSocketInfo();
+                    VVar15 = pGVar5.OffsetValue;
+                    VVar14 = VVar14 + VVar15;
+                    fVar8 = VVar14.z;
+                    fVar9 = VVar14.y;
+                    fVar7 = VVar14.x;
+                }
+                else
+                {
+                    if ((this.mDestinationTypeEnum) != EPROJECTILE_DEST_TYPE.STAND_POS)
+                    {
+                        pTVar4 = this_00.GetTransform();
+                        if ((pTVar4) != (null))
+                        {
+                            QVar16 = pTVar4.localRotation;
+                            bVar1 = this.mIgnoreDistanceTime;
+                            this.CFCDOKELAHA = QVar16;
+                            this.EKGCJEHIGLL = 0.0f;
+                            if ((bVar1) == (false))
+                            {
+                                VVar14 = this.MMOPFNDCFEL;
+                                VVar15 = this.FLMOMBNOFBN;
+                                fVar7 = Vector3.Distance(VVar14, VVar15);
+                            }
+                            else
+                            {
+                                fVar7 = 1.0f;
+                            }
+                            this.CMGIGEGJDDM = fVar7;
+                            if (((this.mMovingTypeEnum) != EPROJECTILE_MOVING_TYPE.CHAIN_LIGHTNING) || ((this.JELFAOMPFFM) == (0)))
+                            {
+                                this.AGIGKBCNFEH = Projectile.EProjectileState.Fire;
+                            }
+                            return;
+                        }
+                    }
+                    VVar14 = pBVar3.GetStandPosition();
+                    fVar8 = VVar14.z;
+                    fVar9 = VVar14.y;
+                    fVar7 = VVar14.x;
+                }
+            }
+            else
+            {
+                VVar14 = this_00.GetDestination();
+                fVar8 = VVar14.z;
+                fVar9 = VVar14.y;
+                fVar7 = VVar14.x;
+            }
+        }
+        else
+        {
+            VVar14 = BattleUtility.ConvertTileToWorldPos(MACPLHLJBKI);
+            fVar8 = VVar14.z;
+            fVar9 = VVar14.y;
+            fVar7 = VVar14.x;
+        }
+        this.FLMOMBNOFBN.x = fVar7;
+        this.FLMOMBNOFBN.y = fVar9;
+        this.FLMOMBNOFBN.z = fVar8;
+        pTVar4 = this_00.GetTransform();
+        if ((pTVar4) != (null))
+        {
+            QVar16 = pTVar4.localRotation;
+            bVar1 = this.mIgnoreDistanceTime;
+            this.CFCDOKELAHA = QVar16;
+            this.EKGCJEHIGLL = 0.0f;
+            if ((bVar1) == (false))
+            {
+                VVar14 = this.MMOPFNDCFEL;
+                VVar15 = this.FLMOMBNOFBN;
+                fVar7 = Vector3.Distance(VVar14, VVar15);
+            }
+            else
+            {
+                fVar7 = 1.0f;
+            }
+            this.CMGIGEGJDDM = fVar7;
+            if (((this.mMovingTypeEnum) != EPROJECTILE_MOVING_TYPE.CHAIN_LIGHTNING) || ((this.JELFAOMPFFM) == (0)))
+            {
+                this.AGIGKBCNFEH = Projectile.EProjectileState.Fire;
+            }
+            return;
+        }
     }
 }

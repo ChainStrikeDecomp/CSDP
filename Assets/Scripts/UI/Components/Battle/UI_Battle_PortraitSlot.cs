@@ -330,4 +330,13 @@ public class UI_Battle_PortraitSlot : MonoBehaviour
         return;
     }
 
+    public void ShowEffect()
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this.CCLLAOJHONO.enabled = false;
+        this.KBAIKKALGIM.Play(true);
+        return;
+    }
 }

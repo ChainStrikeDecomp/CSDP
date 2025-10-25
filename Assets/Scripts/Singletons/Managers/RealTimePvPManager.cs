@@ -500,4 +500,9 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     {
         return this.POLIMJIFNIF;
     }
+
+    public bool GetFriendShipBattle()
+    {
+        return this.DBFNOLAGDNC;
+    }
 }

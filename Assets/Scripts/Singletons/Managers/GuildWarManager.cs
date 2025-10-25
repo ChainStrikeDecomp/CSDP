@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static GameDefine;
 using static Goto.ToMove;
 using static UPResourceManager;
 using static UPSceneManager;
@@ -339,4 +340,13 @@ public class GuildWarManager : MonoSingletonT<GuildWarManager>
         return pSVar4;
     }
 
+    public OpponentGuardStone GetEnemyGuildWarStoneInfo()
+    {
+        return this.mOpponentGuardStoneInfo;
+    }
+
+    public GuildBattleStepBattle GetGuildBattleStepBattle()
+    {
+        return this.PGOPODCMGKG;
+    }
 }

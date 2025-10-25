@@ -74,4 +74,33 @@ public class BattleChartManager : MonoSingletonT<BattleChartManager>
         return this.CHBPLMFIMBE[BHKMHKJDJBJ];
     }
 
+    public void NotifyJoinCoop(int LAGADCPBHJG)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        BattleChartStr local_90;
+        BattleChartStr local_60;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPawnByUID(LAGADCPBHJG, true);
+        bVar1 = this_01 == null;
+        if (!(bVar1))
+        {
+            GVar2 = this_01.GetPartyType_Origin();
+            if (GVar2 == (GameDefine.EPARTY_TYPE.USER))
+            {
+                bVar1 = this.DPIBMGHGFBN.ContainsKey(LAGADCPBHJG);
+                if (bVar1)
+                {
+                    local_90 = this.DPIBMGHGFBN[LAGADCPBHJG];
+                    local_60 = local_90;
+                    local_60.mJoinCoopCount = (local_90.mJoinCoopCount) + (1);
+                    this.DPIBMGHGFBN[LAGADCPBHJG] = local_60;
+                }
+            }
+        }
+        return;
+    }
 }

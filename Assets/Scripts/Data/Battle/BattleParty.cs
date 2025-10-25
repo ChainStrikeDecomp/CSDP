@@ -1659,4 +1659,133 @@ public class BattleParty
         this.LJBJLCNOLLK = BGCCLNPHJEH;
         return;
     }
+
+    public void NotifyDieImmediate(int LAGADCPBHJG)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        GameInfo this_02;
+        UI_Battle this_03;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPawnByUID(LAGADCPBHJG, false);
+        GVar2 = this_01.GetPartyType();
+        if ((GVar2 == (GameDefine.EPARTY_TYPE.USER)) && ((this.OLEMIJPGFBC) == (LAGADCPBHJG)))
+        {
+            this.ResetAIPriorityMemberPawnUID();
+        }
+        this_02 = GameInfo.Instance;
+        bVar1 = this_02.IsAutoBattle;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_03 = UI_Battle.Instance;
+        this_03.ShowPortraits(true);
+        return;
+    }
+
+    public void ResetAIPriorityTargetPawnUID()
+    {
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        UI_Battle this_02;
+
+        if ((0) < (this.LGMKAEKPHOI))
+        {
+            this_00 = BattlePartyManager.Instance;
+            this_01 = this_00.GetPawnByUID(this.LGMKAEKPHOI, false);
+            this_01.ResetTargetRimColorValue();
+            this_02 = UI_Battle.Instance;
+            this_02.ResetAIPriority(this_01);
+        }
+        this.LGMKAEKPHOI = 0;
+        return;
+    }
+
+    public void SetScreenEffect(GameDefine.ESCREEN_DIRECTION_TYPE GFDCMHJJHFD, List<int> DINOBALBAHA)
+    {
+        bool bVar1;
+        int iVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        int index;
+
+        index = 0;
+        while (true)
+        {
+            iVar2 = this.LGABNHJKCEG.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            iVar2 = this.LGABNHJKCEG[index];
+            if ((DINOBALBAHA) == (null))
+            {
+                break;
+            }
+            bVar1 = DINOBALBAHA.Contains(iVar2);
+            if (!(bVar1))
+            {
+                this_00 = BattlePartyManager.Instance;
+                iVar2 = this.LGABNHJKCEG[index];
+                this_01 = this_00.GetPawnByUID(iVar2, false);
+                this_01.SetScreenEffect(GFDCMHJJHFD);
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public void ResetAIPriorityMemberPawnUID()
+    {
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        UI_Battle this_02;
+
+        if ((0) < (this.OLEMIJPGFBC))
+        {
+            this_00 = BattlePartyManager.Instance;
+            this_01 = this_00.GetPawnByUID(this.OLEMIJPGFBC, false);
+            this_01.ResetTargetRimColorValue();
+            this_02 = UI_Battle.Instance;
+            this_02.ResetAIPriority(this_01);
+        }
+        this.OLEMIJPGFBC = 0;
+        return;
+    }
+
+    public void SetDidActionPawn(int LAGADCPBHJG, bool HEPJGPCANEJ)
+    {
+        bool bVar1;
+        if (((this.FCFJANJDLCN) == (false)) || (HEPJGPCANEJ))
+        {
+            bVar1 = this.OGHFENEDLJG.Contains(LAGADCPBHJG);
+            if (!(bVar1))
+            {
+                this.OGHFENEDLJG.Add(LAGADCPBHJG);
+                return;
+            }
+        }
+        return;
+    }
+
+    public void AddAttackToMyParty_AttackerUID_CurrentTurn(int LAGADCPBHJG)
+    {
+        bool bVar1;
+        bVar1 = this.IEHGODOGFPJ.Contains(LAGADCPBHJG);
+        if (bVar1)
+        {
+            return;
+        }
+        this.IEHGODOGFPJ.Add(LAGADCPBHJG);
+        return;
+    }
+
+    public int GetShareDamagePawnUID()
+    {
+        return this.PDPODKMDLOD;
+    }
+
 }

@@ -615,7 +615,7 @@ public class Map : UnityEngine.Object
         Vector2 local_80_vec;
 
         local_80 = new();
-        Inlined.FUN_01a2743c(local_80, int.MinValue, int.MinValue, int.MaxValue, int.MaxValue);
+        Inlined.FUN_01a2743c(ref local_80, int.MinValue, int.MinValue, int.MaxValue, int.MaxValue);
         iVar7 = this.HOEBGKOHCJD;
         this.BGCNKKNPJMA = local_80;
         if ((iVar7) < (1))
@@ -902,5 +902,329 @@ public class Map : UnityEngine.Object
     public bool IsMapBloom_AntiFlicker()
     {
         return this.FBOEEPOKGLK.antiFlicker_Bloom;
+    }
+
+    public void HideWarningTileEffect(int GIEFNOMKNBA)
+    {
+        int iVar1;
+        int uVar2;
+        int index;
+        WarningTileInfo[] pMVar4;
+        EffectData this_00;
+        List<int> pLVar5;
+        int uVar6;
+
+        pMVar4 = this.IJKCBJOLJEB;
+        if ((pMVar4) != (null))
+        {
+            uVar6 = 0;
+            while (true)
+            {
+                if ((pMVar4.Length) <= (uVar6))
+                {
+                    break;
+                }
+                index = 0;
+                while (true)
+                {
+                    pMVar4 = this.IJKCBJOLJEB;
+                    pLVar5 = pMVar4[uVar6].mListPawnUID;
+                    iVar1 = pLVar5.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        goto LAB_0198420c;
+                    }
+                    pMVar4 = this.IJKCBJOLJEB;
+                    pLVar5 = pMVar4[uVar6].mListPawnUID;
+                    iVar1 = pLVar5[index];
+                    if ((iVar1) == (GIEFNOMKNBA))
+                    {
+                        break;
+                    }
+                    index = (index) + (1);
+                }
+                pMVar4 = this.IJKCBJOLJEB;
+                pLVar5 = pMVar4[uVar6].mListPawnUID;
+                pLVar5.RemoveAt(index);
+                pMVar4 = this.IJKCBJOLJEB;
+                pLVar5 = pMVar4[uVar6].mListPawnUID;
+                uVar2 = pLVar5.Count;
+                pMVar4 = this.IJKCBJOLJEB;
+                if ((uVar2) == (0))
+                {
+                    this_00 = pMVar4[uVar6].mWarningTileEffect;
+                    this_00.Stop(false);
+                }
+                else
+                {
+                    RefreshWarningTileEffectState(pMVar4[uVar6]);
+                }
+            LAB_0198420c:
+                pMVar4 = this.IJKCBJOLJEB;
+                uVar6 = (uVar6) + (1);
+            }
+        }
+        return;
+    }
+
+    public void NotifyDieEnemyPartyPawn(int PFKCOOFLJKJ)
+    {
+        bool bVar1;
+        MapData_Extend x;
+
+        x = this.ACKAFMACNJB;
+        bVar1 = x != null;
+        if ((bVar1) && ((PFKCOOFLJKJ) <= (this.IHNKPIAAMAO)))
+        {
+            this.IHNKPIAAMAO = PFKCOOFLJKJ;
+            this.ACKAFMACNJB.NotifyDiePawnByCheckMission(PFKCOOFLJKJ);
+            return;
+        }
+        return;
+    }
+
+    public void StartMapAnimation_End()
+    {
+        bool bVar1;
+        MapAnimation x;
+
+        x = this.IOAOBINFGJN;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.IOAOBINFGJN.GotoState_End();
+            return;
+        }
+        return;
+    }
+
+    public void StartMapAnimation_Start()
+    {
+        bool bVar1;
+        MapAnimation x;
+
+        x = this.IOAOBINFGJN;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.IOAOBINFGJN.GotoState_Start();
+            return;
+        }
+        return;
+    }
+
+    public void PlayEffect_RoundStart()
+    {
+        int iVar1;
+        TableManager this_00;
+        EffectData pDVar2;
+        GameObject BGPFPBHEKJL;
+        EffectData this_01;
+        int iVar3;
+        CommonRscEnumData.Data pCVar4;
+        CommonRscStr GStack_70;
+
+        this_00 = TableManager.Instance;
+        pCVar4 = CommonRscEnumData.mStr_Animation_RoundStart_BackObject;
+        GStack_70 = this_00.GetCommonRscInfo(pCVar4.mId);
+        iVar3 = 0;
+        while (true)
+        {
+            iVar1 = this.HGCMEFPEDDD.Count;
+            if ((iVar1) <= (iVar3))
+            {
+                iVar3 = 0;
+                while (true)
+                {
+                    iVar1 = this.BBPJEICENJD.Count;
+                    if ((iVar1) <= (iVar3))
+                    {
+                        return;
+                    }
+                    pDVar2 = this.BBPJEICENJD[iVar3];
+                    if ((pDVar2) == (null))
+                    {
+                        break;
+                    }
+                    BGPFPBHEKJL = pDVar2.gameObject;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    this_01 = this.BBPJEICENJD[iVar3];
+                    this_01.Play(1.0f, Vector3.zero, false, null);
+                    iVar3 = (iVar3) + (1);
+                }
+            }
+            var pDVar2_a = this.HGCMEFPEDDD[iVar3];
+            pDVar2_a.enabled = true;
+            pDVar2_a = this.HGCMEFPEDDD[iVar3];
+            if ((pDVar2_a) == (null))
+            {
+                break;
+            }
+            pDVar2_a.Play(GStack_70.mRscInfoStr, 0, 0.0f);
+            iVar3 = (iVar3) + (1);
+        }
+    }
+
+    public void SetScreenEffect(GameDefine.ESCREEN_DIRECTION_TYPE GFDCMHJJHFD)
+    {
+        GameDefine.ESCREEN_DIRECTION_TYPE GVar1;
+        MeshFilter[] GEABPPPCGNP;
+        GameObject pGVar3;
+        Color fVar4;
+        Color MHKJKPCCFEC;
+
+        GVar1 = GFDCMHJJHFD;
+        if ((GVar1) == (GameDefine.ESCREEN_DIRECTION_TYPE.HIDE))
+        {
+            pGVar3 = this.FKDEHPCOFPC;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+            return;
+        }
+        if ((GVar1) == (GameDefine.ESCREEN_DIRECTION_TYPE.DIMMED))
+        {
+            GEABPPPCGNP = this.FKDEHPCOFPC.GetComponentsInChildren<MeshFilter>();
+            fVar4 = GameDefine.BRIGHTNESS_HALF;
+        }
+        else
+        {
+            if ((GVar1) != (GameDefine.ESCREEN_DIRECTION_TYPE.NONE))
+            {
+                return;
+            }
+            pGVar3 = this.FKDEHPCOFPC;
+            UtilityClass.SetActiveSafe(pGVar3, true);
+            GEABPPPCGNP = this.FKDEHPCOFPC.GetComponentsInChildren<MeshFilter>();
+            fVar4 = GameDefine.BRIGHTNESS_NORMAL;
+        }
+        MHKJKPCCFEC = fVar4;
+        ChangeVertexColor(GEABPPPCGNP, MHKJKPCCFEC);
+        return;
+    }
+
+    public void ChangeVertexColor(MeshFilter[] GEABPPPCGNP, Color MHKJKPCCFEC)
+    {
+        int iVar1;
+        Mesh this_00;
+        Color[] value;
+        int uVar3;
+        int uVar4;
+
+        uVar3 = 0;
+        while (true)
+        {
+            if ((GEABPPPCGNP.Length) <= (uVar3))
+            {
+                return;
+            }
+            if ((GEABPPPCGNP[uVar3]) == (null))
+            {
+                break;
+            }
+            this_00 = GEABPPPCGNP[uVar3].mesh;
+            iVar1 = this_00.vertexCount;
+            value = new Color[iVar1];
+            uVar4 = 0;
+            while (true)
+            {
+                iVar1 = this_00.vertexCount;
+                if ((iVar1) <= (uVar4))
+                {
+                    break;
+                }
+                value[uVar4] = MHKJKPCCFEC;
+                uVar4 = (uVar4) + (1);
+            }
+            this_00.colors = value;
+            uVar3 = (uVar3) + (1);
+        }
+    }
+
+    public void PlayDafaultMapAnimation()
+    {
+        int iVar1;
+        Animator pDVar2;
+        int index;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.HGCMEFPEDDD.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            pDVar2 = this.HGCMEFPEDDD[index];
+            if ((pDVar2) == (null))
+            {
+                break;
+            }
+            pDVar2.enabled = true;
+            pDVar2 = this.HGCMEFPEDDD[index];
+            pDVar2.Play("none");
+            index = (index) + (1);
+        }
+    }
+
+    public void RefreshWarningTileEffectState(WarningTileInfo JCCLMBNNMMH)
+    {
+        bool bVar1;
+        bool bVar2;
+        ECHARACTER_TYPE GVar3;
+        int iVar4;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        Animator this_02;
+        string ppSVar5;
+        int index;
+
+        index = 0;
+        bVar2 = false;
+        bVar1 = false;
+        while (true)
+        {
+            iVar4 = JCCLMBNNMMH.mListPawnUID.Count;
+            if ((iVar4) <= (index))
+            {
+                if ((bVar2) & (bVar1))
+                {
+                    this_02 = JCCLMBNNMMH.mWarningTileEffect.GetAnimator(0);
+                    ppSVar5 = "Base Layer.e_a_common_pattern_ready_02";
+                }
+                else if (bVar1)
+                {
+                    this_02 = JCCLMBNNMMH.mWarningTileEffect.GetAnimator(0);
+                    ppSVar5 = "Base Layer.e_a_common_pattern_ready_00";
+                }
+                else
+                {
+                    if (!(bVar2))
+                    {
+                        return;
+                    }
+                    this_02 = JCCLMBNNMMH.mWarningTileEffect.GetAnimator(0);
+                    ppSVar5 = "Base Layer.e_a_common_pattern_ready_01";
+                }
+                this_02.Play(ppSVar5);
+                return;
+            }
+            this_00 = BattlePartyManager.Instance;
+            iVar4 = JCCLMBNNMMH.mListPawnUID[index];
+            this_01 = this_00.GetPawnByUID(iVar4, false);
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            GVar3 = this_01.GetCharacterTypeEnum();
+            if (GVar3 == (GameDefine.ECHARACTER_TYPE.BOSS))
+            {
+                bVar1 = true;
+            }
+            else
+            {
+                GVar3 = this_01.GetCharacterTypeEnum();
+                bVar2 = (bVar2) || (GVar3 == (GameDefine.ECHARACTER_TYPE.GIMMICK_TOWER));
+            }
+            index = (index) + (1);
+        }
     }
 }

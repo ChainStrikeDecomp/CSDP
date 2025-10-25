@@ -111,4 +111,16 @@ public class ScreenDecoManager : ScriptableObject
         }
         return null;
     }
+
+    public void EndHide()
+    {
+        int LNOKEIINEIP;
+        Stage this_00;
+
+        this_00 = Stage.Instance;
+        LNOKEIINEIP = this_00.CurrentRoundIndex;
+        this.SetVisible(LNOKEIINEIP, true);
+        return;
+    }
+
 }

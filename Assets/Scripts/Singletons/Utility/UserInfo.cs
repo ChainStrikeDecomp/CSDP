@@ -110,6 +110,7 @@ public class UserInfo : SingletonT<UserInfo>
     public GameDefine.FriendRepresentativeObj mFriendRepObj { get => _JCMNDPAGFHA_k__BackingField; set => _JCMNDPAGFHA_k__BackingField = value; }
     public GameDefine.GuildUserObj mGuildUserInfo { get => _LCKJGNHCJFK_k__BackingField; }
     public GameDefine.GuildAttendanceObj mGuildAttendanceObj { get => _EADDCIFMHPB_k__BackingField; }
+    public List<ObjectBuffObj> mBuffObjs_Totem { get => _OCIDOJCOLDE_k__BackingField; }
 
     public void Init()
     {

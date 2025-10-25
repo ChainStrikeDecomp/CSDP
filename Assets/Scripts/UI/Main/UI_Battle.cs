@@ -1995,7 +1995,7 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    public IEnumerator UI_Battle_CoroutineCheckBattlePause()
+    public IEnumerator CoroutineCheckBattlePause()
     {
         int DKPPOLODFOJ = 0;
         object HNDLHAEMIJF = null;
@@ -2143,7 +2143,7 @@ public class UI_Battle : BaseMainUI
 
         this_00 = this;
         IGBLBAECHJP = this_00.GetBoss();
-        HLIPFBEGJFP = IGBLBAECHJP.GetMidBoss();
+        HLIPFBEGJFP = this_00.GetMidBoss();
         bVar1 = IGBLBAECHJP != null;
         if (!(bVar1))
         {
@@ -2174,6 +2174,156 @@ public class UI_Battle : BaseMainUI
             this.CJMHJIDDGLG.Show(IGBLBAECHJP, IFPABIPOPIC);
         }
         return;
+    }
+
+    public BattlePawn GetBoss()
+    {
+        ECHARACTER_TYPE GVar1;
+        GameDefine.EMOVE_TYPE GVar2;
+        int iVar3;
+        BattlePartyManager this_00;
+        List<BattlePawn> this_01;
+        BattlePawn pBVar4;
+        int index;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetCurrentRoundAllPawnList(false);
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_01.Count;
+            if ((iVar3) <= (index))
+            {
+                return null;
+            }
+            pBVar4 = this_01[index];
+            if ((pBVar4) == (null))
+            {
+                break;
+            }
+            GVar1 = pBVar4.GetCharacterTypeEnum();
+            if (GVar1 == (GameDefine.ECHARACTER_TYPE.BOSS))
+            {
+                pBVar4 = this_01[index];
+                GVar2 = pBVar4.GetMoveTypeEnum();
+                if (GVar2 != EMOVE_TYPE.NORMAL_MOVE)
+                {
+                    if ((this_01) != (null))
+                    {
+                        pBVar4 = this_01[index];
+                        return pBVar4;
+                    }
+                }
+            }
+            index = (index) + (1);
+        }
+        return null;
+    }
+
+    public void HideWaitingCoolSkillCancelHP(bool FPONBGBKPFM)
+    {
+        bool bVar1;
+        UI_Battle_WaitingCoolSkillCancel x;
+
+        x = this.NCMNFMMNCCP;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.NCMNFMMNCCP.Hide(FPONBGBKPFM);
+            return;
+        }
+        return;
+    }
+
+    public void SetScreenFlash(float FLPFOMNADLJ, float MJAFHDDBMID, float BEJJHEMFKDB, Color EBABLLOEBML, string DAJPGGGHDHI)
+    {
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = this.CKNDHLGGLNC.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this.CKNDHLGGLNC.DoFade(FLPFOMNADLJ, MJAFHDDBMID, BEJJHEMFKDB, EBABLLOEBML, DAJPGGGHDHI);
+        return;
+    }
+
+    public void ResetAIPriority(BattlePawn IGBLBAECHJP)
+    {
+        bool bVar1;
+        UI_Battle_Hp this_00;
+
+        bVar1 = this.IsStaticBoss(IGBLBAECHJP);
+        if (bVar1)
+        {
+            return;
+        }
+        this_00 = this.GetHpBar(IGBLBAECHJP);
+        this_00.ResetPriority();
+        return;
+    }
+
+    public void SetCoolTime(BattlePawn AJJEPFPPHON)
+    {
+        bool bVar1;
+        UI_Battle_Hp this_00;
+        UI_Battle_Portraits x;
+
+        this_00 = this.GetHpBar(AJJEPFPPHON);
+        bVar1 = this_00 != null;
+        if (bVar1)
+        {
+            this_00.SetCoolTime(AJJEPFPPHON);
+        }
+        x = this.CIOICHDIEAK;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.CIOICHDIEAK.UpdatePortraitSkill(AJJEPFPPHON);
+            return;
+        }
+        return;
+    }
+
+    public BattlePawn GetMidBoss()
+    {
+        ECHARACTER_TYPE GVar1;
+        GameDefine.EMOVE_TYPE GVar2;
+        int iVar3;
+        BattlePartyManager this_00;
+        List<BattlePawn> this_01;
+        BattlePawn pBVar4;
+        int index;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetCurrentRoundAllPawnList(false);
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_01.Count;
+            if ((iVar3) <= (index))
+            {
+                return null;
+            }
+            pBVar4 = this_01[index];
+            if ((pBVar4) == (null))
+            {
+                break;
+            }
+            GVar1 = pBVar4.GetCharacterTypeEnum();
+            if (GVar1 == (GameDefine.ECHARACTER_TYPE.BOSS))
+            {
+                pBVar4 = this_01[index];
+                GVar2 = pBVar4.GetMoveTypeEnum();
+                if (GVar2 == EMOVE_TYPE.NORMAL_MOVE)
+                {
+                    if ((this_01) != (null))
+                    {
+                        pBVar4 = this_01[index];
+                        return pBVar4;
+                    }
+                }
+            }
+            index = (index) + (1);
+        }
+        return null;
     }
 
 }

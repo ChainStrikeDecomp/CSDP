@@ -2091,4 +2091,162 @@ public class BattlePawnResource : PawnResource
         this.OIEMGIJDJJI = HHHAAPFAKPI;
         return;
     }
+
+    public bool IsAvailableProjectile(BattlePawn FMDACMJKPGK, int CGJMPPHBDIJ, int BPBEAEPEJDM)
+    {
+        bool bVar1;
+        int key;
+        Projectile x;
+        long lVar3;
+        PawnSkillResourceStr BStack_90;
+
+        key = FMDACMJKPGK.GetCurrentActiveSkillIndexInAllSkill();
+        bVar1 = this.ODMLOHAHPMI.ContainsKey(key);
+        if (bVar1)
+        {
+            BStack_90 = this.ODMLOHAHPMI[key];
+            if (((-(1)) < (BPBEAEPEJDM)) && ((BPBEAEPEJDM) < (BStack_90.mDamageEffectInfo.Length)))
+            {
+                BStack_90 = this.ODMLOHAHPMI[key];
+                lVar3 = BStack_90.mProjectile.GetLength(1);
+                if ((lVar3) != (0))
+                {
+                    x = BStack_90.mProjectile[BPBEAEPEJDM, 0]; //?
+                    bVar1 = x == null;
+                    return !bVar1;
+                }
+            }
+        }
+        return false;
+    }
+
+    public DamageDirectionInfoStr GetDamageDirection(BattlePawn FMDACMJKPGK, int CGJMPPHBDIJ, int BPBEAEPEJDM)
+    {
+        bool bVar7;
+        int iVar8;
+        List<int> this_00;
+        int IDMNGAEOCBB;
+        BattlePawnSkillStr auStack_138;
+        PawnSkillResourceStr auStack_138_rsc;
+
+        this_00 = new();
+        IDMNGAEOCBB = 0;
+        while (true)
+        {
+            iVar8 = FMDACMJKPGK.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if ((iVar8) <= (IDMNGAEOCBB))
+            {
+                break;
+            }
+            auStack_138 = FMDACMJKPGK.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if ((auStack_138.mIsPassive) == (false))
+            {
+                this_00.Add(IDMNGAEOCBB);
+            }
+            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+        }
+        iVar8 = this_00[CGJMPPHBDIJ];
+        bVar7 = this.ODMLOHAHPMI.ContainsKey(iVar8);
+        if (bVar7)
+        {
+            auStack_138_rsc = this.ODMLOHAHPMI[iVar8];
+            if (((BPBEAEPEJDM) < (auStack_138_rsc.mDamageEffectInfo.Length) && ((-(1)) < (BPBEAEPEJDM))))
+            {
+                auStack_138_rsc = this.ODMLOHAHPMI[iVar8];
+                if (auStack_138_rsc.mDamageEffectInfo != (null))
+                {
+                    if ((BPBEAEPEJDM) < (auStack_138_rsc.mDamageEffectInfo.Length))
+                    {
+                        return auStack_138_rsc.mDamageEffectInfo[BPBEAEPEJDM].mDamageDirection;
+                    }
+                }
+            }
+        }
+        return new();
+    }
+
+    public bool GetHaveDamageResource(BattlePawn FMDACMJKPGK, int CGJMPPHBDIJ, int BPBEAEPEJDM)
+    {
+        bool bVar1;
+        int iVar2;
+        List<int> this_00;
+        int IDMNGAEOCBB;
+        BattlePawnSkillStr auStack_f8;
+        PawnSkillResourceStr auStack_f8_rsc;
+
+        this_00 = new();
+        IDMNGAEOCBB = 0;
+        while (true)
+        {
+            iVar2 = FMDACMJKPGK.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if ((iVar2) <= (IDMNGAEOCBB))
+            {
+                break;
+            }
+            auStack_f8 = FMDACMJKPGK.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            if ((auStack_f8.mIsPassive) == (false))
+            {
+                this_00.Add(IDMNGAEOCBB);
+            }
+            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+        }
+        iVar2 = this_00[CGJMPPHBDIJ];
+        if ((this.ODMLOHAHPMI) != (null))
+        {
+            bVar1 = this.ODMLOHAHPMI.ContainsKey(iVar2);
+            if (bVar1)
+            {
+                auStack_f8_rsc = this.ODMLOHAHPMI[iVar2];
+                if ((BPBEAEPEJDM) < (auStack_f8_rsc.mDamageEffectInfo.Length))
+                {
+                    return BPBEAEPEJDM >= 0;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public Projectile GetProjectile(BattlePawn FMDACMJKPGK, int CGJMPPHBDIJ, int BPBEAEPEJDM)
+    {
+        int iVar1;
+        int iVar2;
+        bool bVar3;
+        int key;
+        int iVar4;
+        Projectile pPVar5;
+        long lVar7;
+        PawnSkillResourceStr BStack_1a0;
+
+        key = FMDACMJKPGK.GetCurrentActiveSkillIndexInAllSkill();
+        bVar3 = this.ODMLOHAHPMI.ContainsKey(key);
+        if (bVar3)
+        {
+            var local_b0 = this.ODMLOHAHPMI[key];
+            pPVar5 = null;
+            if (((-(1)) < (BPBEAEPEJDM)) && ((BPBEAEPEJDM) < (local_b0.mDamageEffectInfo.Length)))
+            {
+                var local_150 = this.ODMLOHAHPMI[key];
+                BStack_1a0 = this.ODMLOHAHPMI[key];
+                iVar4 = BStack_1a0.mProjectile.Length;
+                iVar2 = (iVar4) / (5);
+                iVar1 = 0;
+                if ((iVar2) != (0))
+                {
+                    iVar1 = ((local_150.mProjectileIndex) + (1)) / (iVar2);
+                }
+                local_b0 = local_150;
+                local_b0.mProjectileIndex = ((local_150.mProjectileIndex) + (1)) - ((iVar1) * (iVar2));
+                this.ODMLOHAHPMI[key] = local_b0;
+                local_b0 = this.ODMLOHAHPMI[key];
+                lVar7 = local_b0.mProjectile.GetLength(1);
+                pPVar5 = local_b0.mProjectile[BPBEAEPEJDM, local_150.mProjectileIndex];
+            }
+        }
+        else
+        {
+            pPVar5 = null;
+        }
+        return pPVar5;
+    }
 }

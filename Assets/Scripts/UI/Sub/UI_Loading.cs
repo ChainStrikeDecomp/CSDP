@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static GameDefine;
 
@@ -322,4 +323,132 @@ public class UI_Loading : BaseSubUI
             }
         } while (true);
     }
+
+    public LoadingTable GetLoadingTable()
+    {
+        int iVar1;
+        TableManager this_00;
+        List<LoadingTable> this_01;
+        List<LoadingTable> this_02;
+        UserInfo pUVar2;
+        GameInfo pGVar3;
+        RandomClass this_03;
+        LoadingTable.CONDITION iVar4;
+        int iVar5;
+        LoadingTable GStack_80;
+        LoadingTable auStack_180;
+        UserInfoObj auStack_180_user;
+
+        this_00 = TableManager.Instance;
+        this_01 = this_00.GetLoadingTables();
+        this_02 = new();
+        iVar5 = 0;
+        do
+        {
+            iVar1 = this_01.Count;
+            if ((iVar1) <= (iVar5))
+            {
+                iVar1 = this_02.Count;
+                if ((iVar1) == (0))
+                {
+                    LogClass.DebugLogWarning("There are no loading tables!", null);
+                    this_02 = this_01;
+                }
+                iVar5 = 0;
+                iVar4 = LoadingTable.CONDITION.NONE;
+                while (true)
+                {
+                    iVar1 = this_02.Count;
+                    if ((iVar1) <= (iVar5))
+                    {
+                        break;
+                    }
+                    auStack_180 = this_02[iVar5];
+                    if ((iVar4) < (auStack_180.mCondition))
+                    {
+                        auStack_180 = this_02[iVar5];
+                        iVar4 = auStack_180.mCondition;
+                    }
+                    iVar5 = (iVar5) + (1);
+                }
+                iVar5 = 0;
+                while (true)
+                {
+                    iVar1 = this_02.Count;
+                    if ((iVar1) <= (iVar5))
+                    {
+                        break;
+                    }
+                    auStack_180 = this_02[iVar5];
+                    if ((auStack_180.mCondition) < (iVar4))
+                    {
+                        this_02.RemoveAt(iVar5);
+                        iVar5 = (iVar5) + (-(1));
+                    }
+                    iVar5 = (iVar5) + (1);
+                }
+                this_03 = RandomClass.Instance;
+                if ((this_02) != (null))
+                {
+                    iVar1 = this_02.Count;
+                    iVar1 = this_03.Random_BaseInt(0, iVar1, false);
+                    if ((this_02) != (null))
+                    {
+                        return this_02[iVar1];
+                    }
+                }
+            }
+            GStack_80 = this_01[iVar5];
+            var iVar4_i = GStack_80.mLevel_min;
+            pUVar2 = UserInfo.Instance;
+            auStack_180_user = pUVar2.UserInfoObj;
+            if ((iVar4_i) <= (auStack_180_user.mLevel))
+            {
+                pUVar2 = UserInfo.Instance;
+                auStack_180_user = pUVar2.UserInfoObj;
+                iVar4_i = auStack_180_user.mLevel;
+                GStack_80 = this_01[iVar5];
+                if ((GStack_80.mLevel_max) < (iVar4_i))
+                {
+                    iVar5 = (iVar5) + (1);
+                    continue;
+                }
+                auStack_180 = this_01[iVar5];
+                int inner_mid = 0;
+                switch (auStack_180.mCondition)
+                {
+                    case LoadingTable.CONDITION.NONE:
+                    case LoadingTable.CONDITION.ATTACK_RANGE:
+                        GStack_80 = this_01[iVar5];
+                        auStack_180 = GStack_80;
+                        this_02.Add(auStack_180);
+                        iVar5 = (iVar5) + (1);
+                        continue;
+                    case LoadingTable.CONDITION.CHAPTER_ID:
+                        GStack_80 = this_01[iVar5];
+                        iVar4_i = GStack_80.mContdition_value;
+                        pGVar3 = GameInfo.Instance;
+                        inner_mid = pGVar3.CurrentChapter.mID;
+                        break;
+                    case LoadingTable.CONDITION.DUNGEON_STAGE:
+                        GStack_80 = this_01[iVar5];
+                        iVar4_i = GStack_80.mContdition_value;
+                        pGVar3 = GameInfo.Instance;
+                        inner_mid = pGVar3.CurrentStage.mID;
+                        break;
+                    default:
+                        iVar5 = (iVar5) + (1);
+                        continue;
+                }
+                if ((iVar4_i) == (inner_mid))
+                {
+                    GStack_80 = this_01[iVar5];
+                    auStack_180 = GStack_80;
+                    this_02.Add(auStack_180);
+                }
+            }
+            iVar5 = (iVar5) + (1);
+        } while (true);
+    }
+
 }

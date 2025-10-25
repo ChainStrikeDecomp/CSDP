@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 using static GameDefine;
 
@@ -1196,7 +1197,7 @@ public class UI_Battle_BossHp : MonoBehaviour
                 pUVar9 = pUVar8[uVar7];
                 local_218 = this_00[uVar7];
                 GStack_8f8 = local_218;
-                pUVar9.SetData(GStack_8f8, UI_Battle_BossHp_ShowSpellInfo);
+                pUVar9.SetData(GStack_8f8, ShowSpellInfo);
                 pDVar10 = this.KJPKJOHFADL;
                 local_588 = this_00[uVar7];
                 bVar1 = pDVar10.ContainsKey(local_588.mUID);
@@ -1230,7 +1231,7 @@ public class UI_Battle_BossHp : MonoBehaviour
                 pUVar9 = pUVar8[uVar7];
                 local_218 = this_00[index];
                 GStack_3d0 = local_218;
-                bVar1 = pUVar9.SetData(GStack_3d0, UI_Battle_BossHp_ShowSpellInfo);
+                bVar1 = pUVar9.SetData(GStack_3d0, ShowSpellInfo);
                 if (bVar1)
                 {
                     pUVar8 = this.PIOLBHIEADE;
@@ -1256,4 +1257,85 @@ public class UI_Battle_BossHp : MonoBehaviour
         return;
     }
 
+    public void ShowSpellInfo()
+    {
+        bool bVar1;
+        GameObject this_00;
+        IEnumerator routine;
+
+        this_00 = this.gameObject;
+        bVar1 = this_00.activeSelf;
+        if (bVar1)
+        {
+            routine = this.StartShowSpellInfo();
+            this.StartCoroutine(routine);
+            return;
+        }
+        return;
+    }
+
+    public IEnumerator StartShowSpellInfo()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        Collider this_00;
+        UI_Battle_AppliedSpell x;
+        UI_Battle_AppliedSpell y;
+        UI_Battle_SpellInfo this_01;
+        UI_Battle_BossHp pUVar2;
+        AppliedSpellStr GStack_3b0;
+        UI_Battle_AppliedSpell DDKNGJMBFDF = null;
+
+        while (true)
+        {
+            pUVar2 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                DDKNGJMBFDF = null;
+            }
+            this_00 = Inlined.FUN_0161ee04(UICamera.lastHit);
+            x = this_00.GetComponent<UI_Battle_AppliedSpell>();
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                y = DDKNGJMBFDF;
+                bVar1 = x != y;
+                if (bVar1)
+                {
+                    this_01 = pUVar2.LIFKBOKJIDF;
+                    var auStack_1f8 = x._BDENEAPNLOF_k__BackingField;
+                    GStack_3b0 = auStack_1f8;
+                    this_01.SetData(GStack_3b0);
+                    DDKNGJMBFDF = x;
+                }
+            }
+            bVar1 = x == null;
+            if (!(bVar1))
+            {
+                bVar1 = UtilityClass.GetMouseButtonUp();
+                if (!(bVar1))
+                {
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            if ((pUVar2.LIFKBOKJIDF) != (null))
+            {
+                pUVar2.LIFKBOKJIDF.FadeOut();
+                yield break;
+            }
+        }
+    }
 }

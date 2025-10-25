@@ -2650,4 +2650,39 @@ public class UIUtilityClass
     {
         throw new NotImplementedException();
     }
+
+    public static List<AppliedSpellStr> GetSortedAppliedSpells(BattlePawn AJJEPFPPHON)
+    {
+        int iVar1;
+        List<AppliedSpellStr> this_01;
+        int IDMNGAEOCBB;
+        AppliedSpellStr GStack_3b0;
+        AppliedSpellStr GStack_1f8;
+
+        this_01 = new();
+        IDMNGAEOCBB = 0;
+        while (true)
+        {
+            iVar1 = AJJEPFPPHON.GetAppliedSpellCount();
+            if ((iVar1) <= (IDMNGAEOCBB))
+            {
+                this_01.Sort((KJOJJBHEJKK, IIJLIKGFOGN) =>
+                {
+                    int iVar1;
+                    iVar1 = Inlined.FUN_024e6118(KJOJJBHEJKK.mKeepTurn_Current, IIJLIKGFOGN.mKeepTurn_Current);
+                    return -(iVar1);
+                });
+                return this_01;
+            }
+            GStack_3b0 = AJJEPFPPHON.GetAppliedSpell(IDMNGAEOCBB);
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            GStack_1f8 = GStack_3b0;
+            this_01.Add(GStack_1f8);
+            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+        }
+        return null;
+    }
 }

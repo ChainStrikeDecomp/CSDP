@@ -2885,6 +2885,20 @@ public class GameDefine
         public ObscuredInt mSpellHitRate;
         public ObscuredInt mSpellResistanceRate;
 
+        internal void Copy(BattlePawnStatStr KPKNDIJDKDH)
+        {
+            this.mAttackValue = KPKNDIJDKDH.mAttackValue;
+            this.mDefenseValue = KPKNDIJDKDH.mDefenseValue;
+            this.mHPValue = KPKNDIJDKDH.mHPValue;
+            this.mCoopAttackValue = KPKNDIJDKDH.mCoopAttackValue;
+            this.mCriticalRate = KPKNDIJDKDH.mCriticalRate;
+            this.mCriticalDamageRate = KPKNDIJDKDH.mCriticalDamageRate;
+            this.mCriticalDefenseRate = KPKNDIJDKDH.mCriticalDefenseRate;
+            this.mCriticalDamageDecreaseRate = KPKNDIJDKDH.mCriticalDamageDecreaseRate;
+            this.mSpellHitRate = KPKNDIJDKDH.mSpellHitRate;
+            this.mSpellResistanceRate = KPKNDIJDKDH.mSpellResistanceRate;
+        }
+
         public static BattlePawnStatStr operator +(BattlePawnStatStr a, BattlePawnStatStr b)
         {
             return new()

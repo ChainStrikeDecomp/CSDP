@@ -354,4 +354,52 @@ public class Round : UnityEngine.Object
         this.GCHBKAMHCHC.StartMapAnimation_Start();
         return;
     }
+
+    public void PlayEffect_RoundStart()
+    {
+        this.GCHBKAMHCHC.PlayEffect_RoundStart();
+        return;
+    }
+
+    public void SetScreenEffect(GameDefine.ESCREEN_DIRECTION_TYPE GFDCMHJJHFD)
+    {
+        bool bVar1;
+        BackImage pBVar2;
+
+        this.GCHBKAMHCHC.SetScreenEffect(GFDCMHJJHFD);
+        pBVar2 = this.GCHBKAMHCHC.GetBackImage();
+        bVar1 = pBVar2 != null;
+        if (bVar1)
+        {
+            pBVar2 = this.GCHBKAMHCHC.GetBackImage();
+            pBVar2.SetScreenEffect(GFDCMHJJHFD);
+            return;
+        }
+        return;
+    }
+
+    public void PlayDafaultMapAnimation()
+    {
+        this.GCHBKAMHCHC.PlayDafaultMapAnimation();
+        return;
+    }
+
+    public Transform GetMapResourceTransform()
+    {
+        Transform pTVar1;
+        pTVar1 = this.GCHBKAMHCHC.GetMapResourceTransform();
+        return pTVar1;
+    }
+
+    public void ResetShowHide()
+    {
+        this.GCHBKAMHCHC.ResetShowHide();
+        return;
+    }
+
+    public void ShowWarningTileEffect_ScreenDirection(bool ONABENKMFJP)
+    {
+        this.GCHBKAMHCHC.ShowWarningTileEffect_ScreenDirection(ONABENKMFJP);
+        return;
+    }
 }

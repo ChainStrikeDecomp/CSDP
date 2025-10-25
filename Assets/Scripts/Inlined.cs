@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using static GameDefine;
@@ -1077,5 +1078,90 @@ public static class Inlined
     internal static float FUN_031e90b0(Vector2 param_1)
     {
         return param_1.x * param_1.x + param_1.y * param_1.y;
+    }
+
+    internal static Collider FUN_0161ee04(RaycastHit lastHit)
+    {
+        return lastHit.collider;
+    }
+
+    public static int FUN_01a249cc(BattlePawnSkillStr param_1)
+    {
+        return param_1.mCoolTime_Origin;
+    }
+
+    public static bool FUN_01a249dc(BattlePawnSkillStr param_1)
+    {
+        int iVar1;
+        List<BattlePawnSpellStr> pLVar2;
+        int index;
+        int index_00;
+        BattlePawnSpellStr GStack_a0;
+
+        if ((0) < (param_1.mTotalHitValue))
+        {
+            index = 0;
+            do
+            {
+                index_00 = 0;
+                while (true)
+                {
+                    pLVar2 = param_1.mSpellList[index];
+                    iVar1 = pLVar2.Count;
+                    if ((iVar1) <= (index_00))
+                    {
+                        break;
+                    }
+                    pLVar2 = param_1.mSpellList[index];
+                    GStack_a0 = pLVar2[index_00];
+                    index_00 = (index_00) + (1);
+                    if ((GStack_a0.mTypeEnum) == ESPELL_TYPE.TELEPORT)
+                    {
+                        return true;
+                    }
+                }
+                index = (index) + (1);
+            } while ((index) < (param_1.mTotalHitValue));
+        }
+        return false;
+    }
+
+    public static void FUN_01a2743c(ref IntRect param_1, int param_2, int param_3, int param_4, int param_5)
+    {
+        param_1.mMinX = param_2;
+        param_1.mMinY = param_3;
+        param_1.mMaxX = param_4;
+        param_1.mMaxY = param_5;
+        return;
+    }
+
+    public static string FUN_024e6208(int param_1, string param_2)
+    {
+        int value;
+        NumberFormatInfo info;
+
+        value = param_1;
+        info = NumberFormatInfo.CurrentInfo;
+
+        return value.ToString(param_2, info);
+    }
+
+    public static float FUN_0160dcb8(AnimatorStateInfo param_1)
+    {
+        return param_1.length;
+    }
+
+    public static void FUN_026676e8(float param_1, float param_2, float param_3, float param_4, ref Rect param_5)
+    {
+        param_5.xMin = param_1;
+        param_5.yMin = param_2;
+        param_5.width = param_3;
+        param_5.height = param_4;
+        return;
+    }
+
+    internal static void FUN_024103b8(ref SpellResourceTableStr? param_1, SpellResourceTableStr param_2)
+    {
+        param_1 = param_2;
     }
 }

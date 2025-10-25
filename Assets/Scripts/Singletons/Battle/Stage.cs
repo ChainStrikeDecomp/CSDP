@@ -1994,4 +1994,81 @@ public class Stage : MonoSingletonT<Stage>
         pRVar2.SetScreenEffect(GFDCMHJJHFD);
         return;
     }
+
+    public void PlayDafaultMapAnimation()
+    {
+        bool bVar1;
+        Round pRVar2;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = pRVar2 == null;
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        pRVar2.PlayDafaultMapAnimation();
+        return;
+    }
+
+    public void EndScreenDecoHide()
+    {
+        this.LMFMNCDLHDM.EndHide();
+        return;
+    }
+
+    public Transform GetCurrentMap_ResourceTransform()
+    {
+        bool bVar1;
+        Round pRVar2;
+        Transform pTVar3;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = pRVar2 == null;
+        if (bVar1)
+        {
+            return null;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        pTVar3 = pRVar2.GetMapResourceTransform();
+        return pTVar3;
+    }
+
+    public void ResetShowHide()
+    {
+        bool bVar1;
+        Round pRVar2;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = pRVar2 == null;
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        pRVar2.ResetShowHide();
+        return;
+    }
+
+    public void ShowWarningTileEffect_ScreenDirection(bool ONABENKMFJP)
+    {
+        bool bVar1;
+        Round pRVar2;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = pRVar2 == null;
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        pRVar2.ShowWarningTileEffect_ScreenDirection(ONABENKMFJP);
+        return;
+    }
+
+    public void StartScreenDecoHide()
+    {
+        this.LMFMNCDLHDM.StartHide();
+        return;
+    }
 }

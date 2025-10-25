@@ -167,4 +167,34 @@ public class UI_Battle_Portraits : MonoBehaviour
             uVar4 = (uVar4) + (1);
         }
     }
+
+    public void UpdatePortraitSkill(BattlePawn IGBLBAECHJP)
+    {
+        int iVar1;
+        int iVar2;
+        int uVar4;
+        UI_Battle_PortraitSlot[] pUVar5;
+
+        uVar4 = 0;
+        while (true)
+        {
+            if ((this.CIOICHDIEAK.Length) <= (uVar4))
+            {
+                return;
+            }
+            pUVar5 = this.CIOICHDIEAK;
+            if ((pUVar5.Length) <= (uVar4))
+            {
+                break;
+            }
+            iVar1 = pUVar5[uVar4]._BMEKKHBMEKE_k__BackingField;
+            iVar2 = IGBLBAECHJP.GetUID();
+            if ((iVar1) == (iVar2))
+            {
+                pUVar5 = this.CIOICHDIEAK;
+                pUVar5[uVar4].UpdateSkillGroup(IGBLBAECHJP);
+            }
+            uVar4 = (uVar4) + (1);
+        }
+    }
 }

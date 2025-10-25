@@ -66,6 +66,12 @@ public class UI_Battle_Hp : MonoBehaviour
         get => _BMEKKHBMEKE_k__BackingField;
     }
 
+    public bool mIsStrike
+    {
+        get => _EHMACIIIMED_k__BackingField;
+        set => _EHMACIIIMED_k__BackingField = value;
+    }
+
     public struct SpellEffect
     {
         public UIPlayTween mPt;
@@ -1221,8 +1227,199 @@ public class UI_Battle_Hp : MonoBehaviour
         {
             this_03 = this.NKFEPELACOL;
             // binds: GStack_98
-            this_03.Enqueue(UI_Battle_Hp_c_DisplayClass68_0__ShowSpellEffect_b__0);
+            this_03.Enqueue(() =>
+            {
+                GameObject BGPFPBHEKJL;
+                string BGJPPJGAGKJ;
+                UIPlayTween pUVar1;
+                UISprite AFGHGGHIJIN;
+                SpellResourceTableStr spellRscTable = GStack_98;
+
+                pUVar1 = this.IHMODADJDMK.mPt;
+                BGPFPBHEKJL = pUVar1.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                pUVar1 = this.IHMODADJDMK.mPt;
+                pUVar1.Play(true);
+                BGJPPJGAGKJ = spellRscTable.mSpecial_effect;
+                AFGHGGHIJIN = this.IHMODADJDMK.mSpIcon;
+                UIUtilityClass.SetSprite(BGJPPJGAGKJ, AFGHGGHIJIN);
+                return;
+            });
         }
         return;
     }
+
+    public void SetInvincible(List<AppliedSpellStr> JINIIEMNGFK)
+    {
+        bool bVar2;
+        bool bVar3;
+        int iVar4;
+        GameObject pGVar5;
+        int cVar7;
+        GameObject[] pGVar8;
+        int index;
+        uint uVar9;
+        AppliedSpellStr GStack_208;
+
+        index = 0;
+        do
+        {
+            iVar4 = JINIIEMNGFK.Count;
+            if ((iVar4) <= (index))
+            {
+                bVar2 = false;
+                goto LAB_01b6d8fc;
+            }
+            GStack_208 = JINIIEMNGFK[index];
+            index = (index) + (1);
+        } while ((GStack_208.mSpellInfo.mTypeEnum) != ESPELL_TYPE.INVINCIBLE);
+        bVar2 = true;
+    LAB_01b6d8fc:
+        uVar9 = 0;
+        while (true)
+        {
+            if ((this.PJMNDMOGJFP.Length) <= (uVar9))
+            {
+                break;
+            }
+            pGVar8 = this.PJMNDMOGJFP;
+            pGVar5 = pGVar8[uVar9];
+            UtilityClass.SetActiveSafe(pGVar5, false);
+            uVar9 = (uVar9) + (1);
+        }
+        if (bVar2)
+        {
+            pGVar5 = this.KCKDADJIIEE.gameObject;
+            bVar2 = pGVar5.activeSelf;
+            pGVar5 = this.HEKCNONGMIP.gameObject;
+            bVar3 = pGVar5.activeSelf;
+            cVar7 = 1;
+            if (bVar2)
+            {
+                cVar7 = 2;
+            }
+            if (!(bVar3))
+            {
+                cVar7 = bVar2 ? 1 : 0;
+            }
+            if ((this.LLADDCOAGMM) == eSTATE._2)
+            {
+                pGVar8 = this.PJMNDMOGJFP;
+                if ((cVar7) == 0)
+                {
+                    pGVar5 = pGVar8[3];
+                }
+                else
+                {
+                    pGVar5 = pGVar8[4];
+                }
+            }
+            else if (cVar7 == 0)
+            {
+                pGVar8 = this.PJMNDMOGJFP;
+                pGVar5 = pGVar8[0];
+            }
+            else
+            {
+                pGVar8 = this.PJMNDMOGJFP;
+                if ((cVar7) == 1)
+                {
+                    pGVar5 = pGVar8[1];
+                }
+                else
+                {
+                    pGVar5 = pGVar8[2];
+                }
+            }
+            UtilityClass.SetActiveSafe(pGVar5, true);
+        }
+        return;
+    }
+
+    public void SetPriorityPos()
+    {
+        bool bVar1;
+        GameObject this_00;
+        UI_Battle_AppliedSpell[] pUVar3;
+        uint uVar4;
+        Vector3 VVar6;
+        float uVar5;
+
+        VVar6 = this.HBGAMOKOHOE.localPosition;
+        uVar4 = 0;
+        do
+        {
+            uVar5 = 30;
+            if ((this.PIOLBHIEADE.Length) <= (uVar4))
+            {
+                break;
+            }
+            pUVar3 = this.PIOLBHIEADE;
+            this_00 = pUVar3[uVar4].gameObject;
+            bVar1 = this_00.activeSelf;
+            uVar4 = (uVar4) + (1);
+            uVar5 = 58;
+        } while (!(bVar1));
+        if ((this.HBGAMOKOHOE) != (null))
+        {
+            VVar6.y = uVar5;
+            this.HBGAMOKOHOE.localPosition = VVar6;
+            return;
+        }
+    }
+
+    public void ResetPriority()
+    {
+        this.PICOLKHDPEI.SetActive(false);
+        this.CFJGOMFPPOP.SetActive(false);
+        return;
+    }
+
+    public SpellResourceTableStr? GetSpellTableByPriority(List<AppliedSpellStr> JINIIEMNGFK)
+    {
+        int iVar1;
+        int iVar2;
+        bool uVar3;
+        int index;
+        SpellResourceTableStr? auStack_138 = null;
+        SpellResourceTableStr pGVar4;
+        SpellResourceTableStr local_360_rsc;
+
+        index = 0;
+        do
+        {
+            iVar2 = JINIIEMNGFK.Count;
+            if ((iVar2) <= (index))
+            {
+                return auStack_138;
+            }
+            var local_360 = JINIIEMNGFK[index];
+            iVar1 = local_360.mResourceTable.mSubIconPriority;
+            uVar3 = auStack_138.HasValue;
+            if (((iVar1) < (1)) || uVar3)
+            {
+                uVar3 = auStack_138.HasValue;
+                if (uVar3)
+                {
+                    local_360_rsc = auStack_138.Value;
+                    if (local_360_rsc.mSubIconPriority < iVar1)
+                    {
+                        local_360 = JINIIEMNGFK[index];
+                        pGVar4 = local_360.mResourceTable;
+                        Inlined.FUN_024103b8(ref auStack_138, pGVar4);
+                        index = index + 1;
+                        continue;
+                    }
+                }
+            }
+            else
+            {
+                local_360_rsc = new();
+                pGVar4 = local_360_rsc;
+                Inlined.FUN_024103b8(ref auStack_138, pGVar4);
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
 }

@@ -639,5 +639,97 @@ public class BattlePawnStatus : UnityEngine.Object
         return;
     }
 
+    public void CopyStatusStr(BattlePawnStatStr JCKLJDNOLDB)
+    {
+        BattlePawnStatStr GStack_210;
+        BattlePawnStatStr GStack_170;
+        BattlePawnStatStr GStack_d0;
 
+        GStack_d0 = JCKLJDNOLDB;
+        this.IPHAGELHNPP.Copy(GStack_d0);
+        GStack_170 = JCKLJDNOLDB;
+        this.BFIPKDKNEIG.Copy(GStack_170);
+        GStack_210 = JCKLJDNOLDB;
+        this.GJDOHNNONPF.Copy(GStack_210);
+        return;
+    }
+
+    public void PlusStat(BattlePawnStatStr MANPOHAALAB, BattlePawnStatStr HMEGEAHDNAE)
+    {
+        int uVar1;
+        int uVar2;
+        int iVar3;
+        int iVar4;
+        ObscuredInt OVar5;
+
+        OVar5 = MANPOHAALAB.mAttackValue;
+        iVar3 = OVar5;
+        iVar4 = HMEGEAHDNAE.mAttackValue;
+        uVar1 = (iVar4) + (iVar3);
+        uVar2 = 9999999;
+        if ((0x98967e) < (uVar1))
+        {
+            uVar1 = uVar2;
+        }
+        OVar5 = uVar1;
+        MANPOHAALAB.mAttackValue = OVar5;
+        iVar3 = MANPOHAALAB.mDefenseValue;
+        iVar4 = HMEGEAHDNAE.mDefenseValue;
+        uVar1 = (iVar4) + (iVar3);
+        if ((0x98967e) < (uVar1))
+        {
+            uVar1 = uVar2;
+        }
+        OVar5 = uVar1;
+        MANPOHAALAB.mDefenseValue = OVar5;
+        iVar3 = MANPOHAALAB.mHPValue;
+        iVar4 = HMEGEAHDNAE.mHPValue;
+        uVar1 = (iVar4) + (iVar3);
+        if ((0x98967e) < (uVar1))
+        {
+            uVar1 = uVar2;
+        }
+        OVar5 = uVar1;
+        MANPOHAALAB.mHPValue = OVar5;
+        iVar3 = MANPOHAALAB.mCoopAttackValue;
+        iVar4 = HMEGEAHDNAE.mCoopAttackValue;
+        uVar1 = (iVar4) + (iVar3);
+        if ((0x98967e) < (uVar1))
+        {
+            uVar1 = uVar2;
+        }
+        OVar5 = (uVar1);
+        MANPOHAALAB.mCoopAttackValue = OVar5;
+        iVar3 = (MANPOHAALAB.mCriticalRate);
+        iVar4 = (HMEGEAHDNAE.mCriticalRate);
+        OVar5 = ((iVar4) + (iVar3));
+        MANPOHAALAB.mCriticalRate = OVar5;
+        iVar3 = (MANPOHAALAB.mCriticalDamageRate);
+        iVar4 = (HMEGEAHDNAE.mCriticalDamageRate);
+        OVar5 = ((iVar4) + (iVar3));
+        MANPOHAALAB.mCriticalDamageRate = OVar5;
+        iVar3 = (MANPOHAALAB.mCriticalDefenseRate);
+        iVar4 = (HMEGEAHDNAE.mCriticalDefenseRate);
+        OVar5 = ((iVar4) + (iVar3));
+        MANPOHAALAB.mCriticalDefenseRate = OVar5;
+        iVar3 = (MANPOHAALAB.mCriticalDamageDecreaseRate);
+        iVar4 = (HMEGEAHDNAE.mCriticalDamageDecreaseRate);
+        OVar5 = ((iVar4) + (iVar3));
+        MANPOHAALAB.mCriticalDamageDecreaseRate = OVar5;
+        iVar3 = (MANPOHAALAB.mSpellHitRate);
+        iVar4 = (HMEGEAHDNAE.mSpellHitRate);
+        OVar5 = ((iVar4) + (iVar3));
+        MANPOHAALAB.mSpellHitRate = OVar5;
+        iVar3 = (MANPOHAALAB.mSpellResistanceRate);
+        iVar4 = (HMEGEAHDNAE.mSpellResistanceRate);
+        OVar5 = ((iVar4) + (iVar3));
+        MANPOHAALAB.mSpellResistanceRate = OVar5;
+        return;
+    }
+
+    public void CopyStatusForMutation(BattlePawnStatus NMEMAMKOHOK, bool IINFILAAHMA)
+    {
+        this.CopyStatusForMutation_New(NMEMAMKOHOK, IINFILAAHMA);
+        return;
+    }
 }

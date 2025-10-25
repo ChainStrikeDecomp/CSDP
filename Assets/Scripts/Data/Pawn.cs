@@ -1599,5 +1599,363 @@ public class Pawn : MonoBehaviour
         } while (true);
     }
 
+    public Vector2 GetCurrent2DPosition()
+    {
+        Vector3 VVar1;
+        Vector3 VVar2;
+        Vector2 local_28;
+
+        VVar1 = this.GetCurrentPosition();
+        VVar2 = this.GetCurrentPosition();
+        local_28 = new(VVar1.x, VVar2.z);
+        return local_28;
+    }
+
+    public void ChangePosToRootboneForUI(bool JMJFMKILKBM)
+    {
+        Vector3 VVar8;
+        Vector3 VVar9;
+        Vector3 VVar10;
+        Vector3 a;
+        Vector3 VVar11;
+        Vector3 VVar12;
+        Vector3 VStack_60;
+
+        this.OHDLEBGPKIP = JMJFMKILKBM;
+        if (JMJFMKILKBM)
+        {
+            this.OHDLEBGPKIP = JMJFMKILKBM;
+            VVar8 = this.GetMeshBounds();
+            VVar9 = this.GetCurrentPosition();
+            VVar10 = this.EHOLBFPCOKE.GetOffsetUIDamage();
+            a = this.GetCurrentPosition();
+            VVar11 = this.EHOLBFPCOKE.GetOffsetUIDamage();
+            VVar12 = this.EHOLBFPCOKE.GetOffsetUIDamage();
+            VVar11.z = VVar12.z;
+            VVar11.y = ((VVar9.y) + (VVar10.y)) - (VVar8.y);
+            VStack_60 = VVar11;
+            VVar8 = VStack_60;
+            VVar8 = a + VVar8;
+            this.GJDOHCEJJNE = VVar8;
+        }
+        return;
+    }
+
+    public bool CheckShowLowShadow()
+    {
+        bool bVar1;
+        LowShadowInfo pDVar3;
+        GameObject pSVar4;
+
+        if (((this.FLAKIDFIIIE) != (null)) && 0 < FLAKIDFIIIE.Count)
+        {
+            pDVar3 = this.FLAKIDFIIIE[0];
+            pSVar4 = pDVar3.mGoBottomShadow;
+            bVar1 = pSVar4 != null;
+            if (bVar1)
+            {
+                pDVar3 = this.FLAKIDFIIIE[0];
+                bVar1 = pDVar3.mGoBottomShadow.activeSelf;
+                if (bVar1)
+                {
+                    pDVar3 = this.FLAKIDFIIIE[0];
+                    var pSVar5 = pDVar3.mBottomShadowMeshRenderer;
+                    bVar1 = pSVar5 != null;
+                    if (bVar1)
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public Transform GetAnimatorTransform()
+    {
+        GameObject this_00;
+        Transform pTVar1;
+
+        this_00 = this.OLJJMNCCJCD.gameObject;
+        pTVar1 = this_00.transform;
+        return pTVar1;
+    }
+
+    public float GetCurrentPlayAnimationNormalizedTime(EPAWN_ANIMATION_TYPE DKCINHCHMBM)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        string message;
+        GameObject context;
+        float fVar4;
+        AnimatorStateInfo AStack_60;
+
+        bVar1 = this.BAEAFMCBAOD.ContainsKey(DKCINHCHMBM);
+        if (bVar1)
+        {
+            var uStack_88 = this.OLJJMNCCJCD.GetCurrentAnimatorStateInfo(0);
+            AStack_60 = uStack_88;
+            iVar2 = Inlined.FUN_0160dca8(AStack_60);
+            iVar3 = this.BAEAFMCBAOD[DKCINHCHMBM];
+            fVar4 = 0.0f;
+            if ((iVar2) == (iVar3))
+            {
+                uStack_88 = this.OLJJMNCCJCD.GetCurrentAnimatorStateInfo(0);
+                AStack_60 = uStack_88;
+                fVar4 = Inlined.FUN_0160dcb0(AStack_60);
+            }
+        }
+        else
+        {
+            var uStack_88 = DKCINHCHMBM;
+            message = UtilityClass.StrFormat("No Exist Animation [{0}]", uStack_88.ToString());
+            context = this.gameObject;
+            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_PAWN, 0, context);
+            fVar4 = 0.0f;
+        }
+        return fVar4;
+    }
+
+    public GameDefine.EPAWN_ANIMATION_TYPE GetCurrentPlayAnimationTypeEnum()
+    {
+        return this.GMEKPJMJDBJ;
+    }
+
+    public Vector3 GetCurrentRotation()
+    {
+        Quaternion QVar3;
+        Quaternion local_30;
+
+        QVar3 = this.HFPOFOKKJBH.rotation;
+        local_30 = QVar3;
+        return local_30.eulerAngles;
+    }
+
+    public String GetStunDamageAnimationName()
+    {
+        return this.EHOLBFPCOKE.stunDamageAniName;
+    }
+
+    public bool IsCurrentPlayAnimation(EPAWN_ANIMATION_TYPE DKCINHCHMBM)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        AnimatorStateInfo AStack_88;
+        AnimatorStateInfo AStack_60;
+
+        bVar1 = this.BAEAFMCBAOD.ContainsKey(DKCINHCHMBM);
+        if (bVar1)
+        {
+            AStack_88 = this.OLJJMNCCJCD.GetCurrentAnimatorStateInfo(0);
+            AStack_60 = AStack_88;
+            iVar2 = Inlined.FUN_0160dca8(AStack_60);
+            iVar3 = this.BAEAFMCBAOD[DKCINHCHMBM];
+            bVar1 = (iVar2) == (iVar3);
+        }
+        else
+        {
+            bVar1 = false;
+        }
+        return bVar1;
+    }
+
+    public bool IsExistAnimationEffectData(EPAWN_ANIMATION_TYPE CKILDAANBOJ)
+    {
+        bool bVar1;
+        PawnAnimationEffectDataInfo GVar2;
+
+        GVar2 = this.EHOLBFPCOKE.GetAnimationEffectDataInfo(CKILDAANBOJ);
+        bVar1 = GVar2.Object != null;
+        return bVar1;
+    }
+
+    public bool IsExistAnimationState(EPAWN_ANIMATION_TYPE CKILDAANBOJ)
+    {
+        bool bVar1;
+
+        bVar1 = this.DILJGHGPEMP.ContainsKey(CKILDAANBOJ);
+        return bVar1;
+    }
+
+    public bool IsPlayingAnimation(EPAWN_ANIMATION_TYPE DKCINHCHMBM)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        string message;
+        GameObject context;
+        float fVar4;
+        AnimatorStateInfo local_60;
+
+        bVar1 = this.BAEAFMCBAOD.ContainsKey(DKCINHCHMBM);
+        if (bVar1)
+        {
+            var local_88 = this.OLJJMNCCJCD.GetCurrentAnimatorStateInfo(0);
+            local_60 = local_88;
+            iVar2 = Inlined.FUN_0160dca8(local_60);
+            iVar3 = this.BAEAFMCBAOD[DKCINHCHMBM];
+            if ((iVar2) == (iVar3))
+            {
+                local_88 = this.OLJJMNCCJCD.GetCurrentAnimatorStateInfo(0);
+                local_60 = local_88;
+                fVar4 = Inlined.FUN_0160dcb0(local_60);
+                if ((fVar4) < (1.0f))
+                {
+                    return true;
+                }
+            }
+        }
+        else
+        {
+            var local_88 = DKCINHCHMBM;
+            message = UtilityClass.StrFormat("No Exist Animation [{0}]", local_88.ToString());
+            context = this.gameObject;
+            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_PAWN, 0, context);
+        }
+        return false;
+    }
+
+    public void PlayAnimationEffectByEvent(string DOHKEPLHLIO, int BFKHIAHIMCP)
+    {
+        bool bVar1;
+        int iVar2;
+        Dictionary<string, List<EffectData>> pDVar3;
+        List<EffectData> this_00;
+        EffectData this_01;
+        EffectData item;
+        List<EffectData> this_02;
+        int index;
+
+        bVar1 = this.DILJGHGPEMP.ContainsKey(this.GMEKPJMJDBJ);
+        if (bVar1)
+        {
+            pDVar3 = this.DILJGHGPEMP[this.GMEKPJMJDBJ];
+            bVar1 = pDVar3.ContainsKey(DOHKEPLHLIO);
+            if (((BFKHIAHIMCP) == (0)) && (bVar1))
+            {
+                this_02 = null;
+                goto LAB_01b61bc8;
+            }
+        }
+        this_02 = this.HPOFEHFBNFI.PlayAnimationEffect(DOHKEPLHLIO, BFKHIAHIMCP);
+    LAB_01b61bc8:
+        this_00 = new();
+        if ((this_02) != (null))
+        {
+            iVar2 = this_02.Count;
+            if ((0) < (iVar2))
+            {
+                index = 0;
+                do
+                {
+                    this_01 = this_02[index];
+                    bVar1 = this_01.GetIsLooping();
+                    if (bVar1)
+                    {
+                        item = this_02[index];
+                        this_00.Add(item);
+                    }
+                    index = (index) + (1);
+                    iVar2 = this_02.Count;
+                } while ((index) < (iVar2));
+            }
+        }
+        bVar1 = this.DILJGHGPEMP.ContainsKey(this.GMEKPJMJDBJ);
+        if (!(bVar1))
+        {
+            pDVar3 = new();
+            pDVar3.Add(DOHKEPLHLIO, this_00);
+            this.DILJGHGPEMP.Add(this.GMEKPJMJDBJ, pDVar3);
+            return;
+        }
+        pDVar3 = this.DILJGHGPEMP[this.GMEKPJMJDBJ];
+        bVar1 = pDVar3.ContainsKey(DOHKEPLHLIO);
+        if (bVar1)
+        {
+            return;
+        }
+        pDVar3 = this.DILJGHGPEMP[this.GMEKPJMJDBJ];
+        pDVar3.Add(DOHKEPLHLIO, this_00);
+        return;
+    }
+
+    public void PlayCustomAnimation(string LFMBEOFLOJM, bool MDDBAJEJDCF, int NLMDKEGPCAH, float GAFCMCNAFPO)
+    {
+        bool uVar1;
+        Animator this_00;
+        AnimatorStateInfo AStack_98;
+
+        if (!(MDDBAJEJDCF))
+        {
+            AStack_98 = this.OLJJMNCCJCD.GetCurrentAnimatorStateInfo(0);
+            var uStack_70 = AStack_98;
+            uVar1 = Inlined.FUN_0160dc58(uStack_70, LFMBEOFLOJM);
+            if (uVar1)
+            {
+                return;
+            }
+        }
+        uVar1 = this.IsCrossFade();
+        this_00 = this.OLJJMNCCJCD;
+        if (uVar1)
+        {
+            this_00.Play(LFMBEOFLOJM, NLMDKEGPCAH, GAFCMCNAFPO);
+        }
+        else
+        {
+            this_00.CrossFadeInFixedTime(LFMBEOFLOJM, this.AELEKEIHNMD);
+        }
+        if ((this.OLJJMNCCJCD) != (null))
+        {
+            this.OLJJMNCCJCD.Update(0.0f);
+            return;
+        }
+    }
+
+    public void SetLowShadowAlpha(float LNENGBAHBKI)
+    {
+        Color value;
+        bool bVar1;
+        int iVar2;
+        LowShadowInfo pDVar3;
+        Material this_00;
+        int index;
+        List<LowShadowInfo> this_01;
+        MeshRenderer x;
+        Color local_70;
+
+        bVar1 = this.CheckShowLowShadow();
+        if ((bVar1) && FLAKIDFIIIE != null)
+        {
+            this_01 = FLAKIDFIIIE;
+            index = 0;
+            while (true)
+            {
+                iVar2 = this_01.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                pDVar3 = this.FLAKIDFIIIE[index];
+                x = pDVar3.mBottomShadowMeshRenderer;
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    pDVar3 = this.FLAKIDFIIIE[index];
+                    this_00 = pDVar3.mBottomShadowMeshRenderer.material;
+                    iVar2 = CommonRscEnumData.mID_TintColor_ShaderName;
+                    pDVar3 = this.FLAKIDFIIIE[index];
+                    local_70 = new(0, 0, 0, ((1.0f) - (LNENGBAHBKI)) * (pDVar3.mBottomShadowAlpha));
+                    value = local_70;
+                    this_00.SetColor(iVar2, value);
+                }
+                this_01 = this.FLAKIDFIIIE;
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
 
 }

@@ -306,7 +306,7 @@ public class ScreenDirectionManager : MonoSingletonT<ScreenDirectionManager>
             iVar2 = this_03.GetHPValue_Current();
             if ((0) < (iVar2))
             {
-                this_02.ChangeVisible(1);
+                this_02.ChangeVisible(true);
             }
             iVar4 = (iVar4) + (1);
         }
@@ -327,6 +327,325 @@ public class ScreenDirectionManager : MonoSingletonT<ScreenDirectionManager>
         pSVar3.ShowWarningTileEffect_ScreenDirection(true);
         this.FCDIEMCKEGF = 0;
         return;
+    }
+
+    public void EndScreenDirectionAll()
+    {
+        this.EndDimmed();
+        this.EndHide();
+        return;
+    }
+
+    public void StartScreenDirection(int OHGHCLFLPMO, List<int> BONIGDDLPGB, List<int> CAFDMDCEKEK, GameDefine.ESCREEN_DIRECTION_TYPE JIFGFIEMNKP)
+    {
+        if (JIFGFIEMNKP == (GameDefine.ESCREEN_DIRECTION_TYPE.HIDE))
+        {
+            this.StartHide(OHGHCLFLPMO, BONIGDDLPGB, CAFDMDCEKEK);
+            return;
+        }
+        if (JIFGFIEMNKP == (GameDefine.ESCREEN_DIRECTION_TYPE.DIMMED))
+        {
+            this.StartDimmed(OHGHCLFLPMO, BONIGDDLPGB, CAFDMDCEKEK);
+            return;
+        }
+        return;
+    }
+
+    public void StartDimmed(int OHGHCLFLPMO, List<int> BONIGDDLPGB, List<int> CAFDMDCEKEK)
+    {
+        byte bVar1;
+        bool bVar2;
+        int iVar3;
+        EffectData[] lVar5;
+        Object x;
+        Stage this_00;
+        Transform x_00;
+        EffectData[] pOVar4;
+        MeshRenderer[] pUVar6;
+        Renderer item;
+        Material pMVar8;
+        List<int> this_01;
+        BattlePartyManager this_02;
+        List<BattlePawn> this_03;
+        BattlePawn pPVar9;
+        BattlePawn this_04;
+        uint uVar10;
+        int iVar11;
+        List<int> this_05;
+        EffectData ppEVar12;
+        MeshRenderer pUVar13;
+
+        pOVar4 = FindObjectsOfType<EffectData>();
+        lVar5 = pOVar4;
+        uVar10 = 0;
+        do
+        {
+            if (lVar5.Length <= (uVar10))
+            {
+                this_00 = Stage.Instance;
+                x_00 = this_00.GetCurrentMap_ResourceTransform();
+                bVar2 = x_00 != null;
+                if (bVar2)
+                {
+                    pUVar6 = x_00.GetComponentsInChildren<MeshRenderer>();
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        if ((pUVar6.Length) <= (uVar10))
+                        {
+                            break;
+                        }
+                        pUVar13 = pUVar6[uVar10];
+                        pMVar8 = pUVar13.material;
+                        pMVar8.SetFloat(CommonRscEnumData.mID_DimmedShaderVariableName, 0.3f);
+                        this.MBOOMCLIIOK.Add(pUVar6[uVar10]);
+                        uVar10 = (uVar10) + (1);
+                    }
+                    var pUVar6_sk = x_00.GetComponentsInChildren<SkinnedMeshRenderer>();
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        if ((pUVar6_sk.Length) <= (uVar10))
+                        {
+                            break;
+                        }
+                        var pUVar13_sk = pUVar6_sk[uVar10];
+                        pMVar8 = pUVar13_sk.material;
+                        pMVar8.SetFloat(CommonRscEnumData.mID_DimmedShaderVariableName, 0.3f);
+                        this.BEECMMMNGNJ.Add(pUVar6_sk[uVar10]);
+                        uVar10 = (uVar10) + (1);
+                    }
+                    var pUVar6_ps = x_00.GetComponentsInChildren<ParticleSystem>();
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        if ((pUVar6_ps.Length) <= (uVar10))
+                        {
+                            break;
+                        }
+                        item = pUVar6_ps[uVar10].GetComponent<Renderer>();
+                        bVar2 = item != null;
+                        if (bVar2)
+                        {
+                            bVar2 = item.enabled;
+                            if (bVar2)
+                            {
+                                pMVar8 = item.material;
+                                pMVar8.SetFloat(CommonRscEnumData.mID_DimmedShaderVariableName, 0.3f);
+                                this.AOMJGOHKFAJ.Add(item);
+                            }
+                        }
+                        uVar10 = (uVar10) + (1);
+                    }
+                }
+                this_01 = new();
+                this_01.Add(OHGHCLFLPMO);
+                if ((((BONIGDDLPGB) != (null)) && ((CAFDMDCEKEK) != (null))) && 0 < CAFDMDCEKEK.Count)
+                {
+                    iVar11 = 0;
+                    do
+                    {
+                        iVar3 = CAFDMDCEKEK[iVar11];
+                        bVar2 = BONIGDDLPGB.Contains(iVar3);
+                        if (bVar2)
+                        {
+                            iVar3 = CAFDMDCEKEK[iVar11];
+                            bVar2 = this_01.Contains(iVar3);
+                            if (!(bVar2))
+                            {
+                                iVar3 = CAFDMDCEKEK[iVar11];
+                                this_01.Add(iVar3);
+                            }
+                        }
+                        iVar11 = (iVar11) + (1);
+                        iVar3 = CAFDMDCEKEK.Count;
+                    } while ((iVar11) < (iVar3));
+                }
+                this_02 = BattlePartyManager.Instance;
+                this_03 = this_02.GetCurrentRoundAllPawnList(false);
+                iVar11 = 0;
+                do
+                {
+                    iVar3 = this_03.Count;
+                    if ((iVar3) <= (iVar11))
+                    {
+                        this.FCDIEMCKEGF = GameDefine.ESCREEN_DIRECTION_TYPE.DIMMED;
+                        return;
+                    }
+                    pPVar9 = this_03[iVar11];
+                    iVar3 = pPVar9.GetUID();
+                    bVar2 = this_01.Contains(iVar3);
+                    if (!(bVar2))
+                    {
+                        this_04 = this_03[iVar11];
+                        this_04.SetDimmed();
+                        this_05 = this.GAEDIABBLHE;
+                        pPVar9 = this_03[iVar11];
+                        iVar3 = pPVar9.GetUID();
+                        this_05.Add(iVar3);
+                    }
+                    iVar11 = (iVar11) + (1);
+                } while (true);
+            }
+            ppEVar12 = lVar5[uVar10];
+            bVar2 = ppEVar12.GetIsLooping();
+            if (bVar2)
+            {
+                bVar2 = ppEVar12.GetIsPlaying();
+                if (bVar2)
+                {
+                    x = ppEVar12.GetParentObject();
+                    bVar2 = x != null;
+                    if (bVar2)
+                    {
+                        pPVar9 = ppEVar12.GetParentObject() as BattlePawn;
+                        bVar2 = pPVar9 != null;
+                        if (bVar2)
+                        {
+                            iVar3 = pPVar9.GetUID();
+                            if ((iVar3) == (OHGHCLFLPMO))
+                            {
+                                uVar10 = (uVar10) + (1);
+                                continue;
+                            }
+                            if ((CAFDMDCEKEK) != (null))
+                            {
+                                iVar3 = pPVar9.GetUID();
+                                bVar2 = CAFDMDCEKEK.Contains(iVar3);
+                                if (bVar2)
+                                {
+                                    uVar10 = (uVar10) + (1);
+                                    continue;
+                                }
+                            }
+                        }
+                    }
+                    ppEVar12.SetDimmed();
+                    this.IDOKJJMIKPF.Add(ppEVar12);
+                }
+            }
+            uVar10 = (uVar10) + (1);
+        } while (true);
+    }
+
+    public void StartHide(int OHGHCLFLPMO, List<int> BONIGDDLPGB, List<int> CAFDMDCEKEK)
+    {
+        byte bVar1;
+        bool bVar2;
+        int iVar3;
+        Stage pSVar4;
+        Transform x;
+        GameObject BGPFPBHEKJL;
+        List<int> this_00;
+        EffectData[] lVar6;
+        BattlePartyManager this_01;
+        List<BattlePawn> this_02;
+        BattlePawn pPVar8;
+        BattlePawn pDVar9;
+        int iVar10;
+        EffectData ppEVar11;
+        List<int> this_03;
+        int uVar12;
+
+        pSVar4 = Stage.Instance;
+        x = pSVar4.GetCurrentMap_ResourceTransform();
+        bVar2 = x != null;
+        if (bVar2)
+        {
+            BGPFPBHEKJL = x.gameObject;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        }
+        this_00 = new();
+        this_00.Add(OHGHCLFLPMO);
+        if ((((BONIGDDLPGB) != (null)) && ((CAFDMDCEKEK) != (null))) && 0 < CAFDMDCEKEK.Count)
+        {
+            iVar10 = 0;
+            do
+            {
+                iVar3 = CAFDMDCEKEK[iVar10];
+                bVar2 = BONIGDDLPGB.Contains(iVar3);
+                if (bVar2)
+                {
+                    iVar3 = CAFDMDCEKEK[iVar10];
+                    bVar2 = this_00.Contains(iVar3);
+                    if (!(bVar2))
+                    {
+                        iVar3 = CAFDMDCEKEK[iVar10];
+                        this_00.Add(iVar3);
+                    }
+                }
+                iVar10 = (iVar10) + (1);
+                iVar3 = CAFDMDCEKEK.Count;
+            } while ((iVar10) < (iVar3));
+        }
+        var pOVar5 = Object.FindObjectsOfType<EffectData>();
+        lVar6 = pOVar5;
+        uVar12 = 0;
+        do
+        {
+            if (lVar6.Length <= (uVar12))
+            {
+                this_01 = BattlePartyManager.Instance;
+                this_02 = this_01.GetCurrentRoundAllPawnList(false);
+                iVar10 = 0;
+                do
+                {
+                    iVar3 = this_02.Count;
+                    if ((iVar3) <= (iVar10))
+                    {
+                        pSVar4 = Stage.Instance;
+                        if ((pSVar4) != (null))
+                        {
+                            pSVar4.StartScreenDecoHide();
+                            pSVar4 = Stage.Instance;
+                            if ((pSVar4) != (null))
+                            {
+                                pSVar4.ShowWarningTileEffect_ScreenDirection(false);
+                                this.FCDIEMCKEGF = GameDefine.ESCREEN_DIRECTION_TYPE.HIDE;
+                                return;
+                            }
+                        }
+                    }
+                    pPVar8 = this_02[iVar10];
+                    iVar3 = pPVar8.GetUID();
+                    bVar2 = this_00.Contains(iVar3);
+                    if (!(bVar2))
+                    {
+                        pDVar9 = this_02[iVar10];
+                        pDVar9.ChangeVisible(false);
+                        this_03 = this.EAMIDBCKJEO;
+                        pPVar8 = this_02[iVar10];
+                        iVar3 = pPVar8.GetUID();
+                        this_03.Add(iVar3);
+                    }
+                    iVar10 = (iVar10) + (1);
+                } while (true);
+            }
+            ppEVar11 = lVar6[uVar12];
+            bVar2 = ppEVar11.GetIsLooping();
+            if (bVar2)
+            {
+                bVar2 = ppEVar11.GetIsPlaying();
+                if (bVar2)
+                {
+                    pPVar8 = ppEVar11.GetParentObject() as BattlePawn;
+                    bVar2 = pPVar8 != null;
+                    if (bVar2)
+                    {
+                        iVar3 = pPVar8.GetUID();
+                        bVar2 = this_00.Contains(iVar3);
+                        if (bVar2)
+                        {
+                            uVar12 = (uVar12) + (1);
+                            continue;
+                        }
+                    }
+                    ppEVar11.ShowHide();
+                    this.LLLAHJINKEK.Add(ppEVar11);
+                }
+            }
+            uVar12 = (uVar12) + (1);
+        } while (true);
     }
 
 }

@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using static GameDefine;
 
-public class BattleUtility
+public static class BattleUtility
 {
     public static readonly Vector2[] mArr_Direction;
 
@@ -539,7 +539,7 @@ public class BattleUtility
         return 0;
     }
 
-    public Vector2 ConvertWorldPosToTile(Vector3 COCDDHKLANB)
+    public static Vector2 ConvertWorldPosToTile(Vector3 COCDDHKLANB)
     {
         int iVar1;
         int iVar2;
@@ -551,4 +551,63 @@ public class BattleUtility
         return local_38;
     }
 
+    public static List<Vector2> GetTilePositionList()
+    {
+        float fVar1;
+        float fVar2;
+        int iVar3;
+        int iVar4;
+        GameDefine.ESTAGE_TYPE GVar5;
+        RealTimePvPManager.ETURN_ORDER RVar6;
+        Stage pSVar7;
+        List<Vector2> this_03;
+        GameInfo this_00;
+        RealTimePvPManager this_01;
+        TableManager this_02;
+        int iVar8;
+        int iVar9;
+        MapTableStr GStack_d0;
+        Vector2 local_88;
+
+        pSVar7 = Stage.Instance;
+        iVar3 = pSVar7.GetCurrentMapWidth();
+        pSVar7 = Stage.Instance;
+        iVar4 = pSVar7.GetCurrentMapHeight();
+        this_03 = new();
+        if ((0) < (iVar3))
+        {
+            iVar8 = 0;
+            do
+            {
+                if ((0) < (iVar4))
+                {
+                    iVar9 = 0;
+                    do
+                    {
+                        local_88 = new(iVar8, iVar9);
+                        this_00 = GameInfo.Instance;
+                        GVar5 = this_00.GetStageType();
+                        if (GVar5 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                        {
+                            this_01 = RealTimePvPManager.Instance;
+                            RVar6 = this_01.GetTurnOrder();
+                            if ((RVar6) == (RealTimePvPManager.ETURN_ORDER.SECOND))
+                            {
+                                fVar1 = local_88.x;
+                                fVar2 = local_88.y;
+                                this_02 = TableManager.Instance;
+                                GStack_d0 = this_02.GetMapTableByRound(0);
+                                local_88.y = ((GStack_d0.mHeight) - (fVar2)) + (-(1.0f));
+                                local_88.x = ((GStack_d0.mWidth) - (fVar1)) + (-(1.0f));
+                            }
+                        }
+                        this_03.Add(local_88);
+                        iVar9 = (iVar9) + (1);
+                    } while ((iVar4) != (iVar9));
+                }
+                iVar8 = (iVar8) + (1);
+            } while ((iVar8) != (iVar3));
+        }
+        return this_03;
+    }
 }

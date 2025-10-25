@@ -199,4 +199,69 @@ public class MapData_Extend : MonoBehaviour
         this_02 = new();
         this.JAOFGGJKFOE = this_02;
     }
+
+    public void NotifyDiePawnByCheckMission(int PFKCOOFLJKJ)
+    {
+        bool bVar2;
+        int iVar3;
+        EffectData pDVar4;
+        EffectData this_00;
+        Animator pAVar5;
+        Animator x;
+        int index;
+        List<EffectData> this_01;
+        EnemyDieMapDirectionInfoStr MStack_98;
+        if (((this.AEHPAGLGFCK) != (null)) && AEHPAGLGFCK.ContainsKey(PFKCOOFLJKJ))
+        {
+            x = this.CFBCKMACCFE;
+            if ((this.OILICENFIDF) == (PFKCOOFLJKJ))
+            {
+                bVar2 = x != null;
+                if (bVar2)
+                {
+                    this.CFBCKMACCFE.enabled = true;
+                    pAVar5 = this.CFBCKMACCFE;
+                    MStack_98 = this.AEHPAGLGFCK[PFKCOOFLJKJ];
+                    pAVar5.Play(MStack_98.mPlayStateLoopName, 0, 0.0f);
+                }
+            }
+            else
+            {
+                bVar2 = x != null;
+                if (bVar2)
+                {
+                    this.CFBCKMACCFE.enabled = true;
+                    pAVar5 = this.CFBCKMACCFE;
+                    MStack_98 = this.AEHPAGLGFCK[PFKCOOFLJKJ];
+                    pAVar5.Play(MStack_98.mPlayStateName, 0, 0.0f);
+                }
+                MStack_98 = this.AEHPAGLGFCK[PFKCOOFLJKJ];
+                if ((MStack_98.mPlayEffectList) != (null))
+                {
+                    iVar3 = MStack_98.mPlayEffectList.Count;
+                    if ((0) < (iVar3))
+                    {
+                        index = 0;
+                        do
+                        {
+                            pDVar4 = MStack_98.mPlayEffectList[index];
+                            bVar2 = pDVar4 != null;
+                            if (bVar2)
+                            {
+                                this_01 = this.JAOFGGJKFOE;
+                                pDVar4 = MStack_98.mPlayEffectList[index];
+                                this_01.Add(pDVar4);
+                                this_00 = MStack_98.mPlayEffectList[index];
+                                this_00.Play(1.0f, Vector3.zero, false, null);
+                            }
+                            index = (index) + (1);
+                            iVar3 = MStack_98.mPlayEffectList.Count;
+                        } while ((index) < (iVar3));
+                    }
+                }
+                this.OILICENFIDF = PFKCOOFLJKJ;
+            }
+        }
+        return;
+    }
 }

@@ -40,6 +40,66 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
     private Dictionary<GameDefine.ESTAGE_TYPE, CameraParameterStr> OOJHBADHOKK;
     private bool _HNNMOHKAPBG_k__BackingField;
 
+    public float DungeonIntroFirstFade_Alpha
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            var auStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(auStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                auStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[auStack_138.mStage_type];
+                return BStack_1f8.mDungeonIntroFirstFade_Alpha.mValue;
+            }
+            if ((this.OOJHBADHOKK) != (null))
+            {
+                var auStack_138_c = this.OOJHBADHOKK[0];
+                return auStack_138_c.mDungeonIntroFirstFade_Alpha.mValue;
+            }
+            return 0;
+        }
+    }
+
+    public float DungeonIntroFirstFade_Time
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            var auStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(auStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                auStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[auStack_138.mStage_type];
+                return BStack_1f8.mDungeonIntroFirstFade_Time.mValue;
+            }
+            if ((this.OOJHBADHOKK) != (null))
+            {
+                var auStack_138_c = this.OOJHBADHOKK[0];
+                return auStack_138_c.mDungeonIntroFirstFade_Time.mValue;
+            }
+            return 0;
+        }
+    }
+
     public enum TargetType
     {
         INIT_MOVE = 0,

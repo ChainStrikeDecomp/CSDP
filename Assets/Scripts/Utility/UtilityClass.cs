@@ -1298,4 +1298,29 @@ public static class UtilityClass
         }
         return JGFEFMGJIAI;
     }
+
+    public static void ChangeLayersRecursively(Transform AFLMBLNFPKE, string IBNNNEKJJJF)
+    {
+        int iVar1;
+        GameObject this_00;
+        Transform AFLMBLNFPKE_00;
+        int index;
+
+        this_00 = AFLMBLNFPKE.gameObject;
+        iVar1 = LayerMask.NameToLayer(IBNNNEKJJJF);
+        this_00.layer = iVar1;
+        index = 0;
+        while (true)
+        {
+            iVar1 = AFLMBLNFPKE.childCount;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            AFLMBLNFPKE_00 = AFLMBLNFPKE.GetChild(index);
+            UtilityClass.ChangeLayersRecursively(AFLMBLNFPKE_00, IBNNNEKJJJF);
+            index = (index) + (1);
+        }
+        return;
+    }
 }

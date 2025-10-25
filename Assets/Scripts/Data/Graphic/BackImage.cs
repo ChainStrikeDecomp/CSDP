@@ -67,4 +67,63 @@ public class BackImage : MonoBehaviour
         return;
     }
 
+    public void SetScreenEffect(GameDefine.ESCREEN_DIRECTION_TYPE CEFMLIPDCCP)
+    {
+        GameDefine.ESCREEN_DIRECTION_TYPE GVar1;
+        Color MHKJKPCCFEC;
+        Color MHKJKPCCFEC_00;
+
+        GVar1 = CEFMLIPDCCP;
+        if ((GVar1) == (GameDefine.ESCREEN_DIRECTION_TYPE.NONE))
+        {
+            this.OCPEGOJOBGN.enabled = true;
+            MHKJKPCCFEC_00 = GameDefine.BRIGHTNESS_NORMAL;
+        }
+        else
+        {
+            if ((GVar1) != (GameDefine.ESCREEN_DIRECTION_TYPE.DIMMED))
+            {
+                if ((GVar1) != (GameDefine.ESCREEN_DIRECTION_TYPE.HIDE))
+                {
+                    return;
+                }
+                this.OCPEGOJOBGN.enabled = false;
+                return;
+            }
+            MHKJKPCCFEC_00 = GameDefine.BRIGHTNESS_HALF;
+        }
+        MHKJKPCCFEC = MHKJKPCCFEC_00;
+        this.ChangeVertexColor(MHKJKPCCFEC);
+        return;
+    }
+
+    public void ChangeVertexColor(Color MHKJKPCCFEC)
+    {
+        int iVar1;
+        Color[] value;
+        Mesh this_00;
+        int uVar3;
+
+        this_00 = this.AJLDBIMIFEI;
+        iVar1 = this_00.vertexCount;
+        value = new Color[iVar1];
+        uVar3 = 0;
+        while (true)
+        {
+            iVar1 = this_00.vertexCount;
+            if ((iVar1) <= (uVar3))
+            {
+                this_00.colors = value;
+                this.AJLDBIMIFEI = this_00;
+                return;
+            }
+            if ((value.Length) <= (uVar3))
+            {
+                break;
+            }
+            value[uVar3] = MHKJKPCCFEC;
+            uVar3 = (uVar3) + (1);
+        }
+    }
+
 }

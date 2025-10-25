@@ -40,6 +40,8 @@ namespace Tutorial
         public static GameDefine.EBATTLE_RESULT_TYPE EnumBattleResult { get => _OHCDLDJMDFL_k__BackingField; set => _OHCDLDJMDFL_k__BackingField = value; }
         public static int GoalReachedCount { get => _AOPABBLKOOF_k__BackingField; }
         public static bool IsEndedOpenningBattle { set => _HDNPFBPHOII_k__BackingField = value; }
+        public static bool IsKillAndReched { get => _ONHJBFHPGBH_k__BackingField; set => _ONHJBFHPGBH_k__BackingField = value; }
+        public static bool IsBattleMoveEnd { get => _AFGDBEOOIAF_k__BackingField; set => _AFGDBEOOIAF_k__BackingField = value; }
 
         public static void Init()
         {
