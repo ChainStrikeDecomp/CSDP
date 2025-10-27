@@ -21,7 +21,7 @@ public class Pawn : MonoBehaviour
     protected WeakReference PNJNKEPBPEK;
     protected int OJELNAJCAIK;
     protected GameDefine.EPAWN_ANIMATION_TYPE DGIAMMEIALM;
-    protected GameDefine.EPAWN_ANIMATION_TYPE GMEKPJMJDBJ;
+    public GameDefine.EPAWN_ANIMATION_TYPE GMEKPJMJDBJ;
     protected CharacterData EHOLBFPCOKE;
     protected int CNAIDFPLCIP;
     protected bool OHDLEBGPKIP;
@@ -1958,4 +1958,51 @@ public class Pawn : MonoBehaviour
         return;
     }
 
+    public Transform FindBone(string IBNNNEKJJJF)
+    {
+        Transform pTVar1;
+        pTVar1 = this.HFPOFOKKJBH;
+        pTVar1 = UtilityClass.FindRecursiveChildTransform(pTVar1, IBNNNEKJJJF);
+        return pTVar1;
+    }
+
+    public BoneSocketInfo GetDamageSocketInfo()
+    {
+        BoneSocketInfo pGVar1;
+        pGVar1 = this.EHOLBFPCOKE.GetDamageSocketInfo();
+        return pGVar1;
+    }
+
+    public Vector3 GetMeshBounds()
+    {
+        SkinnedMeshRenderer this_00;
+        float fVar1;
+        Vector3 VVar4;
+        Bounds local_58;
+        Bounds local_40;
+        float fVar2;
+        float fVar3;
+
+        if ((this.LHFOMFAIACE) == (null))
+        {
+            VVar4 = Vector3.zero;
+            fVar3 = VVar4.z;
+            fVar2 = VVar4.y;
+            fVar1 = VVar4.x;
+        }
+        else
+        {
+            this_00 = this.LHFOMFAIACE[0];
+            local_58 = this_00.bounds;
+            local_40 = local_58;
+            VVar4 = Inlined.FUN_01526914(local_40);
+            fVar3 = VVar4.z;
+            fVar2 = VVar4.y;
+            fVar1 = VVar4.x;
+        }
+        VVar4.y = fVar2;
+        VVar4.x = fVar1;
+        VVar4.z = fVar3;
+        return VVar4;
+    }
 }

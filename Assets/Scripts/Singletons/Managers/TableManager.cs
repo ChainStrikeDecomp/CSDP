@@ -17053,4 +17053,10 @@ Load_LocalTableData_Binary_Top:
         }
         return this.DBHGOGKNFKI[JCCKOJJLIHL];
     }
+
+    public List<LoadingTable> GetLoadingTables()
+    {
+        return this.BCAJNCLNHKO;
+    }
+
 }

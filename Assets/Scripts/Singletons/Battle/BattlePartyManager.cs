@@ -4805,4 +4805,70 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         } while (true);
     }
 
+    public void SetCurrentTurnActionPawnUID(int LAGADCPBHJG)
+    {
+        this.PKGNIGMOKFK = LAGADCPBHJG;
+        return;
+    }
+
+    public void SetTargetMarkOffNotTarget(int JDOBFFHPFGG, List<int> BONIGDDLPGB)
+    {
+        bool bVar1;
+        int iVar2;
+        List<int> this_00;
+        List<BattlePawn> this_01;
+        Pawn this_02;
+        BattlePawn this_03;
+        int iVar3;
+
+        this_00 = new();
+        if ((0) < (JDOBFFHPFGG))
+        {
+            this_00.Add(JDOBFFHPFGG);
+        }
+        if ((BONIGDDLPGB) != (null))
+        {
+            iVar2 = BONIGDDLPGB.Count;
+            if ((0) < (iVar2))
+            {
+                iVar3 = 0;
+                do
+                {
+                    iVar2 = BONIGDDLPGB[iVar3];
+                    bVar1 = this_00.Contains(iVar2);
+                    if (!(bVar1))
+                    {
+                        iVar2 = BONIGDDLPGB[iVar3];
+                        this_00.Add(iVar2);
+                    }
+                    iVar3 = (iVar3) + (1);
+                    iVar2 = BONIGDDLPGB.Count;
+                } while ((iVar3) < (iVar2));
+            }
+        }
+        this_01 = this.GetCurrentRoundAllPawnList(false);
+        iVar3 = 0;
+        while (true)
+        {
+            iVar2 = this_01.Count;
+            if ((iVar2) <= (iVar3))
+            {
+                return;
+            }
+            this_02 = this_01[iVar3];
+            if ((this_02) == (null))
+            {
+                break;
+            }
+            iVar2 = this_02.GetUID();
+            bVar1 = this_00.Contains(iVar2);
+            if (!(bVar1))
+            {
+                this_03 = this_01[iVar3];
+                this_03.ResetRimColorValue_Targeted();
+            }
+            iVar3 = (iVar3) + (1);
+        }
+    }
+
 }

@@ -123,4 +123,36 @@ public class ScreenDecoManager : ScriptableObject
         return;
     }
 
+    public void SetVisible(int LNOKEIINEIP, bool POCNBNHDDBG)
+    {
+        bool bVar1;
+        GameObject x;
+        BattleCamera this_00;
+        Camera this_01;
+        GameObject BGPFPBHEKJL;
+
+        x = this.GetEffect(LNOKEIINEIP);
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            return;
+        }
+        UtilityClass.SetActiveSafe(x, POCNBNHDDBG);
+        this_00 = BattleCamera.Instance;
+        this_01 = this_00.GetDecoCamera();
+        BGPFPBHEKJL = this_01.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+        return;
+    }
+
+    public void StartHide()
+    {
+        int LNOKEIINEIP;
+        Stage this_00;
+
+        this_00 = Stage.Instance;
+        LNOKEIINEIP = this_00.CurrentRoundIndex;
+        this.SetVisible(LNOKEIINEIP, false);
+        return;
+    }
 }

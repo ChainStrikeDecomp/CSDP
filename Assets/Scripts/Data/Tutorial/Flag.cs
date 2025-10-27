@@ -42,6 +42,7 @@ namespace Tutorial
         public static bool IsEndedOpenningBattle { set => _HDNPFBPHOII_k__BackingField = value; }
         public static bool IsKillAndReched { get => _ONHJBFHPGBH_k__BackingField; set => _ONHJBFHPGBH_k__BackingField = value; }
         public static bool IsBattleMoveEnd { get => _AFGDBEOOIAF_k__BackingField; set => _AFGDBEOOIAF_k__BackingField = value; }
+        public static bool IsUserDamaged { get => _GDFILIPCOFJ_k__BackingField; set => _GDFILIPCOFJ_k__BackingField = value; }
 
         public static void Init()
         {

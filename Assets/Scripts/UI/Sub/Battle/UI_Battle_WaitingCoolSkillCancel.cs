@@ -97,4 +97,84 @@ public class UI_Battle_WaitingCoolSkillCancel : BaseSubUI
         }
         return;
     }
+
+    public void Show()
+    {
+        GameObject this_00;
+        UISprite this_01;
+        UITweener[] pUVar2;
+        int uVar3;
+        Color LNENGBAHBKI;
+
+        this.NMCBPNDGEGI.SetActive(false);
+        this_00 = this.gameObject;
+        this_00.SetActive(true);
+        this_01 = this.GLLOEOAIOPH;
+        LNENGBAHBKI = Color.white;
+        this_01.color = LNENGBAHBKI;
+        pUVar2 = this.BPPFKIMPFIB;
+        if ((pUVar2) != (null))
+        {
+            uVar3 = 0;
+            while (true)
+            {
+                if ((pUVar2.Length) <= (uVar3))
+                {
+                    break;
+                }
+                pUVar2 = this.BPPFKIMPFIB;
+                pUVar2[uVar3].ResetToBeginning();
+                pUVar2 = this.BPPFKIMPFIB;
+                uVar3 = (uVar3) + (1);
+            }
+        }
+        return;
+    }
+
+    public IEnumerator DoDamagedAni(UIProgressBar pb, float fCurPer, float fNextPer, float fSpeed)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+        float BCLFKKDDFOJ = 0;
+
+        UIProgressBar this_00;
+        float fVar1;
+        float fVar2;
+        float fVar3;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                BCLFKKDDFOJ = (fSpeed) * (((fCurPer) - (fNextPer)) * (1.428571f));
+            }
+            fVar1 = pb.value;
+            this_00 = pb;
+            if ((fVar1) <= (fNextPer))
+            {
+                if ((this_00) != (null))
+                {
+                    this_00.value = fNextPer;
+                    yield break;
+                }
+            }
+            fVar1 = this_00.value;
+            fVar3 = BCLFKKDDFOJ;
+            fVar2 = Time.deltaTime;
+            this_00.value = (fVar1) - ((fVar3) * (fVar2));
+            HNDLHAEMIJF = null;
+            DKPPOLODFOJ = 1;
+            yield return HNDLHAEMIJF; continue;
+        }
+
+    }
 }

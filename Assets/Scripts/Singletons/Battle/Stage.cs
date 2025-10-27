@@ -2071,4 +2071,55 @@ public class Stage : MonoSingletonT<Stage>
         this.LMFMNCDLHDM.StartHide();
         return;
     }
+
+    public void Excute_ClearRound()
+    {
+        GameInfo this_00;
+        BattlePartyManager this_01;
+        UI_Battle this_02;
+        Action this_03;
+        StageStr GStack_128;
+
+        this_00 = GameInfo.Instance;
+        GStack_128 = this_00.CurrentStage;
+        if ((GStack_128.mBattle_mode) == ESTAGE_BATTLE_TYPE.WAVE)
+        {
+            this_01 = BattlePartyManager.Instance;
+            this_01.NotifyClearRound(this.NKGAAGJPCAN);
+            this.GotoState(Stage.EStageState.PrepareRound);
+        }
+        else
+        {
+            this_02 = UI_Battle.Instance;
+            this_02.SetFade(true, () =>
+            {
+                int iVar1;
+                int iVar2;
+                BattlePartyManager this_00;
+                Round pDVar3;
+                Round this_01;
+
+                this_00 = BattlePartyManager.Instance;
+                this_00.NotifyClearRound(this.NKGAAGJPCAN);
+                iVar1 = this.NKGAAGJPCAN;
+                if ((-(1)) < (iVar1))
+                {
+                    iVar2 = this.INPDIIAIACC.Count;
+                    if ((iVar1) < (iVar2))
+                    {
+                        pDVar3 = this.INPDIIAIACC[this.NKGAAGJPCAN];
+                        if ((pDVar3) != (null))
+                        {
+                            this_01 = this.INPDIIAIACC[this.NKGAAGJPCAN];
+                            this_01.NotifyClear();
+                        }
+                    }
+                }
+                this.GotoState(Stage.EStageState.PrepareRound);
+                return;
+            });
+        }
+        return;
+    }
+
 }

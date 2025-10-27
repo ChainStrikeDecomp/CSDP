@@ -1227,4 +1227,104 @@ public class Map : UnityEngine.Object
             index = (index) + (1);
         }
     }
+
+    public Transform GetMapResourceTransform()
+    {
+        Transform pTVar1;
+        pTVar1 = this.FKDEHPCOFPC.transform;
+        return pTVar1;
+    }
+
+    public void ResetShowHide()
+    {
+        bool bVar1;
+        int iVar2;
+        EffectData this_00;
+        GameInfo this_01;
+        int index;
+        MapData_Extend x;
+        StageStr GStack_138;
+
+        index = 0;
+        while (true)
+        {
+            iVar2 = this.BBPJEICENJD.Count;
+            if ((iVar2) <= (index))
+            {
+                this_01 = GameInfo.Instance;
+                GStack_138 = this_01.CurrentStage;
+                if ((GStack_138.mStage_type) == ESTAGE_TYPE.GUILD_WAR_STONE)
+                {
+                    x = this.ACKAFMACNJB;
+                    bVar1 = x != null;
+                    if (bVar1)
+                    {
+                        this.NotifyDieEnemyPartyPawn(this.IHNKPIAAMAO);
+                    }
+                }
+                return;
+            }
+            this_00 = this.BBPJEICENJD[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.Stop(false);
+            index = (index) + (1);
+        }
+    }
+
+    public void ShowWarningTileEffect_ScreenDirection(bool ONABENKMFJP)
+    {
+        int iVar1;
+        GameObject pGVar3;
+        WarningTileInfo[] pMVar4;
+        List<int> this_00;
+        EffectData pEVar5;
+        int uVar6;
+
+        pMVar4 = this.IJKCBJOLJEB;
+        if ((pMVar4) != (null))
+        {
+            uVar6 = 0;
+            while (true)
+            {
+                if ((pMVar4.Length) <= (uVar6))
+                {
+                    break;
+                }
+                pMVar4 = this.IJKCBJOLJEB;
+                this_00 = pMVar4[uVar6].mListPawnUID;
+                iVar1 = this_00.Count;
+                if ((0) < (iVar1))
+                {
+                    pMVar4 = this.IJKCBJOLJEB;
+                    if (ONABENKMFJP)
+                    {
+                        if ((pMVar4[uVar6].mIsScreenDirectionHide) != (false))
+                        {
+                            pMVar4 = this.IJKCBJOLJEB;
+                            pEVar5 = pMVar4[uVar6].mWarningTileEffect;
+                            pGVar3 = pEVar5.gameObject;
+                            pGVar3.SetActive(true);
+                            pMVar4 = this.IJKCBJOLJEB;
+                            pMVar4[uVar6].mIsScreenDirectionHide = false;
+                        }
+                    }
+                    else
+                    {
+                        pEVar5 = pMVar4[uVar6].mWarningTileEffect;
+                        pGVar3 = pEVar5.gameObject;
+                        pGVar3.SetActive(false);
+                        pMVar4 = this.IJKCBJOLJEB;
+                        pMVar4[uVar6].mIsScreenDirectionHide = true;
+                    }
+                }
+                pMVar4 = this.IJKCBJOLJEB;
+                uVar6 = (uVar6) + (1);
+            }
+        }
+        return;
+    }
+
 }

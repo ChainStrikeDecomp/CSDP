@@ -180,4 +180,151 @@ public class PawnResource
         return null;
     }
 
+    public List<EffectData> PlayAnimationEffect(string DOHKEPLHLIO, int BFKHIAHIMCP)
+    {
+        EPAWN_ANIMATION_TYPE bVar1;
+        Vector3 GHAOEPKGFLJ;
+        AnimationEffectScriptableObjectData x;
+        bool bVar3;
+        int iVar4;
+        List<EffectData> this_00;
+        AnimationEffectData pDVar5;
+        List<EffectData> this_01;
+        EffectData this_02;
+        int index;
+        string pSVar9;
+        Dictionary<EPAWN_ANIMATION_TYPE, AnimationEffectInfoStr> this_03;
+        BattlePawn this_04;
+        Pawn CJLGMOCBDOH;
+        Pawn OEOJJLABFMK;
+        Vector3 IIPMGNBFIEK;
+        Vector3 VVar10;
+        EffectResourceInfoStr GStack_100;
+        AnimationEffectInfoStr PStack_e8;
+        EffectResourceInfoStr local_d0;
+        AnimationEffectInfoStr local_b8;
+
+        this_00 = new();
+        bVar1 = this.PODKGCPKEGF.GMEKPJMJDBJ;
+        bVar3 = this.GICCBCDCELH.ContainsKey(bVar1);
+        if (bVar3)
+        {
+            local_b8 = this.GICCBCDCELH[bVar1];
+            x = local_b8.mData;
+            bVar3 = x == null;
+            if (!(bVar3))
+            {
+                if ((x.mAnimationEffectDataList) != (null))
+                {
+                    local_b8 = this.GICCBCDCELH[bVar1];
+                    if ((local_b8.mEffectData) != (null))
+                    {
+                        index = 0;
+                        while (true)
+                        {
+                            local_b8 = this.GICCBCDCELH[bVar1];
+                            iVar4 = local_b8.mEffectData.Count;
+                            if ((iVar4) <= (index))
+                            {
+                                break;
+                            }
+                            pDVar5 = x.mAnimationEffectDataList[index];
+                            bVar3 = pDVar5.mEventName.Equals(DOHKEPLHLIO);
+                            if (bVar3)
+                            {
+                                pDVar5 = x.mAnimationEffectDataList[index];
+                                pSVar9 = pDVar5.mEventName;
+                                bVar3 = pSVar9.Equals(GameDefine.ANIM_EVENT_HACKLE_TILE);
+                                this_03 = this.GICCBCDCELH;
+                                if (bVar3)
+                                {
+                                    local_b8 = this_03[bVar1];
+                                    this_01 = local_b8.mDictAddEffectData[index];
+                                    this_02 = this_01[BFKHIAHIMCP];
+                                }
+                                else
+                                {
+                                    local_b8 = this_03[bVar1];
+                                    local_d0 = local_b8.mEffectData[index];
+                                    this_02 = local_d0.mEffectRes;
+                                }
+                                bVar3 = this_02 != null;
+                                if (bVar3)
+                                {
+                                    IIPMGNBFIEK = this.PODKGCPKEGF.GetCurrentPosition();
+                                    pDVar5 = x.mAnimationEffectDataList[index];
+                                    pSVar9 = pDVar5.mEventName;
+                                    bVar3 = pSVar9.Equals(GameDefine.ANIM_EVENT_JUMP_TILE);
+                                    if (bVar3)
+                                    {
+                                        this_04 = this.PODKGCPKEGF as BattlePawn;
+                                        VVar10 = this_04.GetDestination();
+                                        this_04.SetCurrentPosition(VVar10);
+                                    }
+                                    else
+                                    {
+                                        pDVar5 = x.mAnimationEffectDataList[index];
+                                        pSVar9 = pDVar5.mEventName;
+                                        bVar3 = pSVar9.Equals(GameDefine.ANIM_EVENT_JUMP_TILE_1);
+                                        if (bVar3)
+                                        {
+                                            this_04 = this.PODKGCPKEGF as BattlePawn;
+                                            VVar10 = this_04.GetDestination();
+                                            this_04.SetCurrentPosition(VVar10);
+                                        } 
+                                        else
+                                        {
+                                            pDVar5 = x.mAnimationEffectDataList[index];
+                                            pSVar9 = pDVar5.mEventName;
+                                            bVar3 = pSVar9.Equals(GameDefine.ANIM_EVENT_JUMP_TILE_2);
+                                            if (bVar3)
+                                            {
+                                                this_04 = this.PODKGCPKEGF as BattlePawn;
+                                                VVar10 = this_04.GetDestination();
+                                                this_04.SetCurrentPosition(VVar10);
+                                            }
+                                        }
+                                    }
+                                    CJLGMOCBDOH = this.PODKGCPKEGF;
+                                    VVar10 = Vector3.zero;
+                                    OEOJJLABFMK = this.PODKGCPKEGF;
+                                    local_b8 = this.GICCBCDCELH[bVar1];
+                                    local_d0 = local_b8.mEffectData[index];
+                                    GHAOEPKGFLJ = local_d0.mOffset;
+                                    PStack_e8 = this.GICCBCDCELH[bVar1];
+                                    GStack_100 = PStack_e8.mEffectData[index];
+                                    this_02.Play_2(CJLGMOCBDOH, "RemovePlayEffectDataFromList", VVar10, OEOJJLABFMK, OEOJJLABFMK, 1.0f, GHAOEPKGFLJ, (GStack_100.mIsFollowOffsetByRotation) != (false), null);
+                                    this.PODKGCPKEGF.AddPlayEffectDataToList(this_02);
+                                    this_00.Add(this_02);
+                                    pDVar5 = x.mAnimationEffectDataList[index];
+                                    pSVar9 = pDVar5.mEventName;
+                                    bVar3 = pSVar9.Equals(GameDefine.ANIM_EVENT_JUMP_TILE);
+                                    if (!(bVar3))
+                                    {
+                                        pDVar5 = x.mAnimationEffectDataList[index];
+                                        pSVar9 = pDVar5.mEventName;
+                                        bVar3 = pSVar9.Equals(GameDefine.ANIM_EVENT_JUMP_TILE_1);
+                                        if (!(bVar3))
+                                        {
+                                            pDVar5 = x.mAnimationEffectDataList[index];
+                                            pSVar9 = pDVar5.mEventName;
+                                            bVar3 = pSVar9.Equals(GameDefine.ANIM_EVENT_JUMP_TILE_2);
+                                            if (!(bVar3))
+                                            {
+                                                index = (index) + (1);
+                                                continue;
+                                            }
+                                        }
+                                    }
+                                    this.PODKGCPKEGF.SetCurrentPosition(IIPMGNBFIEK);
+                                }
+                            }
+                            index = (index) + (1);
+                        }
+                    }
+                }
+            }
+        }
+        return this_00;
+    }
 }

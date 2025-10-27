@@ -1256,4 +1256,10 @@ public class EffectData : MonoBehaviour
         }
     }
 
+    public Animator GetAnimator(int FGNBLEPEEJI)
+    {
+        Animator pDVar1;
+        pDVar1 = this.OEBKLGOOHHK[FGNBLEPEEJI];
+        return pDVar1;
+    }
 }

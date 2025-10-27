@@ -371,7 +371,15 @@ namespace Story
                     this_01 = pUVar16.CreateSubUI(UIManager.eSUB_UI.UI_Video) as UI_Video;
                     pSVar10 = local_170_story.mValues[0];
                     AIAGJMGMGMO = "ending";
-                    this_01.PlayVideo(pSVar10, AIAGJMGMGMO, true, VVar22.x, VVar22.y, Manager_c__Check_b__9_0);
+                    this_01.PlayVideo(pSVar10, AIAGJMGMGMO, true, (int) VVar22.x, (int) VVar22.y, () =>
+                    {
+                        UIManager this_00;
+
+                        this_00 = UIManager.Instance;
+                        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Video);
+                        Close();
+                        return;
+                    });
                     return;
                 }
                 pUVar16 = UIManager.Instance;
@@ -385,7 +393,7 @@ namespace Story
                     pSVar10 = local_74.ToString();
                     pSVar10 = string.Concat("Run StoryEvent : ", pSVar10);
                     LogClass.DebugLog(pSVar10, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
-                    var pAVar17 = Delegate.Combine(this_02.DoCloser, Manager_Close);
+                    var pAVar17 = Delegate.Combine(this_02.DoCloser, (Action) Close);
                     var OMFLOJFMKNO_00 = local_74;
                     this_02.DoCloser = (Action)pAVar17;
                     pDVar21 = Manager.FLLIHNPKMPI;

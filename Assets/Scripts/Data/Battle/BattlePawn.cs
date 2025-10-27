@@ -157,6 +157,12 @@ public class BattlePawn : Pawn
     private bool IKPECOHMICK;
     private int KPADMFEBCLK;
 
+    private static ETILE_SHOW_COLOR_TYPE[] DAT_03569560 = 
+    {
+        ETILE_SHOW_COLOR_TYPE.MY_MEMBER_CAN_SKILL_ENEMY, ETILE_SHOW_COLOR_TYPE.MY_MEMBER_CAN_SKILL_FRIEND,
+        ETILE_SHOW_COLOR_TYPE.MY_MEMBER_CAN_SKILL_ENEMY, ETILE_SHOW_COLOR_TYPE.MY_MEMBER_CAN_SKILL_FRIEND
+    };
+
     public Damage_EachTurnStr DamageEachTurn
     {
         get => HGFMODNPJIB;
@@ -10991,7 +10997,7 @@ public class BattlePawn : Pawn
                         if (bVar1)
                         {
                             pGVar10 = local_118;
-                            bVar1 = bVar1.CheckSkill_Rate(pGVar10);
+                            bVar1 = this.CheckSkill_Rate(pGVar10);
                             if (bVar1)
                             {
                                 bVar1 = this.IsCanUseSkill(local_35c, false);
@@ -11085,7 +11091,7 @@ public class BattlePawn : Pawn
                         if (bVar1)
                         {
                             pGVar10 = local_1c0;
-                            bVar1 = bVar1.CheckSkill_Rate(pGVar10);
+                            bVar1 = this.CheckSkill_Rate(pGVar10);
                             if (bVar1)
                             {
                                 bVar1 = this.IsCanUseSkill(local_35c, false);
@@ -12138,5 +12144,2906 @@ public class BattlePawn : Pawn
             }
         }
         return;
+    }
+
+    public void GotoState_StartActiveSkill(int JAGFKANNONE, bool IMKMDDPMLBO, Vector2 ODLFELLHJPK)
+    {
+        bool bVar1;
+        int iVar2;
+        BattlePartyManager pBVar3;
+        BattlePawn this_00;
+        int index;
+        float fVar6;
+        float fVar7;
+        float fVar8;
+        Vector2 ODLFELLHJPK_00;
+        BattlePawnSkillStr GStack_118;
+
+        fVar7 = ODLFELLHJPK.y;
+        fVar6 = ODLFELLHJPK.x;
+        fVar8 = fVar7;
+        pBVar3 = BattlePartyManager.Instance;
+        iVar2 = this.GetUID();
+        pBVar3.AddAttackerUIDList_ThisTurn(iVar2);
+        bVar1 = this.NMINJKNFJOH;
+        this.NNAHCJADDMG.mIsDoingAttack = true;
+        if ((bVar1) != (false))
+        {
+            GStack_118 = this.GetNormalSkill(this.ALFLBKBBMEO, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            if (((((GStack_118.mWaitingCoolTime_Current) < (1)) 
+                && ((this.CNAHPPGCNJK) != ECHARACTER_TYPE.GIMMICK_TOWER)) 
+                && (((this.CNAHPPGCNJK) != ECHARACTER_TYPE.BOSS) || ((this.AHNIGPPJMFD != EMOVE_TYPE.FIXED_GIMMICK && this.AHNIGPPJMFD != EMOVE_TYPE.FIXED))))
+                && !IsExistSkillPattern())
+            {
+                this.GotoState_PatternAttack();
+                return;
+            }
+        }
+        pBVar3 = BattlePartyManager.Instance;
+        iVar2 = this.GetUID();
+        if ((pBVar3) != (null))
+        {
+            pBVar3.SetCurrentTurnActionPawnUID(iVar2);
+            GStack_118 = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            this.SetAttackRangeEffectByDistance();
+            if ((GStack_118.mTargetCount) == (1))
+            {
+                pBVar3 = BattlePartyManager.Instance;
+                pBVar3.SetTargetMarkOffNotTarget(JAGFKANNONE, null);
+                index = 0;
+                while (true)
+                {
+                    iVar2 = this.DMLNBJEIOFG.Count;
+                    if ((iVar2) <= (index))
+                    {
+                        break;
+                    }
+                    iVar2 = this.DMLNBJEIOFG[index];
+                    if ((iVar2) != (JAGFKANNONE))
+                    {
+                        pBVar3 = BattlePartyManager.Instance;
+                        iVar2 = this.DMLNBJEIOFG[index];
+                        this_00 = pBVar3.GetPawnByUID(iVar2, false);
+                        bVar1 = this_00 != null;
+                        if (bVar1)
+                        {
+                            this_00.HideTargetMarkAll();
+                        }
+                    }
+                    index = (index) + (1);
+                }
+            }
+            if (IMKMDDPMLBO)
+            {
+                this.GotoState_StartActiveSkillWithCoop(JAGFKANNONE);
+            }
+            else
+            {
+                this.JBMHLKKICAG.x = ODLFELLHJPK.x;
+                this.JBMHLKKICAG.y = fVar7;
+                ODLFELLHJPK_00.y = fVar8;
+                ODLFELLHJPK_00.x = fVar6;
+                this.GotoState_StartActiveSkillWithoutCoop(JAGFKANNONE, ODLFELLHJPK_00);
+            }
+            return;
+        }
+    }
+
+    public bool InnerActivateSpell(BattlePawnSkillStr JLAEHBJFNMH, BattlePawnSpellStr JKAPBKMDFHI, List<int> JDKIJCPHLCC, List<int> BJKDLHDBFCJ, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, BattlePawn.EPRESPELL_APPLIED_TYPE AGNALDKKOLE, bool KDODIOJICAM, int PEEIFKBPDGP)
+    {
+        float iVar1;
+        bool bVar2;
+        bool bVar3;
+        int iVar4;
+        int iVar5;
+        int uVar6;
+        StringBuilder this_00;
+        UI_Battle this_01;
+        List<int> pLVar7;
+        TableManager this_02;
+        BattleRule this_03;
+        BattlePawn pBVar8;
+        BattlePartyManager pBVar9;
+        BattlePawnStatus pBVar10;
+        int DFJNGGIOHHO;
+        BattlePawnSkillStr JLAEHBJFNMH_00;
+        int iVar12;
+        List<int> this_05;
+        int iVar13;
+        SpellTableStr GStack_b8;
+        StringBuilder pSStack_68;
+
+        JLAEHBJFNMH_00 = JLAEHBJFNMH;
+        pSStack_68 = null;
+        bVar2 = this.CheckCounterAttack(JLAEHBJFNMH_00, JKAPBKMDFHI);
+        if ((bVar2) && this.CheckSpell_Terms(JLAEHBJFNMH_00, JKAPBKMDFHI, AGNALDKKOLE, BJKDLHDBFCJ))
+        {
+            this_00 = new();
+            pSStack_68 = this_00;
+            bVar2 = this.CheckSpell_Rate(JKAPBKMDFHI, KDODIOJICAM, 0, 0);
+            if (bVar2)
+            {
+                DFJNGGIOHHO = JKAPBKMDFHI.mApplyLimitGroup;
+                bVar2 = this.NJOPLFPJECE.IsApplySpellCheckByGroupValue(DFJNGGIOHHO);
+                if (bVar2)
+                {
+                    if ((JLAEHBJFNMH.mTargetTypeEnum) == ESKILL_TARGET_TYPE.EMPTY_TILE_IN_ATTACK_RANGE)
+                    {
+                        this.NNAHCJADDMG.mAverageHpRate = 0;
+                        // TODO: DFJNGGIOHHO might be wrong here.
+                        bVar2 = this.NotifyApplySpell(DFJNGGIOHHO, JKAPBKMDFHI, 0, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, JLAEHBJFNMH.mTableID, KDODIOJICAM, pSStack_68);
+                        return bVar2;
+                    }
+                    pLVar7 = this.CheckSpell_Target(JKAPBKMDFHI, JDKIJCPHLCC, BJKDLHDBFCJ);
+                    iVar4 = pLVar7.Count;
+                    if ((iVar4) < (2))
+                    {
+                        iVar4 = 0;
+                    }
+                    else
+                    {
+                        iVar12 = 0;
+                        iVar13 = 0;
+                        while (true)
+                        {
+                            iVar4 = pLVar7.Count;
+                            if ((iVar4) <= (iVar12))
+                            {
+                                break;
+                            }
+                            pBVar9 = BattlePartyManager.Instance;
+                            uVar6 = pLVar7[iVar12];
+                            pBVar8 = pBVar9.GetPawnByUID(uVar6, false);
+                            pBVar10 = pBVar8.GetStatus();
+                            iVar4 = pBVar10.GetHPValue_Origin();
+                            if ((0) < (iVar4))
+                            {
+                                pBVar10 = pBVar8.GetStatus();
+                                iVar4 = pBVar10.GetHPValue_Current();
+                                pBVar10 = pBVar8.GetStatus();
+                                iVar5 = pBVar10.GetHPValue_Origin();
+                                iVar1 = 0;
+                                if ((iVar5) != (0))
+                                {
+                                    iVar1 = ((iVar4) * (100.0f)) / (iVar5);
+                                }
+                                iVar4 = Mathf.FloorToInt(iVar1);
+                                iVar13 = (iVar4) + (iVar13);
+                            }
+                            iVar12 = (iVar12) + (1);
+                        }
+                        iVar4 = pLVar7.Count;
+                        iVar12 = 0;
+                        if ((iVar4) != (0))
+                        {
+                            iVar12 = (iVar13) / (iVar4);
+                        }
+                        iVar4 = Mathf.FloorToInt(iVar12);
+                    }
+                    this.NNAHCJADDMG.mAverageHpRate = iVar4;
+                    this_02 = TableManager.Instance;
+                    GStack_b8 = this_02.GetSpellTable(JKAPBKMDFHI.mTableID);
+                    this_03 = BattleRule.Instance;
+                    pBVar8 = this.GetBattlePawnReference();
+                    this_03.CheckPromoteGuide_UseSkill(GStack_b8.mTypeEnum, pBVar8, pLVar7);
+                    iVar12 = 0;
+                    bVar2 = false;
+                    do
+                    {
+                        iVar4 = pLVar7.Count;
+                        if ((iVar4) <= (iVar12))
+                        {
+                            iVar4 = pLVar7.Count;
+                            if ((iVar4) < (1))
+                            {
+                                return bVar2;
+                            }
+                            if ((JKAPBKMDFHI.mEquipmentSkillTypeEnum) == (0))
+                            {
+                                return bVar2;
+                            }
+                            var this_04 = this.HBMPLFNKPJN.mEquipmentSkillTypeList;
+                            this_04.Add(JKAPBKMDFHI.mEquipmentSkillTypeEnum);
+                            return bVar2;
+                        }
+                        pBVar9 = BattlePartyManager.Instance;
+                        uVar6 = pLVar7[iVar12];
+                        pBVar8 = pBVar9.GetPawnByUID(uVar6, false);
+                        if ((JKAPBKMDFHI.mCategory02Enum) == ESPELL_CATEGORY_TYPE_02.FORCE_MOVE)
+                        {
+                            pBVar10 = pBVar8.GetStatus();
+                            iVar4 = pBVar10.GetHPValue_Current();
+                            if ((0) < (iVar4))
+                            {
+                                this_05 = this.HBMPLFNKPJN.mCurrentHitSpellTargetUIDListForChangeAction;
+                                iVar4 = pLVar7[iVar12];
+                                bVar3 = this_05.Contains(iVar4);
+                                if (!(bVar3))
+                                {
+                                    iVar4 = pLVar7[iVar12];
+                                    this.AddCurrentHitSpellTargetUIDListForChangeAction(iVar4);
+                                }
+                                if (((JKAPBKMDFHI.mTypeEnum) != ESPELL_TYPE.DIVIDE_DAMAGE_BATTLE_LINE) || ((bVar2) != (true)))
+                                {
+                                    iVar4 = BJKDLHDBFCJ.Count;
+                                    // TODO: JLAEHBJFNMH.mTargetTypeEnum is almost certainly wrong here.
+                                    bVar3 = pBVar8.NotifyApplySpell(JLAEHBJFNMH.mTargetTypeEnum, JKAPBKMDFHI, iVar4, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, JLAEHBJFNMH.mTableID, KDODIOJICAM, pSStack_68);
+                                    bVar2 = (bVar2) || (bVar3);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            this_05 = this.HBMPLFNKPJN.mCurrentHitSpellTargetUIDListForChangeAction;
+                            iVar4 = pLVar7[iVar12];
+                            bVar3 = this_05.Contains(iVar4);
+                            if (!(bVar3))
+                            {
+                                iVar4 = pLVar7[iVar12];
+                                this.AddCurrentHitSpellTargetUIDListForChangeAction(iVar4);
+                            }
+                            if (((JKAPBKMDFHI.mTypeEnum) != ESPELL_TYPE.DIVIDE_DAMAGE_BATTLE_LINE) || ((bVar2) != (true)))
+                            {
+                                iVar4 = BJKDLHDBFCJ.Count;
+                                // TODO: JLAEHBJFNMH.mTargetTypeEnum is almost certainly wrong here.
+                                bVar3 = pBVar8.NotifyApplySpell(JLAEHBJFNMH.mTargetTypeEnum, JKAPBKMDFHI, iVar4, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, JLAEHBJFNMH.mTableID, KDODIOJICAM, pSStack_68);
+                                bVar2 = (bVar2) || (bVar3);
+                            }
+                        }
+                        iVar12 = (iVar12) + (1);
+                    } while (true);
+                }
+            }
+            else if (JLAEHBJFNMH.mIsPassive == false)
+            {
+                if ((PEEIFKBPDGP) != (0))
+                {
+                    return false;
+                }
+                if ((JLAEHBJFNMH.mTypeEnum) == ESKILL_TYPE.DAMAGE)
+                {
+                    return false;
+                }
+                pLVar7 = this.CheckSpell_Target(JKAPBKMDFHI, JDKIJCPHLCC, BJKDLHDBFCJ);
+                iVar12 = 0;
+                while (true)
+                {
+                    iVar4 = pLVar7.Count;
+                    if ((iVar4) <= (iVar12))
+                    {
+                        break;
+                    }
+                    pBVar9 = BattlePartyManager.Instance;
+                    iVar4 = pLVar7[iVar12];
+                    pBVar8 = pBVar9.GetPawnByUID(iVar4, false);
+                    this_01 = UI_Battle.Instance;
+                    this_01.ShowMiss(pBVar8);
+                    iVar12 = (iVar12) + (1);
+                }
+            }
+        }
+        return false;
+    }
+
+    public bool InnerApplySpell(AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, StringBuilder KDPKPPOJMPD, bool KDODIOJICAM)
+    {
+        int uVar1;
+        GameDefine.ESPELL_CATEGORY_TYPE_01 LIMBKLLADJK;
+        int iVar2;
+        ESPELL_BASE_VALUE_TYPE bVar3;
+        bool bVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        StringBuilder this_00;
+        ESPELL_TYPE CHIBKDCMKAF;
+        ESPELL_TYPE iVar9;
+
+        iVar5 = this.GetSpellUpDownValue01(JKAPBKMDFHI.mSpellInfo.mTypeEnum);
+        if ((iVar5) != (0))
+        {
+            uVar1 = (JKAPBKMDFHI.mSpellInfo.mChangeValue01) + (iVar5);
+            JKAPBKMDFHI.mSpellInfo.mChangeValue01 = uVar1;
+        }
+        this_00 = new();
+        bVar4 = true;
+        switch ((JKAPBKMDFHI.mSpellInfo).mFunctionTypeEnum)
+        {
+            case ESPELL_FUNCTION_TYPE.NONE:
+                bVar4 = this.InnerApplySpellFunction_0(JKAPBKMDFHI, MGAIOOEAMNK, KDPKPPOJMPD, KDODIOJICAM);
+                iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+                if ((iVar9) == ESPELL_TYPE.KEEP_HEAL)
+                {
+                    this.ApplyKeepHeal(true);
+                }
+                return bVar4;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_1:
+                this.InnerApplySpell_Function_1(JKAPBKMDFHI, MGAIOOEAMNK, false, KDPKPPOJMPD);
+                break;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_2:
+                this.InnerApplySpell_Function_2(JKAPBKMDFHI, MGAIOOEAMNK, KDPKPPOJMPD);
+                break;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_3:
+                this.InnerApplySpell_Function_3(JKAPBKMDFHI, MGAIOOEAMNK, KDPKPPOJMPD);
+                break;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_4:
+                this.InnerApplySpell_Function_4(JKAPBKMDFHI, MGAIOOEAMNK, KDPKPPOJMPD);
+                break;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_5:
+                CHIBKDCMKAF = (ESPELL_TYPE)JKAPBKMDFHI.mSpellInfo.mChangeValue01;
+                this.RemoveAppliedSpellBySpellType(CHIBKDCMKAF, JKAPBKMDFHI.mSpellInfo.mChangeValue02, false);
+                break;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_6:
+                LIMBKLLADJK = (ESPELL_CATEGORY_TYPE_01)JKAPBKMDFHI.mSpellInfo.mChangeValue01;
+                uVar1 = JKAPBKMDFHI.mSpellInfo.mChangeValue02;
+                this.RemoveAppliedSpellByCategoryType01(LIMBKLLADJK, uVar1);
+                this.RemoveAppliedSpellByCategoryType02(LIMBKLLADJK, uVar1);
+                break;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_7:
+                CHIBKDCMKAF = (ESPELL_TYPE)JKAPBKMDFHI.mSpellInfo.mChangeValue01;
+                this.RemoveAppliedSpellBySpellType(CHIBKDCMKAF, 1000, false);
+                break;
+            default:
+                iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+                if ((iVar9) == ESPELL_TYPE.KEEP_HEAL)
+                {
+                    this.ApplyKeepHeal(true);
+                }
+                return bVar4;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_11:
+                iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+                if ((iVar9) == ESPELL_TYPE.FREEZE)
+                {
+                    this.CancelWaitingCoolSkill();
+                    this.MNAMJEADIGA.mIsFreeze = true;
+                    this.SetDamage_Freeze(JKAPBKMDFHI);
+                    this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_FREEZE);
+                    iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+                }
+                if ((iVar9) == ESPELL_TYPE.SILENT_GUILD_BOSS)
+                {
+                    this.CancelWaitingCoolSkill();
+                    this.MNAMJEADIGA.mIsStun = true;
+                    this.SetDamage_Stun(JKAPBKMDFHI);
+                    iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+                }
+                if ((iVar9) == ESPELL_TYPE.SLEEP)
+                {
+                    this.CancelWaitingCoolSkill();
+                    this.MNAMJEADIGA.mIsStun = true;
+                    this.SetDamage_Stun(JKAPBKMDFHI);
+                    this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_SLEEP);
+                    iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+                }
+                if ((iVar9) == ESPELL_TYPE.SWOON)
+                {
+                    this.CancelWaitingCoolSkill();
+                    this.MNAMJEADIGA.mIsStun = true;
+                    this.SetDamage_Stun(JKAPBKMDFHI);
+                    this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_SWOON);
+                    iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+                }
+                bVar4 = true;
+                if ((iVar9) != ESPELL_TYPE.STONE)
+                {
+                    if ((iVar9) == ESPELL_TYPE.KEEP_HEAL)
+                    {
+                        this.ApplyKeepHeal(true);
+                    }
+                    return bVar4;
+                }
+                this.CancelWaitingCoolSkill();
+                this.MNAMJEADIGA.mIsStone = true;
+                this.SetDamage_Stone(JKAPBKMDFHI);
+                this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_STONE);
+                iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+                if ((iVar9) == ESPELL_TYPE.KEEP_HEAL)
+                {
+                    this.ApplyKeepHeal(true);
+                }
+                return bVar4;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_12:
+                this.CancelWaitingCoolSkill();
+                iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+                if ((iVar9) != ESPELL_TYPE.SILENT)
+                {
+                    bVar4 = true;
+                    if ((iVar9) == ESPELL_TYPE.KEEP_HEAL)
+                    {
+                        this.ApplyKeepHeal(true);
+                    }
+                    return bVar4;
+                }
+                this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_SILENT);
+                break;
+            case ESPELL_FUNCTION_TYPE.FUNCTION_15:
+                iVar5 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                iVar6 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
+                JKAPBKMDFHI.mBaseValue02 = iVar6;
+                iVar2 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
+                iVar7 = Mathf.FloorToInt(10.0f);
+                iVar6 = Mathf.FloorToInt(((iVar6) * ((iVar5) * ((iVar2) * (iVar7)))) * (0.001f));
+                bVar3 = JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum;
+                this.InnerApplySpell_SetValue(JKAPBKMDFHI, bVar3, (iVar6) + (iVar5), false);
+                break;
+        }
+        bVar4 = true;
+        iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
+        if ((iVar9) == ESPELL_TYPE.KEEP_HEAL)
+        {
+            this.ApplyKeepHeal(true);
+        }
+        return bVar4;
+    }
+
+    public bool IsNearChainLightningDistance(float CHKDNOKBDLG, float JKLEDIJFONH, float PFKIODBENCG, Vector2 HEAMAJMIFME, Vector2 KOEPMBFIDDO)
+    {
+        GameDefine.ESTAGE_TYPE GVar1;
+        RealTimePvPManager.ETURN_ORDER RVar2;
+        GameInfo this_00;
+        RealTimePvPManager this_01;
+        float fVar3;
+        float fVar4;
+        float fVar5;
+
+        fVar3 = Vector2.Distance(HEAMAJMIFME, KOEPMBFIDDO);
+        if ((fVar3) < (CHKDNOKBDLG))
+        {
+            return true;
+        }
+        if (((fVar3) != (CHKDNOKBDLG)) && ((fVar3) >= (CHKDNOKBDLG)))
+        {
+            return false;
+        }
+        this_00 = GameInfo.Instance;
+        fVar5 = (KOEPMBFIDDO.x) - (HEAMAJMIFME.x);
+        fVar3 = (KOEPMBFIDDO.y) - (HEAMAJMIFME.y);
+        GVar1 = this_00.GetStageType();
+        if (GVar1 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            this_01 = RealTimePvPManager.Instance;
+            RVar2 = this_01.GetTurnOrder();
+            if ((RVar2) != (RealTimePvPManager.ETURN_ORDER.SECOND))
+            {
+                if (((JKLEDIJFONH) < (0.0)) || ((PFKIODBENCG) < (0.0)))
+                {
+                    if (((JKLEDIJFONH) < (0.0)) || ((0.0) < (PFKIODBENCG)))
+                    {
+                        if (((0.0) < (JKLEDIJFONH)) || ((0.0) < (PFKIODBENCG)))
+                        {
+                            fVar4 = 10000.0f;
+                        }
+                        else
+                        {
+                            fVar4 = 1000.0f;
+                        }
+                        fVar4 = (PFKIODBENCG) + (fVar4);
+                    }
+                    else
+                    {
+                        fVar4 = (100.0f) - (PFKIODBENCG);
+                    }
+                }
+                else
+                {
+                    fVar4 = (10.0f) - (PFKIODBENCG);
+                }
+                if (((0.0) <= (fVar5)) && ((0.0) <= (fVar3)))
+                {
+                    fVar3 = (10.0f) - (fVar3);
+                    return (fVar3) < (fVar4);
+                }
+                if (((fVar5) < (0.0)) || ((0.0) < (fVar3)))
+                {
+                    if (((fVar5) <= (0.0)) && ((fVar3) <= (0.0)))
+                    {
+                        fVar5 = 1000.0f;
+                        fVar3 = (fVar3) + (fVar5);
+                        return (fVar3) < (fVar4);
+                    }
+                    fVar5 = 10000.0f;
+                    fVar3 = (fVar3) + (fVar5);
+                    return (fVar3) < (fVar4);
+                }
+                fVar3 = (100.0f) - (fVar3);
+                return (fVar3) < (fVar4);
+            }
+            if (((0.0) < (JKLEDIJFONH)) || ((0.0) < (PFKIODBENCG)))
+            {
+                if (((0.0) < (JKLEDIJFONH)) || ((PFKIODBENCG) < (0.0)))
+                {
+                    if (((JKLEDIJFONH) < (0.0)) || ((PFKIODBENCG) < (0.0)))
+                    {
+                        fVar4 = 10000.0f;
+                    }
+                    else
+                    {
+                        fVar4 = 1000.0f;
+                    }
+                    fVar4 = (PFKIODBENCG) + (fVar4);
+                }
+                else
+                {
+                    fVar4 = (100.0f) - (PFKIODBENCG);
+                }
+            }
+            else
+            {
+                fVar4 = (10.0f) - (PFKIODBENCG);
+            }
+            if (((fVar5) <= (0.0)) && ((fVar3) <= (0.0)))
+            {
+                fVar3 = (10.0f) - (fVar3);
+                return (fVar3) < (fVar4);
+            }
+            if (((0.0) < (fVar5)) || ((fVar3) < (0.0)))
+            {
+                if (((fVar5) < (0.0)) || ((fVar3) < (0.0)))
+                {
+                    fVar5 = 10000.0f;
+                    fVar3 = (fVar3) + (fVar5);
+                    return (fVar3) < (fVar4);
+                }
+                fVar5 = 1000.0f;
+                fVar3 = (fVar3) + (fVar5);
+                return (fVar3) < (fVar4);
+            }
+        }
+        else
+        {
+            if (((JKLEDIJFONH) < (0.0)) || ((PFKIODBENCG) < (0.0)))
+            {
+                if (((JKLEDIJFONH) < (0.0)) || ((0.0) < (PFKIODBENCG)))
+                {
+                    if (((0.0) < (JKLEDIJFONH)) || ((0.0) < (PFKIODBENCG)))
+                    {
+                        fVar4 = 10000.0f;
+                    }
+                    else
+                    {
+                        fVar4 = 1000.0f;
+                    }
+                    fVar4 = (PFKIODBENCG) + (fVar4);
+                }
+                else
+                {
+                    fVar4 = (100.0f) - (PFKIODBENCG);
+                }
+            }
+            else
+            {
+                fVar4 = (10.0f) - (PFKIODBENCG);
+            }
+            if (((0.0) <= (fVar5)) && ((0.0) <= (fVar3)))
+            {
+                fVar3 = (10.0f) - (fVar3);
+                return (fVar3) < (fVar4);
+            }
+            if (((fVar5) < (0.0)) || ((0.0) < (fVar3)))
+            {
+                if (((fVar5) <= (0.0)) && ((fVar3) <= (0.0)))
+                {
+                    fVar5 = 1000.0f;
+                    fVar3 = (fVar3) + (fVar5);
+                    return (fVar3) < (fVar4);
+                }
+                fVar5 = 10000.0f;
+                fVar3 = (fVar3) + (fVar5);
+                return (fVar3) < (fVar4);
+            }
+        }
+        fVar3 = (100.0f) - (fVar3);
+        return (fVar3) < (fVar4);
+    }
+
+    public void ResetOriginEquipmentSkillCurrentCoolTime(int IDMNGAEOCBB)
+    {
+        UI_Battle this_00;
+        BattlePawn AJJEPFPPHON;
+        List<BattlePawnSkillStr> this_01;
+        BattlePawnSkillStr GStack_238;
+        BattlePawnSkillStr GStack_190;
+        BattlePawnSkillStr GStack_e8;
+
+        GStack_190 = new();
+        GStack_238 = this.mEquipmentSkillList[IDMNGAEOCBB];
+        GStack_190 = GStack_238;
+        this.GetPartyType();
+        GStack_190.mCoolTime_Current = Inlined.FUN_01a249cc(GStack_190);
+        this_01 = this.mEquipmentSkillList;
+        var auStack_2e0 = GStack_190;
+        GStack_e8 = auStack_2e0;
+        this_01[IDMNGAEOCBB] = GStack_e8;
+        this_00 = UI_Battle.Instance;
+        AJJEPFPPHON = this.GetBattlePawnReference();
+        this_00.SetCoolTime(AJJEPFPPHON);
+        return;
+    }
+
+    public void SetCurrentActiveSkillIndex(int CGJMPPHBDIJ, bool PCGGALKFFBF, bool LKAKPABGANC)
+    {
+        GameDefine.EDIRECTION GVar1;
+        bool bVar2;
+        int iVar3;
+        EPARTY_TYPE GVar4;
+        BattleController.EControlType BVar5;
+        int BKLKAICPMMM;
+        EPARTY_TYPE OICJEJNOPHB;
+        int iVar6;
+        GameDefine.EFRIEND_FOE_TYPE GVar7;
+        GameDefine.ESTAGE_TYPE GVar8;
+        List<BattlePawn> pLVar9;
+        List<int> pLVar10;
+        List<Vector2> this_00;
+        List<Vector2> pLVar11;
+        List<Vector2> this_01;
+        Stage pSVar12;
+        TableManager this_02;
+        BattlePawn pDVar13;
+        BattlePawn pBVar14;
+        Pawn pPVar15;
+        GameInfo this_03;
+        GameDefine.ETILE_SHOW_COLOR_TYPE MNHMJBLHNJF;
+        int iVar17;
+        int index;
+        int iVar18;
+        Vector2 VVar20;
+        BattlePawnSkillStr local_1a0;
+        SkillTableStr local_1a0_sk;
+
+        if (((-(1)) < (CGJMPPHBDIJ)) && (CGJMPPHBDIJ < GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE)))
+        {
+            local_1a0 = this.GetNormalSkill(CGJMPPHBDIJ, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            iVar17 = local_1a0.mWaitingCoolTime_Origin;
+            if (((local_1a0.mCoolTime_Current) < (1)) || (LKAKPABGANC))
+            {
+                VVar20 = this.LGJNABFPJOO;
+                GVar1 = this.PBNDPBLIHGB;
+                this.MGJLADPGLFP = CGJMPPHBDIJ;
+                GVar4 = this.GetPartyType();
+                iVar3 = this.LDGHLMLGEDA;
+                pLVar9 = BattleUtility.GetTargetListInRange(VVar20, GVar1, GVar4, iVar3, false, local_1a0.mRangeTypeEnum, local_1a0.mTargetTypeEnum);
+                pLVar10 = new();
+                bVar2 = this.IsCanAction();
+                if ((!(bVar2)) || (!IsCanUseSkill(false, false)))
+                {
+                    pLVar9.Clear();
+                }
+                iVar18 = 0;
+                while (true)
+                {
+                    iVar3 = pLVar9.Count;
+                    if ((iVar3) <= (iVar18))
+                    {
+                        break;
+                    }
+                    pPVar15 = pLVar9[iVar18];
+                    iVar3 = pPVar15.GetUID();
+                    bVar2 = pLVar10.Contains(iVar3);
+                    if (!(bVar2))
+                    {
+                        pPVar15 = pLVar9[iVar18];
+                        iVar3 = pPVar15.GetUID();
+                        pLVar10.Add(iVar3);
+                    }
+                    iVar18 = (iVar18) + (1);
+                }
+                if (!(PCGGALKFFBF))
+                {
+                    VVar20 = this.LGJNABFPJOO;
+                    GVar1 = this.PBNDPBLIHGB;
+                    GVar4 = this.GetPartyType();
+                    iVar3 = this.LDGHLMLGEDA;
+                    this_00 = BattleUtility.GetAttackRangeTileList(VVar20, GVar1, GVar4, iVar3, false, local_1a0.mRangeTypeEnum, GameDefine.ESKILL_TARGET_TYPE.ENEMY, false, true);
+                    VVar20 = this.LGJNABFPJOO;
+                    GVar1 = this.PBNDPBLIHGB;
+                    GVar4 = this.GetPartyType();
+                    pLVar11 = BattleUtility.GetAttackRangeTileList(VVar20, GVar1, GVar4, this.LDGHLMLGEDA, false, local_1a0.mRangeTypeEnum, GameDefine.ESKILL_TARGET_TYPE.ENEMY, false, false);
+                    iVar18 = 0;
+                    while (true)
+                    {
+                        iVar3 = pLVar9.Count;
+                        if ((iVar3) <= (iVar18))
+                        {
+                            break;
+                        }
+                        pDVar13 = pLVar9[iVar18];
+                        bVar2 = this_00.Contains(pDVar13.LGJNABFPJOO);
+                        if (!(bVar2))
+                        {
+                            pDVar13 = pLVar9[iVar18];
+                            this_00.Add(pDVar13.LGJNABFPJOO);
+                        }
+                        pDVar13 = pLVar9[iVar18];
+                        bVar2 = pLVar11.Contains(pDVar13.LGJNABFPJOO);
+                        if (!(bVar2))
+                        {
+                            pDVar13 = pLVar9[iVar18];
+                            pLVar11.Add(pDVar13.LGJNABFPJOO);
+                        }
+                        iVar18 = (iVar18) + (1);
+                    }
+                    bVar2 = this.IsCanAction();
+                    if (!(bVar2))
+                    {
+                        this_00.Clear();
+                        pLVar11.Clear();
+                    }
+                    bVar2 = this.IsCanUseSkill(false, false);
+                    if (!(bVar2))
+                    {
+                        this_01 = new();
+                        iVar18 = 0;
+                        while (true)
+                        {
+                            iVar3 = this_00.Count;
+                            if ((iVar3) <= (iVar18))
+                            {
+                                break;
+                            }
+                            pSVar12 = Stage.Instance;
+                            VVar20 = this_00[iVar18];
+                            iVar3 = pSVar12.GetCurrentMapTile(VVar20);
+                            if ((0) < (iVar3))
+                            {
+                                VVar20 = this_00[iVar18];
+                                bVar2 = this_01.Contains(VVar20, BaseUtil.comparerVector2);
+                                if (!(bVar2))
+                                {
+                                    VVar20 = this_00[iVar18];
+                                    this_01.Add(VVar20);
+                                }
+                            }
+                            iVar18 = (iVar18) + (1);
+                        }
+                        iVar18 = 0;
+                        while (true)
+                        {
+                            iVar3 = this_01.Count;
+                            if ((iVar3) <= (iVar18))
+                            {
+                                break;
+                            }
+                            VVar20 = this_01[iVar18];
+                            this_00.Remove(VVar20);
+                            iVar18 = (iVar18) + (1);
+                        }
+                    }
+                    bVar2 = this_00.Contains(this.LGJNABFPJOO);
+                    if (!(bVar2))
+                    {
+                        this_00.Add(this.LGJNABFPJOO);
+                    }
+                    pSVar12 = Stage.Instance;
+                    pSVar12.HideAttackRange(true);
+                    BVar5 = this.NJOPLFPJECE.GetControllerType();
+                    if ((BVar5) == (BattleController.EControlType.PLAYER))
+                    {
+                        bVar2 = this.IsCanAction();
+                        if (bVar2)
+                        {
+                            iVar3 = Mathf.FloorToInt(((int)local_1a0.mTargetTypeEnum) * (0.1f));
+                            if (iVar3 > 0 && iVar3 < 5)
+                            {
+                                MNHMJBLHNJF = DAT_03569560[iVar3 - 1];
+                            }
+                            else
+                            {
+                                MNHMJBLHNJF = GameDefine.ETILE_SHOW_COLOR_TYPE.NONE;
+                            }
+                        }
+                        else
+                        {
+                            MNHMJBLHNJF = GameDefine.ETILE_SHOW_COLOR_TYPE.MY_MEMBER_CAN_NOT_ANYTHING;
+                        }
+                        pSVar12 = Stage.Instance;
+                        var local_258 = local_1a0;
+                        local_258.mWaitingCoolTime_Origin = iVar17;
+                        pSVar12.ShowAttackRange(true, pLVar11, MNHMJBLHNJF, this, local_258);
+                    }
+                    this_02 = TableManager.Instance;
+                    local_1a0_sk = this_02.GetSkillTable(local_1a0.mTableID);
+                    iVar3 = this.NJOPLFPJECE.GetActionPoint();
+                    if ((local_1a0_sk.mUseAP) <= (iVar3))
+                    {
+                        if (local_1a0.mTargetTypeEnum == ESKILL_TARGET_TYPE.EMPTY_TILE_IN_ATTACK_RANGE)
+                        {
+                            pLVar11 = new();
+                            iVar17 = 0;
+                            while (true)
+                            {
+                                iVar3 = this_00.Count;
+                                if ((iVar3) <= (iVar17))
+                                {
+                                    break;
+                                }
+                                pSVar12 = Stage.Instance;
+                                VVar20 = this_00[iVar17];
+                                iVar3 = pSVar12.GetCurrentMapTile(VVar20);
+                                if ((iVar3) < (1))
+                                {
+                                    VVar20 = this_00[iVar17];
+                                    bVar2 = pLVar11.Contains(VVar20, BaseUtil.comparerVector2);
+                                    if (!(bVar2))
+                                    {
+                                        VVar20 = this_00[iVar17];
+                                        pLVar11.Add(VVar20);
+                                    }
+                                }
+                                iVar17 = (iVar17) + (1);
+                            }
+                            iVar17 = 0;
+                            while (true)
+                            {
+                                iVar3 = pLVar11.Count;
+                                if ((iVar3) <= (iVar17))
+                                {
+                                    break;
+                                }
+                                pSVar12 = Stage.Instance;
+                                VVar20 = pLVar11[iVar17];
+                                pSVar12.ShowTileTargetMark(VVar20);
+                                iVar17 = (iVar17) + (1);
+                            }
+                        }
+                        else if ((iVar17 < 1) && (local_1a0.mTypeEnum != ESKILL_TYPE.NON_TARGET_MARK))
+                        {
+                            index = 0;
+                            while (true)
+                            {
+                                iVar3 = pLVar9.Count;
+                                if ((iVar3) <= (index))
+                                {
+                                    break;
+                                }
+                                if ((local_1a0.mTargetTypeEnum) == ESKILL_TARGET_TYPE.MY_FRIEND_EXCEPT_GIMMICK)
+                                {
+                                    pDVar13 = pLVar9[index];
+                                    if ((pDVar13.CNAHPPGCNJK) != ECHARACTER_TYPE.GIMMICK_TOWER)
+                                    {
+                                        pPVar15 = pLVar9[index];
+                                        BKLKAICPMMM = pPVar15.GetUID();
+                                        bVar2 = this.CheckProvocation(BKLKAICPMMM);
+                                        if (bVar2)
+                                        {
+                                            GVar4 = this.GetPartyType();
+                                            pBVar14 = pLVar9[index];
+                                            OICJEJNOPHB = pBVar14.GetPartyType();
+                                            GVar7 = BattleUtility.IsFriendOrFoe(GVar4, OICJEJNOPHB);
+                                            pBVar14 = pLVar9[index];
+                                            bVar2 = GVar7 != (GameDefine.EFRIEND_FOE_TYPE.FOE);
+                                            pBVar14.SetTargetMark(true, bVar2, (local_1a0.mTargetCount) == (100));
+                                        }
+                                    }
+                                }
+                                else if ((local_1a0.mTargetTypeEnum) == ESKILL_TARGET_TYPE.MY_FRIEND_SIDE_EXCEPT_ME_AND_GIMMICK)
+                                {
+                                    pDVar13 = pLVar9[index];
+                                    if ((pDVar13.CNAHPPGCNJK) != ECHARACTER_TYPE.GIMMICK_TOWER)
+                                    {
+                                        iVar3 = this.GetUID();
+                                        pPVar15 = pLVar9[index];
+                                        iVar6 = pPVar15.GetUID();
+                                        if ((iVar3) != (iVar6))
+                                        {
+                                            pPVar15 = pLVar9[index];
+                                            BKLKAICPMMM = pPVar15.GetUID();
+                                            bVar2 = this.CheckProvocation(BKLKAICPMMM);
+                                            if (bVar2)
+                                            {
+                                                GVar4 = this.GetPartyType();
+                                                pBVar14 = pLVar9[index];
+                                                OICJEJNOPHB = pBVar14.GetPartyType();
+                                                GVar7 = BattleUtility.IsFriendOrFoe(GVar4, OICJEJNOPHB);
+                                                pBVar14 = pLVar9[index];
+                                                bVar2 = GVar7 != (GameDefine.EFRIEND_FOE_TYPE.FOE);
+                                                pBVar14.SetTargetMark(true, bVar2, (local_1a0.mTargetCount) == (100));
+                                            }
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    if ((local_1a0.mTargetTypeEnum) == ESKILL_TARGET_TYPE.ENEMY_SIDE_EXCEPT_GIMMICK)
+                                    {
+                                        pDVar13 = pLVar9[index];
+                                        if ((pDVar13.CNAHPPGCNJK) == ECHARACTER_TYPE.GIMMICK_TOWER)
+                                        {
+                                            index = (index) + (1);
+                                            continue;
+                                        }
+                                    }
+                                    pPVar15 = pLVar9[index];
+                                    BKLKAICPMMM = pPVar15.GetUID();
+                                    bVar2 = this.CheckProvocation(BKLKAICPMMM);
+                                    if (bVar2)
+                                    {
+                                        GVar4 = this.GetPartyType();
+                                        pBVar14 = pLVar9[index];
+                                        OICJEJNOPHB = pBVar14.GetPartyType();
+                                        GVar7 = BattleUtility.IsFriendOrFoe(GVar4, OICJEJNOPHB);
+                                        pBVar14 = pLVar9[index];
+                                        bVar2 = GVar7 != (GameDefine.EFRIEND_FOE_TYPE.FOE);
+                                        pBVar14.SetTargetMark(true, bVar2, (local_1a0.mTargetCount) == (100));
+                                    }
+                                }
+                                index = (index) + (1);
+                            }
+                        }
+                    }
+                    if ((local_1a0.mTargetTypeEnum) != ESKILL_TARGET_TYPE.MY_FRIEND)
+                    {
+                        this.SetEnableCollider(false);
+                    }
+                    this.DMLNBJEIOFG.Clear();
+                    this.DMLNBJEIOFG = pLVar10;
+                    if ((local_1a0.mTypeEnum) == (ESKILL_TYPE.REVIVAL_ALL))
+                    {
+                        iVar3 = pLVar10.Count;
+                        if ((iVar3) < (1))
+                        {
+                            GVar4 = this.GetPartyType();
+                            GVar7 = BattleUtility.IsFriendOrFoe(GVar4, GameDefine.EPARTY_TYPE.USER);
+                            pLVar9 = BattleUtility.GetDeadPawnList(GVar7);
+                            iVar17 = 0;
+                            while (true)
+                            {
+                                iVar3 = pLVar9.Count;
+                                if ((iVar3) <= (iVar17))
+                                {
+                                    break;
+                                }
+                                pLVar10 = this.DMLNBJEIOFG;
+                                pPVar15 = pLVar9[iVar17];
+                                iVar3 = pPVar15.GetUID();
+                                pLVar10.Add(iVar3);
+                                iVar17 = (iVar17) + (1);
+                            }
+                        }
+                    }
+                    this_03 = GameInfo.Instance;
+                    GVar8 = this_03.GetStageType();
+                    if (GVar8 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                    {
+                        this.DMLNBJEIOFG.Sort();
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public void AddCurrentHitSpellTargetUIDListForChangeAction(int LAGADCPBHJG)
+    {
+        bool bVar1;
+        List<int> pLVar2;
+
+        pLVar2 = this.HBMPLFNKPJN.mCurrentHitSpellTargetUIDListForChangeAction;
+        bVar1 = pLVar2.Contains(LAGADCPBHJG);
+        if (bVar1)
+        {
+            return;
+        }
+        pLVar2 = this.HBMPLFNKPJN.mCurrentHitSpellTargetUIDListForChangeAction;
+        pLVar2.Add(LAGADCPBHJG);
+        return;
+    }
+
+    public bool InnerCheckTerms_TurnStart1(GameDefine.ESKILL_TERMS_TYPE GGEMJCIGPAO)
+    {
+        int iVar1;
+        bool bVar2;
+        int iVar3;
+        EPARTY_TYPE GVar4;
+        int iVar5;
+        BattlePartyManager pBVar6;
+        BattleParty this_00;
+
+        bVar2 = true;
+        switch (GGEMJCIGPAO)
+        {
+            case GameDefine.ESKILL_TERMS_TYPE.IMMEDIATELY:
+                break;
+            default:
+                bVar2 = false;
+                break;
+            case GameDefine.ESKILL_TERMS_TYPE.DIE_MYMEMBER_EXCEPT_ME:
+                this_00 = this.NJOPLFPJECE;
+                iVar5 = this_00.GetDeadMemberCount(true);
+                bVar2 = (0) < (iVar5);
+                break;
+            case GameDefine.ESKILL_TERMS_TYPE.CHANGE_CURRENT_MY_HP_FROM_OVER50_TO_UNDER_50:
+                iVar5 = this.MMPFLGMBAPB.GetHPValue_Current();
+                iVar3 = this.MMPFLGMBAPB.GetHPValue_Origin();
+                iVar1 = 0;
+                if ((iVar3) != (0))
+                {
+                    iVar1 = ((iVar5) * (100)) / (iVar3);
+                }
+                iVar5 = Mathf.FloorToInt(iVar1);
+                bVar2 = (iVar5) < (51);
+                break;
+            case GameDefine.ESKILL_TERMS_TYPE.CHANGE_CURRENT_MY_HP_FROM_OVER30_TO_UNDER_30:
+                iVar5 = this.MMPFLGMBAPB.GetHPValue_Current();
+                iVar3 = this.MMPFLGMBAPB.GetHPValue_Origin();
+                iVar1 = 0;
+                if ((iVar3) != (0))
+                {
+                    iVar1 = ((iVar5) * (100)) / (iVar3);
+                }
+                iVar5 = Mathf.FloorToInt(iVar1);
+                bVar2 = (iVar5) < (31);
+                break;
+            case GameDefine.ESKILL_TERMS_TYPE.CHANGE_CURRENT_MY_HP_FROM_OVER10_TO_UNDER_10:
+                iVar5 = this.MMPFLGMBAPB.GetHPValue_Current();
+                iVar3 = this.MMPFLGMBAPB.GetHPValue_Origin();
+                iVar1 = 0;
+                if ((iVar3) != (0))
+                {
+                    iVar1 = ((iVar5) * (100)) / (iVar3);
+                }
+                iVar5 = Mathf.FloorToInt(iVar1);
+                bVar2 = (iVar5) < (11);
+                break;
+            case GameDefine.ESKILL_TERMS_TYPE.DIE_ENEMY_MEMBER:
+                GVar4 = this.GetPartyType();
+                if ((GVar4 == (GameDefine.EPARTY_TYPE.USER)) || (GVar4 == (GameDefine.EPARTY_TYPE.USER_FRIEND)))
+                {
+                    pBVar6 = BattlePartyManager.Instance;
+                    this_00 = pBVar6.GetEnemyParty();
+                }
+                else
+                {
+                    pBVar6 = BattlePartyManager.Instance;
+                    this_00 = pBVar6.GetUserParty();
+                }
+                iVar5 = this_00.GetDeadMemberCount(true);
+                bVar2 = (0) < (iVar5);
+                break;
+        }
+        return bVar2;
+    }
+
+    public int RemoveAppliedSpellByCategoryType01(GameDefine.ESPELL_CATEGORY_TYPE_01 LIMBKLLADJK, int IKNPJEDDCOB)
+    {
+        int iVar1;
+        IEnumerator<KeyValuePair<int, AppliedSpellStr>> plVar3;
+        List<int> this_00;
+        bool uVar7;
+        int index;
+        IDictionary<int, AppliedSpellStr> pIVar11;
+
+        pIVar11 = this.JJOEMLCGIMD;
+        plVar3 = pIVar11.GetEnumerator();
+        this_00 = new();
+        do
+        {
+            uVar7 = plVar3.MoveNext();
+            if (!uVar7)
+            {
+                index = 0;
+                while (true)
+                {
+                    iVar1 = this_00.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        break;
+                    }
+                    iVar1 = this_00[index];
+                    this.RemoveAppliedSpellByUID(iVar1);
+                    index = (index) + (1);
+                }
+                iVar1 = this_00.Count;
+                return iVar1;
+            }
+            iVar1 = this_00.Count;
+            if ((IKNPJEDDCOB) <= (iVar1))
+            {
+                index = 0;
+                while (true)
+                {
+                    iVar1 = this_00.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        break;
+                    }
+                    iVar1 = this_00[index];
+                    this.RemoveAppliedSpellByUID(iVar1);
+                    index = (index) + (1);
+                }
+                iVar1 = this_00.Count;
+                return iVar1;
+            }
+            var auStack_3e0 = plVar3.Current;
+            var auStack_220 = auStack_3e0;
+            var auStack_598 = auStack_220.Value;
+            if ((auStack_598.mSpellInfo.mKeepTurn) < (100))
+            {
+                auStack_3e0 = plVar3.Current;
+                auStack_220 = auStack_3e0;
+                auStack_598 = auStack_220.Value;
+                if ((auStack_598.mSpellInfo.mCategoryTypeEnum01) == (LIMBKLLADJK))
+                {
+                    auStack_3e0 = plVar3.Current;
+                    auStack_220 = auStack_3e0;
+                    iVar1 = auStack_220.Key;
+                    this_00.Add(iVar1);
+                }
+            }
+        } while (true);
+    }
+
+    public int RemoveAppliedSpellByCategoryType02(GameDefine.ESPELL_CATEGORY_TYPE_02 PCAFCIFKAOK, int IKNPJEDDCOB)
+    {
+        int iVar1;
+        IEnumerator<KeyValuePair<int, AppliedSpellStr>> plVar3;
+        List<int> this_00;
+        bool uVar7;
+        int index;
+        IDictionary<int, AppliedSpellStr> pIVar11;
+
+        pIVar11 = this.JJOEMLCGIMD;
+        plVar3 = pIVar11.GetEnumerator();
+        this_00 = new();
+        do
+        {
+            uVar7 = plVar3.MoveNext();
+            if (!uVar7)
+            {
+                index = 0;
+                while (true)
+                {
+                    iVar1 = this_00.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        break;
+                    }
+                    iVar1 = this_00[index];
+                    this.RemoveAppliedSpellByUID(iVar1);
+                    index = (index) + (1);
+                }
+                iVar1 = this_00.Count;
+                return iVar1;
+            }
+            iVar1 = this_00.Count;
+            if ((IKNPJEDDCOB) <= (iVar1))
+            {
+                index = 0;
+                while (true)
+                {
+                    iVar1 = this_00.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        break;
+                    }
+                    iVar1 = this_00[index];
+                    this.RemoveAppliedSpellByUID(iVar1);
+                    index = (index) + (1);
+                }
+                iVar1 = this_00.Count;
+                return iVar1;
+            }
+            var auStack_3e0 = plVar3.Current;
+            var auStack_220 = auStack_3e0;
+            var auStack_598 = auStack_220.Value;
+            if ((auStack_598.mSpellInfo.mKeepTurn) < (100))
+            {
+                auStack_3e0 = plVar3.Current;
+                auStack_220 = auStack_3e0;
+                auStack_598 = auStack_220.Value;
+                if ((auStack_598.mSpellInfo.mCategoryTypeEnum02) == (PCAFCIFKAOK))
+                {
+                    auStack_3e0 = plVar3.Current;
+                    auStack_220 = auStack_3e0;
+                    iVar1 = auStack_220.Key;
+                    this_00.Add(iVar1);
+                }
+            }
+        } while (true);
+    }
+
+    public void ApplyKeepHeal(bool IMJIOFNFLHO)
+    {
+        int uVar1;
+        int iVar2;
+        int iVar3;
+        IEnumerator<KeyValuePair<int, AppliedSpellStr>> plVar5;
+        BattlePawnStatus this_00;
+        StringBuilder this_01;
+        UI_Battle this_02;
+        BattlePawn AJJEPFPPHON;
+        BattleRule this_03;
+        bool uVar9;
+        IDictionary<int, AppliedSpellStr> pIVar13;
+        int iVar14;
+        int iVar15;
+        DamageStr GStack_a48;
+        AppliedSpellStr GStack_218;
+        KeyValuePair<int, AppliedSpellStr> local_610;
+        AppliedSpellStr local_610_spell;
+        KeyValuePair<int, AppliedSpellStr> auStack_3d8;
+        AppliedSpellStr local_7d0;
+        AppliedSpellStr local_990;
+
+        pIVar13 = this.JJOEMLCGIMD;
+        plVar5 = pIVar13.GetEnumerator();
+        uVar1 = 0;
+        iVar14 = 0;
+        iVar15 = 0;
+        do
+        {
+            uVar9 = plVar5.MoveNext();
+            if (!uVar9)
+            {
+                if ((iVar14) < (1))
+                {
+                    if (IMJIOFNFLHO)
+                    {
+                        return;
+                    }
+                    this_03 = BattleRule.Instance;
+                    iVar2 = this.GetUID();
+                    this_03.NotifyKeepHealEnd(iVar2);
+                    return;
+                }
+                pIVar13 = this.JJOEMLCGIMD;
+                break;
+            }
+            local_610 = plVar5.Current;
+            auStack_3d8 = local_610;
+            local_7d0 = auStack_3d8.Value;
+            if ((local_7d0.mSpellInfo.mTypeEnum) == (ESPELL_TYPE.KEEP_HEAL))
+            {
+                local_610 = plVar5.Current;
+                auStack_3d8 = local_610;
+                uVar1 = auStack_3d8.Key;
+                local_610 = plVar5.Current;
+                auStack_3d8 = local_610;
+                local_990 = auStack_3d8.Value;
+                iVar14 = (iVar14) + (1);
+                iVar15 = local_990.mSpellInfo.mChangeValue01;
+            }
+        } while (true);
+        local_610_spell = pIVar13[uVar1];
+        GStack_218 = local_610_spell;
+        iVar2 = this.GetAppliedSpellCount();
+        if ((iVar2) < (1))
+        {
+            this_00 = this.GetStatus();
+            iVar2 = this_00.GetHPValue_Origin();
+            iVar3 = Mathf.FloorToInt(10.0f);
+            iVar2 = Mathf.FloorToInt(((iVar15) * ((iVar14) * ((iVar2) * (iVar3)))) * (0.001f));
+            this_01 = new();
+            this.ApplyHeal(GStack_218, iVar2, this_01, true, 0);
+            if (!(IMJIOFNFLHO))
+            {
+                this_03 = BattleRule.Instance;
+                iVar2 = this.GetUID();
+                this_03.NotifyKeepHealEnd(iVar2);
+            }
+            return;
+        }
+        uVar1 = 0;
+    LAB_01705d88:
+        local_610_spell = this.GetAppliedSpell(uVar1);
+        var local_420 = local_610_spell;
+        if ((local_610_spell.mSpellInfo.mTypeEnum) != ESPELL_TYPE.CAN_NOT_HEAL)
+        {
+            uVar1 = (uVar1) + (1);
+            iVar2 = this.GetAppliedSpellCount();
+            if ((iVar2) <= (uVar1))
+            {
+                this_00 = this.GetStatus();
+                iVar2 = this_00.GetHPValue_Origin();
+                iVar3 = Mathf.FloorToInt(10.0f);
+                iVar2 = Mathf.FloorToInt(((iVar15) * ((iVar14) * ((iVar2) * (iVar3)))) * (0.001f));
+                this_01 = new();
+                this.ApplyHeal(GStack_218, iVar2, this_01, true, 0);
+                if (!(IMJIOFNFLHO))
+                {
+                    this_03 = BattleRule.Instance;
+                    iVar2 = this.GetUID();
+                    this_03.NotifyKeepHealEnd(iVar2);
+                }
+                return;
+            }
+            goto LAB_01705d88;
+        }
+        this_02 = UI_Battle.Instance;
+        AJJEPFPPHON = this.GetBattlePawnReference();
+        local_7d0 = local_610_spell;
+        var local_9b0 = local_610_spell.mSpellInfo;
+        var auStack_a00 = local_9b0;
+        auStack_a00.mTypeEnum = ESPELL_TYPE.CAN_NOT_HEAL;
+        GStack_a48 = new(); ;
+        this_02.ShowSpellTextByShowType(GameDefine.ESPELL_TEXT_SHOW_TYPE.SHOW_SPELL_TEXT, AJJEPFPPHON, auStack_a00, 0, GStack_a48);
+        if (IMJIOFNFLHO)
+        {
+            return;
+        }
+        this_03 = BattleRule.Instance;
+        iVar2 = this.GetUID();
+        this_03.NotifyKeepHealEnd(iVar2);
+        return;
+    }
+
+    public bool CheckCounterAttack(BattlePawnSkillStr JLAEHBJFNMH, BattlePawnSpellStr JKAPBKMDFHI)
+    {
+        bool bVar1;
+        BattlePartyManager this_00;
+        BattlePawn pBVar2;
+
+        this_00 = BattlePartyManager.Instance;
+        pBVar2 = this_00.GetPawnByUID(JKAPBKMDFHI.mSourcePawnUID, false);
+        if (((pBVar2.EMMBLDAMCAD) == (false)) || ((JKAPBKMDFHI.mFunctionEnum) != ESPELL_FUNCTION_TYPE.FUNCTION_11))
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            bVar1 = false;
+        }
+        return bVar1;
+    }
+
+    public bool CheckSkill_Rate(BattlePawnSkillStr JLAEHBJFNMH)
+    {
+        int iVar1;
+        RandomClass this_00;
+        this_00 = RandomClass.Instance;
+        iVar1 = this_00.Random_BaseInt(0, 100, true);
+        return (iVar1) <= (JLAEHBJFNMH.mActiveRate_Current);
+    }
+
+    public bool CheckSpell_Rate(BattlePawnSpellStr JKAPBKMDFHI, bool KDODIOJICAM, int DDHHMBJILBJ, int AJHBPPENFGO)
+    {
+        int iVar1;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        RandomClass this_02;
+        int iVar2;
+
+        iVar2 = JKAPBKMDFHI.mActiveRate;
+        this_00 = BattlePartyManager.Instance;
+        iVar1 = this.GetPartyUID();
+        this_01 = this_00.GetPartyByUID(iVar1);
+        iVar1 = this_01.GetCoopJoinPawnCount();
+        if (((1) < (iVar1)) && (KDODIOJICAM))
+        {
+            iVar2 = (iVar1) + ((-(1)) + (iVar2));
+            this.NJOPLFPJECE.SetAddSpellActiveRate_ByCoopAttackBonus((iVar1) + (-(1)));
+        }
+        AJHBPPENFGO = iVar2;
+        this_02 = RandomClass.Instance;
+        iVar1 = this_02.Random_BaseInt(0, 100, true);
+        DDHHMBJILBJ = iVar1;
+        return (iVar1) <= (iVar2);
+    }
+
+    public bool CheckSpell_Terms(BattlePawnSkillStr JLAEHBJFNMH, BattlePawnSpellStr JKAPBKMDFHI, BattlePawn.EPRESPELL_APPLIED_TYPE AGNALDKKOLE, List<int> BJKDLHDBFCJ)
+    {
+        GameDefine.EDIRECTION GVar1;
+        Vector2 VVar2;
+        bool bVar3;
+        EPARTY_TYPE GVar5;
+        EPARTY_TYPE GVar6;
+        GameDefine.EFRIEND_FOE_TYPE GVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        List<BattlePawn> this_00;
+        List<BattlePawn> this_01;
+        BattlePartyManager pBVar11;
+        List<BattlePawn> pLVar12;
+        BattlePawn pBVar13;
+        BattlePawn item;
+        List<BattlePawn> this_02;
+        Pawn pPVar14;
+        List<int> this_03;
+        BattleParty pBVar15;
+        BattlePawnStatus pBVar16;
+        int uVar19;
+        bool cVar18;
+        AppliedSpellStr auStack_240;
+        BattlePawnSkillStr auStack_240_skill;
+
+        iVar10 = JKAPBKMDFHI.mTermsValue;
+        if ((99999) < (iVar10))
+        {
+            this_00 = new();
+            this_01 = new();
+            pBVar11 = BattlePartyManager.Instance;
+            pLVar12 = pBVar11.GetCurrentRoundAllPawnList(true);
+            uVar19 = 0;
+            while (true)
+            {
+                iVar8 = pLVar12.Count;
+                if ((iVar8) <= (uVar19))
+                {
+                    break;
+                }
+                GVar5 = this.GetPartyType();
+                pBVar13 = pLVar12[uVar19];
+                GVar6 = pBVar13.GetPartyType();
+                GVar7 = BattleUtility.IsFriendOrFoe(GVar5, GVar6);
+                if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                {
+                    item = pLVar12[uVar19];
+                    this_02 = this_00;
+                    this_02.Add(item);
+                }
+                else
+                {
+                    GVar5 = this.GetPartyType();
+                    pBVar13 = pLVar12[uVar19];
+                    GVar6 = pBVar13.GetPartyType();
+                    GVar7 = BattleUtility.IsFriendOrFoe(GVar5, GVar6);
+                    if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                    {
+                        item = pLVar12[uVar19];
+                        this_02 = this_01;
+                        this_02.Add(item);
+                    }
+                }
+                uVar19 = (uVar19) + (1);
+            }
+            bVar3 = BattleUtility.GetChainSkillTersmCharGroup(iVar10, out EFRIEND_FOE_TYPE local_84, out int local_88);
+            if (!(bVar3))
+            {
+                bVar3 = false;
+                return bVar3;
+            }
+            if ((local_84) == EFRIEND_FOE_TYPE.FRIEND)
+            {
+                iVar10 = 0;
+                do
+                {
+                    iVar8 = this_00.Count;
+                    if ((iVar8) <= (iVar10))
+                    {
+                        bVar3 = false;
+                        return bVar3;
+                    }
+                    pPVar14 = this_00[iVar10];
+                    iVar8 = pPVar14.GetCharacterGroupUID();
+                    iVar10 = (iVar10) + (1);
+                } while ((iVar8) != (local_88));
+            }
+            else
+            {
+                if ((local_84) != EFRIEND_FOE_TYPE.FOE)
+                {
+                    bVar3 = false;
+                    return bVar3;
+                }
+                iVar10 = 0;
+                do
+                {
+                    iVar8 = this_01.Count;
+                    if ((iVar8) <= (iVar10))
+                    {
+                        bVar3 = false;
+                        return bVar3;
+                    }
+                    pPVar14 = this_01[iVar10];
+                    iVar8 = pPVar14.GetCharacterGroupUID();
+                    iVar10 = (iVar10) + (1);
+                } while ((iVar8) != (local_88));
+            }
+            bVar3 = true;
+            return bVar3;
+        }
+        bVar3 = true;
+        switch (JKAPBKMDFHI.mTermsEnum)
+        {
+            case ESPELL_TERMS_TYPE.CRITICAL_ATTACK_IN_DAMAGE_EVENT:
+                cVar18 = this.HBMPLFNKPJN.mIsCriticalDamageHit;
+                bVar3 = (cVar18) != false;
+                break;
+            case ESPELL_TERMS_TYPE.ATTACK_TARGET_DIED_IN_DAMAGE_EVENT:
+                cVar18 = this.HBMPLFNKPJN.mTargetDead;
+                bVar3 = (cVar18) != false;
+                break;
+            case ESPELL_TERMS_TYPE.ENEMY_IN_MY_RANGE:
+                iVar10 = this.HGFMODNPJIB.mDamageSkillAttackerUID;
+                pBVar11 = BattlePartyManager.Instance;
+                uVar19 = this.HGFMODNPJIB.mDamageSkillAttackerUID;
+                pBVar13 = pBVar11.GetPawnByUID(uVar19, false);
+                VVar2 = this.LGJNABFPJOO;
+                GVar1 = this.PBNDPBLIHGB;
+                GVar5 = this.GetPartyType();
+                iVar8 = this.LDGHLMLGEDA;
+                pLVar12 = BattleUtility.GetTargetListInRange(VVar2, GVar1, GVar5, iVar8, true, GameDefine.ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE, GameDefine.ESKILL_TARGET_TYPE.ENEMY);
+                bVar3 = pLVar12.Contains(pBVar13);
+                bVar3 = ((0) < (iVar10)) && (bVar3);
+                break;
+            case ESPELL_TERMS_TYPE.POWER_HIT:
+                cVar18 = this.NNAHCJADDMG.mIsActivePowerHit;
+                bVar3 = (cVar18) != false;
+                break;
+            case ESPELL_TERMS_TYPE.APPLY_SPELL_WHEN_SPELL_SUCCESS_IN_CURRENT_HIT:
+                bVar3 = (AGNALDKKOLE) == (BattlePawn.EPRESPELL_APPLIED_TYPE.SUCCESS);
+                break;
+            case ESPELL_TERMS_TYPE.APPLY_SPELL_WHEN_SPELL_FAIL_IN_CURRENT_HIT:
+                bVar3 = (AGNALDKKOLE) == (BattlePawn.EPRESPELL_APPLIED_TYPE.FAIL);
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_HP_UNDER_MY_HP:
+                if ((0) < (this.BKMHMGGJMHI))
+                {
+                    pBVar11 = BattlePartyManager.Instance;
+                    pBVar13 = pBVar11.GetPawnByUID(this.BKMHMGGJMHI, false);
+                    pBVar16 = pBVar13.GetStatus();
+                    iVar8 = pBVar16.GetHPValue_Current();
+                    pBVar16 = this.GetStatus();
+                    iVar10 = pBVar16.GetHPValue_Current();
+                    return (iVar8) < (iVar10);
+                }
+                bVar3 = true;
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_HP_OVER_MY_HP:
+                if ((0) < (this.BKMHMGGJMHI))
+                {
+                    pBVar11 = BattlePartyManager.Instance;
+                    pBVar13 = pBVar11.GetPawnByUID(this.BKMHMGGJMHI, false);
+                    pBVar16 = pBVar13.GetStatus();
+                    iVar8 = pBVar16.GetHPValue_Current();
+                    pBVar16 = this.GetStatus();
+                    iVar10 = pBVar16.GetHPValue_Current();
+                    return (iVar10) < (iVar8);
+                }
+                bVar3 = true;
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_DEFENSE_UNDER_MY_DEFENSE_50:
+                if ((0) < (this.BKMHMGGJMHI))
+                {
+                    pBVar11 = BattlePartyManager.Instance;
+                    pBVar13 = pBVar11.GetPawnByUID(this.BKMHMGGJMHI, false);
+                    pBVar16 = pBVar13.GetStatus();
+                    if ((pBVar16) != (null))
+                    {
+                        iVar8 = pBVar16.GetDefenseValue_Current();
+                        pBVar16 = this.GetStatus();
+                        if ((pBVar16) != (null))
+                        {
+                            iVar9 = pBVar16.GetDefenseValue_Current();
+                            iVar9 = Mathf.FloorToInt((iVar9) * (0.5f));
+                            return (iVar8) <= (iVar9);
+                        }
+                    }
+                }
+                bVar3 = true;
+                break;
+            case ESPELL_TERMS_TYPE.ACTION_NOT_YET:
+                this_03 = this.NJOPLFPJECE.GetDidActionPawnUIDList();
+                iVar8 = this.GetUID();
+                bVar3 = this_03.Contains(iVar8);
+                bVar3 = !(bVar3);
+                break;
+            case ESPELL_TERMS_TYPE.GIMMICK_TOWER_IN_CLOSE:
+                pBVar11 = BattlePartyManager.Instance;
+                if ((this.NJOPLFPJECE) != (null))
+                {
+                    GVar5 = this.NJOPLFPJECE.GetPartyType();
+                    if ((pBVar11) != (null))
+                    {
+                        var list = pBVar11.GetCurrentRoundFoeAllPawnUIDList(GVar5, false);
+                        var uVar4 = Inlined.FUN_01712008(list);
+                        return uVar4;
+                    }
+                }
+                break;
+            case ESPELL_TERMS_TYPE.ONLY_ONE_IN_PARTY:
+                iVar10 = this.NJOPLFPJECE.GetMemberCount(false, false);
+                bVar3 = (iVar10) < (2);
+                break;
+            case ESPELL_TERMS_TYPE.NOT_ONLY_ONE_IN_PARTY:
+                iVar10 = this.NJOPLFPJECE.GetMemberCount(false, false);
+                bVar3 = (1) < (iVar10);
+                break;
+            case ESPELL_TERMS_TYPE.MY_PARTY_MEMBER_LESS_THAN_ENEMY_PARTY_MEMBER:
+                if ((0) < (this.BKMHMGGJMHI))
+                {
+                    pBVar11 = BattlePartyManager.Instance;
+                    pBVar13 = pBVar11.GetPawnByUID(this.BKMHMGGJMHI, false);
+                    pBVar11 = BattlePartyManager.Instance;
+                    iVar8 = pBVar13.GetPartyUID();
+                    pBVar15 = pBVar11.GetPartyByUID(iVar8);
+                    iVar8 = this.NJOPLFPJECE.GetMemberCount(false, false);
+                    iVar10 = pBVar15.GetMemberCount(false, false);
+                    return (iVar8) < (iVar10);
+                }
+                bVar3 = true;
+                break;
+            case ESPELL_TERMS_TYPE.SOURCE_HP_FULL:
+                pBVar16 = this.GetStatus();
+                iVar8 = pBVar16.GetHPValue_Current();
+                pBVar16 = this.GetStatus();
+                iVar9 = pBVar16.GetHPValue_Origin();
+                bVar3 = (iVar9) <= (iVar8);
+                break;
+            case ESPELL_TERMS_TYPE.SOURCE_APPLIED_SPELL_SHIELD:
+                auStack_240 = this.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.SHIELD);
+                if ((auStack_240.mSpellInfo.mTableID) < (1))
+                {
+                    auStack_240 = this.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.COUNT_SHIELD);
+                    if ((auStack_240.mSpellInfo.mTableID) < (1))
+                    {
+                        bVar3 = false;
+                        return bVar3;
+                    }
+                }
+                bVar3 = true;
+                break;
+            case ESPELL_TERMS_TYPE.SOURCE_APPLIED_SPELL_INVINCIBLE:
+                auStack_240 = this.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.INVINCIBLE);
+                bVar3 = (0) < (auStack_240.mSpellInfo.mTableID);
+                break;
+            case ESPELL_TERMS_TYPE.ATTACKER_COUNT_OVER_TWO:
+                pBVar11 = BattlePartyManager.Instance;
+                iVar8 = this.GetPartyUID();
+                pBVar15 = pBVar11.GetPartyByUID(iVar8);
+                iVar10 = pBVar15.GetCoopJoinPawnCount();
+                bVar3 = (0) < (iVar10);
+                break;
+            case ESPELL_TERMS_TYPE.ATTACKER_COUNT_OVER_THREE:
+                pBVar11 = BattlePartyManager.Instance;
+                iVar8 = this.GetPartyUID();
+                pBVar15 = pBVar11.GetPartyByUID(iVar8);
+                iVar10 = pBVar15.GetCoopJoinPawnCount();
+                bVar3 = (1) < (iVar10);
+                break;
+            case ESPELL_TERMS_TYPE.ATTACKER_COUNT_OVER_FOUR:
+                pBVar11 = BattlePartyManager.Instance;
+                iVar8 = this.GetPartyUID();
+                pBVar15 = pBVar11.GetPartyByUID(iVar8);
+                iVar10 = pBVar15.GetCoopJoinPawnCount();
+                bVar3 = (2) < (iVar10);
+                break;
+            case ESPELL_TERMS_TYPE.SPELL_TARGET_COUNT_OVER_THREE:
+                iVar10 = BJKDLHDBFCJ.Count;
+                bVar3 = (2) < (iVar10);
+                break;
+            case ESPELL_TERMS_TYPE.SPELL_TARGET_COUNT_OVER_FOUR:
+                iVar8 = BJKDLHDBFCJ.Count;
+                bVar3 = (3) < (iVar8);
+                break;
+            case ESPELL_TERMS_TYPE.SPELL_TARGET_HP_OVER_50:
+                pBVar16 = this.GetStatus();
+                iVar8 = pBVar16.GetHPValue_Current();
+                pBVar16 = this.GetStatus();
+                iVar9 = pBVar16.GetHPValue_Origin();
+                iVar10 = 0;
+                if ((iVar9) != (0))
+                {
+                    iVar10 = (iVar8) / (iVar9);
+                }
+                bVar3 = (0x31) < ((iVar10) * (100));
+                break;
+            case ESPELL_TERMS_TYPE.SPELL_TARGET_HP_UNDER_50:
+                pBVar16 = this.GetStatus();
+                iVar8 = pBVar16.GetHPValue_Current();
+                pBVar16 = this.GetStatus();
+                iVar9 = pBVar16.GetHPValue_Origin();
+                iVar10 = 0;
+                if ((iVar9) != (0))
+                {
+                    iVar10 = (iVar8) / (iVar9);
+                }
+                bVar3 = ((iVar10) * (100)) < (0x32);
+                break;
+            case ESPELL_TERMS_TYPE.COOLTIME_NOT_ZERO_ACTIVE_SKILL2:
+                iVar8 = 1;
+                auStack_240_skill = this.GetNormalSkill(iVar8, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                bVar3 = (0) < (auStack_240_skill.mCoolTime_Current);
+                break;
+            case ESPELL_TERMS_TYPE.COOLTIME_NOT_ZERO_ACTIVE_SKILL3:
+                iVar8 = 2;
+                auStack_240_skill = this.GetNormalSkill(iVar8, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                bVar3 = (0) < (auStack_240_skill.mCoolTime_Current);
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_ATTACK_UNDER_MY_ATTACK:
+                if ((0) < (this.BKMHMGGJMHI))
+                {
+                    pBVar11 = BattlePartyManager.Instance;
+                    pBVar13 = pBVar11.GetPawnByUID(this.BKMHMGGJMHI, false);
+                    pBVar16 = pBVar13.GetStatus();
+                    iVar8 = pBVar16.GetAttackValue_Current();
+                    pBVar16 = this.GetStatus();
+                    iVar10 = pBVar16.GetAttackValue_Current();
+                    return (iVar8) < (iVar10);
+                }
+                bVar3 = true;
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_ATTACK_OVER_MY_ATTACK:
+                if ((0) < (this.BKMHMGGJMHI))
+                {
+                    pBVar11 = BattlePartyManager.Instance;
+                    pBVar13 = pBVar11.GetPawnByUID(this.BKMHMGGJMHI, false);
+                    pBVar16 = pBVar13.GetStatus();
+                    iVar8 = pBVar16.GetAttackValue_Current();
+                    pBVar16 = this.GetStatus();
+                    iVar10 = pBVar16.GetAttackValue_Current();
+                    return (iVar10) < (iVar8);
+                }
+                bVar3 = true;
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_IN_MY_RANGE:
+                if ((0) < (this.BKMHMGGJMHI))
+                {
+                    pBVar11 = BattlePartyManager.Instance;
+                    if ((pBVar11) != (null))
+                    {
+                        pBVar13 = pBVar11.GetPawnByUID(this.BKMHMGGJMHI, false);
+                        VVar2 = this.LGJNABFPJOO;
+                        GVar1 = this.PBNDPBLIHGB;
+                        GVar5 = this.GetPartyType();
+                        iVar8 = this.LDGHLMLGEDA;
+                        bVar3 = BattleUtility.IsTargetInRange(VVar2, GVar1, GVar5, iVar8, true, GameDefine.ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE, GameDefine.ESKILL_TARGET_TYPE.ENEMY, pBVar13);
+                        return bVar3;
+                    }
+                }
+                bVar3 = true;
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_STAMP_DEBUFF_FROST_HAVE_OVER_ONE:
+                iVar10 = this.GetAppliedSpellCountBySpellType(GameDefine.ESPELL_TYPE.STAMP_DEBUFF_FROST, false);
+                bVar3 = (0) < (iVar10);
+                break;
+            case ESPELL_TERMS_TYPE.SOURCE_HIDE:
+                auStack_240 = this.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.HIDE);
+                if ((0) < (auStack_240.mSpellInfo.mTableID))
+                {
+                    bVar3 = true;
+                    break;
+                }
+                cVar18 = this.NNAHCJADDMG.mIsHide;
+                bVar3 = (cVar18) != false;
+                break;
+            case ESPELL_TERMS_TYPE.SOURCE_NOT_APPLIED_BOSSSHIELD_AND_WEAKNAKEDNESS:
+                auStack_240 = this.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.BOSS_SHIELD);
+                var auStack_240_1 = this.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.WEAK_NAKEDNESS);
+                if (((0) < (auStack_240.mSpellInfo.mTableID)) || 0 < auStack_240_1.mSpellInfo.mTableID)
+                {
+                    bVar3 = false;
+                    return bVar3;
+                }
+                bVar3 = true;
+                break;
+            case ESPELL_TERMS_TYPE.SOURCE_NOT_APPLIED_BOSSSHIELD:
+                auStack_240 = this.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.BOSS_SHIELD);
+                bVar3 = (auStack_240.mSpellInfo.mTableID) < (1);
+                break;
+            case ESPELL_TERMS_TYPE.SOURCE_APPLIED_OVERLAPSTAMP_5:
+                auStack_240 = this.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.OVERLAP_STAMP);
+                bVar3 = (4) < (auStack_240.mSpellInfo.mChangeValue01);
+                break;
+            case ESPELL_TERMS_TYPE.SOURCE_APPLIED_OVERLAPSTAMP_10:
+                auStack_240 = this.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.OVERLAP_STAMP);
+                bVar3 = (9) < (auStack_240.mSpellInfo.mChangeValue01);
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_COUNT_ONE_BELOW:
+                iVar10 = BJKDLHDBFCJ.Count;
+                bVar3 = (iVar10) < (2);
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_COUNT_TWO_BELOW:
+                iVar8 = BJKDLHDBFCJ.Count;
+                bVar3 = (iVar8) < (3);
+                break;
+            case ESPELL_TERMS_TYPE.TARGET_APPLIED_OVER_KEEPDAMAGE_5:
+                pBVar11 = BattlePartyManager.Instance;
+                pBVar13 = pBVar11.GetPawnByUID(this.BKMHMGGJMHI, false);
+                bVar3 = pBVar13 == null;
+                if (!(bVar3))
+                {
+                    iVar8 = pBVar13.GetAppliedSpellCountBySpellType(GameDefine.ESPELL_TYPE.KEEP_DAMAGE, false);
+                    if ((4) < (iVar8))
+                    {
+                        bVar3 = true;
+                        break;
+                    }
+                }
+                bVar3 = false;
+                break;
+        }
+        return bVar3;
+    }
+
+    public List<int> CheckSpell_Target(BattlePawnSpellStr JKAPBKMDFHI, List<int> JDKIJCPHLCC, List<int> CGAJFIPPALH)
+    {
+        int iVar1;
+        int uVar3;
+        bool bVar4;
+        int iVar5;
+        EPARTY_TYPE GVar6;
+        EPARTY_TYPE GVar7;
+        GameDefine.EFRIEND_FOE_TYPE GVar8;
+        int iVar9;
+        int iVar10;
+        int uVar11;
+        int iVar12;
+        List<int> pLVar13;
+        BattlePartyManager pBVar14;
+        BattlePawn pBVar15;
+        List<int> this_00;
+        List<BattlePawn> this_01;
+        TableManager pTVar16;
+        BattlePawnStatus pBVar17;
+        List<int> pLVar18;
+        RandomClass pRVar19;
+        int index;
+        CharacterTableStr GStack_128;
+        ESPELL_TARGET_GROUP_TYPE uVar2;
+
+        pLVar13 = new();
+        uVar2 = JKAPBKMDFHI.mTargetGroupEnum;
+        pLVar18 = CGAJFIPPALH;
+        if (uVar2 != ESPELL_TARGET_GROUP_TYPE.IN_SKILL_TARGET)
+        {
+            pLVar18 = JDKIJCPHLCC;
+        }
+        if (uVar2 != ESPELL_TARGET_GROUP_TYPE.IN_SKILL_TARGET && uVar2 != ESPELL_TARGET_GROUP_TYPE.ALL_SKILL_TARGET)
+        {
+            pLVar18 = pLVar13;
+        }
+        if (uVar2 == ESPELL_TARGET_GROUP_TYPE.OUT_SKILL_TARGET)
+        {
+            iVar10 = 0;
+            while (true)
+            {
+                iVar5 = JDKIJCPHLCC.Count;
+                if ((iVar5) <= (iVar10))
+                {
+                    break;
+                }
+                iVar5 = JDKIJCPHLCC[iVar10];
+                bVar4 = CGAJFIPPALH.Contains(iVar5);
+                if (!(bVar4))
+                {
+                    iVar5 = JDKIJCPHLCC[iVar10];
+                    pLVar13.Add(iVar5);
+                }
+                iVar10 = (iVar10) + (1);
+            }
+        }
+        pBVar14 = BattlePartyManager.Instance;
+        pBVar15 = pBVar14.GetPawnByUID(JKAPBKMDFHI.mSourcePawnUID, false);
+        this_00 = new();
+        this_01 = new();
+        pLVar13 = pLVar18;
+        switch (JKAPBKMDFHI.mTargetEnum)
+        {
+            case ESPELL_TARGET_TYPE.ME:
+                iVar5 = this.GetUID();
+                this_00.Add(iVar5);
+                pLVar13 = this_00;
+                break;
+            case ESPELL_TARGET_TYPE.FREEZED:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    bVar4 = pBVar15.IsAppliedSpell(GameDefine.ESPELL_TYPE.FREEZE, false);
+                    if (bVar4)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.NOT_ACTION:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    uVar11 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(uVar11, false);
+                    bVar4 = pBVar15.IsAppliedSpell_NotAction();
+                    if (bVar4)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.SELECT_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        goto switchD_01712e14_caseD_1;
+                    }
+                    iVar1 = this.BKMHMGGJMHI;
+                    iVar5 = pLVar18[iVar10];
+                    if ((iVar1) == (iVar5))
+                    {
+                        break;
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                iVar5 = pLVar18[iVar10];
+                this_00.Add(iVar5);
+                pLVar13 = this_00;
+                break;
+            case ESPELL_TARGET_TYPE.NOT_SELECT_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    iVar1 = this.BKMHMGGJMHI;
+                    iVar5 = pLVar18[iVar10];
+                    if ((iVar1) != (iVar5))
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.SWOON_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    bVar4 = pBVar15.IsAppliedSpell(GameDefine.ESPELL_TYPE.SWOON, false);
+                    if (bVar4)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.SLEEP_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    bVar4 = pBVar15.IsAppliedSpell(GameDefine.ESPELL_TYPE.SLEEP, false);
+                    if (bVar4)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.MY_PARTY:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    uVar11 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(uVar11, false);
+                    GVar6 = this.GetPartyType();
+                    GVar7 = pBVar15.GetPartyType();
+                    GVar8 = BattleUtility.IsFriendOrFoe(GVar6, GVar7);
+                    if (GVar8 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.ENEMY_PARTY:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    uVar11 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(uVar11, false);
+                    GVar6 = this.GetPartyType();
+                    GVar7 = pBVar15.GetPartyType();
+                    GVar8 = BattleUtility.IsFriendOrFoe(GVar6, GVar7);
+                    if (GVar8 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.SKILL_TARGET_ALL_EXCEPT_ME:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    iVar5 = pLVar18[iVar10];
+                    iVar12 = pBVar15.GetUID();
+                    if ((iVar5) != (iVar12))
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.STONED:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    bVar4 = pBVar15.IsAppliedSpell(GameDefine.ESPELL_TYPE.STONE, false);
+                    if (bVar4)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.SILENTED:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    bVar4 = pBVar15.IsAppliedSpell(GameDefine.ESPELL_TYPE.SILENT, false);
+                    if (bVar4)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.MUTATIONED:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    bVar4 = pBVar15.IsAppliedSpell(GameDefine.ESPELL_TYPE.MUTATION, false);
+                    if (bVar4)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.SKILL_TARGET_ALL_EXCEPT_NEXUS:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    if ((pBVar15.KGHDLGJPMPD) == (false))
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.BOSS:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    if ((pBVar15.CNAHPPGCNJK) == ECHARACTER_TYPE.BOSS)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.GIMMICK_TOWER:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    if ((pBVar15.CNAHPPGCNJK) == ECHARACTER_TYPE.GIMMICK_TOWER)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.HP_PERCENT_LOWEST_IN_SOURCE_PARTY:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    uVar11 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(uVar11, false);
+                    iVar5 = this.GetPartyUID();
+                    iVar12 = pBVar15.GetPartyUID();
+                    if ((iVar5) == (iVar12))
+                    {
+                        this_01.Add(pBVar15);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                uVar11 = 0;
+                index = -1;
+                iVar10 = 9999999;
+                while (true)
+                {
+                    iVar5 = this_01.Count;
+                    if ((iVar5) <= (uVar11))
+                    {
+                        break;
+                    }
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar5 = pBVar17.GetHPValue_Current();
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar12 = pBVar17.GetHPValue_Origin();
+                    iVar1 = 0;
+                    if ((iVar12) != (0))
+                    {
+                        iVar1 = ((iVar5) * (100)) / (iVar12);
+                    }
+                    iVar5 = Mathf.FloorToInt((iVar1) * (1000.0f));
+                    iVar5 = Mathf.FloorToInt((iVar5) * (0.001f));
+                    uVar3 = uVar11;
+                    if ((iVar10) <= (iVar5))
+                    {
+                        iVar5 = iVar10;
+                        uVar3 = index;
+                    }
+                    index = uVar3;
+                    uVar11 = (uVar11) + (1);
+                    iVar10 = iVar5;
+                }
+                pLVar13 = this_00;
+                if ((-(1)) < (index))
+                {
+                    iVar5 = this_01[index].GetUID();
+                    this_00.Add(iVar5);
+                    pLVar13 = this_00;
+                }
+                break;
+            case ESPELL_TARGET_TYPE.CURRENT_ATTACK_VALUE_HIGHEST_IN_SOURCE_PARTY:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    uVar11 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(uVar11, false);
+                    iVar5 = this.GetPartyUID();
+                    iVar12 = pBVar15.GetPartyUID();
+                    if ((iVar5) == (iVar12))
+                    {
+                        this_01.Add(pBVar15);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                uVar11 = 0;
+                iVar5 = 0;
+                index = -1;
+                while (true)
+                {
+                    iVar12 = this_01.Count;
+                    if ((iVar12) <= (uVar11))
+                    {
+                        break;
+                    }
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar12 = pBVar17.GetHPValue_Current();
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar9 = pBVar17.GetHPValue_Origin();
+                    iVar10 = 0;
+                    if ((iVar9) != (0))
+                    {
+                        iVar10 = ((iVar12) * (100)) / (iVar9);
+                    }
+                    iVar12 = Mathf.FloorToInt((iVar10) * (1000.0f));
+                    Mathf.FloorToInt((iVar12) * (0.001f));
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar12 = pBVar17.GetAttackValue_Current();
+                    if ((iVar5) < (iVar12))
+                    {
+                        pBVar15 = this_01[uVar11];
+                        pBVar17 = pBVar15.GetStatus();
+                        iVar5 = pBVar17.GetAttackValue_Current();
+                        index = uVar11;
+                    }
+                    uVar11 = (uVar11) + (1);
+                }
+                pLVar13 = this_00;
+                if ((index) < (0))
+                {
+                    break;
+                }
+                iVar5 = this_01[index].GetUID();
+                this_00.Add(iVar5);
+                pLVar13 = this_00;
+                break;
+            case ESPELL_TARGET_TYPE.RANDOM_IN_SOURCE_PARTY:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    uVar11 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(uVar11, false);
+                    iVar5 = this.GetPartyUID();
+                    iVar12 = pBVar15.GetPartyUID();
+                    if ((iVar5) == (iVar12))
+                    {
+                        this_01.Add(pBVar15);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                iVar10 = this_01.Count;
+                pLVar13 = this_00;
+                if ((iVar10) < (1))
+                {
+                    break;
+                }
+                pRVar19 = RandomClass.Instance;
+                iVar5 = this_01.Count;
+                iVar5 = pRVar19.Random_BaseInt(0, iVar5, true);
+                iVar5 = this_01[iVar5].GetUID();
+                this_00.Add(iVar5);
+                pLVar13 = this_00;
+                break;
+            case ESPELL_TARGET_TYPE.HP_PERCENT_LOWEST:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    this_01.Add(pBVar15);
+                    iVar10 = (iVar10) + (1);
+                }
+                uVar11 = 0;
+                index = -1;
+                iVar10 = 9999999;
+                while (true)
+                {
+                    iVar5 = this_01.Count;
+                    if ((iVar5) <= (uVar11))
+                    {
+                        break;
+                    }
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar5 = pBVar17.GetHPValue_Current();
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar12 = pBVar17.GetHPValue_Origin();
+                    iVar1 = 0;
+                    if ((iVar12) != (0))
+                    {
+                        iVar1 = ((iVar5) * (100)) / (iVar12);
+                    }
+                    iVar5 = Mathf.FloorToInt((iVar1) * (1000.0f));
+                    iVar5 = Mathf.FloorToInt((iVar5) * (0.001f));
+                    uVar3 = uVar11;
+                    if ((iVar10) <= (iVar5))
+                    {
+                        iVar5 = iVar10;
+                        uVar3 = index;
+                    }
+                    index = uVar3;
+                    uVar11 = (uVar11) + (1);
+                    iVar10 = iVar5;
+                }
+                pLVar13 = this_00;
+                if ((-(1)) < (index))
+                {
+                    iVar5 = this_01[index].GetUID();
+                    this_00.Add(iVar5);
+                    pLVar13 = this_00;
+                }
+                break;
+            case ESPELL_TARGET_TYPE.ATTACK_VALUE_HIGHEST:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    this_01.Add(pBVar15);
+                    iVar10 = (iVar10) + (1);
+                }
+                uVar11 = 0;
+                iVar5 = 0;
+                index = -1;
+                while (true)
+                {
+                    iVar12 = this_01.Count;
+                    if ((iVar12) <= (uVar11))
+                    {
+                        break;
+                    }
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar12 = pBVar17.GetHPValue_Current();
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar9 = pBVar17.GetHPValue_Origin();
+                    iVar10 = 0;
+                    if ((iVar9) != (0))
+                    {
+                        iVar10 = ((iVar12) * (100)) / (iVar9);
+                    }
+                    iVar12 = Mathf.FloorToInt((iVar10) * (1000.0f));
+                    Mathf.FloorToInt((iVar12) * (0.001f));
+                    pBVar15 = this_01[uVar11];
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar12 = pBVar17.GetAttackValue_Current();
+                    if ((iVar5) < (iVar12))
+                    {
+                        pBVar15 = this_01[uVar11];
+                        pBVar17 = pBVar15.GetStatus();
+                        iVar5 = pBVar17.GetAttackValue_Current();
+                        index = uVar11;
+                    }
+                    uVar11 = (uVar11) + (1);
+                }
+                pLVar13 = this_00;
+                if ((index) < (0))
+                {
+                    break;
+                }
+                iVar5 = this_01[index].GetUID();
+                this_00.Add(iVar5);
+                pLVar13 = this_00;
+                break;
+            case ESPELL_TARGET_TYPE.RANDOM:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    this_01.Add(pBVar15);
+                    iVar10 = (iVar10) + (1);
+                }
+                iVar10 = this_01.Count;
+                pLVar13 = this_00;
+                if ((iVar10) < (1))
+                {
+                    break;
+                }
+                pRVar19 = RandomClass.Instance;
+                iVar5 = this_01.Count;
+                iVar5 = pRVar19.Random_BaseInt(0, iVar5, true);
+                iVar5 = this_01[iVar5].GetUID();
+                this_00.Add(iVar5);
+                pLVar13 = this_00;
+                break;
+            case ESPELL_TARGET_TYPE.ME_AND_TARGET:
+                iVar5 = this.GetUID();
+                this_00.Add(iVar5);
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        goto switchD_01712e14_caseD_1;
+                    }
+                    iVar1 = this.BKMHMGGJMHI;
+                    iVar5 = pLVar18[iVar10];
+                    if ((iVar1) == (iVar5))
+                    {
+                        break;
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                iVar5 = pLVar18[iVar10];
+                this_00.Add(iVar5);
+                pLVar13 = this_00;
+                break;
+            case ESPELL_TARGET_TYPE.ATTACK_RANGE_ROOK_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    if ((pBVar15.GDOBJHAKGOO) == ECHAR_ATTACK_RANGE_TYPE.ROOK)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.ATTACK_RANGE_BISHOP_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    if ((pBVar15.GDOBJHAKGOO) == ECHAR_ATTACK_RANGE_TYPE.BISHOP)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.ATTACK_RANGE_KING_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    if ((pBVar15.GDOBJHAKGOO) == ECHAR_ATTACK_RANGE_TYPE.KING)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.ATTACK_RANGE_KNIGHT_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    if ((pBVar15.GDOBJHAKGOO) == ECHAR_ATTACK_RANGE_TYPE.KNIGHT)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.ATTACK_RANGE_QUEEN_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    if ((pBVar15.GDOBJHAKGOO) == ECHAR_ATTACK_RANGE_TYPE.QUEEN)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.CHARACTER_STAT_TYPE_HP_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    pTVar16 = TableManager.Instance;
+                    iVar5 = pBVar15.GetCharacterTableID();
+                    GStack_128 = pTVar16.GetCharacterTable(iVar5);
+                    if ((GStack_128.mCharacterStatType) == ECHARACTER_STAT_TYPE.HP)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.CHARACTER_STAT_TYPE_ATTACK_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    pTVar16 = TableManager.Instance;
+                    iVar5 = pBVar15.GetCharacterTableID();
+                    GStack_128 = pTVar16.GetCharacterTable(iVar5);
+                    if ((GStack_128.mCharacterStatType) == ECHARACTER_STAT_TYPE.ATTACK)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.CHARACTER_STAT_TYPE_DEFENSE_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    pTVar16 = TableManager.Instance;
+                    iVar5 = pBVar15.GetCharacterTableID();
+                    GStack_128 = pTVar16.GetCharacterTable(iVar5);
+                    if ((GStack_128.mCharacterStatType) == ECHARACTER_STAT_TYPE.DEFENSE)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.CHARACTER_STAT_TYPE_SUPPORT_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    pTVar16 = TableManager.Instance;
+                    iVar5 = pBVar15.GetCharacterTableID();
+                    GStack_128 = pTVar16.GetCharacterTable(iVar5);
+                    if ((GStack_128.mCharacterStatType) == ECHARACTER_STAT_TYPE.SUPPORT)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.REDUCE_ATTACK_RANGE_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    bVar4 = pBVar15.IsAppliedSpell(GameDefine.ESPELL_TYPE.REDUCE_ATTACK_RANGE, false);
+                    if (bVar4)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.SHIELD_APPLIED_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    bVar4 = pBVar15.IsAppliedSpell(GameDefine.ESPELL_TYPE.SHIELD, false);
+                    if (bVar4)
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.STAMP_FIVE_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    iVar5 = pBVar15.GetAppliedSpellCountBySpellType(GameDefine.ESPELL_TYPE.STAMP_DEBUFF, true);
+                    if ((4) < (iVar5))
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.STAMP_ONE_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    iVar5 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(iVar5, false);
+                    iVar5 = pBVar15.GetAppliedSpellCountBySpellType(GameDefine.ESPELL_TYPE.STAMP_DEBUFF, true);
+                    if ((0) < (iVar5))
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.CURRENT_HP_OVER_50_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    uVar11 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(uVar11, false);
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar5 = pBVar17.GetHPValue_Current();
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar12 = pBVar17.GetHPValue_Origin();
+                    iVar12 = Mathf.FloorToInt((iVar12) * (0.5f));
+                    if ((iVar12) <= (iVar5))
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+            case ESPELL_TARGET_TYPE.CURRENT_HP_BELOW_50_TARGET:
+                iVar10 = 0;
+                while (true)
+                {
+                    iVar5 = pLVar18.Count;
+                    pLVar13 = this_00;
+                    if ((iVar5) <= (iVar10))
+                    {
+                        break;
+                    }
+                    pBVar14 = BattlePartyManager.Instance;
+                    uVar11 = pLVar18[iVar10];
+                    pBVar15 = pBVar14.GetPawnByUID(uVar11, false);
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar5 = pBVar17.GetHPValue_Current();
+                    pBVar17 = pBVar15.GetStatus();
+                    iVar12 = pBVar17.GetHPValue_Origin();
+                    iVar12 = Mathf.FloorToInt((iVar12) * (0.5f));
+                    if ((iVar5) < (iVar12))
+                    {
+                        iVar5 = pLVar18[iVar10];
+                        this_00.Add(iVar5);
+                    }
+                    iVar10 = (iVar10) + (1);
+                }
+                break;
+        }
+    switchD_01712e14_caseD_1:
+        pLVar18 = new();
+        iVar10 = 0;
+        if ((JKAPBKMDFHI.mTargetCount) != (1))
+        {
+            iVar10 = 0x10b;
+        }
+        if ((iVar10) == (0))
+        {
+            iVar5 = pLVar13.Count;
+            if ((0) < (iVar5))
+            {
+                pRVar19 = RandomClass.Instance;
+                iVar5 = pLVar13.Count;
+                iVar5 = pRVar19.Random_BaseInt(0, iVar5, true);
+                iVar5 = pLVar13[iVar5];
+                pLVar18.Add(iVar5);
+            }
+        }
+        else if (iVar10 == 0x10b)
+        {
+            iVar10 = 0;
+            while (true)
+            {
+                iVar5 = pLVar13.Count;
+                if ((iVar5) <= (iVar10))
+                {
+                    break;
+                }
+                iVar5 = pLVar13[iVar10];
+                pLVar18.Add(iVar5);
+                iVar10 = (iVar10) + (1);
+            }
+        }
+        return pLVar18;
     }
 }

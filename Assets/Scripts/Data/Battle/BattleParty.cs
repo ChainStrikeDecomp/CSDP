@@ -1788,4 +1788,18 @@ public class BattleParty
         return this.PDPODKMDLOD;
     }
 
+    public bool IsApplySpellCheckByGroupValue(int DHGPFPDGNGL)
+    {
+        bool bVar1;
+        if ((0) < (DHGPFPDGNGL))
+        {
+            bVar1 = this.GOPPHBPBLCK.Contains(DHGPFPDGNGL);
+            if (bVar1)
+            {
+                return false;
+            }
+            this.GOPPHBPBLCK.Add(DHGPFPDGNGL);
+        }
+        return true;
+    }
 }

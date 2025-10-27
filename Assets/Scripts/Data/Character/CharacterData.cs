@@ -721,4 +721,8 @@ public class CharacterData : MonoBehaviour
         return this.PatternJumpRunSpeed;
     }
 
+    public Vector3 GetOffsetUIDamage()
+    {
+        return this.OffsetUIDamage;
+    }
 }

@@ -98,23 +98,23 @@ public class UI_UPScrollViewReuse : MonoBehaviour
         get
         {
             UIDrawCall.Clipping UVar1;
-            Vector2 uStack_50;
+            float fVar2;
+            Vector3 VVar3;
             Vector2 VVar5;
             Vector2 VVar4;
-            float fVar2;
+            Bounds uStack_50;
 
-            uStack_50 = IHAELPJIHFN.center;
-            VVar5 = uStack_50 * 2.0f;
-
-            UVar1 = DIPAEFNKOJG.clipping;
-            if (UVar1 == UIDrawCall.Clipping.SoftClip)
+            uStack_50 = this.IHAELPJIHFN;
+            VVar3 = Inlined.FUN_01526914(uStack_50);
+            VVar5.y = VVar3.x;
+            UVar1 = this.DIPAEFNKOJG.clipping;
+            if ((UVar1) == (UIDrawCall.Clipping.SoftClip))
             {
-                VVar4 = DIPAEFNKOJG.clipSoftness;
-                VVar5.y = VVar5.y + VVar4.y + VVar4.y;
+                VVar4 = this.DIPAEFNKOJG.clipSoftness;
+                VVar5.y = (VVar5.y) + ((VVar4.y) + (VVar4.y));
             }
-
-            fVar2 = DIPAEFNKOJG.width;
-            return fVar2 < VVar5.y;
+            fVar2 = this.DIPAEFNKOJG.width;
+            return (fVar2) < (VVar5.y);
         }
     }
 
@@ -123,23 +123,23 @@ public class UI_UPScrollViewReuse : MonoBehaviour
         get
         {
             UIDrawCall.Clipping UVar1;
-            Vector2 uStack_50;
-            Vector2 VVar5;
-            Vector2 VVar4;
             float fVar2;
+            float fVar3;
+            Vector3 VVar4;
+            Vector2 VVar5;
+            Bounds BStack_50;
 
-            uStack_50 = IHAELPJIHFN.center;
-            VVar5 = uStack_50 * 2.0f;
-
-            UVar1 = DIPAEFNKOJG.clipping;
-            if (UVar1 == UIDrawCall.Clipping.SoftClip)
+            BStack_50 = this.IHAELPJIHFN;
+            VVar4 = Inlined.FUN_01526914(BStack_50);
+            fVar3 = VVar4.y;
+            UVar1 = this.DIPAEFNKOJG.clipping;
+            if ((UVar1) == (UIDrawCall.Clipping.SoftClip))
             {
-                VVar4 = DIPAEFNKOJG.clipSoftness;
-                VVar5.x = VVar5.x + VVar4.x + VVar4.x;
+                VVar5 = this.DIPAEFNKOJG.clipSoftness;
+                fVar3 = (fVar3) + ((VVar5.x) + (VVar5.x));
             }
-
-            fVar2 = DIPAEFNKOJG.width;
-            return fVar2 < VVar5.x;
+            fVar2 = this.DIPAEFNKOJG.height;
+            return (fVar2) < (fVar3);
         }
     }
 

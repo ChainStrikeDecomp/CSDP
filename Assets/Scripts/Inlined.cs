@@ -1164,4 +1164,19 @@ public static class Inlined
     {
         param_1 = param_2;
     }
+
+    public static bool FUN_0160dc58(AnimatorStateInfo param_1, string param_2)
+    {
+        return param_1.IsName(param_2);
+    }
+
+    public static float FUN_0160dcb0(AnimatorStateInfo param_1)
+    {
+        return param_1.normalizedTime;
+    }
+
+    internal static Vector3 FUN_01526914(Bounds param_1)
+    {
+        return param_1.extents * 2.0f;
+    }
 }

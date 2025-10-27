@@ -209,4 +209,95 @@ public class UI_Battle_Boss_Appear : BaseSubUI
         this.StartCoroutine(routine);
         return;
     }
+
+    public IEnumerator EndAni()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        GameObject BGPFPBHEKJL;
+        WaitForSeconds pWVar1;
+        UI_Battle_Boss_Appear this_00;
+
+        this_00 = this;
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_00.MCFJIPGEHJB.Invoke();
+                BGPFPBHEKJL = this_00.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_00) != (null))
+                {
+                    pWVar1 = this_00.CGHIBKNHPKD;
+                    DKPPOLODFOJ = 1;
+                    HNDLHAEMIJF = pWVar1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+    }
+
+    public IEnumerator StartBright()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+        float BCLFKKDDFOJ = 0;
+
+        UI_Battle_Boss_Appear this_00;
+        float fVar1;
+        float fVar2;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                this_00 = this;
+                fVar2 = BCLFKKDDFOJ;
+                DKPPOLODFOJ = -(1);
+                fVar1 = Time.fixedDeltaTime;
+                fVar2 = (fVar2) + ((fVar1) + (fVar1));
+                BCLFKKDDFOJ = fVar2;
+                this_00.CBPFOBOBICF.SetFloat("_Brightness", fVar2);
+                if ((1.0) < (BCLFKKDDFOJ))
+                {
+                    this_00.StartBossAni();
+                    yield break;
+                }
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                BCLFKKDDFOJ = 0.0f;
+            }
+            HNDLHAEMIJF = null;
+            DKPPOLODFOJ = 1;
+            yield return HNDLHAEMIJF; continue;
+        }
+    }
+
+    public void StartBossAni()
+    {
+        bool bVar1;
+        Animation x;
+
+        x = this.BGFNHFJKCBK;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.BGFNHFJKCBK.Play();
+            return;
+        }
+        return;
+    }
 }

@@ -732,4 +732,46 @@ public class BattlePawnStatus : UnityEngine.Object
         this.CopyStatusForMutation_New(NMEMAMKOHOK, IINFILAAHMA);
         return;
     }
+
+    public void CopyStatusForMutation_New(BattlePawnStatus NMEMAMKOHOK, bool IINFILAAHMA)
+    {
+        int LEAMPJFHAOA;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        TableManager this_00;
+        GameTableDataStr GVar8;
+
+        if (IINFILAAHMA)
+        {
+            this.IPHAGELHNPP = NMEMAMKOHOK.IPHAGELHNPP;
+            this.BFIPKDKNEIG = NMEMAMKOHOK.BFIPKDKNEIG;
+            this.GJDOHNNONPF = this.BFIPKDKNEIG;
+        }
+        else
+        {
+            this.GJDOHNNONPF = this.BFIPKDKNEIG;
+        }
+        this.GJDOHNNONPF.mHPValue = NMEMAMKOHOK.GJDOHNNONPF.mHPValue;
+        this_00 = TableManager.Instance;
+        GVar8 = this_00.GetGameInfo(0x927c9, 0);
+        if (IINFILAAHMA)
+        {
+            iVar3 = this.GetAttackValue_Origin();
+            iVar4 = Mathf.FloorToInt(10.0f);
+            iVar5 = this.GetAttackValue_Current();
+            iVar3 = Mathf.FloorToInt(((iVar3) * ((GVar8.mValue01) * (iVar4))) * (0.001f));
+            LEAMPJFHAOA = (iVar5) - (iVar3);
+            this.SetAttackValue_Current(LEAMPJFHAOA);
+            iVar3 = this.GetCoopAttackValue_Origin();
+            iVar4 = Mathf.FloorToInt(10.0f);
+            iVar5 = this.GetCoopAttackValue_Current();
+            iVar3 = Mathf.FloorToInt(((iVar3) * ((GVar8.mValue01) * (iVar4))) * (0.001f));
+            this.SetCoopAttackValue_Current((iVar5) - (iVar3));
+            this.SetAttackValue_Origin(LEAMPJFHAOA);
+            this.SetCoopAttackValue_Origin((iVar5) - (iVar3));
+            return;
+        }
+        return;
+    }
 }
