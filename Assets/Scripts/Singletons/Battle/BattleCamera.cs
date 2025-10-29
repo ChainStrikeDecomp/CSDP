@@ -100,6 +100,38 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         }
     }
 
+    public float PhaseChangeSpell
+    {
+        get
+        {
+            bool bVar1;
+            GameInfo pGVar2;
+            Dictionary<ESTAGE_TYPE, CameraParameterStr> pDVar3;
+            CameraParameterStr BStack_1f8;
+            StageStr auStack_138;
+            CameraParameterStr auStack_138_cm;
+
+            pDVar3 = this.OOJHBADHOKK;
+            pGVar2 = GameInfo.Instance;
+            auStack_138 = pGVar2.CurrentStage;
+            bVar1 = pDVar3.ContainsKey(auStack_138.mStage_type);
+            if (bVar1)
+            {
+                pDVar3 = this.OOJHBADHOKK;
+                pGVar2 = GameInfo.Instance;
+                auStack_138 = pGVar2.CurrentStage;
+                BStack_1f8 = pDVar3[auStack_138.mStage_type];
+                return BStack_1f8.mPhaseChangeSpell.mValue;
+            }
+            if ((this.OOJHBADHOKK) != (null))
+            {
+                auStack_138_cm = this.OOJHBADHOKK[0];
+                return auStack_138_cm.mPhaseChangeSpell.mValue;
+            }
+            return 0;
+        }
+    }
+
     public enum TargetType
     {
         INIT_MOVE = 0,
@@ -1511,4 +1543,30 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         }
         return;
     }
+
+    public void TransformViewGuildBossPhaseChange()
+    {
+        string ppSVar1;
+        bool bVar2;
+        string pSVar3;
+        string IPJKHGDPJFJ;
+        float local_34;
+
+        this.OIKECJAIEJO = true;
+        bVar2 = this.IsTopView;
+        pSVar3 = "{0}_{1}_{2}";
+        ppSVar1 = "cameraviewtop";
+        if (!(bVar2))
+        {
+            ppSVar1 = "cameraviewnormal";
+        }
+        IPJKHGDPJFJ = ppSVar1;
+        local_34 = this.PhaseChangeSpell;
+        local_34 = (local_34) * (100.0f);
+        bVar2 = this.IsTopView;
+        pSVar3 = UtilityClass.StrFormat(pSVar3, IPJKHGDPJFJ, this.PhaseChangeSpell, bVar2 ? 1 : 0);
+        this.PlayAnimation(pSVar3);
+        return;
+    }
+
 }

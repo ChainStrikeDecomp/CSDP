@@ -1179,4 +1179,84 @@ public static class Inlined
     {
         return param_1.extents * 2.0f;
     }
+
+    public static void FUN_01a24074(ref AppliedSpellStr param_1, AppliedSpellStr param_2)
+    {
+        AppliedSpellStr auStack_558;
+        AppliedSpellStr auStack_3a0;
+        AppliedSpellStr auStack_1e8;
+
+        param_1.mUID = param_2.mUID;
+        param_1.mKeepTurn_Current = param_2.mKeepTurn_Current;
+        param_1.mKeepTurn_Origin = param_2.mKeepTurn_Origin;
+        param_1.mSourcePawnUID = param_2.mSourcePawnUID;
+        param_1.mSourcePawnList = param_2.mSourcePawnList;
+        param_1.mValue = param_2.mValue;
+        auStack_1e8 = param_2;
+        param_1.mSpellInfo = auStack_1e8.mSpellInfo;
+        auStack_3a0 = param_2;
+        param_1.mResourceTable = auStack_3a0.mResourceTable;
+        auStack_558 = param_2;
+        param_1.mStat_Delta = auStack_558.mStat_Delta;
+        param_1.mIsFinalHit = (param_2.mIsFinalHit) != (false);
+        param_1.mIsPassiveSkill = (param_2.mIsPassiveSkill) != (false);
+        param_1.mIsCoopAttack = (param_2.mIsCoopAttack) != (false);
+        param_1.mKeepEffect = param_2.mKeepEffect;
+        param_1.mDamageEffect = param_2.mDamageEffect;
+        param_1.mActiveSkillPawnUID = param_2.mActiveSkillPawnUID;
+        param_1.mActiveSkillIndex = param_2.mActiveSkillIndex;
+        param_1.mActiveSkillHitIndex = param_2.mActiveSkillHitIndex;
+        param_1.mActiveSkillID = param_2.mActiveSkillID;
+        param_1.mOverlapValue01 = param_2.mOverlapValue01;
+        param_1.mSkillTargetCount = param_2.mSkillTargetCount;
+        return;
+    }
+
+    public static bool FUN_01712008(List<int> param_1, float param_2, float param_3)
+    {
+        int iVar1;
+        int iVar2;
+        BattlePartyManager this_00;
+        BattlePawn pBVar3;
+        int index;
+        float f;
+        float f_00;
+
+        index = 0;
+        while (true)
+        {
+            iVar2 = param_1.Count;
+            if ((iVar2) <= (index))
+            {
+                return false;
+            }
+            this_00 = BattlePartyManager.Instance;
+            iVar2 = param_1[index];
+            pBVar3 = this_00.GetPawnByUID(iVar2, false);
+            if ((pBVar3) == (null))
+            {
+                break;
+            }
+            if ((pBVar3.CNAHPPGCNJK) == ECHARACTER_TYPE.GIMMICK_TOWER)
+            {
+                f_00 = pBVar3.LGJNABFPJOO.x;
+                f = pBVar3.LGJNABFPJOO.y;
+                iVar2 = Mathf.FloorToInt(f_00);
+                iVar1 = Mathf.FloorToInt(param_2);
+                iVar2 = Mathf.Abs((iVar2) - (iVar1));
+                if ((iVar2) < (2))
+                {
+                    iVar2 = Mathf.FloorToInt(f);
+                    iVar1 = Mathf.FloorToInt(param_3);
+                    iVar2 = Mathf.Abs((iVar2) - (iVar1));
+                    if ((iVar2) < (2))
+                    {
+                        return true;
+                    }
+                }
+            }
+            index = (index) + (1);
+        }
+        return false;
+    }
 }

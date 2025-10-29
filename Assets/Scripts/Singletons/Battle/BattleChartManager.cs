@@ -103,4 +103,253 @@ public class BattleChartManager : MonoSingletonT<BattleChartManager>
         }
         return;
     }
+
+    public void NotifyAddAttackValue(int GAOMHIDIAED, int HFJIKLNCCHO)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        BattleChartStr local_90;
+        BattleChartStr local_60;
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPawnByUID(GAOMHIDIAED, true);
+        bVar1 = this_01 == null;
+        if (!(bVar1))
+        {
+            GVar2 = this_01.GetPartyType_Origin();
+            if (GVar2 == (EPARTY_TYPE.USER))
+            {
+                bVar1 = this.DPIBMGHGFBN.ContainsKey(GAOMHIDIAED);
+                if (bVar1)
+                {
+                    local_90 = this.DPIBMGHGFBN[GAOMHIDIAED];
+                    local_60.mTotalAttackValue = (local_90.mTotalAttackValue) + (HFJIKLNCCHO);
+                    local_60.mJoinCoopCount = local_90.mJoinCoopCount;
+                    local_60.mUseSkillCount = local_90.mUseSkillCount;
+                    local_60.mUseMoveCount = local_90.mUseMoveCount;
+                    local_60.mTotalDefenseDamageValue = local_90.mTotalDefenseDamageValue;
+                    local_60.mTotalDefensePercent = local_90.mTotalDefensePercent;
+                    local_60.mMaxAttackValue = local_90.mMaxAttackValue;
+                    local_60.mTotalDamageValue = local_90.mTotalDamageValue;
+                    local_60.mTotalBossShieldDamageValue = local_90.mTotalBossShieldDamageValue;
+                    local_60.mTotalAssistValue = local_90.mTotalAssistValue;
+                    local_60.mTotalHealValue = local_90.mTotalHealValue;
+                    local_60.mTotalGiveHealValue = local_90.mTotalGiveHealValue;
+                    this.DPIBMGHGFBN[GAOMHIDIAED] = local_60;
+                }
+            }
+        }
+        return;
+    }
+
+    public void NotifyAddDamageValue(int BHKMHKJDJBJ, int HMFCFKMEJKO)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        Dictionary<int, BattleChartStr> this_02;
+        int iVar3;
+        float fVar4;
+        BattleChartStr local_70;
+
+        if ((0) < (HMFCFKMEJKO))
+        {
+            this_00 = BattlePartyManager.Instance;
+            this_01 = this_00.GetPawnByUID(BHKMHKJDJBJ, true);
+            bVar1 = this_01 == null;
+            if (!(bVar1))
+            {
+                GVar2 = this_01.GetPartyType_Origin();
+                if (GVar2 == (EPARTY_TYPE.USER))
+                {
+                    bVar1 = this.DPIBMGHGFBN.ContainsKey(BHKMHKJDJBJ);
+                    if (!(bVar1))
+                    {
+                        return;
+                    }
+                    local_70 = this.DPIBMGHGFBN[BHKMHKJDJBJ];
+                    iVar3 = (local_70.mTotalDamageValue) + (HMFCFKMEJKO);
+                    fVar4 = local_70.mTotalDefensePercent;
+                    if ((0) < ((local_70.mTotalDefenseDamageValue) + (iVar3)))
+                    {
+                        fVar4 = (((float)local_70.mTotalDefenseDamageValue) / ((local_70.mTotalDefenseDamageValue) + (iVar3))) * (100.0f);
+                    }
+                    this_02 = this.DPIBMGHGFBN;
+                }
+                else
+                {
+                    GVar2 = this_01.GetPartyType_Origin();
+                    if (GVar2 != (EPARTY_TYPE.ENEMY))
+                    {
+                        return;
+                    }
+                    bVar1 = this.CHBPLMFIMBE.ContainsKey(BHKMHKJDJBJ);
+                    if (!(bVar1))
+                    {
+                        local_70 = new();
+                        this.CHBPLMFIMBE.Add(BHKMHKJDJBJ, local_70);
+                    }
+                    local_70 = this.CHBPLMFIMBE[BHKMHKJDJBJ];
+                    iVar3 = (local_70.mTotalDamageValue) + (HMFCFKMEJKO);
+                    fVar4 = local_70.mTotalDefensePercent;
+                    if ((0) < ((local_70.mTotalDefenseDamageValue) + (iVar3)))
+                    {
+                        fVar4 = (((float)local_70.mTotalDefenseDamageValue) / ((local_70.mTotalDefenseDamageValue) + (iVar3))) * (100.0f);
+                    }
+                    this_02 = this.CHBPLMFIMBE;
+                }
+                local_70.mTotalDamageValue = iVar3;
+                local_70.mTotalDefensePercent = fVar4;
+                this_02[BHKMHKJDJBJ] = local_70;
+            }
+        }
+        return;
+    }
+
+    public void NotifyAddDefenseDamageValue(int BHKMHKJDJBJ, int GOAALEIINOB)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        BattleChartStr local_70;
+
+        if ((0) < (GOAALEIINOB))
+        {
+            this_00 = BattlePartyManager.Instance;
+            this_01 = this_00.GetPawnByUID(BHKMHKJDJBJ, true);
+            bVar1 = this_01 == null;
+            if (!(bVar1))
+            {
+                GVar2 = this_01.GetPartyType_Origin();
+                if (GVar2 == (EPARTY_TYPE.USER))
+                {
+                    bVar1 = this.DPIBMGHGFBN.ContainsKey(BHKMHKJDJBJ);
+                    if (bVar1)
+                    {
+                        local_70 = this.DPIBMGHGFBN[BHKMHKJDJBJ];
+                        local_70.mTotalDefenseDamageValue = (local_70.mTotalDefenseDamageValue) + (GOAALEIINOB);
+                        if ((0) < ((local_70.mTotalDefenseDamageValue) + (local_70.mTotalDamageValue)))
+                        {
+                            local_70.mTotalDefensePercent = (((float)local_70.mTotalDefenseDamageValue) / ((local_70.mTotalDefenseDamageValue) + (local_70.mTotalDamageValue))) * (100.0f);
+                        }
+                        this.DPIBMGHGFBN[BHKMHKJDJBJ] = local_70;
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public void NotifyAddGiveHealValue(int GAOMHIDIAED, int PFBFOIKGOKE)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        BattleChartStr local_90;
+        BattleChartStr local_60;
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPawnByUID(GAOMHIDIAED, true);
+        bVar1 = this_01 == null;
+        if (!(bVar1))
+        {
+            GVar2 = this_01.GetPartyType_Origin();
+            if (GVar2 == (EPARTY_TYPE.USER))
+            {
+                bVar1 = this.DPIBMGHGFBN.ContainsKey(GAOMHIDIAED);
+                if (bVar1)
+                {
+                    local_90 = this.DPIBMGHGFBN[GAOMHIDIAED];
+                    local_60.mTotalGiveHealValue = (local_90.mTotalGiveHealValue) + (PFBFOIKGOKE);
+                    local_60.mTotalHealValue = local_90.mTotalHealValue;
+                    local_60.mJoinCoopCount = local_90.mJoinCoopCount;
+                    local_60.mTotalAttackValue = local_90.mTotalAttackValue;
+                    local_60.mUseSkillCount = local_90.mUseSkillCount;
+                    local_60.mUseMoveCount = local_90.mUseMoveCount;
+                    local_60.mTotalDefenseDamageValue = local_90.mTotalDefenseDamageValue;
+                    local_60.mTotalDefensePercent = local_90.mTotalDefensePercent;
+                    local_60.mMaxAttackValue = local_90.mMaxAttackValue;
+                    local_60.mTotalDamageValue = local_90.mTotalDamageValue;
+                    local_60.mTotalBossShieldDamageValue = local_90.mTotalBossShieldDamageValue;
+                    local_60.mTotalAssistValue = local_90.mTotalAssistValue;
+                    this.DPIBMGHGFBN[GAOMHIDIAED] = local_60;
+                }
+            }
+        }
+        return;
+    }
+
+    public void NotifyAddHealValue(int BHKMHKJDJBJ, int PFBFOIKGOKE)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        BattleChartStr local_90;
+        BattleChartStr local_60;
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPawnByUID(BHKMHKJDJBJ, true);
+        bVar1 = this_01 == null;
+        if (!(bVar1))
+        {
+            GVar2 = this_01.GetPartyType_Origin();
+            if (GVar2 == (EPARTY_TYPE.USER))
+            {
+                bVar1 = this.DPIBMGHGFBN.ContainsKey(BHKMHKJDJBJ);
+                if (bVar1)
+                {
+                    local_90 = this.DPIBMGHGFBN[BHKMHKJDJBJ];
+                    local_60.mTotalHealValue = (local_90.mTotalHealValue) + (PFBFOIKGOKE);
+                    local_60.mJoinCoopCount = local_90.mJoinCoopCount;
+                    local_60.mTotalAttackValue = local_90.mTotalAttackValue;
+                    local_60.mUseSkillCount = local_90.mUseSkillCount;
+                    local_60.mUseMoveCount = local_90.mUseMoveCount;
+                    local_60.mTotalDefenseDamageValue = local_90.mTotalDefenseDamageValue;
+                    local_60.mTotalDefensePercent = local_90.mTotalDefensePercent;
+                    local_60.mMaxAttackValue = local_90.mMaxAttackValue;
+                    local_60.mTotalDamageValue = local_90.mTotalDamageValue;
+                    local_60.mTotalAssistValue = local_90.mTotalAssistValue;
+                    local_60.mTotalGiveHealValue = local_90.mTotalGiveHealValue;
+                    local_60.mTotalBossShieldDamageValue = local_90.mTotalBossShieldDamageValue;
+                    this.DPIBMGHGFBN[BHKMHKJDJBJ] = local_60;
+                }
+            }
+        }
+        return;
+    }
+
+    public void NotifyAddMaxAttackValue(int GAOMHIDIAED, int HFJIKLNCCHO)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        BattleChartStr local_60;
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPawnByUID(GAOMHIDIAED, true);
+        bVar1 = this_01 == null;
+        if (!(bVar1))
+        {
+            GVar2 = this_01.GetPartyType_Origin();
+            if (GVar2 == (EPARTY_TYPE.USER))
+            {
+                bVar1 = this.DPIBMGHGFBN.ContainsKey(GAOMHIDIAED);
+                if (bVar1)
+                {
+                    local_60 = this.DPIBMGHGFBN[GAOMHIDIAED];
+                    if ((HFJIKLNCCHO) <= (local_60.mMaxAttackValue))
+                    {
+                        HFJIKLNCCHO = local_60.mMaxAttackValue;
+                    }
+                    local_60.mMaxAttackValue = HFJIKLNCCHO;
+                    this.DPIBMGHGFBN[GAOMHIDIAED] = local_60;
+                }
+            }
+        }
+        return;
+    }
+
 }

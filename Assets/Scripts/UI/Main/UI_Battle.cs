@@ -2326,4 +2326,86 @@ public class UI_Battle : BaseMainUI
         return null;
     }
 
+    public void ShowMiss(BattlePawn AJJEPFPPHON)
+    {
+        this.EEJAPJPGIDP.ShowMiss(AJJEPFPPHON);
+        return;
+    }
+
+    public void SetAp(EPARTY_TYPE EODEHPPLFGM, int GJFGDJHLAGM, bool LKHEJIEOAHH)
+    {
+        RealTimePvPManager.EREALTIMEPVP_STATE RVar1;
+        EBATTLE_RESULT_TYPE GVar2;
+        RealTimePvPManager pRVar3;
+        BattleRule this_00;
+
+        pRVar3 = RealTimePvPManager.Instance;
+        RVar1 = pRVar3.GetRealTimePvpState();
+        if ((RVar1) != (RealTimePvPManager.EREALTIMEPVP_STATE.WATCHING))
+        {
+            pRVar3 = RealTimePvPManager.Instance;
+            RVar1 = pRVar3.GetRealTimePvpState();
+            if ((RVar1) != (RealTimePvPManager.EREALTIMEPVP_STATE.REPLAY))
+            {
+                this_00 = BattleRule.Instance;
+                GVar2 = this_00.GetForceBattleEnd();
+                if ((GVar2) != (GameDefine.EBATTLE_RESULT_TYPE.NONE))
+                {
+                    return;
+                }
+                this.PAAJNDFDNIJ.SetAp(EODEHPPLFGM, GJFGDJHLAGM, LKHEJIEOAHH);
+                return;
+            }
+        }
+        this.LLOEIJDHKJA.SetAp(EODEHPPLFGM, GJFGDJHLAGM);
+        return;
+    }
+
+    public void ShowCombo(EPARTY_TYPE KEKGGPKAPND, int NPKGEJBHFOE, AppliedSpellStr JKAPBKMDFHI, int LHKNLIHHPLM, int FKEFEGDKGHK)
+    {
+        bool EDIFHAKIJBE;
+        UI_Battle_Combo this_00;
+
+        if ((JKAPBKMDFHI.mIsCoopAttack) == (false))
+        {
+            if ((NPKGEJBHFOE) < (2))
+            {
+                return;
+            }
+            if ((JKAPBKMDFHI.mIsFinalHit) == (false))
+            {
+                return;
+            }
+            this_00 = this.KFFBOFKJKPN;
+            EDIFHAKIJBE = true;
+        }
+        else
+        {
+            if ((NPKGEJBHFOE) < (1))
+            {
+                return;
+            }
+            this_00 = this.KFFBOFKJKPN;
+            EDIFHAKIJBE = false;
+        }
+        this_00.ShowCombo(KEKGGPKAPND, NPKGEJBHFOE, EDIFHAKIJBE, LHKNLIHHPLM, FKEFEGDKGHK);
+        return;
+    }
+
+    public void ShowGuildbossPhasechange()
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        UI_Battle_Boss_Appear_Guild_Phase x;
+
+        x = this.CPLMDLANBGD;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.CPLMDLANBGD.gameObject;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            return;
+        }
+        return;
+    }
 }

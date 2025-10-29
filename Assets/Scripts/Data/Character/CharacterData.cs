@@ -725,4 +725,9 @@ public class CharacterData : MonoBehaviour
     {
         return this.OffsetUIDamage;
     }
+
+    public BoneSocketInfo GetDamageSocketInfo()
+    {
+        return this.IOICDDLKIBA;
+    }
 }

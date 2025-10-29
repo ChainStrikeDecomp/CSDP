@@ -505,4 +505,17 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
         return false;
     }
 
+    public void WorldBossAttackDamage(long LFOOHABGACA)
+    {
+        long lVar1;
+        long uVar2;
+
+        lVar1 = (this.FMEOKHNJBKH) + (LFOOHABGACA);
+        this.FMEOKHNJBKH = lVar1;
+        uVar2 = (this.HJDLIFGABHI) - (lVar1);
+        this.mTurnDamage = (this.mTurnDamage) + (LFOOHABGACA);
+        this.mCurrentHP = uVar2;
+        this.mProgressBarValue = (uVar2) / ((float)this.HJDLIFGABHI);
+        return;
+    }
 }

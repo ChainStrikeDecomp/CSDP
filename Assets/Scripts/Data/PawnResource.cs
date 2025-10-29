@@ -327,4 +327,9 @@ public class PawnResource
         }
         return this_00;
     }
+
+    public Transform GetTransformProvocationBone()
+    {
+        return null;
+    }
 }

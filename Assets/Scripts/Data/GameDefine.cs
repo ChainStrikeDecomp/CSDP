@@ -190,6 +190,8 @@ public class GameDefine
 
     public static int LANLPGDOJKP { get; }
 
+    public static int SPELL_SAVE_MAX_COUNT { get => 30; }
+
     public enum EGAME_SERVER : byte
     {
         NONE = 0,

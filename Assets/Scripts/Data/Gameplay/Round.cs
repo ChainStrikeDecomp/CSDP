@@ -402,4 +402,27 @@ public class Round : UnityEngine.Object
         this.GCHBKAMHCHC.ShowWarningTileEffect_ScreenDirection(ONABENKMFJP);
         return;
     }
+
+    public void NotifyClear()
+    {
+        bool bVar1;
+        BackImage pBVar2;
+
+        this.GCHBKAMHCHC.NotifyClear();
+        pBVar2 = this.GCHBKAMHCHC.GetBackImage();
+        bVar1 = pBVar2 != null;
+        if (bVar1)
+        {
+            pBVar2 = this.GCHBKAMHCHC.GetBackImage();
+            pBVar2.SetVisible(false);
+            return;
+        }
+        return;
+    }
+
+    public void ShowTileTargetMark(Vector2 ILFONPCPNGD)
+    {
+        this.GCHBKAMHCHC.ShowTileTargetMark(ILFONPCPNGD);
+        return;
+    }
 }

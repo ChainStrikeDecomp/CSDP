@@ -415,4 +415,25 @@ public class UI_Battle_Damage : MonoBehaviour
         CVar1 = local_20;
         return CVar1;
     }
+
+    public void ShowMiss(BattlePawn AJJEPFPPHON)
+    {
+        GameObject pGVar1;
+        Vector3 VVar2;
+
+        this.FILHEECGAEO = AJJEPFPPHON;
+        VVar2 = AJJEPFPPHON.GetCurrentPosition();
+        this.BDBIMBDFEOI.x = VVar2.x;
+        this.BDBIMBDFEOI.y = VVar2.y;
+        this.BDBIMBDFEOI.z = VVar2.z;
+        this.MoveToTarget();
+        pGVar1 = this.FDGFFPGECGF.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        pGVar1 = this.KBAIKKALGIM.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        this.KBAIKKALGIM.Play(true);
+        this.GHFBFNBOAMI = true;
+        return;
+    }
+
 }

@@ -1323,4 +1323,14 @@ public static class UtilityClass
         }
         return;
     }
+
+    public static int CheckMinMax_Rate(int JGFEFMGJIAI)
+    {
+        if ((100) < (JGFEFMGJIAI))
+        {
+            return 100;
+        }
+        return JGFEFMGJIAI;
+    }
+
 }

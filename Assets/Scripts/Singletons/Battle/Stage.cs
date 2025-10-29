@@ -2122,4 +2122,37 @@ public class Stage : MonoSingletonT<Stage>
         return;
     }
 
+    public void ShowTileTargetMark(Vector2 ILFONPCPNGD)
+    {
+        bool bVar1;
+        Round pRVar2;
+        Vector2 ILFONPCPNGD_00;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = pRVar2 == null;
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        ILFONPCPNGD_00 = ILFONPCPNGD;
+        pRVar2.ShowTileTargetMark(ILFONPCPNGD_00);
+        return;
+    }
+
+    public void GuildbossPhasechangeShader()
+    {
+        bool bVar1;
+        Round pRVar2;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = pRVar2 == null;
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        pRVar2.GuildbossPhasechangeShader();
+        return;
+    }
 }

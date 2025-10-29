@@ -2249,4 +2249,49 @@ public class BattlePawnResource : PawnResource
         }
         return pPVar5;
     }
+
+    public List<AttackEffectInfoStr> GetAllAttackRangeSkillEffectInfo(BattlePawn MBNAGAINMGP, int CGJMPPHBDIJ)
+    {
+        AttackEffectInfoStr[] pGVar1;
+        bool bVar2;
+        int key;
+        List<AttackEffectInfoStr> this_00;
+        int uVar5;
+        PawnSkillResourceStr local_90;
+        AttackEffectInfoStr local_90_eff;
+
+        key = MBNAGAINMGP.GetCurrentActiveSkillIndexInAllSkill();
+        bVar2 = this.ODMLOHAHPMI.ContainsKey(key);
+        if (bVar2)
+        {
+            local_90 = this.ODMLOHAHPMI[CGJMPPHBDIJ];
+            pGVar1 = local_90.mAttackEffectInfo;
+            if ((local_90.mAttackEffectInfo) != (null))
+            {
+                this_00 = new();
+                var iVar4 = pGVar1.Length;
+                if ((iVar4) < (1))
+                {
+                    return this_00;
+                }
+                uVar5 = 0;
+                do
+                {
+                    if ((pGVar1[uVar5].mBasePositionTypeEnum) == ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ALL_ATTACK_RANGE)
+                    {
+                        local_90_eff = pGVar1[uVar5];
+                        this_00.Add(local_90_eff);
+                    }
+                    iVar4 = pGVar1.Length;
+                    uVar5 = (uVar5) + (1);
+                    if ((iVar4) <= (uVar5))
+                    {
+                        return this_00;
+                    }
+                } while (true);
+            }
+        }
+        return null;
+    }
+
 }

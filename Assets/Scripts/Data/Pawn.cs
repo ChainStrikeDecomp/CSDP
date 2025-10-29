@@ -2005,4 +2005,9 @@ public class Pawn : MonoBehaviour
         VVar4.z = fVar3;
         return VVar4;
     }
+
+    public int GetCharacterGroupUID()
+    {
+        return this.DINHEABPNFO;
+    }
 }

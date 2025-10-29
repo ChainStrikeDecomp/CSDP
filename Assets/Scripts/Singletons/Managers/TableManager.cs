@@ -17059,4 +17059,19 @@ Load_LocalTableData_Binary_Top:
         return this.BCAJNCLNHKO;
     }
 
+    public bool GetTrainingMissionIsComplete(HighCond LFHPMMLDFAN)
+    {
+        List<TrainingMissionStr> this_02;
+        QuestAchievementObj GStack_a0;
+        TrainingMissionStr local_78;
+
+        this_02 = this.PODCKFOCBDD;
+        // LFHPMMLDFAN
+        local_78 = this_02.Find((LGMPNDOONNL) =>
+        {
+            return ((HighCond)LGMPNDOONNL.mConditionMode) == LFHPMMLDFAN;
+        });
+        GStack_a0 = Quest.Manager.Get_1(WorkType.TrainingMission, local_78.mId);
+        return (local_78.mConditionValue) <= (GStack_a0.mCondition_Value);
+    }
 }

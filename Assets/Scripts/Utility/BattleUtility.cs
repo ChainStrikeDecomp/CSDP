@@ -610,4 +610,112 @@ public static class BattleUtility
         }
         return this_03;
     }
+
+    public static List<BattlePawn> GetDeadPawnList(GameDefine.EFRIEND_FOE_TYPE PIPGNBENFIO)
+    {
+        bool bVar1;
+        int iVar2;
+        List<BattlePawn> this_00;
+        BattlePartyManager pBVar3;
+        BattleParty pBVar4;
+        BattlePawn pBVar5;
+        int iVar6;
+
+        this_00 = new();
+        if (PIPGNBENFIO == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+        {
+            pBVar3 = BattlePartyManager.Instance;
+            pBVar4 = pBVar3.GetEnemyParty();
+            iVar2 = pBVar4.GetDeadMemberCount(false);
+            if ((0) < (iVar2))
+            {
+                iVar6 = 0;
+                do
+                {
+                    pBVar3 = BattlePartyManager.Instance;
+                    pBVar4 = pBVar3.GetEnemyParty();
+                    pBVar5 = pBVar4.GetDeadMemberByIndex(iVar6, false);
+                    bVar1 = this_00.Contains(pBVar5);
+                    if (!(bVar1))
+                    {
+                        this_00.Add(pBVar5);
+                    }
+                    iVar6 = (iVar6) + (1);
+                } while ((iVar2) != (iVar6));
+            }
+        }
+        else if (PIPGNBENFIO == GameDefine.EFRIEND_FOE_TYPE.FRIEND)
+        {
+            pBVar3 = BattlePartyManager.Instance;
+            pBVar4 = pBVar3.GetUserParty();
+            iVar2 = pBVar4.GetDeadMemberCount(false);
+            if ((0) < (iVar2))
+            {
+                iVar6 = 0;
+                do
+                {
+                    pBVar3 = BattlePartyManager.Instance;
+                    pBVar4 = pBVar3.GetUserParty();
+                    pBVar5 = pBVar4.GetDeadMemberByIndex(iVar6, false);
+                    bVar1 = this_00.Contains(pBVar5);
+                    if (!(bVar1))
+                    {
+                        this_00.Add(pBVar5);
+                    }
+                    iVar6 = (iVar6) + (1);
+                } while ((iVar2) != (iVar6));
+            }
+        }
+        return this_00;
+    }
+
+    public static bool GetChainSkillTersmCharGroup(int PFAAEAHEDPE, out GameDefine.EFRIEND_FOE_TYPE PIPGNBENFIO, out int MMOEECFLHLF)
+    {
+        bool bVar1;
+
+        bVar1 = false;
+        PIPGNBENFIO = 0;
+        MMOEECFLHLF = 0;
+        if ((99999) < (PFAAEAHEDPE))
+        {
+            if ((((PFAAEAHEDPE) - (110000U)) >> (4)) < (0x271))
+            {
+                bVar1 = true;
+                PIPGNBENFIO = EFRIEND_FOE_TYPE.FRIEND;
+                MMOEECFLHLF = (PFAAEAHEDPE) % (110000);
+            }
+            else if (PFAAEAHEDPE < 120000)
+            {
+                bVar1 = false;
+            }
+            else
+            {
+                PIPGNBENFIO = EFRIEND_FOE_TYPE.FOE;
+                MMOEECFLHLF = (PFAAEAHEDPE) % (120000);
+                bVar1 = true;
+            }
+        }
+        return bVar1;
+    }
+
+    public static bool IsTargetInRange(Vector2 KOMIJCMCGKM, GameDefine.EDIRECTION KDKICOPMFKN, EPARTY_TYPE KJOBEDEELDL, int FGGGBHAEMIN, bool OPONOCLGPBH, GameDefine.ESKILL_RANGE_TYPE DMAOBFPEHBO, GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO, BattlePawn JKGLKJNPHNO)
+    {
+        bool bVar1;
+        List<BattlePawn> this_00;
+
+        this_00 = BattleUtility.GetTargetListInRange(KOMIJCMCGKM, KDKICOPMFKN, KJOBEDEELDL, FGGGBHAEMIN, OPONOCLGPBH, DMAOBFPEHBO, DFJNGGIOHHO);
+        bVar1 = this_00.Contains(JKGLKJNPHNO);
+        return bVar1;
+    }
+
+    public static bool IsApplySpellBySpellType(ESPELL_TYPE NCCMDKNEAPN)
+    {
+        if (NCCMDKNEAPN == ESPELL_TYPE.CURRENT_AP_UP)
+        {
+            return true;
+        }
+        return NCCMDKNEAPN == ESPELL_TYPE.DEFAULT_AP_DOWN;
+    }
+
+
 }

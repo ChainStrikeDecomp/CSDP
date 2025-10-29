@@ -774,4 +774,282 @@ public class BattlePawnStatus : UnityEngine.Object
         }
         return;
     }
+
+    public void SetAttackValue_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = value;
+        this.BFIPKDKNEIG.mAttackValue = OVar1;
+        return;
+    }
+
+    public void SetCoopAttackValue_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = value;
+        this.BFIPKDKNEIG.mCoopAttackValue = OVar1;
+        return;
+    }
+
+    public void ApplyHPValue_Current(int BENGKCIABPI, bool DCDDGEIFDMO)
+    {
+        bool bVar1;
+        int iVar2;
+        GameDefine.EMultiHPType GVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int LAANBJJGDPH;
+        int iVar7;
+        TableManager pTVar8;
+        object[] args;
+        string message;
+        int iVar12;
+        int iVar15;
+        BattlePawn pBVar16;
+        BattlePawn ppBVar17;
+        int local_64;
+        int local_58;
+        int local_54;
+
+        if ((BENGKCIABPI) == (0))
+        {
+            return;
+        }
+        iVar2 = this.GetHPValue_Current();
+        iVar15 = (iVar2) + (BENGKCIABPI);
+        if (DCDDGEIFDMO)
+        {
+            this.SetHPValue_Current(iVar15);
+            if ((this.PODKGCPKEGF) != (null))
+            {
+                this.PODKGCPKEGF.CheckWaitingCoolSkillCancelHP(BENGKCIABPI);
+                return;
+            }
+            return;
+        }
+        ppBVar17 = this.PODKGCPKEGF;
+        GVar3 = ppBVar17.GetMultiHPType();
+        if ((GVar3) != (GameDefine.EMultiHPType.INFINITE))
+        {
+            if ((GVar3) == (GameDefine.EMultiHPType.COUNT))
+            {
+                iVar2 = ppBVar17.GetMultiHPCount_Current();
+                if (((iVar2) < (2)) && GetHPValue_Current() < 1)
+                {
+                    if ((this.PODKGCPKEGF) != (null))
+                    {
+                        this.PODKGCPKEGF.CheckWaitingCoolSkillCancelHP(BENGKCIABPI);
+                        return;
+                    }
+                    return;
+                }
+                if ((BENGKCIABPI) < (0))
+                {
+                    if ((iVar15) < (0))
+                    {
+                        iVar2 = ppBVar17.GetMultiHPCount_Current();
+                        if ((1) < (iVar2))
+                        {
+                            iVar2 = this.GetHPValue_Origin();
+                            iVar4 = 0;
+                            if ((iVar2) != (0))
+                            {
+                                iVar4 = (-(iVar15)) / (iVar2);
+                            }
+                            iVar2 = Mathf.FloorToInt(iVar4);
+                            iVar5 = this.GetHPValue_Origin();
+                            iVar6 = this.GetHPValue_Origin();
+                            iVar7 = this.PODKGCPKEGF.GetMultiHPCount_Current();
+                            pBVar16 = ppBVar17;
+                            if ((0) < ((iVar7) - ((iVar2) + (1))))
+                            {
+                                iVar15 = (iVar5) + ((iVar15) + ((iVar6) * (iVar2)));
+                                iVar5 = pBVar16.GetMultiHPCount_Current();
+                                iVar4 = (iVar5) - ((iVar2) + (1));
+                                pBVar16.SetMultiHPCount_Current(iVar4);
+                                this.SetHPValue_Current(iVar15);
+                                if ((this.PODKGCPKEGF) != (null))
+                                {
+                                    this.PODKGCPKEGF.CheckWaitingCoolSkillCancelHP(BENGKCIABPI);
+                                    return;
+                                }
+                                return;
+                            }
+                            pBVar16.SetMultiHPCount_Current(1);
+                        }
+                        this.SetHPValue_Current(0);
+                        if ((this.PODKGCPKEGF) != (null))
+                        {
+                            this.PODKGCPKEGF.CheckWaitingCoolSkillCancelHP(BENGKCIABPI);
+                            return;
+                        }
+                        return;
+                    }
+                }
+                else
+                {
+                    iVar2 = this.GetHPValue_Origin();
+                    iVar4 = 0;
+                    if ((iVar2) != (0))
+                    {
+                        iVar4 = (iVar15) / (iVar2);
+                    }
+                    iVar4 = Mathf.FloorToInt(iVar4);
+                    pTVar8 = TableManager.Instance;
+                    bVar1 = pTVar8.IsBlockedFunctionControl("138_3_1");
+                    if ((!(bVar1)) && GetHPValue_Origin() <= iVar15)
+                    {
+                        iVar2 = this.GetHPValue_Origin();
+                        iVar12 = 0;
+                        if ((iVar2) != (0))
+                        {
+                            iVar12 = (iVar15) / (iVar2);
+                        }
+                        iVar4 = (iVar4) - (((iVar15) == ((iVar12) * (iVar2))) ? 1 : 0);
+                    }
+                    iVar2 = this.GetHPValue_Origin();
+                    iVar5 = this.PODKGCPKEGF.GetMultiHPCount_Current();
+                    iVar6 = ppBVar17.GetMultiHPCount_Default();
+                    pBVar16 = ppBVar17;
+                    if ((iVar6) < ((iVar5) + (iVar4)))
+                    {
+                        LAANBJJGDPH = pBVar16.GetMultiHPCount_Default();
+                        pBVar16.SetMultiHPCount_Current(LAANBJJGDPH);
+                        iVar2 = this.GetHPValue_Origin();
+                        this.SetHPValue_Current(iVar2);
+                        if ((this.PODKGCPKEGF) != (null))
+                        {
+                            this.PODKGCPKEGF.CheckWaitingCoolSkillCancelHP(BENGKCIABPI);
+                            return;
+                        }
+                        return;
+                    }
+                    iVar15 = (int)((iVar15) - ((iVar2) * (iVar4)));
+                    iVar2 = pBVar16.GetMultiHPCount_Current();
+                    iVar4 = (iVar2) + (iVar4);
+                    pBVar16.SetMultiHPCount_Current(iVar4);
+                }
+            }
+            else if (GVar3 != GameDefine.EMultiHPType.NONE)
+            {
+                if ((this.PODKGCPKEGF) != (null))
+                {
+                    this.PODKGCPKEGF.CheckWaitingCoolSkillCancelHP(BENGKCIABPI);
+                    return;
+                }
+                return;
+            }
+            this.SetHPValue_Current(iVar15);
+            if ((this.PODKGCPKEGF) != (null))
+            {
+                this.PODKGCPKEGF.CheckWaitingCoolSkillCancelHP(BENGKCIABPI);
+                return;
+            }
+            return;
+        }
+        if ((BENGKCIABPI) < (0))
+        {
+            if ((iVar15) < (1))
+            {
+                iVar4 = -(iVar15);
+                if ((-(1)) < (iVar15))
+                {
+                    iVar4 = iVar15;
+                }
+                iVar2 = this.GetHPValue_Origin();
+                iVar15 = 0;
+                if ((iVar2) != (0))
+                {
+                    iVar15 = (iVar4) / (iVar2);
+                }
+                iVar2 = Mathf.FloorToInt(iVar15);
+                iVar5 = this.GetHPValue_Origin();
+                iVar6 = this.GetHPValue_Origin();
+                pBVar16 = this.PODKGCPKEGF;
+                iVar15 = (int)((((iVar6) * (iVar2)) - (iVar4)) + (iVar5));
+                iVar4 = (iVar2) + (1);
+                iVar2 = pBVar16.GetMultiHPCount_Current();
+                iVar12 = (iVar2) - (iVar4);
+                pBVar16.SetMultiHPCount_Current(iVar12);
+                this.SetHPValue_Current(iVar15);
+            } 
+            else
+            {
+                this.SetHPValue_Current(iVar15);
+                iVar4 = 0;
+            }
+        }
+        else
+        {
+            iVar2 = this.GetHPValue_Origin();
+            iVar4 = 0;
+            if ((iVar2) != (0))
+            {
+                iVar4 = (iVar15) / (iVar2);
+            }
+            iVar4 = Mathf.FloorToInt(iVar4);
+            pTVar8 = TableManager.Instance;
+            bVar1 = pTVar8.IsBlockedFunctionControl("138_3_1");
+            if ((!(bVar1)) && GetHPValue_Origin() <= iVar15)
+            {
+                iVar2 = this.GetHPValue_Origin();
+                iVar12 = 0;
+                if ((iVar2) != (0))
+                {
+                    iVar12 = (iVar15) / (iVar2);
+                }
+                iVar4 = (iVar4) - (((iVar15) == ((iVar12) * (iVar2))) ? 1 : 0);
+            }
+            iVar2 = this.GetHPValue_Origin();
+            pBVar16 = this.PODKGCPKEGF;
+            iVar15 = (iVar15) - ((iVar2) * (iVar4));
+            iVar2 = pBVar16.GetMultiHPCount_Current();
+            iVar12 = (iVar2) + (iVar4);
+            pBVar16.SetMultiHPCount_Current(iVar12);
+            this.SetHPValue_Current(iVar15);
+        }
+        args = new object[6];
+        args[0] = "ApplyHPValue_Current iVar4 = ";
+        local_54 = iVar4;
+        args[1] = local_54;
+        args[2] = ", MultiHPCount_Current = ";
+        local_58 = ppBVar17.GetMultiHPCount_Current();
+        args[3] = local_58;
+        args[4] = ", iVar15 HP = ";
+        local_64 = iVar15;
+        args[5] = local_64;
+        message = string.Concat(args);
+        LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_PAWN, 0, null);
+        if ((this.PODKGCPKEGF) != (null))
+        {
+            this.PODKGCPKEGF.CheckWaitingCoolSkillCancelHP(BENGKCIABPI);
+            return;
+        }
+        return;
+    }
+
+    public int GetHPValue_Table()
+    {
+        ObscuredInt value;
+        int iVar1;
+
+        value = this.IPHAGELHNPP.mHPValue;
+        iVar1 = value;
+        return iVar1;
+    }
 }

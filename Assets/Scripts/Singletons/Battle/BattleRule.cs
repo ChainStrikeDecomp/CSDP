@@ -2081,4 +2081,282 @@ public class BattleRule : MonoSingletonT<BattleRule>
         this.LIMCOEJMNKO = BONIGDDLPGB;
         return;
     }
+
+    public void CheckPromoteGuide_UseSkill(ESPELL_TYPE BCOMEAPPIDP, BattlePawn FMDACMJKPGK, List<int> HFNHLGMIEHP)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        GameDefine.EFRIEND_FOE_TYPE GVar6;
+        GameInfo this_00;
+        Stage this_01;
+        TableManager pTVar7;
+        BattlePartyManager pBVar8;
+        BattlePawn pBVar9;
+        int iVar10;
+        StageStr GStack_158;
+
+        GVar2 = FMDACMJKPGK.GetPartyType();
+        if (GVar2 == (GameDefine.EPARTY_TYPE.USER))
+        {
+            this_00 = GameInfo.Instance;
+            GStack_158 = this_00.CurrentStage;
+            this_01 = Stage.Instance;
+            iVar3 = this_01.CurrentRoundIndex;
+            iVar3 = GStack_158.mRoundTableIDList[iVar3];
+            pTVar7 = TableManager.Instance;
+            bVar1 = pTVar7.GetTrainingMissionIsComplete(Quest.Enum.HighCond._200);
+
+            var iVar3_sub = iVar3 - 4012;
+
+            // the Contains here is not from source, but it's the cleanest way (I think) to express:
+            // ((((1L) << (((iVar3) - (0xfacU)) & (0x3f))) & (0x20080200401U)) != (0)))
+            // eventually most of these 1L left-shifts should follow this pattern.
+            if ((!bVar1) &&
+                new[] { 0, 10, 21, 31, 41 }.Contains(iVar3_sub) && 
+                (((BCOMEAPPIDP)) == ESPELL_TYPE.DEFENSE_DOWN) && 
+                ((HFNHLGMIEHP) != (null)) && 
+                0 < HFNHLGMIEHP.Count)
+            {
+                iVar5 = HFNHLGMIEHP.Count;
+                iVar10 = 0;
+                do
+                {
+                    pBVar8 = BattlePartyManager.Instance;
+                    iVar4 = HFNHLGMIEHP[iVar10];
+                    pBVar9 = pBVar8.GetPawnByUID(iVar4, true);
+                    iVar4 = pBVar9.GetCharacterTableID();
+
+                    var iVar4_sub = iVar4 - 400030;
+
+                    if (new[] { 0, 10, 20, 30 }.Contains(iVar4_sub) || 
+                        ((iVar4) == 400170) || ((iVar4) == 400160))
+                    {
+                        bVar1 = this.AJAMBLKHKND.Contains(0);
+                        if (!(bVar1))
+                        {
+                            this.AJAMBLKHKND.Add(0);
+                        }
+                    }
+                    iVar10 = (iVar10) + (1);
+                } while ((iVar5) != (iVar10));
+            }
+            pTVar7 = TableManager.Instance;
+            bVar1 = pTVar7.GetTrainingMissionIsComplete(Quest.Enum.HighCond._201);
+
+            iVar3_sub = iVar3 - 5012;
+            var iVar3_sub2 = iVar3 - 5083;
+            if ((!(bVar1)) &&
+                ((new[] { 0, 10, 20, 30, 40, 51, 61 }.Contains(iVar3_sub)) 
+                || (new[] { 0, 10, 20 }.Contains(iVar3_sub2))) 
+                && (BCOMEAPPIDP == ESPELL_TYPE.IGNORE_PIERCING) 
+                && (HFNHLGMIEHP != null) 
+                && (0 < HFNHLGMIEHP.Count))
+            {
+                iVar5 = HFNHLGMIEHP.Count;
+                iVar10 = 0;
+                do
+                {
+                    pBVar8 = BattlePartyManager.Instance;
+                    iVar4 = HFNHLGMIEHP[iVar10];
+                    pBVar9 = pBVar8.GetPawnByUID(iVar4, true);
+                    GVar2 = pBVar9.GetPartyType();
+                    GVar6 = BattleUtility.IsFriendOrFoe(GameDefine.EPARTY_TYPE.USER, GVar2);
+                    if (GVar6 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                    {
+                        bVar1 = this.AJAMBLKHKND.Contains(EPROMOTE_GUIDE_BATTLE_CHECK_TYPE.TYPE_2);
+                        if (!(bVar1))
+                        {
+                            this.AJAMBLKHKND.Add(EPROMOTE_GUIDE_BATTLE_CHECK_TYPE.TYPE_2);
+                        }
+                    }
+                    iVar10 = (iVar10) + (1);
+                } while ((iVar5) != (iVar10));
+            }
+            pTVar7 = TableManager.Instance;
+            bVar1 = pTVar7.GetTrainingMissionIsComplete(Quest.Enum.HighCond._203);
+
+            iVar3_sub = iVar3 - 5212;
+            iVar3_sub2 = iVar3 - 5283;
+            if (((!(bVar1)) 
+                && (new[] { 0, 10, 20, 30, 40, 51, 61 }.Contains(iVar3_sub) 
+                || new[] { 0, 10, 20 }.Contains(iVar3_sub2))) 
+                && (BCOMEAPPIDP == ESPELL_TYPE.REMOVE_DEBUFF) 
+                && ((HFNHLGMIEHP) != (null))
+                && (0 < HFNHLGMIEHP.Count))
+            {
+                iVar5 = HFNHLGMIEHP.Count;
+                iVar10 = 0;
+                do
+                {
+                    pBVar8 = BattlePartyManager.Instance;
+                    iVar5 = HFNHLGMIEHP[iVar10];
+                    pBVar9 = pBVar8.GetPawnByUID(iVar5, true);
+                    GVar2 = pBVar9.GetPartyType();
+                    GVar6 = BattleUtility.IsFriendOrFoe(GameDefine.EPARTY_TYPE.USER, GVar2);
+                    if (GVar6 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                    {
+                        bVar1 = this.AJAMBLKHKND.Contains(EPROMOTE_GUIDE_BATTLE_CHECK_TYPE.TYPE_4);
+                        if (!(bVar1))
+                        {
+                            this.AJAMBLKHKND.Add(EPROMOTE_GUIDE_BATTLE_CHECK_TYPE.TYPE_4);
+                        }
+                    }
+                    iVar10 = (iVar10) + (1);
+                } while ((iVar3) != (iVar10));
+            }
+        }
+        return;
+    }
+
+    public void AddCounterAttackPawn(BattlePawn AJJEPFPPHON)
+    {
+        bool bVar1;
+        bVar1 = this.AKDHMIHJDJI.Contains(AJJEPFPPHON);
+        if (bVar1)
+        {
+            return;
+        }
+        this.AKDHMIHJDJI.Add(AJJEPFPPHON);
+        return;
+    }
+
+    public bool IsBeCounterAttackTarget(BattlePawn AJJEPFPPHON)
+    {
+        bool bVar1;
+        bVar1 = this.AKDHMIHJDJI.Contains(AJJEPFPPHON);
+        return !bVar1;
+    }
+
+    public bool IsChargingCanceledPawn(int BPEEGAMCDDK)
+    {
+        bool bVar1;
+        bVar1 = this.OACPDGLECJL.Contains(BPEEGAMCDDK);
+        return bVar1;
+    }
+
+    public void NotifyKeepHealEnd(int LAGADCPBHJG)
+    {
+        int iVar1;
+        int iVar2;
+
+        this.OJJJLMKCABA.Add(LAGADCPBHJG);
+        iVar1 = this.OJJJLMKCABA.Count;
+        iVar2 = this.IEIKOMEPBEG.Count;
+        if ((iVar2) <= (iVar1))
+        {
+            if ((this.LKMMLKABHEH) <= (0.0))
+            {
+                this.SetState(BattleRule.EBATTLE_RULE_STATE.ActivePassive_TurnStart);
+                return;
+            }
+            this.MHGKEHIOKCN = BattleRule.EBATTLE_RULE_STATE.ActivePassive_TurnStart;
+        }
+        return;
+    }
+
+    public void AddActiveSkillNotDamageTarget(int LAGADCPBHJG, ESPELL_TYPE CHIBKDCMKAF)
+    {
+        bool bVar1;
+        int iVar2;
+        BattleCamera this_00;
+        string MOIMOPLJOOJ;
+        StringBuilder pSVar3;
+        if ((this.AGIGKBCNFEH) == EBATTLE_RULE_STATE.AttackerAction)
+        {
+            bVar1 = this.MNDJGBPONAG.Contains(LAGADCPBHJG);
+            if (!(bVar1))
+            {
+                iVar2 = this.MNDJGBPONAG.Count;
+                if ((CHIBKDCMKAF == ESPELL_TYPE.RELOCATE) && ((iVar2) < (1)))
+                {
+                    this_00 = BattleCamera.Instance;
+                    pSVar3 = this.EBMOJMIMMKE;
+                    MOIMOPLJOOJ = pSVar3.ToString();
+                    this_00.PlayAnimation(MOIMOPLJOOJ);
+                }
+                this.MNDJGBPONAG.Add(LAGADCPBHJG);
+                return;
+            }
+        }
+        return;
+    }
+
+    public void AddCoopDamage(int HMFCFKMEJKO)
+    {
+        this.mCoopOverlapDamageValue = (this.mCoopOverlapDamageValue) + (HMFCFKMEJKO);
+        return;
+    }
+
+    public void AddCoopShareDamage(int HMFCFKMEJKO)
+    {
+        this.mCoopOverlapShareDamageValue = (this.mCoopOverlapShareDamageValue) + (HMFCFKMEJKO);
+        return;
+    }
+
+    public void AddSummonGimmickTower(int DHKPGIGNAHD)
+    {
+        bool bVar1;
+        if ((this.AGIGKBCNFEH) == EBATTLE_RULE_STATE.AttackerAction)
+        {
+            bVar1 = this.GFMMGELBDBP.Contains(DHKPGIGNAHD);
+            if (!(bVar1))
+            {
+                this.GFMMGELBDBP.Add(DHKPGIGNAHD);
+                return;
+            }
+        }
+        return;
+    }
+
+    public void AddTurnParty(int AGPPIFAPBJM)
+    {
+        bool bVar1;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPartyByUID(AGPPIFAPBJM);
+        bVar1 = this_01.IsNotTurnParty();
+        if (bVar1)
+        {
+            return;
+        }
+        this.ECHLHPKPELI.AddTurnParty(AGPPIFAPBJM);
+        return;
+    }
+
+    public int GetCoopAttackerCount()
+    {
+        int iVar1;
+
+        iVar1 = this.DENCPFEPDIA.Count;
+        return iVar1;
+    }
+
+    public void RemoveTurnParty(int AGPPIFAPBJM)
+    {
+        bool bVar1;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPartyByUID(AGPPIFAPBJM);
+        bVar1 = this_01.IsNotTurnParty();
+        if (bVar1)
+        {
+            return;
+        }
+        this.ECHLHPKPELI.RemoveTurnParty(AGPPIFAPBJM);
+        return;
+    }
+
+    public void ResetByBossPhaseChange()
+    {
+        this.GGEBJLBMPCG = 0;
+        this.LIMCOEJMNKO.Clear();
+        return;
+    }
 }

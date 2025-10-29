@@ -282,4 +282,12 @@ public class UI_Battle_DamageGroup : BaseSubUI
         return 0;
     }
 
+    public void ShowMiss(BattlePawn AJJEPFPPHON)
+    {
+        UI_Battle_Damage this_00;
+
+        this_00 = this.GetFirstUI();
+        this_00.ShowMiss(AJJEPFPPHON);
+        return;
+    }
 }

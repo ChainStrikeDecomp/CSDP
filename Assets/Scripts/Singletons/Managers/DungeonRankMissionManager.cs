@@ -183,4 +183,48 @@ public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManage
             }
         }
     }
+
+    public void NotifyRevivalPawn(int HCBGKLHJJPH)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        BattlePawn this_02;
+        List<int> pLVar4;
+        int IDMNGAEOCBB;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetUserParty();
+        iVar2 = this_01.GetMemberCount(true, true);
+        if ((0) < (iVar2))
+        {
+            IDMNGAEOCBB = 0;
+            do
+            {
+                this_02 = this_01.GetMemberByIndex(IDMNGAEOCBB, true, true);
+                iVar3 = this_02.GetUID();
+                if ((iVar3) == (HCBGKLHJJPH))
+                {
+                    pLVar4 = this.KHOCAHPCJIC.mDieMyPartyMemberUIDList;
+                    iVar2 = this_02.GetUID();
+                    bVar1 = pLVar4.Contains(iVar2);
+                    if (!(bVar1))
+                    {
+                        return;
+                    }
+                    pLVar4 = this.KHOCAHPCJIC.mDieMyPartyMemberUIDList;
+                    if ((this_02) != (null))
+                    {
+                        iVar2 = this_02.GetUID();
+                        pLVar4.Remove(iVar2);
+                        return;
+                    }
+                }
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            } while ((IDMNGAEOCBB) < (iVar2));
+        }
+        return;
+    }
 }

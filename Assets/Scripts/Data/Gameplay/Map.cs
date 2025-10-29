@@ -1327,4 +1327,46 @@ public class Map : UnityEngine.Object
         return;
     }
 
+    public void NotifyClear()
+    {
+        EDevicePerformanceType GVar1;
+        UPResourceManager this_00;
+        GameObject obj;
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = this.FKDEHPCOFPC;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        GVar1 = DeviceInfo.GetDeviceMemoryType();
+        if ((GVar1) < (GameDefine.EDevicePerformanceType.Normal))
+        {
+            obj = this.FKDEHPCOFPC;
+            Destroy(obj);
+            this_00 = UPResourceManager.Instance;
+            this_00.ClearMemoryAndResource();
+            return;
+        }
+        return;
+    }
+
+    public void ShowTileTargetMark(Vector2 ILFONPCPNGD)
+    {
+        int IDMNGAEOCBB;
+        EffectData[] pEVar2;
+        EffectData this_00;
+        Vector3 ELKGHHPHIHC;
+
+        if ((this.BIOMMDAMBGL) != (null))
+        {
+            IDMNGAEOCBB = this.GetIndex(ILFONPCPNGD);
+            if ((-(1)) < (IDMNGAEOCBB))
+            {
+                pEVar2 = this.BIOMMDAMBGL;
+                this_00 = pEVar2[IDMNGAEOCBB];
+                ELKGHHPHIHC = this.GetTilePosition(IDMNGAEOCBB);
+                this_00.Play_1(null, string.Empty, ELKGHHPHIHC, 1.0f, Vector3.zero, false);
+                return;
+            }
+        }
+        return;
+    }
 }

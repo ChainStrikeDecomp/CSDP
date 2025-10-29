@@ -121,4 +121,16 @@ public class BattlePawnState : UnityEngine.Object
         this.InnerBeginState();
         return;
     }
+
+    public DamageStr GetDamage()
+    {
+        return this.ECJODJCOKML;
+    }
+
+    public void SetDamage(DamageStr OHHLEPDKMCN)
+    {
+        this.ECJODJCOKML = OHHLEPDKMCN;
+        return;
+    }
+
 }
