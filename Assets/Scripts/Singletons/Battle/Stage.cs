@@ -2155,4 +2155,22 @@ public class Stage : MonoSingletonT<Stage>
         pRVar2.GuildbossPhasechangeShader();
         return;
     }
+
+    public IntRect GetMapRectWithoutBigBoss()
+    {
+        bool bVar1;
+        Round pRVar2;
+        IntRect GVar3;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = pRVar2 == null;
+        GVar3 = new();
+        if (!(bVar1))
+        {
+            pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+            GVar3 = pRVar2.GetMapRectWithoutBigBoss();
+        }
+        return GVar3;
+    }
+
 }

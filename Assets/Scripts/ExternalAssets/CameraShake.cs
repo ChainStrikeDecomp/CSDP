@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,6 +19,15 @@ public class CameraShake : MonoBehaviour
     private float m_Decay;
     private float m_UiShakeModifier;
     private bool m_MultiplyByTimeScale;
+
+    internal void Shake_1(ShakeType shakeType, int numberOfShakes, Vector3 shakeAmount, Vector3 rotationAmount, float distance, float speed, float v1, float uiShakeModifier, bool v2)
+    {
+    }
+
+    internal void Shake_3(ShakeType shakeType, int numberOfShakes, Vector3 shakeAmount, Vector3 rotationAmount, float distance, float speed, float decay, float uiShakeModifier, bool cVar1, Action callback)
+    {
+        callback();
+    }
 
     public enum ShakeType
     {

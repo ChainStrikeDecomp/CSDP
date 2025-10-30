@@ -12,6 +12,23 @@ public class BaseStoryUI : MonoBehaviour
     private Transform _LIKDLNEJFCK_k__BackingField;
     private GameObject _FKAMOBGOFLJ_k__BackingField;
 
+    public Transform TrRoot
+    {
+        get => _LIKDLNEJFCK_k__BackingField;
+        set => _LIKDLNEJFCK_k__BackingField = value;
+    }
+
+    public GameObject GoBase
+    {
+        get => _FKAMOBGOFLJ_k__BackingField;
+        set => _FKAMOBGOFLJ_k__BackingField = value;
+    }
+
+    public bool IsLastStep
+    {
+        get => NOLECACLPFK.Count == 0;
+    }
+
     public BaseStoryUI()
     {
         Queue<StoryTableStr> this_00;
@@ -24,6 +41,11 @@ public class BaseStoryUI : MonoBehaviour
     }
 
     internal void Skip()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void Next()
     {
         throw new NotImplementedException();
     }
@@ -122,4 +144,44 @@ public class BaseStoryUI : MonoBehaviour
         return;
     }
 
+    protected T Load<T>(string BDNEBCDDBPH, string IBNNNEKJJJF)
+        where T : UnityEngine.Object
+    {
+        bool bVar1;
+        string pSVar2;
+        T pGVar3;
+
+        bVar1 = BDNEBCDDBPH.Contains("{0}");
+        if ((!(bVar1)) || string.IsNullOrEmpty(IBNNNEKJJJF))
+        {
+            return null;
+        }
+        pSVar2 = UtilityClass.StrFormat(BDNEBCDDBPH, IBNNNEKJJJF);
+        pGVar3 = Load<T>(pSVar2);
+        return pGVar3;
+    }
+
+    protected T Load<T>(string LINDDAOIJNK)
+        where T : UnityEngine.Object
+    {
+        bool bVar1;
+        UPResourceManager pAVar2;
+        T value;
+        T pUVar3;
+
+        bVar1 = this.KHJEIGOKPEN.ContainsKey(LINDDAOIJNK);
+        if (!(bVar1))
+        {
+            pAVar2 = UPResourceManager.Instance;
+            value = pAVar2.LoadResource<T>(LINDDAOIJNK, null, -1, null, UPSoundManager.Type.None);
+            bVar1 = value != null;
+            if (!(bVar1))
+            {
+                return null;
+            }
+            this.KHJEIGOKPEN[LINDDAOIJNK] = value;
+        }
+        pUVar3 = this.KHJEIGOKPEN[LINDDAOIJNK] as T;
+        return pUVar3;
+    }
 }

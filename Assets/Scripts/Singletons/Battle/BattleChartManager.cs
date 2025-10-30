@@ -352,4 +352,96 @@ public class BattleChartManager : MonoSingletonT<BattleChartManager>
         return;
     }
 
+    public void NotifyAddBossShieldDamageValue(int BHKMHKJDJBJ, int FMLMOLOJFFG)
+    {
+        bool bVar1;
+        BattlePartyManager this_00;
+        BattlePawn x;
+        BattleChartStr local_90;
+        BattleChartStr local_60;
+
+        if ((0) < (FMLMOLOJFFG))
+        {
+            this_00 = BattlePartyManager.Instance;
+            x = this_00.GetPawnByUID(BHKMHKJDJBJ, true);
+            bVar1 = x == null;
+            if (!(bVar1))
+            {
+                bVar1 = this.CHBPLMFIMBE.ContainsKey(BHKMHKJDJBJ);
+                if (!(bVar1))
+                {
+                    local_60 = new();
+                    this.CHBPLMFIMBE.Add(BHKMHKJDJBJ, local_60);
+                }
+                local_90 = this.CHBPLMFIMBE[BHKMHKJDJBJ];
+                local_60 = local_90;
+                local_60.mTotalBossShieldDamageValue = (local_90.mTotalBossShieldDamageValue) + (FMLMOLOJFFG);
+                this.CHBPLMFIMBE[BHKMHKJDJBJ] = local_60;
+            }
+        }
+        return;
+    }
+
+    public void NotifyAddAssist(AppliedSpellStr JKAPBKMDFHI, int BHKMHKJDJBJ)
+    {
+        int LAGADCPBHJG;
+        ESPELL_CATEGORY_TYPE_01 sVar1;
+        bool bVar2;
+        EPARTY_TYPE GVar3;
+        EPARTY_TYPE OICJEJNOPHB;
+        GameDefine.EFRIEND_FOE_TYPE GVar4;
+        BattlePartyManager pBVar5;
+        BattlePawn this_00;
+        BattlePawn this_01;
+        BattleChartStr local_b0;
+        BattleChartStr local_80;
+
+        LAGADCPBHJG = JKAPBKMDFHI.mActiveSkillPawnUID;
+        pBVar5 = BattlePartyManager.Instance;
+        this_00 = pBVar5.GetPawnByUID(LAGADCPBHJG, true);
+        bVar2 = this_00 == null;
+        if (((0) < (BHKMHKJDJBJ)) && (!(bVar2)))
+        {
+            GVar3 = this_00.GetPartyType_Origin();
+            if (GVar3 == (GameDefine.EPARTY_TYPE.USER))
+            {
+                sVar1 = JKAPBKMDFHI.mSpellInfo.mCategoryTypeEnum01;
+                if ((sVar1) == ESPELL_CATEGORY_TYPE_01.DEBUFF)
+                {
+                    pBVar5 = BattlePartyManager.Instance;
+                    this_01 = pBVar5.GetPawnByUID(BHKMHKJDJBJ, false);
+                    GVar3 = this_00.GetPartyType();
+                    OICJEJNOPHB = this_01.GetPartyType();
+                    GVar4 = BattleUtility.IsFriendOrFoe(GVar3, OICJEJNOPHB);
+                    if (GVar4 != (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                    {
+                        return;
+                    }
+                }
+                else
+                {
+                    if ((sVar1) != ESPELL_CATEGORY_TYPE_01.BUFF)
+                    {
+                        return;
+                    }
+                    if ((LAGADCPBHJG) == (BHKMHKJDJBJ))
+                    {
+                        return;
+                    }
+                }
+                bVar2 = this.DPIBMGHGFBN.ContainsKey(LAGADCPBHJG);
+                if (!(bVar2))
+                {
+                    local_80 = new();
+                    this.DPIBMGHGFBN.Add(LAGADCPBHJG, local_80);
+                }
+                local_b0 = this.DPIBMGHGFBN[LAGADCPBHJG];
+                local_80 = local_b0;
+                local_80.mTotalAssistValue = (local_b0.mTotalAssistValue) + (1);
+                this.DPIBMGHGFBN[LAGADCPBHJG] = local_80;
+            }
+        }
+        return;
+    }
+
 }

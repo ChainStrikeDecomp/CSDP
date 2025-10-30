@@ -175,6 +175,41 @@ public class UI_Battle_WaitingCoolSkillCancel : BaseSubUI
             DKPPOLODFOJ = 1;
             yield return HNDLHAEMIJF; continue;
         }
-
     }
+
+    public void Init()
+    {
+        Transform pTVar1;
+        UIPlayTween pUVar2;
+        UILabel pUVar3;
+        GameObject pGVar4;
+        UISprite pUVar5;
+        UITweener[] pUVar6;
+
+        pTVar1 = this.transform;
+        pUVar2 = pTVar1.GetComponent<UIPlayTween>();
+        this.JMIAMFFECDP = pUVar2;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("WaitingCoolSkillCancel_Gauge/Gauge_base/Label_HP");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.HMDIHKJEJFA = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("WaitingCoolSkillCancel_Gauge/Gauge_base/Gauge1");
+        var pUVar2_pb = pTVar1.GetComponent<UIProgressBar>();
+        this.KPJAIPOHMBC = pUVar2_pb;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("WaitingCoolSkillCancel_Gauge/Gauge_base/Group_Break");
+        pGVar4 = pTVar1.gameObject;
+        this.NMCBPNDGEGI = pGVar4;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("WaitingCoolSkillCancel_Gauge/Gauge_base/SkillIcon");
+        pUVar5 = pTVar1.GetComponent<UISprite>();
+        this.GLLOEOAIOPH = pUVar5;
+        pGVar4 = this.gameObject;
+        pUVar6 = pGVar4.GetComponentsInChildren<UITweener>();
+        this.BPPFKIMPFIB = pUVar6;
+        this.NMCBPNDGEGI.SetActive(false);
+        return;
+    }
+
 }

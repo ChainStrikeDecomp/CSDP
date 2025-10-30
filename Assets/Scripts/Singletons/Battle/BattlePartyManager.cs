@@ -5742,6 +5742,26 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
                 yield break;
             }
         }
-
     }
+
+    public void PlayChangeApProjectile(bool EDKAPBPKMJD, Vector3 PLPLNBMLGPF, Action DJGAFAIEFOB)
+    {
+        bool EDKAPBPKMJD_00;
+        Projectile this_00;
+
+        if (EDKAPBPKMJD)
+        {
+            this_00 = this.EFFEBKHGIAE;
+            EDKAPBPKMJD_00 = true;
+        }
+        else
+        {
+            this_00 = this.NCFNGGLHKAD;
+            EDKAPBPKMJD_00 = false;
+        }
+        this_00.PlayChangeApEffect(EDKAPBPKMJD_00, PLPLNBMLGPF, DJGAFAIEFOB);
+        return;
+    }
+
+
 }

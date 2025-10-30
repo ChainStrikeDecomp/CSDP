@@ -63,6 +63,14 @@ public class ScreenFlashManager : MonoSingletonT<ScreenFlashManager>
             }
             yield break;
         }
+    }
 
+    public void StopScreenFlash()
+    {
+        UI_Battle this_00;
+
+        this_00 = UI_Battle.Instance;
+        this_00.StopScreenFlash();
+        return;
     }
 }

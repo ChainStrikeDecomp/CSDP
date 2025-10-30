@@ -1259,4 +1259,50 @@ public static class Inlined
         }
         return false;
     }
+
+    internal static bool FUN_026629dc(Plane param_1, Ray param_2, out float param_3)
+    {
+        Vector3 lhs;
+        Vector3 rhs;
+        bool bVar1;
+        float fVar2;
+        float fVar3;
+        float fVar4;
+
+        lhs = param_2.direction;
+        rhs = param_1.normal;
+        fVar2 = Vector3.Dot(lhs, rhs);
+        fVar3 = Vector3.Dot(param_2.origin, param_1.normal);
+        fVar4 = param_1.distance;
+        bVar1 = Mathf.Approximately(fVar2, 0.0f);
+        if (bVar1)
+        {
+            bVar1 = false;
+            param_3 = 0.0f;
+        }
+        else
+        {
+            fVar2 = ((-(fVar3)) - (fVar4)) / (fVar2);
+            bVar1 = (0.0) < (fVar2);
+            param_3 = fVar2;
+        }
+        return bVar1;
+    }
+
+    internal static Vector3 FUN_026674bc(float param_1, Ray param_2)
+    {
+        Vector3 a;
+        Vector3 VVar1;
+
+        a = param_2.origin;
+        VVar1 = param_2.direction;
+        VVar1 = VVar1 * param_1;
+        VVar1 = a + VVar1;
+        return VVar1;
+    }
+
+    internal static bool FUN_01b28c08(StoryTableStr.Narrator param_1)
+    {
+        return param_1.mState != Story.Enum.NarratorState.None;
+    }
 }

@@ -1673,4 +1673,60 @@ public class UIManager : MonoSingletonT<UIManager>
         return VVar2;
     }
 
+    public void Shake()
+    {
+        CameraShake.ShakeType shakeType;
+        int numberOfShakes;
+        bool cVar1;
+        Vector3 rotationAmount;
+        Vector3 shakeAmount;
+        bool bVar2;
+        UPResourceManager this_00;
+        CameraShakeAssetSettingData x;
+        Action this_01;
+        CameraShake this_02;
+        float decay;
+        float uiShakeModifier;
+        float distance;
+        float speed;
+        CameraShakeAssetData pOVar3;
+
+        this_00 = UPResourceManager.Instance;
+        x = this_00.LoadResource<CameraShakeAssetSettingData>("Camera/Shake/camerashake_UI", null, -(1), null, UPSoundManager.Type.None);
+        bVar2 = x != null;
+        if (bVar2)
+        {
+            pOVar3 = x.mCameraShakeAssetData;
+            this_02 = this.DCPOOPPJIAE;
+            shakeType = pOVar3.shakeType;
+            numberOfShakes = pOVar3.numberOfShakes;
+            shakeAmount = pOVar3.shakeAmount;
+            rotationAmount = pOVar3.rotationAmount;
+            distance = pOVar3.distance;
+            speed = pOVar3.speed;
+            decay = pOVar3.decay;
+            uiShakeModifier = pOVar3.uiShakeModifier;
+            cVar1 = pOVar3.multiplyByTimeScale;
+            this_02.Shake_3(shakeType, numberOfShakes, shakeAmount, rotationAmount, distance, speed, decay, uiShakeModifier, cVar1, () =>
+            {
+                bool bVar1;
+                Transform this_00;
+                UICamera x;
+                Vector3 value;
+
+                x = this._JPDDJGCDDDN_k__BackingField;
+                bVar1 = x != null;
+                if (!(bVar1))
+                {
+                    return;
+                }
+                this_00 = this._JPDDJGCDDDN_k__BackingField.transform;
+                value = Vector3.zero;
+                this_00.localPosition = value;
+                return;
+            });
+        }
+        return;
+    }
+
 }

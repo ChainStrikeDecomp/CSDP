@@ -425,4 +425,19 @@ public class Round : UnityEngine.Object
         this.GCHBKAMHCHC.ShowTileTargetMark(ILFONPCPNGD);
         return;
     }
+
+    public void GuildbossPhasechangeShader()
+    {
+        this.GCHBKAMHCHC.GuildbossPhasechangeShader();
+        return;
+    }
+
+    public IntRect GetMapRectWithoutBigBoss()
+    {
+        IntRect GVar1;
+
+        GVar1 = this.GCHBKAMHCHC.GetMapRectWithoutBigBoss();
+        return GVar1;
+    }
+
 }

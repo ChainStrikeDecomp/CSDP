@@ -1369,4 +1369,64 @@ public class Map : UnityEngine.Object
         }
         return;
     }
+
+    public void GuildbossPhasechangeShader()
+    {
+        Color value;
+        Color value_00;
+        bool bVar1;
+        int iVar2;
+        GameObject pDVar3;
+        MeshRenderer pUVar4;
+        SkinnedMeshRenderer pUVar4_sk;
+        Material pMVar5;
+        int index;
+        List<GameObject> this_00;
+        Color local_90;
+
+        this_00 = this.FBOEEPOKGLK.GuildbossPhasechangeShaderList;
+        index = 0;
+        do
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            pDVar3 = this_00[index];
+            pUVar4 = pDVar3.GetComponent<MeshRenderer>();
+            bVar1 = pUVar4 != null;
+            if (bVar1)
+            {
+                pMVar5 = pUVar4.material;
+                local_90 = new(1.0f, 0.65f, 0.65f, 1.0f);
+                value = local_90;
+                pMVar5.SetColor("_TintColor", value);
+                pMVar5 = pUVar4.material;
+                pMVar5.SetFloat("_AlphaIntensity", 0.5f);
+                pMVar5 = pUVar4.material;
+                pMVar5.SetFloat("_ReflectionIntensity", 1.0f);
+            }
+            pDVar3 = this_00[index];
+            pUVar4_sk = pDVar3.GetComponent<SkinnedMeshRenderer>();
+            bVar1 = pUVar4_sk != null;
+            if (bVar1)
+            {
+                pMVar5 = pUVar4_sk.material;
+                local_90 = new(1.0f, 0.65f, 0.65f, 1.0f);
+                value_00 = local_90;
+                pMVar5.SetColor("_TintColor", value_00);
+                pMVar5 = pUVar4_sk.material;
+                pMVar5.SetFloat("_AlphaIntensity", 0.5f);
+                pMVar5 = pUVar4_sk.material;
+                pMVar5.SetFloat("_ReflectionIntensity", 1.0f);
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public IntRect GetMapRectWithoutBigBoss()
+    {
+        return this.BGCNKKNPJMA;
+    }
 }

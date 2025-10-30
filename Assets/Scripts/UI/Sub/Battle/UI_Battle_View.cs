@@ -188,5 +188,64 @@ public class UI_Battle_View : BaseSubUI
         return;
     }
 
+    public void SetAp(EPARTY_TYPE EODEHPPLFGM, int GJFGDJHLAGM)
+    {
+        int LILCPCEJMAP;
+        TableManager this_00;
+        GameInfo this_01;
+        Stage this_02;
+        string pSVar1;
+        UILabel pUVar2 = null;
+        StageStr GStack_288;
 
+        this_00 = TableManager.Instance;
+        this_01 = GameInfo.Instance;
+        var GStack_168 = this_01.CurrentStage;
+        this_02 = Stage.Instance;
+        LILCPCEJMAP = this_02.CurrentRoundIndex;
+        GStack_288 = GStack_168;
+        var local_190 = this_00.GetRoundTable(GStack_288, LILCPCEJMAP);
+        var local_70 = local_190;
+        switch (EODEHPPLFGM)
+        {
+            case EPARTY_TYPE.USER:
+            case EPARTY_TYPE.USER_FRIEND:
+                pUVar2 = this.PKJLHKIFCJI;
+                pSVar1 = Inlined.FUN_024e61d4(local_70.mOneTurnAP_Enemy);
+                pUVar2.text = pSVar1;
+                pUVar2 = this.CPACPEGOCHK;
+                break;
+            case EPARTY_TYPE.ENEMY:
+            case EPARTY_TYPE.ENEMY_FRIEND:
+                pUVar2 = this.IGGMMDOGJKI;
+                pSVar1 = Inlined.FUN_024e61d4(local_70.mOneTurnAP_Enemy);
+                pUVar2.text = pSVar1;
+                pUVar2 = this.NDJCNPAJELC;
+                break;
+            default:
+                return;
+        }
+        pSVar1 = Inlined.FUN_024e61d4(GJFGDJHLAGM);
+        pUVar2.text = pSVar1;
+        return;
+    }
+
+    public Vector3 GetChangeApPosition(bool CDHFBDMINMA)
+    {
+        Transform this_00;
+        GameObject this_01;
+        Vector3 VVar1;
+
+        if (CDHFBDMINMA)
+        {
+            this_01 = this.ECGLLMCHEDP;
+        }
+        else
+        {
+            this_01 = this.FMHBBJHJIKB;
+        }
+        this_00 = this_01.transform;
+        VVar1 = this_00.position;
+        return VVar1;
+    }
 }

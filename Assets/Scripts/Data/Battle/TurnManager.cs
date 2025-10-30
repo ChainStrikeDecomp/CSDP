@@ -447,4 +447,76 @@ public class TurnManager
     {
         return this.MKIBPKEFEPK;
     }
+
+    public void AddTurnParty(int AGPPIFAPBJM)
+    {
+        EPARTY_TYPE GVar1;
+        int iVar2;
+        BattlePartyManager pBVar3;
+        int index;
+        List<int> pLVar4;
+
+        pBVar3 = BattlePartyManager.Instance;
+        GVar1 = pBVar3.GetPartyType(AGPPIFAPBJM);
+        if (GVar1 == (GameDefine.EPARTY_TYPE.USER_FRIEND))
+        {
+            index = 0;
+            while (true)
+            {
+                pLVar4 = this.BDMNOLPKPHA;
+                iVar2 = pLVar4.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                pBVar3 = BattlePartyManager.Instance;
+                pLVar4 = this.BDMNOLPKPHA;
+                iVar2 = pLVar4[index];
+                GVar1 = pBVar3.GetPartyType(iVar2);
+                if (GVar1 == (GameDefine.EPARTY_TYPE.USER))
+                {
+                    break;
+                }
+                index = (index) + (1);
+            }
+        }
+        else if (GVar1 == GameDefine.EPARTY_TYPE.ENEMY_FRIEND)
+        {
+            index = 0;
+            while (true)
+            {
+                pLVar4 = this.BDMNOLPKPHA;
+                iVar2 = pLVar4.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                pBVar3 = BattlePartyManager.Instance;
+                pLVar4 = this.BDMNOLPKPHA;
+                iVar2 = pLVar4[index];
+                GVar1 = pBVar3.GetPartyType(iVar2);
+                if (GVar1 == (GameDefine.EPARTY_TYPE.ENEMY))
+                {
+                    break;
+                }
+                index = (index) + (1);
+            }
+        }
+        else
+        {
+            index = 0;
+        }
+        if ((this.BDMNOLPKPHA) != (null))
+        {
+            this.BDMNOLPKPHA.Insert(index, AGPPIFAPBJM);
+            return;
+        }
+    }
+
+    public void RemoveTurnParty(int AGPPIFAPBJM)
+    {
+        this.BDMNOLPKPHA.Remove(AGPPIFAPBJM);
+        return;
+    }
+
 }

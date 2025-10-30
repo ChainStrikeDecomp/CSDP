@@ -947,5 +947,29 @@ namespace Quest
             }
             return;
         }
+
+        public static QuestAchievementObj Get_1(WorkType ANCPINIMGLI, int DACPJPKFMAG)
+        {
+            List<QuestAchievementObj> this_01;
+
+            this_01 = GINANJDKLAK;
+            return this_01.Find((JPEPGIHBKDG) =>
+            {
+                bool bVar1;
+                WorkType iStack_24;
+
+                if ((JPEPGIHBKDG.mID) == DACPJPKFMAG)
+                {
+                    iStack_24 = ANCPINIMGLI;
+                    bVar1 = JPEPGIHBKDG.mType.Equals(iStack_24);
+                }
+                else
+                {
+                    bVar1 = false;
+                }
+                return bVar1;
+            });
+        }
+
     }
 }

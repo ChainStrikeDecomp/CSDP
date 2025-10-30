@@ -2408,4 +2408,180 @@ public class UI_Battle : BaseMainUI
         }
         return;
     }
+
+    public void HideBossShield()
+    {
+        bool bVar1;
+        UI_Battle_BossShield x;
+
+        x = this.KPBAOMJDLFL;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.KPBAOMJDLFL.Hide();
+            return;
+        }
+        return;
+    }
+
+    public void ShowBossShield(BattlePawn AJJEPFPPHON, int GGJDEINLHHK, int GEDOOHMKIAN, bool MLCMBHMMJDG)
+    {
+        bool bVar1;
+        UPResourceManager this_00;
+        GameObject this_01;
+        Transform pTVar2;
+        Transform value;
+        UI_Battle_BossShield pUVar3;
+        Vector3 value_00;
+
+        pUVar3 = this.KPBAOMJDLFL;
+        bVar1 = pUVar3 == null;
+        if (bVar1)
+        {
+            this_00 = UPResourceManager.Instance;
+            this_01 = this_00.LoadResource<GameObject>("UI/Prefab/Battle_Stat_Item_Shield", null, -(1), null, UPSoundManager.Type.None);
+            pUVar3 = this_01.AddComponent<UI_Battle_BossShield>();
+            this.KPBAOMJDLFL = pUVar3;
+            pUVar3.Init(AJJEPFPPHON, this.IIFNNAHLBMH);
+            pTVar2 = this.KPBAOMJDLFL.transform;
+            value = this.transform;
+            pTVar2.parent = value;
+            pTVar2 = this.KPBAOMJDLFL.transform;
+            value_00 = Vector3.one;
+            pTVar2.localScale = value_00;
+            this.KPBAOMJDLFL.Update();
+        }
+        if ((this.KPBAOMJDLFL) != (null))
+        {
+            this.KPBAOMJDLFL.SetShield(GGJDEINLHHK, GEDOOHMKIAN, !(MLCMBHMMJDG));
+            return;
+        }
+    }
+
+    public void ShowSpellStr(BattlePawn AJJEPFPPHON, string AGGGAEMKNJN)
+    {
+        this.EEJAPJPGIDP.ShowSpellStr(AJJEPFPPHON, AGGGAEMKNJN);
+        return;
+    }
+
+    public void ShowWaitingCoolSkillCancelHP(int EJMHNPHBIGB, int CGMAMCAKCKG, string PNINFDBMGCF, bool ALCIFLKIKBP)
+    {
+        bool bVar2;
+        UIManager this_00;
+        Transform this_01;
+        Transform value;
+        UI_Battle_WaitingCoolSkillCancel pUVar5;
+
+        pUVar5 = this.NCMNFMMNCCP;
+        bVar2 = pUVar5 == null;
+        if (bVar2)
+        {
+            this_00 = UIManager.Instance;
+            pUVar5 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Battle_WaitingCoolSkillCancel) as UI_Battle_WaitingCoolSkillCancel;
+            this.NCMNFMMNCCP = pUVar5;
+            pUVar5.Init();
+            this_01 = this.NCMNFMMNCCP.transform;
+            value = this.transform;
+            this_01.parent = value;
+        }
+        this.NCMNFMMNCCP.SetHP(EJMHNPHBIGB, CGMAMCAKCKG, ALCIFLKIKBP, PNINFDBMGCF);
+        return;
+    }
+
+    public Vector3 GetApWorldPosition(bool EDKAPBPKMJD)
+    {
+        bool bVar1;
+        RealTimePvPManager.EREALTIMEPVP_STATE RVar2;
+        RealTimePvPManager pRVar3;
+        Camera this_00;
+        float fVar6;
+        float fVar8;
+        float fVar10;
+        Vector3 VVar12;
+        Vector3 VVar13;
+        Ray local_a0;
+        Ray local_88;
+        Ray local_70;
+        float local_54;
+        Ray pRVar4;
+
+        VVar12 = Vector3.zero;
+        pRVar3 = RealTimePvPManager.Instance;
+        RVar2 = pRVar3.GetRealTimePvpState();
+        if ((RVar2) != (RealTimePvPManager.EREALTIMEPVP_STATE.WATCHING))
+        {
+            pRVar3 = RealTimePvPManager.Instance;
+            RVar2 = pRVar3.GetRealTimePvpState();
+            if ((RVar2) != (RealTimePvPManager.EREALTIMEPVP_STATE.REPLAY))
+            {
+                VVar12 = this.PAAJNDFDNIJ.GetChangeApPosition(EDKAPBPKMJD);
+                fVar10 = VVar12.z;
+                fVar8 = VVar12.y;
+                fVar6 = VVar12.x;
+                goto LAB_0181ca54;
+            }
+        }
+        VVar12 = this.LLOEIJDHKJA.GetChangeApPosition(EDKAPBPKMJD);
+        fVar10 = VVar12.z;
+        fVar8 = VVar12.y;
+        fVar6 = VVar12.x;
+    LAB_0181ca54:
+        VVar12.y = fVar8;
+        VVar12.x = fVar6;
+        VVar12.z = fVar10;
+        VVar12 = this.GFFKHJCBHBL.WorldToScreenPoint(VVar12);
+        this_00 = Camera.main;
+        local_88 = this_00.ScreenPointToRay(VVar12);
+        local_70 = local_88;
+        local_a0 = local_88;
+        bVar1 = Inlined.FUN_026629dc(this.ENNJDDJPFFC, local_a0, out local_54);
+        if (bVar1)
+        {
+            pRVar4 = local_70;
+            VVar13 = Inlined.FUN_026674bc(local_54, pRVar4);
+            return VVar13;
+        }
+        // this is questionable.
+        return VVar12;
+    }
+
+    public void StopScreenFlash()
+    {
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = this.CKNDHLGGLNC.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        return;
+    }
+
+    public void ShowWeakPoint(BattlePawn AJJEPFPPHON)
+    {
+        bool bVar1;
+        UPResourceManager this_00;
+        GameObject this_01;
+        Transform pTVar2;
+        Transform value;
+        UI_Battle_WeakPoint pUVar3;
+        Vector3 value_00;
+
+        pUVar3 = this.APLPCCFGDIF;
+        bVar1 = pUVar3 == null;
+        if (bVar1)
+        {
+            this_00 = UPResourceManager.Instance;
+            this_01 = this_00.LoadResource<GameObject>("UI/Prefab/UI_Battle_WeakPoint", null, -(1), null, UPSoundManager.Type.None);
+            pUVar3 = this_01.AddComponent<UI_Battle_WeakPoint>();
+            this.APLPCCFGDIF = pUVar3;
+            pUVar3.Init();
+            pTVar2 = this.APLPCCFGDIF.transform;
+            value = this.transform;
+            pTVar2.parent = value;
+            pTVar2 = this.APLPCCFGDIF.transform;
+            value_00 = Vector3.one;
+            pTVar2.localScale = value_00;
+        }
+        this.APLPCCFGDIF.Show(AJJEPFPPHON);
+        return;
+    }
+
 }

@@ -290,4 +290,15 @@ public class UI_Battle_DamageGroup : BaseSubUI
         this_00.ShowMiss(AJJEPFPPHON);
         return;
     }
+
+    public void ShowSpellStr(BattlePawn AJJEPFPPHON, string AGGGAEMKNJN)
+    {
+        int FGNBLEPEEJI;
+        UI_Battle_Damage this_00;
+
+        this_00 = this.GetFirstUI();
+        FGNBLEPEEJI = this.GetIndex(AJJEPFPPHON);
+        this_00.ShowSpellStr(AJJEPFPPHON, AGGGAEMKNJN, FGNBLEPEEJI);
+        return;
+    }
 }

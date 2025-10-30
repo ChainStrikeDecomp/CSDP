@@ -210,4 +210,178 @@ public class UI_Battle_Ap : MonoBehaviour
     {
         throw new NotImplementedException();
     }
+
+    public void SetAp(EPARTY_TYPE EODEHPPLFGM, int GJFGDJHLAGM, bool LKHEJIEOAHH)
+    {
+        bool bVar1;
+        int iVar2;
+        GameDefine.ESTAGE_TYPE GVar3;
+        BattlePartyManager pBVar4;
+        BattleParty pBVar5;
+        TableManager this_00;
+        GameInfo this_01;
+        GameObject pGVar6;
+        int piVar7;
+        string pSVar8;
+        ParticleSystem[] pPVar11;
+        UI_Battle_Ap_Data pUVar12;
+        uint uVar13;
+        UILabel pUVar14;
+        UI_Battle_Ap_Data pUVar14_ap = null;
+        UI_Battle_Ap_Data[] pUVar15;
+        int local_6c;
+        int local_68;
+        int local_64;
+        UI_Battle_Ap_Data.Effect local_60;
+
+        local_64 = GJFGDJHLAGM;
+        local_6c = 0;
+        local_68 = 0;
+        if (EODEHPPLFGM == (GameDefine.EPARTY_TYPE.ENEMY))
+        {
+            pUVar14 = this.FCEMBOIGLLD;
+            pBVar4 = BattlePartyManager.Instance;
+            pBVar5 = pBVar4.GetEnemyParty();
+            local_6c = pBVar5.GetActionPointDefault();
+            pSVar8 = Inlined.FUN_024e61d4(local_6c);
+            pUVar14.text = pSVar8;
+            pUVar14 = this.MMJBKLEKGON;
+            pSVar8 = Inlined.FUN_024e61d4(local_64);
+            pUVar14.text = pSVar8;
+            if (LKHEJIEOAHH)
+            {
+                pGVar6 = this.OBGOLKHEINB.mGo;
+                UtilityClass.SetActiveSafe(pGVar6, true);
+                uVar13 = 0;
+                while (true)
+                {
+                    pPVar11 = this.OBGOLKHEINB.mPss;
+                    if ((pPVar11.Length) <= (uVar13))
+                    {
+                        break;
+                    }
+                    pPVar11 = this.OBGOLKHEINB.mPss;
+                    pPVar11[uVar13].Play(false);
+                    uVar13 = (uVar13) + (1);
+                }
+            }
+        }
+        else if (EODEHPPLFGM == GameDefine.EPARTY_TYPE.USER)
+        {
+            pBVar4 = BattlePartyManager.Instance;
+            pBVar5 = pBVar4.GetUserParty();
+            iVar2 = pBVar5.GetActionPointDefault();
+            local_68 = iVar2;
+            this_00 = TableManager.Instance;
+            bVar1 = this_00.IsBlockedFunctionControl("201_7_3");
+            if (bVar1)
+            {
+                pUVar14 = this.NOCAPFKJKOD;
+                pBVar4 = BattlePartyManager.Instance;
+                pBVar5 = pBVar4.GetUserParty();
+                local_6c = pBVar5.GetActionPointDefault();
+                piVar7 = local_6c;
+            }
+            else
+            {
+                this_01 = GameInfo.Instance;
+                GVar3 = this_01.GetStageType();
+                if (GVar3 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                {
+                    uVar13 = 0;
+                    while (true)
+                    {
+                        if ((this.JEIGCGHHBJH.Length) <= (uVar13))
+                        {
+                            break;
+                        }
+                        pUVar15 = this.JEIGCGHHBJH;
+                        pGVar6 = pUVar15[uVar13].gameObject;
+                        pGVar6.SetActive((uVar13) < (iVar2));
+                        uVar13 = (uVar13) + (1);
+                    }
+                }
+                pUVar14 = this.NOCAPFKJKOD;
+                piVar7 = local_68;
+            }
+            pSVar8 = Inlined.FUN_024e61d4(piVar7);
+            pUVar14.text = pSVar8;
+            pUVar14 = this.HPFBPNJLPEH;
+            var pMVar9 = Inlined.FUN_024e61d4(local_64);
+            pUVar14.text = pMVar9;
+            if ((this.KNFBBOIKHLF) < (local_64))
+            {
+                SoundHelper.Play("se_mon_com_appoint", 0.0f);
+                if ((0) < (local_64))
+                {
+                    uVar13 = 0;
+                    do
+                    {
+                        if ((uVar13) < (this.JEIGCGHHBJH.Length))
+                        {
+                            pUVar15 = this.JEIGCGHHBJH;
+                            pUVar14_ap = pUVar15[uVar13];
+                            pUVar14_ap.SetTurnOnEffect();
+                        }
+                        uVar13 = (uVar13) + (1);
+                    } while ((uVar13) < (local_64));
+                }
+            }
+            else
+            {
+                uVar13 = 0;
+                while (true)
+                {
+                    if ((this.JEIGCGHHBJH.Length) <= (uVar13))
+                    {
+                        break;
+                    }
+                    if ((local_64) <= (uVar13))
+                    {
+                        pUVar15 = this.JEIGCGHHBJH;
+                        pUVar14_ap = pUVar15[uVar13];
+                        pUVar14_ap.SetOffEffect();
+                    }
+                    uVar13 = (uVar13) + (1);
+                }
+            }
+            if (LKHEJIEOAHH)
+            {
+                pUVar15 = this.JEIGCGHHBJH;
+                pUVar12 = pUVar15[local_64];
+                local_60 = pUVar12.BLMOEJGGPNP;
+                pUVar14_ap.PlayEffect(local_60);
+            }
+            this.KNFBBOIKHLF = local_64;
+        }
+        return;
+    }
+
+    public Vector3 GetChangeApPosition(bool CDHFBDMINMA)
+    {
+        int iVar1;
+        int uVar2;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        Transform this_02;
+        UI_Battle_Ap_Data[] pUVar4;
+        Vector3 VVar5;
+
+        if (CDHFBDMINMA)
+        {
+            this_00 = BattlePartyManager.Instance;
+            this_01 = this_00.GetUserParty();
+            iVar1 = this_01.GetActionPoint();
+            uVar2 = Mathf.Max(0, (iVar1) + (-(1)));
+            pUVar4 = this.JEIGCGHHBJH;
+            this_02 = pUVar4[uVar2].transform;
+        }
+        else
+        {
+            this_02 = this.FMHBBJHJIKB.transform;
+        }
+        VVar5 = this_02.position;
+        return VVar5;
+    }
+
 }

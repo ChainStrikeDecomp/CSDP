@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.TerrainUtils;
 using UnityEngine.Windows.WebCam;
 using static EventDelegate;
 using static GameDefine;
@@ -1566,6 +1567,36 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         bVar2 = this.IsTopView;
         pSVar3 = UtilityClass.StrFormat(pSVar3, IPJKHGDPJFJ, this.PhaseChangeSpell, bVar2 ? 1 : 0);
         this.PlayAnimation(pSVar3);
+        return;
+    }
+
+    public void StopShake(int DACPJPKFMAG)
+    {
+        bool bVar1;
+        UPResourceManager this_00;
+        TableManager this_01;
+        string HCHAAJELBLG;
+        CameraShakeAssetSettingData pMVar2;
+        CameraShakeAssetData local_78;
+
+        local_78 = null;
+        bVar1 = this.AGHJMKLDHPM.ContainsKey(DACPJPKFMAG);
+        if (!(bVar1))
+        {
+            this_00 = UPResourceManager.Instance;
+            this_01 = TableManager.Instance;
+            HCHAAJELBLG = this_01.GetCameraShakeAssetSettingDataFileName(DACPJPKFMAG);
+            pMVar2 = this_00.LoadResource<CameraShakeAssetSettingData>(HCHAAJELBLG, null, -(1), null, UPSoundManager.Type.None);
+            if (pMVar2.mCameraShakeAssetData != (null))
+            {
+                this.AGHJMKLDHPM[DACPJPKFMAG] = pMVar2.mCameraShakeAssetData;
+            }
+        }
+        this.AGHJMKLDHPM.TryGetValue(DACPJPKFMAG, out local_78);
+        if ((local_78) != (null))
+        {
+            this.DCPOOPPJIAE.Shake_1(local_78.shakeType, local_78.numberOfShakes, local_78.shakeAmount, local_78.rotationAmount, local_78.distance, local_78.speed, 1000.0f, local_78.uiShakeModifier, local_78.multiplyByTimeScale != false);
+        }
         return;
     }
 

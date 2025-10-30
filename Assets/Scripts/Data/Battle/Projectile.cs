@@ -589,4 +589,50 @@ public class Projectile : MonoBehaviour
             return;
         }
     }
+
+    public void PlayChangeApEffect(bool EDKAPBPKMJD, Vector3 PLPLNBMLGPF, Action ABGKDNGIBHO)
+    {
+        bool bVar1;
+        Vector3 a;
+        UI_Battle this_00;
+        float fVar3;
+        float fVar4;
+        float fVar5;
+        Vector3 VVar6;
+
+        this.ADIBBEIKLJC = true;
+        this.PJJFIMEAJMI = EDKAPBPKMJD;
+        VVar6 = this.mStartOffset;
+        VVar6 = PLPLNBMLGPF + VVar6;
+        fVar5 = VVar6.z;
+        fVar4 = VVar6.y;
+        fVar3 = VVar6.x;
+        this.MMOPFNDCFEL.x = fVar3;
+        this.MMOPFNDCFEL.y = fVar4;
+        this.MMOPFNDCFEL.z = fVar5;
+        this_00 = UI_Battle.Instance;
+        VVar6 = this_00.GetApWorldPosition((this.PJJFIMEAJMI) != (false));
+        bVar1 = this.mIgnoreDistanceTime;
+        this.FLMOMBNOFBN.x = fVar3;
+        this.FLMOMBNOFBN.y = fVar4;
+        this.FLMOMBNOFBN.z = fVar5;
+        this.EKGCJEHIGLL = 0.0f;
+        if ((bVar1) == (false))
+        {
+            a = this.MMOPFNDCFEL;
+            VVar6.y = fVar4;
+            VVar6.x = fVar3;
+            VVar6.z = fVar5;
+            fVar3 = Vector3.Distance(a, VVar6);
+        }
+        else
+        {
+            fVar3 = 1.0f;
+        }
+        this.CMGIGEGJDDM = fVar3;
+        this.KFNKCOBGPJE = ABGKDNGIBHO;
+        this.AGIGKBCNFEH = Projectile.EProjectileState.Fire;
+        return;
+    }
+
 }

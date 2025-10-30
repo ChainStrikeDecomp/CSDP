@@ -64,4 +64,41 @@ public class UI_Battle_WeakPoint : MonoBehaviour
         return;
     }
 
+    public void Init()
+    {
+        Transform pTVar1;
+        UIPlayTween pUVar2;
+        UILabel pUVar3;
+        TableManager pTVar4;
+        string pSVar5;
+        string arg1;
+
+        pTVar1 = this.transform;
+        pUVar2 = pTVar1.GetComponent<UIPlayTween>();
+        this.JMIAMFFECDP = pUVar2;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_WeakPoint/Label_Text");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.HMGCLOLDDJD = pUVar3;
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("skill_51201");
+        pTVar4 = TableManager.Instance;
+        arg1 = pTVar4.GetDescription("battleready0069");
+        pSVar5 = string.Format("{0} [ffff00]{1}", pSVar5, arg1);
+        this.PDDCFLLLGBN = pSVar5;
+        return;
+    }
+
+    public void Show(BattlePawn JOLNENHDAAN)
+    {
+        GameObject BGPFPBHEKJL;
+
+        this.PODKGCPKEGF = JOLNENHDAAN;
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this.JMIAMFFECDP.Play(true);
+        this.HJBAKMCLLNM = -(1);
+        this.Update();
+        return;
+    }
 }

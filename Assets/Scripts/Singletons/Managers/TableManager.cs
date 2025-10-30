@@ -15,6 +15,7 @@ using static NetworkManager;
 using static GameDefine.EquipmentCostumeSkillRscTableStr;
 using static GameDefine.StoryTableStr;
 using static UPResourceManager;
+using UnityEngine.TerrainUtils;
 
 public class TableManager : MonoSingletonT<TableManager>
 {
@@ -17074,4 +17075,12 @@ Load_LocalTableData_Binary_Top:
         GStack_a0 = Quest.Manager.Get_1(WorkType.TrainingMission, local_78.mId);
         return (local_78.mConditionValue) <= (GStack_a0.mCondition_Value);
     }
+
+    public String GetCameraShakeAssetSettingDataFileName(int DACPJPKFMAG)
+    {
+        string pTVar1;
+        pTVar1 = this.EBBPNEMOCGM[DACPJPKFMAG];
+        return pTVar1;
+    }
+
 }

@@ -2359,4 +2359,67 @@ public class BattleRule : MonoSingletonT<BattleRule>
         this.LIMCOEJMNKO.Clear();
         return;
     }
+
+    public void AddChangeActionPointPartyUID(int AGPPIFAPBJM)
+    {
+        bool bVar1;
+
+        if ((this.AGIGKBCNFEH) == EBATTLE_RULE_STATE.AttackerAction)
+        {
+            bVar1 = this.MIMMJFJDLGJ.Contains(AGPPIFAPBJM);
+            if (!(bVar1))
+            {
+                this.MIMMJFJDLGJ.Add(AGPPIFAPBJM);
+                return;
+            }
+        }
+        return;
+    }
+
+    public GameDefine.EBATTLE_RESULT_TYPE GetForceBattleEnd()
+    {
+        return this.PEJNOEKIKNE;
+    }
+
+    public void NotifyActiveSkillNotDamageTargetActionEnd(int LAGADCPBHJG, ESPELL_TYPE CHIBKDCMKAF)
+    {
+        bool bVar1;
+        int iVar2;
+        BattleCamera this_00;
+
+        if ((this.AGIGKBCNFEH) == EBATTLE_RULE_STATE.AttackerAction)
+        {
+            bVar1 = this.MNDJGBPONAG.Contains(LAGADCPBHJG);
+            if (bVar1)
+            {
+                this.MNDJGBPONAG.Remove(LAGADCPBHJG);
+                iVar2 = this.MNDJGBPONAG.Count;
+                if ((CHIBKDCMKAF == ESPELL_TYPE.RELOCATE) && ((iVar2) < (1)))
+                {
+                    this_00 = BattleCamera.Instance;
+                    this_00.StopShake(1100);
+                }
+                this.InnerCheckActionEnd_AttackerAction();
+                return;
+            }
+        }
+        return;
+    }
+
+    public void NotifyChangeActionPointEnd(int AGPPIFAPBJM)
+    {
+        bool bVar1;
+
+        if ((this.AGIGKBCNFEH) == EBATTLE_RULE_STATE.AttackerAction)
+        {
+            bVar1 = this.MIMMJFJDLGJ.Contains(AGPPIFAPBJM);
+            if (bVar1)
+            {
+                this.MIMMJFJDLGJ.Remove(AGPPIFAPBJM);
+                this.InnerCheckActionEnd_AttackerAction();
+                return;
+            }
+        }
+        return;
+    }
 }

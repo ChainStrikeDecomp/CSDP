@@ -436,4 +436,31 @@ public class UI_Battle_Damage : MonoBehaviour
         return;
     }
 
+    public void ShowSpellStr(BattlePawn AJJEPFPPHON, string AGGGAEMKNJN, int FGNBLEPEEJI)
+    {
+        GameObject pGVar1;
+        UILabel this_00;
+        Vector3 VVar2;
+        Color LNENGBAHBKI;
+
+        this.LAKCHBIFDOA = FGNBLEPEEJI;
+        this.FILHEECGAEO = AJJEPFPPHON;
+        VVar2 = AJJEPFPPHON.GetCurrentPosition();
+        this.BDBIMBDFEOI.x = VVar2.x;
+        this.BDBIMBDFEOI.y = VVar2.y;
+        this.BDBIMBDFEOI.z = VVar2.z;
+        this.MoveToTarget();
+        pGVar1 = this.GOPLGLDLDDO.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        this.GOPLGLDLDDO.text = AGGGAEMKNJN;
+        this_00 = this.GOPLGLDLDDO;
+        LNENGBAHBKI = Color.white;
+        this_00.color = LNENGBAHBKI;
+        pGVar1 = this.KBAIKKALGIM.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        this.KBAIKKALGIM.Play(true);
+        this.GHFBFNBOAMI = true;
+        return;
+    }
+
 }

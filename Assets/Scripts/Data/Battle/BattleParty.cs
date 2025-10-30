@@ -2049,8 +2049,11 @@ public class BattleParty
         this_01 = BattleRule.Instance;
         this_01.AddChangeActionPointPartyUID(this.FAAMEPPGLAJ);
         this_02 = BattlePartyManager.Instance;
-        // CEFIAFAJCNB
-        this_02.PlayChangeApProjectile(bVar1 == EPARTY_TYPE.USER || bVar1 == EPARTY_TYPE.USER_FRIEND, GOHLONFGCHK, BattleParty_c_DisplayClass77_0__PlayActionPointEffect_b__0);
+        this_02.PlayChangeApProjectile(bVar1 == EPARTY_TYPE.USER || bVar1 == EPARTY_TYPE.USER_FRIEND, GOHLONFGCHK, () =>
+        {
+            this.EndActionPointEffect(CEFIAFAJCNB != (false));
+            return;
+        });
         return;
     }
 
@@ -2113,6 +2116,18 @@ public class BattleParty
             this_00.SetColor("_TintColor", CVar11);
             this.mShareDamageLineIndex = (this.mShareDamageLineIndex) + (1);
         }
+        return;
+    }
+
+    public void EndActionPointEffect(bool CEFIAFAJCNB)
+    {
+        UI_Battle this_00;
+        BattleRule this_01;
+
+        this_00 = UI_Battle.Instance;
+        this_00.SetAp(this.LOHAAKJEKDK, this.DEFDPFEDBGL, !CEFIAFAJCNB);
+        this_01 = BattleRule.Instance;
+        this_01.NotifyChangeActionPointEnd(this.FAAMEPPGLAJ);
         return;
     }
 
