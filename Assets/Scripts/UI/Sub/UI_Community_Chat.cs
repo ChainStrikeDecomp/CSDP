@@ -515,4 +515,13 @@ public class UI_Community_Chat : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    public override void CustomBackFunction()
+    {
+        base.CustomBackFunction();
+        this.StopAllCoroutines();
+        this.Close();
+        return;
+    }
+
 }

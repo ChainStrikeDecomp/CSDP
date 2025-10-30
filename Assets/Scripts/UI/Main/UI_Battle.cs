@@ -2584,4 +2584,8 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
+    public override void Awake()
+    {
+        base.Awake();
+    }
 }

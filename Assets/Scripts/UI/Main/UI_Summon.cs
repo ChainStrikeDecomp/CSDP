@@ -67,7 +67,7 @@ public class UI_Summon : BaseMainUI
         throw new NotImplementedException();
     }
 
-    protected new void Awake()
+    public override void Awake()
     {
         throw new NotImplementedException();
     }

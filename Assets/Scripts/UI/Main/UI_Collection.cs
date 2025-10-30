@@ -47,7 +47,7 @@ public class UI_Collection : BaseMainUI
         LEGEND_NORMAL = 1
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         UPResourceManager this_00;
         Transform pTVar1;
@@ -316,4 +316,36 @@ public class UI_Collection : BaseMainUI
         this_00 = new();
         this.FNGEFONEJJK = this_00;
     }
+
+    public override void BeginTutorial()
+    {
+        bool bVar1;
+        UIScrollView x;
+
+        x = this.HHCJEDBPLPP;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.HHCJEDBPLPP.enabled = false;
+            return;
+        }
+        return;
+    }
+
+    public override void EndTutorial()
+    {
+        bool bVar1;
+        UIScrollView x;
+
+        x = this.HHCJEDBPLPP;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.HHCJEDBPLPP.enabled = true;
+            return;
+        }
+        return;
+    }
+
+
 }

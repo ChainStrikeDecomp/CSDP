@@ -72,7 +72,7 @@ public class UI_Dimension_Shift_SelectListSlotBase : MonoBehaviour
         }
     }
 
-    protected virtual void DoClick()
+    public virtual void DoClick()
     {
         throw new NotImplementedException();
     }

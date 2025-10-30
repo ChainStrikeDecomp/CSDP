@@ -448,7 +448,7 @@ public class UI_Lobby : BaseMainUI
         this.MGKEPHIOJBG = pWVar3;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         bool bVar6;
         EDevicePerformanceType GVar7;
@@ -1893,8 +1893,7 @@ public class UI_Lobby : BaseMainUI
         pTVar13 = pTVar13.Find("Panel/Btn_Background");
         pUVar29 = pTVar13.GetComponent<UIButton>();
         this.DLKMIHAPBFA = pUVar29;
-        pLVar57 = pUVar29.onClick;
-        EventDelegate.Set(pLVar57, ClickBackground);
+        EventDelegate.Set(pUVar29.onClick, () => ClickBackground());
         pTVar13 = this.transform;
         pTVar13 = pTVar13.Find("Btn_Home");
         pUVar29 = pTVar13.GetComponent<UIButton>();
@@ -1949,7 +1948,7 @@ public class UI_Lobby : BaseMainUI
         pGVar20 = pTVar13.gameObject;
         this_10 = pGVar20.AddComponent<UI_Lobby_RightButtons>();
         this.GMEIIKOGMFO = this_10;
-        this_10.Init(ClickBackground);
+        this_10.Init(() => ClickBackground());
         pTVar13 = this.transform;
         pTVar13 = pTVar13.Find("Group_Indicator");
         pGVar20 = pTVar13.gameObject;
@@ -2221,7 +2220,7 @@ public class UI_Lobby : BaseMainUI
         throw new NotImplementedException();
     }
 
-    public void ClickBackground()
+    public bool ClickBackground()
     {
         throw new NotImplementedException();
     }
@@ -2447,6 +2446,255 @@ public class UI_Lobby : BaseMainUI
     {
         UI_Lobby.JNHHAHGGEHA = ECAMERA_STATE.CONTENTS;
         return;
+    }
+
+    public override void CustomBackFunction()
+    {
+        string KFMOFADCKDD;
+        string LCNLOPPLHPI;
+        bool bVar2;
+        UserInfo this_00;
+        UIManager this_01;
+        UI_Popup_Exit this_02;
+        TableManager pTVar3;
+        string pSVar4;
+        CommonMessageBox this_03;
+        ECAMERA_STATE iVar5;
+        string pSVar7;
+
+        this_00 = UserInfo.Instance;
+        bVar2 = this_00.IsDoingVisit();
+        if (bVar2)
+        {
+            bVar2.ClickVisitExit();
+            return;
+        }
+        iVar5 = JNHHAHGGEHA;
+        if ((iVar5) == ECAMERA_STATE.CONTENTS_TO_MAIN)
+        {
+            return;
+        }
+        if ((iVar5) == ECAMERA_STATE.MAIN_TO_CONTENTS)
+        {
+            return;
+        }
+        if ((iVar5) == ECAMERA_STATE.CONTENTS)
+        {
+            this.PlayCameraAnimation(UI_Lobby.ECAMERA_STATE.CONTENTS_TO_MAIN);
+            return;
+        }
+        bVar2 = this.ClickBackground();
+        if (bVar2)
+        {
+            return;
+        }
+        this_01 = UIManager.Instance;
+        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Exit) as UI_Popup_Exit;
+        bVar2 = this_02 != null;
+        if (!(bVar2))
+        {
+            this_03 = CommonMessageBox.Instance;
+            pTVar3 = TableManager.Instance;
+            pSVar4 = pTVar3.GetDescription("common_msg0025");
+            pSVar7 = String.Empty;
+            LCNLOPPLHPI = "common0012";
+            KFMOFADCKDD = "common0011";
+            this_03.ShowYesNo_1(pSVar4, pSVar7, pSVar7, KFMOFADCKDD, LCNLOPPLHPI, UI_Lobby_c__CustomBackFunction_b__113_1);
+            return;
+        }
+        pTVar3 = TableManager.Instance;
+        pSVar4 = pTVar3.GetDescription("common_msg0025");
+        pSVar7 = String.Empty;
+        this_02.Show(pSVar4, pSVar7, pSVar7, UI_Lobby_c__CustomBackFunction_b__113_0);
+        return;
+    }
+
+    public void UpdateUIBadges()
+    {
+        int iVar1;
+        int iVar2;
+        bool bVar3;
+        bool bVar4;
+        int iVar5;
+        int iVar6;
+        GameObject pDVar7;
+        UserInfo pUVar8;
+        int[] pIVar9;
+        UserInfo pPVar11;
+        TableManager pTVar12;
+        UPTutorialManager this_00;
+        string this_01;
+        Dictionary<int, List<CombinationTableDataStr>> this_02;
+        GameInfo this_03;
+        GameObject pOVar16;
+        GameObject pGVar17;
+        Dictionary<MENU_TYPE, bool> this_04;
+        bool uVar18;
+        GameTableDataStr GVar19;
+        UserInfoObj GStack_128;
+
+        pDVar7 = this.HNIJCMLNLMD[7];
+        bVar3 = pDVar7 != null;
+        if (bVar3)
+        {
+            pDVar7 = this.HNIJCMLNLMD[7];
+            pUVar8 = UserInfo.Instance;
+            iVar5 = pUVar8.CollectionStoryRemainReward;
+            UtilityClass.SetActiveSafe(pDVar7, (0) < (iVar5));
+            pUVar8 = UserInfo.Instance;
+            iVar5 = pUVar8.CollectionStoryRemainReward;
+            uVar18 = (0) < (iVar5);
+        }
+        else
+        {
+            uVar18 = false;
+        }
+        pOVar16 = this.OINJGHEAODC;
+        bVar3 = pOVar16 != null;
+        if (bVar3)
+        {
+            pGVar17 = this.OINJGHEAODC;
+            pUVar8 = UserInfo.Instance;
+            iVar5 = pUVar8.NewMailCount;
+            UtilityClass.SetActiveSafe(pGVar17, (0) < (iVar5));
+        }
+        pIVar9 = Quest.Manager.GetArrayCountByWorkType();
+        pDVar7 = this.HNIJCMLNLMD[8];
+        bVar3 = pDVar7 != null;
+        if (bVar3)
+        {
+            iVar1 = pIVar9[1];
+            pDVar7 = this.HNIJCMLNLMD[8];
+            bVar3 = (0) < (iVar1);
+            UtilityClass.SetActiveSafe(pDVar7, bVar3);
+            uVar18 = (uVar18) || (bVar3);
+        }
+        pDVar7 = this.HNIJCMLNLMD[4];
+        bVar3 = pDVar7 != null;
+        if (bVar3)
+        {
+            iVar1 = pIVar9[3];
+            iVar2 = pIVar9[2];
+            pDVar7 = this.HNIJCMLNLMD[4];
+            bVar3 = (0) < ((iVar2) + (iVar1));
+            UtilityClass.SetActiveSafe(pDVar7, bVar3);
+            uVar18 = (uVar18) || (bVar3);
+        }
+        pOVar16 = this.BLLCOELDBFO;
+        bVar3 = pOVar16 != null;
+        if (bVar3)
+        {
+            pUVar8 = UserInfo.Instance;
+            iVar5 = pUVar8.GetSummonOfferWallCount();
+            pGVar17 = this.BLLCOELDBFO;
+            UtilityClass.SetActiveSafe(pGVar17, (0) < (iVar5));
+        }
+        pDVar7 = this.HNIJCMLNLMD[5];
+        bVar3 = pDVar7 != null;
+        if (bVar3)
+        {
+            pPVar11 = UserInfo.Instance;
+            iVar1 = pPVar11.FriendReceiveCount;
+            pPVar11 = UserInfo.Instance;
+            iVar2 = pPVar11.GuildRequestCount;
+            pPVar11 = UserInfo.Instance;
+            bVar3 = ((0) < pPVar11.GuildAttend || ((0) < ((iVar2) + (iVar1))));
+            uVar18 = (uVar18) || (bVar3);
+            pDVar7 = this.HNIJCMLNLMD[5];
+            pDVar7.SetActive(bVar3);
+        }
+        pDVar7 = this.HNIJCMLNLMD[3];
+        bVar3 = pDVar7 != null;
+        if (bVar3)
+        {
+            bVar3 = this.GMEIIKOGMFO.HasSpecialMissionReward();
+            pDVar7 = this.HNIJCMLNLMD[3];
+            UtilityClass.SetActiveSafe(pDVar7, bVar3);
+            uVar18 = (uVar18) || (bVar3);
+        }
+        pDVar7 = this.HNIJCMLNLMD[10];
+        bVar3 = pDVar7 != null;
+        if (bVar3)
+        {
+            pUVar8 = UserInfo.Instance;
+            bVar3 = pUVar8.IsAbleToAttack();
+            pDVar7 = this.HNIJCMLNLMD[10];
+            UtilityClass.SetActiveSafe(pDVar7, bVar3);
+            uVar18 = (uVar18) || (bVar3);
+        }
+        this.SetShopBadge();
+        pTVar12 = TableManager.Instance;
+        GVar19 = pTVar12.GetGameInfo(0xc3501, 0);
+        pUVar8 = UserInfo.Instance;
+        GStack_128 = pUVar8.UserInfoObj;
+        if ((GVar19.mValue01) <= (GStack_128.mLevel))
+        {
+            pDVar7 = this.HNIJCMLNLMD[2];
+            bVar3 = pDVar7 != null;
+            if (bVar3)
+            {
+                this_00 = UPTutorialManager.Instance;
+                bVar3 = this_00.IsCleared(0x14a);
+                if (bVar3)
+                {
+                    this_01 = LocalPlayerData.GetString(LocalPlayerData.Type.COMBINATION_NEW_TABLE_LIST);
+                    bVar3 = this_01.Equals(String.Empty);
+                    if (!(bVar3))
+                    {
+                        pTVar12 = TableManager.Instance;
+                        this_02 = pTVar12.GetCombinationTableInfo();
+                        iVar5 = this_02.Count;
+                        pUVar8 = UserInfo.Instance;
+                        iVar6 = pUVar8.GetLocalSavedCombinationCharCount();
+                        if ((iVar5) <= (iVar6))
+                        {
+                            bVar3 = this.OKCIHCHMAPN[MENU_TYPE.DIMENSION_SHIFT];
+                            this_04 = this.OKCIHCHMAPN;
+                            pPVar11 = UserInfo.Instance;
+                            this_04[MENU_TYPE.EXPEDITION] = (0) < (pPVar11.mExpeditionRewardCount);
+                            pDVar7 = this.HNIJCMLNLMD[14];
+                            bVar4 = this.OKCIHCHMAPN[MENU_TYPE.EXPEDITION];
+                            UtilityClass.SetActiveSafe(pDVar7, bVar4);
+                            bVar4 = this.OKCIHCHMAPN[MENU_TYPE.EXPEDITION];
+                            uVar18 = (uVar18) || ((bVar3) || (bVar4));
+                            this.CEPKIDGLBCN.SetActive(false);
+                            this.LBDOLOKLPEP.SetActive(uVar18);
+                            this.RefreshRightButtons();
+                            return;
+                        }
+                    }
+                    pDVar7 = this.HNIJCMLNLMD[2];
+                    uVar18 = true;
+                    UtilityClass.SetActiveSafe(pDVar7, true);
+                }
+                else
+                {
+                    pDVar7 = this.HNIJCMLNLMD[2];
+                    UtilityClass.SetActiveSafe(pDVar7, true);
+                    this_03 = GameInfo.Instance;
+                    this_03.NewCombinationSetting();
+                    uVar18 = true;
+                }
+            }
+        }
+        bVar3 = this.OKCIHCHMAPN[MENU_TYPE.DIMENSION_SHIFT];
+        this_04 = this.OKCIHCHMAPN;
+        pPVar11 = UserInfo.Instance;
+        this_04[MENU_TYPE.EXPEDITION] = (0) < (pPVar11.mExpeditionRewardCount);
+        pDVar7 = this.HNIJCMLNLMD[14];
+        bVar4 = this.OKCIHCHMAPN[MENU_TYPE.EXPEDITION];
+        UtilityClass.SetActiveSafe(pDVar7, bVar4);
+        bVar4 = this.OKCIHCHMAPN[MENU_TYPE.EXPEDITION];
+        uVar18 = (uVar18) || ((bVar3) || (bVar4));
+        this.CEPKIDGLBCN.SetActive(false);
+        this.LBDOLOKLPEP.SetActive(uVar18);
+        this.RefreshRightButtons();
+        return;
+    }
+
+    public override void UpdateTarget()
+    {
+        UpdateUIBadges();
     }
 
 }

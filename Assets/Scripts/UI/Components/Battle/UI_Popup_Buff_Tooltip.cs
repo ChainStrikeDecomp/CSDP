@@ -133,4 +133,12 @@ public class UI_Popup_Buff_Tooltip : BaseSubUI
         }
     }
 
+    public override void UpdateTarget()
+    {
+        GameObject this_00;
+        this_00 = this.gameObject;
+        this_00.SetActive(false);
+        return;
+    }
+
 }

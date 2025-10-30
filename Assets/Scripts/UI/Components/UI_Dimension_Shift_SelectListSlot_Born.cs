@@ -1,4 +1,5 @@
 using UnityEngine;
+using static GameDefine;
 
 public class UI_Dimension_Shift_SelectListSlot_Born : UI_Dimension_Shift_SelectListSlotBase
 {
@@ -53,4 +54,24 @@ public class UI_Dimension_Shift_SelectListSlot_Born : UI_Dimension_Shift_SelectL
         pGVar4.SetActive(false);
         return;
     }
+
+    public override void DoClick()
+    {
+        TableManager this_00;
+        UIManager this_01;
+        UI_Collection_Info_Popup this_02;
+        CharacterTableStr GStack_310;
+        CharacterTableStr GStack_1a0;
+
+        this_00 = TableManager.Instance;
+        GStack_1a0 = this_00.GetCharacterTable(this.AEFFFFDHIHL);
+        var auStack_e8 = GStack_1a0;
+        this_01 = UIManager.Instance;
+        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Collection_Info_Popup) as UI_Collection_Info_Popup;
+        var auStack_258 = auStack_e8;
+        GStack_310 = auStack_258;
+        this_02.Set(GStack_310);
+        return;
+    }
+
 }

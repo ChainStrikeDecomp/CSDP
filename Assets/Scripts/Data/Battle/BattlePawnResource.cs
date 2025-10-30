@@ -2294,4 +2294,302 @@ public class BattlePawnResource : PawnResource
         return null;
     }
 
+    public override EffectData GetCommonEffect(PawnResource.EEffectType OMFLOJFMKNO, int GABHDKJMKBL)
+    {
+        int uVar1;
+        bool bVar2;
+        int uVar3;
+        EffectData pEVar4;
+        Stage this_00;
+        int piVar6;
+        EffectData[,] pEVar7;
+        EffectData[] pEVar8;
+        EffectData ppEVar9;
+
+        pEVar4 = null;
+        switch (OMFLOJFMKNO)
+        {
+            case PawnResource.EEffectType.Appear:
+                pEVar4 = this.MIJHJOGNFMD.mAppear;
+                break;
+            case PawnResource.EEffectType.FootStep:
+                pEVar7 = this.MIJHJOGNFMD.mFootSteps;
+                this_00 = Stage.Instance;
+                uVar3 = this_00.CurrentRoundIndex;
+                uVar1 = this.MIJHJOGNFMD.mFootStepIndex;
+                pEVar4 = pEVar7[uVar3, uVar1];
+                this.MIJHJOGNFMD.mFootStepIndex = ((this.MIJHJOGNFMD.mFootStepIndex) + (1)) % (5);
+                break;
+            case PawnResource.EEffectType.Damage:
+                ppEVar9 = this.OIEMGIJDJJI;
+                pEVar4 = ppEVar9;
+                bVar2 = pEVar4 != null;
+                if (!(bVar2))
+                {
+                    uVar1 = this.MIJHJOGNFMD.mDamageIndex;
+                    pEVar8 = this.MIJHJOGNFMD.mDamages;
+                    ppEVar9 = pEVar8[uVar1];
+                }
+                piVar6 = this.MIJHJOGNFMD.mDamageIndex;
+                pEVar4 = ppEVar9;
+                piVar6 = ((piVar6) + (1)) % (3);
+                break;
+            case PawnResource.EEffectType.Die:
+                pEVar4 = this.MIJHJOGNFMD.mDie;
+                break;
+            case PawnResource.EEffectType.TurnEnable:
+                pEVar4 = this.MIJHJOGNFMD.mTurnEnable;
+                break;
+            case PawnResource.EEffectType.BeTargeted_Debuff_Ground:
+                pEVar4 = this.MIJHJOGNFMD.mBeTargetedDebuff_GroundEffect;
+                break;
+            case PawnResource.EEffectType.BeTargeted_Debuff_Ground_All:
+                pEVar4 = this.MIJHJOGNFMD.mBeTargetedDebuff_GroundEffect_All;
+                break;
+            case PawnResource.EEffectType.BeTargeted_Buff_Ground:
+                pEVar4 = this.MIJHJOGNFMD.mBeTargetedBuff_GroundEffect;
+                break;
+            case PawnResource.EEffectType.BeTargeted_Buff_Ground_All:
+                pEVar4 = this.MIJHJOGNFMD.mBeTargetedBuff_GroundEffect_All;
+                break;
+            case PawnResource.EEffectType.KnockBack:
+                pEVar4 = this.MIJHJOGNFMD.mKnockBack;
+                break;
+            case PawnResource.EEffectType.Revival:
+                pEVar4 = this.MIJHJOGNFMD.mRevival;
+                break;
+            case PawnResource.EEffectType.SummonGimmickTowerChangePosition:
+                pEVar4 = this.MIJHJOGNFMD.mSummonGimmickChangePositionEffect;
+                break;
+        }
+        return pEVar4;
+    }
+
+    public override void Inner_Destroy()
+    {
+        DamageEffectInfoStr[] pEVar2;
+        Projectile[,] pEVar3;
+        int iVar4;
+        Dictionary<int, PawnSkillResourceStr> this_00;
+        bool uVar5;
+        List<SpellResourceStr> this_01;
+        int iVar7;
+        int uVar8;
+        int uVar9;
+        int uVar10;
+        List<EffectResourceInfoStr> this_02;
+        EffectData[] pEVar11;
+        List<CustomSpellResourceStr> pLVar13;
+        EffectResourceInfoStr[] lVar14;
+        EffectData[,] pEVar15;
+        int uVar17;
+        int uVar18;
+        CustomSpellResourceStr BStack_220;
+        PawnSkillResourceStr BStack_220_skill;
+        EffectResourceInfoStr auStack_1d0_res;
+
+        base.Inner_Destroy();
+        this_00 = this.ODMLOHAHPMI;
+        this.MIJHJOGNFMD.mSkillController = null;
+        if ((this_00) != (null))
+        {
+            var auStack_1d0 = this_00.GetEnumerator();
+            var auStack_d0 = auStack_1d0;
+            uVar5 = auStack_d0.MoveNext();
+            while (uVar5)
+            {
+                var auStack_128 = auStack_d0.Current;
+                BStack_220_skill = auStack_128.Value;
+                uVar9 = BStack_220_skill.mProjectileArrayCount_First;
+                uVar8 = BStack_220_skill.mProjectileArrayCount_Second;
+                pEVar3 = BStack_220_skill.mProjectile;
+                pEVar2 = BStack_220_skill.mDamageEffectInfo;
+                if (((BStack_220_skill.mAttackEffectInfo) != (null)) && 0 < BStack_220_skill.mAttackEffectInfo.Length)
+                {
+                    uVar10 = 0;
+                    while (true)
+                    {
+                        lVar14 = BStack_220_skill.mAttackEffectInfo[uVar10].effectDatas;
+                        if ((lVar14) != null)
+                        {
+                            iVar7 = lVar14.Length;
+                            if ((0) < (iVar7))
+                            {
+                                uVar18 = 0;
+                                while (true)
+                                {
+                                    if ((iVar7 - 1) == (uVar18))
+                                    {
+                                        break;
+                                    }
+                                    uVar18 = (uVar18) + (1);
+                                }
+                            }
+                        }
+                        uVar10 = (uVar10) + (1);
+                        if ((uVar10) == (BStack_220_skill.mAttackEffectInfo.Length))
+                        {
+                            break;
+                        }
+                    }
+                }
+                if (((BStack_220_skill.mDamageEffectInfo) != (null)) && 0 < BStack_220_skill.mDamageEffectInfo.Length)
+                {
+                    uVar17 = 0;
+                    while (true)
+                    {
+                        this_02 = pEVar2[uVar17].mDamageDirection.mLandingEffectList;
+                        lVar14 = pEVar2[uVar17].mEffectDatas;
+                        if ((this_02) != (null))
+                        {
+                            iVar4 = this_02.Count;
+                            if ((0) < (iVar4))
+                            {
+                                iVar7 = 0;
+                                do
+                                {
+                                    auStack_1d0_res = this_02[iVar7];
+                                    iVar7 = (iVar7) + (1);
+                                } while ((iVar4) != (iVar7));
+                            }
+                            this_02.Clear();
+                        }
+                        if ((lVar14) != null)
+                        {
+                            iVar7 = lVar14.Length;
+                            if ((0) < (iVar7))
+                            {
+                                uVar18 = 0;
+                                while (true)
+                                {
+                                    if (((iVar7) - (1)) == (uVar18))
+                                    {
+                                        break;
+                                    }
+                                    uVar18 = (uVar18) + (1);
+                                }
+                            }
+                        }
+                        uVar17 = (uVar17) + (1);
+                        if ((uVar17) == lVar14.Length)
+                        {
+                            break;
+                        }
+                    }
+                }
+                if (((pEVar3) != (null)) && ((0) < (uVar8)))
+                {
+                    uVar17 = 0;
+                    do
+                    {
+                        if ((0) < (uVar9))
+                        {
+                            uVar10 = 0;
+                            do
+                            {
+                                pEVar3[uVar17, uVar10] = null;
+                                uVar10 = (uVar10) + (1);
+                            } while ((uVar8) != (uVar10));
+                        }
+                        uVar17 = (uVar17) + (1);
+                    } while ((uVar17) != (uVar9));
+                }
+                uVar5 = auStack_d0.MoveNext();
+            }
+            this.ODMLOHAHPMI.Clear();
+        }
+        this.MIJHJOGNFMD.mSummonGimmickChangePositionEffect = null;
+        this.MIJHJOGNFMD = new();
+        uVar8 = 0;
+        while (true)
+        {
+            pEVar11 = this.MIJHJOGNFMD.mDamages;
+            if ((pEVar11.Length) <= (uVar8))
+            {
+                if (((this.MIJHJOGNFMD.mFootSteps) != (null)) && 0 < this.MIJHJOGNFMD.mFootStepCount_First)
+                {
+                    iVar7 = this.MIJHJOGNFMD.mFootStepCount_First;
+                    iVar4 = this.MIJHJOGNFMD.mFootStepCount_Second;
+                    uVar8 = 0;
+                    do
+                    {
+                        if ((0) < (iVar4))
+                        {
+                            uVar9 = 0;
+                            do
+                            {
+                                pEVar15 = this.MIJHJOGNFMD.mFootSteps;
+                                pEVar15[uVar8, uVar9] = null;
+                                iVar4 = this.MIJHJOGNFMD.mFootStepCount_Second;
+                                uVar9 = (uVar9) + (1);
+                            } while ((uVar9) < (iVar4));
+                            iVar7 = this.MIJHJOGNFMD.mFootStepCount_First;
+                        }
+                        uVar8 = (uVar8) + (1);
+                    } while ((uVar8) < (iVar7));
+                }
+                if ((this.HDNKLENGNAN) != (null))
+                {
+                    var auStack_150 = this.HDNKLENGNAN.GetEnumerator();
+                    uVar5 = auStack_150.MoveNext();
+                    while (uVar5)
+                    {
+                        var auVar19 = auStack_150.Current;
+                        var auStack_160 = auVar19;
+                        this_01 = auStack_160.Value;
+                        iVar4 = this_01.Count;
+                        if ((0) < (iVar4))
+                        {
+                            iVar7 = 0;
+                            do
+                            {
+                                var auStack_1d0 = this_01[iVar7];
+                                iVar7 = (iVar7) + (1);
+                            } while ((iVar4) != (iVar7));
+                        }
+                        this_01.Clear();
+                        uVar5 = auStack_150.MoveNext();
+                    }
+                    if ((this.HDNKLENGNAN) != (null))
+                    {
+                        this.HDNKLENGNAN.Clear();
+                        this.PODKGCPKEGF = null;
+                        this.DFCHAKNAAID = null;
+                        this.OIEMGIJDJJI = null;
+                        iVar7 = 0;
+                        while (true)
+                        {
+                            iVar4 = this.JJIBKEJDINO.Count;
+                            pLVar13 = this.JJIBKEJDINO;
+                            if ((iVar4) <= (iVar7))
+                            {
+                                pLVar13.Clear();
+                                return;
+                            }
+                            BStack_220 = pLVar13[iVar7];
+                            pLVar13 = this.JJIBKEJDINO;
+                            if ((pLVar13) == (null))
+                            {
+                                break;
+                            }
+                            var auStack_1d0 = BStack_220;
+                            auStack_1d0.mSpellType = ESPELL_TYPE.NONE;
+                            auStack_1d0.mSpellResource = new();
+                            pLVar13[iVar7] = auStack_1d0;
+                            iVar7 = (iVar7) + (1);
+                        }
+                    }
+                }
+            }
+            pEVar11 = this.MIJHJOGNFMD.mDamages;
+            var uVar8_i = uVar8;
+            if ((pEVar11.Length) <= (uVar8))
+            {
+                break;
+            }
+            uVar8 = (uVar8) + (1);
+            pEVar11[uVar8_i] = null;
+        }
+    }
+
 }

@@ -123,7 +123,7 @@ public class Pawn : MonoBehaviour
 
     public virtual void SetAnimationID()
     {
-        throw new NotImplementedException();
+        BAEAFMCBAOD.Clear();
     }
 
     public void OnDestroy()
@@ -1396,7 +1396,7 @@ public class Pawn : MonoBehaviour
         return null;
     }
 
-    public void SetCharacterShadowShaderValueFromMap()
+    public virtual void SetCharacterShadowShaderValueFromMap()
     {
         return;
     }
@@ -2010,4 +2010,22 @@ public class Pawn : MonoBehaviour
     {
         return this.DINHEABPNFO;
     }
+
+    public virtual void ChangeVisible(bool FMJMPNAMHEN)
+    {
+        this.SetVisible(FMJMPNAMHEN);
+        this.SetVisibleFX(FMJMPNAMHEN, GameDefine.EBATTLE_PAWN_STATE.NONE);
+        return;
+    }
+
+    public virtual Vector3 GetAttackGuideOffset()
+    {
+        return Vector3.zero;
+    }
+
+    public virtual void SetResourceID_CommonResource(EPARTY_TYPE ALPCFOBOJJK, JoinBattleCharacterStr GBOKKMKAPFM)
+    {
+        return;
+    }
+
 }

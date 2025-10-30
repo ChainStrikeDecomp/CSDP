@@ -10,12 +10,12 @@ public class PawnResource
     protected Dictionary<GameDefine.EPAWN_ANIMATION_TYPE, AnimationEffectInfoStr> GICCBCDCELH;
     protected Pawn PODKGCPKEGF;
 
-    internal virtual EffectData GetCommonEffect(EEffectType OMFLOJFMKNO, int GABHDKJMKBL = 0)
+    public virtual EffectData GetCommonEffect(EEffectType OMFLOJFMKNO, int GABHDKJMKBL = 0)
     {
         throw new NotImplementedException();
     }
 
-    internal virtual void Inner_Destroy()
+    public virtual void Inner_Destroy()
     {
         throw new NotImplementedException();
     }
@@ -165,17 +165,17 @@ public class PawnResource
         }
     }
 
-    public void SetAnimatorController(Animator KCDHDCAKBKN)
+    public virtual void SetAnimatorController(Animator KCDHDCAKBKN)
     {
         return;
     }
 
-    public GameObject GetGameobjectProvation()
+    public virtual GameObject GetGameobjectProvation()
     {
         return null;
     }
 
-    public RuntimeAnimatorController GetSkillAnimator()
+    public virtual RuntimeAnimatorController GetSkillAnimator()
     {
         return null;
     }
@@ -328,7 +328,7 @@ public class PawnResource
         return this_00;
     }
 
-    public Transform GetTransformProvocationBone()
+    public virtual Transform GetTransformProvocationBone()
     {
         return null;
     }

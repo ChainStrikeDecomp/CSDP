@@ -107,7 +107,7 @@ public class Base_UI_Ready : BaseSubUI
         throw new NotImplementedException();
     }
 
-    protected virtual void ClickListSlot(GameDefine.CharacterObj EANLOPNHBIE)
+    public virtual void ClickListSlot(GameDefine.CharacterObj EANLOPNHBIE)
     {
         throw new NotImplementedException();
     }

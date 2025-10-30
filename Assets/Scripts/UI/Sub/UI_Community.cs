@@ -152,7 +152,7 @@ public class UI_Community : BaseSubUI
         DIRECTLY = 2
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         throw new NotImplementedException();
     }

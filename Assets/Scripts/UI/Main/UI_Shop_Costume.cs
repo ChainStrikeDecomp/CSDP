@@ -72,7 +72,7 @@ public class UI_Shop_Costume : BaseMainUI
         }
     }
 
-    protected new void Awake()
+    public override void Awake()
     {
         throw new NotImplementedException();
     }

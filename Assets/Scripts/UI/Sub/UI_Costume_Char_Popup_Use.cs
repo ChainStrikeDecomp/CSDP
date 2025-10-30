@@ -13,7 +13,7 @@ public class UI_Costume_Char_Popup_Use : UI_Costume_Char_Popup_Base
     private GameDefine.EquipmentCostumeStr BKGAIFJBKHI;
     private WaitForSeconds KGOLNKHFKEM;
 
-    public new void Awake()
+    public override void Awake()
     {
         Transform pTVar1;
         Transform pTVar2;

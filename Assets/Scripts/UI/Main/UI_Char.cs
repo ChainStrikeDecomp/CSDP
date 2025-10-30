@@ -81,7 +81,7 @@ public class UI_Char : BaseMainUI
         return;
     }
 
-    public new void Awake()
+    public override void Awake()
     {
         bool bVar2;
         UIManager pUVar3;

@@ -24430,4 +24430,842 @@ public class BattlePawn : Pawn
         return;
     }
 
+    public override void Inner_LateUpdate()
+    {
+        object pOVar1;
+        BattlePawnState this_00;
+
+        base.Inner_LateUpdate();
+        if ((this.IDPBNPEDBKM) != (null))
+        {
+            pOVar1 = this.IDPBNPEDBKM[this.AGIGKBCNFEH];
+            if ((pOVar1) != (null))
+            {
+                this_00 = this.IDPBNPEDBKM[this.AGIGKBCNFEH];
+                this_00.LateTickState();
+                return;
+            }
+        }
+        return;
+    }
+
+    public override void Inner_Start()
+    {
+        base.Inner_Start();
+        this.SetCharacterShadowShaderValueFromMap();
+        return;
+    }
+
+    public override void Inner_Update()
+    {
+        object pOVar1;
+        BattlePawnState this_00;
+
+        if ((this.IDPBNPEDBKM) != (null))
+        {
+            pOVar1 = this.IDPBNPEDBKM[this.AGIGKBCNFEH];
+            if ((pOVar1) != (null))
+            {
+                this_00 = this.IDPBNPEDBKM[this.AGIGKBCNFEH];
+                this_00.TickState();
+            }
+        }
+        this.Inner_Update_RimColor();
+        this.Inner_UpdateExtend();
+        return;
+    }
+
+    public override void Inner_Awake()
+    {
+        bool bVar1;
+        SkinnedMeshRenderer this_00;
+        Material this_01;
+        List<int> pLVar2;
+        Dictionary<ECHAR_ATTACK_RANGE_TYPE, RuntimeAnimatorController> this_02;
+        GameObject this_03;
+        BattlePawnBattleToolScript this_04;
+        Vector3 VVar4;
+        Vector2 VVar5;
+        Color CVar6;
+        Vector2 VStack_38;
+
+        base.Inner_Awake();
+        this_00 = this.LHFOMFAIACE[0];
+        this_01 = this_00.material;
+        CVar6 = this_01.GetColor(CommonRscEnumData.mID_CharacterRimColorName);
+        this.DLPFNIMBOGH = CVar6;
+        CVar6 = this_01.GetColor(CommonRscEnumData.mID_CharacterOutRimColorName);
+        this.FFFFIDGOGJH = CVar6;
+        CVar6 = this_01.GetColor(CommonRscEnumData.mID_CharacterRimLineColorName);
+        this.FNHFNDHFHGO = CVar6;
+        this.NJOPLFPJECE = null;
+        VVar4 = Vector3.zero;
+        this.FNDIKFBAFNO.x = VVar4.x;
+        this.FNDIKFBAFNO.y = VVar4.y;
+        this.FNDIKFBAFNO.z = VVar4.z;
+        VVar4 = Vector3.zero;
+        this.FLMOMBNOFBN.x = VVar4.x;
+        this.FLMOMBNOFBN.y = VVar4.y;
+        this.FLMOMBNOFBN.z = VVar4.z;
+        VVar5 = Vector2.zero;
+        this.OHGNJPIAOCK.x = VVar5.x;
+        this.OHGNJPIAOCK.y = VVar5.y;
+        this.BKMHMGGJMHI = 0;
+        this.JOOOHBOHIBF = 10.0f;
+        this.BHGLJKNLACG = 1.5f;
+        this.CLJGOFKEGAL = 0.1f;
+        this.FGMNIPGGIJI = 0.1f;
+        VStack_38 = new(-(1.0f), -(1.0f));
+        this.JBMHLKKICAG.x = VStack_38.x;
+        this.JBMHLKKICAG.y = VStack_38.y;
+        pLVar2 = new();
+        this.DMLNBJEIOFG = pLVar2;
+        pLVar2 = new();
+        this.ANIANKGAHCO = pLVar2;
+        this.IMFFGKBLLPE = 0;
+        this.PBNDPBLIHGB = 0;
+        this.LGJNABFPJOO.x = 0.0f;
+        this.LGJNABFPJOO.y = 0.0f;
+        this.IJGKBPCGLHE.x = 0.0f;
+        this.IJGKBPCGLHE.y = 0.0f;
+        this_02 = new();
+        this.EBFOKDEMEME = this_02;
+        this.JCCLLCJGJPK = 0;
+        this.LDGHLMLGEDA = 0;
+        this.EOHNANGOKMH = 0;
+        this.KEFKGKBLMMM = 0;
+        this.GANCMFAKGLK = false;
+        this.JPJEGFMPCKA = false;
+        this.CHFBJOODFDA = 0;
+        this.KJNHGFKHHNH = null;
+        this.KOIBBIEFNBK = 0;
+        this.LKDCBGNAKFA = 0;
+        this.HNPPEIEFIBP = false;
+        this.AELEKEIHNMD = 0.15f;
+        this.DCDHLGMLPGF = false;
+        this.NODDHCDNGOB = false;
+        this.Inner_Awake_AppliedSpell();
+        this.Inner_Awake_Skill();
+        this.FEGDGIOCCEK = new();
+        this.KDCGDDPHEHG = false;
+        this.NGNCHKBNHMA = false;
+        this.IKPECOHMICK = false;
+        this.Inner_Awake_Info();
+        this.Inner_Awake_Damage();
+        this.Inner_Awake_Attack();
+        this.Inner_Awake_Spell();
+        this.Inner_Awake_DamageTiming();
+        bVar1 = EditorGameOption.IsBattleToolMode;
+        if (bVar1)
+        {
+            this_03 = this.gameObject;
+            this_04 = this_03.AddComponent<BattlePawnBattleToolScript>();
+            this.KJNHGFKHHNH = this_04;
+            this_04.Init(this);
+        }
+        return;
+    }
+
+    public override bool IsCrossFade()
+    {
+        EPAWN_ANIMATION_TYPE iVar1;
+        EPAWN_ANIMATION_TYPE iVar2;
+        bool bVar3;
+
+        bVar3 = this.EHOLBFPCOKE.IsForceDisable_AniBlend();
+        if (!(bVar3))
+        {
+            iVar1 = this.DGIAMMEIALM;
+            iVar2 = this.GMEKPJMJDBJ;
+            if ((iVar1) != (iVar2))
+            {
+                bVar3 = ((iVar1) == EPAWN_ANIMATION_TYPE.STAND) && ((iVar2) == EPAWN_ANIMATION_TYPE.RUN);
+                if ((iVar2) != EPAWN_ANIMATION_TYPE.STAND)
+                {
+                    return bVar3;
+                }
+                return (bVar3) || ((iVar1) == EPAWN_ANIMATION_TYPE.RUN);
+            }
+        }
+        return false;
+    }
+
+    public override void Inner_Destroy()
+    {
+        bool bVar1;
+        ECHAR_ATTACK_RANGE_TYPE BVar2;
+        bool uVar3;
+        RuntimeAnimatorController pOVar4;
+        Dictionary<ECHAR_ATTACK_RANGE_TYPE, RuntimeAnimatorController> pDVar5;
+        BattlePawnStatus obj;
+
+        base.Inner_Destroy();
+        this.Inner_Destroy_AppliedSpell();
+        this.Inner_Destroy_Skill();
+        this.Inner_Destroy_State();
+        this.Inner_Destroy_Info();
+        this.Inner_Destroy_Damage();
+        this.Inner_Destroy_Attack();
+        this.OMJMKIBGEIF = null;
+        this.AJEMMEHIELC = null;
+        this.GAAKJNLIGHF = null;
+        if ((this.EBFOKDEMEME) != (null))
+        {
+            var auStack_90 = this.EBFOKDEMEME.GetEnumerator();
+            uVar3 = auStack_90.MoveNext();
+            while (uVar3)
+            {
+                var auVar6 = auStack_90.Current;
+                var auStack_a0 = auVar6;
+                pOVar4 = auStack_a0.Value;
+                bVar1 = pOVar4 != null;
+                if (bVar1)
+                {
+                    pDVar5 = this.EBFOKDEMEME;
+                    auVar6 = auStack_90.Current;
+                    auStack_a0 = auVar6;
+                    BVar2 = auStack_a0.Key;
+                    pOVar4 = pDVar5[BVar2];
+                    Destroy(pOVar4);
+                    pDVar5 = this.EBFOKDEMEME;
+                    auVar6 = auStack_90.Current;
+                    auStack_a0 = auVar6;
+                    BVar2 = auStack_a0.Key;
+                    pDVar5[BVar2] = null;
+                    var auStack_c8 = this.EBFOKDEMEME.GetEnumerator();
+                    auStack_90 = auStack_c8;
+                }
+                uVar3 = auStack_90.MoveNext();
+            }
+            this.EBFOKDEMEME.Clear();
+            this.EBFOKDEMEME = null;
+        }
+        this.NONNBLMABGL = null;
+        obj = this.MMPFLGMBAPB;
+        Destroy(obj);
+        this.MMPFLGMBAPB = null;
+        return;
+    }
+
+    public override void SetVisible(bool FMJMPNAMHEN)
+    {
+        base.SetVisible(FMJMPNAMHEN);
+        this.SetEnableAllCloths(FMJMPNAMHEN);
+        return;
+    }
+
+    public override void StartLegendLoopEffect()
+    {
+        GameObject BGPFPBHEKJL;
+        Pawn OEOJJLABFMK;
+        Pawn LBGLNKLKCMK;
+        string ENJMEJBJNEL;
+        EffectData this_00;
+        float APOEDBONDJF;
+        Vector3 KPJMPKCIFPB;
+
+        BGPFPBHEKJL = this.BLEGCNLMCKN.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        this_00 = this.BLEGCNLMCKN;
+        ENJMEJBJNEL = String.Empty;
+        KPJMPKCIFPB = Vector3.zero;
+        OEOJJLABFMK = this.GetPawnReference();
+        LBGLNKLKCMK = this.GetPawnReference();
+        APOEDBONDJF = this.GetEffectScale();
+        this_00.Play_2(null, ENJMEJBJNEL, KPJMPKCIFPB, OEOJJLABFMK, LBGLNKLKCMK, APOEDBONDJF, Vector3.zero, false, null);
+        return;
+    }
+
+    public override void SetAnimationID()
+    {
+        // Ghidra completely destroys this function.
+        // I believe it is running through several functions and bad instructions and trying to join it all into one mess.
+        // I have guessed that the purpose of this function is just to fill BAEAFMCBAOD with animation hashes.
+        // Everything else is likely Ghidra hallucinating.
+        // (this also means this decomp is manual and error-prone!)
+        base.SetAnimationID();
+        var this_00 = new StringBuilder();
+        var pTVar65 = TableManager.Instance;
+        var uVar3 = CNAHPPGCNJK;
+        CommonRscStr rsc = new();
+        if (uVar3 == ECHARACTER_TYPE.BOSS || uVar3 == ECHARACTER_TYPE.CHARACTER)
+        {
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Appear.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.APPEAR] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Stand.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.STAND] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Idle.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.IDLE] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Run.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.RUN] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_CoopMove.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.JUMP] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_CoopAttack.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.COOP] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Stun.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.STUN] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Freeze.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.FREEZE] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Damage.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.DAMAGE] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Freeze.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.DAMAGE_DIRECTION] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Success.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.SUCCESS] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Fail.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.FAIL] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Adjust.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.ADJUST] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_PrepareStart.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.PREPARE_START] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_PrepareLoop.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.PREPARE_LOOP] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_StartPattern.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.STARTWITHPATTERN] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_RunPattern.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.RUNWITHPATTERN] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_EndPattern.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.ENDRUNWITHPATTERN] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Skill_Ready.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.SKILL_READY] = Animator.StringToHash(rsc.mRscInfoStr);
+
+            var index = 0;
+            while (index < 5)
+            {
+                this_00.Remove(0, this_00.Length);
+                rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Skill.mId);
+                this_00.AppendFormat("{0}{1:00}", rsc.mRscInfoStr, index + 1);
+                // SKILL{00}
+                BAEAFMCBAOD[(EPAWN_ANIMATION_TYPE)((index * 4) + 7)] = Animator.StringToHash(this_00.ToString());
+
+                if (IsExistSkillPattern())
+                {
+                    var pSVar67 = UtilityClass.StrFormat("{0}_ready", this_00.ToString());
+                    // SKILL{00}_READY
+                    BAEAFMCBAOD[(EPAWN_ANIMATION_TYPE)((index * 4) + 8)] = Animator.StringToHash(pSVar67);
+                    pSVar67 = UtilityClass.StrFormat("{0}_wait", this_00.ToString());
+                    // SKILL{00}_WAIT
+                    BAEAFMCBAOD[(EPAWN_ANIMATION_TYPE)((index * 4) + 9)] = Animator.StringToHash(pSVar67);
+                }
+
+                var pSVar68 = UtilityClass.StrFormat("{0}_end", this_00.ToString());
+                // SKILL{00}_END
+                BAEAFMCBAOD[(EPAWN_ANIMATION_TYPE)((index * 4) + 10)] = Animator.StringToHash(pSVar68);
+
+                if (GetNormalSkillCount(ESKILL_DIVIDE_TYPE.ACTIVE) <= index) return;
+                var auStack_108 = GetNormalSkill(index, ESKILL_DIVIDE_TYPE.ACTIVE);
+                var auVar112 = Inlined.FUN_01a249dc(auStack_108);
+
+                if (!auVar112 && (auStack_108.mReachTypeEnum == ESKILL_REACH_TYPE.NONE || auStack_108.mReachTypeEnum == ESKILL_REACH_TYPE.CLOSE || auStack_108.mReachTypeEnum == ESKILL_REACH_TYPE.FA))
+                {
+                    if (auStack_108.mPowerHitSkillReadyAnimStateTypeEnum == EPAWN_ANIMATION_TYPE.SKILL_READY01)
+                    {
+                        if (!BAEAFMCBAOD.ContainsKey(EPAWN_ANIMATION_TYPE.SKILL_READY01))
+                        {
+                            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Skill_Ready01.mId);
+                            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.SKILL_READY01] = Animator.StringToHash(rsc.mRscInfoStr);
+                        }
+                    }
+                }
+                index += 1;
+            }
+        } 
+        else
+        {
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Appear.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.APPEAR] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Stand.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.STAND] = Animator.StringToHash(rsc.mRscInfoStr);
+
+            var index = 0;
+            while (index < 5)
+            {
+                this_00.Remove(0, this_00.Length);
+                rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Skill.mId);
+                this_00.AppendFormat("{0}{1:00}", rsc.mRscInfoStr, index + 1);
+                // SKILL{00}
+                BAEAFMCBAOD[(EPAWN_ANIMATION_TYPE)((index * 4) + 7)] = Animator.StringToHash(this_00.ToString());
+                BAEAFMCBAOD[(EPAWN_ANIMATION_TYPE)((index * 4) + 8)] = Animator.StringToHash(this_00.ToString());
+                BAEAFMCBAOD[(EPAWN_ANIMATION_TYPE)((index * 4) + 9)] = Animator.StringToHash(this_00.ToString());
+                BAEAFMCBAOD[(EPAWN_ANIMATION_TYPE)((index * 4) + 10)] = Animator.StringToHash(this_00.ToString());
+
+                index += 1;
+            }
+
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Fail.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.FAIL] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Run.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.RUN] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Stun.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.STUN] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Freeze.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.FREEZE] = Animator.StringToHash(rsc.mRscInfoStr);
+            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Freeze.mId);
+            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.DAMAGE_DIRECTION] = Animator.StringToHash(rsc.mRscInfoStr);
+        }
+    }
+
+    public override void OnReceiveAnimEvent(string DOHKEPLHLIO)
+    {
+        EPAWN_ANIMATION_TYPE iVar1;
+        bool bVar3;
+        int iVar5;
+        BattlePartyManager pBVar6;
+        UI_Battle pUVar7;
+        BattleRule this_00;
+        List<int> pLVar8;
+        BattlePawnResource pBVar9;
+        ScreenFlashManager this_01;
+        Transform GAKPIMLGPOI;
+        RuntimeAnimatorController OMDFKCNBFPL;
+        string pBVar10;
+        char[] separator;
+        string[] pSVar12;
+        IEnumerator routine;
+        ScreenDirectionManager pSVar13;
+        GameDefine.ESCREEN_DIRECTION_TYPE JIFGFIEMNKP;
+        int iVar15;
+        int index;
+        EffectData pEVar17;
+        string pSVar18;
+        PawnResource pPVar19;
+        float HEHNOGJAGJD;
+        float NDJCGBPNBFM;
+        float MFNPGDNGJEN;
+        float LDKCHIGCKMO;
+        DamageScreenFlashStr auStack_198;
+        BattlePawnSkillStr auStack_198_skill;
+
+        bVar3 = DOHKEPLHLIO.Contains("zoomstartcenter");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO.Contains("zoomstartpos");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO.Contains("zoomend");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO.Contains("zoomfollow");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO.Contains("cameraup");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO.Contains("zoomtarget");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO.Contains("cameramovebytile");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO.Contains("cameraviewtop");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO.Contains("cameraviewnormal");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO.Contains("camerashake");
+        if (bVar3)
+        {
+            TempCameraAni(DOHKEPLHLIO);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO == "screen_effect";
+        if (bVar3)
+        {
+            pBVar9 = this.GetResourceInfo();
+            auStack_198 = pBVar9.GetAnimationEventScreenEffect();
+            this_01 = ScreenFlashManager.Instance;
+            this_01.PlayScreenFlash(auStack_198);
+            return;
+        }
+        if (DOHKEPLHLIO == "action_camera_end")
+        {
+            pBVar6 = BattlePartyManager.Instance;
+            pBVar6.ResetSpecialCameraParent();
+            pUVar7 = UI_Battle.Instance;
+            bVar3 = false;
+            pUVar7.DoStrike(bVar3, true);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO == "uihideend";
+        if (bVar3)
+        {
+            pUVar7 = UI_Battle.Instance;
+            bVar3 = true;
+            pUVar7.ShowIngameUI(bVar3);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO == "action_camera_start";
+        if (bVar3)
+        {
+            auStack_198_skill = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            if ((auStack_198_skill.mTableID) < (1))
+            {
+                return;
+            }
+            pBVar6 = BattlePartyManager.Instance;
+            GAKPIMLGPOI = this.GetAnimatorTransform();
+            pPVar19 = this.HPOFEHFBNFI;
+            OMDFKCNBFPL = pPVar19.GetSkillAnimator();
+            pBVar6.SetSpeicalCamera(GAKPIMLGPOI, OMDFKCNBFPL);
+            pBVar6 = BattlePartyManager.Instance;
+            pBVar6.PlaySpecialCameraAnimation(this, auStack_198_skill.mAnimationTypeEnum, true);
+            pUVar7 = UI_Battle.Instance;
+            bVar3 = true;
+            pUVar7.DoStrike(bVar3, true);
+            return;
+        }
+        if (DOHKEPLHLIO == "targethidestart")
+        {
+            pLVar8 = new();
+            auStack_198_skill = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            if ((auStack_198_skill.mWaitingCoolTime_Origin) < (1))
+            {
+                pLVar8.Add(this.BKMHMGGJMHI);
+                if ((1) < (auStack_198_skill.mTargetCount))
+                {
+                    iVar15 = 0;
+                    while (true)
+                    {
+                        iVar5 = this.DMLNBJEIOFG.Count;
+                        if ((iVar5) <= (iVar15))
+                        {
+                            break;
+                        }
+                        iVar5 = this.DMLNBJEIOFG[iVar15];
+                        bVar3 = pLVar8.Contains(iVar5);
+                        if (!(bVar3))
+                        {
+                            iVar5 = this.DMLNBJEIOFG[iVar15];
+                            pLVar8.Add(iVar5);
+                        }
+                        iVar15 = (iVar15) + (1);
+                    }
+                }
+            }
+            else
+            {
+                pLVar8 = this.GetTargetListInWarningTile();
+            }
+            pSVar13 = ScreenDirectionManager.Instance;
+            if ((pSVar13) != (null))
+            {
+                pSVar13.StartHideSkillTargets(pLVar8);
+                return;
+            }
+        }
+        bVar3 = DOHKEPLHLIO == "damage";
+        if (bVar3)
+        {
+            bVar3 = false;
+            this.ApplyDamageEvent(bVar3, 0, -(1));
+            return;
+        }
+        if (DOHKEPLHLIO == "bossui")
+        {
+            this_00 = BattleRule.Instance;
+            if ((this_00) != (null))
+            {
+                this_00.NotifyStartBossUI();
+                return;
+            }
+        }
+        bVar3 = DOHKEPLHLIO == "animend";
+        if (bVar3)
+        {
+            if ((this.AGIGKBCNFEH) != EBATTLE_PAWN_STATE.USE_SKILL)
+            {
+                return;
+            }
+            bVar3 = this.IsNeedMoveForActiveSkill(GameDefine.ESKILL_REACH_TYPE.CLOSE);
+            if (bVar3)
+            {
+                return;
+            }
+            this.HNPPEIEFIBP = true;
+            return;
+        }
+        bVar3 = DOHKEPLHLIO == "hidestart";
+        if (bVar3)
+        {
+            this.OnReceiveAnimEvent_HideEvent("default");
+            return;
+        }
+        if (DOHKEPLHLIO == "bossui_awake")
+        {
+            pBVar6 = BattlePartyManager.Instance;
+            if ((pBVar6) != (null))
+            {
+                pBVar6.NotifyStartBigBossPhaseUI();
+                return;
+            }
+        }
+        bVar3 = DOHKEPLHLIO == "uihidestart";
+        if (bVar3)
+        {
+            pUVar7 = UI_Battle.Instance;
+            bVar3 = false;
+            pUVar7.ShowIngameUI(bVar3);
+            return;
+        }
+        if (DOHKEPLHLIO == "final_damage")
+        {
+            if ((this.CJIENGEGLPA) == (false))
+            {
+                auStack_198_skill = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                if ((auStack_198_skill.mDamageApplyTypeEnum) == ESKILL_DAMAGE_TYPE.BY_DISTANCE)
+                {
+                    routine = this.ApplyDamageByDistance();
+                    this.StartCoroutine(routine);
+                    return;
+                }
+            }
+            bVar3 = true;
+            this.ApplyDamageEvent(bVar3, 0, -(1));
+            return;
+        }
+        bVar3 = DOHKEPLHLIO == "dimmedend";
+        if (bVar3)
+        {
+            pSVar13 = ScreenDirectionManager.Instance;
+            JIFGFIEMNKP = GameDefine.ESCREEN_DIRECTION_TYPE.DIMMED;
+            pSVar13.EndScreenDirection(JIFGFIEMNKP);
+            return;
+        }
+        bVar3 = DOHKEPLHLIO == "screen_effect_appear";
+        if (bVar3)
+        {
+            pBVar9 = this.GetResourceInfo();
+            auStack_198 = pBVar9.GetAnimationEventScreenEffectAppear();
+            this_01 = ScreenFlashManager.Instance;
+            this_01.PlayScreenFlash(auStack_198);
+            return;
+        }
+        if (DOHKEPLHLIO == "footstep")
+        {
+            this.PlayEffect_FootStep();
+            return;
+        }
+        bVar3 = DOHKEPLHLIO == "hideend";
+        if (bVar3)
+        {
+            pSVar13 = ScreenDirectionManager.Instance;
+            JIFGFIEMNKP = GameDefine.ESCREEN_DIRECTION_TYPE.HIDE;
+            pSVar13.EndScreenDirection(JIFGFIEMNKP);
+            return;
+        }
+        if (DOHKEPLHLIO == "hidestart_outeffect")
+        {
+            pEVar17 = this.BLEGCNLMCKN;
+            bVar3 = pEVar17 != null;
+            if (!(bVar3))
+            {
+                return;
+            }
+            if ((this.BLEGCNLMCKN) != (null))
+            {
+                this.BLEGCNLMCKN.ShowHide();
+                return;
+            }
+        }
+        bVar3 = DOHKEPLHLIO == "hideend_outeffect";
+        if (bVar3)
+        {
+            pEVar17 = this.BLEGCNLMCKN;
+            bVar3 = pEVar17 != null;
+            if (!(bVar3))
+            {
+                return;
+            }
+            if ((this.BLEGCNLMCKN) != (null))
+            {
+                this.BLEGCNLMCKN.ResetShowHide();
+                return;
+            }
+        }
+        bVar3 = DOHKEPLHLIO == "targethideend";
+        if (bVar3)
+        {
+            pSVar13 = ScreenDirectionManager.Instance;
+            if ((pSVar13) != (null))
+            {
+                pSVar13.EndHideSkillTargets();
+                return;
+            }
+        }
+        if (DOHKEPLHLIO == "dimmedstart")
+        {
+            pLVar8 = new();
+            auStack_198_skill = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            if ((auStack_198_skill.mWaitingCoolTime_Origin) < (1))
+            {
+                pLVar8.Add(this.BKMHMGGJMHI);
+                if ((1) < (auStack_198_skill.mTargetCount))
+                {
+                    iVar15 = 0;
+                    while (true)
+                    {
+                        iVar5 = this.DMLNBJEIOFG.Count;
+                        if ((iVar5) <= (iVar15))
+                        {
+                            break;
+                        }
+                        iVar5 = this.DMLNBJEIOFG[iVar15];
+                        bVar3 = pLVar8.Contains(iVar5);
+                        if (!(bVar3))
+                        {
+                            iVar5 = this.DMLNBJEIOFG[iVar15];
+                            pLVar8.Add(iVar5);
+                        }
+                        iVar15 = (iVar15) + (1);
+                    }
+                }
+            }
+            else
+            {
+                pLVar8 = this.GetTargetListInWarningTile();
+            }
+            pSVar13 = ScreenDirectionManager.Instance;
+            iVar5 = this.GetUID();
+            if ((pSVar13) != (null))
+            {
+                pSVar13.StartScreenDirection(iVar5, pLVar8, this.DMLNBJEIOFG, GameDefine.ESCREEN_DIRECTION_TYPE.DIMMED);
+                return;
+            }
+        }
+        bVar3 = DOHKEPLHLIO.Contains("gamespeed");
+        if (!(bVar3))
+        {
+            iVar1 = this.GMEKPJMJDBJ;
+            if (EPAWN_ANIMATION_TYPE.JUMP < (iVar1))
+            {
+                if ((iVar1) < EPAWN_ANIMATION_TYPE.COOP)
+                {
+                    // this is called 2x in the source. do not know why!
+                    auStack_198_skill = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                    auStack_198_skill = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                    pPVar19 = this.HPOFEHFBNFI;
+                    if ((auStack_198_skill.mDamageApplyTypeEnum) != ESKILL_DAMAGE_TYPE.BY_DISTANCE)
+                    {
+                        pPVar19.PlaySkillEffect(this, DOHKEPLHLIO, true, false);
+                        return;
+                    }
+                    pSVar18 = pPVar19.PlaySkillEffect(this, DOHKEPLHLIO, false, false);
+                    bVar3 = string.IsNullOrEmpty(pSVar18);
+                    if (bVar3)
+                    {
+                        return;
+                    }
+                    index = 0;
+                    do
+                    {
+                        iVar5 = this.HKDHALCIFLM.Count;
+                        if ((iVar5) <= (index))
+                        {
+                            return;
+                        }
+                        var auStack_198_d = this.HKDHALCIFLM[index];
+                        bVar3 = pSVar18.Equals(auStack_198_d.mEventName);
+                        if (bVar3)
+                        {
+                            auStack_198_d = this.HKDHALCIFLM[index];
+                            if (auStack_198_d.mIsActive == false)
+                            {
+                                var auStack_1c0 = this.HKDHALCIFLM[index];
+                                auStack_198_d = auStack_1c0;
+                                auStack_198_d.mStartTime = Time.time;
+                                auStack_198_d.mIsActive = true;
+                                this.HKDHALCIFLM[index] = auStack_198_d;
+                                if ((this.KIOKJOCPCDD) != (false))
+                                {
+                                    return;
+                                }
+                                this.KIOKJOCPCDD = true;
+                                routine = this.PlayAllAttackRangeEffectByDistance();
+                                this.StartCoroutine(routine);
+                                return;
+                            }
+                        }
+                        index = (index) + (1);
+                    } while (true);
+                }
+                if ((iVar1) == EPAWN_ANIMATION_TYPE.COOP)
+                {
+                    pPVar19 = this.HPOFEHFBNFI;
+                    if ((pPVar19) != (null))
+                    {
+                        pPVar19.PlaySkillEffect(this, DOHKEPLHLIO, true, true);
+                        return;
+                    }
+                }
+            }
+            this.PlayAnimationEffectByEvent(DOHKEPLHLIO, 0);
+            return;
+        }
+        iVar5 = "gamespeed".Length;
+        pBVar10 = DOHKEPLHLIO.Substring((iVar5) + (1));
+        bVar3 = pBVar10.Contains("_");
+        if (bVar3)
+        {
+            separator = new char[1];
+            separator[0] = '_';
+            pSVar12 = pBVar10.Split(separator);
+            pSVar18 = pSVar12[0];
+            HEHNOGJAGJD = Convert.ToSingle(pSVar18);
+            pBVar10 = pSVar12[1];
+            NDJCGBPNBFM = Convert.ToSingle(pBVar10);
+            MFNPGDNGJEN = -(1.0f);
+            iVar15 = pSVar12.Length;
+            if ((2) < (iVar15))
+            {
+                pBVar10 = pSVar12[2];
+                MFNPGDNGJEN = Convert.ToSingle(pBVar10);
+                iVar15 = pSVar12.Length;
+            }
+            LDKCHIGCKMO = -(1.0f);
+            if ((3) < (iVar15))
+            {
+                pBVar10 = pSVar12[3];
+                LDKCHIGCKMO = Convert.ToSingle(pBVar10);
+            }
+        }
+        else
+        {
+            HEHNOGJAGJD = Convert.ToSingle(pBVar10);
+            MFNPGDNGJEN = -(1.0f);
+            NDJCGBPNBFM = -(1.0f);
+            LDKCHIGCKMO = MFNPGDNGJEN;
+        }
+        routine = pBVar10.CoroutineGameSpeedEvent(HEHNOGJAGJD, NDJCGBPNBFM, MFNPGDNGJEN, LDKCHIGCKMO);
+        this.StartCoroutine(routine);
+        return;
+    }
+
 }

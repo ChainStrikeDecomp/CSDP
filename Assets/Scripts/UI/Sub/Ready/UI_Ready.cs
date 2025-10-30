@@ -2962,4 +2962,207 @@ public class UI_Ready : Base_UI_Ready
         }
     }
 
+    public override void SetLeader(CharacterObj EANLOPNHBIE)
+    {
+        UI_Ready_LeaderSlot GHPNMNPENMN;
+        UILabel JJDACFGKCKA;
+        CharacterObj GStack_f0;
+
+        GHPNMNPENMN = this.HAJCHLCHPKB;
+        JJDACFGKCKA = this.LBPNDNABHID;
+        GStack_f0 = EANLOPNHBIE;
+        this.SetLeaderSlot(GHPNMNPENMN, JJDACFGKCKA, GStack_f0);
+        this.UpdateArrangedLeader();
+        this.ClearSeletedChar();
+        return;
+    }
+
+    public override UI_Ready_Arrangement_Slot_MyCharacter GetArrangedSlot(CharacterObj EANLOPNHBIE)
+    {
+        bool bVar1;
+        int iVar2;
+        bool uVar6;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar8;
+        UI_Ready_Arrangement_Slot_MyCharacter x;
+        long lVar9;
+        long lVar10;
+        int uVar11;
+        int uVar12;
+        CharacterObj auStack_2a0;
+        CharacterObj GStack_1e0;
+        CharacterObj auStack_120;
+
+        uVar11 = 0;
+        do
+        {
+            iVar2 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar2) <= (uVar11))
+            {
+                return null;
+            }
+            uVar12 = 0;
+            lVar10 = uVar11;
+            while (true)
+            {
+                iVar2 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar2) <= (uVar12))
+                {
+                    break;
+                }
+                pUVar8 = this.MHDLOBAJGLM;
+                x = pUVar8[lVar10, uVar12];
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    pUVar8 = this.MHDLOBAJGLM;
+                    GStack_1e0 = pUVar8[lVar10, uVar12].mCharObj;
+                    auStack_120 = GStack_1e0;
+                    auStack_2a0 = EANLOPNHBIE;
+                    uVar6 = auStack_120.Equals(auStack_2a0);
+                    if (uVar6)
+                    {
+                        pUVar8 = this.MHDLOBAJGLM;
+                        if ((uVar11) < pUVar8.GetLength(0))
+                        {
+                            lVar9 = pUVar8.GetLength(1);
+                            if ((uVar12) < (lVar9))
+                            {
+                                return pUVar8[lVar10, uVar12];
+                            }
+                        }
+                    }
+                }
+                uVar12 = (uVar12) + (1);
+            }
+            uVar11 = (uVar11) + (1);
+        } while (true);
+    }
+
+    public override void ClearSeletedChar()
+    {
+        base.ClearSeletedChar();
+        this.SetNormalState();
+        this.CEJDHGKAMBK = false;
+        this.HAJCHLCHPKB.SetEffect(false);
+        return;
+    }
+
+    public override void ClickListSlot(CharacterObj EANLOPNHBIE)
+    {
+        CharacterObj pGVar1;
+        bool bVar2;
+        ECHAR_ATTACK_RANGE_TYPE GVar3;
+        int NFCBLLCLGHM;
+        GameInfo pGVar4;
+        TableManager pTVar5;
+        bool uVar8;
+        UPTutorialManager this_00;
+        TableManager this_01;
+        UI_Ready_Arrangement_Slot_MyCharacter x;
+        UI_UPGridReuse this_02;
+        CharacterObj GStack_440;
+        CharacterObj auStack_380;
+        CharacterObj auStack_2c0;
+        CharacterTableStr GStack_200;
+        StageStr auStack_148;
+        CharacterTableStr auStack_148_ch;
+        CharacterObj auStack_148_cho;
+
+        pGVar4 = GameInfo.Instance;
+        auStack_148 = pGVar4.CurrentStage;
+        if ((auStack_148.mCompulsoryAttackRange) != (0))
+        {
+            pTVar5 = TableManager.Instance;
+            GStack_200 = pTVar5.GetCharacterTable(EANLOPNHBIE.mID);
+            pTVar5 = TableManager.Instance;
+            GVar3 = pTVar5.GetAttackRangeType(GStack_200.mAttackRangeTableID);
+            pGVar4 = GameInfo.Instance;
+            auStack_148 = pGVar4.CurrentStage;
+            if ((int)GVar3 != ((auStack_148.mCompulsoryAttackRange) + (0x9cU)))
+            {
+                this.ShowOverlapPopup_1(UI_Ready_Overlap.eMessageType.FOLLOWING_DUNGEON_DIRECTION);
+                return;
+            }
+        }
+        pGVar1 = this.FNFGNLGLPEC;
+        uVar8 = pGVar1.Equals(EANLOPNHBIE);
+        if (!uVar8)
+        {
+            if ((EANLOPNHBIE.mID) != (0))
+            {
+                pTVar5 = TableManager.Instance;
+                this_01 = TableManager.Instance;
+                auStack_148_ch = this_01.GetCharacterTable(EANLOPNHBIE.mID);
+                bVar2 = pTVar5.IsBlockedFunctionControlInt("char_batch_dimmed", auStack_148_ch.mCharacterGroupUID);
+                if (bVar2)
+                {
+                    if ((this.OKANNJAGFLH) != (null))
+                    {
+                        this.OKANNJAGFLH.UpdateSlotDatas(this.FKMGCHPHCGI.Length);
+                        if ((this.AIEMIIJGOHN) != (null))
+                        {
+                            this_02 = this.FFGEGLEJKLH;
+                            NFCBLLCLGHM = this.AIEMIIJGOHN.Count;
+                            this_02.UpdateSlotDatas(NFCBLLCLGHM);
+                        }
+                        return;
+                    }
+                    return;
+                }
+            }
+            if ((this.CEJDHGKAMBK) != (false))
+            {
+                auStack_2c0 = EANLOPNHBIE;
+                auStack_148_cho = auStack_2c0;
+                x = GetArrangedSlot(auStack_148_cho);
+                bVar2 = x != null;
+                if (bVar2)
+                {
+                    auStack_380 = EANLOPNHBIE;
+                    auStack_148_cho = auStack_380;
+                    SetLeader(auStack_148_cho);
+                    if ((this.OKANNJAGFLH) != (null))
+                    {
+                        this.OKANNJAGFLH.UpdateSlotDatas(this.FKMGCHPHCGI.Length);
+                        if ((this.AIEMIIJGOHN) != (null))
+                        {
+                            this_02 = this.FFGEGLEJKLH;
+                            NFCBLLCLGHM = this.AIEMIIJGOHN.Count;
+                            this_02.UpdateSlotDatas(NFCBLLCLGHM);
+                        }
+                        return;
+                    }
+                    return;
+                }
+            }
+            this.TurnOffRange();
+            this.SetNormalState();
+            //pGVar1 = EANLOPNHBIE;
+            // ?? - memmove then assign?
+            GStack_440 = new();
+            this.SetArrangementState(GStack_440, this.NGKOLNKGODE);
+            this.CEJDHGKAMBK = false;
+        }
+        else
+        {
+            this_00 = UPTutorialManager.Instance;
+            bVar2 = this_00.IsRunning;
+            if (!(bVar2))
+            {
+                this.ClearSeletedChar();
+            }
+        }
+        if ((this.OKANNJAGFLH) != (null))
+        {
+            this.OKANNJAGFLH.UpdateSlotDatas(this.FKMGCHPHCGI.Length);
+            if ((this.AIEMIIJGOHN) != (null))
+            {
+                this_02 = this.FFGEGLEJKLH;
+                NFCBLLCLGHM = this.AIEMIIJGOHN.Count;
+                this_02.UpdateSlotDatas(NFCBLLCLGHM);
+            }
+            return;
+        }
+    }
+
 }
