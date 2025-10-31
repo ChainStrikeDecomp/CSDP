@@ -184,7 +184,7 @@ public class BattlePawnState_StunDamage : BattlePawnState_Stun
         if (!auStack_288_det.mIsKeepDamage && !auStack_288_det.mIsBombDamage)
         {
             ppBVar13.ChangeBrightness();
-            ppBVar13.PlayDamageEffect(OHHLEPDKMCN);
+            ppBVar13.PlayDamageEffect(ref OHHLEPDKMCN);
         }
         pBVar8 = BattlePartyManager.Instance;
         bVar3 = pBVar8.IsRealFinalHit();

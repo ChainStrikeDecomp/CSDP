@@ -151,7 +151,7 @@ public class BattlePawnState_StoneDamage : BattlePawnState_Stone
             }
         }
         ppBVar12.ChangeBrightness();
-        ppBVar12.PlayDamageEffect(OHHLEPDKMCN);
+        ppBVar12.PlayDamageEffect(ref OHHLEPDKMCN);
         pBVar8 = BattlePartyManager.Instance;
         bVar3 = pBVar8.IsRealFinalHit();
         if (bVar3)

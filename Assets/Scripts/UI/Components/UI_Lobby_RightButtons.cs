@@ -30,6 +30,11 @@ public class UI_Lobby_RightButtons : MonoBehaviour
     {
         private GameObject PEHAIJOKMCH;
         private UIButton AFLAPIBNIEB;
+
+        internal bool HasReward()
+        {
+            throw new NotImplementedException();
+        }
     }
 
     public class SpecialLogin : MonoBehaviour
@@ -292,4 +297,15 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         return;
     }
 
+    public bool HasSpecialMissionReward()
+    {
+        bool bVar1;
+        bVar1 = this.KOGOAMGJBFL.HasReward();
+        return bVar1;
+    }
+
+    internal void Refresh()
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -338,4 +338,10 @@ public class PawnResource
         return;
     }
 
+    public virtual string PlaySkillEffect(BattlePawn MBNAGAINMGP, string GOEICEINNHC, bool BGMBLHJGOBA, bool KPCDEDKCNNF)
+    {
+        return String.Empty;
+    }
+
+
 }

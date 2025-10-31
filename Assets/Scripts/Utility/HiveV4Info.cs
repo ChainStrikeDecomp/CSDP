@@ -102,6 +102,11 @@ public static class HiveV4Info
         return false;
     }
 
+    internal static void CustomWebView(CONTENTS_KEY moreGame, object vIEW)
+    {
+        
+    }
+
     public static HiveV4Info.Account Player
     {
         get => new();

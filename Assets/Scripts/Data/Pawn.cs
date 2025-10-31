@@ -2028,4 +2028,42 @@ public class Pawn : MonoBehaviour
         return;
     }
 
+    public void SetEnableAllCloths(bool HBNJHJGDBHA)
+    {
+        int uVar1;
+        int iVar2;
+        Cloth this_00;
+        int index;
+
+        if (HBNJHJGDBHA)
+        {
+            uVar1 = LocalPlayerData.GetInt(LocalPlayerData.Type.GRAPHIC_QUALITY);
+            if (uVar1 != (1))
+            {
+                return;
+            }
+        }
+        index = 0;
+        while (true)
+        {
+            iVar2 = this.CNKACNHGFKE.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            this_00 = this.CNKACNHGFKE[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.enabled = HBNJHJGDBHA;
+            index = (index) + (1);
+        }
+    }
+
+    public List<SkinnedMeshRenderer> GetMeshRendererList()
+    {
+        return this.LHFOMFAIACE;
+    }
+
 }

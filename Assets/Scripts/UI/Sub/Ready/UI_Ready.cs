@@ -3165,4 +3165,156 @@ public class UI_Ready : Base_UI_Ready
         }
     }
 
+    public override void CustomBackFunction()
+    {
+        this.CustomBackFunction();
+        this.ClickBack();
+        return;
+    }
+
+    public void SetArrangementState(CharacterObj EANLOPNHBIE, bool MKFCAKIMCJO)
+    {
+        short sVar1;
+        bool bVar2;
+        bool bVar3;
+        int iVar4;
+        bool uVar5;
+        int iVar6;
+        List<CharacterObj> pLVar7;
+        GameInfo this_00;
+        TableManager pTVar12;
+        bool uVar13;
+        UI_Ready_Arrangement_Slot_MyCharacter x;
+        UI_Ready_Arrangement_Slot_MyCharacter.eSTATE DJGCFHHJPLL;
+        CharacterObj PFNNHDEAADG;
+        int uVar14;
+        int uVar15;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar16;
+        UI_Ready_Arrangement_Slot_MyCharacter this_01;
+        CharacterObj GStack_4b0;
+        CharacterTableStr GStack_3f0;
+        StageStr auStack_330;
+        CharacterObj GStack_3f0_obj;
+
+        pLVar7 = this.GetArrangedChars();
+        iVar4 = pLVar7.Count;
+        this_00 = GameInfo.Instance;
+        auStack_330 = this_00.CurrentStage;
+        GStack_3f0_obj = EANLOPNHBIE;
+        pLVar7 = this.GetArrangedChars();
+        GStack_4b0 = GStack_3f0_obj;
+        PFNNHDEAADG = GStack_4b0;
+        bVar2 = this.IsOverlap(PFNNHDEAADG, pLVar7, MKFCAKIMCJO);
+        var auStack_5c8 = this.GetArrangedFriendRepObj();
+        var auStack_178 = auStack_5c8;
+        var auStack_688 = EANLOPNHBIE;
+        uVar5 = auStack_178.mCharObj.Equals(auStack_688);
+        uVar14 = 0;
+        do
+        {
+            iVar6 = this.MHDLOBAJGLM.GetLength(0);
+            if ((iVar6) <= (uVar14))
+            {
+                return;
+            }
+            uVar15 = 0;
+            while (true)
+            {
+                iVar6 = this.MHDLOBAJGLM.GetLength(1);
+                if ((iVar6) <= (uVar15))
+                {
+                    break;
+                }
+                pUVar16 = this.MHDLOBAJGLM;
+                this_01 = pUVar16[uVar14, uVar15];
+                bVar3 = this_01 != null;
+                if (bVar3)
+                {
+                    if (bVar2)
+                    {
+                        pTVar12 = TableManager.Instance;
+                        GStack_3f0 = pTVar12.GetCharacterTable(EANLOPNHBIE.mID);
+                        sVar1 = GStack_3f0.mCharacterGroupUID;
+                        var auStack_5c8_ch = this_01.mCharObj;
+                        var auStack_238 = auStack_5c8_ch;
+                        var auStack_330_ch = EANLOPNHBIE;
+                        uVar13 = auStack_238.Equals(auStack_330_ch);
+                        if (!uVar13)
+                        {
+                            auStack_5c8_ch = this_01.mCharObj;
+                            auStack_238 = auStack_5c8_ch;
+                            auStack_330_ch = new CharacterObj();
+                            uVar13 = auStack_238.Equals(auStack_330_ch);
+                            if (!uVar13)
+                            {
+                                if (uVar5)
+                                {
+                                    DJGCFHHJPLL = UI_Ready_Arrangement_Slot_MyCharacter.eSTATE.PLACE;
+                                } else
+                                {
+                                    DJGCFHHJPLL = UI_Ready_Arrangement_Slot_MyCharacter.eSTATE.NORMAL_MAX;
+                                }
+                                this_01.SetState(DJGCFHHJPLL);
+                                uVar15 = (uVar15) + (1);
+                                continue;
+                            }
+                            pTVar12 = TableManager.Instance;
+                            auStack_5c8_ch = this_01.mCharObj;
+                            var auStack_330_tb = pTVar12.GetCharacterTable(auStack_5c8_ch.mID);
+                            if (((sVar1) == (auStack_330_tb.mCharacterGroupUID)) || uVar5)
+                            {
+                                DJGCFHHJPLL = UI_Ready_Arrangement_Slot_MyCharacter.eSTATE.CHANGE;
+                                this_01.SetState(DJGCFHHJPLL);
+                            }
+                            uVar15 = (uVar15) + (1);
+                            continue;
+                        }
+                        DJGCFHHJPLL = UI_Ready_Arrangement_Slot_MyCharacter.eSTATE.SELECTED;
+                    }
+                    else
+                    {
+                        var auStack_5c8_ch = this_01.mCharObj;
+                        var auStack_238 = auStack_5c8_ch;
+                        var auStack_330_ch = EANLOPNHBIE;
+                        uVar13 = auStack_238.Equals(auStack_330_ch);
+                        if (uVar13)
+                        {
+                            DJGCFHHJPLL = UI_Ready_Arrangement_Slot_MyCharacter.eSTATE.SELECTED;
+                            this_01.SetState(DJGCFHHJPLL);
+                            uVar15 = (uVar15) + (1);
+                            continue;
+                        }
+                        auStack_5c8_ch = this_01.mCharObj;
+                        auStack_238 = auStack_5c8_ch;
+                        auStack_330_ch = new();
+                        uVar13 = auStack_238.Equals(auStack_330_ch);
+                        if (!uVar13)
+                        {
+                            DJGCFHHJPLL = UI_Ready_Arrangement_Slot_MyCharacter.eSTATE.CHANGE;
+                        }
+                        else
+                        {
+                            if ((iVar4) == (auStack_330.mUser_character))
+                            {
+                                var auStack_748 = EANLOPNHBIE;
+                                auStack_5c8_ch = auStack_748;
+                                x = GetArrangedSlot(auStack_5c8_ch);
+                                bVar3 = x != null;
+                                if (!(bVar3))
+                                {
+                                    uVar15 = (uVar15) + (1);
+                                    continue;
+                                }
+                            }
+                            DJGCFHHJPLL = UI_Ready_Arrangement_Slot_MyCharacter.eSTATE.PLACE;
+                        }
+                    }
+                    this_01.SetState(DJGCFHHJPLL);
+                }
+                uVar15 = (uVar15) + (1);
+            }
+            uVar14 = (uVar14) + (1);
+        } while (true);
+    }
+
 }

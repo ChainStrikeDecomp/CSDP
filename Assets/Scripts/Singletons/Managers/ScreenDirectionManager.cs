@@ -648,4 +648,71 @@ public class ScreenDirectionManager : MonoSingletonT<ScreenDirectionManager>
         } while (true);
     }
 
+    public void StartHideSkillTargets(List<int> BONIGDDLPGB)
+    {
+        bool bVar2;
+        int iVar3;
+        EffectData[] lVar5;
+        BattlePawn this_00;
+        BattlePartyManager this_01;
+        BattlePawn pBVar7;
+        int index;
+        List<int> this_02;
+        EffectData ppEVar8;
+        int uVar9;
+
+        lVar5 = Object.FindObjectsOfType<EffectData>();
+        uVar9 = 0;
+        do
+        {
+            if (lVar5.Length <= (uVar9))
+            {
+                index = 0;
+                while (true)
+                {
+                    iVar3 = BONIGDDLPGB.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        return;
+                    }
+                    this_01 = BattlePartyManager.Instance;
+                    iVar3 = BONIGDDLPGB[index];
+                    pBVar7 = this_01.GetPawnByUID(iVar3, false);
+                    if ((pBVar7) == (null))
+                    {
+                        break;
+                    }
+                    pBVar7.ChangeVisible(false);
+                    this_02 = this.DIPCKCHPLMA;
+                    iVar3 = BONIGDDLPGB[index];
+                    this_02.Add(iVar3);
+                    index = (index) + (1);
+                }
+            }
+            ppEVar8 = lVar5[uVar9];
+            bVar2 = ppEVar8.GetIsLooping();
+            if (bVar2)
+            {
+                bVar2 = ppEVar8.GetIsPlaying();
+                if (bVar2)
+                {
+                    this_00 = ppEVar8.GetParentObject() as BattlePawn;
+                    bVar2 = this_00 != null;
+                    if (bVar2)
+                    {
+                        iVar3 = this_00.GetUID();
+                        bVar2 = BONIGDDLPGB.Contains(iVar3);
+                        if (!(bVar2))
+                        {
+                            uVar9 = (uVar9) + (1);
+                            continue;
+                        }
+                    }
+                    ppEVar8.ShowHide();
+                    this.FNLHDIOCAJK.Add(ppEVar8);
+                }
+            }
+            uVar9 = (uVar9) + (1);
+        } while (true);
+    }
 }

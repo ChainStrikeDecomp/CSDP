@@ -128,4 +128,17 @@ public static class ServerTimeInfo
     {
         return ServerTimeInfo.PKPEGAKJAJP;
     }
+
+    public static TimeSpan GetRemainTime(long AFAOHJBKCCM)
+    {
+        DateTime d1;
+        DateTime d2;
+        TimeSpan TVar1;
+
+        d1 = ServerTimeInfo.GetTimeStamp(AFAOHJBKCCM, true);
+        d2 = ServerTimeInfo.GetServerCurrentTime(true);
+        TVar1 = d1 - d2;
+        return TVar1;
+    }
+
 }

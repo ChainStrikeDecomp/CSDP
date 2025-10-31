@@ -2619,4 +2619,242 @@ public class BattlePawnResource : PawnResource
         return this.IEAAMEHGJLF;
     }
 
+    public DamageScreenFlashStr GetAnimationEventScreenEffect()
+    {
+        return this.DADODJNMGBE;
+    }
+
+    public DamageScreenFlashStr GetAnimationEventScreenEffectAppear()
+    {
+        return this.MLCCDGHJDGC;
+    }
+
+    public override string PlaySkillEffect(BattlePawn MBNAGAINMGP, string GOEICEINNHC, bool BGMBLHJGOBA, bool KPCDEDKCNNF)
+    {
+        AttackEffectInfoStr pGVar1;
+        ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE bVar2;
+        Vector3 ELKGHHPHIHC;
+        ESKILL_TARGET_TYPE uVar3;
+        GameDefine.ESKILL_RANGE_TYPE DMAOBFPEHBO;
+        bool bVar4;
+        int iVar5;
+        int uVar6;
+        GameDefine.EDIRECTION KDKICOPMFKN;
+        EPARTY_TYPE KJOBEDEELDL;
+        int iVar7;
+        string pSVar8;
+        BattlePartyManager pBVar10;
+        BattlePawn pBVar11;
+        List<Vector2> this_00;
+        int uVar13;
+        EffectResourceInfoStr[] pGVar14;
+        int uVar15;
+        EffectData x;
+        string pSVar16;
+        EffectData pEVar17;
+        long lVar18;
+        Vector2 VVar19;
+        Vector2 VVar20;
+        Vector3 VVar21;
+        BattlePawnSkillStr GStack_208;
+        PawnSkillResourceStr auStack_160;
+        Vector3 local_b8;
+        Vector2 local_a8;
+        int iVar12;
+
+        bVar4 = MBNAGAINMGP == null;
+        pSVar8 = null;
+        if (!(bVar4))
+        {
+            if (KPCDEDKCNNF)
+            {
+                iVar5 = MBNAGAINMGP.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ALL);
+            }
+            else
+            {
+                iVar5 = MBNAGAINMGP.GetCurrentActiveSkillIndexInAllSkill();
+            }
+            bVar4 = this.ODMLOHAHPMI.ContainsKey(iVar5);
+            pSVar8 = String.Empty;
+            if (bVar4)
+            {
+                auStack_160 = this.ODMLOHAHPMI[iVar5];
+                if (((auStack_160.mAttackEffectInfo) != (null)) && 0 < auStack_160.mAttackEffectInfo.Length)
+                {
+                    iVar12 = auStack_160.mAttackEffectInfo.Length;
+                    uVar13 = 0;
+                    pSVar16 = pSVar8;
+                    do
+                    {
+                        pSVar8 = auStack_160.mAttackEffectInfo[uVar13].mAnimationEventName;
+                        bVar4 = pSVar8.Equals(GOEICEINNHC);
+                        pSVar8 = pSVar16;
+                        if (bVar4)
+                        {
+                            bVar2 = auStack_160.mAttackEffectInfo[uVar13].mBasePositionTypeEnum;
+                            pGVar1 = auStack_160.mAttackEffectInfo[uVar13];
+                            switch (bVar2)
+                            {
+                                case ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ATTACKER:
+                                    if ((pGVar1.effectDatas.Length) != (0))
+                                    {
+                                        pGVar14 = pGVar1.effectDatas;
+                                        pEVar17 = pGVar14[0].mEffectRes;
+                                        bVar4 = pEVar17 != null;
+                                        if (bVar4)
+                                        {
+                                            pGVar14 = pGVar1.effectDatas;
+                                            pEVar17 = pGVar14[0].mEffectRes;
+                                            pSVar16 = String.Empty;
+                                            VVar21 = Vector3.zero;
+                                            pGVar14 = pGVar1.effectDatas;
+                                            pEVar17.Play_2(null, pSVar16, VVar21, MBNAGAINMGP, MBNAGAINMGP, 1.0f, pGVar14[0].mOffset, false, null);
+                                        }
+                                    }
+                                    break;
+                                case ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.SELECT_TARGET:
+                                    pBVar10 = BattlePartyManager.Instance;
+                                    iVar5 = MBNAGAINMGP.GetSelectTargetUID();
+                                    pBVar11 = pBVar10.GetPawnByUID(iVar5, false);
+                                    bVar4 = pBVar11 != null;
+                                    lVar18 = pGVar1.effectDatas.Length;
+                                    if (bVar4)
+                                    {
+                                        if ((lVar18) != (0))
+                                        {
+                                            pGVar14 = pGVar1.effectDatas;
+                                            pEVar17 = pGVar14[0].mEffectRes;
+                                            bVar4 = pEVar17 != null;
+                                            if (bVar4)
+                                            {
+                                                pGVar14 = pGVar1.effectDatas;
+                                                pEVar17 = pGVar14[0].mEffectRes;
+                                                pSVar16 = String.Empty;
+                                                VVar21 = Vector3.zero;
+                                                pGVar14 = pGVar1.effectDatas;
+                                                pEVar17.Play_2(null, pSVar16, VVar21, pBVar11, pBVar11, 1.0f, pGVar14[0].mOffset, false, null);
+                                            }
+                                        }
+                                    }
+                                    else if (lVar18 != 0)
+                                    {
+                                        pGVar14 = pGVar1.effectDatas;
+                                        pEVar17 = pGVar14[0].mEffectRes;
+                                        bVar4 = pEVar17 != null;
+                                        if (bVar4)
+                                        {
+                                            VVar19 = MBNAGAINMGP.GetSelectTile();
+                                            VVar21 = BattleUtility.ConvertTileToWorldPos(VVar19);
+                                            pGVar14 = pGVar1.effectDatas;
+                                            pEVar17 = pGVar14[0].mEffectRes;
+                                            pGVar14 = pGVar1.effectDatas;
+                                            pEVar17.Play_1(null, String.Empty, VVar21, 1.0f, pGVar14[0].mOffset, false);
+                                        }
+                                    }
+                                    break;
+                                case ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ALL_TARGET:
+                                    uVar6 = MBNAGAINMGP.GetTargetUIDCount();
+                                    if ((0) < (uVar6))
+                                    {
+                                        lVar18 = 0;
+                                        uVar15 = 0;
+                                        do
+                                        {
+                                            if ((pGVar1.effectDatas.Length) != (0))
+                                            {
+                                                if ((uVar15) < (pGVar1.effectDatas.Length))
+                                                {
+                                                    pGVar14 = pGVar1.effectDatas;
+                                                    x = pGVar14[lVar18].mEffectRes;
+                                                    bVar4 = x != null;
+                                                    if (bVar4)
+                                                    {
+                                                        pBVar10 = BattlePartyManager.Instance;
+                                                        iVar5 = MBNAGAINMGP.GetTargetUID(uVar15);
+                                                        pBVar11 = pBVar10.GetPawnByUID(iVar5, false);
+                                                        pGVar14 = pGVar1.effectDatas;
+                                                        pEVar17 = pGVar14[lVar18].mEffectRes;
+                                                        pSVar16 = String.Empty;
+                                                        VVar21 = Vector3.zero;
+                                                        pGVar14 = pGVar1.effectDatas;
+                                                        pEVar17.Play_2(null, pSVar16, VVar21, pBVar11, pBVar11, 1.0f, pGVar14[lVar18].mOffset, false, null);
+                                                    }
+                                                }
+                                            }
+                                            uVar15 = (uVar15) + (1);
+                                            lVar18 = (lVar18) + (1);
+                                        } while ((uVar6) != (uVar15));
+                                    }
+                                    break;
+                                case ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE.ALL_ATTACK_RANGE:
+                                    pSVar8 = GOEICEINNHC;
+                                    if (BGMBLHJGOBA)
+                                    {
+                                        VVar19 = MBNAGAINMGP.GetStandTile();
+                                        KDKICOPMFKN = MBNAGAINMGP.GetCurrentDirection();
+                                        KJOBEDEELDL = MBNAGAINMGP.GetPartyType();
+                                        iVar5 = MBNAGAINMGP.GetAttackRangeTableID();
+                                        iVar7 = MBNAGAINMGP.GetCurrentActiveSkillIndex();
+                                        var auStack_160_skill = MBNAGAINMGP.GetNormalSkill(iVar7, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                                        DMAOBFPEHBO = auStack_160_skill.mRangeTypeEnum;
+                                        iVar7 = MBNAGAINMGP.GetCurrentActiveSkillIndex();
+                                        GStack_208 = MBNAGAINMGP.GetNormalSkill(iVar7, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                                        uVar3 = GStack_208.mTargetTypeEnum;
+                                        this_00 = BattleUtility.GetAttackRangeTileList(VVar19, KDKICOPMFKN, KJOBEDEELDL, iVar5, false, DMAOBFPEHBO, uVar3, false, true);
+                                        uVar6 = 0;
+                                        while (true)
+                                        {
+                                            iVar5 = this_00.Count;
+                                            pSVar8 = pSVar16;
+                                            if ((iVar5) <= (uVar6))
+                                            {
+                                                break;
+                                            }
+                                            local_a8 = this_00[uVar6];
+                                            VVar19 = MBNAGAINMGP.GetStandTile();
+                                            bVar4 = Inlined.FUN_031e904c(local_a8, VVar19);
+                                            if (!(bVar4))
+                                            {
+                                                if ((pGVar1.effectDatas.Length) != (0))
+                                                {
+                                                    if ((uVar6) < (pGVar1.effectDatas.Length))
+                                                    {
+                                                        pGVar14 = pGVar1.effectDatas;
+                                                        pEVar17 = pGVar14[uVar6].mEffectRes;
+                                                        bVar4 = pEVar17 != null;
+                                                        if (bVar4)
+                                                        {
+                                                            VVar19 = this_00[uVar6];
+                                                            VVar20 = this_00[uVar6];
+                                                            VVar21.x = (VVar19.x) + (0.5f);
+                                                            VVar21.z = (VVar20.y) + (0.5f);
+                                                            VVar21.y = 0.0f;
+                                                            local_b8 = new(VVar21.x, VVar21.y, VVar21.z);
+                                                            pGVar14 = pGVar1.effectDatas;
+                                                            pEVar17 = pGVar14[uVar6].mEffectRes;
+                                                            ELKGHHPHIHC.z = local_b8.z;
+                                                            ELKGHHPHIHC.x = local_b8.x;
+                                                            ELKGHHPHIHC.y = local_b8.y;
+                                                            pGVar14 = pGVar1.effectDatas;
+                                                            pEVar17.Play_1(null, String.Empty, ELKGHHPHIHC, 1.0f, pGVar14[uVar6].mOffset, false);
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            uVar6 = (uVar6) + (1);
+                                        }
+                                    }
+                                    break;
+                            }
+                        }
+                        iVar12 = auStack_160.mAttackEffectInfo.Length;
+                        uVar13 = (uVar13) + (1);
+                        pSVar16 = pSVar8;
+                    } while ((uVar13) < (iVar12));
+                }
+            }
+        }
+        return pSVar8;
+    }
+
 }

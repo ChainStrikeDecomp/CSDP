@@ -1329,4 +1329,70 @@ public class GameInfo : SingletonT<GameInfo>
         return;
     }
 
+    public void NewCombinationSetting()
+    {
+        string HHHAAPFAKPI;
+
+        HHHAAPFAKPI = String.Empty;
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.COMBINATION_NEW_TABLE_LIST, HHHAAPFAKPI);
+        LocalPlayerData.SetData_3(LocalPlayerData.Type.COMBINATION_SELECT_INDEX, 0);
+        return;
+    }
+
+    public bool CheckLobbyShopNewIcon(int EDIJJKAHHHC)
+    {
+        bool bVar1;
+        int iVar2;
+        string this_01;
+        TableManager this_02;
+        List<DisplayProductStr> pLVar3;
+        char[] separator;
+        string[] array;
+        string value;
+        int index;
+        DisplayProductStr GStack_90;
+
+        this_01 = LocalPlayerData.GetString(LocalPlayerData.Type.EXPIRED_SHOP_NEW_ID);
+        this_02 = TableManager.Instance;
+        pLVar3 = this_02.GetUnSortedDisplayProductList();
+        pLVar3 = pLVar3.FindAll((LGMPNDOONNL) =>
+        {
+            if ((LGMPNDOONNL.mType) == (EDIJJKAHHHC))
+            {
+                return (0) < (LGMPNDOONNL.mNewIconId);
+            }
+            return false;
+        });
+        iVar2 = pLVar3.Count;
+        if ((iVar2) < (1))
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            if (((this_01) != (null)) && !this_01.Equals(string.Empty))
+            {
+                separator = new char[1];
+                separator[0] = ',';
+                array = this_01.Split(separator);
+                index = 0;
+                do
+                {
+                    iVar2 = pLVar3.Count;
+                    if ((iVar2) <= (index))
+                    {
+                        return false;
+                    }
+                    GStack_90 = pLVar3[index];
+                    var uStack_70 = GStack_90;
+                    value = Inlined.FUN_024e61d4(uStack_70.mNewIconId);
+                    iVar2 = Array.IndexOf(array, value);
+                    index = (index) + (1);
+                } while ((-(1)) < (iVar2));
+            }
+            bVar1 = true;
+        }
+        return bVar1;
+    }
+
 }

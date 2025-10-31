@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static EventDelegate;
 using static GameDefine;
 
 [CanBack]
@@ -510,6 +511,11 @@ public class UI_Collection_Info_Popup : BaseSubUI
     }
 
     internal void Resume3DCharAni()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Set(CharacterTableStr HPFPEOIINDC)
     {
         throw new NotImplementedException();
     }

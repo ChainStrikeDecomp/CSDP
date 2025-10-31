@@ -2466,7 +2466,7 @@ public class UI_Lobby : BaseMainUI
         bVar2 = this_00.IsDoingVisit();
         if (bVar2)
         {
-            bVar2.ClickVisitExit();
+            ClickVisitExit();
             return;
         }
         iVar5 = JNHHAHGGEHA;
@@ -2499,13 +2499,39 @@ public class UI_Lobby : BaseMainUI
             pSVar7 = String.Empty;
             LCNLOPPLHPI = "common0012";
             KFMOFADCKDD = "common0011";
-            this_03.ShowYesNo_1(pSVar4, pSVar7, pSVar7, KFMOFADCKDD, LCNLOPPLHPI, UI_Lobby_c__CustomBackFunction_b__113_1);
+            this_03.ShowYesNo_1(pSVar4, pSVar7, pSVar7, KFMOFADCKDD, LCNLOPPLHPI, (IHDIMAPMCNH) =>
+            {
+                bool bVar1;
+                if ((IHDIMAPMCNH) == (UI_MessageBox.Action.Yes))
+                {
+                    bVar1 = Application.isEditor;
+                    if (!(bVar1))
+                    {
+                        Application.Quit();
+                        return;
+                    }
+                }
+                return;
+            });
             return;
         }
         pTVar3 = TableManager.Instance;
         pSVar4 = pTVar3.GetDescription("common_msg0025");
         pSVar7 = String.Empty;
-        this_02.Show(pSVar4, pSVar7, pSVar7, UI_Lobby_c__CustomBackFunction_b__113_0);
+        this_02.Show(pSVar4, pSVar7, pSVar7, (IHDIMAPMCNH) =>
+        {
+            if ((IHDIMAPMCNH) != (UI_Popup_Exit.ClickAction.Function))
+            {
+                if (((IHDIMAPMCNH) == (UI_Popup_Exit.ClickAction.Yes)) && !Application.isEditor)
+                {
+                    Application.Quit();
+                    return;
+                }
+                return;
+            }
+            HiveV4Info.CustomWebView(HiveV4Info.CONTENTS_KEY.MoreGame, hive.PromotionCustomType.VIEW);
+            return;
+        });
         return;
     }
 
@@ -2697,4 +2723,140 @@ public class UI_Lobby : BaseMainUI
         UpdateUIBadges();
     }
 
+    public void RefreshRightButtons()
+    {
+        this.GMEIIKOGMFO.Refresh();
+        return;
+    }
+
+    public void SetShopBadge()
+    {
+        bool bVar1;
+        UserInfo pUVar2;
+        TimeSpan t1;
+        GameObject pOVar3;
+        GameObject pGVar4;
+        MagicShopObj GVar5;
+
+        pOVar3 = this.COHHJIILCON;
+        bVar1 = pOVar3 != null;
+        if (bVar1)
+        {
+            pUVar2 = UserInfo.Instance;
+            GVar5 = pUVar2.GetMagicshopInfo();
+            t1 = ServerTimeInfo.TempGetRemainTimeSpan(GVar5.mNextRefreshTime);
+            pGVar4 = this.COHHJIILCON;
+            if ((GVar5.mNextRefreshTime) == (0))
+            {
+                bVar1 = false;
+            }
+            else
+            {
+                bVar1 = t1 < TimeSpan.Zero;
+            }
+            UtilityClass.SetActiveSafe(pGVar4, bVar1);
+        }
+        pOVar3 = this.FGEDFOMJJGD;
+        bVar1 = pOVar3 != null;
+        if (bVar1)
+        {
+            pGVar4 = this.FGEDFOMJJGD;
+            pUVar2 = UserInfo.Instance;
+            bVar1 = pUVar2.IsLevelupReceive();
+            UtilityClass.SetActiveSafe(pGVar4, bVar1);
+        }
+        this.RefreshLeftButtonNewBadge();
+        return;
+    }
+
+    public void RefreshLeftButtonNewBadge()
+    {
+        bool bVar1;
+        GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE EDIJJKAHHHC;
+        TableManager this_00;
+        GameObject pGVar3;
+        Transform pTVar4;
+        GameInfo this_01;
+        UIButton[] pUVar5;
+        UIButton x;
+        int uVar6;
+
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("Disable_Lobbygoods_Newbadge");
+        if (!(bVar1))
+        {
+            uVar6 = 0;
+            while (true)
+            {
+                if (((this.GMFAJJAPHBJ.Length) + (-(1))) <= (uVar6))
+                {
+                    break;
+                }
+                pUVar5 = this.GMFAJJAPHBJ;
+                x = pUVar5[uVar6];
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    pUVar5 = this.GMFAJJAPHBJ;
+                    pGVar3 = pUVar5[uVar6].gameObject;
+                    bVar1 = pGVar3.activeSelf;
+                    if (bVar1)
+                    {
+                        pUVar5 = this.GMFAJJAPHBJ;
+                        pTVar4 = pUVar5[uVar6].transform;
+                        pTVar4 = pTVar4.Find("Group_New");
+                        bVar1 = pTVar4 != null;
+                        if (bVar1)
+                        {
+                            if ((uVar6) == (3))
+                            {
+                                EDIJJKAHHHC = GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE.LoobbyWeek;
+                            }
+                            else if (uVar6 == 2)
+                            {
+                                EDIJJKAHHHC = GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE.LobbyMonth;
+                            }
+                            else if (uVar6 == 0)
+                            {
+                                EDIJJKAHHHC = this.GetLobbyRecommendDisplayType();
+                            }
+                            else
+                            {
+                                EDIJJKAHHHC = GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE.LobbyLimited;
+                            }
+                            pUVar5 = this.GMFAJJAPHBJ;
+                            pTVar4 = pUVar5[uVar6].transform;
+                            pTVar4 = pTVar4.Find("Group_New");
+                            pGVar3 = pTVar4.gameObject;
+                            this_01 = GameInfo.Instance;
+                            bVar1 = this_01.CheckLobbyShopNewIcon((int)EDIJJKAHHHC);
+                            UtilityClass.SetActiveSafe(pGVar3, bVar1);
+                        }
+                    }
+                }
+                uVar6 = (uVar6) + (1);
+            }
+        }
+        return;
+    }
+
+    public GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE GetLobbyRecommendDisplayType()
+    {
+        UserInfo this_00;
+        TableManager this_01;
+        GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE GVar1;
+        GameTableDataStr GVar2;
+        UserInfoObj GStack_e8;
+
+        this_00 = UserInfo.Instance;
+        GStack_e8 = this_00.UserInfoObj;
+        this_01 = TableManager.Instance;
+        GVar2 = this_01.GetGameInfo(0xc35c9, 0);
+        GVar1 = GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE.LobbyRecommend;
+        if ((GVar2.mValue01) < (GStack_e8.mLevel))
+        {
+            GVar1 = GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE.LobbyRecommend2;
+        }
+        return GVar1;
+    }
 }

@@ -2588,4 +2588,39 @@ public class UI_Battle : BaseMainUI
     {
         base.Awake();
     }
+
+    public Color GetTargetRimColor(EPARTY_TYPE KEKGGPKAPND)
+    {
+        TweenColor this_00;
+        Color CVar1;
+
+        if (KEKGGPKAPND == GameDefine.EPARTY_TYPE.USER || KEKGGPKAPND == GameDefine.EPARTY_TYPE.USER_FRIEND)
+        {
+            this_00 = this.APKBHGLIBOC;
+        }
+        else
+        {
+            this_00 = this.IAGFMFCOGMH;
+        }
+        CVar1 = this_00.value;
+        return CVar1;
+    }
+
+    public void ShowBigBossPhase(Action IFPABIPOPIC)
+    {
+        bool bVar1;
+        BattlePawn IGBLBAECHJP;
+        UI_Battle_Boss_Appear_Big_Phase pUVar2;
+
+        pUVar2 = this.AJEAKPKGOGN;
+        bVar1 = pUVar2 != null;
+        if (bVar1)
+        {
+            pUVar2 = this.AJEAKPKGOGN;
+            IGBLBAECHJP = GetBoss();
+            pUVar2.Show(IGBLBAECHJP, IFPABIPOPIC);
+            return;
+        }
+        return;
+    }
 }

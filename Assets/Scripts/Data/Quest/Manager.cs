@@ -971,5 +971,10 @@ namespace Quest
             });
         }
 
+        public static int[] GetArrayCountByWorkType()
+        {
+            throw new NotImplementedException();
+        }
+
     }
 }

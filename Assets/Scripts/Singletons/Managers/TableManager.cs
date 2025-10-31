@@ -15,7 +15,6 @@ using static NetworkManager;
 using static GameDefine.EquipmentCostumeSkillRscTableStr;
 using static GameDefine.StoryTableStr;
 using static UPResourceManager;
-using UnityEngine.TerrainUtils;
 
 public class TableManager : MonoSingletonT<TableManager>
 {
@@ -17083,4 +17082,209 @@ Load_LocalTableData_Binary_Top:
         return pTVar1;
     }
 
+    public Dictionary<int, List<CombinationTableDataStr>> GetCombinationTableInfo()
+    {
+        return this.DDDFONBGBMD;
+    }
+
+    public List<LevelupPackageStr> GetLevelupPackageList()
+    {
+        return this.ICAGIOFFKCC;
+    }
+
+    public ShopStr GetShopTable(int EJKBEAJPKCJ)
+    {
+        List<ShopStr> this_02;
+
+        this_02 = this.BNOHKHBEBEI;
+        // EJKBEAJPKCJ
+        return this_02.Find((LGMPNDOONNL) =>
+        {
+            bool bVar1;
+            if ((LGMPNDOONNL.mId) == (EJKBEAJPKCJ))
+            {
+                bVar1 = this.IsBlockedHideShop(LGMPNDOONNL.mId);
+                bVar1 = !(bVar1);
+            }
+            else
+            {
+                bVar1 = false;
+            }
+            return bVar1;
+        });
+    }
+
+    public List<DisplayProductStr> GetUnSortedDisplayProductList()
+    {
+        bool bVar1;
+        List<DisplayProductStr> this_00;
+        bool uVar2;
+        DisplayProductStr local_140;
+
+        this_00 = new();
+        var local_120 = this.HMELGDPMFPG.GetEnumerator();
+        var local_b0 = local_120;
+        uVar2 = local_b0.MoveNext();
+        do
+        {
+            if (!uVar2)
+            {
+                return this_00;
+            }
+            var local_120_00 = local_b0.Current;
+            var local_e0 = local_120_00;
+            var local_70 = local_e0.Value;
+            local_140 = local_70;
+            bVar1 = this.IsEnableToDisplay(local_140);
+            if (bVar1)
+            {
+                local_120_00 = local_b0.Current;
+                local_e0 = local_120_00;
+                var local_160 = local_e0.Value;
+                local_70 = local_160;
+                this_00.Add(local_70);
+            }
+            uVar2 = local_b0.MoveNext();
+        } while (true);
+    }
+
+    public bool IsEnableToDisplay(DisplayProductStr BGJPPJGAGKJ)
+    {
+        int iVar1;
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        TableManager pTVar6;
+        UserInfo pUVar7;
+        string pSVar8;
+        DateTime DVar9;
+        TimeSpan TVar10;
+        GameTableDataStr GVar13;
+        DisplayProductStr local_1d0;
+        ShopObj local_1b0;
+        UserInfoObj local_168;
+        ShopStr local_168_shop;
+        DateTime local_168_dt;
+
+        if ((BGJPPJGAGKJ.mId) == (0x12d))
+        {
+            pTVar6 = TableManager.Instance;
+            bVar2 = pTVar6.IsBlockedFunctionControl("DirectionSummonPackageHide");
+            if (bVar2)
+            {
+                return false;
+            }
+        }
+        iVar3 = BGJPPJGAGKJ.mShopIdList[0];
+        bVar2 = this.IsBlockedHideShop(iVar3);
+        if (bVar2)
+        {
+            return false;
+        }
+        iVar3 = BGJPPJGAGKJ.mShopIdList[0];
+        if ((iVar3) == (0x2746))
+        {
+            pUVar7 = UserInfo.Instance;
+            local_168 = pUVar7.UserInfoObj;
+            pTVar6 = TableManager.Instance;
+            GVar13 = pTVar6.GetGameInfo(0xc35cb, 0);
+            if ((GVar13.mValue01) < (local_168.mLevel))
+            {
+                return false;
+            }
+        }
+        if ((0x15) < (BGJPPJGAGKJ.mType))
+        {
+            return false;
+        }
+        if (!new int[] { 1, 3, 4, 20, 21 }.Contains(BGJPPJGAGKJ.mType))
+        {
+            return false;
+        }
+        iVar3 = BGJPPJGAGKJ.mShopIdList[0];
+        local_168_shop = this.GetShopTable(iVar3);
+        iVar1 = local_168_shop.mId;
+        pUVar7 = UserInfo.Instance;
+        local_1d0 = BGJPPJGAGKJ;
+        if ((pUVar7) != (null))
+        {
+            local_1b0 = pUVar7.GetShopObj_1(local_1d0);
+            if ((local_168_shop.mDisplayCondition) < (1))
+            {
+                bVar2 = local_168_shop.mDisplayStartTime.Equals(string.Empty);
+                if (!(bVar2))
+                {
+                    pSVar8 = local_168_shop.mDisplayStartTime.Substring(0, 4);
+                    iVar3 = int.Parse(pSVar8);
+                    pSVar8 = local_168_shop.mDisplayStartTime.Substring(4, 2);
+                    iVar4 = int.Parse(pSVar8);
+                    pSVar8 = local_168_shop.mDisplayStartTime.Substring(6, 2);
+                    iVar5 = int.Parse(pSVar8);
+                    local_168_dt = new(iVar3, iVar4, iVar5);
+                    DVar9 = ServerTimeInfo.GetServerCurrentTime(true);
+                    TVar10 = local_168_dt - DVar9;
+                    bVar2 = TVar10 > TimeSpan.Zero;
+                    if (bVar2)
+                    {
+                        return false;
+                    }
+                }
+                bVar2 = local_168_shop.mDisplayStartTime.Equals(string.Empty);
+                if (!(bVar2))
+                {
+                    pSVar8 = local_168_shop.mDisplayStartTime.Substring(0, 4);
+                    iVar3 = int.Parse(pSVar8);
+                    pSVar8 = local_168_shop.mDisplayStartTime.Substring(4, 2);
+                    iVar4 = int.Parse(pSVar8);
+                    pSVar8 = local_168_shop.mDisplayStartTime.Substring(6, 2);
+                    iVar5 = int.Parse(pSVar8);
+                    local_168_dt = new(iVar3, iVar4, iVar5);
+                    DVar9 = ServerTimeInfo.GetServerCurrentTime(true);
+                    TVar10 = local_168_dt - DVar9;
+                    bVar2 = TVar10 > TimeSpan.Zero;
+                    if (!(bVar2))
+                    {
+                        return false;
+                    }
+                }
+            }
+            else
+            {
+                if ((local_1b0.mId) != (iVar1))
+                {
+                    return false;
+                }
+                var local_68 = ServerTimeInfo.GetRemainTime(local_1b0.mDisplayEndtime);
+                if (((local_168_shop.mDisplayTime) != (0)) && local_68.Ticks <= 0.0f)
+                {
+                    return false;
+                }
+            }
+            if ((local_168_shop.mRepeatPurchaseLimit) == (0))
+            {
+                return true;
+            }
+            if ((local_168_shop.mRepeatPurchaseCount) <= (local_1b0.mPurchaseCount))
+            {
+                return false;
+            }
+            return true;
+        }
+        return true;
+    }
+
+    public bool IsBlockedHideShop(int EJKBEAJPKCJ)
+    {
+        bool bVar1;
+        List<int> this_02;
+
+        this_02 = this.ELCEFCODIOJ;
+        // EJKBEAJPKCJ
+        bVar1 = this_02.Exists((LGMPNDOONNL) =>
+        {
+            return EJKBEAJPKCJ == (LGMPNDOONNL);
+        });
+        return bVar1;
+    }
 }

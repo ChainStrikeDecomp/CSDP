@@ -893,4 +893,14 @@ public class Base_UI_Ready : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    public void ShowOverlapPopup_1(UI_Ready_Overlap.eMessageType OMFLOJFMKNO)
+    {
+        UIManager this_00;
+        UI_Ready_Overlap this_01;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Ready_Overlap) as UI_Ready_Overlap;
+        this_01.Init(OMFLOJFMKNO, string.Empty);
+    }
 }

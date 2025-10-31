@@ -86,8 +86,7 @@ public class BattlePawnState_Damage : BattlePawnState
         SpellTableStr auStack_410;
         Dictionary<int, int>.Enumerator auStack_290_enum;
 
-        OHHLEPDKMCN_00 = this.ECJODJCOKML;
-        iVar1 = OHHLEPDKMCN_00.mSourcePawnUID;
+        iVar1 = this.ECJODJCOKML.mSourcePawnUID;
         this.HKJMHHHHCDN = false;
         if ((0) < (iVar1))
         {
@@ -138,8 +137,8 @@ public class BattlePawnState_Damage : BattlePawnState
             pUVar17 = UI_Battle.Instance;
             uStack_390 = uStack_140;
             pBVar14 = this.PODKGCPKEGF;
-            iVar12 = Inlined.FUN_01a25f04(OHHLEPDKMCN_00);
-            auStack_2d8 = OHHLEPDKMCN_00;
+            iVar12 = Inlined.FUN_01a25f04(this.ECJODJCOKML);
+            auStack_2d8 = this.ECJODJCOKML;
             auStack_4a0 = uStack_390;
             auStack_4a0.mTextShowTypeEnum_WhenDamageState = bVar2;
             GStack_4e8 = auStack_2d8;
@@ -149,7 +148,7 @@ public class BattlePawnState_Damage : BattlePawnState
         else
         {
             pBVar15 = BattleRule.Instance;
-            bVar11 = pBVar15.IsLastCoopAttacker(OHHLEPDKMCN_00.mSourcePawnUID);
+            bVar11 = pBVar15.IsLastCoopAttacker(this.ECJODJCOKML.mSourcePawnUID);
             if (bVar11)
             {
                 pTVar16 = TableManager.Instance;
@@ -169,13 +168,13 @@ public class BattlePawnState_Damage : BattlePawnState
                 pUVar17 = UI_Battle.Instance;
                 pBVar14 = this.PODKGCPKEGF;
                 auStack_290_spell = auStack_c8;
-                iVar12 = Inlined.FUN_01a25f04(OHHLEPDKMCN_00);
-                auStack_2d8 = OHHLEPDKMCN_00;
+                iVar12 = Inlined.FUN_01a25f04(this.ECJODJCOKML);
+                auStack_2d8 = this.ECJODJCOKML;
                 GStack_320 = auStack_290_spell;
                 uStack_390_damage = auStack_2d8;
                 pUVar17.ShowSpellTextByShowType(GameDefine.ESPELL_TEXT_SHOW_TYPE.SHOW_DAMAGE, pBVar14, GStack_320, iVar12, uStack_390_damage);
                 pBVar13 = BattlePartyManager.Instance;
-                pBVar14 = pBVar13.GetPawnByUID(OHHLEPDKMCN_00.mSourcePawnUID, true);
+                pBVar14 = pBVar13.GetPawnByUID(this.ECJODJCOKML.mSourcePawnUID, true);
                 bVar11 = pBVar14 != null;
                 if (bVar11)
                 {
@@ -194,8 +193,8 @@ public class BattlePawnState_Damage : BattlePawnState
             auStack_410 = uStack_140;
             pUVar17 = UI_Battle.Instance;
             pBVar14 = this.PODKGCPKEGF;
-            iVar12 = Inlined.FUN_01a25f04(OHHLEPDKMCN_00);
-            auStack_2d8 = OHHLEPDKMCN_00;
+            iVar12 = Inlined.FUN_01a25f04(this.ECJODJCOKML);
+            auStack_2d8 = this.ECJODJCOKML;
             GStack_458 = auStack_2d8;
             JKAPBKMDFHI = auStack_410;
             OHHLEPDKMCN = GStack_458;
@@ -221,8 +220,8 @@ public class BattlePawnState_Damage : BattlePawnState
                 bVar2 = auStack_290_spell.mTextShowTypeEnum_WhenDamageState;
                 pUVar17 = UI_Battle.Instance;
                 uStack_390 = auStack_290_spell;
-                iVar12 = Inlined.FUN_01a25f04(OHHLEPDKMCN_00);
-                auStack_2d8 = OHHLEPDKMCN_00;
+                iVar12 = Inlined.FUN_01a25f04(this.ECJODJCOKML);
+                auStack_2d8 = this.ECJODJCOKML;
                 pBVar14 = PODKGCPKEGF;
                 auStack_530 = uStack_390;
                 GStack_578 = auStack_2d8;
@@ -235,7 +234,7 @@ public class BattlePawnState_Damage : BattlePawnState
         if (bVar11)
         {
             this.PODKGCPKEGF.ChangeBrightness();
-            this.PODKGCPKEGF.PlayDamageEffect(OHHLEPDKMCN_00);
+            this.PODKGCPKEGF.PlayDamageEffect(ref this.ECJODJCOKML);
             bVar11 = this.PODKGCPKEGF.GetIsPlayDamageAni();
             if (bVar11)
             {

@@ -4986,7 +4986,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
                     }
                     pBVar6 = this_02[iVar10];
                     OVar14 = iVar3;
-                    pBVar6.ApplyDamage(JKAPBKMDFHI, OVar14, false, false, MGAIOOEAMNK);
+                    pBVar6.ApplyDamage(ref JKAPBKMDFHI, OVar14, false, false, MGAIOOEAMNK);
                     iVar10 = (iVar10) + (1);
                 }
             }
@@ -5022,7 +5022,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
                     }
                     pBVar6 = this_03[iVar10];
                     OVar14 = iVar3;
-                    pBVar6.ApplyDamage(JKAPBKMDFHI, OVar14, false, false, MGAIOOEAMNK);
+                    pBVar6.ApplyDamage(ref JKAPBKMDFHI, OVar14, false, false, MGAIOOEAMNK);
                     iVar10 = (iVar10) + (1);
                 }
             }
@@ -5553,7 +5553,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         ScreenFlashManager this_00;
 
         this_00 = ScreenFlashManager.Instance;
-        this_00.PlayScreenFlash(this.PPACKEFFNNK);
+        this_00.PlayScreenFlash(ref this.PPACKEFFNNK);
         return;
     }
 
@@ -5763,5 +5763,18 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         return;
     }
 
+    public void NotifyStartBigBossPhaseUI()
+    {
+        UI_Battle this_00;
+
+        this_00 = UI_Battle.Instance;
+        this_00.ShowBigBossPhase(this.NotifyEndBigBossPhaseFromUI);
+        return;
+    }
+
+    public void NotifyEndBigBossPhaseFromUI()
+    {
+        return;
+    }
 
 }

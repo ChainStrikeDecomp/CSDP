@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [Serializable]
@@ -47,5 +48,65 @@ public class ShaderEffect
         this.mPlayTime = 0.0f;
         this.mPlay = true;
         return;
+    }
+
+    public bool IsPlaying()
+    {
+        return this.mPlay;
+    }
+
+    public void Tick(float CKFEIBPGKEP)
+    {
+        float JGFEFMGJIAI;
+        float fVar1;
+        if ((this.mPlay) != (false))
+        {
+            fVar1 = (this.mPlayTime) + (CKFEIBPGKEP);
+            JGFEFMGJIAI = (fVar1) / (this.mDuration);
+            this.mPlayTime = fVar1;
+            if ((1.0) <= (JGFEFMGJIAI))
+            {
+                JGFEFMGJIAI = 1.0f;
+                this.mPlay = false;
+            }
+            this.UpdateMaterial(JGFEFMGJIAI);
+            return;
+        }
+        return;
+    }
+
+    public void UpdateMaterial(float JGFEFMGJIAI)
+    {
+        int iVar1;
+        List<SkinnedMeshRenderer> this_00;
+        SkinnedMeshRenderer this_01;
+        Material this_02;
+        int index;
+        float fVar2;
+        float b;
+        float a;
+
+        fVar2 = this.mAnimationCurve.Evaluate(JGFEFMGJIAI);
+        a = this.mFrom;
+        b = this.mTo;
+        fVar2 = Mathf.Lerp(a, b, fVar2);
+        this_00 = this.mPawn.GetMeshRendererList();
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            this_01 = this_00[index];
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            this_02 = this_01.material;
+            this_02.SetFloat(this.mIDProperty, fVar2);
+            index = (index) + (1);
+        }
     }
 }

@@ -101,7 +101,7 @@ public class BattlePawnState_DamageNotAnimationGotoDie : BattlePawnState
             uVar9 = pDStack_a0.MoveNext();
         }
         this.PODKGCPKEGF.ChangeBrightness();
-        this.PODKGCPKEGF.PlayDamageEffect(OHHLEPDKMCN);
+        this.PODKGCPKEGF.PlayDamageEffect(ref OHHLEPDKMCN);
         pBVar5 = BattlePartyManager.Instance;
         iVar4 = this.PODKGCPKEGF.GetPartyUID();
         bVar3 = pBVar5.IsEnableTurnParty(iVar4);

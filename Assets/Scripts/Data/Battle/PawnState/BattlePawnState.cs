@@ -30,6 +30,26 @@ public class BattlePawnState : UnityEngine.Object
     public virtual void InnerLateTickState() { }
     public virtual void InnerDestroyState() { }
 
+    public void LateTickState()
+    {
+        if ((this.MOEOIJJBKLF) != (false))
+        {
+            this.InnerLateTickState();
+            return;
+        }
+        return;
+    }
+
+    public void TickState()
+    {
+        if ((this.MOEOIJJBKLF) != (false))
+        {
+            this.InnerTickState();
+            return;
+        }
+        return;
+    }
+
     public void NotifyEndState(EBATTLE_PAWN_STATE MBAEJBLKIEF)
     {
         bool bVar1;

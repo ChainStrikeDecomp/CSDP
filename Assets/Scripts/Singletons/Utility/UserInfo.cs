@@ -111,6 +111,8 @@ public class UserInfo : SingletonT<UserInfo>
     public GameDefine.GuildUserObj mGuildUserInfo { get => _LCKJGNHCJFK_k__BackingField; }
     public GameDefine.GuildAttendanceObj mGuildAttendanceObj { get => _EADDCIFMHPB_k__BackingField; }
     public List<ObjectBuffObj> mBuffObjs_Totem { get => _OCIDOJCOLDE_k__BackingField; }
+    public int CollectionStoryRemainReward { get => _NPEAKMDAGME_k__BackingField; }
+    public int NewMailCount { get => _ICMNGEJBDDB_k__BackingField; }
 
     public void Init()
     {
@@ -2928,6 +2930,256 @@ public class UserInfo : SingletonT<UserInfo>
     public NexusObj GetNexusObj()
     {
         return this._GEJLMHPBGFE_k__BackingField;
+    }
+
+    public int GetLocalSavedCombinationCharCount()
+    {
+        bool bVar1;
+        int iVar2;
+        string pSVar3;
+        char[] separator;
+        string[] pSVar5;
+
+        pSVar3 = LocalPlayerData.GetString(LocalPlayerData.Type.COMBINATION_NEW_TABLE_LIST);
+        bVar1 = pSVar3.Equals(String.Empty);
+        if (bVar1)
+        {
+            iVar2 = 0;
+        }
+        else
+        {
+            pSVar3 = LocalPlayerData.GetString(LocalPlayerData.Type.COMBINATION_NEW_TABLE_LIST);
+            separator = new char[1];
+            separator[0] = ',';
+            pSVar5 = pSVar3.Split(separator);
+            iVar2 = pSVar5.Length;
+        }
+        return iVar2;
+    }
+
+    public int GetSummonOfferWallCount()
+    {
+        bool bVar1;
+        TableManager this_00;
+        Dictionary<int, SummonInfoStr> this_01;
+        UPTutorialManager this_02;
+        SummonInfoStr KDKDABOMHEC;
+        int iVar3;
+        SummonInfoStr GStack_468;
+        SummonInfoStr GStack_3c8;
+        Dictionary<int, SummonInfoStr>.Enumerator DStack_288;
+
+        this_00 = TableManager.Instance;
+        this_01 = this_00.GetSummonTableInfo();
+        DStack_288 = this_01.GetEnumerator();
+        var auStack_120 = DStack_288;
+        var auVar4 = auStack_120.MoveNext();
+        iVar3 = 0;
+        do
+        {
+            if (!auVar4)
+            {
+                return iVar3;
+            }
+            this_02 = UPTutorialManager.Instance;
+            bVar1 = this_02.IsRunning;
+            if (bVar1)
+            {
+                var DStack_288_kp = auStack_120.Current;
+                var auStack_1c8 = DStack_288_kp;
+                var auStack_328 = auStack_1c8.Value;
+                if ((auStack_328.mTutorialFlag) == (1))
+                {
+                    DStack_288_kp = auStack_120.Current;
+                    auStack_1c8 = DStack_288_kp;
+                    auStack_328 = auStack_1c8.Value;
+                    GStack_3c8 = auStack_328;
+                    KDKDABOMHEC = GStack_3c8;
+                    bVar1 = this.CheckSummonOfferWallTime(KDKDABOMHEC);
+                    iVar3 = (iVar3) + (bVar1 ? 1 : 0);
+                }
+            }
+            else
+            {
+                var DStack_288_kp = auStack_120.Current;
+                var auStack_1c8 = DStack_288_kp;
+                var auStack_328 = auStack_1c8.Value;
+                if ((auStack_328.mTutorialFlag) == (0))
+                {
+                    DStack_288_kp = auStack_120.Current;
+                    auStack_1c8 = DStack_288_kp;
+                    auStack_328 = auStack_1c8.Value;
+                    GStack_468 = auStack_328;
+                    KDKDABOMHEC = GStack_468;
+                    bVar1 = this.CheckSummonOfferWallTime(KDKDABOMHEC);
+                    iVar3 = (iVar3) + (bVar1 ? 1 : 0);
+                }
+            }
+            auVar4 = auStack_120.MoveNext();
+        } while (true);
+    }
+
+    public MagicShopObj GetMagicshopInfo()
+    {
+        return this.KLCMFFKHDKD;
+    }
+
+    public bool IsLevelupReceive()
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        bool bVar4;
+        int iVar5;
+        TableManager pTVar6;
+        List<LevelupPackageStr> this_00;
+        UserInfo this_01;
+        LevelupPackageObj GVar7;
+        int index;
+        LevelupPackageStr GVar9;
+        LevelupPackageStr GVar10;
+        ShopStr GStack_180;
+        ShopObj GStack_80;
+
+        pTVar6 = TableManager.Instance;
+        this_00 = pTVar6.GetLevelupPackageList();
+        index = 0;
+        while (true)
+        {
+            iVar5 = this_00.Count;
+            if ((iVar5) <= (index))
+            {
+                return false;
+            }
+            this_01 = UserInfo.Instance;
+            GVar9 = this_00[index];
+            GStack_80 = this_01.GetShopObj(GVar9.mShopId);
+            iVar3 = GStack_80.mPurchaseCount;
+            iVar2 = GStack_80.mId;
+            pTVar6 = TableManager.Instance;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            GVar9 = this_00[index];
+            GStack_180 = pTVar6.GetShopTable(GVar9.mShopId);
+            bVar4 = (GStack_180.mRepeatPurchaseLimit) != (0);
+            bVar1 = (GStack_180.mRepeatPurchaseCount) <= (iVar3);
+            GVar9 = this_00[index];
+            if (((bVar4) && (bVar1)) && ((iVar2) == (GVar9.mShopId)))
+            {
+                GVar9 = this_00[index];
+                if ((GVar9.mUserLevel) <= (this.ALLJPPADCJC.mLevel))
+                {
+                    GVar9 = this_00[index];
+                    GVar10 = this_00[index];
+                    GVar7 = this.GetLevelupPackage(GVar9.mShopId, GVar10.mUserLevel);
+                    GVar9 = this_00[index];
+                    if ((GVar7.mShopId) != (GVar9.mShopId))
+                    {
+                        GVar9 = this_00[index];
+                        if ((GVar7.mLevel) != (GVar9.mUserLevel))
+                        {
+                            return true;
+                        }
+                    }
+                }
+            }
+            index = (index) + (1);
+        }
+        return false;
+    }
+
+    public LevelupPackageObj GetLevelupPackage(int EJKBEAJPKCJ, int OMAHPJCPLCM)
+    {
+        LevelupPackageObj GVar1;
+        List<LevelupPackageObj> this_02;
+
+        this_02 = this.HIFCJMMPCJB;
+        // EJKBEAJPKCJ, OMAHPJCPLCM
+        GVar1 = this_02.Find((LGMPNDOONNL) =>
+        {
+            if ((EJKBEAJPKCJ) == (LGMPNDOONNL.mShopId))
+            {
+                return (OMAHPJCPLCM) == (LGMPNDOONNL.mLevel);
+            }
+            return false;
+        });
+        return GVar1;
+    }
+
+    public ShopObj GetShopObj(int IEKAFBPOIKM)
+    {
+        List<ShopObj> this_02;
+
+        this_02 = this.AICOJFDDNCJ;
+        // IEKAFBPOIKM
+        return this_02.Find((LGMPNDOONNL) =>
+        {
+            return (LGMPNDOONNL.mId) == (IEKAFBPOIKM);
+        });
+    }
+
+    public ShopObj GetShopObj_1(DisplayProductStr BGJPPJGAGKJ)
+    {
+        int iVar1;
+        long lVar2;
+        int iVar3;
+        UserInfo this_00;
+        int index;
+        long iVar4;
+        int iVar5;
+        long lVar6;
+        long lVar7;
+        int iVar8;
+        ShopObj local_a0;
+
+        iVar5 = 0;
+        index = 0;
+        iVar4 = 0;
+        lVar6 = 0;
+        lVar7 = 0;
+        iVar8 = 0;
+        while (true)
+        {
+            iVar3 = BGJPPJGAGKJ.mShopIdList.Count;
+            if ((iVar3) <= (index))
+            {
+                break;
+            }
+            this_00 = UserInfo.Instance;
+            iVar3 = BGJPPJGAGKJ.mShopIdList[index];
+            local_a0 = this_00.GetShopObj(iVar3);
+            iVar1 = local_a0.mId;
+            if ((iVar8) != (0))
+            {
+                iVar1 = iVar8;
+            }
+            lVar2 = local_a0.mDisplayEndtime;
+            if ((local_a0.mDisplayEndtime) <= (lVar7))
+            {
+                lVar2 = lVar7;
+            }
+            iVar5 = (iVar5) + (local_a0.mPurchaseCount);
+            lVar7 = local_a0.mLastPurchaseTime;
+            if ((local_a0.mLastPurchaseTime) <= (lVar6))
+            {
+                lVar7 = lVar6;
+            }
+            index = (index) + (1);
+            iVar4 = local_a0.mRefreshTime;
+            lVar6 = lVar7;
+            lVar7 = lVar2;
+            iVar8 = iVar1;
+        }
+        return new()
+        {
+            mDisplayEndtime = lVar7,
+            mId = iVar8,
+            mRefreshTime = iVar4,
+            mLastPurchaseTime = lVar6,
+            mPurchaseCount = iVar5
+        };
     }
 
 }

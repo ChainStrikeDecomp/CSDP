@@ -295,4 +295,10 @@ public class BattlePawnBattleToolScript : MonoBehaviour
         }
         return string.Empty;
     }
+
+    public void Init(BattlePawn IGBLBAECHJP)
+    {
+        this.mOwnerPawn = IGBLBAECHJP;
+        return;
+    }
 }

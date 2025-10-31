@@ -2422,4 +2422,11 @@ public class BattleRule : MonoSingletonT<BattleRule>
         }
         return;
     }
+
+    public void NotifyStartBossUI()
+    {
+        this.MJDLMPNKJND = 1;
+        this.NotifyAppearEnd_Enemy();
+        return;
+    }
 }

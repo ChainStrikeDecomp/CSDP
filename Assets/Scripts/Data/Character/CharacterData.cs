@@ -730,4 +730,10 @@ public class CharacterData : MonoBehaviour
     {
         return this.IOICDDLKIBA;
     }
+
+    public bool IsForceDisable_AniBlend()
+    {
+        return this.mIsForceDisable_AniBlend;
+    }
+
 }
