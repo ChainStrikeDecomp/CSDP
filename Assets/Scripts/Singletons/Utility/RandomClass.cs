@@ -34,7 +34,7 @@ public class RandomClass : SingletonT<RandomClass>
             pRVar2 = this.EKPHGOBFGHH;
         }
 
-        return pRVar2.Next();
+        return pRVar2.Next(KPAAPOHHKEJ, ONPGFEFNHOP);
     }
 
     public float Random_BaseFloat(float KPAAPOHHKEJ, float ONPGFEFNHOP, bool GJADKECKGFA)

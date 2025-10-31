@@ -273,7 +273,8 @@ public class UI_Video : BaseSubUI
 
     public void SetSpeedFast()
     {
-        throw new NotImplementedException();
+        //EOHIOMCEHJK.SetSpeed(3);
+        SoundHelper.SetMuteFx(true);
     }
 
     public void SetSpeedNormal()

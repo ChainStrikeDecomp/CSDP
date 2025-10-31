@@ -8194,7 +8194,6 @@ Load_LocalTableData_Binary_Top:
                     pSVar50 = this.SafeToString(this_02[uVar54, iVar53 + 0x35]);
                     auStack_158 = new();
                     auStack_158.mTicket_type = (EGAME_GOODS_TYPE)iVar16;
-                    value = auStack_158;
                     auStack_158.mStage_NameStr = null;
                     auStack_158.mStage_type = (ESTAGE_TYPE)iVar6;
                     auStack_158.mBattle_mode = (ESTAGE_BATTLE_TYPE)iVar11;
@@ -8247,6 +8246,7 @@ Load_LocalTableData_Binary_Top:
                     auStack_158.mIsMoveLock = (iVar43) != (0);
                     auStack_158.mExpeditionTime = iVar44;
                     auStack_158.mProperty_Summary = pSVar50;
+                    value = auStack_158;
                     this.CBMFHOBBPGI[key] = value;
                     uVar54 = (uVar54) + (1);
                 } while ((uVar54) != (uVar2));

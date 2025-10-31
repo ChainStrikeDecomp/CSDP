@@ -598,7 +598,7 @@ public class BattlePawnStatus : UnityEngine.Object
         pTVar2 = TableManager.Instance;
         GStack_2f8 = pTVar2.GetCharStat(BPFACAFDGBG, ABHFMFJJJKM, 0);
         GStack_100 = GStack_2f8;
-        this.CopyStatusStr(GStack_100);
+        this.CopyStatusStr(ref GStack_100);
         if ((0) < (iVar3))
         {
             local_1a0 = new();
@@ -607,9 +607,13 @@ public class BattlePawnStatus : UnityEngine.Object
             local_1a0.mDefenseValue = (LFFIFAEIBNB.mStatUpDefense);
             local_1a0.mHPValue = (LFFIFAEIBNB.mStatUpHp);
             local_1a0.mCoopAttackValue = (LFFIFAEIBNB.mStatUpCoopAttack);
+            // SOMETHING is wrong here, but i don't know what.
+            // the `ref` copies the data into `GStack_100`, but it never gets put
+            // anywhere else. maybe il2cpp is doing something funky with
+            // the `CopyStatusStr` above?
             do
             {
-                this.PlusStat(GStack_100, local_1a0);
+                this.PlusStat(ref GStack_100, ref local_1a0);
                 iVar3 = (iVar3) + (-(1));
             } while ((iVar3) != (0));
         }

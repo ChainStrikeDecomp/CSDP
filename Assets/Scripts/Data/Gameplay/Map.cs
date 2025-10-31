@@ -957,7 +957,7 @@ public class Map : UnityEngine.Object
                 }
                 else
                 {
-                    RefreshWarningTileEffectState(pMVar4[uVar6]);
+                    RefreshWarningTileEffectState(ref pMVar4[uVar6]);
                 }
             LAB_0198420c:
                 pMVar4 = this.IJKCBJOLJEB;

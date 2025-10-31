@@ -1,0 +1,521 @@
+{
+    "assetName": "BattleCamera",
+    "collection": "df64553d62603a8408ad356bd30452b2",
+    "pathId": "1",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "IgnoreBlurCamera",
+            "collection": "df64553d62603a8408ad356bd30452b2",
+            "pathId": "2",
+            "enabled": false,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "RenderTextureCamera",
+                    "collection": "df64553d62603a8408ad356bd30452b2",
+                    "pathId": "5",
+                    "enabled": true,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "df64553d62603a8408ad356bd30452b2",
+                            "pathId": "8",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalEulerAnglesHint": "vec3(0, 0, 0)",
+                                "m_LocalPosition": "vec3(0, 0, 0)",
+                                "m_LocalRotation": "vec4(-0, -0, -0, 1)",
+                                "m_LocalScale": "vec3(1, 1, 1)"
+                            }
+                        },
+                        {
+                            "className": "Camera",
+                            "collection": "df64553d62603a8408ad356bd30452b2",
+                            "pathId": "14",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_AllowDynamicResolution": "bool(false)",
+                                "m_AllowMSAA": "bool(true)",
+                                "m_BackGroundColor": "color(0, 0, 0, 0.019607844)",
+                                "m_ClearFlags": "int(3)",
+                                "m_CullingMask": "dict(m_Bits = 4293378015)",
+                                "m_Depth": "int(0)",
+                                "m_Enabled": "int(1)",
+                                "far clip plane": "int(1000)",
+                                "field of view": "int(35)",
+                                "m_FocalLength": "int(50)",
+                                "m_ForceIntoRT": "bool(false)",
+                                "m_GateFitMode": "int(2)",
+                                "m_HDR": "bool(false)",
+                                "m_LensShift": "vec2(0, 0)",
+                                "near clip plane": "float(0.2)",
+                                "m_NormalizedViewPortRect": "rect(0, 0, 1, 1)",
+                                "m_OcclusionCulling": "bool(true)",
+                                "orthographic": "bool(false)",
+                                "orthographic size": "float(2.7)",
+                                "m_projectionMatrixMode": "int(1)",
+                                "m_RenderingPath": "int(-1)",
+                                "m_SensorSize": "vec2(36, 24)",
+                                "m_StereoConvergence": "int(10)",
+                                "m_StereoSeparation": "float(0.022)",
+                                "m_TargetDisplay": "int(0)",
+                                "m_TargetEye": "int(3)",
+                                "m_TargetTexture": ""
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                },
+                {
+                    "assetName": "BlurPlane",
+                    "collection": "df64553d62603a8408ad356bd30452b2",
+                    "pathId": "3",
+                    "enabled": true,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "df64553d62603a8408ad356bd30452b2",
+                            "pathId": "9",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalEulerAnglesHint": "vec3(-89.99999, 0, 0)",
+                                "m_LocalPosition": "vec3(0, 0, 0.21)",
+                                "m_LocalRotation": "vec4(-0.70710677, -0, -0, 0.7071069)",
+                                "m_LocalScale": "vec3(0.1, 0.10000003, 0.10000003)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "df64553d62603a8408ad356bd30452b2",
+                            "pathId": "16",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(Plane, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "df64553d62603a8408ad356bd30452b2",
+                            "pathId": "15",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_AdditionalVertexStreams": "",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_CastShadows": "int(1)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_Enabled": "bool(true)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_LightmapIndex": "int(65535)",
+                                "m_LightmapIndexDynamic": "int(65535)",
+                                "m_LightmapParameters": "",
+                                "m_LightmapTilingOffset": "vec4(1, 1, 0, 0)",
+                                "m_LightmapTilingOffsetDynamic": "vec4(1, 1, 0, 0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_LightProbeVolumeOverride": "",
+                                "m_Materials[0]": "asset(e_m_blurPlane, mat)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_MotionVectors": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_ProbeAnchor": "",
+                                "m_ReceiveShadows": "int(1)",
+                                "m_ReflectionProbeUsage": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingOrder": "int(0)",
+                                "m_StaticBatchInfo": "dict(m_FirstSubMesh = 0, m_SubMeshCount = 0)",
+                                "m_StaticBatchRoot": "",
+                                "m_StitchLightmapSeams": "bool(false)"
+                            }
+                        },
+                        {
+                            "className": "BlurControl",
+                            "collection": "df64553d62603a8408ad356bd30452b2",
+                            "pathId": "20",
+                            "builtin": false,
+                            "propertyReprs": {
+                                "mBlurValue": "float(5)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_blurPlane",
+                                "materialOverrides": {
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_SpecColor": "color(0.5, 0.5, 0.5, 1)",
+                                    "_Shininess": "float(0.078125)",
+                                    "_blurSizeXY": "float(3)",
+                                    "blurSizeXY": "float(4.6)",
+                                    "_RenderTex": "texture(, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP_FX/blur",
+                                "shaderPath": "fx_blur",
+                                "shaderProperties": {
+                                    "_blurSizeXY": "Range(0, 10)",
+                                    "_RenderTex": "2D"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "df64553d62603a8408ad356bd30452b2",
+                    "pathId": "10",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, -0, -0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(0, 0, 0, 1)",
+                        "m_LocalScale": "vec3(1, 1, 1)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "df64553d62603a8408ad356bd30452b2",
+                    "pathId": "12",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_BackGroundColor": "color(0, 0, 0, 0.019607844)",
+                        "m_ClearFlags": "int(3)",
+                        "m_CullingMask": "dict(m_Bits = 1048576)",
+                        "m_Depth": "int(0)",
+                        "m_Enabled": "int(1)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(35)",
+                        "m_FocalLength": "int(50)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_GateFitMode": "int(2)",
+                        "m_HDR": "bool(false)",
+                        "m_LensShift": "vec2(0, 0)",
+                        "near clip plane": "float(0.2)",
+                        "m_NormalizedViewPortRect": "rect(0, 0, 1, 1)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "float(2.7)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_SensorSize": "vec2(36, 24)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_TargetTexture": ""
+                    }
+                }
+            ],
+            "materialDeps": []
+        },
+        {
+            "assetName": "DecoCamera",
+            "collection": "df64553d62603a8408ad356bd30452b2",
+            "pathId": "4",
+            "enabled": false,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "df64553d62603a8408ad356bd30452b2",
+                    "pathId": "7",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalEulerAnglesHint": "vec3(0, 0, 0)",
+                        "m_LocalPosition": "vec3(0, 0, 0)",
+                        "m_LocalRotation": "vec4(-0, -0, -0, 1)",
+                        "m_LocalScale": "vec3(1, 1.0000002, 1.0000002)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "df64553d62603a8408ad356bd30452b2",
+                    "pathId": "13",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_BackGroundColor": "color(0, 0, 0, 0.019607844)",
+                        "m_ClearFlags": "int(3)",
+                        "m_CullingMask": "dict(m_Bits = 262144)",
+                        "m_Depth": "float(0.6)",
+                        "m_Enabled": "int(1)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(35)",
+                        "m_FocalLength": "int(50)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_GateFitMode": "int(2)",
+                        "m_HDR": "bool(false)",
+                        "m_LensShift": "vec2(0, 0)",
+                        "near clip plane": "float(0.01)",
+                        "m_NormalizedViewPortRect": "rect(0, 0, 1, 1)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "float(2.7)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_SensorSize": "vec2(36, 24)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_TargetTexture": ""
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "df64553d62603a8408ad356bd30452b2",
+            "pathId": "6",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalEulerAnglesHint": "vec3(50, -0, -0)",
+                "m_LocalPosition": "vec3(2.5, 13.8, -8)",
+                "m_LocalRotation": "vec4(0.4226183, 0, 0, 0.9063078)",
+                "m_LocalScale": "vec3(1, 1, 1)"
+            }
+        },
+        {
+            "className": "Camera",
+            "collection": "df64553d62603a8408ad356bd30452b2",
+            "pathId": "11",
+            "builtin": true,
+            "propertyReprs": {
+                "m_AllowDynamicResolution": "bool(false)",
+                "m_AllowMSAA": "bool(true)",
+                "m_BackGroundColor": "color(0, 0, 0, 0.019607844)",
+                "m_ClearFlags": "int(2)",
+                "m_CullingMask": "dict(m_Bits = 4288888799)",
+                "m_Depth": "int(-1)",
+                "m_Enabled": "int(1)",
+                "far clip plane": "int(1000)",
+                "field of view": "int(35)",
+                "m_FocalLength": "int(50)",
+                "m_ForceIntoRT": "bool(false)",
+                "m_GateFitMode": "int(2)",
+                "m_HDR": "bool(false)",
+                "m_LensShift": "vec2(0, 0)",
+                "near clip plane": "float(0.2)",
+                "m_NormalizedViewPortRect": "rect(0, 0, 1, 1)",
+                "m_OcclusionCulling": "bool(true)",
+                "orthographic": "bool(false)",
+                "orthographic size": "float(2.7)",
+                "m_projectionMatrixMode": "int(1)",
+                "m_RenderingPath": "int(-1)",
+                "m_SensorSize": "vec2(36, 24)",
+                "m_StereoConvergence": "int(10)",
+                "m_StereoSeparation": "float(0.022)",
+                "m_TargetDisplay": "int(0)",
+                "m_TargetEye": "int(3)",
+                "m_TargetTexture": ""
+            }
+        },
+        {
+            "className": "GUILayer",
+            "collection": "df64553d62603a8408ad356bd30452b2",
+            "pathId": "17",
+            "builtin": true,
+            "propertyReprs": {
+                "m_Enabled": "int(1)"
+            }
+        },
+        {
+            "className": "BattleCamera",
+            "collection": "df64553d62603a8408ad356bd30452b2",
+            "pathId": "19",
+            "builtin": false,
+            "propertyReprs": {
+                "mLastKillInterpolationTime": "float(0.1)",
+                "mCurFrameExcuteFlict": "bool(false)",
+                "mParams[0].mStageType": "int(0)",
+                "mParams[0].mDungeonIntroFovFrom.mIsOverride": "bool(false)",
+                "mParams[0].mDungeonIntroFovFrom.mValue": "int(39)",
+                "mParams[0].mDungeonIntroFovTo.mIsOverride": "bool(false)",
+                "mParams[0].mDungeonIntroFovTo.mValue": "int(35)",
+                "mParams[0].mDungeonIntroFirstFade_Time.mIsOverride": "bool(false)",
+                "mParams[0].mDungeonIntroFirstFade_Time.mValue": "float(0.6)",
+                "mParams[0].mDungeonIntroFirstFade_Alpha.mIsOverride": "bool(false)",
+                "mParams[0].mDungeonIntroFirstFade_Alpha.mValue": "float(0.5)",
+                "mParams[0].mDungeonIntroSecondFade_Time.mIsOverride": "bool(false)",
+                "mParams[0].mDungeonIntroSecondFade_Time.mValue": "float(0.2)",
+                "mParams[0].mDungeonIntroEnd_Time.mIsOverride": "bool(false)",
+                "mParams[0].mDungeonIntroEnd_Time.mValue": "float(0.5)",
+                "mParams[0].mInitLookAt_Normal.mIsOverride": "bool(false)",
+                "mParams[0].mInitLookAt_Normal.mValue": "vec3(2.5, -1.5, 4.5)",
+                "mParams[0].mInitPosition_Normal.mIsOverride": "bool(false)",
+                "mParams[0].mInitPosition_Normal.mValue": "vec3(2.5, 13.3, -8.5)",
+                "mParams[0].mInitLookAtToTopView_Normal.mIsOverride": "bool(false)",
+                "mParams[0].mInitLookAtToTopView_Normal.mValue": "vec3(2.5, -1.5, 3.3)",
+                "mParams[0].mInitPositionToTopView_Normal.mIsOverride": "bool(false)",
+                "mParams[0].mInitPositionToTopView_Normal.mValue": "vec3(2.5, 16.04, -2.7)",
+                "mParams[0].mInitLookAt_Boss.mIsOverride": "bool(false)",
+                "mParams[0].mInitLookAt_Boss.mValue": "vec3(0, 0, 0)",
+                "mParams[0].mInitPosition_Boss.mIsOverride": "bool(false)",
+                "mParams[0].mInitPosition_Boss.mValue": "vec3(0, 0, 0)",
+                "mParams[0].mInitLookAtToTopView_Boss.mIsOverride": "bool(false)",
+                "mParams[0].mInitLookAtToTopView_Boss.mValue": "vec3(0, 0, 0)",
+                "mParams[0].mInitPositionToTopView_Boss.mIsOverride": "bool(false)",
+                "mParams[0].mInitPositionToTopView_Boss.mValue": "vec3(0, 0, 0)",
+                "mParams[0].mPhaseChangeSpell.mIsOverride": "bool(false)",
+                "mParams[0].mPhaseChangeSpell.mValue": "float(0)",
+                "mParams[1].mStageType": "int(9)",
+                "mParams[1].mDungeonIntroFovFrom.mIsOverride": "bool(true)",
+                "mParams[1].mDungeonIntroFovFrom.mValue": "int(46)",
+                "mParams[1].mDungeonIntroFovTo.mIsOverride": "bool(true)",
+                "mParams[1].mDungeonIntroFovTo.mValue": "int(42)",
+                "mParams[1].mDungeonIntroFirstFade_Time.mIsOverride": "bool(false)",
+                "mParams[1].mDungeonIntroFirstFade_Time.mValue": "float(0)",
+                "mParams[1].mDungeonIntroFirstFade_Alpha.mIsOverride": "bool(false)",
+                "mParams[1].mDungeonIntroFirstFade_Alpha.mValue": "float(0)",
+                "mParams[1].mDungeonIntroSecondFade_Time.mIsOverride": "bool(false)",
+                "mParams[1].mDungeonIntroSecondFade_Time.mValue": "float(0)",
+                "mParams[1].mDungeonIntroEnd_Time.mIsOverride": "bool(false)",
+                "mParams[1].mDungeonIntroEnd_Time.mValue": "float(0)",
+                "mParams[1].mInitLookAt_Normal.mIsOverride": "bool(true)",
+                "mParams[1].mInitLookAt_Normal.mValue": "vec3(1.8, 0, 4.1)",
+                "mParams[1].mInitPosition_Normal.mIsOverride": "bool(true)",
+                "mParams[1].mInitPosition_Normal.mValue": "vec3(11.28, 13.78, -8.84)",
+                "mParams[1].mInitLookAtToTopView_Normal.mIsOverride": "bool(true)",
+                "mParams[1].mInitLookAtToTopView_Normal.mValue": "vec3(2.5, 0, 6.5)",
+                "mParams[1].mInitPositionToTopView_Normal.mIsOverride": "bool(true)",
+                "mParams[1].mInitPositionToTopView_Normal.mValue": "vec3(2.5, 13.3, -12.6)",
+                "mParams[1].mInitLookAt_Boss.mIsOverride": "bool(true)",
+                "mParams[1].mInitLookAt_Boss.mValue": "vec3(0.7, 0, 7.1)",
+                "mParams[1].mInitPosition_Boss.mIsOverride": "bool(true)",
+                "mParams[1].mInitPosition_Boss.mValue": "vec3(13.3, 14.5, -10)",
+                "mParams[1].mInitLookAtToTopView_Boss.mIsOverride": "bool(true)",
+                "mParams[1].mInitLookAtToTopView_Boss.mValue": "vec3(2.5, 0, 12)",
+                "mParams[1].mInitPositionToTopView_Boss.mIsOverride": "bool(true)",
+                "mParams[1].mInitPositionToTopView_Boss.mValue": "vec3(2.5, 12.6, -18.3)",
+                "mParams[1].mPhaseChangeSpell.mIsOverride": "bool(true)",
+                "mParams[1].mPhaseChangeSpell.mValue": "float(6)",
+                "mParams[2].mStageType": "int(12)",
+                "mParams[2].mDungeonIntroFovFrom.mIsOverride": "bool(true)",
+                "mParams[2].mDungeonIntroFovFrom.mValue": "int(42)",
+                "mParams[2].mDungeonIntroFovTo.mIsOverride": "bool(true)",
+                "mParams[2].mDungeonIntroFovTo.mValue": "int(38)",
+                "mParams[2].mDungeonIntroFirstFade_Time.mIsOverride": "bool(false)",
+                "mParams[2].mDungeonIntroFirstFade_Time.mValue": "float(0)",
+                "mParams[2].mDungeonIntroFirstFade_Alpha.mIsOverride": "bool(false)",
+                "mParams[2].mDungeonIntroFirstFade_Alpha.mValue": "float(0)",
+                "mParams[2].mDungeonIntroSecondFade_Time.mIsOverride": "bool(false)",
+                "mParams[2].mDungeonIntroSecondFade_Time.mValue": "float(0)",
+                "mParams[2].mDungeonIntroEnd_Time.mIsOverride": "bool(false)",
+                "mParams[2].mDungeonIntroEnd_Time.mValue": "float(0)",
+                "mParams[2].mInitLookAt_Normal.mIsOverride": "bool(true)",
+                "mParams[2].mInitLookAt_Normal.mValue": "vec3(2.5, 0, 5.45)",
+                "mParams[2].mInitPosition_Normal.mIsOverride": "bool(true)",
+                "mParams[2].mInitPosition_Normal.mValue": "vec3(2.5, 7, -11.2)",
+                "mParams[2].mInitLookAtToTopView_Normal.mIsOverride": "bool(true)",
+                "mParams[2].mInitLookAtToTopView_Normal.mValue": "vec3(2.5, -1.5, 4.5)",
+                "mParams[2].mInitPositionToTopView_Normal.mIsOverride": "bool(true)",
+                "mParams[2].mInitPositionToTopView_Normal.mValue": "vec3(2.5, 11.6, -7)",
+                "mParams[2].mInitLookAt_Boss.mIsOverride": "bool(true)",
+                "mParams[2].mInitLookAt_Boss.mValue": "vec3(0.7, 0, 7.1)",
+                "mParams[2].mInitPosition_Boss.mIsOverride": "bool(true)",
+                "mParams[2].mInitPosition_Boss.mValue": "vec3(13.3, 14.5, -10)",
+                "mParams[2].mInitLookAtToTopView_Boss.mIsOverride": "bool(true)",
+                "mParams[2].mInitLookAtToTopView_Boss.mValue": "vec3(2.5, 0, 12)",
+                "mParams[2].mInitPositionToTopView_Boss.mIsOverride": "bool(true)",
+                "mParams[2].mInitPositionToTopView_Boss.mValue": "vec3(2.5, 12.6, -18.3)",
+                "mParams[2].mPhaseChangeSpell.mIsOverride": "bool(true)",
+                "mParams[2].mPhaseChangeSpell.mValue": "float(6)"
+            }
+        },
+        {
+            "className": "TweenFOV",
+            "collection": "df64553d62603a8408ad356bd30452b2",
+            "pathId": "21",
+            "builtin": false,
+            "propertyReprs": {
+                "method": "int(0)",
+                "style": "int(0)",
+                "animationCurve.keys[0].m_Time": "float(0)",
+                "animationCurve.keys[0].m_Value": "float(0.0022129193)",
+                "animationCurve.keys[0].m_InTangent": "float(-0.047136977)",
+                "animationCurve.keys[0].m_OutTangent": "float(-0.047136977)",
+                "animationCurve.keys[0].m_TangentMode": "int(0)",
+                "animationCurve.keys[0].m_WeightedMode": "int(0)",
+                "animationCurve.keys[0].m_InWeight": "float(0.33333334)",
+                "animationCurve.keys[0].m_OutWeight": "float(0.33333334)",
+                "animationCurve.keys[1].m_Time": "float(1.025)",
+                "animationCurve.keys[1].m_Value": "float(0.925)",
+                "animationCurve.keys[1].m_InTangent": "float(0)",
+                "animationCurve.keys[1].m_OutTangent": "float(0)",
+                "animationCurve.keys[1].m_TangentMode": "int(0)",
+                "animationCurve.keys[1].m_WeightedMode": "int(0)",
+                "animationCurve.keys[1].m_InWeight": "float(0.33333334)",
+                "animationCurve.keys[1].m_OutWeight": "float(0.33333334)",
+                "animationCurve.m_PreInfinity": "int(2)",
+                "animationCurve.m_PostInfinity": "int(2)",
+                "animationCurve.m_RotationOrder": "int(4)",
+                "ignoreTimeScale": "bool(false)",
+                "delay": "float(0)",
+                "duration": "float(1.8)",
+                "steeperCurves": "bool(false)",
+                "tweenGroup": "int(0)",
+                "useFixedUpdate": "bool(false)",
+                "eventReceiver": "ref(invalid)",
+                "callWhenFinished": "string()",
+                "from": "float(39)",
+                "to": "float(35)"
+            }
+        },
+        {
+            "className": "CameraShake",
+            "collection": "df64553d62603a8408ad356bd30452b2",
+            "pathId": "18",
+            "builtin": false,
+            "propertyReprs": {
+                "m_Cameras": "",
+                "m_ShakeType": "int(0)",
+                "m_NumberOfShakes": "int(2)",
+                "m_ShakeAmount": "vec3(1, 1, 1)",
+                "m_RotationAmount": "vec3(1, 1, 1)",
+                "m_Distance": "float(0.1)",
+                "m_Speed": "float(50)",
+                "m_Decay": "float(0.2)",
+                "m_UiShakeModifier": "float(1)",
+                "m_MultiplyByTimeScale": "bool(true)"
+            }
+        },
+        {
+            "className": "Bloom",
+            "collection": "df64553d62603a8408ad356bd30452b2",
+            "pathId": "22",
+            "builtin": false,
+            "propertyReprs": {
+                "_threshold": "float(0.8)",
+                "_softKnee": "float(0.5)",
+                "_radius": "float(2.5)",
+                "_intensity": "float(0.8)",
+                "_highQuality": "bool(false)",
+                "_antiFlicker": "bool(true)",
+                "_shader": "asset(invalid)"
+            }
+        }
+    ],
+    "materialDeps": []
+}

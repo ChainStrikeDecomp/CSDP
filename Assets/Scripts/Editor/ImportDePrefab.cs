@@ -294,6 +294,14 @@ public class ImportDePrefab : EditorWindow
                         case "":
                             {
                                 var assetLoaded = Resources.Load(assetTarget);
+                                if (assetLoaded == null)
+                                {
+                                    var allExtraAssets = AssetDatabase.LoadAllAssetsAtPath("Library/unity default resources");
+                                    if (allExtraAssets.Any(x => x.name == assetTarget))
+                                    {
+                                        assetLoaded = allExtraAssets.First(x => x.name == assetTarget);
+                                    }
+                                }
                                 RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
                             }
                             break;
@@ -301,6 +309,14 @@ public class ImportDePrefab : EditorWindow
                             {
                                 Debug.LogWarning($"Using default path to load asset with explicit type {explicitType}");
                                 var assetLoaded = Resources.Load(assetTarget);
+                                if (assetLoaded == null)
+                                {
+                                    var allExtraAssets = AssetDatabase.LoadAllAssetsAtPath("Library/unity default resources");
+                                    if (allExtraAssets.Any(x => x.name == assetTarget))
+                                    {
+                                        assetLoaded = allExtraAssets.First(x => x.name == assetTarget);
+                                    }
+                                }
                                 RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
                             }
                             break;
@@ -426,7 +442,7 @@ public class ImportDePrefab : EditorWindow
         }
     }
 
-    private object RecursiveSetProperty(string propertyName, object target, object value)
+    private object RecursiveSetProperty(string propertyName, object target, object value, bool isInnerList = false)
     {
         try
         {
@@ -478,7 +494,7 @@ public class ImportDePrefab : EditorWindow
                 var subPropertyName = string.Join(".", currentProperty[1..]);
                 Debug.Log($"Total property name is {propertyName}, property is list, target index is {fieldNumber}, recursing to handle sub-property {subPropertyName} on next type {listValue[fieldNumber].GetType().FullName}");
 
-                listValue[fieldNumber] = RecursiveSetProperty(subPropertyName, listValue[fieldNumber], value);
+                listValue[fieldNumber] = RecursiveSetProperty(subPropertyName, listValue[fieldNumber], value, isInnerList: true);
                 Debug.Log(listValue[fieldNumber]);
                 return listValue[fieldNumber];
             }
@@ -486,7 +502,13 @@ public class ImportDePrefab : EditorWindow
             {
                 var subPropertyName = string.Join(".", currentProperty[1..]);
                 Debug.Log($"Total property name is {propertyName}, recursing to handle sub-property {subPropertyName} on next type {memberInfo.GetValue(target).GetType().FullName}");
-                return RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);
+                var result = RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);
+                if (isInnerList)
+                {
+                    memberInfo.SetValue(target, result);
+                    return target;
+                }
+                return result;
             }
             else
             {
@@ -497,6 +519,10 @@ public class ImportDePrefab : EditorWindow
                 }
                 else
                 {
+                    if (memberInfo.FieldType.IsEnum)
+                    {
+                        value = Enum.ToObject(memberInfo.FieldType, value);
+                    }
                     memberInfo.SetValue(target, value);
                 }    
                 Debug.Log($"Successfully set target property {memberInfo.Name} to new value {value}.");
@@ -771,6 +797,16 @@ public class ImportDePrefab : EditorWindow
                 assetMap[filename] = file;
                 return true;
             }
+        }
+        // fallback: search for asset by name in default assets
+        var allExtraAssets = AssetDatabase.LoadAllAssetsAtPath("Library/unity default resources");
+        if (allExtraAssets.Any(x => x.name == filename))
+        {
+            var asset = allExtraAssets.First(x => x.name == filename);
+            Debug.Log($"Asset path for default asset: Library/unity default resources/{filename}");
+            if (extension == null) extension = ".asset";
+            assetMap[filename] = $"{filename}{extension}";
+            return true;
         }
         return false;
     }
