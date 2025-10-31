@@ -382,7 +382,7 @@ public class BattleChartManager : MonoSingletonT<BattleChartManager>
         return;
     }
 
-    public void NotifyAddAssist(AppliedSpellStr JKAPBKMDFHI, int BHKMHKJDJBJ)
+    public void NotifyAddAssist(ref AppliedSpellStr JKAPBKMDFHI, int BHKMHKJDJBJ)
     {
         int LAGADCPBHJG;
         ESPELL_CATEGORY_TYPE_01 sVar1;

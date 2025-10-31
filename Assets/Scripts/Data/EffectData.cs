@@ -999,7 +999,7 @@ public class EffectData : MonoBehaviour
         this.Stop(true);
         iStack_54 = 0;
         PNCGDCPMCDN = this.transform;
-        this.ResetChildActiveListRecursive(PNCGDCPMCDN, iStack_54);
+        this.ResetChildActiveListRecursive(PNCGDCPMCDN, ref iStack_54);
         BGPFPBHEKJL = this.gameObject;
         UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
         index = 0;
@@ -1022,7 +1022,7 @@ public class EffectData : MonoBehaviour
         }
     }
 
-    public void ResetChildActiveListRecursive(Transform PNCGDCPMCDN, int GBMCLLKIKIM)
+    public void ResetChildActiveListRecursive(Transform PNCGDCPMCDN, ref int GBMCLLKIKIM)
     {
         bool LNENGBAHBKI;
         int iVar1;
@@ -1043,7 +1043,7 @@ public class EffectData : MonoBehaviour
             }
             GBMCLLKIKIM = (GBMCLLKIKIM) + (1);
             PNCGDCPMCDN_00 = PNCGDCPMCDN.GetChild(index);
-            this.ResetChildActiveListRecursive(PNCGDCPMCDN_00, GBMCLLKIKIM);
+            this.ResetChildActiveListRecursive(PNCGDCPMCDN_00, ref GBMCLLKIKIM);
             index = (index) + (1);
         }
         return;

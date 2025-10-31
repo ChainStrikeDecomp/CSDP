@@ -238,7 +238,7 @@ public class UI_Battle_Damage : MonoBehaviour
         return;
     }
 
-    public void ShowText(BattlePawn AJJEPFPPHON, SpellTableStr PDJEHDKOFFI, int FGNBLEPEEJI)
+    public void ShowText(BattlePawn AJJEPFPPHON, ref SpellTableStr PDJEHDKOFFI, int FGNBLEPEEJI)
     {
         int iVar1;
         GameObject pGVar2;

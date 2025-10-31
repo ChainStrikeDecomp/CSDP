@@ -1107,7 +1107,7 @@ public class UserInfo : SingletonT<UserInfo>
         GStack_100 = auStack_1c0;
         if ((GStack_100.mChar_type) == EPvPCharacterType.CHARACTER)
         {
-            this.UpdateCharacterCostume(GStack_100);
+            this.UpdateCharacterCostume(ref GStack_100);
             GStack_280 = GStack_100;
             GStack_100.mDirectionList = this.GetMyCharDirection(GStack_280);
             GStack_340 = GStack_100;
@@ -1377,7 +1377,7 @@ public class UserInfo : SingletonT<UserInfo>
         }
     }
 
-    public void UpdateCharacterCostume(CharacterObj AOAMHCAMHJI)
+    public void UpdateCharacterCostume(ref CharacterObj AOAMHCAMHJI)
     {
         EquipmentCostumeStr pGVar1;
         bool uVar3;

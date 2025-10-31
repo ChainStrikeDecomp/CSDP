@@ -572,7 +572,7 @@ public class BattlePawnStatus : UnityEngine.Object
         return;
     }
 
-    public void ResetWaveBattlePawnStatus(int BPFACAFDGBG, WaveTableStr LFFIFAEIBNB, int ABHFMFJJJKM)
+    public void ResetWaveBattlePawnStatus(int BPFACAFDGBG, ref WaveTableStr LFFIFAEIBNB, ref int ABHFMFJJJKM)
     {
         int a;
         int iVar1;
@@ -639,7 +639,7 @@ public class BattlePawnStatus : UnityEngine.Object
         return;
     }
 
-    public void CopyStatusStr(BattlePawnStatStr JCKLJDNOLDB)
+    public void CopyStatusStr(ref BattlePawnStatStr JCKLJDNOLDB)
     {
         BattlePawnStatStr GStack_210;
         BattlePawnStatStr GStack_170;
@@ -654,7 +654,7 @@ public class BattlePawnStatus : UnityEngine.Object
         return;
     }
 
-    public void PlusStat(BattlePawnStatStr MANPOHAALAB, BattlePawnStatStr HMEGEAHDNAE)
+    public void PlusStat(ref BattlePawnStatStr MANPOHAALAB, ref BattlePawnStatStr HMEGEAHDNAE)
     {
         int uVar1;
         int uVar2;

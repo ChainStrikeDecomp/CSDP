@@ -178,14 +178,14 @@ public class UI_Battle_DamageGroup : BaseSubUI
         return;
     }
 
-    public void ShowText(BattlePawn AJJEPFPPHON, SpellTableStr PDJEHDKOFFI)
+    public void ShowText(BattlePawn AJJEPFPPHON, ref SpellTableStr PDJEHDKOFFI)
     {
         int FGNBLEPEEJI;
         UI_Battle_Damage this_00;
 
         this_00 = this.GetFirstUI();
         FGNBLEPEEJI = this.GetIndex(AJJEPFPPHON);
-        this_00.ShowText(AJJEPFPPHON, PDJEHDKOFFI, FGNBLEPEEJI);
+        this_00.ShowText(AJJEPFPPHON, ref PDJEHDKOFFI, FGNBLEPEEJI);
         return;
     }
 

@@ -1789,7 +1789,7 @@ public class UI_Battle : BaseMainUI
         if ((uVar1) == ESPELL_TEXT_SHOW_TYPE.SHOW_SPELL_TEXT)
         {
             this.SetHpBarSpellIcon(AJJEPFPPHON, true);
-            this.ShowSpellTxt(AJJEPFPPHON, JKAPBKMDFHI);
+            this.ShowSpellTxt(AJJEPFPPHON, ref JKAPBKMDFHI);
             GStack_160 = JKAPBKMDFHI;
             this.ShowSpellEffect(AJJEPFPPHON, GStack_160);
         }
@@ -1989,9 +1989,9 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    public void ShowSpellTxt(BattlePawn AJJEPFPPHON, SpellTableStr PDJEHDKOFFI)
+    public void ShowSpellTxt(BattlePawn AJJEPFPPHON, ref SpellTableStr PDJEHDKOFFI)
     {
-        this.EEJAPJPGIDP.ShowText(AJJEPFPPHON, PDJEHDKOFFI);
+        this.EEJAPJPGIDP.ShowText(AJJEPFPPHON, ref PDJEHDKOFFI);
         return;
     }
 

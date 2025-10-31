@@ -1165,7 +1165,7 @@ public class Map : UnityEngine.Object
         }
     }
 
-    public void RefreshWarningTileEffectState(WarningTileInfo JCCLMBNNMMH)
+    public void RefreshWarningTileEffectState(ref WarningTileInfo JCCLMBNNMMH)
     {
         bool bVar1;
         bool bVar2;

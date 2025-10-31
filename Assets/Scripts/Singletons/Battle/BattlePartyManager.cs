@@ -4871,7 +4871,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         }
     }
 
-    public void ApplyDamageDivideDamageBattleLine(EPARTY_TYPE COKNDBHNBGG, AppliedSpellStr JKAPBKMDFHI, int JAHGBLADNIJ, int IGAGNHKLIIK, int MCMPKOODPEA, int MGAIOOEAMNK)
+    public void ApplyDamageDivideDamageBattleLine(EPARTY_TYPE COKNDBHNBGG, ref AppliedSpellStr JKAPBKMDFHI, int JAHGBLADNIJ, int IGAGNHKLIIK, int MCMPKOODPEA, int MGAIOOEAMNK)
     {
         bool bVar2;
         int iVar3;

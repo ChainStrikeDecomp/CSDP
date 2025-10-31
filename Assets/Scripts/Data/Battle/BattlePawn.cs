@@ -1319,7 +1319,7 @@ public class BattlePawn : Pawn
         }
     }
 
-    public void SetCharacterShadowShaderValueFromMap()
+    public override void SetCharacterShadowShaderValueFromMap()
     {
         int iVar1;
         SkinnedMeshRenderer pDVar2;
@@ -2091,8 +2091,7 @@ public class BattlePawn : Pawn
         this.EHOLBFPCOKE.InitAnimationEffectData((this.NHKOIDDFDIO) != (false));
         this.CCOOCIOIOFN = 0;
         this.CCAEJDGMNNK = GStack_158.mSkillPatternIndexList;
-        method_00 = OCIMCLKAHPF;
-        this.CreateSkill(OCIMCLKAHPF);
+        this.CreateSkill(ref OCIMCLKAHPF);
         pBVar11 = this.GetBattlePawnReference();
         ALPCFOBOJJK = this.NJOPLFPJECE.GetPartyType();
         this_02 = new(pBVar11, ref OCIMCLKAHPF, ALPCFOBOJJK);
@@ -2455,7 +2454,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void CreateSkill(JoinBattleCharacterStr OCIMCLKAHPF)
+    public void CreateSkill(ref JoinBattleCharacterStr OCIMCLKAHPF)
     {
         // fyi: i am almost certain there are bugs in this, the struct copies are a fucking mess
         int iVar9;
@@ -3218,7 +3217,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void ChangeVisible(bool FMJMPNAMHEN)
+    public override void ChangeVisible(bool FMJMPNAMHEN)
     {
         bool bVar1;
         UIManager this_00;
@@ -3925,9 +3924,9 @@ public class BattlePawn : Pawn
             GStack_1f8 = local_3b0;
             pIVar11 = this.JJOEMLCGIMD;
             pIVar11.Remove(uVar6);
-            this.InnerRemoveSpell(GStack_1f8);
+            this.InnerRemoveSpell(ref GStack_1f8);
             JKAPBKMDFHI = GStack_1f8;
-            this.InnerRemoveSpell_EffectAndUI(JKAPBKMDFHI);
+            this.InnerRemoveSpell_EffectAndUI(ref JKAPBKMDFHI);
             if ((GStack_1f8.mSpellInfo.mFunctionTypeEnum) == ESPELL_FUNCTION_TYPE.FUNCTION_11)
             {
                 this.ReleaseNotActionState();
@@ -3936,7 +3935,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void InnerRemoveSpell(AppliedSpellStr JKAPBKMDFHI)
+    public void InnerRemoveSpell(ref AppliedSpellStr JKAPBKMDFHI)
     {
         ESPELL_FUNCTION_TYPE bVar1;
         ESPELL_FUNCTION_TYPE uVar2;
@@ -3947,19 +3946,19 @@ public class BattlePawn : Pawn
         {
             if ((uVar2) == ESPELL_FUNCTION_TYPE.NONE)
             {
-                this.InnerRemoveSpellFunction_0(JKAPBKMDFHI);
+                this.InnerRemoveSpellFunction_0(ref JKAPBKMDFHI);
                 return;
             }
             if (uVar2 == ESPELL_FUNCTION_TYPE.FUNCTION_1 || uVar2 == ESPELL_FUNCTION_TYPE.FUNCTION_2 || uVar2 == ESPELL_FUNCTION_TYPE.FUNCTION_3 || uVar2 == ESPELL_FUNCTION_TYPE.FUNCTION_4 || uVar2 == ESPELL_FUNCTION_TYPE.FUNCTION_15)
             {
-                this.InnerRemoveSpell_RollbackValue(JKAPBKMDFHI);
+                this.InnerRemoveSpell_RollbackValue(ref JKAPBKMDFHI);
                 return;
             }
         }
         return;
     }
 
-    public void InnerRemoveSpellFunction_0(AppliedSpellStr JKAPBKMDFHI)
+    public void InnerRemoveSpellFunction_0(ref AppliedSpellStr JKAPBKMDFHI)
     {
         ESPELL_TYPE sVar1;
         bool bVar2;
@@ -4060,12 +4059,12 @@ public class BattlePawn : Pawn
             }
             else if (sVar1 == ESPELL_TYPE.ORIGIN_CURRENT_HP_UP)
             {
-                this.InnerRemoveSpell_RollbackValue(JKAPBKMDFHI);
-                iVar3 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, 1, true);
-                iVar4 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, 1, true);
+                this.InnerRemoveSpell_RollbackValue(ref JKAPBKMDFHI);
+                iVar3 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, 1, true);
+                iVar4 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, 1, true);
                 if ((iVar3) < (iVar4))
                 {
-                    this.InnerApplySpell_SetValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, iVar3, false);
+                    this.InnerApplySpell_SetValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, iVar3, false);
                 }
             }
         }
@@ -4089,9 +4088,9 @@ public class BattlePawn : Pawn
                     this.SetEmptyMyStandTile();
                     pBVar6.ChangeMyStandTile(local_58);
                     this.ChangeMyStandTile(local_48);
-                    pBVar6.GotoState_ChangePosition(local_58, JKAPBKMDFHI, false);
+                    pBVar6.GotoState_ChangePosition(local_58, ref JKAPBKMDFHI, false);
                     pGVar9 = JKAPBKMDFHI;
-                    this.GotoState_ChangePosition(local_48, JKAPBKMDFHI, false);
+                    this.GotoState_ChangePosition(local_48, ref JKAPBKMDFHI, false);
                     this_01 = pBVar6.GetResourceInfo();
                     this_02 = this_01.GetSpellEffect(JKAPBKMDFHI.mSpellInfo.mTableID, BattlePawnResource.ESpellEffectTimingType.Destroy);
                     bVar2 = this_02 != null;
@@ -4156,24 +4155,24 @@ public class BattlePawn : Pawn
                 switch (local_220.mSpellInfo.mFunctionTypeEnum)
                 {
                     case ESPELL_FUNCTION_TYPE.FUNCTION_1:
-                        this.InnerRemoveSpell(local_220);
+                        this.InnerRemoveSpell(ref local_220);
                         local_220.mSpellInfo.mChangeValue01 = uVar1;
-                        this.InnerApplySpell_Function_1(local_220, 0, false, in_x4);
+                        this.InnerApplySpell_Function_1(ref local_220, 0, false, ref in_x4);
                         break;
                     case ESPELL_FUNCTION_TYPE.FUNCTION_2:
-                        this.InnerRemoveSpell(local_220);
+                        this.InnerRemoveSpell(ref local_220);
                         local_220.mSpellInfo.mChangeValue01 = uVar1;
-                        this.InnerApplySpell_Function_2(local_220, 0, in_x4);
+                        this.InnerApplySpell_Function_2(ref local_220, 0, ref in_x4);
                         break;
                     case ESPELL_FUNCTION_TYPE.FUNCTION_3:
-                        this.InnerRemoveSpell(local_220);
+                        this.InnerRemoveSpell(ref local_220);
                         local_220.mSpellInfo.mChangeValue01 = uVar1;
-                        this.InnerApplySpell_Function_3(local_220, 0, in_x4);
+                        this.InnerApplySpell_Function_3(ref local_220, 0, ref in_x4);
                         break;
                     case ESPELL_FUNCTION_TYPE.FUNCTION_4:
-                        this.InnerRemoveSpell(local_220);
+                        this.InnerRemoveSpell(ref local_220);
                         local_220.mSpellInfo.mChangeValue01 = uVar1;
-                        this.InnerApplySpell_Function_4(local_220, 0, in_x4);
+                        this.InnerApplySpell_Function_4(ref local_220, 0, ref in_x4);
                         break;
                 }
             }
@@ -4198,7 +4197,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public int GetBaseValue(AppliedSpellStr JKAPBKMDFHI, GameDefine.ESPELL_BASE_VALUE_TYPE IFCMDENMMML, int MGAIOOEAMNK, bool OHPKIKCKIGA)
+    public int GetBaseValue(ref AppliedSpellStr JKAPBKMDFHI, GameDefine.ESPELL_BASE_VALUE_TYPE IFCMDENMMML, int MGAIOOEAMNK, bool OHPKIKCKIGA)
     {
         Vector2 IMPDMNPAFLN;
         bool bVar1;
@@ -4913,7 +4912,7 @@ public class BattlePawn : Pawn
         return iVar7;
     }
 
-    public void GotoState_ChangePosition(Vector2 ADHOAFACOOF, AppliedSpellStr GMADCNIBMPC, bool EBDENIPCMJE)
+    public void GotoState_ChangePosition(Vector2 ADHOAFACOOF, ref AppliedSpellStr GMADCNIBMPC, bool EBDENIPCMJE)
     {
         int iVar1;
         int iVar2;
@@ -5005,7 +5004,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void InnerApplySpell_SetValue(AppliedSpellStr JKAPBKMDFHI, GameDefine.ESPELL_BASE_VALUE_TYPE DODFIJNAKEF, int LEAMPJFHAOA, bool PLJHNAPAMOI)
+    public void InnerApplySpell_SetValue(ref AppliedSpellStr JKAPBKMDFHI, GameDefine.ESPELL_BASE_VALUE_TYPE DODFIJNAKEF, int LEAMPJFHAOA, bool PLJHNAPAMOI)
     {
         ESPELL_BASE_VALUE_TYPE uVar1;
         int iVar2;
@@ -5272,7 +5271,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void InnerRemoveSpell_EffectAndUI(AppliedSpellStr JKAPBKMDFHI)
+    public void InnerRemoveSpell_EffectAndUI(ref AppliedSpellStr JKAPBKMDFHI)
     {
         bool bVar1;
         int iVar2;
@@ -5323,8 +5322,8 @@ public class BattlePawn : Pawn
                 pUVar3 = UI_Battle.Instance;
                 pBVar4 = this.GetBattlePawnReference();
                 pUVar3.SetHpBarSpellIcon(pBVar4, true);
-                this.InnerRemoveSpell_CustomSpellEffect(JKAPBKMDFHI);
-                this.PlaySpellShaderEffect(JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Remove);
+                this.InnerRemoveSpell_CustomSpellEffect(ref JKAPBKMDFHI);
+                this.PlaySpellShaderEffect(ref JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Remove);
                 return;
             }
         }
@@ -5338,8 +5337,8 @@ public class BattlePawn : Pawn
                 pUVar3 = UI_Battle.Instance;
                 pBVar4 = this.GetBattlePawnReference();
                 pUVar3.SetHpBarSpellIcon(pBVar4, true);
-                this.InnerRemoveSpell_CustomSpellEffect(JKAPBKMDFHI);
-                this.PlaySpellShaderEffect(JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Remove);
+                this.InnerRemoveSpell_CustomSpellEffect(ref JKAPBKMDFHI);
+                this.PlaySpellShaderEffect(ref JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Remove);
                 return;
             }
         }
@@ -5357,12 +5356,12 @@ public class BattlePawn : Pawn
         pUVar3 = UI_Battle.Instance;
         pBVar4 = this.GetBattlePawnReference();
         pUVar3.SetHpBarSpellIcon(pBVar4, true);
-        this.InnerRemoveSpell_CustomSpellEffect(JKAPBKMDFHI);
-        this.PlaySpellShaderEffect(JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Remove);
+        this.InnerRemoveSpell_CustomSpellEffect(ref JKAPBKMDFHI);
+        this.PlaySpellShaderEffect(ref JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Remove);
         return;
     }
 
-    public void InnerRemoveSpell_RollbackValue(AppliedSpellStr JKAPBKMDFHI)
+    public void InnerRemoveSpell_RollbackValue(ref AppliedSpellStr JKAPBKMDFHI)
     {
         ObscuredInt OVar1;
         int iVar2;
@@ -6234,7 +6233,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void ResetWaveBattlePawn(WaveTableStr LFFIFAEIBNB)
+    public void ResetWaveBattlePawn(ref WaveTableStr LFFIFAEIBNB)
     {
         BattlePawnState_Die this_00;
         UI_Battle this_01;
@@ -6250,7 +6249,7 @@ public class BattlePawn : Pawn
         this_00.ResetEnd();
         if ((this.MMPFLGMBAPB) != (null))
         {
-            this.MMPFLGMBAPB.ResetWaveBattlePawnStatus(this.PPBLMDNHDHG, LFFIFAEIBNB, this.HHGNCMGPENA);
+            this.MMPFLGMBAPB.ResetWaveBattlePawnStatus(this.PPBLMDNHDHG, ref LFFIFAEIBNB, ref this.HHGNCMGPENA);
             this_01 = UI_Battle.Instance;
             if ((this_01) != (null))
             {
@@ -6758,7 +6757,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void InnerApplySpell_Function_1(AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool MFFPPHEPMCK, StringBuilder KDPKPPOJMPD)
+    public void InnerApplySpell_Function_1(ref AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool MFFPPHEPMCK, ref StringBuilder KDPKPPOJMPD)
     {
         int a;
         int iVar1;
@@ -6780,8 +6779,8 @@ public class BattlePawn : Pawn
         this_00 = new();
         if (MFFPPHEPMCK)
         {
-            iVar3 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, 0, false);
-            iVar4 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, 0, false);
+            iVar3 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, 0, false);
+            iVar4 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, 0, false);
             iVar1 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
             JKAPBKMDFHI.mOverlapValue01 = iVar1;
             iVar5 = Mathf.FloorToInt(10.0f);
@@ -6809,8 +6808,8 @@ public class BattlePawn : Pawn
             {
                 return;
             }
-            iVar3 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, false);
-            iVar4 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, false);
+            iVar3 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, false);
+            iVar4 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, false);
             iVar1 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
             iVar5 = Mathf.FloorToInt(10.0f);
             iVar12 = (iVar1) * ((iVar4) * (iVar5));
@@ -6840,45 +6839,45 @@ public class BattlePawn : Pawn
             bVar2 = JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum;
             PLJHNAPAMOI = false;
         }
-        this.InnerApplySpell_SetValue(JKAPBKMDFHI, bVar2, iVar12, PLJHNAPAMOI);
+        this.InnerApplySpell_SetValue(ref JKAPBKMDFHI, bVar2, iVar12, PLJHNAPAMOI);
         return;
     }
 
-    public void InnerApplySpell_Function_2(AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, StringBuilder KDPKPPOJMPD)
+    public void InnerApplySpell_Function_2(ref AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, ref StringBuilder KDPKPPOJMPD)
     {
         int iVar1;
         int iVar2;
         int iVar3;
         int iVar4;
 
-        iVar2 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, false);
-        iVar3 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, false);
+        iVar2 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, false);
+        iVar3 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, false);
         iVar1 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
         iVar4 = Mathf.FloorToInt(10.0f);
         iVar3 = Mathf.FloorToInt(((iVar1) * ((iVar3) * (iVar4))) * (0.001f));
-        this.InnerApplySpell_SetValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, (iVar2) - (iVar3), false);
+        this.InnerApplySpell_SetValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, (iVar2) - (iVar3), false);
         return;
     }
 
-    public void InnerApplySpell_Function_3(AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, StringBuilder KDPKPPOJMPD)
+    public void InnerApplySpell_Function_3(ref AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, ref StringBuilder KDPKPPOJMPD)
     {
         int iVar1;
 
-        iVar1 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
-        this.InnerApplySpell_SetValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, (JKAPBKMDFHI.mSpellInfo.mChangeValue01) + (iVar1), false);
+        iVar1 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+        this.InnerApplySpell_SetValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, (JKAPBKMDFHI.mSpellInfo.mChangeValue01) + (iVar1), false);
         return;
     }
 
-    public void InnerApplySpell_Function_4(AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, StringBuilder KDPKPPOJMPD)
+    public void InnerApplySpell_Function_4(ref AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, ref StringBuilder KDPKPPOJMPD)
     {
         int iVar1;
 
-        iVar1 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
-        this.InnerApplySpell_SetValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, (iVar1) - (JKAPBKMDFHI.mSpellInfo.mChangeValue01), false);
+        iVar1 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+        this.InnerApplySpell_SetValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, (iVar1) - (JKAPBKMDFHI.mSpellInfo.mChangeValue01), false);
         return;
     }
 
-    public void InnerRemoveSpell_CustomSpellEffect(AppliedSpellStr JKAPBKMDFHI)
+    public void InnerRemoveSpell_CustomSpellEffect(ref AppliedSpellStr JKAPBKMDFHI)
     {
         bool bVar1;
         int iVar2;
@@ -7127,7 +7126,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void PlayDamageEffect(DamageStr OHHLEPDKMCN)
+    public void PlayDamageEffect(ref DamageStr OHHLEPDKMCN)
     {
         bool bVar2;
         int iVar3;
@@ -7166,7 +7165,7 @@ public class BattlePawn : Pawn
                 {
                     pBVar4 = pBVar6.GetResourceInfo();
                     pBVar5 = pBVar6;
-                    pEVar9 = pBVar4.GetCurrent_SpecialDamage(pBVar6, OHHLEPDKMCN.mSkillIndex, OHHLEPDKMCN.mHitIndex, local_90);
+                    pEVar9 = pBVar4.GetCurrent_SpecialDamage(pBVar6, OHHLEPDKMCN.mSkillIndex, OHHLEPDKMCN.mHitIndex, out local_90);
                 }
                 else
                 {
@@ -7282,7 +7281,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void PlaySpellShaderEffect(AppliedSpellStr JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect MOKODHJDIMO)
+    public void PlaySpellShaderEffect(ref AppliedSpellStr JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect MOKODHJDIMO)
     {
         EBATTLE_RULE_STATE BVar1;
         bool bVar2;
@@ -7384,7 +7383,7 @@ public class BattlePawn : Pawn
                         GStack_238 = new();
                         GStack_238.mSourcePawnUID = pBVar5.GetUID();
                         JKAPBKMDFHI = GStack_238;
-                        IMPDMNPAFLN = pBVar5.GetRevivalPosition(JKAPBKMDFHI, false);
+                        IMPDMNPAFLN = pBVar5.GetRevivalPosition(ref JKAPBKMDFHI, false);
                         if (((0.0) <= (IMPDMNPAFLN.x)) && ((0.0) <= (IMPDMNPAFLN.y)))
                         {
                             IIPMGNBFIEK = BattleUtility.ConvertTileToWorldPos(IMPDMNPAFLN);
@@ -7636,7 +7635,7 @@ public class BattlePawn : Pawn
                     pBVar9 = pBVar5;
                     pUVar7.ShowSpellTextByShowType(bVar1, pBVar5, auStack_4c0, iVar2, GStack_508);
                     pBVar5.ChangeBrightness();
-                    pBVar5.PlayDamageEffect(local_a8);
+                    pBVar5.PlayDamageEffect(ref local_a8);
                     break;
                 }
                 iVar10 = (iVar10) + (1);
@@ -7680,7 +7679,7 @@ public class BattlePawn : Pawn
                     pBVar9 = pBVar5;
                     pUVar7.ShowSpellTextByShowType(local_35e, pBVar5, auStack_550, iVar2, GStack_598);
                     pBVar5.ChangeBrightness();
-                    pBVar5.PlayDamageEffect(local_168);
+                    pBVar5.PlayDamageEffect(ref local_168);
                     break;
                 }
                 iVar10 = (iVar10) + (1);
@@ -7938,7 +7937,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public Vector2 GetRevivalPosition(AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
+    public Vector2 GetRevivalPosition(ref AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
     {
         GameDefine.ESTAGE_TYPE GVar2;
         GameInfo pGVar3;
@@ -7952,7 +7951,7 @@ public class BattlePawn : Pawn
         GVar2 = pGVar3.GetStageType();
         if (GVar2 == ESTAGE_TYPE.GUILD_WAR_BOSS)
         {
-            VVar5 = this.GetRevivalPosition_GuildWarBoss(pGVar4, false);
+            VVar5 = this.GetRevivalPosition_GuildWarBoss(ref pGVar4, false);
             return VVar5;
         }
         pGVar3 = GameInfo.Instance;
@@ -7963,7 +7962,7 @@ public class BattlePawn : Pawn
             GStack_148 = this_00.CurrentStage;
             if ((GStack_148.mIsMoveLock) != (false))
             {
-                VVar5 = this.GetRevivalPosition_WorldBoss(pGVar4, false);
+                VVar5 = this.GetRevivalPosition_WorldBoss(ref pGVar4, false);
                 return VVar5;
             }
         }
@@ -7973,18 +7972,18 @@ public class BattlePawn : Pawn
             GVar2 = pGVar3.GetStageType();
             if (GVar2 != ESTAGE_TYPE.WORLD_BOSS_ATTACK)
             {
-                VVar5 = GetRevivalPosition_Default(JKAPBKMDFHI, GAMBFDGEBBO);
+                VVar5 = GetRevivalPosition_Default(ref JKAPBKMDFHI, GAMBFDGEBBO);
                 return VVar5;
             }
             this_00 = GameInfo.Instance;
             GStack_148 = this_00.CurrentStage;
             if ((GStack_148.mIsMoveLock) != (false))
             {
-                VVar5 = this.GetRevivalPosition_WorldBossAttack(pGVar4, false);
+                VVar5 = this.GetRevivalPosition_WorldBossAttack(ref pGVar4, false);
                 return VVar5;
             }
         }
-        VVar5 = GetRevivalPosition_Default(JKAPBKMDFHI, GAMBFDGEBBO);
+        VVar5 = GetRevivalPosition_Default(ref JKAPBKMDFHI, GAMBFDGEBBO);
         return VVar5;
     }
 
@@ -8804,7 +8803,7 @@ public class BattlePawn : Pawn
         {
             GStack_180 = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
             GStack_d8 = GStack_180;
-            bVar1 = IsHaveSpell(GStack_d8, GameDefine.ESPELL_TYPE.TWO_BOSS_COOP_ANIMATION_PLAY);
+            bVar1 = IsHaveSpell(ref GStack_d8, GameDefine.ESPELL_TYPE.TWO_BOSS_COOP_ANIMATION_PLAY);
             if (bVar1)
             {
                 this_00 = BattlePartyManager.Instance;
@@ -8975,7 +8974,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public Vector2 GetRevivalPosition_GuildWarBoss(AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
+    public Vector2 GetRevivalPosition_GuildWarBoss(ref AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
     {
         Vector2 pVVar1;
         Vector2 lhs;
@@ -9116,7 +9115,7 @@ public class BattlePawn : Pawn
         return VVar12;
     }
 
-    public Vector2 GetRevivalPosition_WorldBoss(AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
+    public Vector2 GetRevivalPosition_WorldBoss(ref AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
     {
         Vector2 pVVar1;
         Vector2 lhs;
@@ -9286,7 +9285,7 @@ public class BattlePawn : Pawn
         return VVar17;
     }
 
-    public Vector2 GetRevivalPosition_WorldBossAttack(AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
+    public Vector2 GetRevivalPosition_WorldBossAttack(ref AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
     {
         Vector2 pVVar1;
         Vector2 lhs;
@@ -9605,7 +9604,7 @@ public class BattlePawn : Pawn
         {
             GStack_180 = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
             GStack_d8 = GStack_180;
-            bVar1 = IsHaveSpell(GStack_d8, GameDefine.ESPELL_TYPE.TWO_BOSS_COOP_ANIMATION_PLAY);
+            bVar1 = IsHaveSpell(ref GStack_d8, GameDefine.ESPELL_TYPE.TWO_BOSS_COOP_ANIMATION_PLAY);
             if (bVar1)
             {
                 this_00 = BattlePartyManager.Instance;
@@ -9673,7 +9672,7 @@ public class BattlePawn : Pawn
         iVar3 = this.GetUID();
         this.InnerActivatePassiveSkill(GameDefine.ESKILL_TIMING_TYPE.DAMAGE_EVENT_BEFORE, false, iVar3, 0, 0, this_00, this_01, true);
         iVar3 = this.GetUID();
-        this.InnerActivateSkill(GStack_108, this_00, this_01, 0, true, iVar3, -(1), -(1), true, true);
+        this.InnerActivateSkill(ref GStack_108, this_00, this_01, 0, true, iVar3, -(1), -(1), true, true);
         this_02 = BattleChartManager.Instance;
         iVar3 = this.GetUID();
         this_02.NotifyJoinCoop(iVar3);
@@ -9899,7 +9898,7 @@ public class BattlePawn : Pawn
                         iVar4 = this.GetUID();
                         this.InnerActivatePassiveSkill(ESKILL_TIMING_TYPE.DAMAGE_EVENT_BEFORE, false, iVar4, CGJMPPHBDIJ, GIKPAEAMKNG, this_03, this_02, true);
                         iVar4 = this.GetUID();
-                        this.InnerActivateSkill(GStack_148, this_03, this_02, GIKPAEAMKNG, EDIFHAKIJBE, iVar4, CGJMPPHBDIJ, GIKPAEAMKNG, false, true);
+                        this.InnerActivateSkill(ref GStack_148, this_03, this_02, GIKPAEAMKNG, EDIFHAKIJBE, iVar4, CGJMPPHBDIJ, GIKPAEAMKNG, false, true);
                         if (EDIFHAKIJBE)
                         {
                             pBVar8 = BattlePartyManager.Instance;
@@ -10070,7 +10069,7 @@ public class BattlePawn : Pawn
                                 VVar19 = Vector3.zero;
                                 local_158 = VVar19;
                                 pBVar12 = this.GetResourceInfo();
-                                this_07 = pBVar12.GetCurrent_SpecialDamage(this, CGJMPPHBDIJ, GIKPAEAMKNG, local_158);
+                                this_07 = pBVar12.GetCurrent_SpecialDamage(this, CGJMPPHBDIJ, GIKPAEAMKNG, out local_158);
                                 bVar3 = this_07 != null;
                                 if (bVar3)
                                 {
@@ -10680,7 +10679,7 @@ public class BattlePawn : Pawn
             }
             GStack_590 = AJJEPFPPHON.GetAppliedSpell(IDMNGAEOCBB);
             local_3d8 = GStack_590;
-            this.InnerApplySpell(local_3d8, local_3d8.mSkillTargetCount, local_220, (local_3d8.mIsCoopAttack) != (false));
+            this.InnerApplySpell(ref local_3d8, local_3d8.mSkillTargetCount, ref local_220, (local_3d8.mIsCoopAttack) != (false));
             uVar1 = local_3d8.mUID;
             pIVar9 = this.JJOEMLCGIMD;
             var auStack_748 = local_3d8;
@@ -10690,7 +10689,7 @@ public class BattlePawn : Pawn
         } while (true);
     }
 
-    public Vector2 GetRevivalPosition_Default(AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
+    public Vector2 GetRevivalPosition_Default(ref AppliedSpellStr JKAPBKMDFHI, bool GAMBFDGEBBO)
     {
         Vector2 pVVar1;
         Vector2 lhs;
@@ -10843,7 +10842,7 @@ public class BattlePawn : Pawn
         }
         if (((0) < (OHHLEPDKMCN.mDamageValue)) && ((0) < (OHHLEPDKMCN.mSpellTableID)))
         {
-            this.PlayDamageEffect(OHHLEPDKMCN);
+            this.PlayDamageEffect(ref OHHLEPDKMCN);
             pTVar4 = TableManager.Instance;
             var auStack_170 = pTVar4.GetSpellTable(OHHLEPDKMCN.mSpellTableID);
             bVar1 = auStack_170.mTextShowTypeEnum_WhenDamageState;
@@ -10990,15 +10989,15 @@ public class BattlePawn : Pawn
                 if (((local_118.mIsPassive) != (false)) && ((local_118.mCoolTime_Current) < (1)))
                 {
                     pGVar10 = local_118;
-                    bVar1 = this.CheckSkill_Terms(pGVar10, LKFKPBKBGJL);
+                    bVar1 = this.CheckSkill_Terms(ref pGVar10, LKFKPBKBGJL);
                     if ((bVar1) && (((local_118.mUseLimitCount) < (1)) || ((local_118.mAppliedCount) < (local_118.mUseLimitCount))))
                     {
                         pGVar10 = local_118;
-                        bVar1 = this.CheckChainSkill(pGVar10);
+                        bVar1 = this.CheckChainSkill(ref pGVar10);
                         if (bVar1)
                         {
                             pGVar10 = local_118;
-                            bVar1 = this.CheckSkill_Rate(pGVar10);
+                            bVar1 = this.CheckSkill_Rate(ref pGVar10);
                             if (bVar1)
                             {
                                 bVar1 = this.IsCanUseSkill(local_35c, false);
@@ -11014,7 +11013,7 @@ public class BattlePawn : Pawn
                                 }
                                 if ((((local_118.mTargetTypeEnum) != ESKILL_TARGET_TYPE.CURRENT_TURN_CHAR_USE_ATTACK_SKILL_TARGET) || ((local_68) == (null))) || ((BJKDLHDBFCJ) == (null)))
                                 {
-                                    this.CheckSkill_Target(local_118, local_68, local_70);
+                                    this.CheckSkill_Target(ref local_118, out local_68, out local_70);
                                     BJKDLHDBFCJ = local_70;
                                 }
                                 iVar3 = BJKDLHDBFCJ.Count;
@@ -11060,7 +11059,7 @@ public class BattlePawn : Pawn
                                         pMVar13 = uVar4;
                                         local_360 = uVar5;
                                     }
-                                    this.InnerActivateSkill(local_118, local_68, BJKDLHDBFCJ, 0, EDIFHAKIJBE, pMVar13, local_360, GNAKMFPEHFP, false, HPKHCPOACJM);
+                                    this.InnerActivateSkill(ref local_118, local_68, BJKDLHDBFCJ, 0, EDIFHAKIJBE, pMVar13, local_360, GNAKMFPEHFP, false, HPKHCPOACJM);
                                     this.AddAppliedCount_NormalSkill(uVar5);
                                     this.ResetOriginNormalSkillCurrentCoolTime(uVar5);
                                 }
@@ -11084,15 +11083,15 @@ public class BattlePawn : Pawn
                 if ((local_1c0.mIsPassive) != (false))
                 {
                     pGVar10 = local_1c0;
-                    bVar1 = this.CheckSkill_Terms(pGVar10, LKFKPBKBGJL);
+                    bVar1 = this.CheckSkill_Terms(ref pGVar10, LKFKPBKBGJL);
                     if ((bVar1) && (((local_1c0.mUseLimitCount) < (1)) || ((local_1c0.mAppliedCount) < (local_1c0.mUseLimitCount))))
                     {
                         pGVar10 = local_1c0;
-                        bVar1 = this.CheckChainSkill(pGVar10);
+                        bVar1 = this.CheckChainSkill(ref pGVar10);
                         if (bVar1)
                         {
                             pGVar10 = local_1c0;
-                            bVar1 = this.CheckSkill_Rate(pGVar10);
+                            bVar1 = this.CheckSkill_Rate(ref pGVar10);
                             if (bVar1)
                             {
                                 bVar1 = this.IsCanUseSkill(local_35c, false);
@@ -11109,7 +11108,7 @@ public class BattlePawn : Pawn
                                 }
                                 if ((((local_1c0.mTargetTypeEnum) != ESKILL_TARGET_TYPE.CURRENT_TURN_CHAR_USE_ATTACK_SKILL_TARGET) || ((local_68) == (null))) || ((BJKDLHDBFCJ) == (null)))
                                 {
-                                    this.CheckSkill_Target(local_1c0, local_68, local_70);
+                                    this.CheckSkill_Target(ref local_1c0, out local_68, out local_70);
                                     BJKDLHDBFCJ = local_70;
                                 }
                                 iVar2 = BJKDLHDBFCJ.Count;
@@ -11121,7 +11120,7 @@ public class BattlePawn : Pawn
                                         pMVar13 = uVar4;
                                         local_360 = uVar5;
                                     }
-                                    this.InnerActivateSkill(local_1c0, local_68, BJKDLHDBFCJ, 0, EDIFHAKIJBE, pMVar13, local_360, GNAKMFPEHFP, false, true);
+                                    this.InnerActivateSkill(ref local_1c0, local_68, BJKDLHDBFCJ, 0, EDIFHAKIJBE, pMVar13, local_360, GNAKMFPEHFP, false, true);
                                     this.AddAppliedCount_EquipmentSkill(uVar5);
                                     this.ResetOriginEquipmentSkillCurrentCoolTime(uVar5);
                                 }
@@ -11183,7 +11182,7 @@ public class BattlePawn : Pawn
                                                         continue;
                                                     }
                                                 }
-                                                bVar1 = pBVar9.CheckChainSkill(local_268);
+                                                bVar1 = pBVar9.CheckChainSkill(ref local_268);
                                                 if (bVar1)
                                                 {
                                                     bVar1 = pBVar9.IsCanUseSkill(local_35c, false);
@@ -11199,7 +11198,7 @@ public class BattlePawn : Pawn
                                                     }
                                                     if ((((local_268.mTargetTypeEnum) != ESKILL_TARGET_TYPE.CURRENT_TURN_CHAR_USE_ATTACK_SKILL_TARGET) || ((local_68) == (null))) || ((BJKDLHDBFCJ) == (null)))
                                                     {
-                                                        pBVar9.CheckSkill_Target(local_268, local_68, local_70);
+                                                        pBVar9.CheckSkill_Target(ref local_268, out local_68, out local_70);
                                                         BJKDLHDBFCJ = local_70;
                                                     }
                                                     iVar2 = BJKDLHDBFCJ.Count;
@@ -11213,7 +11212,7 @@ public class BattlePawn : Pawn
                                                             pMVar13 = uVar6;
                                                             local_360 = uVar4;
                                                         }
-                                                        pBVar9.InnerActivateSkill(local_268, local_68, BJKDLHDBFCJ, 0, EDIFHAKIJBE, pMVar13, local_360, GNAKMFPEHFP, false, true);
+                                                        pBVar9.InnerActivateSkill(ref local_268, local_68, BJKDLHDBFCJ, 0, EDIFHAKIJBE, pMVar13, local_360, GNAKMFPEHFP, false, true);
                                                         pBVar9.AddAppliedCount_NormalSkill(uVar4);
                                                         pBVar9.ResetOriginNormalSkillCurrentCoolTime(uVar4);
                                                     }
@@ -11251,7 +11250,7 @@ public class BattlePawn : Pawn
         return bVar1;
     }
 
-    public void InnerActivateSkill(BattlePawnSkillStr JLAEHBJFNMH, List<int> JDKIJCPHLCC, List<int> BJKDLHDBFCJ, int KLFCMDMDJDE, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, bool KDODIOJICAM, bool HPKHCPOACJM)
+    public void InnerActivateSkill(ref BattlePawnSkillStr JLAEHBJFNMH, List<int> JDKIJCPHLCC, List<int> BJKDLHDBFCJ, int KLFCMDMDJDE, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, bool KDODIOJICAM, bool HPKHCPOACJM)
     {
         bool bVar1;
         int iVar2;
@@ -11319,7 +11318,7 @@ public class BattlePawn : Pawn
             local_108 = this_00[iVar11];
             MStack_b0 = local_108;
             pMVar7 = MStack_b0;
-            bVar1 = this.InnerActivateSpell(JLAEHBJFNMH, pMVar7, JDKIJCPHLCC, BJKDLHDBFCJ, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, AGNALDKKOLE, KDODIOJICAM, iVar11);
+            bVar1 = this.InnerActivateSpell(ref JLAEHBJFNMH, ref pMVar7, JDKIJCPHLCC, BJKDLHDBFCJ, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, AGNALDKKOLE, KDODIOJICAM, iVar11);
             AGNALDKKOLE = BattlePawn.EPRESPELL_APPLIED_TYPE.SUCCESS;
             if (!(bVar1))
             {
@@ -11593,7 +11592,7 @@ public class BattlePawn : Pawn
         }
     }
 
-    public bool IsHaveSpell(BattlePawnSkillStr JLAEHBJFNMH, ESPELL_TYPE BCOMEAPPIDP)
+    public bool IsHaveSpell(ref BattlePawnSkillStr JLAEHBJFNMH, ESPELL_TYPE BCOMEAPPIDP)
     {
         int iVar1;
         List<BattlePawnSpellStr> pLVar2;
@@ -11658,7 +11657,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public bool CheckChainSkill(BattlePawnSkillStr JLAEHBJFNMH)
+    public bool CheckChainSkill(ref BattlePawnSkillStr JLAEHBJFNMH)
     {
         bool bVar1;
         BattlePartyManager this_00;
@@ -11686,7 +11685,7 @@ public class BattlePawn : Pawn
         return true;
     }
 
-    public void CheckSkill_Target(BattlePawnSkillStr JLAEHBJFNMH, List<int> JDKIJCPHLCC, List<int> BJKDLHDBFCJ)
+    public void CheckSkill_Target(ref BattlePawnSkillStr JLAEHBJFNMH, out List<int> JDKIJCPHLCC, out List<int> BJKDLHDBFCJ)
     {
         GameDefine.EDIRECTION KDKICOPMFKN;
         int FGGGBHAEMIN;
@@ -11703,11 +11702,11 @@ public class BattlePawn : Pawn
         DMAOBFPEHBO = JLAEHBJFNMH.mRangeTypeEnum;
         uVar1 = JLAEHBJFNMH.mTargetTypeEnum;
         DJHCONBPJNP = BattleUtility.GetAttackRangeTileList(KOMIJCMCGKM, KDKICOPMFKN, KJOBEDEELDL, FGGGBHAEMIN, false, DMAOBFPEHBO, uVar1, false, true);
-        this.GetSkillTarget(JLAEHBJFNMH, DJHCONBPJNP, JDKIJCPHLCC, BJKDLHDBFCJ);
+        this.GetSkillTarget(ref JLAEHBJFNMH, DJHCONBPJNP, out JDKIJCPHLCC, out BJKDLHDBFCJ);
         return;
     }
 
-    public bool CheckSkill_Terms(BattlePawnSkillStr JLAEHBJFNMH, GameDefine.ESKILL_TIMING_TYPE LKFKPBKBGJL)
+    public bool CheckSkill_Terms(ref BattlePawnSkillStr JLAEHBJFNMH, GameDefine.ESKILL_TIMING_TYPE LKFKPBKBGJL)
     {
         ESKILL_TERMS_TYPE bVar1;
         bool bVar2;
@@ -12230,7 +12229,7 @@ public class BattlePawn : Pawn
         }
     }
 
-    public bool InnerActivateSpell(BattlePawnSkillStr JLAEHBJFNMH, BattlePawnSpellStr JKAPBKMDFHI, List<int> JDKIJCPHLCC, List<int> BJKDLHDBFCJ, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, BattlePawn.EPRESPELL_APPLIED_TYPE AGNALDKKOLE, bool KDODIOJICAM, int PEEIFKBPDGP)
+    public bool InnerActivateSpell(ref BattlePawnSkillStr JLAEHBJFNMH, ref BattlePawnSpellStr JKAPBKMDFHI, List<int> JDKIJCPHLCC, List<int> BJKDLHDBFCJ, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, BattlePawn.EPRESPELL_APPLIED_TYPE AGNALDKKOLE, bool KDODIOJICAM, int PEEIFKBPDGP)
     {
         float iVar1;
         bool bVar2;
@@ -12255,13 +12254,12 @@ public class BattlePawn : Pawn
         StringBuilder pSStack_68;
 
         JLAEHBJFNMH_00 = JLAEHBJFNMH;
-        pSStack_68 = null;
-        bVar2 = this.CheckCounterAttack(JLAEHBJFNMH_00, JKAPBKMDFHI);
-        if ((bVar2) && this.CheckSpell_Terms(JLAEHBJFNMH_00, JKAPBKMDFHI, AGNALDKKOLE, BJKDLHDBFCJ))
+        bVar2 = this.CheckCounterAttack(ref JLAEHBJFNMH_00, ref JKAPBKMDFHI);
+        if ((bVar2) && this.CheckSpell_Terms(ref JLAEHBJFNMH_00, ref JKAPBKMDFHI, AGNALDKKOLE, BJKDLHDBFCJ))
         {
             this_00 = new();
             pSStack_68 = this_00;
-            bVar2 = this.CheckSpell_Rate(JKAPBKMDFHI, KDODIOJICAM, 0, 0);
+            bVar2 = this.CheckSpell_Rate(ref JKAPBKMDFHI, KDODIOJICAM, out _, out _);
             if (bVar2)
             {
                 DFJNGGIOHHO = JKAPBKMDFHI.mApplyLimitGroup;
@@ -12272,10 +12270,10 @@ public class BattlePawn : Pawn
                     {
                         this.NNAHCJADDMG.mAverageHpRate = 0;
                         // TODO: DFJNGGIOHHO might be wrong here.
-                        bVar2 = this.NotifyApplySpell((ESKILL_TARGET_TYPE)DFJNGGIOHHO, JKAPBKMDFHI, 0, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, JLAEHBJFNMH.mTableID, KDODIOJICAM, pSStack_68);
+                        bVar2 = this.NotifyApplySpell((ESKILL_TARGET_TYPE)DFJNGGIOHHO, ref JKAPBKMDFHI, 0, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, JLAEHBJFNMH.mTableID, KDODIOJICAM, ref pSStack_68);
                         return bVar2;
                     }
-                    pLVar7 = this.CheckSpell_Target(JKAPBKMDFHI, JDKIJCPHLCC, BJKDLHDBFCJ);
+                    pLVar7 = this.CheckSpell_Target(ref JKAPBKMDFHI, JDKIJCPHLCC, BJKDLHDBFCJ);
                     iVar4 = pLVar7.Count;
                     if ((iVar4) < (2))
                     {
@@ -12368,7 +12366,7 @@ public class BattlePawn : Pawn
                                 {
                                     iVar4 = BJKDLHDBFCJ.Count;
                                     // TODO: JLAEHBJFNMH.mTargetTypeEnum is almost certainly wrong here.
-                                    bVar3 = pBVar8.NotifyApplySpell(JLAEHBJFNMH.mTargetTypeEnum, JKAPBKMDFHI, iVar4, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, JLAEHBJFNMH.mTableID, KDODIOJICAM, pSStack_68);
+                                    bVar3 = pBVar8.NotifyApplySpell(JLAEHBJFNMH.mTargetTypeEnum, ref JKAPBKMDFHI, iVar4, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, JLAEHBJFNMH.mTableID, KDODIOJICAM, ref pSStack_68);
                                     bVar2 = (bVar2) || (bVar3);
                                 }
                             }
@@ -12387,7 +12385,7 @@ public class BattlePawn : Pawn
                             {
                                 iVar4 = BJKDLHDBFCJ.Count;
                                 // TODO: JLAEHBJFNMH.mTargetTypeEnum is almost certainly wrong here.
-                                bVar3 = pBVar8.NotifyApplySpell(JLAEHBJFNMH.mTargetTypeEnum, JKAPBKMDFHI, iVar4, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, JLAEHBJFNMH.mTableID, KDODIOJICAM, pSStack_68);
+                                bVar3 = pBVar8.NotifyApplySpell(JLAEHBJFNMH.mTargetTypeEnum, ref JKAPBKMDFHI, iVar4, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, JLAEHBJFNMH.mTableID, KDODIOJICAM, ref pSStack_68);
                                 bVar2 = (bVar2) || (bVar3);
                             }
                         }
@@ -12405,7 +12403,7 @@ public class BattlePawn : Pawn
                 {
                     return false;
                 }
-                pLVar7 = this.CheckSpell_Target(JKAPBKMDFHI, JDKIJCPHLCC, BJKDLHDBFCJ);
+                pLVar7 = this.CheckSpell_Target(ref JKAPBKMDFHI, JDKIJCPHLCC, BJKDLHDBFCJ);
                 iVar12 = 0;
                 while (true)
                 {
@@ -12426,7 +12424,7 @@ public class BattlePawn : Pawn
         return false;
     }
 
-    public bool InnerApplySpell(AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, StringBuilder KDPKPPOJMPD, bool KDODIOJICAM)
+    public bool InnerApplySpell(ref AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, ref StringBuilder KDPKPPOJMPD, bool KDODIOJICAM)
     {
         int uVar1;
         GameDefine.ESPELL_CATEGORY_TYPE_01 LIMBKLLADJK;
@@ -12451,7 +12449,7 @@ public class BattlePawn : Pawn
         switch ((JKAPBKMDFHI.mSpellInfo).mFunctionTypeEnum)
         {
             case ESPELL_FUNCTION_TYPE.NONE:
-                bVar4 = this.InnerApplySpellFunction_0(JKAPBKMDFHI, MGAIOOEAMNK, KDPKPPOJMPD, KDODIOJICAM);
+                bVar4 = this.InnerApplySpellFunction_0(ref JKAPBKMDFHI, MGAIOOEAMNK, ref KDPKPPOJMPD, KDODIOJICAM);
                 iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
                 if ((iVar9) == ESPELL_TYPE.KEEP_HEAL)
                 {
@@ -12459,16 +12457,16 @@ public class BattlePawn : Pawn
                 }
                 return bVar4;
             case ESPELL_FUNCTION_TYPE.FUNCTION_1:
-                this.InnerApplySpell_Function_1(JKAPBKMDFHI, MGAIOOEAMNK, false, KDPKPPOJMPD);
+                this.InnerApplySpell_Function_1(ref JKAPBKMDFHI, MGAIOOEAMNK, false, ref KDPKPPOJMPD);
                 break;
             case ESPELL_FUNCTION_TYPE.FUNCTION_2:
-                this.InnerApplySpell_Function_2(JKAPBKMDFHI, MGAIOOEAMNK, KDPKPPOJMPD);
+                this.InnerApplySpell_Function_2(ref JKAPBKMDFHI, MGAIOOEAMNK, ref KDPKPPOJMPD);
                 break;
             case ESPELL_FUNCTION_TYPE.FUNCTION_3:
-                this.InnerApplySpell_Function_3(JKAPBKMDFHI, MGAIOOEAMNK, KDPKPPOJMPD);
+                this.InnerApplySpell_Function_3(ref JKAPBKMDFHI, MGAIOOEAMNK, ref KDPKPPOJMPD);
                 break;
             case ESPELL_FUNCTION_TYPE.FUNCTION_4:
-                this.InnerApplySpell_Function_4(JKAPBKMDFHI, MGAIOOEAMNK, KDPKPPOJMPD);
+                this.InnerApplySpell_Function_4(ref JKAPBKMDFHI, MGAIOOEAMNK, ref KDPKPPOJMPD);
                 break;
             case ESPELL_FUNCTION_TYPE.FUNCTION_5:
                 CHIBKDCMKAF = (ESPELL_TYPE)JKAPBKMDFHI.mSpellInfo.mChangeValue01;
@@ -12497,7 +12495,7 @@ public class BattlePawn : Pawn
                 {
                     this.CancelWaitingCoolSkill();
                     this.MNAMJEADIGA.mIsFreeze = true;
-                    this.SetDamage_Freeze(JKAPBKMDFHI);
+                    this.SetDamage_Freeze(ref JKAPBKMDFHI);
                     this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_FREEZE);
                     iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
                 }
@@ -12505,14 +12503,14 @@ public class BattlePawn : Pawn
                 {
                     this.CancelWaitingCoolSkill();
                     this.MNAMJEADIGA.mIsStun = true;
-                    this.SetDamage_Stun(JKAPBKMDFHI);
+                    this.SetDamage_Stun(ref JKAPBKMDFHI);
                     iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
                 }
                 if ((iVar9) == ESPELL_TYPE.SLEEP)
                 {
                     this.CancelWaitingCoolSkill();
                     this.MNAMJEADIGA.mIsStun = true;
-                    this.SetDamage_Stun(JKAPBKMDFHI);
+                    this.SetDamage_Stun(ref JKAPBKMDFHI);
                     this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_SLEEP);
                     iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
                 }
@@ -12520,7 +12518,7 @@ public class BattlePawn : Pawn
                 {
                     this.CancelWaitingCoolSkill();
                     this.MNAMJEADIGA.mIsStun = true;
-                    this.SetDamage_Stun(JKAPBKMDFHI);
+                    this.SetDamage_Stun(ref JKAPBKMDFHI);
                     this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_SWOON);
                     iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
                 }
@@ -12535,7 +12533,7 @@ public class BattlePawn : Pawn
                 }
                 this.CancelWaitingCoolSkill();
                 this.MNAMJEADIGA.mIsStone = true;
-                this.SetDamage_Stone(JKAPBKMDFHI);
+                this.SetDamage_Stone(ref JKAPBKMDFHI);
                 this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_STONE);
                 iVar9 = JKAPBKMDFHI.mSpellInfo.mTypeEnum;
                 if ((iVar9) == ESPELL_TYPE.KEEP_HEAL)
@@ -12558,14 +12556,14 @@ public class BattlePawn : Pawn
                 this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.APPLYED_SPELL_SILENT);
                 break;
             case ESPELL_FUNCTION_TYPE.FUNCTION_15:
-                iVar5 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
-                iVar6 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
+                iVar5 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                iVar6 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
                 JKAPBKMDFHI.mBaseValue02 = iVar6;
                 iVar2 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                 iVar7 = Mathf.FloorToInt(10.0f);
                 iVar6 = Mathf.FloorToInt(((iVar6) * ((iVar5) * ((iVar2) * (iVar7)))) * (0.001f));
                 bVar3 = JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum;
-                this.InnerApplySpell_SetValue(JKAPBKMDFHI, bVar3, (iVar6) + (iVar5), false);
+                this.InnerApplySpell_SetValue(ref JKAPBKMDFHI, bVar3, (iVar6) + (iVar5), false);
                 break;
         }
         bVar4 = true;
@@ -13415,7 +13413,7 @@ public class BattlePawn : Pawn
             iVar3 = Mathf.FloorToInt(10.0f);
             iVar2 = Mathf.FloorToInt(((iVar15) * ((iVar14) * ((iVar2) * (iVar3)))) * (0.001f));
             this_01 = new();
-            this.ApplyHeal(GStack_218, iVar2, ref this_01, true, 0);
+            this.ApplyHeal(ref GStack_218, iVar2, ref this_01, true, 0);
             if (!(IMJIOFNFLHO))
             {
                 this_03 = BattleRule.Instance;
@@ -13439,7 +13437,7 @@ public class BattlePawn : Pawn
                 iVar3 = Mathf.FloorToInt(10.0f);
                 iVar2 = Mathf.FloorToInt(((iVar15) * ((iVar14) * ((iVar2) * (iVar3)))) * (0.001f));
                 this_01 = new();
-                this.ApplyHeal(GStack_218, iVar2, ref this_01, true, 0);
+                this.ApplyHeal(ref GStack_218, iVar2, ref this_01, true, 0);
                 if (!(IMJIOFNFLHO))
                 {
                     this_03 = BattleRule.Instance;
@@ -13468,7 +13466,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public bool CheckCounterAttack(BattlePawnSkillStr JLAEHBJFNMH, BattlePawnSpellStr JKAPBKMDFHI)
+    public bool CheckCounterAttack(ref BattlePawnSkillStr JLAEHBJFNMH, ref BattlePawnSpellStr JKAPBKMDFHI)
     {
         bool bVar1;
         BattlePartyManager this_00;
@@ -13487,7 +13485,7 @@ public class BattlePawn : Pawn
         return bVar1;
     }
 
-    public bool CheckSkill_Rate(BattlePawnSkillStr JLAEHBJFNMH)
+    public bool CheckSkill_Rate(ref BattlePawnSkillStr JLAEHBJFNMH)
     {
         int iVar1;
         RandomClass this_00;
@@ -13496,7 +13494,7 @@ public class BattlePawn : Pawn
         return (iVar1) <= (JLAEHBJFNMH.mActiveRate_Current);
     }
 
-    public bool CheckSpell_Rate(BattlePawnSpellStr JKAPBKMDFHI, bool KDODIOJICAM, int DDHHMBJILBJ, int AJHBPPENFGO)
+    public bool CheckSpell_Rate(ref BattlePawnSpellStr JKAPBKMDFHI, bool KDODIOJICAM, out int DDHHMBJILBJ, out int AJHBPPENFGO)
     {
         int iVar1;
         BattlePartyManager this_00;
@@ -13521,7 +13519,7 @@ public class BattlePawn : Pawn
         return (iVar1) <= (iVar2);
     }
 
-    public bool CheckSpell_Terms(BattlePawnSkillStr JLAEHBJFNMH, BattlePawnSpellStr JKAPBKMDFHI, BattlePawn.EPRESPELL_APPLIED_TYPE AGNALDKKOLE, List<int> BJKDLHDBFCJ)
+    public bool CheckSpell_Terms(ref BattlePawnSkillStr JLAEHBJFNMH, ref BattlePawnSpellStr JKAPBKMDFHI, BattlePawn.EPRESPELL_APPLIED_TYPE AGNALDKKOLE, List<int> BJKDLHDBFCJ)
     {
         GameDefine.EDIRECTION GVar1;
         Vector2 VVar2;
@@ -13948,7 +13946,7 @@ public class BattlePawn : Pawn
         return bVar3;
     }
 
-    public List<int> CheckSpell_Target(BattlePawnSpellStr JKAPBKMDFHI, List<int> JDKIJCPHLCC, List<int> CGAJFIPPALH)
+    public List<int> CheckSpell_Target(ref BattlePawnSpellStr JKAPBKMDFHI, List<int> JDKIJCPHLCC, List<int> CGAJFIPPALH)
     {
         int iVar1;
         int uVar3;
@@ -15048,7 +15046,7 @@ public class BattlePawn : Pawn
         return pLVar18;
     }
 
-    public void GetSkillTarget(BattlePawnSkillStr JLAEHBJFNMH, List<Vector2> DJHCONBPJNP, List<int> JDKIJCPHLCC, List<int> BJKDLHDBFCJ)
+    public void GetSkillTarget(ref BattlePawnSkillStr JLAEHBJFNMH, List<Vector2> DJHCONBPJNP, out List<int> JDKIJCPHLCC, out List<int> BJKDLHDBFCJ)
     {
         int iVar1;
         bool bVar2;
@@ -16323,7 +16321,7 @@ public class BattlePawn : Pawn
         return bVar3;
     }
 
-    public bool NotifyApplySpell(GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO, BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, StringBuilder KDPKPPOJMPD)
+    public bool NotifyApplySpell(GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO, ref BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, ref StringBuilder KDPKPPOJMPD)
     {
         bool bVar1;
         BattlePawn.ESPELL_APPLY_RESULT_TYPE BVar2;
@@ -16338,10 +16336,11 @@ public class BattlePawn : Pawn
             }
             this.RemoveSpellByRemoveType(GameDefine.ESPELL_REMOVE_TYPE.BASE_FINALDAMAGED_OR_USE_DAMAGE_SKILL);
         }
-        bVar1 = this.CheckApplySpell_CharacterType(JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP);
-        if ((bVar1) && this.CheckApplySpell_HaveSpell(JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, new()))
+        bVar1 = this.CheckApplySpell_CharacterType(ref JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP);
+        StringBuilder sb = new();
+        if ((bVar1) && this.CheckApplySpell_HaveSpell(ref JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, ref KDPKPPOJMPD))
         {
-            BVar2 = this.CheckApplySpell_Resistance(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+            BVar2 = this.CheckApplySpell_Resistance(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
             if ((EDIFHAKIJBE) && (((JKAPBKMDFHI.mCategory02Enum) == ESPELL_CATEGORY_TYPE_02.ATTACK) && (!(KDODIOJICAM))))
             {
                 this_00 = this.GetStatus();
@@ -16357,10 +16356,10 @@ public class BattlePawn : Pawn
                 {
                     return false;
                 }
-                bVar1 = this.CheckApplySpell_Overlap(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+                bVar1 = this.CheckApplySpell_Overlap(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
                 if (bVar1)
                 {
-                    this.CheckApplySpell_HaveLimit(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+                    this.CheckApplySpell_HaveLimit(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
                 }
             }
             bVar1 = true;
@@ -16372,7 +16371,7 @@ public class BattlePawn : Pawn
         return bVar1;
     }
 
-    public void SetDamage_Freeze(AppliedSpellStr GMADCNIBMPC)
+    public void SetDamage_Freeze(ref AppliedSpellStr GMADCNIBMPC)
     {
         int iVar1;
         int iVar2;
@@ -16416,7 +16415,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void SetDamage_Stone(AppliedSpellStr GMADCNIBMPC)
+    public void SetDamage_Stone(ref AppliedSpellStr GMADCNIBMPC)
     {
         int iVar1;
         int iVar2;
@@ -16460,7 +16459,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void SetDamage_Stun(AppliedSpellStr GMADCNIBMPC)
+    public void SetDamage_Stun(ref AppliedSpellStr GMADCNIBMPC)
     {
         int iVar1;
         int iVar2;
@@ -16618,7 +16617,7 @@ public class BattlePawn : Pawn
                 if (!auVar14)
                 {
                     this.ChangeBrightness();
-                    this.PlayDamageEffect(pGVar11);
+                    this.PlayDamageEffect(ref this.FEGDGIOCCEK);
                     this.Invoke("DelayDoDamageProcessWithoutDamageAnimation", 0.01f);
                     this.NotifyIgnoreDamageAni();
                     return;
@@ -16674,8 +16673,7 @@ public class BattlePawn : Pawn
             {
                 var GStack_4e8 = OHHLEPDKMCN;
                 BJEPGOLHPMH = GameDefine.EBATTLE_PAWN_STATE.DAMAGE_NOT_ANIMATION_TO_DIE;
-                pGVar11 = GStack_4e8;
-                routine = this.GotoState(BJEPGOLHPMH, pGVar11);
+                routine = this.GotoState(BJEPGOLHPMH, GStack_4e8);
                 this.StartCoroutine(routine);
                 return;
             }
@@ -16685,7 +16683,6 @@ public class BattlePawn : Pawn
         {
             Inlined.FUN_01a25f10(ref this.FEGDGIOCCEK);
             this.FEGDGIOCCEK = OHHLEPDKMCN;
-            pGVar11 = this.FEGDGIOCCEK;
             if ((0) < (this.FEGDGIOCCEK.mSpellTableID))
             {
                 pTVar8 = TableManager.Instance;
@@ -16711,7 +16708,7 @@ public class BattlePawn : Pawn
                 if (!auVar14)
                 {
                     this.ChangeBrightness();
-                    this.PlayDamageEffect(pGVar11);
+                    this.PlayDamageEffect(ref this.FEGDGIOCCEK);
                     this.Invoke("DelayDoDamageProcessWithoutDamageAnimation", 0.01f);
                     return;
                 }
@@ -16812,7 +16809,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public bool InnerApplySpellFunction_0(AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, StringBuilder KDPKPPOJMPD, bool KDODIOJICAM)
+    public bool InnerApplySpellFunction_0(ref AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, ref StringBuilder KDPKPPOJMPD, bool KDODIOJICAM)
     {
         int iVar1;
         ESPELL_BASE_VALUE_TYPE bVar3;
@@ -16906,7 +16903,7 @@ public class BattlePawn : Pawn
                 {
                     if ((sVar5) == ESPELL_TYPE.BOSS_SHIELD)
                     {
-                        this.ApplyBossShield(JKAPBKMDFHI, pMVar36 ? 1 : 0);
+                        this.ApplyBossShield(ref JKAPBKMDFHI, pMVar36 ? 1 : 0);
                     }
                     else if (sVar5 == ESPELL_TYPE.TARGET_DAMAGE_UP_BOSS)
                     {
@@ -16919,15 +16916,15 @@ public class BattlePawn : Pawn
                 }
                 else if (sVar5 == ESPELL_TYPE.ORIGIN_CURRENT_HP_UP)
                 {
-                    iVar8 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
-                    iVar9 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
+                    iVar8 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                    iVar9 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
                     iVar19 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                     pBVar22 = this.GetStatus();
                     iVar10 = pBVar22.GetHPValue_Table();
                     iVar11 = Mathf.FloorToInt(10.0f);
                     iVar10 = Mathf.FloorToInt(((iVar10) * ((iVar19) * (iVar11))) * (0.001f));
-                    this.InnerApplySpell_SetValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, (iVar10) + (iVar8), false);
-                    this.InnerApplySpell_SetValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, (iVar10) + (iVar9), false);
+                    this.InnerApplySpell_SetValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, (iVar10) + (iVar8), false);
+                    this.InnerApplySpell_SetValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, (iVar10) + (iVar9), false);
                 }
                 else if (sVar5 == ESPELL_TYPE.CHANGE_POSITION
                     || sVar5 == ESPELL_TYPE.CHANGE_POSITION_RETURN
@@ -16945,8 +16942,8 @@ public class BattlePawn : Pawn
                         pBVar21.ChangeMyStandTile(local_d8);
                         this.ChangeMyStandTile(local_78);
                         bVar6 = JKAPBKMDFHI.mSpellInfo.mTypeEnum == ESPELL_TYPE.CHANGE_POSITION_DIRECTION || JKAPBKMDFHI.mSpellInfo.mTypeEnum == ESPELL_TYPE.CHANGE_POSITION_RETURN_DIRECTION;
-                        pBVar21.GotoState_ChangePosition(local_d8, JKAPBKMDFHI, bVar6);
-                        this.GotoState_ChangePosition(local_78, JKAPBKMDFHI, bVar6);
+                        pBVar21.GotoState_ChangePosition(local_d8, ref JKAPBKMDFHI, bVar6);
+                        this.GotoState_ChangePosition(local_78, ref JKAPBKMDFHI, bVar6);
                         this_00 = pBVar21.GetResourceInfo();
                         this_01 = this_00.GetSpellEffect(JKAPBKMDFHI.mSpellInfo.mTableID, BattlePawnResource.ESpellEffectTimingType.Once);
                         bVar6 = this_01 != null;
@@ -16989,7 +16986,7 @@ public class BattlePawn : Pawn
                     iVar8 = this_02.Count;
                     iVar8 = this_05.Random_BaseInt(0, iVar8, true);
                     VVar40 = this_02[iVar8];
-                    this.GotoState_ReLocate(VVar40, JKAPBKMDFHI);
+                    this.GotoState_ReLocate(VVar40, ref JKAPBKMDFHI);
                 }
                 else if (sVar5 == ESPELL_TYPE.TELEPORT)
                 {
@@ -17007,7 +17004,7 @@ public class BattlePawn : Pawn
             {
                 if ((sVar5) == ESPELL_TYPE.REFLECT_DAMAGE_IGNORE_STRONG_BUFF)
                 {
-                    iVar8 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                    iVar8 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                     iVar19 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                     iVar13 = JKAPBKMDFHI.mSpellInfo.mChangeValue02;
                     iVar1 = this.MNAMJEADIGA.mDamageValue;
@@ -17035,7 +17032,7 @@ public class BattlePawn : Pawn
                             GStack_3e0.mActiveSkillIndex = 0;
                             GStack_3e0.mActiveSkillHitIndex = 0;
                             OVar39 = (iVar8);
-                            pBVar21.ApplyDamage(GStack_3e0, OVar39, false, true, 0);
+                            pBVar21.ApplyDamage(ref GStack_3e0, OVar39, false, true, 0);
                             return true;
                         }
                     }
@@ -17143,12 +17140,12 @@ public class BattlePawn : Pawn
                     pBVar28.AddCounterAttackPawn(pBVar21);
                     return true;
                 case ESPELL_TYPE.DIVIDE_DAMAGE_BATTLE_LINE:
-                    iVar10 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                    iVar10 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                     // note: the assembly for this is:
                     // bl BattlePawn_GetBaseValue
                     // ldr w0, [x26]
                     // the output of BattlePawn_GetBaseValue is put in w0, so it seems like the output is discarded.
-                    this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
+                    this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
                     iVar8 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                     iVar9 = JKAPBKMDFHI.mSpellInfo.mChangeValue02;
                     pBVar20 = BattlePartyManager.Instance;
@@ -17186,7 +17183,7 @@ public class BattlePawn : Pawn
                     else
                     {
                         var method_04 = new StringBuilder();
-                        iVar9 = this.ApplyHeal(JKAPBKMDFHI, iVar8, ref method_04, false, 0);
+                        iVar9 = this.ApplyHeal(ref JKAPBKMDFHI, iVar8, ref method_04, false, 0);
                     }
                     this.MNAMJEADIGA.mBloodSuckSpell = JKAPBKMDFHI;
                     bVar6 = (0) < (iVar9);
@@ -17226,7 +17223,7 @@ public class BattlePawn : Pawn
                             else
                             {
                                 var pMVar33 = new StringBuilder();
-                                iVar9 = pBVar21.ApplyHeal(JKAPBKMDFHI, iVar8, ref pMVar33, false, 0);
+                                iVar9 = pBVar21.ApplyHeal(ref JKAPBKMDFHI, iVar8, ref pMVar33, false, 0);
                                 pUVar29 = UI_Battle.Instance;
                                 CJKANPFFKIJ = JKAPBKMDFHI.mSpellInfo.mTextShowTypeEnum_WhenDamageState;
                                 pBVar27 = pBVar21.GetBattlePawnReference();
@@ -17257,7 +17254,7 @@ public class BattlePawn : Pawn
                     {
                         return false;
                     }
-                    this.GotoState_PushOut(JKAPBKMDFHI);
+                    this.GotoState_PushOut(ref JKAPBKMDFHI);
                 }
                 else
                 {
@@ -17287,7 +17284,7 @@ public class BattlePawn : Pawn
                             }
                             break;
                         case ESPELL_TYPE.PULL:
-                            this.GotoState_Pull(JKAPBKMDFHI);
+                            this.GotoState_Pull(ref JKAPBKMDFHI);
                             break;
                         default:
                             return bVar6;
@@ -17344,7 +17341,7 @@ public class BattlePawn : Pawn
                                 iVar13 = Mathf.FloorToInt(((iVar19) * (iVar13)) * (0.001f));
                                 OVar39 = (iVar13);
                                 MGAIOOEAMNK = 0;
-                                this.ApplyDamage(JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
+                                this.ApplyDamage(ref JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
                                 return true;
                             }
                             break;
@@ -17378,10 +17375,10 @@ public class BattlePawn : Pawn
                             pBVar22.SetHPValue_Current(uVar18);
                             break;
                         case ESPELL_TYPE.GOTO_BACK:
-                            this.GotoState_GotoBack(JKAPBKMDFHI);
+                            this.GotoState_GotoBack(ref JKAPBKMDFHI);
                             break;
                         case ESPELL_TYPE.MAKE_BLANK_TILE:
-                            this.MakeBlankTile(JKAPBKMDFHI);
+                            this.MakeBlankTile(ref JKAPBKMDFHI);
                             break;
                         case ESPELL_TYPE.INSTANT_REVIVAL:
                             bVar6 = this.IsAppliedSpell(ESPELL_TYPE.CAN_NOT_REVIVAL, false);
@@ -17392,7 +17389,7 @@ public class BattlePawn : Pawn
                             bVar6 = this.IsAppliedSpell(ESPELL_TYPE.MUTATION, false);
                             if (!(bVar6))
                             {
-                                iVar9 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                                iVar9 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                                 iVar8 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                                 GStack_a78 = JKAPBKMDFHI;
                                 this.InstantRevival(GStack_a78, iVar9, iVar8);
@@ -17512,7 +17509,7 @@ public class BattlePawn : Pawn
                                             GStack_480 = auStack_638_pawnspell;
                                             DFJNGGIOHHO = ESKILL_TARGET_TYPE.NONE;
                                             iVar8 = this.GetUID();
-                                            pBVar21.NotifyApplySpell(DFJNGGIOHHO, GStack_480, 1, true, iVar8, 0, 0, 0, false, KDPKPPOJMPD);
+                                            pBVar21.NotifyApplySpell(DFJNGGIOHHO, ref GStack_480, 1, true, iVar8, 0, 0, 0, false, ref KDPKPPOJMPD);
                                             iVar19 = (iVar19) + (1);
                                         }
                                     }
@@ -17582,7 +17579,7 @@ public class BattlePawn : Pawn
                     }
                     OVar39 = (iVar13);
                     MGAIOOEAMNK = 0;
-                    this.ApplyDamage(JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
+                    this.ApplyDamage(ref JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
                     return true;
                 }
                 bVar6 = true;
@@ -17624,7 +17621,7 @@ public class BattlePawn : Pawn
                                     iVar13 = Inlined.FUN_01a249cc(GStack_228);
                                     if ((((iVar13) < (100)) && ((GStack_228.mIsFixedCoolTime) == (false))) && (((this.NMINJKNFJOH) == (false)) || ((iVar19) != (this.ALFLBKBBMEO))))
                                     {
-                                        uVar12 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                                        uVar12 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                                         uVar18 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                                         if ((JKAPBKMDFHI.mSpellInfo.mTypeEnum) == ESPELL_TYPE.COOL_TIME_DOWN)
                                         {
@@ -17681,7 +17678,7 @@ public class BattlePawn : Pawn
                                 iVar13 = Inlined.FUN_01a249cc(GStack_180);
                                 if ((((iVar13) < (100)) && ((GStack_180.mIsFixedCoolTime) == (false))) && (((this.NMINJKNFJOH) == (false)) || ((iVar19) != (this.ALFLBKBBMEO))))
                                 {
-                                    uVar12 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                                    uVar12 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                                     uVar18 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                                     this.PlusNormalSkillCurrentCoolTime(iVar19, uVar12, uVar18);
                                 }
@@ -17710,7 +17707,7 @@ public class BattlePawn : Pawn
                                 iVar13 = Inlined.FUN_01a249cc(GStack_228);
                                 if ((((iVar13) < (100)) && ((GStack_228.mIsFixedCoolTime) == (false))) && (((this.NMINJKNFJOH) == (false)) || ((iVar19) != (this.ALFLBKBBMEO))))
                                 {
-                                    uVar12 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                                    uVar12 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                                     uVar18 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                                     if ((JKAPBKMDFHI.mSpellInfo.mTypeEnum) == ESPELL_TYPE.COOL_TIME_DOWN)
                                     {
@@ -17729,7 +17726,7 @@ public class BattlePawn : Pawn
                     }
                     break;
                 case ESPELL_TYPE.HP_DOWN:
-                    iVar8 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                    iVar8 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                     iVar19 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                     iVar9 = Mathf.FloorToInt(10.0f);
                     iVar8 = Mathf.FloorToInt(((iVar19) * ((iVar8) * (iVar9))) * (0.001f));
@@ -17782,7 +17779,7 @@ public class BattlePawn : Pawn
                             pBVar22.SetHPValue_Current(uVar18);
                             break;
                         }
-                        this.GotoState_InstantDie(JKAPBKMDFHI);
+                        this.GotoState_InstantDie(ref JKAPBKMDFHI);
                     }
                     break;
             }
@@ -17793,9 +17790,9 @@ public class BattlePawn : Pawn
         switch (sVar5)
         {
             case ESPELL_TYPE.GROW_ATTACK_BY_BASE_VALUE:
-                iVar8 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, (sVar4) != ESPELL_TYPE.GROW_ATTACK_BY_BASE_VALUE);
+                iVar8 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, (sVar4) != ESPELL_TYPE.GROW_ATTACK_BY_BASE_VALUE);
                 bVar3 = (ESPELL_BASE_VALUE_TYPE)JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum;
-                iVar9 = this.GetBaseValue(JKAPBKMDFHI, bVar3, MGAIOOEAMNK, (sVar4) != ESPELL_TYPE.GROW_ATTACK_BY_BASE_VALUE);
+                iVar9 = this.GetBaseValue(ref JKAPBKMDFHI, bVar3, MGAIOOEAMNK, (sVar4) != ESPELL_TYPE.GROW_ATTACK_BY_BASE_VALUE);
                 iVar19 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                 iVar13 = JKAPBKMDFHI.mSpellInfo.mChangeValue02;
                 if (KDODIOJICAM)
@@ -17833,7 +17830,7 @@ public class BattlePawn : Pawn
                         if (auStack_638_skill.mDamageApplyTypeEnum == ESKILL_DAMAGE_TYPE.BY_DISTANCE || auStack_638_skill.mDamageApplyTypeEnum == ESKILL_DAMAGE_TYPE.BY_ANGLE)
                         {
                             OVar39 = (iVar8);
-                            this.ApplyDamage(JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
+                            this.ApplyDamage(ref JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
                             break;
                         }
                         iVar9 = this.GetUID();
@@ -17841,12 +17838,12 @@ public class BattlePawn : Pawn
                     pBVar21.AddDamagedTargetUID_EachTurn(iVar9);
                 }
                 OVar39 = (iVar8);
-                this.ApplyDamage(JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
+                this.ApplyDamage(ref JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
                 break;
             case ESPELL_TYPE.INVERSE_GROW_ATTACK_BY_BASE_VALUE:
-                iVar8 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                iVar8 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                 bVar3 = JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum;
-                iVar9 = this.GetBaseValue(JKAPBKMDFHI, bVar3, MGAIOOEAMNK, true);
+                iVar9 = this.GetBaseValue(ref JKAPBKMDFHI, bVar3, MGAIOOEAMNK, true);
                 iVar19 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                 iVar13 = JKAPBKMDFHI.mSpellInfo.mChangeValue02;
                 if (KDODIOJICAM)
@@ -17888,7 +17885,7 @@ public class BattlePawn : Pawn
                         {
                             OVar39 = (iVar13);
                             MGAIOOEAMNK = 0;
-                            this.ApplyDamage(JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
+                            this.ApplyDamage(ref JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
                             break;
                         }
                         iVar8 = this.GetUID();
@@ -17897,21 +17894,21 @@ public class BattlePawn : Pawn
                 }
                 OVar39 = (iVar13);
                 MGAIOOEAMNK = 0;
-                this.ApplyDamage(JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
+                this.ApplyDamage(ref JKAPBKMDFHI, OVar39, false, false, MGAIOOEAMNK);
                 break;
             case ESPELL_TYPE.HEAL:
-                iVar8 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
-                iVar9 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
+                iVar8 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                iVar9 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
                 iVar19 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                 iVar13 = JKAPBKMDFHI.mSpellInfo.mChangeValue02;
                 iVar10 = Mathf.FloorToInt(10.0f);
                 iVar8 = Mathf.FloorToInt(((iVar9) * ((iVar8) * ((iVar19) * ((iVar13) * (iVar10))))) * (0.001f));
                 KDPKPPOJMPD_00 = new();
-                iVar8 = this.ApplyHeal(JKAPBKMDFHI, iVar8, ref KDPKPPOJMPD_00, true, 0);
+                iVar8 = this.ApplyHeal(ref JKAPBKMDFHI, iVar8, ref KDPKPPOJMPD_00, true, 0);
                 return (0) < (iVar8);
             case ESPELL_TYPE.ORIGIN_HP_UP:
-                iVar8 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
-                iVar9 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
+                iVar8 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                iVar9 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
                 iVar19 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                 iVar13 = JKAPBKMDFHI.mSpellInfo.mChangeValue02;
                 iVar10 = Mathf.FloorToInt(10.0f);
@@ -17940,17 +17937,17 @@ public class BattlePawn : Pawn
                 iVar9 = Mathf.FloorToInt(10.0f);
                 iVar8 = Mathf.FloorToInt(((iVar8) * ((iVar19) * (iVar9))) * (0.001f));
                 var method_04 = new StringBuilder();
-                iVar8 = this.ApplyHeal(JKAPBKMDFHI, iVar8, ref method_04, false, 0);
+                iVar8 = this.ApplyHeal(ref JKAPBKMDFHI, iVar8, ref method_04, false, 0);
                 this.MNAMJEADIGA.mBloodSuckSpell = JKAPBKMDFHI;
                 this.MNAMJEADIGA.mBloodSuckValue = (this.MNAMJEADIGA.mBloodSuckValue) + (iVar8);
                 return (0) < (iVar8);
             default:
                 return bVar6;
             case ESPELL_TYPE.KNOCK_BACK:
-                this.GotoState_KnockBack(JKAPBKMDFHI);
+                this.GotoState_KnockBack(ref JKAPBKMDFHI);
                 break;
             case ESPELL_TYPE.REFLECT_DAMAGE:
-                iVar8 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                iVar8 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                 iVar19 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
                 iVar13 = JKAPBKMDFHI.mSpellInfo.mChangeValue02;
                 iVar1 = this.MNAMJEADIGA.mDamageValue;
@@ -17978,7 +17975,7 @@ public class BattlePawn : Pawn
                         GStack_3e0.mActiveSkillIndex = 0;
                         GStack_3e0.mActiveSkillHitIndex = 0;
                         OVar39 = (iVar8);
-                        pBVar21.ApplyDamage(GStack_3e0, OVar39, false, true, 0);
+                        pBVar21.ApplyDamage(ref GStack_3e0, OVar39, false, true, 0);
                         return true;
                     }
                 }
@@ -18022,7 +18019,7 @@ public class BattlePawn : Pawn
                 break;
             case ESPELL_TYPE.STEAL_BUFF:
                 pBVar27 = this.GetBattlePawnReference();
-                pBVar21.StealBuff_New(JKAPBKMDFHI, pBVar27, KDODIOJICAM);
+                pBVar21.StealBuff_New(ref JKAPBKMDFHI, pBVar27, KDODIOJICAM);
                 break;
             case ESPELL_TYPE.REVIVAL:
                 bVar6 = this.IsAppliedSpell(ESPELL_TYPE.CAN_NOT_REVIVAL, false);
@@ -18030,8 +18027,8 @@ public class BattlePawn : Pawn
                 {
                     return false;
                 }
-                iVar8 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
-                bVar6 = this.GotoState_Revival(JKAPBKMDFHI, iVar8, JKAPBKMDFHI.mSpellInfo.mChangeValue01, false);
+                iVar8 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                bVar6 = this.GotoState_Revival(ref JKAPBKMDFHI, iVar8, JKAPBKMDFHI.mSpellInfo.mChangeValue01, false);
                 if (!(bVar6))
                 {
                     return true;
@@ -18071,7 +18068,7 @@ public class BattlePawn : Pawn
                 }
                 break;
             case ESPELL_TYPE.SHIELD:
-                this.ApplyShield(JKAPBKMDFHI, MGAIOOEAMNK);
+                this.ApplyShield(ref JKAPBKMDFHI, MGAIOOEAMNK);
                 break;
             case ESPELL_TYPE.SHARE_DAMAGE:
                 iVar8 = this.NJOPLFPJECE.GetMemberCount(false, false);
@@ -18432,7 +18429,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public bool ApplyDamage(AppliedSpellStr JKAPBKMDFHI, ObscuredInt IABHIFALEOA, bool CHIEFNIDJFA, bool HPBANCAFGOH, int MGAIOOEAMNK)
+    public bool ApplyDamage(ref AppliedSpellStr JKAPBKMDFHI, ObscuredInt IABHIFALEOA, bool CHIEFNIDJFA, bool HPBANCAFGOH, int MGAIOOEAMNK)
     {
         ESPELL_TYPE uVar1;
         ESPELL_TYPE sVar2;
@@ -18738,7 +18735,7 @@ public class BattlePawn : Pawn
                 {
                     pUVar40 = UI_Battle.Instance;
                     pBVar31 = this.GetBattlePawnReference();
-                    pUVar40.ShowSpellTxt(pBVar31, GStack_120);
+                    pUVar40.ShowSpellTxt(pBVar31, ref GStack_120);
                 }
                 bVar56 = true;
             }
@@ -18776,7 +18773,7 @@ public class BattlePawn : Pawn
                         this.BDBJJHJCDCF = 0;
                         pUVar40 = UI_Battle.Instance;
                         pBVar31 = this.GetBattlePawnReference();
-                        pUVar40.ShowSpellTxt(pBVar31, GStack_168);
+                        pUVar40.ShowSpellTxt(pBVar31, ref GStack_168);
                         bVar9 = true;
                     }
                 }
@@ -18798,7 +18795,7 @@ public class BattlePawn : Pawn
                 GStack_1b0 = local_d80_spell;
                 pUVar40 = UI_Battle.Instance;
                 pBVar31 = this.GetBattlePawnReference();
-                pUVar40.ShowSpellTxt(pBVar31, GStack_1b0);
+                pUVar40.ShowSpellTxt(pBVar31, ref GStack_1b0);
             }
             OVar64 = 0;
             bVar9 = false;
@@ -18846,7 +18843,7 @@ public class BattlePawn : Pawn
                                 var auStack_240_48 = local_d80_spell;
                                 pUVar40 = UI_Battle.Instance;
                                 pBVar31 = this.GetBattlePawnReference();
-                                pUVar40.ShowSpellTxt(pBVar31, auStack_240_48);
+                                pUVar40.ShowSpellTxt(pBVar31, ref auStack_240_48);
                             }
                             bVar9 = false;
                         }
@@ -18931,7 +18928,7 @@ public class BattlePawn : Pawn
                                 var auStack_240 = local_d80_spell;
                                 pUVar40 = UI_Battle.Instance;
                                 pBVar31 = this.GetBattlePawnReference();
-                                pUVar40.ShowSpellTxt(pBVar31, auStack_240);
+                                pUVar40.ShowSpellTxt(pBVar31, ref auStack_240);
                             }
                         }
                         else
@@ -18957,7 +18954,7 @@ public class BattlePawn : Pawn
                                 var auStack_288 = local_d80_spell;
                                 pUVar40 = UI_Battle.Instance;
                                 pBVar31 = this.GetBattlePawnReference();
-                                pUVar40.ShowSpellTxt(pBVar31, auStack_288);
+                                pUVar40.ShowSpellTxt(pBVar31, ref auStack_288);
                             }
                         }
                     }
@@ -19066,11 +19063,11 @@ public class BattlePawn : Pawn
                         iVar23 = pLVar34[iVar15];
                         local_d80 = pLVar61[iVar23];
                         var GStack_440 = local_d80;
-                        iVar23 = this.GetBaseValue(GStack_440, GStack_440.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+                        iVar23 = this.GetBaseValue(ref GStack_440, GStack_440.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
                         pTVar32 = TableManager.Instance;
                         GVar65 = pTVar32.GetGameInfo(0x927eb, 0);
                         iVar23 = Mathf.Min(iVar23, GVar65.mValue01);
-                        iVar26 = this.GetBaseValue(GStack_440, GStack_440.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
+                        iVar26 = this.GetBaseValue(ref GStack_440, GStack_440.mSpellInfo.mBaseValue02Enum, MGAIOOEAMNK, true);
                         pTVar32 = TableManager.Instance;
                         GVar65 = pTVar32.GetGameInfo(0x927eb, 0);
                         iVar26 = Mathf.Min(iVar26, GVar65.mValue01);
@@ -19125,7 +19122,7 @@ public class BattlePawn : Pawn
             bVar9 = pBVar33 != null;
             if (bVar9)
             {
-                pBVar33.ApplyDamage(JKAPBKMDFHI, local_90, true, false, 0);
+                pBVar33.ApplyDamage(ref JKAPBKMDFHI, local_90, true, false, 0);
                 pBVar57 = this.NJOPLFPJECE;
                 pBVar29 = this.GetBattlePawnReference();
                 pBVar57.ShowShareDamageLine(pBVar29, pBVar33);
@@ -19387,7 +19384,7 @@ public class BattlePawn : Pawn
                     var GStack_648 = local_d80_spell;
                     pUVar40 = UI_Battle.Instance;
                     pBVar31 = this.GetBattlePawnReference();
-                    pUVar40.ShowSpellTxt(pBVar31, GStack_648);
+                    pUVar40.ShowSpellTxt(pBVar31, ref GStack_648);
                 }
             }
         }
@@ -19482,7 +19479,7 @@ public class BattlePawn : Pawn
                 iVar14 = Mathf.FloorToInt(((GStack_800.mSpellInfo.mChangeValue01) * ((iVar14) * (iVar23))) * (0.001f));
                 uVar27 = pBVar29.GetUID();
                 var pMVar47 = new StringBuilder();
-                iVar14 = pBVar29.ApplyHeal(GStack_800, iVar14, ref pMVar47, false, uVar27);
+                iVar14 = pBVar29.ApplyHeal(ref GStack_800, iVar14, ref pMVar47, false, uVar27);
                 pBVar29.MNAMJEADIGA.mBloodSuckSpell = GStack_800;
                 pBVar29.MNAMJEADIGA.mBloodSuckValue = (pBVar29.MNAMJEADIGA.mBloodSuckValue) + (iVar14);
             }
@@ -19612,7 +19609,7 @@ public class BattlePawn : Pawn
                 var GStack_ef8 = auStack_bc0_dmg;
                 pUVar40.ShowSpellTextByShowType(local_d80_spell.mTextShowTypeEnum_WhenDamageState, pBVar31, auStack_eb0, iVar15, GStack_ef8);
                 this.ChangeBrightness();
-                this.PlayDamageEffect(local_d8);
+                this.PlayDamageEffect(ref local_d8);
                 goto joined_r0x01709ce0;
             }
             var GStack_f40 = local_d8;
@@ -19672,7 +19669,7 @@ public class BattlePawn : Pawn
                 if (bVar9)
                 {
                     OVar64 = (iVar62);
-                    pBVar33.ApplyDamage(JKAPBKMDFHI, OVar64, true, false, 0);
+                    pBVar33.ApplyDamage(ref JKAPBKMDFHI, OVar64, true, false, 0);
                     pBVar57 = this.NJOPLFPJECE;
                     pBVar29 = this.GetBattlePawnReference();
                     pBVar57.ShowShareDamageLine(pBVar29, pBVar33);
@@ -19700,7 +19697,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void ApplyBossShield(AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK)
+    public void ApplyBossShield(ref AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK)
     {
         int iVar1;
         BattlePartyManager this_00;
@@ -19731,7 +19728,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public int ApplyHeal(AppliedSpellStr JKAPBKMDFHI, int PFBFOIKGOKE, ref StringBuilder KDPKPPOJMPD, bool DHGNMHKMAGM, int ILDGJFKNGOM)
+    public int ApplyHeal(ref AppliedSpellStr JKAPBKMDFHI, int PFBFOIKGOKE, ref StringBuilder KDPKPPOJMPD, bool DHGNMHKMAGM, int ILDGJFKNGOM)
     {
         ESPELL_TEXT_SHOW_TYPE bVar1;
         int iVar3;
@@ -19819,7 +19816,7 @@ public class BattlePawn : Pawn
         } while (true);
     }
 
-    public void ApplyShield(AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK)
+    public void ApplyShield(ref AppliedSpellStr JKAPBKMDFHI, int MGAIOOEAMNK)
     {
         int iVar1;
         int iVar2;
@@ -19831,9 +19828,9 @@ public class BattlePawn : Pawn
         UI_Battle this_00;
         BattlePawn AJJEPFPPHON;
 
-        iVar4 = this.GetBaseValue(JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
+        iVar4 = this.GetBaseValue(ref JKAPBKMDFHI, JKAPBKMDFHI.mSpellInfo.mBaseValue01Enum, MGAIOOEAMNK, true);
         bVar3 = JKAPBKMDFHI.mSpellInfo.mBaseValue02Enum;
-        iVar5 = this.GetBaseValue(JKAPBKMDFHI, bVar3, MGAIOOEAMNK, true);
+        iVar5 = this.GetBaseValue(ref JKAPBKMDFHI, bVar3, MGAIOOEAMNK, true);
         iVar1 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
         iVar2 = JKAPBKMDFHI.mSpellInfo.mChangeValue02;
         iVar6 = Mathf.FloorToInt(10.0f);
@@ -20197,7 +20194,7 @@ public class BattlePawn : Pawn
         }
     }
 
-    public bool CheckApplySpell_CharacterType(BattlePawnSpellStr JKAPBKMDFHI, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP)
+    public bool CheckApplySpell_CharacterType(ref BattlePawnSpellStr JKAPBKMDFHI, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP)
     {
         bool bVar1;
 
@@ -20207,13 +20204,13 @@ public class BattlePawn : Pawn
         }
         else
         {
-            this.Notify_ResistanceSpell(JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP);
+            this.Notify_ResistanceSpell(ref JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP);
             bVar1 = false;
         }
         return bVar1;
     }
 
-    public void CheckApplySpell_HaveLimit(BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, StringBuilder KDPKPPOJMPD)
+    public void CheckApplySpell_HaveLimit(ref BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, ref StringBuilder KDPKPPOJMPD)
     {
         int iVar1;
         int iVar2;
@@ -20262,11 +20259,11 @@ public class BattlePawn : Pawn
                 this.RemoveOldestAppliedSpell();
             }
         }
-        this.AddSpell(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+        this.AddSpell(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
         return;
     }
 
-    public bool CheckApplySpell_HaveSpell(BattlePawnSpellStr JKAPBKMDFHI, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, StringBuilder KDPKPPOJMPD)
+    public bool CheckApplySpell_HaveSpell(ref BattlePawnSpellStr JKAPBKMDFHI, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, ref StringBuilder KDPKPPOJMPD)
     {
         int uVar1;
         bool bVar2;
@@ -20275,7 +20272,7 @@ public class BattlePawn : Pawn
         int uVar6;
         AppliedSpellStr GStack_218;
 
-        bVar2 = this.InnerCheckApplySpell_HaveSpell(JKAPBKMDFHI);
+        bVar2 = this.InnerCheckApplySpell_HaveSpell(ref JKAPBKMDFHI);
         if (bVar2)
         {
             if (((JKAPBKMDFHI.mResistancePriority) < (1)) || this.GetAppliedSpellCount() < 1)
@@ -20343,7 +20340,7 @@ public class BattlePawn : Pawn
                 }
                 if ((JKAPBKMDFHI.mResistancePriority) < (uVar1))
                 {
-                    this.Notify_ResistanceSpell(JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP);
+                    this.Notify_ResistanceSpell(ref JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP);
                     return false;
                 }
             }
@@ -20356,7 +20353,7 @@ public class BattlePawn : Pawn
         return bVar2;
     }
 
-    public bool CheckApplySpell_Overlap(BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, StringBuilder KDPKPPOJMPD)
+    public bool CheckApplySpell_Overlap(ref BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, ref StringBuilder KDPKPPOJMPD)
     {
         bool bVar1;
         int iVar2;
@@ -20420,13 +20417,13 @@ public class BattlePawn : Pawn
                     return false;
                 }
             }
-            this.AddSpell(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+            this.AddSpell(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
             bVar1 = false;
         }
         return bVar1;
     }
 
-    public BattlePawn.ESPELL_APPLY_RESULT_TYPE CheckApplySpell_Resistance(BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, StringBuilder KDPKPPOJMPD)
+    public BattlePawn.ESPELL_APPLY_RESULT_TYPE CheckApplySpell_Resistance(ref BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, ref StringBuilder KDPKPPOJMPD)
     {
         ESPELL_TYPE sVar1;
         ESPELL_TYPE uVar2;
@@ -20466,7 +20463,7 @@ public class BattlePawn : Pawn
                     {
                         return BattlePawn.ESPELL_APPLY_RESULT_TYPE.NONE;
                     }
-                    this.ApplySpell(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+                    this.ApplySpell(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
                     if ((EDIFHAKIJBE) && ((JKAPBKMDFHI.mCategory02Enum) == ESPELL_CATEGORY_TYPE_02.ATTACK))
                     {
                         if (!(KDODIOJICAM))
@@ -20477,7 +20474,7 @@ public class BattlePawn : Pawn
                     }
                     return BattlePawn.ESPELL_APPLY_RESULT_TYPE.SUCCESS;
                 }
-                BVar6 = this.InnerCheckChangeSpell(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+                BVar6 = this.InnerCheckChangeSpell(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
                 return BVar6;
             }
             pBVar7 = this.GetStatus();
@@ -20504,15 +20501,15 @@ public class BattlePawn : Pawn
                     bVar3 = BattleUtility.IsApplySpellBySpellType(uVar2);
                     if (!(bVar3))
                     {
-                        BVar6 = this.InnerCheckChangeSpell(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+                        BVar6 = this.InnerCheckChangeSpell(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
                         return BVar6;
                     }
                 }
-                this.ApplySpell(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+                this.ApplySpell(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
                 return BattlePawn.ESPELL_APPLY_RESULT_TYPE.SUCCESS;
             }
         }
-        this.Notify_ResistanceSpell(JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP);
+        this.Notify_ResistanceSpell(ref JKAPBKMDFHI, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP);
         return BattlePawn.ESPELL_APPLY_RESULT_TYPE.FAIL;
     }
 
@@ -20559,7 +20556,7 @@ public class BattlePawn : Pawn
         return iVar3;
     }
 
-    public void GotoState_GotoBack(AppliedSpellStr GMADCNIBMPC)
+    public void GotoState_GotoBack(ref AppliedSpellStr GMADCNIBMPC)
     {
         int iVar1;
         Stage this_00;
@@ -20567,7 +20564,7 @@ public class BattlePawn : Pawn
         Vector2 CGBNABAHNKJ;
         Vector3 VVar2;
 
-        CGBNABAHNKJ = this.GetGotoBackPosition(GMADCNIBMPC);
+        CGBNABAHNKJ = this.GetGotoBackPosition(ref GMADCNIBMPC);
         if (((0.0) <= (CGBNABAHNKJ.x)) && ((0.0) <= (CGBNABAHNKJ.y)))
         {
             this_00 = Stage.Instance;
@@ -20586,7 +20583,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void GotoState_InstantDie(AppliedSpellStr GMADCNIBMPC)
+    public void GotoState_InstantDie(ref AppliedSpellStr GMADCNIBMPC)
     {
         int iVar1;
         int iVar2;
@@ -20630,7 +20627,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void GotoState_KnockBack(AppliedSpellStr GMADCNIBMPC)
+    public void GotoState_KnockBack(ref AppliedSpellStr GMADCNIBMPC)
     {
         int iVar1;
         int iVar2;
@@ -20645,7 +20642,7 @@ public class BattlePawn : Pawn
         Vector3 VVar9;
         DamageStr local_f0;
 
-        CGBNABAHNKJ = this.GetKnockBackPosition(GMADCNIBMPC);
+        CGBNABAHNKJ = this.GetKnockBackPosition(ref GMADCNIBMPC);
         if (((0.0) <= (CGBNABAHNKJ.x)) && ((0.0) <= (CGBNABAHNKJ.y)))
         {
             this_00 = Stage.Instance;
@@ -20696,7 +20693,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void GotoState_Pull(AppliedSpellStr GMADCNIBMPC)
+    public void GotoState_Pull(ref AppliedSpellStr GMADCNIBMPC)
     {
         int iVar1;
         int iVar2;
@@ -20711,7 +20708,7 @@ public class BattlePawn : Pawn
         Vector3 VVar9;
         DamageStr local_f0;
 
-        CGBNABAHNKJ = this.GetPullPosition(GMADCNIBMPC);
+        CGBNABAHNKJ = this.GetPullPosition(ref GMADCNIBMPC);
         if (((0.0) <= (CGBNABAHNKJ.x)) && ((0.0) <= (CGBNABAHNKJ.y)))
         {
             this_00 = Stage.Instance;
@@ -20762,7 +20759,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void GotoState_PushOut(AppliedSpellStr GMADCNIBMPC)
+    public void GotoState_PushOut(ref AppliedSpellStr GMADCNIBMPC)
     {
         int iVar1;
         int iVar2;
@@ -20777,7 +20774,7 @@ public class BattlePawn : Pawn
         Vector3 VVar10;
         DamageStr local_f0;
 
-        VVar9 = this.GetPushOutPosition(GMADCNIBMPC);
+        VVar9 = this.GetPushOutPosition(ref GMADCNIBMPC);
         if (((0.0) <= (VVar9.x)) && ((0.0) <= (VVar9.y)))
         {
             this_00 = Stage.Instance;
@@ -20830,7 +20827,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void GotoState_ReLocate(Vector2 ADHOAFACOOF, AppliedSpellStr GMADCNIBMPC)
+    public void GotoState_ReLocate(Vector2 ADHOAFACOOF, ref AppliedSpellStr GMADCNIBMPC)
     {
         int iVar1;
         int iVar2;
@@ -20916,7 +20913,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public bool GotoState_Revival(AppliedSpellStr GMADCNIBMPC, int BEMLEKIHGED, int ADLCCAABGIB, bool GAMBFDGEBBO)
+    public bool GotoState_Revival(ref AppliedSpellStr GMADCNIBMPC, int BEMLEKIHGED, int ADLCCAABGIB, bool GAMBFDGEBBO)
     {
         int iVar1;
         int iVar2;
@@ -20935,7 +20932,7 @@ public class BattlePawn : Pawn
         Vector3 VVar10;
         DamageStr local_1a0;
 
-        IMPDMNPAFLN = this.GetRevivalPosition(GMADCNIBMPC, GAMBFDGEBBO);
+        IMPDMNPAFLN = this.GetRevivalPosition(ref GMADCNIBMPC, GAMBFDGEBBO);
         bVar9 = false;
         if (((0.0) <= (IMPDMNPAFLN.x)) && ((0.0) <= (IMPDMNPAFLN.y)))
         {
@@ -21097,7 +21094,7 @@ public class BattlePawn : Pawn
     }
 
 
-    public void MakeBlankTile(AppliedSpellStr JKAPBKMDFHI)
+    public void MakeBlankTile(ref AppliedSpellStr JKAPBKMDFHI)
     {
         int iVar1;
 
@@ -21286,7 +21283,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void StealBuff_New(AppliedSpellStr JKAPBKMDFHI, BattlePawn HJAHJKMGMKA, bool KDODIOJICAM)
+    public void StealBuff_New(ref AppliedSpellStr JKAPBKMDFHI, BattlePawn HJAHJKMGMKA, bool KDODIOJICAM)
     {
         bool bVar2;
         int CBDDLPOPHEP;
@@ -21355,7 +21352,7 @@ public class BattlePawn : Pawn
                     bVar2 = this_01.Contains(iVar4);
                     if (!(bVar2))
                     {
-                        this.AddSpell_StealSpell(GStack_220, local_68, HJAHJKMGMKA.FDAKPCLMKNE, KDODIOJICAM);
+                        this.AddSpell_StealSpell(ref GStack_220, ref local_68, HJAHJKMGMKA.FDAKPCLMKNE, KDODIOJICAM);
                     }
                 }
                 iVar4 = this_00[iVar7];
@@ -21535,7 +21532,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void AddSpell_StealSpell(AppliedSpellStr JKAPBKMDFHI, StringBuilder KDPKPPOJMPD, int JMJAJCAADPM, bool KDODIOJICAM)
+    public void AddSpell_StealSpell(ref AppliedSpellStr JKAPBKMDFHI, ref StringBuilder KDPKPPOJMPD, int JMJAJCAADPM, bool KDODIOJICAM)
     {
         int uVar1;
         int iVar3;
@@ -21581,8 +21578,8 @@ public class BattlePawn : Pawn
         local_3d0 = JKAPBKMDFHI;
         local_3d0.mValue = 0;
         local_3d0.mUID = iVar12;
-        this.InnerApplySpell(local_3d0, 0, KDPKPPOJMPD, KDODIOJICAM);
-        this.InnerApplySpell_EffectAndUI(local_3d0);
+        this.InnerApplySpell(ref local_3d0, 0, ref KDPKPPOJMPD, KDODIOJICAM);
+        this.InnerApplySpell_EffectAndUI(ref local_3d0);
         pIVar10 = this.JJOEMLCGIMD;
         uVar1 = this.GJKDCMJNDBP;
         var auStack_588 = local_3d0;
@@ -21622,7 +21619,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void AddSpell(BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, StringBuilder KDPKPPOJMPD)
+    public void AddSpell(ref BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, ref StringBuilder KDPKPPOJMPD)
     {
         int iVar1;
         int uVar2;
@@ -21695,8 +21692,8 @@ public class BattlePawn : Pawn
                         auStack_638 = local_3d0;
                         GStack_218 = auStack_638;
                         this_00.Add(GStack_218);
-                        this.InnerApplySpell(local_3d0, MGAIOOEAMNK, KDPKPPOJMPD, KDODIOJICAM);
-                        this.InnerApplySpell_EffectAndUI(local_3d0);
+                        this.InnerApplySpell(ref local_3d0, MGAIOOEAMNK, ref KDPKPPOJMPD, KDODIOJICAM);
+                        this.InnerApplySpell_EffectAndUI(ref local_3d0);
                         pIVar15 = this.JJOEMLCGIMD;
                         uVar2 = this.GJKDCMJNDBP;
                         auStack_638 = local_3d0;
@@ -21719,8 +21716,8 @@ public class BattlePawn : Pawn
             GStack_218 = auStack_638;
             this_00.Add(GStack_218);
         }
-        this.InnerApplySpell(local_3d0, MGAIOOEAMNK, KDPKPPOJMPD, KDODIOJICAM);
-        this.InnerApplySpell_EffectAndUI(local_3d0);
+        this.InnerApplySpell(ref local_3d0, MGAIOOEAMNK, ref KDPKPPOJMPD, KDODIOJICAM);
+        this.InnerApplySpell_EffectAndUI(ref local_3d0);
         pIVar15 = this.JJOEMLCGIMD;
         uVar2 = this.GJKDCMJNDBP;
         auStack_638 = local_3d0;
@@ -21730,7 +21727,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void ApplySpell(BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, StringBuilder KDPKPPOJMPD)
+    public void ApplySpell(ref BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, ref StringBuilder KDPKPPOJMPD)
     {
         bool bVar1;
         int AGPPIFAPBJM;
@@ -21790,10 +21787,10 @@ public class BattlePawn : Pawn
                         var aGStack_588_sp = local_3d0;
                         GStack_218 = aGStack_588_sp;
                         this_00.Add(GStack_218);
-                        bVar1 = this.InnerApplySpell(local_3d0, MGAIOOEAMNK, KDPKPPOJMPD, KDODIOJICAM);
+                        bVar1 = this.InnerApplySpell(ref local_3d0, MGAIOOEAMNK, ref KDPKPPOJMPD, KDODIOJICAM);
                         if (bVar1)
                         {
-                            this.InnerApplySpell_EffectAndUI(local_3d0);
+                            this.InnerApplySpell_EffectAndUI(ref local_3d0);
                         }
                         return;
                     }
@@ -21811,10 +21808,10 @@ public class BattlePawn : Pawn
             GStack_218 = aGStack_588_sp;
             this_00.Add(GStack_218);
         }
-        bVar1 = this.InnerApplySpell(local_3d0, MGAIOOEAMNK, KDPKPPOJMPD, KDODIOJICAM);
+        bVar1 = this.InnerApplySpell(ref local_3d0, MGAIOOEAMNK, ref KDPKPPOJMPD, KDODIOJICAM);
         if (bVar1)
         {
-            this.InnerApplySpell_EffectAndUI(local_3d0);
+            this.InnerApplySpell_EffectAndUI(ref local_3d0);
         }
         return;
     }
@@ -22058,7 +22055,7 @@ public class BattlePawn : Pawn
         return auStack_578.mSpellInfo.mTableID;
     }
 
-    public Vector3 GetAttackGuideOffset()
+    public override Vector3 GetAttackGuideOffset()
     {
         return LEIHBCALGMG;
     }
@@ -22073,7 +22070,7 @@ public class BattlePawn : Pawn
         return this.NGKBPOHCEEK;
     }
 
-    public Vector2 GetGotoBackPosition(AppliedSpellStr JKAPBKMDFHI)
+    public Vector2 GetGotoBackPosition(ref AppliedSpellStr JKAPBKMDFHI)
     {
         int iVar1;
         int iVar2;
@@ -22197,14 +22194,14 @@ public class BattlePawn : Pawn
             {
                 GStack_218 = new();
                 GStack_218.mSourcePawnUID = this.GetUID();
-                VVar5 = this.GetRevivalPosition(GStack_218, false);
+                VVar5 = this.GetRevivalPosition(ref GStack_218, false);
                 return VVar5;
             }
         }
         return Vector2.zero;
     }
 
-    public Vector2 GetKnockBackPosition(AppliedSpellStr JKAPBKMDFHI)
+    public Vector2 GetKnockBackPosition(ref AppliedSpellStr JKAPBKMDFHI)
     {
         int iVar1;
         int iVar2;
@@ -22303,7 +22300,7 @@ public class BattlePawn : Pawn
         return this.HHIGPAHGHJK;
     }
 
-    public Vector2 GetPullPosition(AppliedSpellStr JKAPBKMDFHI)
+    public Vector2 GetPullPosition(ref AppliedSpellStr JKAPBKMDFHI)
     {
         BattlePartyManager this_00;
         BattlePawn pBVar1;
@@ -22351,7 +22348,7 @@ public class BattlePawn : Pawn
         return VVar6;
     }
 
-    public Vector2 GetPushOutPosition(AppliedSpellStr JKAPBKMDFHI)
+    public Vector2 GetPushOutPosition(ref AppliedSpellStr JKAPBKMDFHI)
     {
         Vector2 pVVar1;
         GameDefine.EDIRECTION KDKICOPMFKN;
@@ -22784,27 +22781,27 @@ public class BattlePawn : Pawn
             switch (GStack_3d8.mSpellInfo.mFunctionTypeEnum)
             {
                 case ESPELL_FUNCTION_TYPE.FUNCTION_1:
-                    this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                    this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                     GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                    this.InnerApplySpell_Function_1(GStack_3d8, 0, false, local_220);
+                    this.InnerApplySpell_Function_1(ref GStack_3d8, 0, false, ref local_220);
                     iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                     break;
                 case ESPELL_FUNCTION_TYPE.FUNCTION_2:
-                    this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                    this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                     GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                    this.InnerApplySpell_Function_2(GStack_3d8, 0, KDPKPPOJMPD);
+                    this.InnerApplySpell_Function_2(ref GStack_3d8, 0, ref KDPKPPOJMPD);
                     iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                     break;
                 case ESPELL_FUNCTION_TYPE.FUNCTION_3:
-                    this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                    this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                     GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                    this.InnerApplySpell_Function_3(GStack_3d8, 0, KDPKPPOJMPD);
+                    this.InnerApplySpell_Function_3(ref GStack_3d8, 0, ref KDPKPPOJMPD);
                     iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                     break;
                 case ESPELL_FUNCTION_TYPE.FUNCTION_4:
-                    this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                    this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                     GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                    this.InnerApplySpell_Function_4(GStack_3d8, 0, KDPKPPOJMPD);
+                    this.InnerApplySpell_Function_4(ref GStack_3d8, 0, ref KDPKPPOJMPD);
                     iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                     break;
                 default:
@@ -22851,27 +22848,27 @@ public class BattlePawn : Pawn
                     switch (GStack_3d8.mSpellInfo.mFunctionTypeEnum)
                     {
                         case ESPELL_FUNCTION_TYPE.FUNCTION_1:
-                            this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                            this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                             GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                            this.InnerApplySpell_Function_1(GStack_3d8, 0, false, local_220);
+                            this.InnerApplySpell_Function_1(ref GStack_3d8, 0, false, ref local_220);
                             iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                             break;
                         case ESPELL_FUNCTION_TYPE.FUNCTION_2:
-                            this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                            this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                             GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                            this.InnerApplySpell_Function_2(GStack_3d8, 0, KDPKPPOJMPD);
+                            this.InnerApplySpell_Function_2(ref GStack_3d8, 0, ref KDPKPPOJMPD);
                             iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                             break;
                         case ESPELL_FUNCTION_TYPE.FUNCTION_3:
-                            this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                            this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                             GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                            this.InnerApplySpell_Function_3(GStack_3d8, 0, KDPKPPOJMPD);
+                            this.InnerApplySpell_Function_3(ref GStack_3d8, 0, ref KDPKPPOJMPD);
                             iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                             break;
                         case ESPELL_FUNCTION_TYPE.FUNCTION_4:
-                            this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                            this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                             GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                            this.InnerApplySpell_Function_4(GStack_3d8, 0, KDPKPPOJMPD);
+                            this.InnerApplySpell_Function_4(ref GStack_3d8, 0, ref KDPKPPOJMPD);
                             iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                             break;
                         default:
@@ -22921,27 +22918,27 @@ public class BattlePawn : Pawn
                 switch (GStack_3d8.mSpellInfo.mFunctionTypeEnum)
                 {
                     case ESPELL_FUNCTION_TYPE.FUNCTION_1:
-                        this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                        this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                         GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                        this.InnerApplySpell_Function_1(GStack_3d8, 0, false, local_220);
+                        this.InnerApplySpell_Function_1(ref GStack_3d8, 0, false, ref local_220);
                         iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                         break;
                     case ESPELL_FUNCTION_TYPE.FUNCTION_2:
-                        this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                        this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                         GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                        this.InnerApplySpell_Function_2(GStack_3d8, 0, KDPKPPOJMPD);
+                        this.InnerApplySpell_Function_2(ref GStack_3d8, 0, ref KDPKPPOJMPD);
                         iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                         break;
                     case ESPELL_FUNCTION_TYPE.FUNCTION_3:
-                        this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                        this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                         GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                        this.InnerApplySpell_Function_3(GStack_3d8, 0, KDPKPPOJMPD);
+                        this.InnerApplySpell_Function_3(ref GStack_3d8, 0, ref KDPKPPOJMPD);
                         iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                         break;
                     case ESPELL_FUNCTION_TYPE.FUNCTION_4:
-                        this.InnerRemoveSpell_RollbackValue(GStack_3d8);
+                        this.InnerRemoveSpell_RollbackValue(ref GStack_3d8);
                         GStack_3d8.mSpellInfo.mChangeValue01 = KEMPMBMHCOD;
-                        this.InnerApplySpell_Function_4(GStack_3d8, 0, KDPKPPOJMPD);
+                        this.InnerApplySpell_Function_4(ref GStack_3d8, 0, ref KDPKPPOJMPD);
                         iVar20 = GStack_3d8.mSpellInfo.mChangeValue01;
                         break;
                     default:
@@ -22978,7 +22975,7 @@ public class BattlePawn : Pawn
                 if ((JMJAJCAADPM) == (-(1)))
                 {
                     JKAPBKMDFHI = GStack_3d8;
-                    this.ApplyShield(JKAPBKMDFHI, MGAIOOEAMNK);
+                    this.ApplyShield(ref JKAPBKMDFHI, MGAIOOEAMNK);
                 }
                 else
                 {
@@ -23011,7 +23008,7 @@ public class BattlePawn : Pawn
         }
     }
 
-    public BattlePawn.ESPELL_APPLY_RESULT_TYPE InnerCheckChangeSpell(BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, StringBuilder KDPKPPOJMPD)
+    public BattlePawn.ESPELL_APPLY_RESULT_TYPE InnerCheckChangeSpell(ref BattlePawnSpellStr JKAPBKMDFHI, int MGAIOOEAMNK, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP, int NPOCFFFCIAP, bool KDODIOJICAM, ref StringBuilder KDPKPPOJMPD)
     {
         int iVar1;
         List<int> this_00;
@@ -23062,7 +23059,7 @@ public class BattlePawn : Pawn
                             }
                         }
                     }
-                    this.AddSpell(JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, KDPKPPOJMPD);
+                    this.AddSpell(ref JKAPBKMDFHI, MGAIOOEAMNK, EDIFHAKIJBE, PGEGPHLCPMC, OPDMOBPPOEK, GNAKMFPEHFP, NPOCFFFCIAP, KDODIOJICAM, ref KDPKPPOJMPD);
                     return BattlePawn.ESPELL_APPLY_RESULT_TYPE.SUCCESS;
                 }
                 iVar4 = (iVar4) + (1);
@@ -23071,7 +23068,7 @@ public class BattlePawn : Pawn
         return BattlePawn.ESPELL_APPLY_RESULT_TYPE.NONE;
     }
 
-    public void Notify_ResistanceSpell(BattlePawnSpellStr JKAPBKMDFHI, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP)
+    public void Notify_ResistanceSpell(ref BattlePawnSpellStr JKAPBKMDFHI, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP)
     {
         int iVar1;
         TableManager pTVar2;
@@ -23785,7 +23782,7 @@ public class BattlePawn : Pawn
             pIVar11 = this.JJOEMLCGIMD;
             pIVar11.Remove(uVar6);
             JKAPBKMDFHI = GStack_1f8;
-            this.InnerRemoveSpell_EffectAndUI(JKAPBKMDFHI);
+            this.InnerRemoveSpell_EffectAndUI(ref JKAPBKMDFHI);
             if ((GStack_1f8.mSpellInfo.mFunctionTypeEnum) == ESPELL_FUNCTION_TYPE.FUNCTION_11)
             {
                 this.ReleaseNotActionState();
@@ -23926,7 +23923,7 @@ public class BattlePawn : Pawn
         }
     }
 
-    public bool InnerCheckApplySpell_HaveSpell(BattlePawnSpellStr JKAPBKMDFHI)
+    public bool InnerCheckApplySpell_HaveSpell(ref BattlePawnSpellStr JKAPBKMDFHI)
     {
         bool bVar4;
         int iVar5;
@@ -24136,7 +24133,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void InnerApplySpell_EffectAndUI(AppliedSpellStr JKAPBKMDFHI)
+    public void InnerApplySpell_EffectAndUI(ref AppliedSpellStr JKAPBKMDFHI)
     {
         ESPELL_TEXT_SHOW_TYPE bVar1;
         bool bVar3;
@@ -24289,8 +24286,8 @@ public class BattlePawn : Pawn
             iVar4 = pBVar7.GetHPValue_Current();
             if (((iVar4) < (1)) && ((JKAPBKMDFHI.mSpellInfo.mTypeEnum) != ESPELL_TYPE.INSTANT_DEATH))
             {
-                this.InnerApplySpell_CustomSpellEffect(JKAPBKMDFHI);
-                this.PlaySpellShaderEffect(JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Apply);
+                this.InnerApplySpell_CustomSpellEffect(ref JKAPBKMDFHI);
+                this.PlaySpellShaderEffect(ref JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Apply);
                 this_02 = BattleChartManager.Instance;
                 iVar4 = this.GetUID();
                 if ((this_02) != (null))
@@ -24325,8 +24322,8 @@ public class BattlePawn : Pawn
             OHHLEPDKMCN = new();
             pUVar5.ShowSpellTextByShowType(bVar1, pBVar6, pMVar12, 0, OHHLEPDKMCN);
         }
-        this.InnerApplySpell_CustomSpellEffect(JKAPBKMDFHI);
-        this.PlaySpellShaderEffect(JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Apply);
+        this.InnerApplySpell_CustomSpellEffect(ref JKAPBKMDFHI);
+        this.PlaySpellShaderEffect(ref JKAPBKMDFHI, GameDefine.ESpellTimingForShaderEffect.Apply);
         this_02 = BattleChartManager.Instance;
         iVar4 = this.GetUID();
         if ((this_02) != (null))
@@ -24341,7 +24338,7 @@ public class BattlePawn : Pawn
         }
     }
 
-    public void InnerApplySpell_CustomSpellEffect(AppliedSpellStr JKAPBKMDFHI)
+    public void InnerApplySpell_CustomSpellEffect(ref AppliedSpellStr JKAPBKMDFHI)
     {
         bool bVar2;
         int iVar3;
@@ -25263,7 +25260,7 @@ public class BattlePawn : Pawn
             NDJCGBPNBFM = -(1.0f);
             LDKCHIGCKMO = MFNPGDNGJEN;
         }
-        routine = pBVar10.CoroutineGameSpeedEvent(HEHNOGJAGJD, NDJCGBPNBFM, MFNPGDNGJEN, LDKCHIGCKMO);
+        routine = CoroutineGameSpeedEvent(HEHNOGJAGJD, NDJCGBPNBFM, MFNPGDNGJEN, LDKCHIGCKMO);
         this.StartCoroutine(routine);
         return;
     }

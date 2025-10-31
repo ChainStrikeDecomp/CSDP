@@ -332,4 +332,10 @@ public class PawnResource
     {
         return null;
     }
+
+    public virtual void SetResourceID_CommonResource(EPARTY_TYPE ALPCFOBOJJK, ref JoinBattleCharacterStr GBOKKMKAPFM)
+    {
+        return;
+    }
+
 }

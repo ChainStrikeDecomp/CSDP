@@ -6,7 +6,7 @@ public class ScreenFlashManager : MonoSingletonT<ScreenFlashManager>
 {
     private Coroutine MBKOEKDCPJI;
 
-    public void PlayScreenFlash(DamageScreenFlashStr FNHJLFBLNKO)
+    public void PlayScreenFlash(ref DamageScreenFlashStr FNHJLFBLNKO)
     {
         ScreenFlashManager this_00;
         IEnumerator routine;

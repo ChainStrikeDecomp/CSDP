@@ -129,16 +129,16 @@ public class BattlePawnResource : PawnResource
         this.JJIBKEJDINO = this_02;
         this.PODKGCPKEGF = JOLNENHDAAN;
         this.DFCHAKNAAID = JOLNENHDAAN as BattlePawn;
-        this.SetResourceID_CommonResource(ALPCFOBOJJK, GBOKKMKAPFM);
+        this.SetResourceID_CommonResource(ALPCFOBOJJK, ref GBOKKMKAPFM);
         pLVar2 = LoadingTimeProfiler.Instance;
         pGVar3 = Array.Empty<object>();
         pSVar4 = UtilityClass.StrFormat("Pawn Skill", pGVar3);
         if ((pLVar2) != (null))
         {
             pLVar2.ProfilingLoad(pSVar4);
-            this.SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType.Base, GBOKKMKAPFM);
-            this.SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType.Coop, GBOKKMKAPFM);
-            this.SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType.Equipment, GBOKKMKAPFM);
+            this.SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType.Base, ref GBOKKMKAPFM);
+            this.SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType.Coop, ref GBOKKMKAPFM);
+            this.SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType.Equipment, ref GBOKKMKAPFM);
             this.MakeCustomSpellEffect();
             pLVar2 = LoadingTimeProfiler.Instance;
             pGVar3 = Array.Empty<object>();
@@ -254,7 +254,7 @@ public class BattlePawnResource : PawnResource
         return;
     }
 
-    public void SetResourceID_CommonResource(EPARTY_TYPE ALPCFOBOJJK, JoinBattleCharacterStr GBOKKMKAPFM)
+    public override void SetResourceID_CommonResource(EPARTY_TYPE ALPCFOBOJJK, ref JoinBattleCharacterStr GBOKKMKAPFM)
     {
         int iVar3;
         bool bVar4;
@@ -534,7 +534,7 @@ public class BattlePawnResource : PawnResource
         return;
     }
 
-    public void SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType OAHNMHADEGA, JoinBattleCharacterStr GBOKKMKAPFM)
+    public void SetResourceID_SkillResource(BattlePawnResource.ESkillResourceLoadType OAHNMHADEGA, ref JoinBattleCharacterStr GBOKKMKAPFM)
     {
         float fVar1;
         float fVar2;
@@ -1861,7 +1861,7 @@ public class BattlePawnResource : PawnResource
         return;
     }
 
-    public EffectData GetCurrent_SpecialDamage(BattlePawn FMDACMJKPGK, int CGJMPPHBDIJ, int BPBEAEPEJDM, Vector3 LOAFJAFLDFN)
+    public EffectData GetCurrent_SpecialDamage(BattlePawn FMDACMJKPGK, int CGJMPPHBDIJ, int BPBEAEPEJDM, out Vector3 LOAFJAFLDFN)
     {
         int uVar1;
         int iVar2;
@@ -2590,6 +2590,33 @@ public class BattlePawnResource : PawnResource
             uVar8 = (uVar8) + (1);
             pEVar11[uVar8_i] = null;
         }
+    }
+
+    public override void SetAnimatorController(Animator KCDHDCAKBKN)
+    {
+        RuntimeAnimatorController value;
+        value = this.MIJHJOGNFMD.mController;
+        if ((value) == (null))
+        {
+            return;
+        }
+        KCDHDCAKBKN.runtimeAnimatorController = value;
+        return;
+    }
+
+    public override GameObject GetGameobjectProvation()
+    {
+        return this.KCKJNCNJJLC;
+    }
+
+    public override RuntimeAnimatorController GetSkillAnimator()
+    {
+        return this.MIJHJOGNFMD.mSkillController;
+    }
+
+    public override Transform GetTransformProvocationBone()
+    {
+        return this.IEAAMEHGJLF;
     }
 
 }

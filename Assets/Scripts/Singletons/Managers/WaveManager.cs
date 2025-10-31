@@ -261,7 +261,7 @@ public class WaveManager : SingletonT<WaveManager>
             pDVar7.mIsSelected = true;
             iVar2 = pBVar8.GetUID();
             GPHGFFEOMMD.AddMember(iVar2, true);
-            pBVar8.ResetWaveBattlePawn(GStack_b0);
+            pBVar8.ResetWaveBattlePawn(ref GStack_b0);
         LAB_018fb118:
             iVar9 = (iVar9) + (1);
         } while (true);
