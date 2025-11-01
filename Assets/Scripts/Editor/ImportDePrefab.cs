@@ -235,6 +235,30 @@ public class ImportDePrefab : EditorWindow
 
         // 3. apply references and asset references as well as properties.
         ApplyComponentPropertiesRecursive(inputAsset);
+
+        // 4. reapply rotations to all Transform objects
+        ApplyComponentRotations(inputAsset);
+    }
+
+    private void ApplyComponentRotations(SerializedPrefabAsset asset)
+    {
+        foreach (var component in asset.components)
+        {
+            var sourceComponent = createdComponentMap[$"{component.collection}:{component.pathId}"];
+
+            if (component.className != "Transform") continue;
+            var rotX = float.Parse(component.propertyReprs["m_LocalEulerAnglesHint.x"].Split('(')[1].Split(')')[0]);
+            var rotY = float.Parse(component.propertyReprs["m_LocalEulerAnglesHint.y"].Split('(')[1].Split(')')[0]);
+            var rotZ = float.Parse(component.propertyReprs["m_LocalEulerAnglesHint.z"].Split('(')[1].Split(')')[0]);
+
+            var quat = Quaternion.Euler(rotX, rotY, rotZ);
+            SetViaSerializedObject("m_LocalRotation", sourceComponent, quat);
+        }
+
+        foreach (var child in asset.children)
+        {
+            ApplyComponentRotations(child);
+        }
     }
 
     private void ApplyComponentPropertiesRecursive(SerializedPrefabAsset asset)
@@ -593,6 +617,8 @@ public class ImportDePrefab : EditorWindow
             case "Quaternion":
                 if (value is Vector4 vec4Value)
                     unityProperty.quaternionValue = new Quaternion(vec4Value.x, vec4Value.y, vec4Value.z, vec4Value.w);
+                else if (value is Quaternion quatValue)
+                    unityProperty.quaternionValue = quatValue;
                 else
                     Debug.LogWarning($"Could not construct Quaternion value from input value {value}.");
                 break;
@@ -718,7 +744,13 @@ public class ImportDePrefab : EditorWindow
             var newComponent = createdObjectMap[did].AddComponent(typeMap[component.className]);
             if (newComponent == null)
             {
-                newComponent = createdObjectMap[did].GetComponent(typeMap[component.className]);
+                try
+                {
+                    newComponent = createdObjectMap[did].GetComponent(typeMap[component.className]);
+                } catch (ArgumentException)
+                {
+                    Debug.LogWarning($"Type {typeMap[component.className].Name} could not be created or retrieved.");
+                }
             }
             createdComponentMap[cdid] = newComponent;
         }
