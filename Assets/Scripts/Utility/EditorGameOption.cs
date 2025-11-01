@@ -724,13 +724,14 @@ public class EditorGameOption : MonoBehaviour
         EditorGameOption._OJKAHBJEAAD_k__BackingField = pOVar6;
         pOVar6 = EditorGameOption._OJKAHBJEAAD_k__BackingField;
         bVar2 = pOVar6 == null;
-        EditorGameOption._MPOBFHDHOFL_k__BackingField = bVar2;
+        EditorGameOption._MPOBFHDHOFL_k__BackingField = !bVar2;
         bVar2 = this.mProtoBufRealTimePvp;
         EditorGameOption._GOPCLJJECFB_k__BackingField = bVar2;
         pSVar7 = this.mReplayRealTimePvpUserID;
         EditorGameOption._FPADLENFOLL_k__BackingField = pSVar7;
         pSVar7 = this.mReplayRealTimePvpMatchKey;
         EditorGameOption._OFCJDJLFPOL_k__BackingField = pSVar7;
+        ParticleSystem p;
         if ((EditorGameOption._MPOBFHDHOFL_k__BackingField) == (false))
         {
             cVar5 = EditorGameOption._MLPPGBJPKGB_k__BackingField;

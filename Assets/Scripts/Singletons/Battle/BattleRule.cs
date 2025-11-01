@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using Tutorial;
 using UnityEngine;
+using UnityEngine.UIElements;
 using static GameDefine;
 
 public class BattleRule : MonoSingletonT<BattleRule>
@@ -355,177 +356,301 @@ public class BattleRule : MonoSingletonT<BattleRule>
 
     private void Inner_Destroy_ActivePassive_TurnEnd4()
     {
-        throw new NotImplementedException();
+        this.JGGACKEACGB.Clear();
+        this.JGGACKEACGB = null;
+        return;
     }
 
     private void Inner_Destroy_ActivePassive_TurnEnd2()
     {
-        throw new NotImplementedException();
+        this.JCEGFDOBAAL.Clear();
+        this.JCEGFDOBAAL = null;
+        return;
     }
 
     private void Inner_Destroy_ActivePassive_TurnEnd1()
     {
-        throw new NotImplementedException();
+        this.FLCJADDDCIE.Clear();
+        this.FLCJADDDCIE = null;
+        return;
     }
 
     private void Inner_Destroy_Reduce_SkillCoolTime()
     {
-        throw new NotImplementedException();
+        this.ResetUsedActiveSkillInfo();
+        this.AJPOHJNGPPB.Clear();
+        return;
     }
 
     private void Inner_Destroy_Show_EndRound_Direction()
     {
-        throw new NotImplementedException();
+        this.BDKLJGFFIGE.Clear();
+        this.BDKLJGFFIGE = null;
+        return;
     }
 
     private void Inner_Destroy_ApplyPassive_PreMissionCheck_3()
     {
-        throw new NotImplementedException();
+        this.JDDEJMHAMBN.Clear();
+        this.JDDEJMHAMBN = null;
+        return;
     }
 
     private void Inner_Destroy_ApplyPassive_PreMissionCheck_1()
     {
-        throw new NotImplementedException();
+        this.OOGLCKFLPAG.Clear();
+        this.OOGLCKFLPAG = null;
+        return;
     }
 
     private void Inner_Destroy_Reduce_SpellKeepTurn()
     {
-        throw new NotImplementedException();
+        this.JAJMEJJDNKL.Clear();
+        this.JAJMEJJDNKL = null;
+        this.NAJLILDIHHB = 0;
+        return;
     }
 
     private void Inner_Destroy_ApplyPassive_ReachDestination()
     {
-        throw new NotImplementedException();
+        this.OBKAPKOJMKJ.Clear();
+        this.OBKAPKOJMKJ = null;
+        return;
     }
 
     private void Inner_Destroy_Remain_MoveToPos()
     {
-        throw new NotImplementedException();
+        this.BGKHDLOIEOJ = false;
+        this.FNFFEJODFAA.Clear();
+        this.FNFFEJODFAA = null;
+        return;
     }
 
     private void Inner_Destroy_TargetAction_Waiting_CounterAttack()
     {
-        throw new NotImplementedException();
+        this.InitCounterAttackInfo();
+        this.NCHKHFJFABF.Clear();
+        this.NCHKHFJFABF = null;
+        return;
     }
 
     private void Inner_Destroy_TargetAction_ActiveSkillTarget_FinalHitSkill()
     {
-        throw new NotImplementedException();
+        this.AKDHMIHJDJI.Clear();
+        this.AKDHMIHJDJI = null;
+        return;
     }
 
     private void Inner_Destroy_AttackerAction()
     {
-        throw new NotImplementedException();
+        int length;
+        StringBuilder this_00;
+
+        this.FMDCMNLKNGL.Clear();
+        this.FMDCMNLKNGL = null;
+        this.DIJDNAHFGBP.Clear();
+        this.DIJDNAHFGBP = null;
+        this.GFMMGELBDBP.Clear();
+        this.GFMMGELBDBP = null;
+        this.MNDJGBPONAG.Clear();
+        this.MNDJGBPONAG = null;
+        this.MIMMJFJDLGJ.Clear();
+        this.MIMMJFJDLGJ = null;
+        this.DENCPFEPDIA.Clear();
+        this_00 = this.EBMOJMIMMKE;
+        this.DENCPFEPDIA = null;
+        if ((this_00) != (null))
+        {
+            length = this_00.Length;
+            this_00.Remove(0, length);
+            this.EBMOJMIMMKE = null;
+        }
+        return;
     }
 
     private void Inner_Destroy_ApplyKeepHeal()
     {
-        throw new NotImplementedException();
+        this.IEIKOMEPBEG.Clear();
+        this.IEIKOMEPBEG = null;
+        this.OJJJLMKCABA.Clear();
+        this.OJJJLMKCABA = null;
+        return;
     }
 
     private void Inner_Destroy_ApplyKeepDamage()
     {
-        throw new NotImplementedException();
+        this.DNGIEMJLEHP.Clear();
+        this.DNGIEMJLEHP = null;
+        this.PJLJPKFJCCI.Clear();
+        this.PJLJPKFJCCI = null;
+        return;
     }
 
     private void Inner_Destroy_ActivePassive_TurnStart()
     {
-        throw new NotImplementedException();
+        this.EMBOANCFHAL.Clear();
+        this.EMBOANCFHAL = null;
+        return;
     }
 
     private void Inner_Destroy_ActivePassive_RoundStart()
     {
-        throw new NotImplementedException();
+        this.MIABLBBPFOC.Clear();
+        this.MIABLBBPFOC = null;
+        return;
     }
 
     private void Inner_Awake_ActivePassive_TurnEnd4()
     {
-        throw new NotImplementedException();
+        this.JGGACKEACGB = new();
+        return;
     }
 
     private void Inner_Awake_ActivePassive_TurnEnd2()
     {
-        throw new NotImplementedException();
+        this.JCEGFDOBAAL = new();
+        return;
     }
 
     private void Inner_Awake_ActivePassive_TurnEnd1()
     {
-        throw new NotImplementedException();
+        this.FLCJADDDCIE = new();
+        this.PELCFJHFEDC = 0;
+        return;
     }
 
     private void Inner_Awake_Reduce_SkillCoolTime()
     {
-        throw new NotImplementedException();
+        this.AJPOHJNGPPB = new();
+        return;
     }
 
     private void Inner_Awake_Show_EndRound_Direction()
     {
-        throw new NotImplementedException();
+        this.BDKLJGFFIGE = new();
+        return;
     }
 
     private void Inner_Awake_ApplyPassive_PreMissionCheck_3()
     {
-        throw new NotImplementedException();
+        List<int> this_00;
+
+        this_00 = new();
+        this.JDDEJMHAMBN = this_00;
+        return;
     }
 
     private void Inner_Awake_ApplyPassive_PreMissionCheck_1()
     {
-        throw new NotImplementedException();
+        List<int> this_00;
+
+        this_00 = new();
+        this.OOGLCKFLPAG = this_00;
+        return;
     }
 
     private void Inner_Awake_Reduce_SpellKeepTurn()
     {
-        throw new NotImplementedException();
+        this.JAJMEJJDNKL = new();
+        this.NAJLILDIHHB = 0;
+        return;
     }
 
     private void Inner_Awake_ApplyPassive_ReachDestination()
     {
-        throw new NotImplementedException();
+        this.OBKAPKOJMKJ = new();
+        return;
     }
 
     private void Inner_Awake_Remain_MoveToPos()
     {
-        throw new NotImplementedException();
+        this.BGKHDLOIEOJ = false;
+        this.FNFFEJODFAA = new();
+        return;
     }
 
     private void InitCounterAttackInfo()
     {
-        throw new NotImplementedException();
+        this.PJDAGPPLHJB = 0;
+        this.APKKFJABHIL = 0;
+        this.NCHKHFJFABF.Clear();
+        return;
     }
 
     private void Inner_Awake_TargetAction_ActiveSkillTarget_FinalHitSkill()
     {
-        throw new NotImplementedException();
+        this.AKDHMIHJDJI = new();
+        return;
     }
 
     private void Inner_Awake_AttackerAction()
     {
-        throw new NotImplementedException();
+        int length;
+        List<int> pLVar1;
+        StringBuilder this_00;
+
+        pLVar1 = new();
+        this.FMDCMNLKNGL = pLVar1;
+        pLVar1 = new();
+        this.DIJDNAHFGBP = pLVar1;
+        this.GFKPHNPCPDG = false;
+        pLVar1 = new();
+        this.GFMMGELBDBP = pLVar1;
+        pLVar1 = new();
+        this.MNDJGBPONAG = pLVar1;
+        pLVar1 = new();
+        this.MIMMJFJDLGJ = pLVar1;
+        pLVar1 = new();
+        this_00 = this.EBMOJMIMMKE;
+        this.DENCPFEPDIA = pLVar1;
+        this.mCoopOverlapDamageValue = 0;
+        this.mCoopOverlapShareDamageValue = 0;
+        if ((this_00) != (null))
+        {
+            length = this_00.Length;
+            this_00.Remove(0, length);
+            this.EBMOJMIMMKE.AppendFormat("{0}_{1}", "camerashake", "1100");
+            return;
+        }
     }
 
     private void Inner_Awake_ApplyKeepHeal()
     {
-        throw new NotImplementedException();
+        this.IEIKOMEPBEG = new();
+        this.OJJJLMKCABA = new();
+        return;
     }
 
     private void Inner_Awake_ApplyKeepDamage()
     {
-        throw new NotImplementedException();
+        this.DNGIEMJLEHP = new();
+        this.PJLJPKFJCCI = new();
+        return;
     }
 
     private void Inner_Awake_ActivePassive_TurnStart()
     {
-        throw new NotImplementedException();
+        this.EMBOANCFHAL = new();
+        return;
     }
 
     private void Inner_Awake_ActivePassive_RoundStart()
     {
-        throw new NotImplementedException();
+        List<int> this_00;
+
+        this_00 = new();
+        this.MIABLBBPFOC = this_00;
+        return;
     }
 
     private void Inner_Awake_ActivePassive_TutorialPrequelBattle()
     {
-        throw new NotImplementedException();
+        List<int> this_00;
+
+        this.LLHFKBLOJPI = false;
+        this_00 = new();
+        this.CLNPDGIIHKA = this_00;
+        return;
     }
 
     public BattleRule()

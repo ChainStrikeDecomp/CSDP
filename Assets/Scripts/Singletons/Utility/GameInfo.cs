@@ -1260,10 +1260,45 @@ public class GameInfo : SingletonT<GameInfo>
         return bVar1;
     }
 
-    private int GetCurrentChapterTypeForAutoBattle()
+    public int GetCurrentChapterTypeForAutoBattle()
     {
-        throw new NotImplementedException();
+        ChapterType iVar1;
+        int iVar2;
+        GameInfo pPVar3;
+        GameInfo pPVar4;
+        GameInfo pPVar5;
+        GameInfo pPVar6;
+        GameInfo pPVar7;
+
+        pPVar3 = GameInfo.Instance;
+        iVar1 = pPVar3.ENAGKEIJEAF.mType;
+        pPVar4 = GameInfo.Instance;
+        if ((pPVar4.ENAGKEIJEAF.mType) == ChapterType.Equipment)
+        {
+            pPVar5 = GameInfo.Instance;
+            if ((pPVar5._IFIBMNKBJKJ_k__BackingField.mTicket_type) == EGAME_GOODS_TYPE.EQUIP_CHALLENGE_TICKET)
+            {
+                return ((int)iVar1) + (100000);
+            }
+        }
+        pPVar6 = GameInfo.Instance;
+        if ((pPVar6) != (null))
+        {
+            iVar2 = (int) iVar1;
+            if ((pPVar6.ENAGKEIJEAF.mType) == ChapterType.Cronous)
+            {
+                pPVar7 = GameInfo.Instance;
+                iVar2 = ((int)iVar1) + (100000);
+                if ((pPVar7.ENAGKEIJEAF.mGrade) != ComplexType.HARD)
+                {
+                    iVar2 = (int)iVar1;
+                }
+            }
+            return iVar2;
+        }
+        return 0;
     }
+
 
     internal void SetAutoBattleLocal(bool LONICKFDBFN)
     {
