@@ -321,8 +321,11 @@ public class ImportDePrefab : EditorWindow
                             }
                             break;
                     }
-
-                    Debug.Log($"Successfully set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}.");
+                    if (property.Key == "m_Materials[0]")
+                    {
+                        Console.Write("abababa");
+                    }
+                    Debug.Log($"Successfully set property {property.Key} for target Component {sourceComponent?.GetType().FullName ?? "null?"} on GameObject {asset.assetName}.");
                 }
                 else if (property.Value.StartsWith("int("))
                 {
@@ -334,6 +337,18 @@ public class ImportDePrefab : EditorWindow
                     else
                     {
                         Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTarget} to int.");
+                    }
+                }
+                else if (property.Value.StartsWith("uint("))
+                {
+                    var propertyTarget = property.Value[5..^1];
+                    if (uint.TryParse(propertyTarget, out var intValue))
+                    {
+                        RecursiveSetProperty(property.Key, sourceComponent, intValue);
+                    }
+                    else
+                    {
+                        Debug.LogError($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not parse {propertyTarget} to uint.");
                     }
                 }
                 else if (property.Value.StartsWith("float("))
@@ -546,6 +561,7 @@ public class ImportDePrefab : EditorWindow
         switch (unityPropertyNonGeneric)
         {
             case "int":
+            case "short":
             case "byte":
             case "Enum":
             case "LayerMask":
@@ -592,6 +608,9 @@ public class ImportDePrefab : EditorWindow
             case "uint":
                 unityProperty.uintValue = Convert.ToUInt32(value);
                 break;
+            case "ushort":
+                unityProperty.uintValue = Convert.ToUInt16(value);
+                break;
             case "vector":
                 // unityProperty is a list. add this value to the list.
                 if (unityProperty.isArray && isArray)
@@ -624,29 +643,51 @@ public class ImportDePrefab : EditorWindow
         var serializedObject = new SerializedObject(unityObject);
         serializedObject.Update();
 
-        var isArray = false;
-        var targetPropertyName = propertyName;
-        var targetIndex = 0;
+        // propertyName will either be:
+        // 1. a fully-qualified property name which we can feed into FindProperty directly (e.g. `m_LocalRotation.x`)
+        // 2. an array-indexed property name which we need to index, potentially recursively
 
-        if (propertyName.Contains('[') && propertyName.EndsWith(']'))
+        if (!propertyName.Contains("["))
         {
-            isArray = true;
-            targetPropertyName = propertyName.Split('[')[0];
-            targetIndex = int.Parse(propertyName.Split('[')[1].Split(']')[0]);
-        }
-
-        var unityProperty = serializedObject.FindProperty(targetPropertyName);
-        if (unityProperty != null)
-        {
-            if (!SetSerializedProperty(unityProperty, value, isArray, targetIndex)) return null;
-            serializedObject.ApplyModifiedProperties();
-            Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
-            return serializedObject;
+            // fully-qualified name, handle normally
+            var unityProperty = serializedObject.FindProperty(propertyName);
+            if (unityProperty != null)
+            {
+                if (!SetSerializedProperty(unityProperty, value, false, 0)) return null;
+                serializedObject.ApplyModifiedProperties();
+                Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
+                return serializedObject;
+            }
+            else
+            {
+                Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
+            }
         }
         else
         {
-            Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
+            // array-indexed name, need to either access or create at index + set directly
+            // FOR NOW WE WILL ASSUME NO RECURSIVE ACCESS. likely need to fix later?
+            var baseProperty = serializedObject.FindProperty(propertyName.Split('[')[0]);
+            var targetIndex = int.Parse(propertyName.Split('[')[1].Split(']')[0]);
+            var unityProperty = baseProperty.GetArrayElementAtIndex(targetIndex);
+            if (!string.IsNullOrEmpty(propertyName.Split(']')[1]))
+            {
+                unityProperty = unityProperty.FindPropertyRelative(propertyName.Split(']')[1].Substring(1));
+            }
+            if (unityProperty != null)
+            {
+                if (!SetSerializedProperty(unityProperty, value, false, 0)) return null;
+                serializedObject.ApplyModifiedProperties();
+                Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
+                return serializedObject;
+            }
+            else
+            {
+                Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
+                Debug.LogWarning($"Array access details: base={propertyName.Split('[')[0]}, index={targetIndex}, inner={propertyName.Split(']')[1]}.");
+            }
         }
+
 
         return null;
     }
@@ -675,6 +716,10 @@ public class ImportDePrefab : EditorWindow
             }
 
             var newComponent = createdObjectMap[did].AddComponent(typeMap[component.className]);
+            if (newComponent == null)
+            {
+                newComponent = createdObjectMap[did].GetComponent(typeMap[component.className]);
+            }
             createdComponentMap[cdid] = newComponent;
         }
 
