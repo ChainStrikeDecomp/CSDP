@@ -305,7 +305,7 @@ public class ImportDePrefab : EditorWindow
                     var explicitType = "";
                     if (property.Value[6..^1].Split(',').Length > 1)
                     {
-                        explicitType = property.Value[6..^1].Split(',')[1].Trim();
+                        explicitType = property.Value[6..^1].Split(',')[2].Trim();
                     }
                     switch(explicitType)
                     {
@@ -859,13 +859,28 @@ public class ImportDePrefab : EditorWindow
         }
     }
 
-    private bool FindAssetByFilename(string filename, string extension = null)
+    private bool FindAssetByFilename(string filename, string path = null, string extension = null)
     {
         // TODO: this MUST consider the type of the asset.
         if (assetMap.ContainsKey(filename)) return true;
 
         if (extension == ".mat" && resourceMap.ContainsKey($"Material {filename}") && resourceMap[$"Material {filename}"] == "Create New") return true;
         if (extension == ".shader" && resourceMap.ContainsKey($"Shader {filename}") && resourceMap[$"Shader {filename}"] == "Create New") return true;
+
+        if (path != null)
+        {
+            if (Path.GetFileNameWithoutExtension($"Assets/Resources/{path}") == filename)
+            {
+                Debug.Log($"Found asset {filename} by direct reference {path}.");
+                assetMap[filename] = $"Assets/Resources/{path}";
+                return true;
+            }
+            else
+            {
+                Debug.LogWarning($"Could not find asset {filename} with direct reference {path}.");
+                return false;
+            }
+        }
 
         foreach (string file in Directory.EnumerateFiles("Assets/Resources", extension != null ? $"*{extension}" : "*.*", SearchOption.AllDirectories))
         {
@@ -893,7 +908,7 @@ public class ImportDePrefab : EditorWindow
         foreach (var dep in current.materialDeps)
         {
             var shader = Shader.Find(dep.shader.shaderName);
-            var materialExists = FindAssetByFilename(dep.material.materialName, ".mat");
+            var materialExists = FindAssetByFilename(dep.material.materialName, extension: ".mat");
 
             if (shader != null)
             {
@@ -939,7 +954,7 @@ public class ImportDePrefab : EditorWindow
                 {
                     var texturePath = materialProperty.Value[8..].Split(',')[0];
                     if (string.IsNullOrEmpty(texturePath)) continue;
-                    if (!FindAssetByFilename(texturePath, ".png"))
+                    if (!FindAssetByFilename(texturePath, extension: ".png"))
                     {
                         dependencyText.Add($"Texture {texturePath} for material {dep.material.materialName} does not exist.");
                     }
@@ -958,7 +973,7 @@ public class ImportDePrefab : EditorWindow
                 if (property.Value.StartsWith("asset("))
                 {
                     var propertyValues = property.Value[6..^1].Split(',');
-                    if (propertyValues[0] != "invalid" && !FindAssetByFilename(propertyValues[0], propertyValues.Length > 1 ? $".{propertyValues[1].Trim()}" : null))
+                    if (propertyValues[0] != "invalid" && !FindAssetByFilename(propertyValues[0], propertyValues[1].Trim(), propertyValues.Length > 2 ? $".{propertyValues[2].Trim()}" : null))
                         dependencyText.Add($"Asset reference to {property.Value} was unresolved for object with name {current.assetName}.");
                     else
                         Debug.Log($"Asset reference to {propertyValues[0]} on {current.assetName} exists.");
