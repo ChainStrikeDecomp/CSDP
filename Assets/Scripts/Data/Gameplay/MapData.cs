@@ -71,6 +71,11 @@ public class MapData : MonoBehaviour
         this.softKnee_Bloom = 0.5f;
     }
 
+    public void Awake()
+    {
+        throw new NotImplementedException();
+    }
+
     public void OnDestroy()
     {
         int iVar1;

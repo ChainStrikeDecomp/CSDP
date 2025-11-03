@@ -119,7 +119,9 @@ public class ImportDePrefab : EditorWindow
                 var shader = materialDeps[dep.Key].shader;
 
                 // create shader
-                string shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", "", $"{shader.shaderPath}.shader", "shader");
+                if (!Directory.Exists($"Assets/Resources/{shader.shaderPath}")) 
+                    Directory.CreateDirectory($"Assets/Resources/{shader.shaderPath}");
+                string shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", $"Assets/Resources/{shader.shaderPath}", $"{shader.shaderFileName}.shader", "shader");
                 if (shaderPath == "")
                 {
                     Debug.LogWarning("You must provide a path for the shader output.");
@@ -182,7 +184,9 @@ public class ImportDePrefab : EditorWindow
                 var shader = materialDeps[dep.Key].shader;
 
                 // create material
-                string materialPath = EditorUtility.SaveFilePanel("Select Material Output", "", $"{material.materialName}.mat", "mat");
+                if (!Directory.Exists($"Assets/Resources/{material.materialPath}"))
+                    Directory.CreateDirectory($"Assets/Resources/{material.materialPath}");
+                string materialPath = EditorUtility.SaveFilePanel("Select Material Output", $"Assets/Resources/{material.materialPath}", $"{material.materialName}.mat", "mat");
                 if (materialPath == "")
                 {
                     Debug.LogWarning("You must provide a path for the material output.");
@@ -513,6 +517,74 @@ public class ImportDePrefab : EditorWindow
                 var fieldValue = memberInfo.GetValue(target);
                 if (fieldValue == null)
                 {
+                    fieldValue = Array.CreateInstance(memberInfo.FieldType.GetElementType(), 0);
+                }
+                if (fieldValue == null)
+                {
+                    throw new Exception($"List field {memberInfo.Name} was null at rebuild time.");
+                }
+
+                var startIndex = propertyName.IndexOf('[') + 1;
+                var indexLen = propertyName.IndexOf(']') - startIndex;
+                var fieldIndexStr = propertyName.Substring(startIndex, indexLen);
+                if (!int.TryParse(fieldIndexStr, out var fieldNumber))
+                {
+                    throw new Exception($"List field {memberInfo.Name} references invalid field number {propertyName.Substring(propertyName.IndexOf('['), propertyName.IndexOf(']'))}.");
+                }
+
+                if (fieldValue.GetType().IsArray && fieldValue is Array arrayValue)
+                {
+                    if (arrayValue.Length < (fieldNumber + 1))
+                    {
+                        var newArrayValue = Array.CreateInstance(memberInfo.FieldType.GetElementType(), fieldNumber + 1);
+                        for (var index = 0; index < arrayValue.Length; index++)
+                        {
+                            newArrayValue.SetValue(arrayValue.GetValue(index), index);
+                        }
+                        arrayValue = newArrayValue;
+                        Debug.Log($"Expanded array to new size {fieldNumber + 1}.");
+                    }
+
+                    var subPropertyName = string.Join(".", currentProperty[1..]);
+                    Debug.Log($"Total property name is {propertyName}, property is list, target index is {fieldNumber}, recursing to handle sub-property {subPropertyName} on next type {memberInfo.FieldType.GetElementType()}");
+
+                    arrayValue.SetValue(RecursiveSetProperty(subPropertyName, arrayValue.GetValue(fieldNumber), value, isInnerList: true), fieldNumber);
+                    memberInfo.SetValue(target, arrayValue);
+                    return arrayValue.GetValue(fieldNumber);
+                }
+                else if (fieldValue is IList listValue)
+                {
+                    var genericType = fieldValue.GetType().GenericTypeArguments[0];
+                    while (listValue.Count < (fieldNumber + 1))
+                    {
+                        dynamic newItem = Activator.CreateInstance(genericType);
+                        listValue.Add(newItem);
+                        if (newItem is GameObject newItemGo) DestroyImmediate(newItemGo);
+                        Debug.Log($"Added new item to list {memberInfo.Name}.");
+                    }
+
+                    var subPropertyName = string.Join(".", currentProperty[1..]);
+                    Debug.Log($"Total property name is {propertyName}, property is list, target index is {fieldNumber}, recursing to handle sub-property {subPropertyName} on next type {listValue[fieldNumber].GetType().FullName}");
+
+                    listValue[fieldNumber] = RecursiveSetProperty(subPropertyName, listValue[fieldNumber], value, isInnerList: true);
+                    return listValue[fieldNumber];
+                }
+                else
+                {
+                    throw new Exception($"Can't cast a field with type {memberInfo.FieldType.Name} to List or Array.");
+                }
+            }
+            else if (isListAccess)
+            {
+                var fieldValue = memberInfo.GetValue(target);
+                if (fieldValue == null && target is UnityEngine.Object targetObject)
+                {
+                    var serializedObject = new SerializedObject(targetObject);
+                    serializedObject.Update();
+                    fieldValue = serializedObject.FindProperty(innerPropertyName).boxedValue;
+                }
+                if (fieldValue == null)
+                {
                     throw new Exception($"List field {memberInfo.Name} was null at rebuild time.");
                 }
 
@@ -533,20 +605,31 @@ public class ImportDePrefab : EditorWindow
                 {
                     dynamic newItem = Activator.CreateInstance(genericType);
                     listValue.Add(newItem);
+                    if (newItem is GameObject newItemGo) DestroyImmediate(newItemGo);
                     Debug.Log($"Added new item to list {memberInfo.Name}.");
                 }
 
                 var subPropertyName = string.Join(".", currentProperty[1..]);
                 Debug.Log($"Total property name is {propertyName}, property is list, target index is {fieldNumber}, recursing to handle sub-property {subPropertyName} on next type {listValue[fieldNumber].GetType().FullName}");
 
-                listValue[fieldNumber] = RecursiveSetProperty(subPropertyName, listValue[fieldNumber], value, isInnerList: true);
-                Debug.Log(listValue[fieldNumber]);
+                if (fieldValue.GetType().IsEnum)
+                {
+                    value = Enum.ToObject(fieldValue.GetType(), value);
+                }
+                listValue[fieldNumber] = value;
                 return listValue[fieldNumber];
             }
             else if (currentProperty.Length > 1)
             {
                 var subPropertyName = string.Join(".", currentProperty[1..]);
-                Debug.Log($"Total property name is {propertyName}, recursing to handle sub-property {subPropertyName} on next type {memberInfo.GetValue(target).GetType().FullName}");
+                var targetValue = memberInfo.GetValue(target);
+                if (targetValue == null && target is UnityEngine.Object targetObject)
+                {
+                    var serializedObject = new SerializedObject(targetObject);
+                    serializedObject.Update();
+                    targetValue = serializedObject.FindProperty(innerPropertyName).boxedValue;
+                }
+                Debug.Log($"Total property name is {propertyName}, recursing to handle sub-property {subPropertyName} on next type {targetValue.GetType().FullName}");
                 var result = RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);
                 if (isInnerList)
                 {
@@ -569,7 +652,7 @@ public class ImportDePrefab : EditorWindow
                         value = Enum.ToObject(memberInfo.FieldType, value);
                     }
                     memberInfo.SetValue(target, value);
-                }    
+                }
                 Debug.Log($"Successfully set target property {memberInfo.Name} to new value {value}.");
                 return target;
             }
@@ -701,6 +784,15 @@ public class ImportDePrefab : EditorWindow
             // FOR NOW WE WILL ASSUME NO RECURSIVE ACCESS. likely need to fix later?
             var baseProperty = serializedObject.FindProperty(propertyName.Split('[')[0]);
             var targetIndex = int.Parse(propertyName.Split('[')[1].Split(']')[0]);
+            try
+            {
+                baseProperty.DeleteArrayElementAtIndex(targetIndex);
+            }
+            catch
+            {
+
+            }
+            baseProperty.InsertArrayElementAtIndex(targetIndex);
             var unityProperty = baseProperty.GetArrayElementAtIndex(targetIndex);
             if (!string.IsNullOrEmpty(propertyName.Split(']')[1]))
             {

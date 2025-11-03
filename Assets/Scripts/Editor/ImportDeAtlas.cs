@@ -76,7 +76,7 @@ public class ImportDeAtlas : EditorWindow
         if (resourceMap[$"Shader {inputAsset.shader.shaderName}"] == "Create New")
         {
             // create shader
-            string shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", "", $"{inputAsset.shader.shaderPath}.shader", "shader");
+            string shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", $"Assets/Resources/{inputAsset.shader.shaderPath}", $"{inputAsset.shader.shaderFileName}.shader", "shader");
             if (shaderPath == "")
             {
                 Debug.LogWarning("You must provide a path for the shader output.");
@@ -130,7 +130,7 @@ public class ImportDeAtlas : EditorWindow
         if (resourceMap[$"Material {inputAsset.material.materialName}"] == "Create New")
         {
             // create material
-            string materialPath = EditorUtility.SaveFilePanel("Select Material Output", "", $"{inputAsset.material.materialName}.mat", "mat");
+            string materialPath = EditorUtility.SaveFilePanel("Select Material Output", $"Assets/Resources/{inputAsset.material.materialPath}", $"{inputAsset.material.materialName}.mat", "mat");
             if (materialPath == "")
             {
                 Debug.LogWarning("You must provide a path for the material output.");
@@ -340,6 +340,7 @@ public class ImportDeAtlas : EditorWindow
     public class SerializedShader
     {
         public string shaderName;
+        public string shaderFileName;
         public string shaderPath;
         public Dictionary<string, string> shaderProperties;
     }
@@ -348,6 +349,7 @@ public class ImportDeAtlas : EditorWindow
     public class SerializedMaterial
     {
         public string materialName;
+        public string materialPath;
         public Dictionary<string, string> materialOverrides;
     }
 
