@@ -809,6 +809,10 @@ public class ImportDePrefab : EditorWindow
             {
                 dependencyText.Add(line);
             }
+            foreach (var line in e.StackTrace.Split('\n'))
+            {
+                dependencyText.Add(line);
+            }
         }
 
         if (dependencyText.Count == 0)
@@ -918,7 +922,7 @@ public class ImportDePrefab : EditorWindow
 
             if (materialExists)
             {
-                Debug.Log($"Found existing material {assetMap[dep.material.materialName]} for asset {current.assetName}.");
+                Debug.Log($"Found existing material {dep.material.materialName} for asset {current.assetName}.");
                 if (shader == null) Debug.Log($"Material {current.assetName} exists, but required shader is missing.");
             }
 
@@ -938,7 +942,20 @@ public class ImportDePrefab : EditorWindow
                 materialDeps[$"Material {dep.material.materialName}"] = dep;
             }
             else
-                resourceMap[$"Material {dep.material.materialName}"] = assetMap[dep.material.materialName];
+            {
+                if (assetMap.ContainsKey(dep.material.materialName))
+                {
+                    resourceMap[$"Material {dep.material.materialName}"] = assetMap[dep.material.materialName];
+                }
+                else if (resourceMap.ContainsKey($"Material {dep.material.materialName}"))
+                {
+                    Debug.Log($"Material {dep.material.materialName} was already assigned to resource map.");
+                }
+                else
+                {
+                    throw new Exception($"Material {dep.material.materialName} reported to exist, but not found in resource or asset map.");
+                }
+            }
 
             if (shader == null)
             {
