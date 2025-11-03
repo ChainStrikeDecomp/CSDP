@@ -799,6 +799,10 @@ public class ImportDePrefab : EditorWindow
         try
         {
             var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabAsset>(File.ReadAllText(inputFile));
+            if (!(inputAsset.wasAutoImported ?? false))
+            {
+                throw new Exception("Cannot proceed with de-prefab as auto-import has not been run yet.");
+            }
 
             // 1. ensure all `ref` are referencing a valid object in the prefab
             // 2. ensure all `asset` are referencing an existing asset
@@ -1078,6 +1082,7 @@ public class ImportDePrefab : EditorWindow
         public string pathId;
         public bool enabled;
         public int layer;
+        public bool? wasAutoImported;
 
         // child GameObjects attached to this asset
         public List<SerializedPrefabAsset> children;
