@@ -27,6 +27,8 @@ public class ImportDePrefab : EditorWindow
     Dictionary<string, GameObject> createdObjectMap = new();
     Dictionary<string, UnityEngine.Component> createdComponentMap = new();
 
+    Vector2 ScrollPos, ScrollPos2;
+
     [MenuItem("Assets / DePrefab / Import Prefab")]
     public static void ShowImportWindow()
     {
@@ -63,12 +65,15 @@ public class ImportDePrefab : EditorWindow
 
         GUILayout.Label("Unmet Dependencies");
 
+        ScrollPos = EditorGUILayout.BeginScrollView(ScrollPos, GUILayout.Height(200));
         EditorGUI.BeginDisabledGroup(true);
         EditorGUILayout.TextArea(string.Join('\n', dependencyText));
         EditorGUI.EndDisabledGroup();
+        EditorGUILayout.EndScrollView();
 
         GUILayout.Label("Matched Assets");
 
+        ScrollPos2 = EditorGUILayout.BeginScrollView(ScrollPos2, GUILayout.Height(200));
         EditorGUI.BeginDisabledGroup(true);
         var assetsMapped = new List<string>();
         foreach (var asset in assetMap)
@@ -85,6 +90,7 @@ public class ImportDePrefab : EditorWindow
         }
         EditorGUILayout.TextArea(string.Join('\n', assetsMapped));
         EditorGUI.EndDisabledGroup();
+        EditorGUILayout.EndScrollView();
 
         EditorGUI.BeginDisabledGroup(disableImportButton);
         if (GUILayout.Button("Rebuild") && !disableImportButton)
@@ -873,7 +879,7 @@ public class ImportDePrefab : EditorWindow
 
         if (path != null)
         {
-            if (Path.GetFileNameWithoutExtension($"Assets/Resources/{path}") == filename)
+            if (Path.GetFileNameWithoutExtension($"Assets/Resources/{path}") == filename && File.Exists($"Assets/Resources/{path}{extension}"))
             {
                 Debug.Log($"Found asset {filename} by direct reference {path}.");
                 assetMap[filename] = $"Assets/Resources/{path}";
@@ -881,7 +887,7 @@ public class ImportDePrefab : EditorWindow
             }
             else
             {
-                Debug.LogWarning($"Could not find asset {filename} with direct reference {path}.");
+                Debug.LogWarning($"Could not find asset {filename} with direct reference {path}{extension}.");
                 return false;
             }
         }
@@ -963,7 +969,20 @@ public class ImportDePrefab : EditorWindow
                 materialDeps[$"Shader {dep.shader.shaderName}"] = dep;
             }
             else
-                resourceMap[$"Shader {dep.shader.shaderName}"] = assetMap[dep.shader.shaderName];
+            {
+                if (assetMap.ContainsKey(dep.shader.shaderName))
+                {
+                    resourceMap[$"Shader {dep.shader.shaderName}"] = assetMap[dep.shader.shaderName];
+                }
+                else if (resourceMap.ContainsKey($"Shader {dep.shader.shaderName}"))
+                {
+                    Debug.Log($"Shader {dep.shader.shaderName} was already assigned to resource map.");
+                }
+                else
+                {
+                    throw new Exception($"Shader {dep.shader.shaderName} reported to exist, but not found in resource or asset map.");
+                }
+            }
 
             foreach (var materialProperty in dep.material.materialOverrides)
             {
