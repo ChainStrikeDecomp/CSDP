@@ -6,7 +6,7 @@ Shader "UP_FX/alphaBlended"
                 _ColorStrength ("Color Strength", Float) = 1
                 _MainTex ("Base Texture (RGBA)", 2D) = "white" {}
                 _AlphaTex ("Alpha Texture (1 Channel)", 2D) = "white" {}
-                _Dimmed ("Dimmed, Don't Touch", Range(0, 1)) = 0
+                _Dimmed ("Dimmed, Don't Touch", Range(0, 1)) = 1
         }
         SubShader
         {

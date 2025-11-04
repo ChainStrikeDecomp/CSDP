@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+[ExecuteAlways]
 public class PrefabLightmapData : MonoBehaviour
 {
     [SerializeField]
