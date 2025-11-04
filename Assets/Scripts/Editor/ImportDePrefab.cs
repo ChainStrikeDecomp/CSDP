@@ -978,7 +978,7 @@ public class ImportDePrefab : EditorWindow
             if (Path.GetFileNameWithoutExtension($"Assets/Resources/{path}") == filename && File.Exists($"Assets/Resources/{path}{extension}"))
             {
                 Debug.Log($"Found asset {filename} by direct reference {path}.");
-                assetMap[filename] = $"Assets/Resources/{path}";
+                assetMap[filename] = $"Assets/Resources/{path}{extension}";
                 return true;
             }
             else
