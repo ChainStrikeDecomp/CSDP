@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "Data", menuName = "ScriptableObjects/Screen Flash Effect Data", order = 1)]
 public class ScreenFlashEffectScriptableObjectData : ScriptableObject
 {
     [SerializeField]

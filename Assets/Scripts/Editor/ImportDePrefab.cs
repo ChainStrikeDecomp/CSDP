@@ -497,6 +497,11 @@ public class ImportDePrefab : EditorWindow
         {
             var currentProperty = propertyName.Split('.');
 
+            if (currentProperty[0] == "HideObject_GraphicQualityOption")
+            {
+                Debug.Log("abab");
+            }
+
             // handle list writes.
             var innerPropertyName = currentProperty[0];
             var isListAccess = false;
@@ -625,9 +630,22 @@ public class ImportDePrefab : EditorWindow
                 var targetValue = memberInfo.GetValue(target);
                 if (targetValue == null && target is UnityEngine.Object targetObject)
                 {
+                    // this code is a mess - basically the goal is to ensure the member is initialized
+                    // case 1 (with serializedobject) works for inner struct members
+                    // case 2 (with Activator.CreateInstance) works for inner class members
+                    // TODO: check inner type intelligently instead of doing this mess
                     var serializedObject = new SerializedObject(targetObject);
                     serializedObject.Update();
-                    targetValue = serializedObject.FindProperty(innerPropertyName).boxedValue;
+                    if (serializedObject.FindProperty(innerPropertyName) != null)
+                    {
+                        targetValue = serializedObject.FindProperty(innerPropertyName).boxedValue;
+                    } 
+                    else
+                    {
+                        dynamic newItem = Activator.CreateInstance(memberInfo.FieldType);
+                        memberInfo.SetValue(target, newItem);
+                        targetValue = memberInfo.GetValue(target);
+                    }
                 }
                 Debug.Log($"Total property name is {propertyName}, recursing to handle sub-property {subPropertyName} on next type {targetValue.GetType().FullName}");
                 var result = RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);

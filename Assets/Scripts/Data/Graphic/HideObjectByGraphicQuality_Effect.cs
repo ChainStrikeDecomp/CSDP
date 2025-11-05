@@ -3,6 +3,7 @@ using System;
 using UnityEngine;
 using System.Linq;
 
+[Serializable]
 public class HideObjectByGraphicQuality_Effect
 {
     public List<GameObject> LowGraphicQuality;

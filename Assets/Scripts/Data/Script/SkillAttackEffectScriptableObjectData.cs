@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "Data", menuName = "ScriptableObjects/Skill Attack Effect Data", order = 1)]
 public class SkillAttackEffectScriptableObjectData : ScriptableObject
 {
     public List<GameDefine.SkillAttackEffectData> mAttackEffectDataList;
