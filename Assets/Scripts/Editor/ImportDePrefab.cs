@@ -121,7 +121,9 @@ public class ImportDePrefab : EditorWindow
                 // create shader
                 if (!Directory.Exists($"Assets/Resources/{shader.shaderPath}")) 
                     Directory.CreateDirectory($"Assets/Resources/{shader.shaderPath}");
-                string shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", $"Assets/Resources/{shader.shaderPath}", $"{shader.shaderFileName}.shader", "shader");
+                string shaderPath = $"Assets/Resources/{shader.shaderPath}/{shader.shaderFileName}.shader";
+                if (string.IsNullOrEmpty(shader.shaderPath))
+                    shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", $"Assets/Resources/{shader.shaderPath}", $"{shader.shaderFileName}.shader", "shader");
                 if (shaderPath == "")
                 {
                     Debug.LogWarning("You must provide a path for the shader output.");
@@ -186,7 +188,9 @@ public class ImportDePrefab : EditorWindow
                 // create material
                 if (!Directory.Exists($"Assets/Resources/{material.materialPath}"))
                     Directory.CreateDirectory($"Assets/Resources/{material.materialPath}");
-                string materialPath = EditorUtility.SaveFilePanel("Select Material Output", $"Assets/Resources/{material.materialPath}", $"{material.materialName}.mat", "mat");
+                string materialPath = $"Assets/Resources/{material.materialPath}/{material.materialName}.mat";
+                if (string.IsNullOrEmpty(material.materialPath))
+                    materialPath = EditorUtility.SaveFilePanel("Select Material Output", $"Assets/Resources/{material.materialPath}", $"{material.materialName}.mat", "mat");
                 if (materialPath == "")
                 {
                     Debug.LogWarning("You must provide a path for the material output.");
