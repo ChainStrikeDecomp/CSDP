@@ -42,7 +42,6 @@ Shader "UP/01_BG_StageCutout_noshadow"
                         };
 
                         float4 ImmCB_0_0_0[4];
-                        float4 hlslcc_mtx4x4unity_WorldToObject[4];
                         float4 _MainTex_ST;
                         float4 _TintColor;
                         float4 u_xlat0;
@@ -90,6 +89,7 @@ Shader "UP/01_BG_StageCutout_noshadow"
                         {
                                 v2f o;
                                 float4x4 unity_ObjectToWorld_t = transpose(unity_ObjectToWorld);
+                                float4x4 unity_WorldToObject_t = transpose(unity_WorldToObject);
                                 float4x4 unity_MatrixVP_t = transpose(unity_MatrixVP);
                                 ImmCB_0_0_0[0] = float4(1.0, 0.0, 0.0, 0.0);
                                 ImmCB_0_0_0[1] = float4(0.0, 1.0, 0.0, 0.0);
@@ -99,9 +99,9 @@ Shader "UP/01_BG_StageCutout_noshadow"
                                 u_xlat0 = unity_ObjectToWorld_t[0] * i.in_POSITION0.xxxx + u_xlat0;
                                 u_xlat0 = unity_ObjectToWorld_t[2] * i.in_POSITION0.zzzz + u_xlat0;
                                 u_xlat1 = unity_ObjectToWorld_t[3] * i.in_POSITION0.wwww + u_xlat0;
-                                u_xlat2.x = dot(i.in_NORMAL0.xyz, unity_WorldToObject[0].xyz);
-                                u_xlat2.y = dot(i.in_NORMAL0.xyz, unity_WorldToObject[1].xyz);
-                                u_xlat2.z = dot(i.in_NORMAL0.xyz, unity_WorldToObject[2].xyz);
+                                u_xlat2.x = dot(i.in_NORMAL0.xyz, unity_WorldToObject_t[0].xyz);
+                                u_xlat2.y = dot(i.in_NORMAL0.xyz, unity_WorldToObject_t[1].xyz);
+                                u_xlat2.z = dot(i.in_NORMAL0.xyz, unity_WorldToObject_t[2].xyz);
                                 u_xlat20 = dot(u_xlat2.xyz, u_xlat2.xyz);
                                 u_xlat20 = rsqrt(u_xlat20);
                                 u_xlat2.xyz = float3(u_xlat20.xxx) * u_xlat2.xyz;
