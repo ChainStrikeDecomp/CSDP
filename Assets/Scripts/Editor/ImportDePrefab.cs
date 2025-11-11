@@ -78,7 +78,14 @@ public class ImportDePrefab : EditorWindow
         var assetsMapped = new List<string>();
         foreach (var asset in assetMap)
         {
-            assetsMapped.Add($"{asset.Key} = {asset.Value.Replace("\\", "/")}");
+            if (asset.Key.Contains(':'))
+            {
+                assetsMapped.Add($"{asset.Key.Split(':')[1]} {asset.Key.Split(':')[0]} = {asset.Value.Replace("\\", "/")}");
+            }
+            else
+            {
+                assetsMapped.Add($"{asset.Key} = {asset.Value.Replace("\\", "/")}");
+            }
         }
         foreach (var type in typeMap)
         {
@@ -209,7 +216,7 @@ public class ImportDePrefab : EditorWindow
                     {
                         string[] textureValues = property.Value[8..^1].Split(',');
                         if (string.IsNullOrEmpty(textureValues[0])) continue;
-                        string texturePath = assetMap[textureValues[0]].Substring(0, assetMap[textureValues[0]].LastIndexOf('.')).Replace('\\', '/').Replace("Assets/Resources/", "");
+                        string texturePath = assetMap[$"{textureValues[0]}:Texture"].Substring(0, assetMap[$"{textureValues[0]}:Texture"].LastIndexOf('.')).Replace('\\', '/').Replace("Assets/Resources/", "");
                         var textureAsset = Resources.Load<Texture>(texturePath);
 
                         newMaterial.SetTexture(property.Key, textureAsset);
@@ -234,7 +241,7 @@ public class ImportDePrefab : EditorWindow
                 AssetDatabase.CreateAsset(newMaterial, materialPath.Substring(materialPath.IndexOf("Assets/")));
                 AssetDatabase.SaveAssets();
                 //resourceMap[$"Material {material.materialName}"] = materialPath;
-                assetMap[material.materialName] = materialPath.Substring(materialPath.IndexOf("Assets/"));
+                assetMap[$"{material.materialName}:Material"] = materialPath.Substring(materialPath.IndexOf("Assets/"));
             }
         }
 
@@ -309,8 +316,9 @@ public class ImportDePrefab : EditorWindow
                 {
                     var propertyTarget = property.Value[6..^1].Split(',')[0];
                     if (propertyTarget == "invalid") continue;
+                    var propertyType = property.Value[6..^1].Split(',')[2].Trim();
 
-                    var assetTarget = assetMap[propertyTarget][0..assetMap[propertyTarget].LastIndexOf('.')].Replace("\\", "/");
+                    var assetTarget = assetMap[$"{propertyTarget}:{propertyType}"][0..assetMap[$"{propertyTarget}:{propertyType}"].LastIndexOf('.')].Replace("\\", "/");
 
                     if (assetTarget.StartsWith("Assets/Resources/")) assetTarget = assetTarget[17..];
 
@@ -987,10 +995,10 @@ public class ImportDePrefab : EditorWindow
         }
     }
 
-    private bool FindAssetByFilename(string filename, string path = null, string extension = null)
+    private bool FindAssetByFilename(string filename, string assetType, string path = null, string extension = null)
     {
         // TODO: this MUST consider the type of the asset.
-        if (assetMap.ContainsKey(filename)) return true;
+        if (assetMap.ContainsKey($"{filename}:{assetType}")) return true;
 
         if (extension == ".mat" && resourceMap.ContainsKey($"Material {filename}") && resourceMap[$"Material {filename}"] == "Create New") return true;
         if (extension == ".shader" && resourceMap.ContainsKey($"Shader {filename}") && resourceMap[$"Shader {filename}"] == "Create New") return true;
@@ -1000,7 +1008,7 @@ public class ImportDePrefab : EditorWindow
             if (Path.GetFileNameWithoutExtension($"Assets/Resources/{path}") == filename && File.Exists($"Assets/Resources/{path}{extension}"))
             {
                 Debug.Log($"Found asset {filename} by direct reference {path}.");
-                assetMap[filename] = $"Assets/Resources/{path}{extension}";
+                assetMap[$"{filename}:{assetType}"] = $"Assets/Resources/{path}{extension}";
                 return true;
             }
             else
@@ -1014,7 +1022,7 @@ public class ImportDePrefab : EditorWindow
         {
             if (Path.GetFileNameWithoutExtension(file) == filename)
             {
-                assetMap[filename] = file;
+                assetMap[$"{filename}:{assetType}"] = file;
                 return true;
             }
         }
@@ -1025,7 +1033,7 @@ public class ImportDePrefab : EditorWindow
             var asset = allExtraAssets.First(x => x.name == filename);
             Debug.Log($"Asset path for default asset: Library/unity default resources/{filename}");
             if (extension == null) extension = ".asset";
-            assetMap[filename] = $"{filename}{extension}";
+            assetMap[$"{filename}:{assetType}"] = $"{filename}{extension}";
             return true;
         }
         return false;
@@ -1036,12 +1044,12 @@ public class ImportDePrefab : EditorWindow
         foreach (var dep in current.materialDeps)
         {
             var shader = Shader.Find(dep.shader.shaderName);
-            var materialExists = FindAssetByFilename(dep.material.materialName, extension: ".mat");
+            var materialExists = FindAssetByFilename(dep.material.materialName, "Material", extension: ".mat");
 
             if (shader != null)
             {
                 Debug.Log($"Asset reference to shader {dep.shader.shaderName} on {current.assetName} exists.");
-                assetMap[dep.shader.shaderName] = shader.ToString();
+                assetMap[$"{dep.shader.shaderName}:Shader"] = shader.ToString();
             }
 
             if (materialExists)
@@ -1067,9 +1075,9 @@ public class ImportDePrefab : EditorWindow
             }
             else
             {
-                if (assetMap.ContainsKey(dep.material.materialName))
+                if (assetMap.ContainsKey($"{dep.material.materialName}:Material"))
                 {
-                    resourceMap[$"Material {dep.material.materialName}"] = assetMap[dep.material.materialName];
+                    resourceMap[$"Material {dep.material.materialName}"] = assetMap[$"{dep.material.materialName}:Material"];
                 }
                 else if (resourceMap.ContainsKey($"Material {dep.material.materialName}"))
                 {
@@ -1088,9 +1096,9 @@ public class ImportDePrefab : EditorWindow
             }
             else
             {
-                if (assetMap.ContainsKey(dep.shader.shaderName))
+                if (assetMap.ContainsKey($"{dep.shader.shaderName}:Shader"))
                 {
-                    resourceMap[$"Shader {dep.shader.shaderName}"] = assetMap[dep.shader.shaderName];
+                    resourceMap[$"Shader {dep.shader.shaderName}"] = assetMap[$"{dep.shader.shaderName}:Shader"];
                 }
                 else if (resourceMap.ContainsKey($"Shader {dep.shader.shaderName}"))
                 {
@@ -1108,13 +1116,13 @@ public class ImportDePrefab : EditorWindow
                 {
                     var texturePath = materialProperty.Value[8..].Split(',')[0];
                     if (string.IsNullOrEmpty(texturePath)) continue;
-                    if (!FindAssetByFilename(texturePath, extension: ".png"))
+                    if (!FindAssetByFilename(texturePath, "Texture", extension: ".png"))
                     {
                         dependencyText.Add($"Texture {texturePath} for material {dep.material.materialName} does not exist.");
                     }
                     else
                     {
-                        resourceMap[$"Texture {texturePath}"] = assetMap[texturePath];
+                        resourceMap[$"Texture {texturePath}"] = assetMap[$"{texturePath}:Texture"];
                     }
                 }
             }
@@ -1127,7 +1135,7 @@ public class ImportDePrefab : EditorWindow
                 if (property.Value.StartsWith("asset("))
                 {
                     var propertyValues = property.Value[6..^1].Split(',');
-                    if (propertyValues[0] != "invalid" && !FindAssetByFilename(propertyValues[0], propertyValues[1].Trim(), propertyValues.Length > 2 ? $".{propertyValues[2].Trim()}" : null))
+                    if (propertyValues[0] != "invalid" && !FindAssetByFilename(propertyValues[0], propertyValues[2].Trim(), path: propertyValues[1].Trim(), extension: propertyValues.Length > 2 ? $".{propertyValues[3].Trim()}" : null))
                         dependencyText.Add($"Asset reference to {property.Value} was unresolved for object with name {current.assetName}.");
                     else
                         Debug.Log($"Asset reference to {propertyValues[0]} on {current.assetName} exists.");
