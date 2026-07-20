@@ -318,6 +318,12 @@ public class ImportDePrefab : EditorWindow
                     if (propertyTarget == "invalid") continue;
                     var propertyType = property.Value[6..^1].Split(',')[2].Trim();
 
+                    if (!assetMap.ContainsKey($"{propertyTarget}:{propertyType}"))
+                    {
+                        // this is a special case to try and handle generated materials/shaders.
+                        propertyType = propertyType.Split('_')[0];
+                    }
+
                     var assetTarget = assetMap[$"{propertyTarget}:{propertyType}"][0..assetMap[$"{propertyTarget}:{propertyType}"].LastIndexOf('.')].Replace("\\", "/");
 
                     if (assetTarget.StartsWith("Assets/Resources/")) assetTarget = assetTarget[17..];

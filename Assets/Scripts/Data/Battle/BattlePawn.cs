@@ -282,10 +282,64 @@ public class BattlePawn : Pawn
         return null;
     }
 
-    internal void PreLoadResource(int LGHLBLDKGKP)
+    public void PreLoadResource(int LGHLBLDKGKP)
     {
-        throw new NotImplementedException();
+        bool PLFFFFOBLHL;
+        int iVar1;
+        int iVar2;
+        ECHAR_ATTACK_RANGE_TYPE GVar3;
+        int iVar4;
+        TableManager pTVar5;
+        List<int> this_00;
+        BattlePawn JOLNENHDAAN;
+        BattlePawnResource this_01;
+        CharacterTableStr GStack_4f0;
+        JoinBattleCharacterStr local_438;
+        CharacterTableStr GStack_108;
+
+        GStack_108 = new();
+        local_438 = new();
+        pTVar5 = TableManager.Instance;
+        GStack_4f0 = pTVar5.GetCharacterTable(LGHLBLDKGKP);
+        GStack_108 = GStack_4f0;
+        local_438 = new();
+        Inlined.FUN_01b270e0(ref local_438);
+        local_438.mCharacterTableID = LGHLBLDKGKP;
+        this_00 = new();
+        local_438.mNormalSkillLevelList = this_00;
+        iVar1 = Inlined.FUN_01a258dc(GStack_108);
+        if ((0) < (iVar1))
+        {
+            iVar1 = 0;
+            do
+            {
+                local_438.mNormalSkillLevelList.Add(1);
+                iVar1 = (iVar1) + (1);
+                iVar2 = Inlined.FUN_01a258dc(GStack_108);
+            } while ((iVar1) < (iVar2));
+        }
+        this.LDGHLMLGEDA = GStack_108.mAttackRangeTableID;
+        this.EOHNANGOKMH = GStack_108.mAttackRangeTableID;
+        this.CNAHPPGCNJK = GStack_108.mCharacterTypeEnum;
+        pTVar5 = TableManager.Instance;
+        GVar3 = pTVar5.GetAttackRangeType(this.LDGHLMLGEDA);
+        this.GDOBJHAKGOO = GVar3;
+        this.NGKBPOHCEEK = GVar3;
+        iVar4 = Inlined.FUN_01a25718(GStack_108);
+        this.DEPLMIPMEHL = iVar4;
+        this.HHGNCMGPENA = 1;
+        this.AHNIGPPJMFD = GStack_108.mMoveTypeEnum;
+        this.FHIFAHKKLOB = (GStack_108.mIsAwaken) != (false);
+        this.NOLBLLLMFOP = GStack_108.mGrade;
+        PLFFFFOBLHL = (this.NHKOIDDFDIO) != (false);
+        this.EHOLBFPCOKE.InitAnimationEffectData(PLFFFFOBLHL);
+        JOLNENHDAAN = this.GetBattlePawnReference();
+        this_01 = new(JOLNENHDAAN, ref local_438, EPARTY_TYPE.USER);
+        this.HPOFEHFBNFI = this_01;
+        this.LoadResources();
+        return;
     }
+
 
     public BattlePawn()
     {
@@ -1105,8 +1159,19 @@ public class BattlePawn : Pawn
 
     public BattlePawn GetBattlePawnReference()
     {
-        throw new NotImplementedException();
+        BattlePawn pBVar2;
+        WeakReference pWVar3;
+
+        pWVar3 = this.PNJNKEPBPEK;
+        if ((pWVar3) != (null))
+        {
+            pBVar2 = pWVar3.Target as BattlePawn;
+            return pBVar2;
+        }
+
+        return null;
     }
+
 
     public bool IsCanUseSkill(bool OKDDNONEIPK, bool CAMEPKAMOFH)
     {
@@ -26213,4 +26278,14 @@ public class BattlePawn : Pawn
         }
 
     }
+
+    public override void SetMyReference()
+    {
+        WeakReference this_00;
+
+        this_00 = new(this);
+        this.PNJNKEPBPEK = this_00;
+        return;
+    }
+
 }

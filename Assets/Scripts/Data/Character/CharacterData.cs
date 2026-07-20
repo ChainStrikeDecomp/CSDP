@@ -736,4 +736,9 @@ public class CharacterData : MonoBehaviour
         return this.mIsForceDisable_AniBlend;
     }
 
+    public List<Transform> GetClothTransformList()
+    {
+        return this.mClothTransformList;
+    }
+
 }
