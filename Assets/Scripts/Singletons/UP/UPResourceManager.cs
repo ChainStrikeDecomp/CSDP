@@ -361,7 +361,11 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
             }
             else
             {
-                return GetInstantiateObject(HCHAAJELBLG, pOVar2, MCEKLEHKBAF, JJJKABBKKNJ);
+                if (pOVar2 is GameObject)
+                {
+                    return GetInstantiateObject(HCHAAJELBLG, pOVar2, MCEKLEHKBAF, JJJKABBKKNJ);
+                }
+                return pOVar2;
             }
         }
         return null;

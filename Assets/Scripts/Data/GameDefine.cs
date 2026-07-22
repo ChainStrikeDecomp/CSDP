@@ -6000,6 +6000,14 @@ public class GameDefine
         public MeshRenderer mBottomShadowMeshRenderer;
         public float mBottomShadowAlpha;
         public Transform mRootBone;
+
+        public void Clear()
+        {
+            this.mRootBone = null;
+            this.mGoBottomShadow = null;
+            this.mBottomShadowMeshRenderer = null;
+            return;
+        }
     }
 
     public struct ObjectBuffObj

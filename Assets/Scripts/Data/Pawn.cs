@@ -1,4 +1,5 @@
 using FFmpeg.AutoGen;
+using Google.Protobuf.Collections;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -887,7 +888,306 @@ public class Pawn : MonoBehaviour
 
     public virtual void Inner_Destroy()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        bool uVar3;
+        List<EffectData> lVar4;
+        Dictionary<string, List<EffectData>> this_01;
+        LowShadowInfo pDVar5;
+        LowShadowInfo this_02;
+        int iVar6;
+        CharacterData pCVar7;
+        EffectData x;
+        List<Cloth> this_03;
+        List<Cloth> pLVar8;
+        List<SkinnedMeshRenderer> pLVar8_1;
+        List<Material> pLVar8_2;
+        List<SkinnedMeshRenderer> pLVar8_3;
+        List<Material> pLVar8_4;
+        List<EffectData> pLVar8_5;
+        List<LowShadowInfo> pLVar8_6;
+        List<EffectData> pLVar9;
+        List<LowShadowInfo> this_04;
+        GameObject pSVar10;
+        List<PawnShaderInfoStr> pLVar11;
+        PawnShaderInfoStr GStack_110;
+
+        this.StopAllPlayEffectData();
+        this_03 = this.CNKACNHGFKE;
+        this.HFPOFOKKJBH = null;
+        this.OLJJMNCCJCD = null;
+        if ((this_03) != (null))
+        {
+            iVar6 = 0;
+            while (true)
+            {
+                iVar2 = this_03.Count;
+                pLVar8 = this.CNKACNHGFKE;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                pLVar8[iVar6] = null;
+                this_03 = this.CNKACNHGFKE;
+                iVar6 = (iVar6) + (1);
+            }
+            pLVar8.Clear();
+        }
+        if ((this.LHFOMFAIACE) != (null))
+        {
+            iVar2 = this.LHFOMFAIACE.Count;
+            iVar6 = 0;
+            while (true)
+            {
+                pLVar8_1 = this.LHFOMFAIACE;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                pLVar8_1[iVar6] = null;
+                iVar6 = (iVar6) + (1);
+            }
+            pLVar8_1.Clear();
+        }
+        if ((this.LPDJGJLCFIN) != (null))
+        {
+            iVar2 = this.LPDJGJLCFIN.Count;
+            iVar6 = 0;
+            while (true)
+            {
+                pLVar8_2 = this.LPDJGJLCFIN;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                pLVar8_2[iVar6] = null;
+                iVar6 = (iVar6) + (1);
+            }
+            pLVar8_2.Clear();
+        }
+        if ((this.BFNNNHOODEO) != (null))
+        {
+            iVar2 = this.BFNNNHOODEO.Count;
+            iVar6 = 0;
+            while (true)
+            {
+                pLVar11 = this.BFNNNHOODEO;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                GStack_110 = pLVar11[iVar6];
+                iVar6 = (iVar6) + (1);
+            }
+            pLVar11.Clear();
+        }
+        if ((this.HCFKIGPIGOO) != (null))
+        {
+            iVar2 = this.HCFKIGPIGOO.Count;
+            iVar6 = 0;
+            while (true)
+            {
+                pLVar8_3 = this.HCFKIGPIGOO;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                pLVar8_3[iVar6] = null;
+                iVar6 = (iVar6) + (1);
+            }
+            pLVar8_3.Clear();
+        }
+        if ((this.AOHMMEJOBKD) != (null))
+        {
+            iVar2 = this.AOHMMEJOBKD.Count;
+            iVar6 = 0;
+            while (true)
+            {
+                pLVar8_4 = this.AOHMMEJOBKD;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                pLVar8_4[iVar6] = null;
+                iVar6 = (iVar6) + (1);
+            }
+            pLVar8_4.Clear();
+        }
+        if ((this.GOKCONGOAIH) != (null))
+        {
+            iVar2 = this.GOKCONGOAIH.Count;
+            iVar6 = 0;
+            while (true)
+            {
+                pLVar11 = this.GOKCONGOAIH;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                GStack_110 = pLVar11[iVar6];
+                iVar6 = (iVar6) + (1);
+            }
+            pLVar11.Clear();
+        }
+        pCVar7 = this.EHOLBFPCOKE;
+        bVar1 = pCVar7 != null;
+        if (bVar1)
+        {
+            pCVar7 = this.EHOLBFPCOKE;
+            Destroy(pCVar7);
+        }
+        if ((this.BAEAFMCBAOD) != (null))
+        {
+            this.BAEAFMCBAOD.Clear();
+        }
+        this.CCLLAOJHONO = null;
+        this.JICEAJHPAKN = new();
+        if ((this.DILJGHGPEMP) != (null))
+        {
+            var GStack_110_1 = this.DILJGHGPEMP.GetEnumerator();
+            var pDStack_90 = GStack_110_1;
+            uVar3 = pDStack_90.MoveNext();
+            while (uVar3)
+            {
+                var auVar12 = pDStack_90.Current;
+                var auStack_d0 = auVar12;
+                var this_00 = auStack_d0.Value;
+                var GStack_110_2 = this_00.GetEnumerator();
+                var pDStack_c0 = GStack_110_2;
+                while (true)
+                {
+                    uVar3 = pDStack_c0.MoveNext();
+                    if (!uVar3)
+                    {
+                        break;
+                    }
+                    var auVar12_1 = pDStack_c0.Current;
+                    var auStack_e0 = auVar12_1;
+                    lVar4 = auStack_e0.Value;
+                    if ((lVar4) != null)
+                    {
+                        auVar12_1 = pDStack_c0.Current;
+                        auStack_e0 = auVar12_1;
+                        pLVar8_5 = auStack_e0.Value;
+                        iVar6 = 0;
+                        while (true)
+                        {
+                            iVar2 = pLVar8_5.Count;
+                            if ((iVar2) <= (iVar6))
+                            {
+                                break;
+                            }
+                            pLVar8_5[iVar6] = null;
+                            iVar6 = (iVar6) + (1);
+                        }
+                        auVar12_1 = pDStack_c0.Current;
+                        auStack_e0 = auVar12_1;
+                        pLVar8_5 = auStack_e0.Value;
+                        pLVar8_5.Clear();
+                    }
+                }
+                auVar12 = pDStack_90.Current;
+                auStack_d0 = auVar12;
+                this_01 = auStack_d0.Value;
+                this_01.Clear();
+                uVar3 = pDStack_90.MoveNext();
+            }
+            this.DILJGHGPEMP.Clear();
+        }
+        pLVar9 = this.GKPOKGOGDDH;
+        if ((pLVar9) != (null))
+        {
+            iVar6 = 0;
+            while (true)
+            {
+                iVar2 = pLVar9.Count;
+                pLVar9 = this.GKPOKGOGDDH;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                pLVar9[iVar6] = null;
+                pLVar9 = this.GKPOKGOGDDH;
+                iVar6 = (iVar6) + (1);
+            }
+            pLVar9.Clear();
+        }
+        this_04 = this.FLAKIDFIIIE;
+        this.CCLLAOJHONO = null;
+        if ((this_04) != (null))
+        {
+            iVar6 = 0;
+            while (true)
+            {
+                iVar2 = this_04.Count;
+                pLVar8_6 = this.FLAKIDFIIIE;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                pDVar5 = pLVar8_6[iVar6];
+                pSVar10 = pDVar5.mGoBottomShadow;
+                bVar1 = pSVar10 != null;
+                if (bVar1)
+                {
+                    pDVar5 = this.FLAKIDFIIIE[iVar6];
+                    pSVar10 = pDVar5.mGoBottomShadow;
+                    Destroy(pSVar10);
+                }
+                this_02 = this.FLAKIDFIIIE[iVar6];
+                this_02.Clear();
+                this_04 = this.FLAKIDFIIIE;
+                iVar6 = (iVar6) + (1);
+            }
+            pLVar8_6.Clear();
+        }
+        x = this.BLEGCNLMCKN;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            Destroy(this.BLEGCNLMCKN.gameObject);
+            this.BLEGCNLMCKN = null;
+        }
+        this.HPOFEHFBNFI = null;
+        return;
+    }
+
+    public void StopAllPlayEffectData()
+    {
+        bool bVar1;
+        int iVar2;
+        EffectData pDVar3;
+        EffectData pDVar4;
+        EffectData this_00;
+        EffectData pDVar5;
+        int index;
+        List<EffectData> this_01;
+
+        index = 0;
+        while (true)
+        {
+            iVar2 = this.GKPOKGOGDDH.Count;
+            this_01 = this.GKPOKGOGDDH;
+            if ((iVar2) <= (index))
+            {
+                this_01.Clear();
+                return;
+            }
+            pDVar3 = this_01[index];
+            bVar1 = pDVar3.InactiveShow_DuringLifeTime;
+            pDVar4 = this.GKPOKGOGDDH[index];
+            pDVar4.InactiveShow_DuringLifeTime = false;
+            this_00 = this.GKPOKGOGDDH[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.Stop(false);
+            pDVar5 = this.GKPOKGOGDDH[index];
+            pDVar5.InactiveShow_DuringLifeTime = bVar1;
+            this.GKPOKGOGDDH[index] = null;
+            index = (index) + (1);
+        }
     }
 
     public void ResetBottomShadow()

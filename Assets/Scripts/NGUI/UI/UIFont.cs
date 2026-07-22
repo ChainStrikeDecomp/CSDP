@@ -152,7 +152,7 @@ public class UIFont : MonoBehaviour
 			{
 				if (mDynamicFont != null && mMat != mDynamicFont.material)
 				{
-					mMat.mainTexture = mDynamicFont.material.mainTexture;
+					//mMat.mainTexture = mDynamicFont.material.mainTexture;
 				}
 				return mMat;
 			}

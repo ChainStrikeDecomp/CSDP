@@ -675,9 +675,9 @@ public class UI_Title : BaseMainUI
                             eSTATE DJGCFHHJPLL;
 
                             LFEDPDGKNNK = EditorGameOption.ServerType;
-                            HiveV4Info.SetHiveServerInfo(LFEDPDGKNNK);
                             this_00 = NetworkManager.Instance;
                             this_00.Init();
+                            HiveV4Info.SetHiveServerInfo(LFEDPDGKNNK);
                             this_01 = TableManager.Instance;
                             bVar1 = this_01.IsBlockedFunctionControl("109001");
                             if (bVar1)
@@ -695,9 +695,9 @@ public class UI_Title : BaseMainUI
                     }
                 }
                 LFEDPDGKNNK = EditorGameOption.ServerType;
-                HiveV4Info.SetHiveServerInfo(LFEDPDGKNNK);
                 pNVar10 = NetworkManager.Instance;
                 pNVar10.Init();
+                HiveV4Info.SetHiveServerInfo(LFEDPDGKNNK);
                 this_08 = TableManager.Instance;
                 bVar2 = this_08.IsBlockedFunctionControl("109001");
                 if (bVar2)
@@ -2022,7 +2022,7 @@ public class UI_Title : BaseMainUI
 
     private void OnClick_TouchToStart()
     {
-
+        this.SetState(eSTATE.LOGIN);
     }
 
     public void Awake_Gyro_Background()
@@ -2291,7 +2291,109 @@ public class UI_Title : BaseMainUI
 
     private void OnHiveCB_AuthV4SignIn_Explicit(ResultAPI NOOCCCJJMLB, AuthV4.PlayerInfo KDGECNELKLF)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        bool bVar2;
+        AuthV4.ProviderType AVar3;
+        RuntimePlatform FPLGEJNOGJI;
+        string pSVar4;
+        CommonMessageBox pCVar5;
+        TableManager pTVar6;
+        int MCPHJNEHNDK;
+        string ppSVar9;
+        ResultAPI.ErrorCode piVar10;
+
+        if ((NOOCCCJJMLB) == (null))
+        {
+            MCPHJNEHNDK = 1;
+            this.ShowRetryMessagebox(0x21, MCPHJNEHNDK, UI_Title.eSTATE.SERVER_SELECTION);
+            return;
+        }
+        var method_00 = NOOCCCJJMLB.toString();
+        UtilityClass.DeviceTestLogger("OnHiveCB_AuthV4SignIn_Explicit", method_00);
+        piVar10 = NOOCCCJJMLB.errorCode;
+        iVar1 = (int) piVar10;
+        if ((-(1)) < (iVar1))
+        {
+            bVar2 = HiveV4Info.SetPlayerInfo(KDGECNELKLF);
+            if (!(bVar2))
+            {
+                MCPHJNEHNDK = 2;
+                this.ShowRetryMessagebox(0x21, MCPHJNEHNDK, UI_Title.eSTATE.SERVER_SELECTION);
+                return;
+            }
+            pSVar4 = KDGECNELKLF.toString();
+            UtilityClass.DeviceTestLogger(" > PlayerInfo", pSVar4);
+            AVar3 = HiveV4Info.LastAttemptedProviderType;
+            if ((AVar3) != (AuthV4.ProviderType.APPLE))
+            {
+                AVar3 = HiveV4Info.LastAttemptedProviderType;
+                if ((AVar3) != (AuthV4.ProviderType.GOOGLE))
+                {
+                    FPLGEJNOGJI = Application.platform;
+                    HiveV4Info.CheckValidMarketAccount(FPLGEJNOGJI, (FCEDIHAGPFE) =>
+                    {
+                        if (FCEDIHAGPFE)
+                        {
+                            SetState(eSTATE.TOUCH_TO_SCREEN);
+                        }
+                    });
+                    return;
+                }
+            }
+            State.IsLogined = true;
+            FPLGEJNOGJI = Application.platform;
+            HiveV4Info.CheckValidMarketAccount(FPLGEJNOGJI, (FCEDIHAGPFE) =>
+            {
+                if (FCEDIHAGPFE)
+                {
+                    SetState(eSTATE.TOUCH_TO_SCREEN);
+                }
+            });
+            return;
+        }
+        if ((iVar1) == (-(3)))
+        {
+            pCVar5 = CommonMessageBox.Instance;
+            pTVar6 = TableManager.Instance;
+            ppSVar9 = "server_msg0038";
+            method_00 = pTVar6.GetDescription(ppSVar9);
+            pSVar4 = string.Empty;
+        }
+        else
+        {
+            if ((iVar1) == (-(5)))
+            {
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar6 = TableManager.Instance;
+                ppSVar9 = "common_msg0022";
+                method_00 = pTVar6.GetDescription(ppSVar9);
+                pSVar4 = string.Empty;
+                pCVar5.ShowOk(method_00, pSVar4, string.Empty, null);
+                this.TryExplicitLogin();
+                return;
+            }
+            if ((iVar1) == (-(6)))
+            {
+                AVar3 = HiveV4Info.LastAttemptedProviderType;
+                if ((AVar3) == (AuthV4.ProviderType.APPLE))
+                {
+                    pCVar5 = CommonMessageBox.Instance;
+                    pTVar6 = TableManager.Instance;
+                    pSVar4 = pTVar6.GetDescription("game_option_071");
+                    pCVar5 = pCVar5.ShowOk(pSVar4, string.Empty, string.Empty, null);
+                    pCVar5.SetDepthOnce(CommonMessageBox.DepthDefine.Top);
+                }
+                this.TryExplicitLogin();
+                return;
+            }
+            pCVar5 = CommonMessageBox.Instance;
+            pTVar6 = TableManager.Instance;
+            method_00 = pTVar6.GetDescription("server_msg0041");
+            pSVar4 = piVar10.ToString();
+        }
+        pCVar5.ShowOk(method_00, pSVar4, string.Empty, null);
+        this.TryExplicitLogin();
+        return;
     }
 
     public IEnumerator UpdateNetworkState()

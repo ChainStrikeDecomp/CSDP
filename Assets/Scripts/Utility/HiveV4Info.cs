@@ -12,12 +12,14 @@ using UnityEngine;
 public static class HiveV4Info
 {
     public static bool IsIP_China { get => false; }
-    public static bool IsShowIDPList { get; set; }
+    public static bool IsShowIDPList { get; set; } = true;
     public static bool IsBlockCreateGuestUser { get; set; }
     public static bool IsGuestUser { get; set; }
-    public static bool HasIDPList { get; set; }
+    public static bool HasIDPList { get; set; } = true;
     public static bool IsChangedGameServer { get; set; }
     public static AuthV4.ProviderType LastAttemptedProviderType { get; set; }
+
+    private static NetworkManager.ServerType ServerType { get; set; }
 
     public enum CONTENTS_KEY
     {
@@ -69,7 +71,7 @@ public static class HiveV4Info
 
     internal static void Init() { }
 
-    internal static void SetProviderList(List<AuthV4.ProviderType> lBOEAHJPDGD) { }
+    internal static void SetProviderList(List<AuthV4.ProviderType> LBOEAHJPDGD) { }
 
     internal static void ShowUISelectProvider(Action value)
     {
@@ -80,7 +82,15 @@ public static class HiveV4Info
 
     internal static void SetHiveLanguage() { }
 
-    internal static void SetHiveServerInfo(NetworkManager.ServerType LFEDPDGKNNK) { }
+    internal static void SetHiveServerInfo(NetworkManager.ServerType LFEDPDGKNNK) 
+    {
+        NetworkManager.Instance.SendPacket(new HttpData_GetHiveAuthServer(LFEDPDGKNNK), (result) =>
+        {
+            AuthV4.HiveAuthServer = result["auth_url"] as string;
+        }, false);
+
+        ServerType = LFEDPDGKNNK;
+    }
 
     internal static bool SetPlayerInfo(AuthV4.PlayerInfo PHCIOFDAIAM) { return true; }
 

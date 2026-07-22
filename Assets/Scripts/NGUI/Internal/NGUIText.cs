@@ -1461,7 +1461,7 @@ static public class NGUIText
 		Prepare(text);
 
 		// Start with the white tint
-		mColors.Add(Color.white);
+		mColors.Add(cols.Count > 0 ? cols[0] : Color.white);
 		mAlpha = 1f;
 
 		int ch = 0, prev = 0;

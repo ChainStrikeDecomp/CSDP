@@ -5,6 +5,9 @@ namespace hive
 {
     public class AuthV4
     {
+        internal static string HiveAuthServer { get; set; }
+        internal static PlayerInfo HivePlayerInfo { get; set; }
+
         public class ProfileInfo
         {
             public long playerId;
@@ -23,6 +26,11 @@ namespace hive
             public string playerToken;
             public string did;
             public Dictionary<ProviderType, ProviderInfo> providerInfoData;
+
+            public string toString()
+            {
+                return $"{playerToken} {did} {providerInfoData.Count}";
+            }
         }
 
         internal static void checkMaintenance(bool b, Action<ResultAPI, List<AuthV4MaintenanceInfo>> callback)

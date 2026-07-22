@@ -2499,7 +2499,17 @@ public class BattlePawnResource : PawnResource
             this.ODMLOHAHPMI.Clear();
         }
         this.MIJHJOGNFMD.mSummonGimmickChangePositionEffect = null;
-        this.MIJHJOGNFMD = new();
+        this.MIJHJOGNFMD.mController = null;
+        this.MIJHJOGNFMD.mSkillController = null;
+        this.MIJHJOGNFMD.mAppear = null;
+        this.MIJHJOGNFMD.mDie = null;
+        this.MIJHJOGNFMD.mTurnEnable = null;
+        this.MIJHJOGNFMD.mBeTargetedDebuff_GroundEffect = null;
+        this.MIJHJOGNFMD.mBeTargetedDebuff_GroundEffect_All = null;
+        this.MIJHJOGNFMD.mBeTargetedBuff_GroundEffect = null;
+        this.MIJHJOGNFMD.mBeTargetedBuff_GroundEffect_All = null;
+        this.MIJHJOGNFMD.mKnockBack = null;
+        this.MIJHJOGNFMD.mRevival = null;
         uVar8 = 0;
         while (true)
         {

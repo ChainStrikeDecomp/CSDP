@@ -289,9 +289,11 @@ public class UI_Login_Account : BaseSubUI
         Close();
         return;
     }
-
+    
     private void Close()
     {
-        throw new NotImplementedException();
+        var this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Login_Account);
+        return;
     }
 }
