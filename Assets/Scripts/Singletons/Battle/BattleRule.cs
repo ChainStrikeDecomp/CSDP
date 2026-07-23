@@ -2554,4 +2554,137 @@ public class BattleRule : MonoSingletonT<BattleRule>
         this.NotifyAppearEnd_Enemy();
         return;
     }
+
+    public BattlePawnStatStr GetAddStatByObjectBuff(ref GameDefine.ObjectBuffInfoStr OBIFAAMIIKM, BattlePawn LADICFBOOEI, ref JoinBattleCharacterStr OIPMFCBIBJB)
+    {
+        ESKILL_TARGET_TYPE iVar1;
+        List<SkillHitInfoStr> this_00;
+        int iVar2;
+        int JAGEBEIHFIP;
+        ECHAR_ATTACK_RANGE_TYPE GVar3;
+        int CKAJPLFPCFJ;
+        TableManager pTVar4;
+        SkillHitInfoStr this_01;
+        int index;
+        GameDefine.SpellTableStr GStack_218;
+        SkillTableLevelDataStr GStack_1d0;
+        GameDefine.SpellTableStr GStack_148;
+        BattlePawnStatStr GStack_100;
+
+        GStack_148 = new();
+        GStack_100 = BattlePawnStatStr.New();
+        iVar2 = OBIFAAMIIKM.mSkillTableIDList.Count;
+        if ((0) < (iVar2))
+        {
+            index = 0;
+            while (true)
+            {
+                iVar2 = OBIFAAMIIKM.mSkillTableIDList.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                pTVar4 = TableManager.Instance;
+                iVar2 = OBIFAAMIIKM.mSkillTableIDList[index];
+                JAGEBEIHFIP = OBIFAAMIIKM.mSkillLevelList[index];
+                GStack_1d0 = pTVar4.GetSkillTableLevelData(iVar2, JAGEBEIHFIP);
+                this_00 = GStack_1d0.mHitInfoList;
+                iVar1 = GStack_1d0.mTargetTypeEnum;
+                pTVar4 = TableManager.Instance;
+                this_01 = this_00[0];
+                iVar2 = this_01.mSpellTableIDList[0];
+                GStack_218 = pTVar4.GetSpellTable(iVar2);
+                GStack_148 = GStack_218;
+                switch (iVar1)
+                {
+                    case ESKILL_TARGET_TYPE.MY_FRIEND_SIDE_CHARACTER_ROOK:
+                        GVar3 = LADICFBOOEI.GetAttackRangeTypeEnum();
+                        if (GVar3 == ECHAR_ATTACK_RANGE_TYPE.ROOK)
+                        {
+                            CKAJPLFPCFJ = OBIFAAMIIKM.mSkillLevelList[index];
+                            InnerAddStatByNexusSkill(ref GStack_148, LADICFBOOEI, ref OIPMFCBIBJB, CKAJPLFPCFJ, ref GStack_100);
+                        }
+                        break;
+                    case ESKILL_TARGET_TYPE.MY_FRIEND_SIDE_CHARACTER_BISHIP:
+                        GVar3 = LADICFBOOEI.GetAttackRangeTypeEnum();
+                        if (GVar3 == ECHAR_ATTACK_RANGE_TYPE.BISHOP)
+                        {
+                            CKAJPLFPCFJ = OBIFAAMIIKM.mSkillLevelList[index];
+                            InnerAddStatByNexusSkill(ref GStack_148, LADICFBOOEI, ref OIPMFCBIBJB, CKAJPLFPCFJ, ref GStack_100);
+                        }
+                        break;
+                    case ESKILL_TARGET_TYPE.MY_FRIEND_SIDE_CHARACTER_KING:
+                        GVar3 = LADICFBOOEI.GetAttackRangeTypeEnum();
+                        if (GVar3 == ECHAR_ATTACK_RANGE_TYPE.KING)
+                        {
+                            CKAJPLFPCFJ = OBIFAAMIIKM.mSkillLevelList[index];
+                            InnerAddStatByNexusSkill(ref GStack_148, LADICFBOOEI, ref OIPMFCBIBJB, CKAJPLFPCFJ, ref GStack_100);
+                        }
+                        break;
+                    case ESKILL_TARGET_TYPE.MY_FRIEND_SIDE_CHARACTER_KNIGHT:
+                        GVar3 = LADICFBOOEI.GetAttackRangeTypeEnum();
+                        if (GVar3 == ECHAR_ATTACK_RANGE_TYPE.KNIGHT)
+                        {
+                            CKAJPLFPCFJ = OBIFAAMIIKM.mSkillLevelList[index];
+                            InnerAddStatByNexusSkill(ref GStack_148, LADICFBOOEI, ref OIPMFCBIBJB, CKAJPLFPCFJ, ref GStack_100);
+                        }
+                        break;
+                    case ESKILL_TARGET_TYPE.MY_FRIEND_SIDE_CHARACTER_QUEEN:
+                        GVar3 = LADICFBOOEI.GetAttackRangeTypeEnum();
+                        if (GVar3 == ECHAR_ATTACK_RANGE_TYPE.QUEEN)
+                        {
+                            CKAJPLFPCFJ = OBIFAAMIIKM.mSkillLevelList[index];
+                            InnerAddStatByNexusSkill(ref GStack_148, LADICFBOOEI, ref OIPMFCBIBJB, CKAJPLFPCFJ, ref GStack_100);
+                        }
+                        break;
+                }
+                index = (index) + (1);
+            }
+        }
+        return GStack_100;
+    }
+
+    public void InnerAddStatByNexusSkill(ref SpellTableStr PDJEHDKOFFI, BattlePawn LADICFBOOEI, ref JoinBattleCharacterStr OIPMFCBIBJB, int CKAJPLFPCFJ, ref BattlePawnStatStr EGIFAGIIBFD)
+    {
+        int iVar2;
+        ObscuredInt OVar7;
+
+        switch (PDJEHDKOFFI.mTypeEnum)
+        {
+            case ESPELL_TYPE.NEXUS_SKILL_ORIGIN_HP_UP:
+                iVar2 = PDJEHDKOFFI.mChangeValue01;
+                OVar7 = EGIFAGIIBFD.mHPValue;
+                OVar7 = (OVar7) + ((iVar2) * ((CKAJPLFPCFJ) + (-(1))));
+                EGIFAGIIBFD.mHPValue = OVar7;
+                break;
+            case ESPELL_TYPE.NEXUS_SKILL_ORIGIN_ATTACK_UP:
+                iVar2 = PDJEHDKOFFI.mChangeValue01;
+                OVar7 = EGIFAGIIBFD.mAttackValue;
+                OVar7 = (OVar7) + ((iVar2) * ((CKAJPLFPCFJ) + (-(1))));
+                EGIFAGIIBFD.mAttackValue = OVar7;
+                break;
+            case ESPELL_TYPE.NEXUS_SKILL_ORIGIN_DEFENSE_UP:
+                iVar2 = PDJEHDKOFFI.mChangeValue01;
+                OVar7 = EGIFAGIIBFD.mDefenseValue;
+                OVar7 = (OVar7) + ((iVar2) * ((CKAJPLFPCFJ) + (-(1))));
+                EGIFAGIIBFD.mDefenseValue = OVar7;
+                break;
+            case ESPELL_TYPE.NEXUS_SKILL_ORIGIN_COOP_ATTACK_UP:
+                iVar2 = PDJEHDKOFFI.mChangeValue01;
+                OVar7 = EGIFAGIIBFD.mCoopAttackValue;
+                OVar7 = (OVar7) + ((iVar2) * ((CKAJPLFPCFJ) + (-(1))));
+                EGIFAGIIBFD.mCoopAttackValue = OVar7;
+                break;
+            case ESPELL_TYPE.NEXUS_SKILL_ORIGIN_CRITICAL_DAMAGE_RATE_UP:
+                iVar2 = PDJEHDKOFFI.mChangeValue01;
+                OVar7 = EGIFAGIIBFD.mCriticalDamageRate;
+                OVar7 = (OVar7) + ((iVar2) * ((CKAJPLFPCFJ) + (-(1))));
+                EGIFAGIIBFD.mCriticalDamageRate = OVar7;
+                break;
+            default:
+                return;
+        }
+        return;
+    }
+
 }

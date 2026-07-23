@@ -14318,8 +14318,91 @@ Load_LocalTableData_Binary_Top:
 
     internal SpellTableStr GetSpellTable(int CKNCLBKBLOG)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        int key;
+        bool bVar2;
+        int iVar3;
+        string message;
+        object[] args;
+        SpellEvolutionTableStr GVar7;
+
+        bVar2 = this.mSpellTableDictionary.ContainsKey(CKNCLBKBLOG);
+        if (!(bVar2))
+        {
+            iVar3 = Mathf.RoundToInt((CKNCLBKBLOG) * (0.0001f));
+            iVar1 = (CKNCLBKBLOG) + ((iVar3) * (-(10000)));
+            if ((iVar1) < (1000))
+            {
+                message = string.Concat("GetSpellTable Error : ", CKNCLBKBLOG);
+            }
+            else
+            {
+                key = (CKNCLBKBLOG) + (-(1000));
+                bVar2 = this.mSpellTableDictionary.ContainsKey(key);
+                if (bVar2)
+                {
+                    if ((this.mSpellTableDictionary) != (null))
+                    {
+                        var local_f8 = this.mSpellTableDictionary[key];
+                        iVar3 = Mathf.RoundToInt((iVar1) * (0.01f));
+                        GVar7 = this.GetSpellEvolutionTable(CKNCLBKBLOG, (CKNCLBKBLOG) + (((iVar3) * (-(100))) + (100)));
+
+                        local_f8.mActiveRate = (byte)((GVar7.mActiveRate) + (local_f8.mActiveRate));
+                        local_f8.mTargetTypeEnum = GVar7.mTargetTypeEnum;
+                        local_f8.mKeepTurn = (byte)((local_f8.mKeepTurn) + (GVar7.mKeepTurn));
+                        local_f8.mTableID = CKNCLBKBLOG;
+                        local_f8.mChangeValue01 = (local_f8.mChangeValue01) + (GVar7.mChangeValue01);
+                        local_f8.mChangeValue02 = (local_f8.mChangeValue02) + (GVar7.mChangeValue02);
+
+                        return local_f8;
+                    }
+                }
+                args = new object[4];
+                args[0] = "GetSpellTable Error Spell ID:";
+                args[1] = CKNCLBKBLOG;
+                args[2] = ", Evolution: ";
+                args[3] = key;
+                message = string.Concat(args);
+            }
+            LogClass.DebugLogError(message, null);
+        }
+        if ((this.mSpellTableDictionary) != (null))
+        {
+            return this.mSpellTableDictionary[CKNCLBKBLOG];
+        }
+        return new();
     }
+
+    public SpellEvolutionTableStr GetSpellEvolutionTable(int AMFMKALHDLF, int EOINJNGAJPB)
+    {
+        bool bVar1;
+        object[] args;
+        string message;
+        SpellEvolutionTableStr GVar5;
+        int local_38;
+        int local_34;
+
+        bVar1 = this.mSpellEvolutionTableDictionary.ContainsKey(EOINJNGAJPB);
+        if (bVar1)
+        {
+            GVar5 = this.mSpellEvolutionTableDictionary[EOINJNGAJPB];
+        }
+        else
+        {
+            args = new object[4];
+            args[0] = "GetSpellEvolutionTable Error : ";
+            local_34 = AMFMKALHDLF;
+            args[1] = local_34;
+            args[2] = ", Evolution: ";
+            local_38 = EOINJNGAJPB;
+            args[3] = local_38;
+            message = string.Concat(args);
+            LogClass.DebugLogError(message, null);
+            GVar5 = new();
+        }
+        return GVar5;
+    }
+
 
     internal PvpGrade GetPvpGradeByScore(GameDefine.PVP_GRADE_TYPE OMFLOJFMKNO, int KINPMMEHMJP)
     {
@@ -16444,87 +16527,94 @@ Load_LocalTableData_Binary_Top:
         var this_00 = new List<int>(collection);
 
         int unaff_w23 = 0;
-        if (this_00.Count <= unaff_w23)
-        {
-            return;
-        }
 
-        var pDVar18 = mSkillTableDictionary;
-        var iVar4 = this_00[unaff_w23];
-        var param_11 = TableManager.Instance;
-        var param_12 = pDVar18[iVar4];
-
-        param_12.mNameStr = param_11.GetDescription(param_12.mNameStr);
-        param_12.mEvoMessageStr = param_11.GetDescription(param_12.mEvoMessageStr);
-        iVar4 = param_11.GetSkillResourceTabelID(param_12.mResourceTableIDStr);
-        param_12.mResourceTableID = iVar4;
-        param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.STAND;
-        iVar4 = param_12.mActiveSkillAnimStateStr.Length;
-        if (iVar4 < 2)
+        while(true)
         {
-            param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.NONE;
-        } else
-        {
-            var pSVar2 = param_12.mActiveSkillAnimStateStr;
-            var pTVar5 = TableManager.Instance;
-            // TODO: confirm 'mRscInfoStr'
-            if (0 < CommonRscEnumData.mStr_AnimStateName_Skill01.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill01.mId).mRscInfoStr))
+            if (this_00.Count <= unaff_w23)
             {
-                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL01;
-            }
-            else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill02.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill02.mId).mRscInfoStr))
-            {
-                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL02;
-            }
-            else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill03.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill03.mId).mRscInfoStr))
-            {
-                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL03;
-            }
-            else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill04.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill04.mId).mRscInfoStr))
-            {
-                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL04;
-            }
-            else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill05.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill05.mId).mRscInfoStr))
-            {
-                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL05;
-            }
-        }
-        param_12.mActiveSkillAnimStateStr = string.Empty;
-
-        iVar4 = param_12.mPowerHitSkillReadyAnimStateStr.Length;
-        if (iVar4 < 2 || param_12.mPowerHitSkillReadyAnimStateStr.Equals("ready"))
-        {
-            param_12.mPowerHitSkillReadyAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL_READY;
-        } else if (param_12.mPowerHitSkillReadyAnimStateStr.Equals("ready01"))
-        {
-            param_12.mPowerHitSkillReadyAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL_READY01;
-        }
-        param_12.mPowerHitSkillReadyAnimStateStr = string.Empty;
-
-        var index = 0;
-        while (true)
-        {
-            iVar4 = param_12.mLevelDataList.Count;
-            if (iVar4 <= index)
-            {
-                pDVar18 = mSkillTableDictionary;
-                // TODO: idk
                 return;
             }
 
-            var param_13 = param_12.mLevelDataList[index];
+            var pDVar18 = mSkillTableDictionary;
+            var iVar4 = this_00[unaff_w23];
+            var param_11 = TableManager.Instance;
+            var param_12 = pDVar18[iVar4];
 
-            var pSVar13 = UtilityClass.SetSkillDesc(TableManager.Instance.GetDescription(param_13.mDescription), param_13.mDesc_val01, param_13.mDesc_val02);
-            var pSVar14 = TableManager.Instance.GetDescription(param_13.mNextLevelExplanationDescriptionTableID);
-            var pSVar15 = TableManager.Instance.GetDescription(param_13.mEvoDescriptionTableID);
-            pSVar15 = UtilityClass.SetSkillDesc(pSVar15, param_13.mDesc_evo_val01, param_13.mDesc_evo_val02);
+            param_12.mNameStr = param_11.GetDescription(param_12.mNameStr);
+            param_12.mEvoMessageStr = param_11.GetDescription(param_12.mEvoMessageStr);
+            iVar4 = param_11.GetSkillResourceTabelID(param_12.mResourceTableIDStr);
+            param_12.mResourceTableID = iVar4;
+            param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.STAND;
+            iVar4 = param_12.mActiveSkillAnimStateStr.Length;
+            if (iVar4 < 2)
+            {
+                param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.NONE;
+            }
+            else
+            {
+                var pSVar2 = param_12.mActiveSkillAnimStateStr;
+                var pTVar5 = TableManager.Instance;
+                // TODO: confirm 'mRscInfoStr'
+                if (0 < CommonRscEnumData.mStr_AnimStateName_Skill01.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill01.mId).mRscInfoStr))
+                {
+                    param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL01;
+                }
+                else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill02.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill02.mId).mRscInfoStr))
+                {
+                    param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL02;
+                }
+                else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill03.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill03.mId).mRscInfoStr))
+                {
+                    param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL03;
+                }
+                else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill04.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill04.mId).mRscInfoStr))
+                {
+                    param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL04;
+                }
+                else if (0 < CommonRscEnumData.mStr_AnimStateName_Skill05.mId && pSVar2.Equals(pTVar5.GetCommonRscInfo(CommonRscEnumData.mStr_AnimStateName_Skill05.mId).mRscInfoStr))
+                {
+                    param_12.mActiveSkillAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL05;
+                }
+            }
+            param_12.mActiveSkillAnimStateStr = string.Empty;
 
-            param_13.mDescriptionStr = pSVar13;
-            param_13.mNextLevelExplanationDescriptionStr = pSVar14;
-            param_13.mEvoDescriptionStr = pSVar15;
+            iVar4 = param_12.mPowerHitSkillReadyAnimStateStr.Length;
+            if (iVar4 < 2 || param_12.mPowerHitSkillReadyAnimStateStr.Equals("ready"))
+            {
+                param_12.mPowerHitSkillReadyAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL_READY;
+            }
+            else if (param_12.mPowerHitSkillReadyAnimStateStr.Equals("ready01"))
+            {
+                param_12.mPowerHitSkillReadyAnimStateTypeEnum = EPAWN_ANIMATION_TYPE.SKILL_READY01;
+            }
+            param_12.mPowerHitSkillReadyAnimStateStr = string.Empty;
 
-            param_12.mLevelDataList[index] = param_13;
-            index = index + 1;
+            var index = 0;
+            while (true)
+            {
+                iVar4 = param_12.mLevelDataList.Count;
+                if (iVar4 <= index)
+                {
+                    pDVar18 = mSkillTableDictionary;
+                    pDVar18[this_00[unaff_w23]] = param_12;
+                    unaff_w23 = unaff_w23 + 1;
+                    break;
+                }
+
+                var param_13 = param_12.mLevelDataList[index];
+
+                var pSVar13 = UtilityClass.SetSkillDesc(TableManager.Instance.GetDescription(param_13.mDescription), param_13.mDesc_val01, param_13.mDesc_val02);
+                var pSVar14 = TableManager.Instance.GetDescription(param_13.mNextLevelExplanationDescriptionTableID);
+                var pSVar15 = TableManager.Instance.GetDescription(param_13.mEvoDescriptionTableID);
+                pSVar15 = UtilityClass.SetSkillDesc(pSVar15, param_13.mDesc_evo_val01, param_13.mDesc_evo_val02);
+
+                param_13.mDescriptionStr = pSVar13;
+                param_13.mNextLevelExplanationDescriptionStr = pSVar14;
+                param_13.mEvoDescriptionStr = pSVar15;
+
+                param_12.mLevelDataList[index] = param_13;
+                index = index + 1;
+            }
         }
     }
 

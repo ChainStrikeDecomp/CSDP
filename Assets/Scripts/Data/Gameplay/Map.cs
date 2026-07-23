@@ -110,9 +110,96 @@ public class Map : UnityEngine.Object
         this.SetTransform();
     }
 
-    private void SetTransform()
+    public void SetTransform()
     {
-        throw new NotImplementedException();
+        UPResourceManager pUVar1;
+        TableManager pTVar2;
+        GameObject pMVar3;
+        MeshRenderer pMVar5;
+        Transform pTVar7;
+        string pSVar9;
+        int uVar11;
+        GameObject[] pGVar12;
+        GameObject pOVar13;
+        MeshRenderer[] pMVar14;
+        CommonRscEnumData.Data pCVar15;
+        Vector3 VVar16;
+        CommonRscStr GStack_a0;
+        int uStack_74;
+
+        pGVar12 = this.GKBBEBFIMKI;
+        if ((pGVar12) != (null))
+        {
+            uVar11 = 0;
+            while (true)
+            {
+                if ((pGVar12.Length) <= (uVar11))
+                {
+                    break;
+                }
+                pGVar12 = this.GKBBEBFIMKI;
+                pUVar1 = UPResourceManager.Instance;
+                pTVar2 = TableManager.Instance;
+                pCVar15 = CommonRscEnumData.mResourceName_UnSelectTile;
+                GStack_a0 = pTVar2.GetCommonRscInfo(pCVar15.mId);
+                pMVar3 = pUVar1.LoadResource<GameObject>(GStack_a0.mRsc1, null, this.GKBBEBFIMKI.Length, "UnSelectTile", UPSoundManager.Type.None);
+                pGVar12[uVar11] = pMVar3;
+                pGVar12 = this.GKBBEBFIMKI;
+                pMVar14 = this.CFGOEFILLOG;
+                pMVar5 = pGVar12[uVar11].GetComponentInChildren<MeshRenderer>();
+                pMVar14[uVar11] = pMVar5;
+                pGVar12 = this.GKBBEBFIMKI;
+                pTVar7 = pGVar12[uVar11].transform;
+                VVar16 = this.GetTilePosition(uVar11);
+                pTVar7.position = VVar16;
+                pGVar12 = this.GKBBEBFIMKI;
+                pOVar13 = pGVar12[uVar11];
+                uStack_74 = uVar11;
+                pSVar9 = UtilityClass.StrFormat("UnSelectTile_{0:00}", uStack_74);
+                pOVar13.name = pSVar9;
+                pGVar12 = this.GKBBEBFIMKI;
+                UtilityClass.SetActiveSafe(pGVar12[uVar11], false);
+                pGVar12 = this.GKBBEBFIMKI;
+                uVar11 = (uVar11) + (1);
+            }
+        }
+        pGVar12 = this.CAHFKLLIIGJ;
+        if ((pGVar12) != (null))
+        {
+            uVar11 = 0;
+            while (true)
+            {
+                if ((pGVar12.Length) <= (uVar11))
+                {
+                    break;
+                }
+                pGVar12 = this.CAHFKLLIIGJ;
+                pUVar1 = UPResourceManager.Instance;
+                pTVar2 = TableManager.Instance;
+                pCVar15 = CommonRscEnumData.mResourceName_UnSelectTile;
+                GStack_a0 = pTVar2.GetCommonRscInfo(pCVar15.mId);
+                pMVar3 = pUVar1.LoadResource<GameObject>(GStack_a0.mRsc1, null, this.CAHFKLLIIGJ.Length, "AttackRange", UPSoundManager.Type.None);
+                pGVar12[uVar11] = pMVar3;
+                pGVar12 = this.CAHFKLLIIGJ;
+                pMVar14 = this.PJNPCCHFAIH;
+                pMVar5 = pGVar12[uVar11].GetComponentInChildren<MeshRenderer>();
+                pMVar14[uVar11] = pMVar5;
+                pGVar12 = this.CAHFKLLIIGJ;
+                pTVar7 = pGVar12[uVar11].transform;
+                VVar16 = this.GetTilePosition(uVar11);
+                pTVar7.position = VVar16;
+                pGVar12 = this.CAHFKLLIIGJ;
+                pOVar13 = pGVar12[uVar11];
+                uStack_74 = uVar11;
+                pSVar9 = UtilityClass.StrFormat("AttackRange_{0:00}", uStack_74);
+                pOVar13.name = pSVar9;
+                pGVar12 = this.CAHFKLLIIGJ;
+                UtilityClass.SetActiveSafe(pGVar12[uVar11], false);
+                pGVar12 = this.CAHFKLLIIGJ;
+                uVar11 = (uVar11) + (1);
+            }
+        }
+        return;
     }
 
     public void HideAttackRange(bool PLANKJMLMDI)

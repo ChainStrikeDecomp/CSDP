@@ -457,7 +457,7 @@ public static class UtilityClass
 
         if (0 < CDFDNGMFLDD.mTableID)
         {
-            return new();
+            return BattlePawnStatStr.New();
         }
         local_160 = UtilityClass.GetStat_Normal(ODPHBOANMFA, ABHFMFJJJKM, ODIBFCIBNMM, KDOKMHPKKFB);
         uVar1 = CDFDNGMFLDD.mMainOptionType;
@@ -470,7 +470,7 @@ public static class UtilityClass
         }
         if ((6) < (((int)uVar1) - (2)))
         {
-            return new();
+            return BattlePawnStatStr.New();
         }
         OVar5 = 0;
         OVar7 = 0;

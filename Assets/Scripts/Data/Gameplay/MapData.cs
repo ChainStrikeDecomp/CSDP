@@ -73,7 +73,208 @@ public class MapData : MonoBehaviour
 
     public void Awake()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        GameObject pDVar3;
+        EffectData pUVar4;
+        UPCrashReport pUVar5;
+        GameObject pOVar6;
+        string pSVar7;
+        int iVar8;
+        List<EffectData> pLVar9;
+
+        iVar8 = 0;
+        while (true)
+        {
+            iVar2 = this.StandEffectList.Count;
+            if ((iVar2) <= (iVar8))
+            {
+                break;
+            }
+            pDVar3 = this.StandEffectList[iVar8];
+            bVar1 = pDVar3 == null;
+            if (bVar1)
+            {
+                pUVar5 = UPCrashReport.Instance;
+                pOVar6 = this.gameObject;
+                pSVar7 = pOVar6.name;
+                pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° StandEffect ë??: {0}", pSVar7);
+                pUVar5.RequestCrashReport(pSVar7);
+                pOVar6 = this.gameObject;
+                pSVar7 = pOVar6.name;
+                pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° StandEffect ë??: {0}", pSVar7);
+                LogClass.DebugLogWarning(pSVar7, null);
+            }
+            else
+            {
+                pDVar3 = this.StandEffectList[iVar8];
+                pUVar4 = pDVar3.GetComponent<EffectData>();
+                bVar1 = pUVar4 == null;
+                if (bVar1)
+                {
+                    pUVar5 = UPCrashReport.Instance;
+                    pOVar6 = this.gameObject;
+                    pSVar7 = pOVar6.name;
+                    pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° StandEffect ë??: {0}", pSVar7);
+                    pUVar5.RequestCrashReport(pSVar7);
+                    pOVar6 = this.gameObject;
+                    pSVar7 = pOVar6.name;
+                    pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° StandEffect ë??: {0}", pSVar7);
+                    LogClass.DebugLogWarning(pSVar7, null);
+                    iVar8 = (iVar8) + (1);
+                    continue;
+                }
+                pLVar9 = this.HJDNJHHJIPG;
+                pDVar3 = this.StandEffectList[iVar8];
+                pUVar4 = pDVar3.GetComponent<EffectData>();
+                pLVar9.Add(pUVar4);
+            }
+            iVar8 = (iVar8) + (1);
+        }
+        iVar8 = 0;
+        while (true)
+        {
+            iVar2 = this.StartEffectList.Count;
+            if ((iVar2) <= (iVar8))
+            {
+                break;
+            }
+            pDVar3 = this.StartEffectList[iVar8];
+            bVar1 = pDVar3 == null;
+            if (bVar1)
+            {
+                pUVar5 = UPCrashReport.Instance;
+                pOVar6 = this.gameObject;
+                pSVar7 = pOVar6.name;
+                pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° StartEffect ë??: {0}", pSVar7);
+                pUVar5.RequestCrashReport(pSVar7);
+                pOVar6 = this.gameObject;
+                pSVar7 = pOVar6.name;
+                pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° StartEffect ë??: {0}", pSVar7);
+                LogClass.DebugLogWarning(pSVar7, null);
+            }
+            else
+            {
+                pDVar3 = this.StartEffectList[iVar8];
+                pUVar4 = pDVar3.GetComponent<EffectData>();
+                bVar1 = pUVar4 == null;
+                if (bVar1)
+                {
+                    pUVar5 = UPCrashReport.Instance;
+                    pOVar6 = this.gameObject;
+                    pSVar7 = pOVar6.name;
+                    pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° StartEffect ë??: {0}", pSVar7);
+                    pUVar5.RequestCrashReport(pSVar7);
+                    pOVar6 = this.gameObject;
+                    pSVar7 = pOVar6.name;
+                    pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° StartEffect ë??: {0}", pSVar7);
+                    LogClass.DebugLogWarning(pSVar7, null);
+                    iVar8 = (iVar8) + (1);
+                    continue;
+                }
+                pLVar9 = this.DGHHOCOBKAL;
+                pDVar3 = this.StartEffectList[iVar8];
+                pUVar4 = pDVar3.GetComponent<EffectData>();
+                pLVar9.Add(pUVar4);
+            }
+            iVar8 = (iVar8) + (1);
+        }
+        iVar8 = 0;
+        while (true)
+        {
+            iVar2 = this.LoopEffectList.Count;
+            if ((iVar2) <= (iVar8))
+            {
+                break;
+            }
+            pDVar3 = this.LoopEffectList[iVar8];
+            bVar1 = pDVar3 == null;
+            if (bVar1)
+            {
+                pUVar5 = UPCrashReport.Instance;
+                pOVar6 = this.gameObject;
+                pSVar7 = pOVar6.name;
+                pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° LoopEffect ë??: {0}", pSVar7);
+                pUVar5.RequestCrashReport(pSVar7);
+                pOVar6 = this.gameObject;
+                pSVar7 = pOVar6.name;
+                pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° LoopEffect ë??: {0}", pSVar7);
+                LogClass.DebugLogWarning(pSVar7, null);
+            }
+            else
+            {
+                pDVar3 = this.LoopEffectList[iVar8];
+                pUVar4 = pDVar3.GetComponent<EffectData>();
+                bVar1 = pUVar4 == null;
+                if (bVar1)
+                {
+                    pUVar5 = UPCrashReport.Instance;
+                    pOVar6 = this.gameObject;
+                    pSVar7 = pOVar6.name;
+                    pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° LoopEffect ë??: {0}", pSVar7);
+                    pUVar5.RequestCrashReport(pSVar7);
+                    pOVar6 = this.gameObject;
+                    pSVar7 = pOVar6.name;
+                    pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° LoopEffect ë??: {0}", pSVar7);
+                    LogClass.DebugLogWarning(pSVar7, null);
+                    iVar8 = (iVar8) + (1);
+                    continue;
+                }
+                pLVar9 = this.COBJJJIKOHC;
+                pDVar3 = this.LoopEffectList[iVar8];
+                pUVar4 = pDVar3.GetComponent<EffectData>();
+                pLVar9.Add(pUVar4);
+            }
+            iVar8 = (iVar8) + (1);
+        }
+        iVar8 = 0;
+        do
+        {
+            iVar2 = this.EndEffectList.Count;
+            if ((iVar2) <= (iVar8))
+            {
+                return;
+            }
+            pDVar3 = this.EndEffectList[iVar8];
+            bVar1 = pDVar3 == null;
+            if (bVar1)
+            {
+                pUVar5 = UPCrashReport.Instance;
+                pOVar6 = this.gameObject;
+                pSVar7 = pOVar6.name;
+                pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° EndEffect ë??: {0}", pSVar7);
+                pUVar5.RequestCrashReport(pSVar7);
+                pOVar6 = this.gameObject;
+                pSVar7 = pOVar6.name;
+                pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° EndEffect ë??: {0}", pSVar7);
+                LogClass.DebugLogWarning(pSVar7, null);
+            }
+            else
+            {
+                pDVar3 = this.EndEffectList[iVar8];
+                pUVar4 = pDVar3.GetComponent<EffectData>();
+                bVar1 = pUVar4 == null;
+                if (bVar1)
+                {
+                    pUVar5 = UPCrashReport.Instance;
+                    pOVar6 = this.gameObject;
+                    pSVar7 = pOVar6.name;
+                    pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° EndEffect ë??: {0}", pSVar7);
+                    pUVar5.RequestCrashReport(pSVar7);
+                    pOVar6 = this.gameObject;
+                    pSVar7 = pOVar6.name;
+                    pSVar7 = UtilityClass.StrFormat("ë§µ ë?°ì?´í?° EndEffect ë??: {0}", pSVar7);
+                    LogClass.DebugLogWarning(pSVar7, null);
+                    iVar8 = (iVar8) + (1);
+                    continue;
+                }
+                pLVar9 = this.JDIFOIAACNI;
+                pDVar3 = this.EndEffectList[iVar8];
+                pUVar4 = pDVar3.GetComponent<EffectData>();
+                pLVar9.Add(pUVar4);
+            }
+            iVar8 = (iVar8) + (1);
+        } while (true);
     }
 
     public void OnDestroy()

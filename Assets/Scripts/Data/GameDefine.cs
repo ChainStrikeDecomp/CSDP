@@ -2887,6 +2887,25 @@ public class GameDefine
         public ObscuredInt mSpellHitRate;
         public ObscuredInt mSpellResistanceRate;
 
+        public static BattlePawnStatStr New()
+        {
+            var stat = new BattlePawnStatStr
+            {
+                mAttackValue = 0,
+                mDefenseValue = 0,
+                mHPValue = 0,
+                mCoopAttackValue = 0,
+                mCriticalRate = 0,
+                mCriticalDamageRate = 0,
+                mCriticalDefenseRate = 0,
+                mCriticalDamageDecreaseRate = 0,
+                mSpellHitRate = 0,
+                mSpellResistanceRate = 0
+            };
+
+            return stat;
+        }
+
         internal void Copy(BattlePawnStatStr KPKNDIJDKDH)
         {
             this.mAttackValue = KPKNDIJDKDH.mAttackValue;
@@ -3413,8 +3432,8 @@ public class GameDefine
         [SerializeField]
         public List<SkillTableLevelDataStr> mLevelDataList;
 
-        public int mResourceTableID { [CompilerGenerated] /* 0x00E09360-0x00E09370 */ private get; [CompilerGenerated] /* 0x00E09370-0x00E09380 */ set; }
-        public string mIconSprite { [CompilerGenerated] /* 0x00E09380-0x00E09390 */ private get; [CompilerGenerated] /* 0x00E09390-0x00E093A0 */ set; }
+        public int mResourceTableID { get => _mResourceTableID_k__BackingField; set { _mResourceTableID_k__BackingField = value; } }
+        public string mIconSprite { get => _mIconSprite_k__BackingField; set { _mIconSprite_k__BackingField = value; } }
     }
 
     [Serializable]

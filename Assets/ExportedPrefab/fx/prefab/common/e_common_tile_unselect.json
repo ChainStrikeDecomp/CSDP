@@ -1,0 +1,130 @@
+{
+    "assetName": "e_common_tile_unselect",
+    "collection": "bd5d171fc164c8643bb7697ecd051117",
+    "pathId": "1",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "e_m_tile00",
+            "collection": "bd5d171fc164c8643bb7697ecd051117",
+            "pathId": "2",
+            "enabled": true,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "bd5d171fc164c8643bb7697ecd051117",
+                    "pathId": "4",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "float(0.7071068)",
+                        "m_LocalRotation.y": "float(-6.1817246E-08)",
+                        "m_LocalRotation.z": "float(-6.1817246E-08)",
+                        "m_LocalRotation.w": "float(-0.7071068)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "float(0.015)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                        "m_LocalEulerAnglesHint.y": "float(-1.0017913E-05)",
+                        "m_LocalEulerAnglesHint.z": "int(0)"
+                    }
+                },
+                {
+                    "className": "MeshFilter",
+                    "collection": "bd5d171fc164c8643bb7697ecd051117",
+                    "pathId": "6",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Mesh": "asset(b_m_tile00, fx/mesh/b_m_tile00, Mesh_2018_3, asset)"
+                    }
+                },
+                {
+                    "className": "MeshRenderer",
+                    "collection": "bd5d171fc164c8643bb7697ecd051117",
+                    "pathId": "5",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "bool(true)",
+                        "m_CastShadows": "int(1)",
+                        "m_ReceiveShadows": "int(1)",
+                        "m_DynamicOccludee": "int(1)",
+                        "m_MotionVectors": "int(1)",
+                        "m_LightProbeUsage": "int(1)",
+                        "m_ReflectionProbeUsage": "int(1)",
+                        "m_RenderingLayerMask": "int(1)",
+                        "m_RendererPriority": "int(0)",
+                        "m_Materials[0]": "asset(e_m_tile_unselect, fx/material/e_m_tile_unselect, Material_2018_3, mat)",
+                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                        "m_ScaleInLightmap": "int(1)",
+                        "m_PreserveUVs": "bool(false)",
+                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                        "m_ImportantGI": "bool(false)",
+                        "m_StitchLightmapSeams": "bool(false)",
+                        "m_SelectedEditorRenderState": "int(3)",
+                        "m_MinimumChartSize": "int(4)",
+                        "m_AutoUVMaxDistance": "float(0.5)",
+                        "m_AutoUVMaxAngle": "int(89)",
+                        "m_SortingLayerID": "int(0)",
+                        "m_SortingLayer": "int(0)",
+                        "m_SortingOrder": "int(0)"
+                    }
+                }
+            ],
+            "materialDeps": [
+                {
+                    "material": {
+                        "materialName": "e_m_tile_unselect",
+                        "materialPath": "fx/material",
+                        "materialOverrides": {
+                            "_Color": "color(0, 0, 0, 0.7058824)",
+                            "_TintColor": "color(0, 0, 0, 0.58431375)",
+                            "_Brightness": "float(0.1)",
+                            "_ColorStrength": "float(1)",
+                            "_MainTex": "texture(Tile_Default, 1, 1, 0, 0)"
+                        }
+                    },
+                    "shader": {
+                        "shaderName": "UP/03_UI_alphaBlend1Side_3005",
+                        "shaderFileName": "ui_alphablend1side_3005",
+                        "shaderPath": "shader/ui",
+                        "shaderProperties": {
+                            "_MainTex": "2D",
+                            "_TintColor": "Color"
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "bd5d171fc164c8643bb7697ecd051117",
+            "pathId": "3",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "float(0.95)",
+                "m_LocalScale.y": "float(0.95)",
+                "m_LocalScale.z": "float(0.95)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

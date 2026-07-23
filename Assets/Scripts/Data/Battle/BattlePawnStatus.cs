@@ -15,8 +15,255 @@ public class BattlePawnStatus : UnityEngine.Object
 
     public BattlePawnStatus(ref GameDefine.JoinBattleCharacterStr KGDENFNJNOO, ref GameDefine.BattlePawnStatStr MEENPNKFCJG, BattlePawn KJJMCBFNOAG, ref GameDefine.ObjectBuffInfoStr EMIPIOCDLDA, ref GameDefine.ObjectBuffInfoStr FDPMMOGAEEH)
     {
-        throw new NotImplementedException();
+        int iVar3;
+        int iVar1;
+        int iVar2;
+        int iVar11;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+
+        PODKGCPKEGF = KJJMCBFNOAG;
+        IPHAGELHNPP = BattlePawnStatStr.New();
+        BFIPKDKNEIG = BattlePawnStatStr.New();
+        GJDOHNNONPF = BattlePawnStatStr.New();
+
+        // TODO: do the 3 others get the costume, equip, etc stats? probably.
+        var GStack_110 = KGDENFNJNOO.mNormalStat;
+        IPHAGELHNPP.Copy(GStack_110);
+
+        BCAOGJKMNLG = BattlePawnStatStr.New();
+        var stack210 = BattleRule.Instance.GetAddStatByObjectBuff(ref FDPMMOGAEEH, KJJMCBFNOAG, ref KGDENFNJNOO);
+        // unaff_x25 = stack210;
+
+        INDHPIMNILD = BattlePawnStatStr.New();
+        var stack170 = BattleRule.Instance.GetAddStatByObjectBuff(ref EMIPIOCDLDA, KJJMCBFNOAG, ref KGDENFNJNOO);
+        INDHPIMNILD = stack170;
+
+        var stackd0 = GetAddStatByStageSkill(KJJMCBFNOAG);
+        HNIAMKDCLGB = stackd0;
+
+        OENNBMCKICL = BattlePawnStatStr.New();
+        if (KJJMCBFNOAG != null)
+        {
+            var this_01 = TableManager.Instance;
+            var this_00 = TableManager.Instance;
+            var GStack_1b8 = this_00.GetCharacterTable(KJJMCBFNOAG.GetCharacterTableID());
+            iVar1 = this_01.GetCollectEffectAddStatPercent(GStack_1b8.mCharacterStatType, KGDENFNJNOO.mCollectionEffectApplyStatTypeEnum, KGDENFNJNOO.mCollectionEffectApplyCount);
+            switch (KGDENFNJNOO.mCollectionEffectApplyStatTypeEnum)
+            {
+                case GameDefine.ECHARACTER_STAT_TYPE.HP:
+                    OENNBMCKICL.mHPValue = iVar1;
+                    break;
+                case GameDefine.ECHARACTER_STAT_TYPE.ATTACK:
+                    OENNBMCKICL.mAttackValue = iVar1;
+                    break;
+                case GameDefine.ECHARACTER_STAT_TYPE.DEFENSE:
+                    OENNBMCKICL.mDefenseValue = iVar1;
+                    break;
+                case GameDefine.ECHARACTER_STAT_TYPE.SUPPORT:
+                    OENNBMCKICL.mCoopAttackValue = iVar1;
+                    break;
+            }
+
+            iVar3 = IPHAGELHNPP.mAttackValue;
+            iVar1 = KGDENFNJNOO.mEquipStat.mAttackValue;
+            iVar2 = KGDENFNJNOO.mSetStat.mAttackValue;
+            iVar11 = KGDENFNJNOO.mCostumeStat.mAttackValue;
+            iVar4 = IPHAGELHNPP.mAttackValue;
+            iVar5 = MEENPNKFCJG.mAttackValue;
+            iVar6 = Mathf.FloorToInt(10.0f);
+            iVar4 = Mathf.FloorToInt((iVar5 * iVar4 * iVar6) * 0.001f);
+            iVar5 = IPHAGELHNPP.mAttackValue;
+            iVar6 = HNIAMKDCLGB.mAttackValue;
+            iVar7 = Mathf.FloorToInt(10.0f);
+            iVar5 = Mathf.FloorToInt((iVar6 * iVar5 * iVar7) * 0.001f);
+            iVar6 = IPHAGELHNPP.mAttackValue;
+            iVar7 = BCAOGJKMNLG.mAttackValue;
+            iVar8 = Mathf.FloorToInt(10.0f);
+            iVar6 = Mathf.FloorToInt((iVar7 * iVar6 * iVar8) * 0.001f);
+            iVar7 = IPHAGELHNPP.mAttackValue;
+            iVar8 = INDHPIMNILD.mAttackValue;
+            iVar9 = Mathf.FloorToInt(10.0f);
+            iVar7 = Mathf.FloorToInt((iVar8 * iVar7 * iVar9) * 0.001f);
+            iVar8 = IPHAGELHNPP.mAttackValue;
+            iVar9 = OENNBMCKICL.mAttackValue;
+            iVar10 = Mathf.FloorToInt(10.0f);
+            iVar8 = Mathf.FloorToInt((iVar9 * iVar8 * iVar10) * 0.001f);
+            SetAttackValue_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4 + iVar5 + iVar6 + iVar7 + iVar8);
+            GJDOHNNONPF.mAttackValue = BFIPKDKNEIG.mAttackValue;
+
+            iVar3 = IPHAGELHNPP.mHPValue;
+            iVar1 = KGDENFNJNOO.mEquipStat.mHPValue;
+            iVar2 = KGDENFNJNOO.mSetStat.mHPValue;
+            iVar11 = KGDENFNJNOO.mCostumeStat.mHPValue;
+            iVar4 = IPHAGELHNPP.mHPValue;
+            iVar5 = MEENPNKFCJG.mHPValue;
+            iVar6 = Mathf.FloorToInt(10.0f);
+            iVar4 = Mathf.FloorToInt((iVar5 * iVar4 * iVar6) * 0.001f);
+            iVar5 = IPHAGELHNPP.mHPValue;
+            iVar6 = HNIAMKDCLGB.mHPValue;
+            iVar7 = Mathf.FloorToInt(10.0f);
+            iVar5 = Mathf.FloorToInt((iVar6 * iVar5 * iVar7) * 0.001f);
+            iVar6 = IPHAGELHNPP.mHPValue;
+            iVar7 = BCAOGJKMNLG.mHPValue;
+            iVar8 = Mathf.FloorToInt(10.0f);
+            iVar6 = Mathf.FloorToInt((iVar7 * iVar6 * iVar8) * 0.001f);
+            iVar7 = IPHAGELHNPP.mHPValue;
+            iVar8 = INDHPIMNILD.mHPValue;
+            iVar9 = Mathf.FloorToInt(10.0f);
+            iVar7 = Mathf.FloorToInt((iVar8 * iVar7 * iVar9) * 0.001f);
+            iVar8 = IPHAGELHNPP.mHPValue;
+            iVar9 = OENNBMCKICL.mHPValue;
+            iVar10 = Mathf.FloorToInt(10.0f);
+            iVar8 = Mathf.FloorToInt((iVar9 * iVar8 * iVar10) * 0.001f);
+            SetHPValue_Table(iVar1 + iVar3 + iVar2 + iVar11 + iVar4 + iVar5 + iVar6 + iVar7 + iVar8);
+            SetHPValue_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4 + iVar5 + iVar6 + iVar7 + iVar8);
+
+            iVar3 = IPHAGELHNPP.mDefenseValue;
+            iVar1 = KGDENFNJNOO.mEquipStat.mDefenseValue;
+            iVar2 = KGDENFNJNOO.mSetStat.mDefenseValue;
+            iVar11 = KGDENFNJNOO.mCostumeStat.mDefenseValue;
+            iVar4 = IPHAGELHNPP.mDefenseValue;
+            iVar5 = MEENPNKFCJG.mDefenseValue;
+            iVar6 = Mathf.FloorToInt(10.0f);
+            iVar4 = Mathf.FloorToInt((iVar5 * iVar4 * iVar6) * 0.001f);
+            iVar5 = IPHAGELHNPP.mDefenseValue;
+            iVar6 = HNIAMKDCLGB.mDefenseValue;
+            iVar7 = Mathf.FloorToInt(10.0f);
+            iVar5 = Mathf.FloorToInt((iVar6 * iVar5 * iVar7) * 0.001f);
+            iVar6 = IPHAGELHNPP.mDefenseValue;
+            iVar7 = BCAOGJKMNLG.mDefenseValue;
+            iVar8 = Mathf.FloorToInt(10.0f);
+            iVar6 = Mathf.FloorToInt((iVar7 * iVar6 * iVar8) * 0.001f);
+            iVar7 = IPHAGELHNPP.mDefenseValue;
+            iVar8 = INDHPIMNILD.mDefenseValue;
+            iVar9 = Mathf.FloorToInt(10.0f);
+            iVar7 = Mathf.FloorToInt((iVar8 * iVar7 * iVar9) * 0.001f);
+            iVar8 = IPHAGELHNPP.mDefenseValue;
+            iVar9 = OENNBMCKICL.mDefenseValue;
+            iVar10 = Mathf.FloorToInt(10.0f);
+            iVar8 = Mathf.FloorToInt((iVar9 * iVar8 * iVar10) * 0.001f);
+            SetDefenseValue_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4 + iVar5 + iVar6 + iVar7 + iVar8);
+            GJDOHNNONPF.mDefenseValue = BFIPKDKNEIG.mDefenseValue;
+
+            iVar3 = IPHAGELHNPP.mCoopAttackValue;
+            iVar1 = KGDENFNJNOO.mEquipStat.mCoopAttackValue;
+            iVar2 = KGDENFNJNOO.mSetStat.mCoopAttackValue;
+            iVar11 = KGDENFNJNOO.mCostumeStat.mCoopAttackValue;
+            iVar4 = IPHAGELHNPP.mCoopAttackValue;
+            iVar5 = MEENPNKFCJG.mCoopAttackValue;
+            iVar6 = Mathf.FloorToInt(10.0f);
+            iVar4 = Mathf.FloorToInt((iVar5 * iVar4 * iVar6) * 0.001f);
+            iVar5 = IPHAGELHNPP.mCoopAttackValue;
+            iVar6 = HNIAMKDCLGB.mCoopAttackValue;
+            iVar7 = Mathf.FloorToInt(10.0f);
+            iVar5 = Mathf.FloorToInt((iVar6 * iVar5 * iVar7) * 0.001f);
+            iVar6 = IPHAGELHNPP.mCoopAttackValue;
+            iVar7 = BCAOGJKMNLG.mCoopAttackValue;
+            iVar8 = Mathf.FloorToInt(10.0f);
+            iVar6 = Mathf.FloorToInt((iVar7 * iVar6 * iVar8) * 0.001f);
+            iVar7 = IPHAGELHNPP.mCoopAttackValue;
+            iVar8 = INDHPIMNILD.mCoopAttackValue;
+            iVar9 = Mathf.FloorToInt(10.0f);
+            iVar7 = Mathf.FloorToInt((iVar8 * iVar7 * iVar9) * 0.001f);
+            iVar8 = IPHAGELHNPP.mCoopAttackValue;
+            iVar9 = OENNBMCKICL.mCoopAttackValue;
+            iVar10 = Mathf.FloorToInt(10.0f);
+            iVar8 = Mathf.FloorToInt((iVar9 * iVar8 * iVar10) * 0.001f);
+            SetCoopAttackValue_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4 + iVar5 + iVar6 + iVar7 + iVar8);
+            GJDOHNNONPF.mCoopAttackValue = BFIPKDKNEIG.mCoopAttackValue;
+
+            iVar3 = IPHAGELHNPP.mCriticalRate;
+            iVar1 = KGDENFNJNOO.mEquipStat.mCriticalRate;
+            iVar2 = KGDENFNJNOO.mSetStat.mCriticalRate;
+            iVar11 = MEENPNKFCJG.mCriticalRate;
+            iVar4 = HNIAMKDCLGB.mCriticalRate;
+            SetCriticalRate_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4);
+            GJDOHNNONPF.mCriticalRate = BFIPKDKNEIG.mCriticalRate;
+
+            iVar3 = IPHAGELHNPP.mCriticalDamageRate;
+            iVar1 = KGDENFNJNOO.mEquipStat.mCriticalDamageRate;
+            iVar2 = KGDENFNJNOO.mSetStat.mCriticalDamageRate;
+            iVar11 = MEENPNKFCJG.mCriticalDamageRate;
+            iVar4 = HNIAMKDCLGB.mCriticalDamageRate;
+            SetCriticalDamageRate_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4);
+            GJDOHNNONPF.mCriticalDamageRate = BFIPKDKNEIG.mCriticalDamageRate;
+
+            iVar3 = IPHAGELHNPP.mCriticalDefenseRate;
+            iVar1 = KGDENFNJNOO.mEquipStat.mCriticalDefenseRate;
+            iVar2 = KGDENFNJNOO.mSetStat.mCriticalDefenseRate;
+            iVar11 = MEENPNKFCJG.mCriticalDefenseRate;
+            iVar4 = HNIAMKDCLGB.mCriticalDefenseRate;
+            SetCriticalDefenseRate_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4);
+            GJDOHNNONPF.mCriticalDefenseRate = BFIPKDKNEIG.mCriticalDefenseRate;
+
+            iVar3 = IPHAGELHNPP.mCriticalDamageDecreaseRate;
+            iVar1 = KGDENFNJNOO.mEquipStat.mCriticalDamageDecreaseRate;
+            iVar2 = KGDENFNJNOO.mSetStat.mCriticalDamageDecreaseRate;
+            iVar11 = MEENPNKFCJG.mCriticalDamageDecreaseRate;
+            iVar4 = HNIAMKDCLGB.mCriticalDamageDecreaseRate;
+            SetCriticalDamageDecreaseRate_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4);
+            GJDOHNNONPF.mCriticalDamageDecreaseRate = BFIPKDKNEIG.mCriticalDamageDecreaseRate;
+
+            iVar3 = IPHAGELHNPP.mSpellHitRate;
+            iVar1 = KGDENFNJNOO.mEquipStat.mSpellHitRate;
+            iVar2 = KGDENFNJNOO.mSetStat.mSpellHitRate;
+            iVar11 = MEENPNKFCJG.mSpellHitRate;
+            iVar4 = HNIAMKDCLGB.mSpellHitRate;
+            SetSpellHitRate_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4);
+            GJDOHNNONPF.mSpellHitRate = BFIPKDKNEIG.mSpellHitRate;
+
+            iVar3 = IPHAGELHNPP.mSpellResistanceRate;
+            iVar1 = KGDENFNJNOO.mEquipStat.mSpellResistanceRate;
+            iVar2 = KGDENFNJNOO.mSetStat.mSpellResistanceRate;
+            iVar11 = MEENPNKFCJG.mSpellResistanceRate;
+            iVar4 = HNIAMKDCLGB.mSpellResistanceRate;
+            SetSpellResistanceRate_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4);
+            GJDOHNNONPF.mSpellResistanceRate = BFIPKDKNEIG.mSpellResistanceRate;
+        }
     }
+
+    public BattlePawnStatStr GetAddStatByStageSkill(BattlePawn KJJMCBFNOAG)
+    {
+        EPARTY_TYPE OICJEJNOPHB;
+        GameDefine.EFRIEND_FOE_TYPE GVar1;
+        int iVar2;
+        ECHAR_ATTACK_RANGE_TYPE JLBKIKHJLDE;
+        GameInfo pGVar3;
+        TableManager pTVar4;
+        SkillTableStr GStack_250;
+        StageStr GStack_1e8;
+        BattlePawnStatStr auStack_f0 = BattlePawnStatStr.New();
+
+        pGVar3 = GameInfo.Instance;
+        GStack_1e8 = pGVar3.CurrentStage;
+        if ((0) < (GStack_1e8.mStageSkillTableID))
+        {
+            pTVar4 = TableManager.Instance;
+            pGVar3 = GameInfo.Instance;
+            GStack_1e8 = pGVar3.CurrentStage;
+            GStack_250 = pTVar4.GetSkillTable(GStack_1e8.mStageSkillTableID);
+            pTVar4 = TableManager.Instance;
+            var auStack_2f0 = pTVar4.GetSkillTableLevelData(GStack_250.mTableID, 1);
+            OICJEJNOPHB = KJJMCBFNOAG.GetPartyType();
+            GVar1 = BattleUtility.IsFriendOrFoe(GameDefine.EPARTY_TYPE.USER, OICJEJNOPHB);
+            iVar2 = Mathf.FloorToInt(((int)auStack_2f0.mTargetTypeEnum) * (0.001f));
+            if (((GVar1 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND)) && ((iVar2) == (1))) || ((GVar1 == (GameDefine.EFRIEND_FOE_TYPE.FOE)) && ((iVar2) == (2))))
+            {
+                JLBKIKHJLDE = KJJMCBFNOAG.GetAttackRangeTypeEnum();
+                pGVar3 = GameInfo.Instance;
+                GStack_1e8 = pGVar3.CurrentStage;
+                auStack_f0 = BattleUtility.GetAddStatByLeaderSkill(JLBKIKHJLDE, 0, GStack_1e8.mStageSkillTableID, 1);
+            }
+        }
+        return auStack_f0;
+    }
+
 
     public int GetHPValue_Current() => GJDOHNNONPF.mHPValue;
 
@@ -547,6 +794,20 @@ public class BattlePawnStatus : UnityEngine.Object
         return;
     }
 
+    public void SetHPValue_Table(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = (value);
+        this.IPHAGELHNPP.mHPValue = OVar1;
+        return;
+    }
+
     public void SetHPValue_Zero()
     {
         ObscuredInt OVar1;
@@ -601,7 +862,7 @@ public class BattlePawnStatus : UnityEngine.Object
         this.CopyStatusStr(ref GStack_100);
         if ((0) < (iVar3))
         {
-            local_1a0 = new();
+            local_1a0 = BattlePawnStatStr.New();
             iVar1 = LFFIFAEIBNB.mStatUpAttack;
             local_1a0.mAttackValue = (iVar1);
             local_1a0.mDefenseValue = (LFFIFAEIBNB.mStatUpDefense);
@@ -794,6 +1055,21 @@ public class BattlePawnStatus : UnityEngine.Object
         return;
     }
 
+    public void SetDefenseValue_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = value;
+        this.BFIPKDKNEIG.mDefenseValue = OVar1;
+        return;
+    }
+
     public void SetCoopAttackValue_Origin(int LEAMPJFHAOA)
     {
         int value;
@@ -806,6 +1082,96 @@ public class BattlePawnStatus : UnityEngine.Object
         }
         OVar1 = value;
         this.BFIPKDKNEIG.mCoopAttackValue = OVar1;
+        return;
+    }
+
+    public void SetCriticalRate_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = value;
+        this.BFIPKDKNEIG.mCriticalRate = OVar1;
+        return;
+    }
+
+    public void SetCriticalDefenseRate_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = value;
+        this.BFIPKDKNEIG.mCriticalDefenseRate = OVar1;
+        return;
+    }
+
+    public void SetCriticalDamageRate_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = value;
+        this.BFIPKDKNEIG.mCriticalDamageRate = OVar1;
+        return;
+    }
+
+    public void SetCriticalDamageDecreaseRate_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = value;
+        this.BFIPKDKNEIG.mCriticalDamageDecreaseRate = OVar1;
+        return;
+    }
+
+    public void SetSpellHitRate_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = value;
+        this.BFIPKDKNEIG.mSpellHitRate = OVar1;
+        return;
+    }
+
+    public void SetSpellResistanceRate_Origin(int LEAMPJFHAOA)
+    {
+        int value;
+        ObscuredInt OVar1;
+
+        value = LEAMPJFHAOA;
+        if ((0x98967e) < (value))
+        {
+            value = 9999999;
+        }
+        OVar1 = value;
+        this.BFIPKDKNEIG.mSpellResistanceRate = OVar1;
         return;
     }
 

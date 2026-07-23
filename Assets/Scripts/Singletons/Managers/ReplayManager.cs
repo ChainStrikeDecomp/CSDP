@@ -25,7 +25,16 @@ public class ReplayManager : SingletonT<ReplayManager>
 
     internal void AddReplayBuffer(TCPRealTimePVPData EHHJDBDGCDJ)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        byte[] src;
+        bVar1 = EditorGameOption.IsReplayMode;
+        if (!(bVar1))
+        {
+            src = EHHJDBDGCDJ.GetSendData(null, true);
+            Buffer.BlockCopy(src, 0, this.NPCKOKDABMB, this.FBOLKABCJGF, src.Length);
+            this.FBOLKABCJGF = (this.FBOLKABCJGF) + (src.Length);
+        }
+        return;
     }
 
     internal byte[] GetReplayData()

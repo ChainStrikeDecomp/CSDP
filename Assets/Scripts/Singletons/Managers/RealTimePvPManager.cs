@@ -505,4 +505,9 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     {
         return this.DBFNOLAGDNC;
     }
+
+    public string GetBattleRoomName()
+    {
+        return this.KBILDKMEKDO;
+    }
 }

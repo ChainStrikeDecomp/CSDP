@@ -284,11 +284,6 @@ public class ImportDePrefab : EditorWindow
 
     private void ApplyComponentPropertiesRecursive(SerializedPrefabAsset asset)
     {
-        if (asset.assetName == "Button_Hive")
-        {
-            Debug.Log("Button_Hive");
-        }
-
         foreach (var component in asset.components)
         {
             var sourceComponent = createdComponentMap[$"{component.collection}:{component.pathId}"];
@@ -345,6 +340,12 @@ public class ImportDePrefab : EditorWindow
                         case "prefab":
                             {
                                 var assetLoaded = Resources.Load<GameObject>(assetTarget);
+                                RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
+                            }
+                            break;
+                        case "controller":
+                            {
+                                var assetLoaded = Resources.Load<RuntimeAnimatorController>(assetTarget);
                                 RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
                             }
                             break;

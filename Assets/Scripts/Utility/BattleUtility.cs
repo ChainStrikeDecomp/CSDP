@@ -56,7 +56,7 @@ public static class BattleUtility
         ObscuredInt OVar12;
         SkillTableLevelDataStr auStack_150;
         SkillTableStr GStack_c8;
-        BattlePawnStatStr __return_storage_ptr__ = new();
+        BattlePawnStatStr __return_storage_ptr__ = BattlePawnStatStr.New();
 
         if ((FBHLFLIMMCI) < (1))
         {

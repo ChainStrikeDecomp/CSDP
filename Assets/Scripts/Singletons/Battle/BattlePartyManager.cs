@@ -1808,7 +1808,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
                         GStack_13e0 = this_01[iVar26];
                         iVar16 = pTVar45.GetNexusSpellResistanceRate(bVar8, GStack_13e0.mNexusObj.mSpell_resistance_rate_level);
                         local_710.mNormalStat.mSpellResistanceRate = iVar16;
-                        local_710.mEquipStat = new();
+                        local_710.mEquipStat = BattlePawnStatStr.New();
                         GStack_14e8 = this_01[iVar26];
                         var local_16b8_en = GStack_14e8.mNexusObj.mBuff_list.GetEnumerator();
                         local_740 = local_16b8_en;
@@ -2793,7 +2793,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         var param_4 = this_01.FLHEBFNEFHG;
         var param_3 = this_01.GDIBNNELOEC;
 
-        var stats = new BattlePawnStatStr();
+        var stats = BattlePawnStatStr.New();
         this_06.Create(LAGADCPBHJG, ref param_22, this_01, ref stats, param_22.mServerUID, ref param_4, ref param_3);
         this_06.SetActive(false);
         this_06.SetGuildBossPhaseChanged(true);
@@ -3133,7 +3133,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         local_448.mNormalSkillLevelList = this_01;
         this_01.Add(1);
         local_448.mServerUID = pBVar3.GetServerUID();
-        GStack_4e8 = new();
+        GStack_4e8 = BattlePawnStatStr.New();
         pLVar5 = LoadingTimeProfiler.Instance;
         pSVar6 = GStack_118.mCharNameStr;
         pSVar6 = UtilityClass.StrFormat("Pawn Prefab({0})", pSVar6);
@@ -3211,7 +3211,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
             LogClass.DebugLogError(pSVar2, null);
         }
         pLVar3 = LoadingTimeProfiler.Instance;
-        pSVar2 = UtilityClass.StrFormat("Pawn Prefab({ 0})", auStack_118.mCharNameStr);
+        pSVar2 = UtilityClass.StrFormat("Pawn Prefab({0})", auStack_118.mCharNameStr);
         pLVar3.ProfilingLoad(pSVar2);
         pBVar4 = x.AddComponent<BattlePawn>();
         pBVar4.Create(CNAIDFPLCIP, ref PHCIOFDAIAM, NPOJGFKGIFE, ref MEENPNKFCJG, PHCIOFDAIAM.mServerUID, ref EMIPIOCDLDA, ref FDPMMOGAEEH);

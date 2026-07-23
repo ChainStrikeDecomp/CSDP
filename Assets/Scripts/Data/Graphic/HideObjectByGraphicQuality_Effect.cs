@@ -211,7 +211,30 @@ public class HideObjectByGraphicQuality_Effect
 
     internal void OnDestroy()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        int index;
+        List<HideObjectByStageType> this_00;
+        HideObjectByStageType HVar2;
+
+        this.mChildObjectInfoList.Clear();
+        index = 0;
+        do
+        {
+            iVar1 = this.hideObjectByStageType.Count;
+            this_00 = this.hideObjectByStageType;
+            if ((iVar1) <= (index))
+            {
+                this_00.Clear();
+                return;
+            }
+            HVar2 = this_00[index];
+            if ((HVar2.hideObjectList) != (null))
+            {
+                HVar2 = this.hideObjectByStageType[index];
+                HVar2.hideObjectList.Clear();
+            }
+            index = (index) + (1);
+        } while (true);
     }
 
     public void ResetChildObjectActiveByGraphicQualityOption(EGRAPHIC_QUALITY_TYPE EODEHPPLFGM)

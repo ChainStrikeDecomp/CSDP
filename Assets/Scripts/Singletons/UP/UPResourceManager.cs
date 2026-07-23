@@ -494,6 +494,7 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
             }
             pUVar3.mPrefabIndex = iVar2;
             pDVar8 = pUVar3.mListGameObject[iVar2];
+            pOVar4 = pDVar8 as T;
         }
         UtilityClass.ResetShader(pOVar4 as GameObject);
         return pOVar4;

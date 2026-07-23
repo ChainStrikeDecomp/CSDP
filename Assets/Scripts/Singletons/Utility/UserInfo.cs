@@ -2444,7 +2444,7 @@ public class UserInfo : SingletonT<UserInfo>
 
                 auStack_298 = new();
                 local_29c = false;
-                auStack_340 = new();
+                auStack_340 = BattlePawnStatStr.New();
                 local_344 = 0;
                 local_120 = MPHHCMOIMND;
                 var char0 = local_120;
