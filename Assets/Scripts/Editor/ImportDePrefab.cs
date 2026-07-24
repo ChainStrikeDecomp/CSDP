@@ -1,16 +1,20 @@
+using Google.Protobuf.Reflection;
+using Newtonsoft.Json;
+using NUnit.Framework.Internal;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
-using Newtonsoft.Json;
-using System.Reflection;
-using Unity.VisualScripting;
-using System.Linq;
-using System.Collections;
+using static BattleCamera;
 using static ImportDeAtlas;
-using System.Security.Cryptography;
-using NUnit.Framework.Internal;
+using static UI_Lobby;
 
 public class ImportDePrefab : EditorWindow
 {
@@ -28,6 +32,92 @@ public class ImportDePrefab : EditorWindow
     Dictionary<string, UnityEngine.Component> createdComponentMap = new();
 
     Vector2 ScrollPos, ScrollPos2;
+
+    private class MemberInfo
+    {
+        private FieldInfo field;
+        private PropertyInfo property;
+
+        public MemberInfo(string field, Type type)
+        {
+            this.field = type.GetField(field, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+            this.property = type.GetProperty(field, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
+        }
+
+        public bool HasMember() => field != null || property != null;
+
+        public void SetValue(object target, object value)
+        {
+            if (this.field != null)
+            {
+                if (this.field.FieldType.IsEnum)
+                {
+                    value = Enum.ToObject(this.field.FieldType, value);
+                }
+                this.field.SetValue(target, value);
+            }
+            if (this.property != null)
+            {
+                if (this.property.PropertyType.IsEnum)
+                {
+                    value = Enum.ToObject(this.property.PropertyType, value);
+                }
+                this.property.SetValue(target, value);
+            }
+        }
+
+        public object GetValue(object target)
+        {
+            if (this.field != null)
+            {
+                return this.field.GetValue(target);
+            }
+            if (this.property != null)
+            {
+                return this.property.GetValue(target);
+            }
+            return null;
+        }
+
+        public Type GetMemberType()
+        {
+            if (this.field != null)
+            {
+                return this.field.FieldType;
+            }
+            if (this.property != null)
+            {
+                return this.property.PropertyType;
+            }
+            return null;
+        }
+
+        public Type GetBaseType()
+        {
+            if (this.field != null)
+            {
+                return this.field.FieldType.BaseType;
+            }
+            if (this.property != null)
+            {
+                return this.property.PropertyType.BaseType;
+            }
+            return null;
+        }
+
+        public string GetTypeName()
+        {
+            if (this.field != null)
+            {
+                return this.field.FieldType.Name;
+            }
+            if (this.property != null)
+            {
+                return this.property.PropertyType.Name;
+            }
+            return null;
+        }
+    }
 
     [MenuItem("Assets / DePrefab / Import Prefab")]
     public static void ShowImportWindow()
@@ -119,14 +209,14 @@ public class ImportDePrefab : EditorWindow
         createdObjectMap = new();
 
         // for any shader dependencies added to resourceMap, create them first.
-        foreach(var dep in resourceMap)
+        foreach (var dep in resourceMap)
         {
             if (dep.Key.StartsWith("Shader ") && dep.Value == "Create New")
             {
                 var shader = materialDeps[dep.Key].shader;
 
                 // create shader
-                if (!Directory.Exists($"Assets/Resources/{shader.shaderPath}")) 
+                if (!Directory.Exists($"Assets/Resources/{shader.shaderPath}"))
                     Directory.CreateDirectory($"Assets/Resources/{shader.shaderPath}");
                 string shaderPath = $"Assets/Resources/{shader.shaderPath}/{shader.shaderFileName}.shader";
                 if (string.IsNullOrEmpty(shader.shaderPath))
@@ -335,7 +425,7 @@ public class ImportDePrefab : EditorWindow
                     {
                         explicitType = property.Value[6..^1].Split(',')[3].Trim();
                     }
-                    switch(explicitType)
+                    switch (explicitType)
                     {
                         case "prefab":
                             {
@@ -515,199 +605,102 @@ public class ImportDePrefab : EditorWindow
         }
     }
 
-    private object RecursiveSetProperty(string propertyName, object target, object value, bool isInnerList = false)
+    private object RecursiveSetProperty(string propertyName, object target, object value)
     {
-        try
+        Debug.Log($"Attempt to set field {propertyName} with Reflection.");
+
+        var currentPropertyName = propertyName.Split('.')[0];
+        var nextPropertyName = string.Join('.', propertyName.Split('.')[1..]);
+
+        if (currentPropertyName.Contains('['))
         {
-            var currentProperty = propertyName.Split('.');
-
-            if (currentProperty[0] == "HideObject_GraphicQualityOption")
-            {
-                Debug.Log("abab");
-            }
-
-            // handle list writes.
-            var innerPropertyName = currentProperty[0];
-            var isListAccess = false;
-            if (innerPropertyName.EndsWith("]"))
-            {
-                innerPropertyName = innerPropertyName[..innerPropertyName.IndexOf("[")];
-                isListAccess = true;
-            }
+            var subPropertyName = currentPropertyName.Split('[')[0];
+            var subPropertyIndex = int.Parse(currentPropertyName.Split('[')[1].Split(']')[0]);
 
             var targetType = target.GetType();
-            Debug.Log($"Target type is {targetType.FullName}, attempt to set key {innerPropertyName}");
+            var fieldInfo = new MemberInfo(subPropertyName, targetType);
 
-            var memberInfo = targetType.GetField(innerPropertyName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static);
-            Debug.Log($"Target property is {memberInfo.Name}");
-            
-            if (currentProperty.Length > 1 && isListAccess)
+            if (fieldInfo.HasMember())
             {
-                var fieldValue = memberInfo.GetValue(target);
-                if (fieldValue == null)
-                {
-                    fieldValue = Array.CreateInstance(memberInfo.FieldType.GetElementType(), 0);
-                }
-                if (fieldValue == null)
-                {
-                    throw new Exception($"List field {memberInfo.Name} was null at rebuild time.");
-                }
+                var fieldValue = fieldInfo.GetValue(target);
 
-                var startIndex = propertyName.IndexOf('[') + 1;
-                var indexLen = propertyName.IndexOf(']') - startIndex;
-                var fieldIndexStr = propertyName.Substring(startIndex, indexLen);
-                if (!int.TryParse(fieldIndexStr, out var fieldNumber))
+                if (fieldInfo.GetBaseType() == typeof(Array))
                 {
-                    throw new Exception($"List field {memberInfo.Name} references invalid field number {propertyName.Substring(propertyName.IndexOf('['), propertyName.IndexOf(']'))}.");
-                }
-
-                if (fieldValue.GetType().IsArray && fieldValue is Array arrayValue)
-                {
-                    if (arrayValue.Length < (fieldNumber + 1))
+                    if (fieldValue is not Array arrayValue)
                     {
-                        var newArrayValue = Array.CreateInstance(memberInfo.FieldType.GetElementType(), fieldNumber + 1);
+                        arrayValue = Array.CreateInstance(fieldInfo.GetMemberType().GetElementType(), 0);
+                    }
+                    if (arrayValue.Length < (subPropertyIndex + 1))
+                    {
+                        var newArrayValue = Array.CreateInstance(fieldInfo.GetMemberType().GetElementType(), subPropertyIndex + 1);
                         for (var index = 0; index < arrayValue.Length; index++)
                         {
                             newArrayValue.SetValue(arrayValue.GetValue(index), index);
                         }
+                        newArrayValue.SetValue(Activator.CreateInstance(fieldInfo.GetMemberType().GetElementType()), newArrayValue.Length - 1);
                         arrayValue = newArrayValue;
-                        Debug.Log($"Expanded array to new size {fieldNumber + 1}.");
                     }
-
-                    var subPropertyName = string.Join(".", currentProperty[1..]);
-                    Debug.Log($"Total property name is {propertyName}, property is list, target index is {fieldNumber}, recursing to handle sub-property {subPropertyName} on next type {memberInfo.FieldType.GetElementType()}");
-
-                    arrayValue.SetValue(RecursiveSetProperty(subPropertyName, arrayValue.GetValue(fieldNumber), value, isInnerList: true), fieldNumber);
-                    memberInfo.SetValue(target, arrayValue);
-                    return arrayValue.GetValue(fieldNumber);
+                    arrayValue.SetValue(RecursiveSetProperty(nextPropertyName, arrayValue.GetValue(subPropertyIndex), value), subPropertyIndex);
+                    fieldInfo.SetValue(target, arrayValue);
                 }
                 else if (fieldValue is IList listValue)
                 {
                     var genericType = fieldValue.GetType().GenericTypeArguments[0];
-                    while (listValue.Count < (fieldNumber + 1))
+                    while (listValue.Count < (subPropertyIndex + 1))
                     {
                         dynamic newItem = Activator.CreateInstance(genericType);
                         listValue.Add(newItem);
                         if (newItem is GameObject newItemGo) DestroyImmediate(newItemGo);
-                        Debug.Log($"Added new item to list {memberInfo.Name}.");
                     }
 
-                    var subPropertyName = string.Join(".", currentProperty[1..]);
-                    Debug.Log($"Total property name is {propertyName}, property is list, target index is {fieldNumber}, recursing to handle sub-property {subPropertyName} on next type {listValue[fieldNumber].GetType().FullName}");
-
-                    listValue[fieldNumber] = RecursiveSetProperty(subPropertyName, listValue[fieldNumber], value, isInnerList: true);
-                    return listValue[fieldNumber];
+                    listValue[subPropertyIndex] = RecursiveSetProperty(nextPropertyName, listValue[subPropertyIndex], value);
+                    fieldInfo.SetValue(target, listValue);
                 }
                 else
                 {
-                    throw new Exception($"Can't cast a field with type {memberInfo.FieldType.Name} to List or Array.");
+                    Debug.LogWarning($"Expanded array type is not an array on property {nextPropertyName}.");
+                }
+            } 
+            else 
+            {
+                // must be set by serialized object instead.
+                if (target is UnityEngine.Object unityObject)
+                {
+                    Debug.Log($"Could not set field {propertyName} via reflection, will try with SerializedObject instead.");
+                    SetViaSerializedObject(propertyName, unityObject, value);
                 }
             }
-            else if (isListAccess)
+        }
+        else
+        {
+            var targetType = target.GetType();
+            var fieldInfo = new MemberInfo(currentPropertyName, targetType);
+
+            if (fieldInfo.HasMember() && string.IsNullOrEmpty(nextPropertyName))
             {
-                var fieldValue = memberInfo.GetValue(target);
-                if (fieldValue == null && target is UnityEngine.Object targetObject)
-                {
-                    var serializedObject = new SerializedObject(targetObject);
-                    serializedObject.Update();
-                    fieldValue = serializedObject.FindProperty(innerPropertyName).boxedValue;
-                }
-                if (fieldValue == null)
-                {
-                    throw new Exception($"List field {memberInfo.Name} was null at rebuild time.");
-                }
-
-                var startIndex = propertyName.IndexOf('[') + 1;
-                var indexLen = propertyName.IndexOf(']') - startIndex;
-                var fieldIndexStr = propertyName.Substring(startIndex, indexLen);
-                if (!int.TryParse(fieldIndexStr, out var fieldNumber))
-                {
-                    throw new Exception($"List field {memberInfo.Name} references invalid field number {propertyName.Substring(propertyName.IndexOf('['), propertyName.IndexOf(']'))}.");
-                }
-
-                var genericType = fieldValue.GetType().GenericTypeArguments[0];
-                if (fieldValue is not IList listValue)
-                {
-                    throw new Exception($"List field {memberInfo.Name} was null when converting to IList.");
-                }
-                while (listValue.Count < (fieldNumber + 1))
-                {
-                    dynamic newItem = Activator.CreateInstance(genericType);
-                    listValue.Add(newItem);
-                    if (newItem is GameObject newItemGo) DestroyImmediate(newItemGo);
-                    Debug.Log($"Added new item to list {memberInfo.Name}.");
-                }
-
-                var subPropertyName = string.Join(".", currentProperty[1..]);
-                Debug.Log($"Total property name is {propertyName}, property is list, target index is {fieldNumber}, recursing to handle sub-property {subPropertyName} on next type {listValue[fieldNumber].GetType().FullName}");
-
-                if (fieldValue.GetType().IsEnum)
-                {
-                    value = Enum.ToObject(fieldValue.GetType(), value);
-                }
-                listValue[fieldNumber] = value;
-                return listValue[fieldNumber];
+                fieldInfo.SetValue(target, value);
             }
-            else if (currentProperty.Length > 1)
+            else if (fieldInfo.HasMember())
             {
-                var subPropertyName = string.Join(".", currentProperty[1..]);
-                var targetValue = memberInfo.GetValue(target);
-                if (targetValue == null && target is UnityEngine.Object targetObject)
+                if (fieldInfo.GetValue(target) == null)
                 {
-                    // this code is a mess - basically the goal is to ensure the member is initialized
-                    // case 1 (with serializedobject) works for inner struct members
-                    // case 2 (with Activator.CreateInstance) works for inner class members
-                    // TODO: check inner type intelligently instead of doing this mess
-                    var serializedObject = new SerializedObject(targetObject);
-                    serializedObject.Update();
-                    if (serializedObject.FindProperty(innerPropertyName) != null)
-                    {
-                        targetValue = serializedObject.FindProperty(innerPropertyName).boxedValue;
-                    } 
-                    else
-                    {
-                        dynamic newItem = Activator.CreateInstance(memberInfo.FieldType);
-                        memberInfo.SetValue(target, newItem);
-                        targetValue = memberInfo.GetValue(target);
-                    }
+                    fieldInfo.SetValue(target, Activator.CreateInstance(fieldInfo.GetMemberType()));
                 }
-                Debug.Log($"Total property name is {propertyName}, recursing to handle sub-property {subPropertyName} on next type {targetValue.GetType().FullName}");
-                var result = RecursiveSetProperty(subPropertyName, memberInfo.GetValue(target), value);
-                if (isInnerList)
-                {
-                    memberInfo.SetValue(target, result);
-                    return target;
-                }
-                return result;
+                fieldInfo.SetValue(target, RecursiveSetProperty(nextPropertyName, fieldInfo.GetValue(target), value));
             }
             else
             {
-                if (value is GameObject goValue && typeof(Component).IsAssignableFrom(memberInfo.FieldType))
+                // must be set by serialized object instead.
+                if (target is UnityEngine.Object unityObject)
                 {
-                    var componentTarget = goValue.GetComponent(memberInfo.FieldType);
-                    memberInfo.SetValue(target, componentTarget);
+                    Debug.Log($"Could not set field {propertyName} via reflection, will try with SerializedObject instead.");
+                    SetViaSerializedObject(propertyName, unityObject, value);
                 }
-                else
-                {
-                    if (memberInfo.FieldType.IsEnum)
-                    {
-                        value = Enum.ToObject(memberInfo.FieldType, value);
-                    }
-                    memberInfo.SetValue(target, value);
-                }
-                Debug.Log($"Successfully set target property {memberInfo.Name} to new value {value}.");
-                return target;
             }
-        } catch (Exception e)
-        {
-            // attempt to set the value with SerializedObject instead.
-            if (target is UnityEngine.Object unityObject)
-            {
-                Debug.Log($"Could not set field {propertyName} via reflection, will try with SerializedObject instead.");
-                return SetViaSerializedObject(propertyName, unityObject, value);
-            }
-            return null;
         }
+
+        Debug.Log($"Successfully set field {propertyName} via Reflection to value {value}.");
+        return target;
     }
 
     private bool SetSerializedProperty(SerializedProperty unityProperty, object value, bool isArray, int targetIndex)
@@ -772,12 +765,13 @@ public class ImportDePrefab : EditorWindow
                 // unityProperty is a list. add this value to the list.
                 if (unityProperty.isArray && isArray)
                 {
-                    try 
+                    try
                     {
                         unityProperty.DeleteArrayElementAtIndex(targetIndex);
-                    } catch
+                    }
+                    catch
                     {
-                        
+
                     }
                     unityProperty.InsertArrayElementAtIndex(targetIndex);
                     var inArrayProperty = unityProperty.GetArrayElementAtIndex(targetIndex);
@@ -786,7 +780,7 @@ public class ImportDePrefab : EditorWindow
                 }
                 break;
             case "PPtr":
-                unityProperty.objectReferenceValue = (UnityEngine.Object) value;
+                unityProperty.objectReferenceValue = (UnityEngine.Object)value;
                 break;
             default:
                 Debug.LogWarning($"Did not understand type of field {unityProperty.name}: {unityProperty.type}.");
@@ -887,7 +881,8 @@ public class ImportDePrefab : EditorWindow
                 try
                 {
                     newComponent = createdObjectMap[did].GetComponent(typeMap[component.className]);
-                } catch (ArgumentException)
+                }
+                catch (ArgumentException)
                 {
                     Debug.LogWarning($"Type {typeMap[component.className].Name} could not be created or retrieved.");
                 }
@@ -946,7 +941,8 @@ public class ImportDePrefab : EditorWindow
             RecursiveCheckReferences(inputAsset, inputAsset);
             RecursiveCheckAssets(inputAsset);
             RecursiveCheckScripts(inputAsset);
-        } catch (Exception e)
+        }
+        catch (Exception e)
         {
             dependencyText.Add("Cannot import due to exception while reading:");
             foreach (var line in e.Message.Split('\n'))
@@ -1163,9 +1159,9 @@ public class ImportDePrefab : EditorWindow
 
     private TypeInfo? SearchAssembliesForType(string className)
     {
-        foreach(var assembly in AppDomain.CurrentDomain.GetAssemblies())
+        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
         {
-            foreach(var type in assembly.DefinedTypes)
+            foreach (var type in assembly.DefinedTypes)
             {
                 if (type.FullName.Split('.')[^1] == className) return type;
             }

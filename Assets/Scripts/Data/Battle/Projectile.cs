@@ -61,7 +61,7 @@ public class Projectile : MonoBehaviour
         public bool mCopyXaxis;
         public bool mLookAt;
 
-        public ProjectileSetting() { throw new NotImplementedException(); }
+        public ProjectileSetting() {  }
     }
 
     public class ProjectileData
