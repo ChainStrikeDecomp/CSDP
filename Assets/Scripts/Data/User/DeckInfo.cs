@@ -164,8 +164,211 @@ public class DeckInfo
 
     private List<ArrangedChar> GetCurrentSlot(SaveData MDDAJLPGJNB)
     {
-        throw new NotImplementedException();
+        int iVar2;
+        int iVar4;
+        bool bVar8;
+        int iVar9;
+        int uVar10;
+        GameInfo pGVar11;
+        List<ArrangedChar> this_00;
+        List<ArrangedChar> this_01;
+        UserInfo pUVar12;
+        bool uVar15;
+        TableManager this_02;
+        ArrangedChar item;
+        List<SaveSlot> this_03;
+        int iVar18;
+        int iVar19;
+        SaveSlot GVar20;
+        NexusObj local_590;
+        ArrangedChar local_3c0_1;
+        CharacterObj local_3c0_2;
+        FriendRepresentativeObj local_3c0_3;
+
+        this_03 = MDDAJLPGJNB.mSlots;
+        pGVar11 = GameInfo.Instance;
+        var local_3c0 = pGVar11.CurrentStage;
+        iVar19 = 0x98967e;
+        if ((EditorGameOption._MLPPGBJPKGB_k__BackingField) == (false))
+        {
+            iVar19 = local_3c0.mSave_slot;
+        }
+        this_00 = new();
+        iVar18 = 0;
+        while (true)
+        {
+            iVar9 = this_03.Count;
+            if ((iVar9) <= (iVar18))
+            {
+                break;
+            }
+            GVar20 = this_03[iVar18];
+            if ((iVar19) == (GVar20.mSlotNum))
+            {
+                GVar20 = this_03[iVar18];
+                this_00 = GVar20.mArrangedChars;
+                break;
+            }
+            iVar18 = (iVar18) + (1);
+        }
+        this_01 = new();
+        iVar19 = 0;
+        do
+        {
+            uVar10 = this_00.Count;
+            if ((uVar10) <= (iVar19))
+            {
+                bVar8 = IsInLeader(this_01);
+                if (!(bVar8))
+                {
+                    SetLeader(this_01);
+                }
+                iVar18 = 0;
+                iVar19 = 0;
+                while (true)
+                {
+                    iVar9 = this_01.Count;
+                    if ((iVar9) <= (iVar18))
+                    {
+                        break;
+                    }
+                    local_3c0_1 = this_01[iVar18];
+                    iVar18 = (iVar18) + (1);
+                    iVar19 = (iVar19) + (local_3c0_1.mIsNexus ? 0 : 1);
+                }
+                pGVar11 = GameInfo.Instance;
+                if ((pGVar11) != (null))
+                {
+                    local_3c0 = pGVar11.CurrentStage;
+                    if ((local_3c0.mUser_character) < (iVar19))
+                    {
+                        if ((EditorGameOption._MLPPGBJPKGB_k__BackingField) == (false))
+                        {
+                            this_01 = new();
+                        }
+                    }
+                    return this_01;
+                }
+            }
+            local_3c0_1 = this_00[iVar19];
+            if ((local_3c0_1.mIsFriend) == (false))
+            {
+                if ((local_3c0_1.mIsNexus) != (false))
+                {
+                    pUVar12 = UserInfo.Instance;
+                    local_590 = pUVar12.mNexusObj;
+                    local_3c0_1.mNexusObj = local_590;
+                    item = local_3c0_1;
+                    this_01.Add(item);
+                    iVar19 = (iVar19) + (1);
+                    continue;
+                }
+                pUVar12 = UserInfo.Instance;
+                bVar8 = pUVar12.HasChar(iVar9);
+                if (bVar8)
+                {
+                    pUVar12 = UserInfo.Instance;
+                    local_3c0_2 = pUVar12.GetCharObj(iVar9);
+                    iVar2 = local_3c0_2.mUID;
+                    iVar4 = local_3c0_2.mID;
+                    this_02 = TableManager.Instance;
+                    var local_4d8 = this_02.GetCharacterTable(iVar4);
+                    if (local_4d8.mMaterial_type != EMATERIAL_TYPE.NORMAL)
+                    {
+                        iVar19 = (iVar19) + (1);
+                        continue;
+                    }
+                    local_3c0_1.mCharObj.mUID = iVar2;
+                    local_3c0_1.mCharObj.mID = iVar4;
+                    local_3c0_1.mNexusObj = new();
+                    local_3c0_1.mIsNexus = false;
+                    local_3c0_1.mIsFriend = false;
+                    item = local_3c0_1;
+                    this_01.Add(item);
+                    iVar19 = (iVar19) + (1);
+                    continue;
+                }
+            }
+            else
+            {
+                pUVar12 = UserInfo.Instance;
+                local_3c0_3 = pUVar12.mFriendRepObj;
+                uVar15 = local_3c0_3.Equals(new FriendRepresentativeObj());
+                if (uVar15)
+                {
+                    iVar19 = (iVar19) + (1);
+                    continue;
+                }
+                pUVar12 = UserInfo.Instance;
+                local_3c0_3 = pUVar12.mFriendRepObj;
+                var iVar17 = local_3c0_3.mCharObj.mID;
+                var iVar14 = local_3c0_3.mCharObj.mUID;
+                local_3c0_1.mCharObj.mUID = iVar14;
+                local_3c0_1.mCharObj.mID = iVar17;
+                local_3c0_1.mNexusObj = new();
+                local_3c0_1.mIsNexus = false;
+                local_3c0_1.mIsFriend = true;
+                item = local_3c0_1;
+                this_01.Add(item);
+            }
+            iVar19 = (iVar19) + (1);
+        } while (true);
     }
+
+    public bool IsInLeader(List<ArrangedChar> AOKBDPHONBO)
+    {
+        int iVar1;
+        int index;
+        ArrangedChar GStack_148;
+
+        index = 0;
+        do
+        {
+            iVar1 = AOKBDPHONBO.Count;
+            if ((iVar1) <= (index))
+            {
+                return false;
+            }
+            GStack_148 = AOKBDPHONBO[index];
+            index = (index) + (1);
+        } while ((GStack_148.mIsLeader) == (false));
+        return true;
+    }
+
+    public void SetLeader(List<ArrangedChar> AOKBDPHONBO)
+    {
+        int iVar1;
+        int index;
+
+        index = 0;
+        do
+        {
+            iVar1 = AOKBDPHONBO.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            var auStack_148 = AOKBDPHONBO[index];
+            if (auStack_148.mIsFriend == (false))
+            {
+                auStack_148 = AOKBDPHONBO[index];
+                if ((auStack_148.mIsNexus) == (false))
+                {
+                    var auStack_250 = AOKBDPHONBO[index];
+                    var auStack_358 = auStack_250;
+                    if ((AOKBDPHONBO) != (null))
+                    {
+                        auStack_148 = auStack_358;
+                        auStack_148.mIsLeader = true;
+                        AOKBDPHONBO[index] = auStack_148;
+                        return;
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
 
     private List<ArrangedChar> GetLastSlot(SaveData MDDAJLPGJNB)
     {

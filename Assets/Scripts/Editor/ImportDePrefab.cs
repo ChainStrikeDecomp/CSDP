@@ -54,6 +54,10 @@ public class ImportDePrefab : EditorWindow
                 {
                     value = Enum.ToObject(this.field.FieldType, value);
                 }
+                else
+                {
+                    value = Convert.ChangeType(value, this.field.FieldType);
+                }
                 this.field.SetValue(target, value);
             }
             if (this.property != null)
@@ -61,6 +65,10 @@ public class ImportDePrefab : EditorWindow
                 if (this.property.PropertyType.IsEnum)
                 {
                     value = Enum.ToObject(this.property.PropertyType, value);
+                }
+                else
+                {
+                    value = Convert.ChangeType(value, this.property.PropertyType);
                 }
                 this.property.SetValue(target, value);
             }
@@ -156,9 +164,9 @@ public class ImportDePrefab : EditorWindow
         GUILayout.Label("Unmet Dependencies");
 
         ScrollPos = EditorGUILayout.BeginScrollView(ScrollPos, GUILayout.Height(200));
-        EditorGUI.BeginDisabledGroup(true);
+        //EditorGUI.BeginDisabledGroup(true);
         EditorGUILayout.TextArea(string.Join('\n', dependencyText));
-        EditorGUI.EndDisabledGroup();
+        //EditorGUI.EndDisabledGroup();
         EditorGUILayout.EndScrollView();
 
         GUILayout.Label("Matched Assets");
@@ -640,12 +648,23 @@ public class ImportDePrefab : EditorWindow
                         newArrayValue.SetValue(Activator.CreateInstance(fieldInfo.GetMemberType().GetElementType()), newArrayValue.Length - 1);
                         arrayValue = newArrayValue;
                     }
-                    arrayValue.SetValue(RecursiveSetProperty(nextPropertyName, arrayValue.GetValue(subPropertyIndex), value), subPropertyIndex);
+                    if (!string.IsNullOrEmpty(nextPropertyName))
+                    {
+                        arrayValue.SetValue(RecursiveSetProperty(nextPropertyName, arrayValue.GetValue(subPropertyIndex), value), subPropertyIndex);
+                    }
+                    else
+                    {
+                        arrayValue.SetValue(value, subPropertyIndex);
+                    }
                     fieldInfo.SetValue(target, arrayValue);
                 }
-                else if (fieldValue is IList listValue)
+                else if (fieldInfo.GetTypeName() == "List`1")
                 {
-                    var genericType = fieldValue.GetType().GenericTypeArguments[0];
+                    if (fieldValue is not IList listValue)
+                    {
+                        listValue = (IList) Activator.CreateInstance(fieldInfo.GetMemberType());
+                    }
+                    var genericType = fieldInfo.GetMemberType().GenericTypeArguments[0];
                     while (listValue.Count < (subPropertyIndex + 1))
                     {
                         dynamic newItem = Activator.CreateInstance(genericType);
@@ -653,7 +672,14 @@ public class ImportDePrefab : EditorWindow
                         if (newItem is GameObject newItemGo) DestroyImmediate(newItemGo);
                     }
 
-                    listValue[subPropertyIndex] = RecursiveSetProperty(nextPropertyName, listValue[subPropertyIndex], value);
+                    if (!string.IsNullOrEmpty(nextPropertyName))
+                    {
+                        listValue[subPropertyIndex] = RecursiveSetProperty(nextPropertyName, listValue[subPropertyIndex], value);
+                    }
+                    else
+                    {
+                        listValue[subPropertyIndex] = value;
+                    }
                     fieldInfo.SetValue(target, listValue);
                 }
                 else
