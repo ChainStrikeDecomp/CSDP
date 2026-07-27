@@ -510,4 +510,9 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     {
         return this.KBILDKMEKDO;
     }
+
+    public bool GetMatchingUserDisconnected()
+    {
+        return this.NAKADMPHACE;
+    }
 }

@@ -75,12 +75,36 @@ public class Projectile : MonoBehaviour
         public bool mIsLookAt;
         public AnimationCurve[] mArrShakeCurve;
 
-        public ProjectileData() { throw new NotImplementedException(); }
+        public ProjectileData() 
+        {
+            var pAVar1 = new AnimationCurve[3];
+
+            var pKVar2 = new Keyframe[2];
+            pKVar2[0] = new Keyframe(0, 0, 0, 0);
+            pKVar2[1] = new Keyframe(1, 0, 0, 0);
+
+            var pAVar4 = new AnimationCurve(pKVar2);
+            pAVar1[0] = pAVar4;
+
+            pKVar2 = new Keyframe[2];
+            pKVar2[0] = new Keyframe(0, 0, 0, 0);
+            pKVar2[1] = new Keyframe(1, 0, 0, 0);
+
+            pAVar4 = new AnimationCurve(pKVar2);
+            pAVar1[1] = pAVar4;
+
+            pKVar2 = new Keyframe[2];
+            pKVar2[0] = new Keyframe(0, 0, 0, 0);
+            pKVar2[1] = new Keyframe(1, 0, 0, 0);
+
+            pAVar4 = new AnimationCurve(pKVar2);
+            pAVar1[2] = pAVar4;
+            mArrShakeCurve = pAVar1;
+        }
     }
 
     public class MonoBehaviourEffect : MonoBehaviour
     {
-        public MonoBehaviourEffect() { throw new NotImplementedException(); }
     }
 
     public void Awake()

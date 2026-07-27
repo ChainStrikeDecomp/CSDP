@@ -95,7 +95,98 @@ public class BattleParty
 
     public void OnUpdate()
     {
-        throw new NotImplementedException();
+        if ((this.OLLHKJLKODJ) != (null))
+        {
+            this.OLLHKJLKODJ.Tick();
+        }
+        this.CheckIdleAnim();
+        return;
+    }
+
+    public void CheckIdleAnim()
+    {
+        bool bVar1;
+        ECHARACTER_TYPE GVar2;
+        int iVar3;
+        BattlePartyManager pAVar4;
+        List<int> this_00;
+        RandomClass pRVar5;
+        BattlePartyManager pBVar6;
+        BattlePawn pBVar7;
+        int index;
+        float fVar8;
+
+        if (((this.OGDMHOCDAPG) != (false)) && !this.HCHPDHCCKBN)
+        {
+            pAVar4 = BattlePartyManager.Instance;
+            if ((pAVar4.MGCMPNNPOAP) != (this.FAAMEPPGLAJ))
+            {
+                fVar8 = Time.time;
+                if ((this.GCHKLJCILNK) <= ((fVar8) - (this.HOKJFJGNJHI)))
+                {
+                    this_00 = new();
+                    index = 0;
+                    while (true)
+                    {
+                        iVar3 = this.LGABNHJKCEG.Count;
+                        if ((iVar3) <= (index))
+                        {
+                            break;
+                        }
+                        pBVar6 = BattlePartyManager.Instance;
+                        iVar3 = this.LGABNHJKCEG[index];
+                        pBVar7 = pBVar6.GetPawnByUID(iVar3, false);
+                        bVar1 = pBVar7.IsCanAction();
+                        if (bVar1)
+                        {
+                            bVar1 = pBVar7.IsStandState();
+                            if (bVar1)
+                            {
+                                bVar1 = pBVar7.IsDamageDirection();
+                                if (!(bVar1))
+                                {
+                                    GVar2 = pBVar7.GetCharacterTypeEnum();
+                                    if (GVar2 != (GameDefine.ECHARACTER_TYPE.GIMMICK_TOWER))
+                                    {
+                                        bVar1 = pBVar7.GetIsPlayIdleAni();
+                                        if (bVar1)
+                                        {
+                                            iVar3 = this.LGABNHJKCEG[index];
+                                            this_00.Add(iVar3);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        index = (index) + (1);
+                    }
+                    pRVar5 = RandomClass.Instance;
+                    iVar3 = pRVar5.Random_BaseInt(0, 100, false);
+                    if ((iVar3) <= (this.HBCEKNIMMEA))
+                    {
+                        iVar3 = this_00.Count;
+                        if ((0) < (iVar3))
+                        {
+                            pRVar5 = RandomClass.Instance;
+                            iVar3 = this_00.Count;
+                            iVar3 = pRVar5.Random_BaseInt(0, iVar3, false);
+                            pBVar6 = BattlePartyManager.Instance;
+                            iVar3 = this_00[iVar3];
+                            pBVar7 = pBVar6.GetPawnByUID(iVar3, false);
+                            fVar8 = Time.time;
+                            this.HOKJFJGNJHI = fVar8;
+                            this.HCHPDHCCKBN = true;
+                            pBVar7.NotifyStartIdle();
+                            return;
+                        }
+                    }
+                    fVar8 = Time.time;
+                    this.HOKJFJGNJHI = fVar8;
+                    this.HCHPDHCCKBN = false;
+                }
+            }
+        }
+        return;
     }
 
     public BattleParty()
@@ -2131,4 +2222,639 @@ public class BattleParty
         return;
     }
 
+    public void CheckAllCoopInfo(int GAOMHIDIAED, int KKAIGNGFNCN)
+    {
+        GameDefine.ESKILL_RANGE_TYPE GVar1;
+        ESKILL_TARGET_TYPE uVar2;
+        bool bVar3;
+        ECHARACTER_TYPE GVar4;
+        GameDefine.EDIRECTION GVar5;
+        EPARTY_TYPE GVar6;
+        int iVar7;
+        EPARTY_TYPE OICJEJNOPHB;
+        GameDefine.EFRIEND_FOE_TYPE GVar8;
+        int iVar9;
+        BattlePartyManager pBVar10;
+        BattlePawn this_00;
+        BattlePartyManager pAVar11;
+        TableManager pTVar12;
+        List<BattlePawn> this_01;
+        List<BattlePawn> this_02;
+        BattlePawn pDVar13;
+        BattlePawn pBVar14;
+        Pawn pPVar15;
+        List<BattlePawn> LFKJKPMBOLJ;
+        List<BattlePawn> this_03;
+        BattlePawn LADICFBOOEI;
+        GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO;
+        int index;
+        int IDMNGAEOCBB;
+        Vector2 VVar16;
+        Vector2 KOMIJCMCGKM;
+        SkillTableLevelDataStr GStack_208;
+        SkillTableStr GStack_180;
+        BattlePawnSkillStr local_118;
+
+        pBVar10 = BattlePartyManager.Instance;
+        this_00 = pBVar10.GetPawnByUID(GAOMHIDIAED, false);
+        bVar3 = this_00 == null;
+        if (!(bVar3))
+        {
+            pAVar11 = BattlePartyManager.Instance;
+            if ((pAVar11.MGCMPNNPOAP) == (this.FAAMEPPGLAJ))
+            {
+                GVar4 = this_00.GetCharacterTypeEnum();
+                if (GVar4 == (GameDefine.ECHARACTER_TYPE.CHARACTER))
+                {
+                    bVar3 = this_00.IsCanUseSkill(false, false);
+                    if (bVar3)
+                    {
+                        bVar3 = this_00.IsActiveWaitingCoolSkill();
+                        if (!(bVar3))
+                        {
+                            bVar3 = this_00.IsActive_CoopWaitingCoolSkill();
+                            if ((!(bVar3)) && ((1) < (this.DEFDPFEDBGL)))
+                            {
+                                if ((this.OLLHKJLKODJ.DPCAGCLAIDP) == EBATTLE_CONTROLLER_SELECT_TYPE.SKILL)
+                                {
+                                    bVar3 = this.OGHFENEDLJG.Contains(GAOMHIDIAED);
+                                    if (!(bVar3))
+                                    {
+                                        local_118 = this_00.GetNormalSkill(KKAIGNGFNCN, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                                        uVar2 = local_118.mTargetTypeEnum;
+                                        GVar1 = local_118.mRangeTypeEnum;
+                                        pTVar12 = TableManager.Instance;
+                                        GStack_180 = pTVar12.GetSkillTable(local_118.mTableID);
+                                        pTVar12 = TableManager.Instance;
+                                        GStack_208 = pTVar12.GetSkillTableLevelData(local_118.mTableID, local_118.mLevel);
+                                        if (((uVar2) != (GameDefine.ESKILL_TARGET_TYPE.RANDOM_FOE)) && ((GStack_208.mSkillTypeEnum) == ESKILL_TYPE.DAMAGE))
+                                        {
+                                            VVar16 = this_00.GetStandTile();
+                                            GVar5 = this_00.GetCurrentDirection();
+                                            GVar6 = this_00.GetPartyType();
+                                            iVar7 = this_00.GetAttackRangeTableID();
+                                            LADICFBOOEI = null;
+                                            this_01 = BattleUtility.GetTargetListInRange(VVar16, GVar5, GVar6, iVar7, false, GVar1, uVar2);
+                                            this_02 = new();
+                                            index = 0;
+                                            while (true)
+                                            {
+                                                iVar7 = this_01.Count;
+                                                if ((iVar7) <= (index))
+                                                {
+                                                    break;
+                                                }
+                                                pDVar13 = this_01[index];
+                                                bVar3 = this_00 == pDVar13;
+                                                if (!(bVar3))
+                                                {
+                                                    GVar6 = this_00.GetPartyType();
+                                                    pBVar14 = this_01[index];
+                                                    OICJEJNOPHB = pBVar14.GetPartyType();
+                                                    GVar8 = BattleUtility.IsFriendOrFoe(GVar6, OICJEJNOPHB);
+                                                    if (GVar8 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                                                    {
+                                                        pPVar15 = this_01[index];
+                                                        iVar7 = pPVar15.GetUID();
+                                                        bVar3 = this_00.CheckProvocation(iVar7);
+                                                        if (bVar3)
+                                                        {
+                                                            LFKJKPMBOLJ = new();
+                                                            iVar7 = this.GetMemberCount(false, false);
+                                                            if ((0) < (iVar7))
+                                                            {
+                                                                IDMNGAEOCBB = 0;
+                                                                do
+                                                                {
+                                                                    LADICFBOOEI = null;
+                                                                    pBVar14 = this.GetMemberByIndex(IDMNGAEOCBB, false, false);
+                                                                    bVar3 = pBVar14 == this_00;
+                                                                    if (bVar3)
+                                                                    {
+                                                                        pBVar14.SetVisibleEffect_Selectable(false);
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        LADICFBOOEI = null;
+                                                                        bVar3 = pBVar14.IsCanUseSkill(false, false);
+                                                                        if (!(bVar3))
+                                                                        {
+                                                                            pBVar14.SetVisibleEffect_Selectable(false);
+                                                                            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                                            continue;
+                                                                        }
+                                                                        bVar3 = pBVar14.IsActiveWaitingCoolSkill();
+                                                                        if (bVar3)
+                                                                        {
+                                                                            pBVar14.SetVisibleEffect_Selectable(false);
+                                                                            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                                            continue;
+                                                                        }
+                                                                        bVar3 = pBVar14.IsActive_CoopWaitingCoolSkill();
+                                                                        if (bVar3)
+                                                                        {
+                                                                            pBVar14.SetVisibleEffect_Selectable(false);
+                                                                            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                                            continue;
+                                                                        }
+                                                                        GVar4 = pBVar14.GetCharacterTypeEnum();
+                                                                        if (GVar4 != (GameDefine.ECHARACTER_TYPE.CHARACTER))
+                                                                        {
+                                                                            pBVar14.SetVisibleEffect_Selectable(false);
+                                                                            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                                            continue;
+                                                                        }
+                                                                        bVar3 = pBVar14.IsAppliedSpell_NotCoop();
+                                                                        if (bVar3)
+                                                                        {
+                                                                            pBVar14.SetVisibleEffect_Selectable(false);
+                                                                            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                                            continue;
+                                                                        }
+                                                                        pPVar15 = this_01[index];
+                                                                        iVar9 = pPVar15.GetUID();
+                                                                        bVar3 = pBVar14.CheckProvocation(iVar9);
+                                                                        if (!(bVar3))
+                                                                        {
+                                                                            pBVar14.SetVisibleEffect_Selectable(false);
+                                                                            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                                            continue;
+                                                                        }
+                                                                        local_118 = pBVar14.GetCoopAttackSkill();
+                                                                        GVar1 = local_118.mRangeTypeEnum;
+                                                                        DFJNGGIOHHO = local_118.mTargetTypeEnum;
+                                                                        VVar16 = pBVar14.GetStandTile();
+                                                                        GVar5 = pBVar14.GetCurrentDirection();
+                                                                        GVar6 = pBVar14.GetPartyType();
+                                                                        iVar9 = pBVar14.GetAttackRangeTableID();
+                                                                        LADICFBOOEI = null;
+                                                                        KOMIJCMCGKM = VVar16;
+                                                                        this_03 = BattleUtility.GetTargetListInRange(KOMIJCMCGKM, GVar5, GVar6, iVar9, false, GVar1, DFJNGGIOHHO);
+                                                                        pDVar13 = this_01[index];
+                                                                        bVar3 = this_03.Contains(pDVar13);
+                                                                        if (((GStack_180.mIsAllPartyMemberCoop) != (false)) || (bVar3))
+                                                                        {
+                                                                            LFKJKPMBOLJ.Add(pBVar14);
+                                                                            bVar3 = this_02.Contains(pBVar14);
+                                                                            if (!(bVar3))
+                                                                            {
+                                                                                this_02.Add(pBVar14);
+                                                                            }
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            bVar3 = this_02.Contains(pBVar14);
+                                                                            if (!(bVar3))
+                                                                            {
+                                                                                pBVar14.SetVisibleEffect_Selectable(false);
+                                                                                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                                                continue;
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                    IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                                } while ((iVar7) != (IDMNGAEOCBB));
+                                                            }
+                                                            iVar7 = LFKJKPMBOLJ.Count;
+                                                            if ((0) < (iVar7))
+                                                            {
+                                                                pBVar10 = BattlePartyManager.Instance;
+                                                                LADICFBOOEI = this_01[index];
+                                                                pBVar10.ShowAttackGuide(this_00, LFKJKPMBOLJ, LADICFBOOEI);
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                index = (index) + (1);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public void SelectSkill(int LAGADCPBHJG, int CGJMPPHBDIJ, bool LKAKPABGANC)
+    {
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPawnByUID(LAGADCPBHJG, false);
+        this_01.SetCurrentActiveSkillIndex(CGJMPPHBDIJ, false, LKAKPABGANC);
+        return;
+    }
+
+    public void HideAllSelectMark()
+    {
+        int iVar1;
+        BattlePawn this_00;
+        int IDMNGAEOCBB;
+
+        iVar1 = this.GetMemberCount(false, false);
+        if ((0) < (iVar1))
+        {
+            IDMNGAEOCBB = 0;
+            do
+            {
+                this_00 = this.GetMemberByIndex(IDMNGAEOCBB, false, false);
+                this_00.ShowSelectMark(false);
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                iVar1 = this.GetMemberCount(false, false);
+            } while ((IDMNGAEOCBB) < (iVar1));
+        }
+        return;
+    }
+
+    public void HideSelectableMark()
+    {
+        int iVar1;
+        BattlePawn this_00;
+        int IDMNGAEOCBB;
+
+        iVar1 = this.GetMemberCount(true, false);
+        if ((0) < (iVar1))
+        {
+            IDMNGAEOCBB = 0;
+            do
+            {
+                this_00 = this.GetMemberByIndex(IDMNGAEOCBB, true, false);
+                this_00.SetVisibleEffect_Selectable(false);
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            } while ((iVar1) != (IDMNGAEOCBB));
+        }
+        return;
+    }
+
+    public void PlayDestinationEffect(Vector2 ADHOAFACOOF)
+    {
+        Vector3 ELKGHHPHIHC;
+
+        ELKGHHPHIHC = BattleUtility.ConvertTileToWorldPos(ADHOAFACOOF);
+        this.NLJIICHJONN.Play_1(null, string.Empty, ELKGHHPHIHC, 1.0f, Vector3.zero, false);
+        return;
+    }
+
+    public void SetAIPriorityTargetPawnUID(int BHKMHKJDJBJ, bool JCPKKPFAFGE)
+    {
+        bool bVar1;
+        BattlePartyManager pBVar2;
+        BattlePawn pBVar3;
+        UI_Battle pUVar4;
+        GameInfo pGVar5;
+        StageStr GStack_138;
+
+        if ((BHKMHKJDJBJ) < (1))
+        {
+            return;
+        }
+        if ((this.LGMKAEKPHOI) == (BHKMHKJDJBJ))
+        {
+            if (!(JCPKKPFAFGE))
+            {
+                return;
+            }
+            this.ResetAIPriorityTargetPawnUID();
+            return;
+        }
+        if ((0) < (this.LGMKAEKPHOI))
+        {
+            pBVar2 = BattlePartyManager.Instance;
+            pBVar3 = pBVar2.GetPawnByUID(this.LGMKAEKPHOI, false);
+            pBVar3.ResetTargetRimColorValue();
+            pUVar4 = UI_Battle.Instance;
+            pUVar4.ResetAIPriority(pBVar3);
+        }
+        this.LGMKAEKPHOI = BHKMHKJDJBJ;
+        pBVar2 = BattlePartyManager.Instance;
+        pBVar3 = pBVar2.GetPawnByUID(this.LGMKAEKPHOI, false);
+        bVar1 = pBVar3.GetIsBoss();
+        if (bVar1)
+        {
+            pGVar5 = GameInfo.Instance;
+            GStack_138 = pGVar5.CurrentStage;
+            if ((GStack_138.mStage_type) == ESTAGE_TYPE.GUILD_WAR_BOSS)
+            {
+                pUVar4 = UI_Battle.Instance;
+                if ((pUVar4) != (null))
+                {
+                    pUVar4.SetAIPriority(this.LGMKAEKPHOI);
+                    this.ResetAIPriorityMemberPawnUID();
+                }
+                return;
+            }
+            pGVar5 = GameInfo.Instance;
+            GStack_138 = pGVar5.CurrentStage;
+            if ((GStack_138.mStage_type) == ESTAGE_TYPE.WORLD_BOSS)
+            {
+                pUVar4 = UI_Battle.Instance;
+                if ((pUVar4) != (null))
+                {
+                    pUVar4.SetAIPriority(this.LGMKAEKPHOI);
+                    this.ResetAIPriorityMemberPawnUID();
+                }
+                return;
+            }
+            pGVar5 = GameInfo.Instance;
+            GStack_138 = pGVar5.CurrentStage;
+            if ((GStack_138.mStage_type) == ESTAGE_TYPE.WORLD_BOSS_ATTACK)
+            {
+                pUVar4 = UI_Battle.Instance;
+                if ((pUVar4) != (null))
+                {
+                    pUVar4.SetAIPriority(this.LGMKAEKPHOI);
+                    this.ResetAIPriorityMemberPawnUID();
+                }
+                return;
+            }
+        }
+        pBVar3.SetTargetRimColorValue();
+        pUVar4 = UI_Battle.Instance;
+        if ((pUVar4) != (null))
+        {
+            pUVar4.SetAIPriority(this.LGMKAEKPHOI);
+            this.ResetAIPriorityMemberPawnUID();
+        }
+        return;
+    }
+
+    public void SetAIPriorityMemberPawnUID(int IDMCFKEEFFH)
+    {
+        bool bVar1;
+        BattlePartyManager pBVar2;
+        BattlePawn pBVar3;
+        UI_Battle pUVar4;
+
+        bVar1 = this.LGABNHJKCEG.Contains(IDMCFKEEFFH);
+        if (((IDMCFKEEFFH) < (1)) || (!(bVar1)))
+        {
+            return;
+        }
+        if ((this.OLEMIJPGFBC) == (IDMCFKEEFFH))
+        {
+            this.ResetAIPriorityMemberPawnUID();
+            return;
+        }
+        if ((0) < (this.OLEMIJPGFBC))
+        {
+            pBVar2 = BattlePartyManager.Instance;
+            pBVar3 = pBVar2.GetPawnByUID(this.OLEMIJPGFBC, false);
+            pBVar3.ResetTargetRimColorValue();
+            pUVar4 = UI_Battle.Instance;
+            pUVar4.ResetAIPriority(pBVar3);
+        }
+        this.OLEMIJPGFBC = IDMCFKEEFFH;
+        pBVar2 = BattlePartyManager.Instance;
+        pBVar3 = pBVar2.GetPawnByUID(this.OLEMIJPGFBC, false);
+        pBVar3.SetTargetRimColorValue();
+        pUVar4 = UI_Battle.Instance;
+        pUVar4.SetAIPriority(this.OLEMIJPGFBC);
+        this.ResetAIPriorityTargetPawnUID();
+        return;
+    }
+
+    public void SelectTileToController(Vector2 ILFONPCPNGD)
+    {
+        int GAOMHIDIAED;
+        bool bVar1;
+        int IDMNGAEOCBB;
+        int OPDMOBPPOEK;
+        BattlePartyManager pBVar2;
+        BattlePawn this_00;
+        BattleParty NPOJGFKGIFE;
+        BattlePawnSkillStr GStack_f8;
+
+        pBVar2 = BattlePartyManager.Instance;
+        this_00 = pBVar2.GetPawnByUID(this.EGCLGMGOJHH, false);
+        bVar1 = this_00 == null;
+        if (!(bVar1))
+        {
+            IDMNGAEOCBB = this_00.GetCurrentActiveSkillIndex();
+            GStack_f8 = this_00.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            if (GStack_f8.mTypeEnum == ESKILL_TYPE.REVIVAL || GStack_f8.mTypeEnum == ESKILL_TYPE.REVIVAL_ALL)
+            {
+                if ((this.OLLHKJLKODJ.DPCAGCLAIDP) == EBATTLE_CONTROLLER_SELECT_TYPE.SKILL)
+                {
+                    pBVar2 = BattlePartyManager.Instance;
+                    NPOJGFKGIFE = this.GetReference();
+                    GAOMHIDIAED = this.EGCLGMGOJHH;
+                    if ((this_00) != (null))
+                    {
+                        OPDMOBPPOEK = this_00.GetCurrentActiveSkillIndex();
+                        if ((pBVar2) != (null))
+                        {
+                            pBVar2.NotifyBattleDecideEnd(NPOJGFKGIFE, GAOMHIDIAED, 0, OPDMOBPPOEK, ILFONPCPNGD, false, false, false);
+                            return;
+                        }
+                    }
+                }
+            }
+            this.OLLHKJLKODJ.SelectTile(ILFONPCPNGD);
+        }
+        return;
+    }
+
+    public bool IsFirstTurn()
+    {
+        return this.GKPGLEMPEIG;
+    }
+
+    public bool IsCoopAvailable(int GAOMHIDIAED, int KKAIGNGFNCN, int JAGFKANNONE)
+    {
+        GameDefine.ESKILL_RANGE_TYPE DMAOBFPEHBO;
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        EPARTY_TYPE OICJEJNOPHB;
+        GameDefine.EFRIEND_FOE_TYPE GVar3;
+        ECHARACTER_TYPE GVar4;
+        int iVar5;
+        GameDefine.EDIRECTION KDKICOPMFKN;
+        BattlePartyManager pBVar6;
+        BattlePawn pBVar7;
+        BattlePawn this_00;
+        BattlePartyManager pAVar8;
+        TableManager this_01;
+        List<int> this_02;
+        List<BattlePawn> this_03;
+        GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO;
+        int IDMNGAEOCBB;
+        Vector2 VVar10;
+        SkillTableLevelDataStr GStack_1a0;
+        BattlePawnSkillStr GStack_118;
+
+        pBVar6 = BattlePartyManager.Instance;
+        pBVar7 = pBVar6.GetPawnByUID(GAOMHIDIAED, false);
+        pBVar6 = BattlePartyManager.Instance;
+        this_00 = pBVar6.GetPawnByUID(JAGFKANNONE, false);
+        if ((GAOMHIDIAED) == (JAGFKANNONE))
+        {
+            return false;
+        }
+        GVar2 = pBVar7.GetPartyType();
+        OICJEJNOPHB = this_00.GetPartyType();
+        GVar3 = BattleUtility.IsFriendOrFoe(GVar2, OICJEJNOPHB);
+        if (GVar3 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+        {
+            bVar1 = pBVar7 == null;
+            if (!(bVar1))
+            {
+                bVar1 = this_00 == null;
+                if (!(bVar1))
+                {
+                    pAVar8 = BattlePartyManager.Instance;
+                    if ((pAVar8.MGCMPNNPOAP) == (this.FAAMEPPGLAJ))
+                    {
+                        GVar4 = pBVar7.GetCharacterTypeEnum();
+                        if (GVar4 == (GameDefine.ECHARACTER_TYPE.CHARACTER))
+                        {
+                            bVar1 = pBVar7.IsCanUseSkill(false, false);
+                            if (!(bVar1))
+                            {
+                                return false;
+                            }
+                            bVar1 = pBVar7.IsActiveWaitingCoolSkill();
+                            if (!(bVar1))
+                            {
+                                bVar1 = pBVar7.IsActive_CoopWaitingCoolSkill();
+                                if (!(bVar1))
+                                {
+                                    bVar1 = pBVar7.CheckProvocation(JAGFKANNONE);
+                                    if (bVar1)
+                                    {
+                                        GStack_118 = pBVar7.GetNormalSkill(KKAIGNGFNCN, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                                        this_01 = TableManager.Instance;
+                                        GStack_1a0 = this_01.GetSkillTableLevelData(GStack_118.mTableID, GStack_118.mLevel);
+                                        if ((GStack_1a0.mSkillTypeEnum) == ESKILL_TYPE.DAMAGE)
+                                        {
+                                            this_02 = new();
+                                            iVar5 = this.GetMemberCount(false, false);
+                                            if ((0) < (iVar5))
+                                            {
+                                                IDMNGAEOCBB = 0;
+                                                do
+                                                {
+                                                    pBVar7 = this.GetMemberByIndex(IDMNGAEOCBB, false, false);
+                                                    iVar5 = pBVar7.GetUID();
+                                                    if ((iVar5) != (GAOMHIDIAED))
+                                                    {
+                                                        bVar1 = pBVar7.IsCanUseSkill(false, false);
+                                                        if (bVar1)
+                                                        {
+                                                            bVar1 = pBVar7.IsActiveWaitingCoolSkill();
+                                                            if (!(bVar1))
+                                                            {
+                                                                bVar1 = pBVar7.IsActive_CoopWaitingCoolSkill();
+                                                                if (!(bVar1))
+                                                                {
+                                                                    GVar4 = pBVar7.GetCharacterTypeEnum();
+                                                                    if (GVar4 == (GameDefine.ECHARACTER_TYPE.CHARACTER))
+                                                                    {
+                                                                        GStack_118 = pBVar7.GetCoopAttackSkill();
+                                                                        DMAOBFPEHBO = GStack_118.mRangeTypeEnum;
+                                                                        DFJNGGIOHHO = GStack_118.mTargetTypeEnum;
+                                                                        VVar10 = pBVar7.GetStandTile();
+                                                                        KDKICOPMFKN = pBVar7.GetCurrentDirection();
+                                                                        GVar2 = pBVar7.GetPartyType();
+                                                                        iVar5 = pBVar7.GetAttackRangeTableID();
+                                                                        this_03 = BattleUtility.GetTargetListInRange(VVar10, KDKICOPMFKN, GVar2, iVar5, false, DMAOBFPEHBO, DFJNGGIOHHO);
+                                                                        bVar1 = this_03.Contains(this_00);
+                                                                        if (bVar1)
+                                                                        {
+                                                                            iVar5 = pBVar7.GetUID();
+                                                                            this_02.Add(iVar5);
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                    IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                                                    iVar5 = this.GetMemberCount(false, false);
+                                                } while ((IDMNGAEOCBB) < (iVar5));
+                                            }
+                                            if ((this_02) != (null))
+                                            {
+                                                iVar5 = this_02.Count;
+                                                return (0) < (iVar5);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public int GetAIPriorityMemberPawnUID()
+    {
+        return this.OLEMIJPGFBC;
+    }
+
+    public List<int> GetNotDidActionPawnUIDList()
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        List<int> this_00;
+        int index;
+
+        this_00 = new();
+        iVar2 = this.GetMemberCount(false, false);
+        if ((0) < (iVar2))
+        {
+            index = 0;
+            do
+            {
+                iVar3 = this.LGABNHJKCEG[index];
+                bVar1 = this.IsContains_DidActionPawnUIDList(iVar3);
+                if (!(bVar1))
+                {
+                    iVar3 = this.LGABNHJKCEG[index];
+                    bVar1 = this_00.Contains(iVar3);
+                    if (!(bVar1))
+                    {
+                        iVar3 = this.LGABNHJKCEG[index];
+                        this_00.Add(iVar3);
+                    }
+                }
+                index = (index) + (1);
+            } while ((iVar2) != (index));
+        }
+        return this_00;
+    }
+
+    public int GetAIPriorityTargetPawnUID()
+    {
+        bool bVar1;
+        int iVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+
+        iVar2 = this.LGMKAEKPHOI;
+        if ((0) < (iVar2))
+        {
+            this_00 = BattlePartyManager.Instance;
+            this_01 = this_00.GetPawnByUID(this.LGMKAEKPHOI, false);
+            bVar1 = this_01 == null;
+            if (!(bVar1))
+            {
+                bVar1 = this_01.IsDead();
+                if (!(bVar1))
+                {
+                    return this.LGMKAEKPHOI;
+                }
+            }
+            iVar2 = 0;
+        }
+        return iVar2;
+    }
 }

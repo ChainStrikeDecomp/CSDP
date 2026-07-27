@@ -252,7 +252,7 @@ public class HideObjectByGraphicQuality_Effect
             EODEHPPLFGM = (EGRAPHIC_QUALITY_TYPE) LocalPlayerData.GetInt(LocalPlayerData.Type.GRAPHIC_QUALITY);
         }
         local_44 = 0;
-        this.ResetChildObjectActiveInfoRecursive(this.mTransform, local_44);
+        this.ResetChildObjectActiveInfoRecursive(this.mTransform, ref local_44);
         if (EODEHPPLFGM == EGRAPHIC_QUALITY_TYPE.LOW)
         {
             index = 0;
@@ -283,7 +283,7 @@ public class HideObjectByGraphicQuality_Effect
         return;
     }
 
-    public void ResetChildObjectActiveInfoRecursive(Transform HBPPIHCOOHD, int FGNBLEPEEJI)
+    public void ResetChildObjectActiveInfoRecursive(Transform HBPPIHCOOHD, ref int FGNBLEPEEJI)
     {
         int iVar1;
         GameObject pGVar2;
@@ -307,7 +307,7 @@ public class HideObjectByGraphicQuality_Effect
                 break;
             }
             HBPPIHCOOHD_00 = HBPPIHCOOHD.GetChild(index);
-            this.ResetChildObjectActiveInfoRecursive(HBPPIHCOOHD_00, FGNBLEPEEJI);
+            this.ResetChildObjectActiveInfoRecursive(HBPPIHCOOHD_00, ref FGNBLEPEEJI);
             index = (index) + (1);
         }
         return;

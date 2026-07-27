@@ -2173,4 +2173,39 @@ public class Stage : MonoSingletonT<Stage>
         return GVar3;
     }
 
+    public bool GetIsTouchInTile(Vector2 HCDMIDFEIBA)
+    {
+        bool bVar1;
+        Round pRVar2;
+        Vector2 HCDMIDFEIBA_00;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = pRVar2 == null;
+        if (bVar1)
+        {
+            return false;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        HCDMIDFEIBA_00 = HCDMIDFEIBA;
+        bVar1 = pRVar2.GetIsTouchInTile(HCDMIDFEIBA_00);
+        return bVar1;
+    }
+
+    public bool IsWarningTile(Vector2 ILFONPCPNGD)
+    {
+        bool bVar1;
+        Round pRVar2;
+        Vector2 ILFONPCPNGD_00;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = Equals(pRVar2, null);
+        if (bVar1)
+        {
+            return false;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        ILFONPCPNGD_00 = ILFONPCPNGD;
+        bVar1 = pRVar2.IsWarningTile(ILFONPCPNGD_00);
+        return bVar1;
+    }
 }

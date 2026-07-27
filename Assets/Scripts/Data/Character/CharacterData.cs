@@ -741,4 +741,8 @@ public class CharacterData : MonoBehaviour
         return this.mClothTransformList;
     }
 
+    public bool GetIsPlayIdleAni()
+    {
+        return this.IsPlayIdleAni;
+    }
 }

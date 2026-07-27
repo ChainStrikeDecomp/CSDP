@@ -1338,4 +1338,22 @@ public class UI_Battle_BossHp : MonoBehaviour
             }
         }
     }
+
+    public void ShowHpText(bool ONABENKMFJP)
+    {
+        GameInfo this_00;
+        Transform pTVar1;
+        GameObject BGPFPBHEKJL;
+        StageStr GStack_128;
+        this_00 = GameInfo.Instance;
+        GStack_128 = this_00.CurrentStage;
+        if (GStack_128.mStage_type != ESTAGE_TYPE.REALTIME_PVP_STAGE && GStack_128.mStage_type != ESTAGE_TYPE.FRIENDSHIP_BATTLE && GStack_128.mStage_type != ESTAGE_TYPE.WEEK && GStack_128.mStage_type != ESTAGE_TYPE.WORLD_BOSS)
+        {
+            pTVar1 = this.NANLNGMJAPP.transform;
+            pTVar1 = pTVar1.parent;
+            BGPFPBHEKJL = pTVar1.gameObject;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, ONABENKMFJP);
+        }
+        return;
+    }
 }

@@ -387,6 +387,10 @@ public class ImportDePrefab : EditorWindow
             var sourceComponent = createdComponentMap[$"{component.collection}:{component.pathId}"];
             foreach (var property in component.propertyReprs)
             {
+                if (property.Key == "m_Mesh" && string.IsNullOrEmpty(property.Value[6..^1].Split(',')[0].Trim()) && string.IsNullOrEmpty(property.Value[6..^1].Split(',')[1].Trim()) && property.Value[6..^1].Split(',')[2].Trim() == "Mesh_2018_3")
+                {
+                    continue;
+                }
                 // set a direct reference to a component or gameobject
                 if (property.Value.StartsWith("ref("))
                 {
@@ -1170,7 +1174,16 @@ public class ImportDePrefab : EditorWindow
                 {
                     var propertyValues = property.Value[6..^1].Split(',');
                     if (propertyValues[0] != "invalid" && !FindAssetByFilename(propertyValues[0], propertyValues[2].Trim(), path: propertyValues[1].Trim(), extension: propertyValues.Length > 2 ? $".{propertyValues[3].Trim()}" : null))
-                        dependencyText.Add($"Asset reference to {property.Value} was unresolved for object with name {current.assetName}.");
+                    {
+                        if (propertyValues[2].Trim() == "Mesh_2018_3" && component.propertyReprs.ContainsKey("m_RenderMode") && component.propertyReprs["m_RenderMode"] == "int(0)")
+                        {
+                            continue;
+                        }
+                        else
+                        {
+                            dependencyText.Add($"Asset reference to {property.Value} was unresolved for object with name {current.assetName}.");
+                        }
+                    }
                     else
                         Debug.Log($"Asset reference to {propertyValues[0]} on {current.assetName} exists.");
                 }

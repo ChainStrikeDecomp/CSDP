@@ -440,4 +440,17 @@ public class Round : UnityEngine.Object
         return GVar1;
     }
 
+    public bool GetIsTouchInTile(Vector2 HCDMIDFEIBA)
+    {
+        bool bVar1;
+        bVar1 = this.GCHBKAMHCHC.GetIsTouchInTile(HCDMIDFEIBA);
+        return bVar1;
+    }
+
+    public bool IsWarningTile(Vector2 ILFONPCPNGD)
+    {
+        bool bVar1;
+        bVar1 = this.GCHBKAMHCHC.IsWarningTile(ILFONPCPNGD);
+        return bVar1;
+    }
 }

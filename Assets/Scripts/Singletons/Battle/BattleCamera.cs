@@ -1600,4 +1600,9 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         return;
     }
 
+    public bool GetCurFrameExcuteFlict()
+    {
+        return this.mCurFrameExcuteFlict;
+    }
+
 }

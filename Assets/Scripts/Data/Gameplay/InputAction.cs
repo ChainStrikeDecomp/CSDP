@@ -36,6 +36,22 @@ public class InputAction : UnityEngine.Object
         return;
     }
 
+    public void TickActionUnConditional()
+    {
+        this.InnerTickActionUnConditional();
+        return;
+    }
+
+    public void TickAction()
+    {
+        if ((this.MOEOIJJBKLF) != (false))
+        {
+            this.InnerTickAction();
+            return;
+        }
+        return;
+    }
+
     public virtual void InnerEnableInput(bool ODOJNLPPDAK)
     {
         return;
@@ -76,7 +92,7 @@ public class InputAction : UnityEngine.Object
         return;
     }
 
-    internal virtual void SetPriorityTargetAuto_ByTargetAIOption()
+    public virtual void SetPriorityTargetAuto_ByTargetAIOption()
     {
         throw new NotImplementedException();
     }

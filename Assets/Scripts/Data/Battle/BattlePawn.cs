@@ -26288,4 +26288,208 @@ public class BattlePawn : Pawn
         return;
     }
 
+    public bool IsAppliedSpell_NotCoop()
+    {
+        IEnumerator<KeyValuePair<int, AppliedSpellStr>> plVar2;
+        bool uVar6;
+        IDictionary<int, AppliedSpellStr> pIVar10;
+
+        pIVar10 = this.JJOEMLCGIMD;
+        plVar2 = pIVar10.GetEnumerator();
+        do
+        {
+            uVar6 = plVar2.MoveNext();
+            if (!uVar6)
+            {
+                return false;
+            }
+            var auStack_3c0 = plVar2.Current;
+            var auStack_200 = auStack_3c0;
+            var auStack_578 = auStack_200.Value;
+            if ((auStack_578.mSpellInfo.mFunctionTypeEnum) == ESPELL_FUNCTION_TYPE.FUNCTION_14)
+            {
+                return true;
+            }
+        } while (true);
+    }
+
+    public bool IsStandState()
+    {
+        return (this.AGIGKBCNFEH) == EBATTLE_PAWN_STATE.STAND;
+    }
+
+    public bool GetIsPlayIdleAni()
+    {
+        bool bVar1;
+        bVar1 = this.EHOLBFPCOKE.GetIsPlayIdleAni();
+        return bVar1;
+    }
+
+    public void NotifyStartIdle()
+    {
+        BattlePawnState pOVar1;
+
+        pOVar1 = this.IDPBNPEDBKM[this.AGIGKBCNFEH];
+        pOVar1.NotifyStartIdle();
+        return;
+    }
+
+    public bool IsNexus()
+    {
+        return this.KGHDLGJPMPD;
+    }
+
+    public bool GetIsGimmick()
+    {
+        return this.AOMKIANLPOL;
+    }
+
+    public int GetCurrentSkillPattern()
+    {
+        int iVar1;
+
+        iVar1 = this.CCAEJDGMNNK[this.CCOOCIOIOFN];
+        return iVar1;
+    }
+
+    public void SetNextCurrentSkillPatternIndex()
+    {
+        int iVar1;
+        int iVar2;
+
+        iVar1 = (this.CCOOCIOIOFN) + (1);
+        this.CCOOCIOIOFN = iVar1;
+        iVar2 = this.CCAEJDGMNNK.Count;
+        if ((iVar2) <= (iVar1))
+        {
+            this.CCOOCIOIOFN = 0;
+        }
+        return;
+    }
+
+    public bool GetDoingPrepareWaitingCoolSkill()
+    {
+        return this.LAPHLPPJJAC;
+    }
+
+    public int GetWaitingCoolSkillIndex()
+    {
+        int iVar1;
+        int IDMNGAEOCBB;
+        BattlePawnSkillStr GStack_d8;
+
+        iVar1 = this.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+        if ((0) < (iVar1))
+        {
+            IDMNGAEOCBB = 0;
+            do
+            {
+                GStack_d8 = this.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                if (((GStack_d8.mCoolTime_Current) < (1)) && ((0) < (GStack_d8.mWaitingCoolTime_Origin)))
+                {
+                    return IDMNGAEOCBB;
+                }
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            } while ((IDMNGAEOCBB) < (iVar1));
+        }
+        return -(1);
+    }
+
+    public bool IsPatternMoveAttackType()
+    {
+        var bVar1 = this.AHNIGPPJMFD;
+        if (bVar1 == EMOVE_TYPE.MIXED_NORMAL_AND_PATTERN_STRAIGHT || bVar1 == EMOVE_TYPE.MIXED_NORMAL_AND_PATTERN_STRAIGHT_DIAGONAL || bVar1 == EMOVE_TYPE.MIXED_NORMAL_AND_PATTERN_JUMP)
+        {
+            return true;
+        }
+        return (bVar1) == EMOVE_TYPE.USE_NORMAL_SKILL_PATTERN;
+    }
+
+    public int GetAddStatBySuddenDeath()
+    {
+        return this.CHFBJOODFDA;
+    }
+
+    public int GetShieldHP()
+    {
+        return this.FDAKPCLMKNE;
+    }
+
+    public BattlePawnSkillStr GetWaitingCoolTimeSkill()
+    {
+        if ((this.NMINJKNFJOH) != (false))
+        {
+            return this.GetNormalSkill(this.ALFLBKBBMEO, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+        }
+        LogClass.DebugLogWarning("í??ì?¬ ì?¨ì?´í??ì¿¨ ì?¤í?¬ ì?¬ì?©ì¤?ì?´ ì??ë??ë?° ì?¨ì?´í??ì¿¨ ì?¤í?¬ì?? ì?»ì??ë ¤ê³  í?¨", null);
+        return new();
+    }
+
+    public bool IsAppliedSpellCategoryType01(GameDefine.ESPELL_CATEGORY_TYPE_01 KMDPCBBCAMA, bool GDIBEPEMODM)
+    {
+        bool uVar6;
+        IDictionary<int, AppliedSpellStr> pIVar10;
+        KeyValuePair<int, AppliedSpellStr> auStack_3c0;
+        AppliedSpellStr auStack_578;
+
+        pIVar10 = this.JJOEMLCGIMD;
+        var plVar2 = pIVar10.GetEnumerator();
+        if (GDIBEPEMODM)
+        {
+            do
+            {
+                do
+                {
+                    uVar6 = plVar2.MoveNext();
+                    if (!uVar6)
+                    {
+                        return false;
+                    }
+                    auStack_3c0 = plVar2.Current;
+                    auStack_578 = auStack_3c0.Value;
+                } while ((99) < (auStack_578.mSpellInfo.mKeepTurn));
+                auStack_3c0 = plVar2.Current;
+                auStack_578 = auStack_3c0.Value;
+            } while ((auStack_578.mSpellInfo.mCategoryTypeEnum01) != KMDPCBBCAMA);
+        }
+        else
+        {
+            do
+            {
+                uVar6 = plVar2.MoveNext();
+                if (!uVar6)
+                {
+                    return false;
+                }
+                auStack_3c0 = plVar2.Current;
+                auStack_578 = auStack_3c0.Value;
+            } while ((auStack_578.mSpellInfo.mCategoryTypeEnum01) != KMDPCBBCAMA);
+        }
+        return true;
+    }
+
+    public bool IsExistSpellBySkillTableID(int JLOFOOFNILA)
+    {
+        bool uVar6;
+        IDictionary<int, AppliedSpellStr> pIVar10;
+
+        pIVar10 = this.JJOEMLCGIMD;
+        var plVar2 = pIVar10.GetEnumerator();
+        do
+        {
+            uVar6 = plVar2.MoveNext();
+            if (!uVar6)
+            {
+                return false;
+            }
+            var auStack_3c0 = plVar2.Current;
+            var auStack_200 = auStack_3c0;
+            var auStack_578 = auStack_200.Value;
+            if (((0) < (auStack_578.mActiveSkillID)) && ((auStack_578.mActiveSkillID) == (JLOFOOFNILA)))
+            {
+                return true;
+            }
+        } while (true);
+    }
+
 }

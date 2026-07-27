@@ -17377,4 +17377,108 @@ Load_LocalTableData_Binary_Top:
         });
         return bVar1;
     }
+
+    public int GetAITableIDByAICustomizeOption(int BPGINLNMPKC, GameDefine.EAI_CUSTOMIZE_TARGET_OPTION_TYPE BIDPDGGPLDG)
+    {
+        bool bVar1;
+        AICustomizeTableStr GStack_48;
+        bVar1 = this.AJDGJINIEJE.ContainsKey(BPGINLNMPKC);
+        if (bVar1)
+        {
+            var this_00 = this.AJDGJINIEJE[BPGINLNMPKC];
+            GStack_48 = this_00[BIDPDGGPLDG];
+        }
+        else
+        {
+            GStack_48.mAITableID = 0;
+        }
+        return GStack_48.mAITableID;
+    }
+
+    public List<AITable_SituationStr> GetAiSituationInfoList(int DACPJPKFMAG, int GBMCLPBKJOK)
+    {
+        bool bVar1;
+        List<AITable_SituationStr> pLVar2;
+        AITableStr GVar3;
+
+        bVar1 = this.FEHOAPHPJJO.ContainsKey(DACPJPKFMAG);
+        if (bVar1)
+        {
+            GVar3 = this.FEHOAPHPJJO[DACPJPKFMAG];
+            bVar1 = GVar3.mSituationInfoDictionary.ContainsKey(GBMCLPBKJOK);
+            if (bVar1)
+            {
+                GVar3 = this.FEHOAPHPJJO[DACPJPKFMAG];
+                if ((GVar3.mSituationInfoDictionary) != (null))
+                {
+                    pLVar2 = GVar3.mSituationInfoDictionary[GBMCLPBKJOK];
+                    return pLVar2;
+                }
+            }
+        }
+        pLVar2 = new();
+        return pLVar2;
+    }
+
+    public List<int> GetAIActionIDList(int DACPJPKFMAG, int GBMCLPBKJOK, int MPMHNBJCEOG)
+    {
+        bool bVar1;
+        List<AITable_SituationStr> this_00;
+        List<int> this_01;
+        AITableStr GVar2;
+        AITable_SituationStr GVar3;
+
+        bVar1 = this.FEHOAPHPJJO.ContainsKey(DACPJPKFMAG);
+        if (bVar1)
+        {
+            GVar2 = this.FEHOAPHPJJO[DACPJPKFMAG];
+            bVar1 = GVar2.mSituationInfoDictionary.ContainsKey(GBMCLPBKJOK);
+            if (bVar1)
+            {
+                GVar2 = this.FEHOAPHPJJO[DACPJPKFMAG];
+                if ((GVar2.mSituationInfoDictionary) != (null))
+                {
+                    this_00 = GVar2.mSituationInfoDictionary[GBMCLPBKJOK];
+                    if ((this_00) != (null))
+                    {
+                        GVar3 = this_00[MPMHNBJCEOG];
+                        return GVar3.mActionIDList;
+                    }
+                }
+            }
+        }
+        this_01 = new();
+        return this_01;
+    }
+
+    public AI_SkillTableStr GetAIActionTable_Skill(int POALDBGOGKE)
+    {
+        bool bVar1;
+        string message;
+        int iStack_34;
+
+        bVar1 = this.GPLNDGOJBJJ.ContainsKey(POALDBGOGKE);
+        if (!(bVar1))
+        {
+            iStack_34 = POALDBGOGKE;
+            message = string.Concat("AI ActionIDê°? AI SKill í??ì?´ë¸?ì?? ì??ì?? : ", iStack_34);
+            LogClass.DebugLogWarning(message, null);
+        }
+        return this.GPLNDGOJBJJ[POALDBGOGKE];
+    }
+
+    public AI_MoveTableStr GetAIActionTable_Move(int POALDBGOGKE)
+    {
+        bool bVar1;
+        string message;
+        int iStack_34;
+        bVar1 = this.GECDKCFEMDD.ContainsKey(POALDBGOGKE);
+        if (!(bVar1))
+        {
+            iStack_34 = POALDBGOGKE;
+            message = string.Concat("AI ActionIDê°? AI Move í??ì?´ë¸?ì?? ì??ì?? : ", iStack_34);
+            LogClass.DebugLogWarning(message, null);
+        }
+        return this.GECDKCFEMDD[POALDBGOGKE];
+    }
 }

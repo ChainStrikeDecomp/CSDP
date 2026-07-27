@@ -2687,4 +2687,31 @@ public class BattleRule : MonoSingletonT<BattleRule>
         return;
     }
 
+    public void NotifyMoveDecideEnd(int GAOMHIDIAED, Vector2 ADHOAFACOOF)
+    {
+        BattlePartyManager this_00;
+
+        this.LHCDPIOFCHH = GAOMHIDIAED;
+        this.OHGNJPIAOCK.x = ADHOAFACOOF.x;
+        this.OHGNJPIAOCK.y = ADHOAFACOOF.y;
+        this_00 = BattlePartyManager.Instance;
+        this_00.GetPawnByUID(this.LHCDPIOFCHH, true);
+        if ((this.LKMMLKABHEH) <= (0.0))
+        {
+            this.SetState(BattleRule.EBATTLE_RULE_STATE.MoveToTile);
+            return;
+        }
+        this.MHGKEHIOKCN = EBATTLE_RULE_STATE.MoveToTile;
+        return;
+    }
+
+    public bool IsDecideState()
+    {
+        return (this.AGIGKBCNFEH) == EBATTLE_RULE_STATE.Decide;
+    }
+
+    public bool IsFirstUserTurnInCurrentRound()
+    {
+        return this.NMIEKBKDHMP;
+    }
 }

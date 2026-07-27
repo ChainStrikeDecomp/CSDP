@@ -1516,4 +1516,39 @@ public class Map : UnityEngine.Object
     {
         return this.BGCNKKNPJMA;
     }
+
+    public bool GetIsTouchInTile(Vector2 HCDMIDFEIBA)
+    {
+        if (((((0.0f) <= (HCDMIDFEIBA.x)) && ((0.0f) <= (HCDMIDFEIBA.y))) && ((HCDMIDFEIBA.x) < (this.HOEBGKOHCJD))) && ((HCDMIDFEIBA.y) < (this.GPALPMBAOHK)))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public bool IsWarningTile(Vector2 ILFONPCPNGD)
+    {
+        int uVar1;
+        int iVar2;
+        WarningTileInfo[] pMVar4;
+        List<int> this_00;
+
+        if (((this.IJKCBJOLJEB) == (null)) || GetIndex(ILFONPCPNGD) < 0)
+        {
+            return false;
+        }
+        uVar1 = GetIndex(ILFONPCPNGD);
+        pMVar4 = this.IJKCBJOLJEB;
+        if ((uVar1) < (pMVar4.Length))
+        {
+            this_00 = pMVar4[uVar1].mListPawnUID;
+            if ((this_00) != (null))
+            {
+                iVar2 = this_00.Count;
+                return (0) < (iVar2);
+            }
+        }
+        return false;
+    }
+
 }

@@ -8,6 +8,7 @@ using UnityEngine;
 using static GameDefine;
 using static Tutorial.Classes;
 using static UPResourceManager;
+using Enum = Tutorial.Enum;
 
 public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
 {
@@ -638,5 +639,31 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
     public List<ArrangedChar> LoadArrangedChars()
     {
         return this.BPJDHEGGLDH;
+    }
+
+    public bool IsInputTypeForBattle(Enum.InputType IINBFAGPPKF)
+    {
+        bool bVar1;
+
+        bVar1 = this.IsRunning;
+        if (bVar1)
+        {
+            bVar1 = this.AAJDGFMBEOC.IsInputType(IINBFAGPPKF, string.Empty);
+            return bVar1;
+        }
+        return true;
+    }
+
+    public bool CheckToInputForBattle(Enum.InputType IINBFAGPPKF)
+    {
+        bool bVar1;
+
+        bVar1 = this.IsRunning;
+        if (!(bVar1))
+        {
+            return true;
+        }
+        bVar1 = this.AAJDGFMBEOC.DoInput(IINBFAGPPKF);
+        return bVar1;
     }
 }

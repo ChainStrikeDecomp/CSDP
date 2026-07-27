@@ -1422,4 +1422,52 @@ public class UI_Battle_Hp : MonoBehaviour
         } while (true);
     }
 
+    public void ShowHpText(bool ONABENKMFJP)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.NANLNGMJAPP.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, ONABENKMFJP);
+        return;
+    }
+
+    public void SetPriority(BattlePawn IGBLBAECHJP)
+    {
+        EPARTY_TYPE GVar1;
+        GameObject this_00;
+
+        GVar1 = IGBLBAECHJP.GetPartyType();
+        if (GVar1 == (GameDefine.EPARTY_TYPE.USER))
+        {
+            this.PICOLKHDPEI.SetActive(true);
+            this_00 = this.CFJGOMFPPOP;
+        }
+        else
+        {
+            GVar1 = IGBLBAECHJP.GetPartyType();
+            if (GVar1 == (GameDefine.EPARTY_TYPE.USER_FRIEND))
+            {
+                this.PICOLKHDPEI.SetActive(true);
+                this_00 = this.CFJGOMFPPOP;
+                this_00.SetActive(false);
+                this.SetPriorityPos();
+                return;
+            }
+            GVar1 = IGBLBAECHJP.GetPartyType();
+            if (GVar1 != (GameDefine.EPARTY_TYPE.ENEMY))
+            {
+                GVar1 = IGBLBAECHJP.GetPartyType();
+                if (GVar1 != (GameDefine.EPARTY_TYPE.ENEMY_FRIEND))
+                {
+                    this.SetPriorityPos();
+                    return;
+                }
+            }
+            this.CFJGOMFPPOP.SetActive(true);
+            this_00 = this.PICOLKHDPEI;
+        }
+        this_00.SetActive(false);
+        this.SetPriorityPos();
+        return;
+    }
+
 }

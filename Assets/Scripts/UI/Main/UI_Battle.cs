@@ -2623,4 +2623,46 @@ public class UI_Battle : BaseMainUI
         }
         return;
     }
+
+    public void ShowHpText(bool ONABENKMFJP)
+    {
+        UI_Battle_Hp[] pUVar2;
+        uint uVar3;
+        uVar3 = 0;
+        while (true)
+        {
+            if ((this.LJEEOPMKFOJ.Length) <= (uVar3))
+            {
+                this.HENMCHOMMMH.ShowHpText(ONABENKMFJP);
+                return;
+            }
+            pUVar2 = this.LJEEOPMKFOJ;
+            if ((pUVar2.Length) <= (uVar3))
+            {
+                break;
+            }
+            pUVar2[uVar3].ShowHpText(ONABENKMFJP);
+            uVar3 = (uVar3) + (1);
+        }
+    }
+
+    public void SetAIPriority(int MKNMIOGMMGI)
+    {
+        bool bVar1;
+        BattlePartyManager this_00;
+        BattlePawn IGBLBAECHJP;
+        UI_Battle_Hp this_01;
+
+        this_00 = BattlePartyManager.Instance;
+        IGBLBAECHJP = this_00.GetPawnByUID(MKNMIOGMMGI, false);
+        bVar1 = IsStaticBoss(IGBLBAECHJP);
+        if (bVar1)
+        {
+            return;
+        }
+        this_01 = this.GetHpBar(IGBLBAECHJP);
+        this_01.SetPriority(IGBLBAECHJP);
+        return;
+    }
+
 }

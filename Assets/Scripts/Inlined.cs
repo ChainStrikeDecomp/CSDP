@@ -1305,4 +1305,45 @@ public static class Inlined
     {
         return param_1.mState != Story.Enum.NarratorState.None;
     }
+
+    internal static Rigidbody FUN_0161efd8(RaycastHit param_1)
+    {
+        var x = FUN_0161ee04(param_1);
+        if (x != null)
+        {
+            var auVar3 = FUN_0161ee04(param_1);
+            return auVar3.attachedRigidbody;
+        }
+        return null;
+    }
+
+    internal static Transform FUN_0161eed4(RaycastHit param_1)
+    {
+        var pOVar2 = FUN_0161efd8(param_1);
+        if (pOVar2 != null)
+        {
+            return pOVar2.transform;
+        }
+        else
+        {
+            var pOVar3 = FUN_0161ee04(param_1);
+            if (pOVar3 == null) return null;
+            pOVar3 = FUN_0161ee04(param_1);
+            if (pOVar3 != null) return pOVar2.transform;
+        }
+        return null;
+    }
+
+    internal static float FUN_0161eeb4(RaycastHit param_1)
+    {
+        return param_1.point.x;
+    }
+
+    internal static object FUN_031e8cf0(Vector2 param_1)
+    {
+        var args = new object[2];
+        args[0] = param_1.x;
+        args[1] = param_1.y;
+        return string.Format("({0:F1}, {1:F1})", args);
+    }
 }

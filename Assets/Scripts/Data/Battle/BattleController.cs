@@ -1,7 +1,9 @@
-using System.Collections.Generic;
 using System;
-using static GameDefine;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static GameDefine;
+using static InputAction;
 
 public class BattleController : UnityEngine.Object
 {
@@ -39,10 +41,209 @@ public class BattleController : UnityEngine.Object
         this.CreateControlAction();
     }
 
-    private void CreateControlAction()
+    public void CreateControlAction()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        RealTimePvPManager.EREALTIMEPVP_STATE RVar3;
+        Dictionary<EControlType, InputAction> this_00;
+        SelectPawn pIVar4;
+        SelectTile pIVar5;
+        SelectSkill pIVar6;
+        ResetSelectPawn pIVar7;
+        BattleController pBVar8;
+        InputAction_Player pIVar9;
+        InputAction_AI this_01;
+        GameInfo pGVar10;
+        RealTimePvPManager this_02;
+        EControlType iVar11;
+        BattleParty pBVar12;
+
+        this_00 = new();
+        this.JNOFPEBKJHB = this_00;
+        pIVar4 = new(this.SelectPawn);
+        pIVar5 = new(this.SelectTile);
+        pIVar6 = new(this.SelectSkill);
+        pIVar7 = new(this.ResetSelectPawn);
+        pBVar12 = this.NJOPLFPJECE;
+        pBVar8 = this.GetMyReference();
+        pIVar9 = new(pIVar4, pIVar5, pIVar6, pIVar7, pBVar12, pBVar8);
+        this.JNOFPEBKJHB.Add(EControlType.PLAYER, pIVar9);
+        pIVar4 = new(this.SelectPawn);
+        pIVar5 = new(this.SelectTile);
+        pIVar6 = new(this.SelectSkill);
+        pIVar7 = new(this.ResetSelectPawn);
+        pBVar12 = this.NJOPLFPJECE;
+        pBVar8 = this.GetMyReference();
+        this_01 = new(pIVar4, pIVar5, pIVar6, pIVar7, pBVar12, pBVar8);
+        this.JNOFPEBKJHB.Add(EControlType.AI, this_01);
+        pIVar4 = new(this.SelectPawn);
+        pIVar5 = new(this.SelectTile);
+        pIVar6 = new(this.SelectSkill);
+        pIVar7 = new(this.ResetSelectPawn);
+        pBVar12 = this.NJOPLFPJECE;
+        pBVar8 = this.GetMyReference();
+        pIVar9 = new(pIVar4, pIVar5, pIVar6, pIVar7, pBVar12, pBVar8);
+        this.JNOFPEBKJHB.Add(EControlType.NETWORK, pIVar9);
+        switch (this.NJOPLFPJECE.LOHAAKJEKDK)
+        {
+            case EPARTY_TYPE.USER:
+                pGVar10 = GameInfo.Instance;
+                bVar1 = pGVar10.IsAutoBattle;
+                if (bVar1)
+                {
+                    iVar11 = EControlType.AI;
+                    break;
+                }
+                iVar11 = EControlType.PLAYER;
+                break;
+            case EPARTY_TYPE.ENEMY:
+            case EPARTY_TYPE.ENEMY_FRIEND:
+                var pGVar4 = GameInfo.Instance;
+                EControlType uVar6 = EControlType.NONE;
+                GVar2 = pGVar4.GetStageType();
+                if (GVar2 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                {
+                    var pRVar5 = RealTimePvPManager.Instance;
+                    if (pRVar5.GetMatchingUserDisconnected())
+                    {
+                        uVar6 = EControlType.AI;
+                    }
+                    else
+                    {
+                        uVar6 = EControlType.NETWORK;
+                    }
+                } 
+                else
+                {
+                    uVar6 = EControlType.AI;
+                }
+                this.HFHOBOHMKPC = uVar6;
+                if (GVar2 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                {
+                    this_02 = RealTimePvPManager.Instance;
+                    RVar3 = this_02.GetRealTimePvpState();
+                    if ((RVar3) == (RealTimePvPManager.EREALTIMEPVP_STATE.BATTLE))
+                    {
+                        bVar1 = EditorGameOption.IsReplayMode;
+                        if (!(bVar1))
+                        {
+                            bVar1 = EditorGameOption.ReplayAI;
+                            if (bVar1)
+                            {
+                                iVar11 = EControlType.AI;
+                                this.HFHOBOHMKPC = EControlType.AI;
+                            }
+                            else
+                            {
+                                iVar11 = this.HFHOBOHMKPC;
+                            }
+                            this.BHFAOMOJMAL = iVar11;
+                        }
+                    }
+                    else
+                    {
+                        bVar1 = EditorGameOption.IsReplayMode;
+                        if (!(bVar1))
+                        {
+                            bVar1 = EditorGameOption.ReplayAI;
+                            if (bVar1)
+                            {
+                                iVar11 = EControlType.AI;
+                                this.HFHOBOHMKPC = EControlType.AI;
+                            }
+                            else
+                            {
+                                iVar11 = this.HFHOBOHMKPC;
+                            }
+                            this.BHFAOMOJMAL = iVar11;
+                            return;
+                        }
+                    }
+                }
+                return;
+            case EPARTY_TYPE.USER_FRIEND:
+                iVar11 = EControlType.AI;
+                break;
+            default:
+                iVar11 = EControlType.NONE;
+                break;
+        }
+        this.HFHOBOHMKPC = iVar11;
+        pGVar10 = GameInfo.Instance;
+        GVar2 = pGVar10.GetStageType();
+        if (GVar2 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            this_02 = RealTimePvPManager.Instance;
+            RVar3 = this_02.GetRealTimePvpState();
+            if ((RVar3) == (RealTimePvPManager.EREALTIMEPVP_STATE.BATTLE))
+            {
+                bVar1 = EditorGameOption.IsReplayMode;
+                if (!(bVar1))
+                {
+                    bVar1 = EditorGameOption.ReplayAI;
+                    if (bVar1)
+                    {
+                        iVar11 = EControlType.AI;
+                        this.HFHOBOHMKPC = EControlType.AI;
+                    }
+                    else
+                    {
+                        iVar11 = this.HFHOBOHMKPC;
+                    }
+                    this.BHFAOMOJMAL = iVar11;
+                    return;
+                }
+            }
+        }
+        else
+        {
+            bVar1 = EditorGameOption.IsReplayMode;
+            if (!(bVar1))
+            {
+                bVar1 = EditorGameOption.ReplayAI;
+                if (bVar1)
+                {
+                    iVar11 = EControlType.AI;
+                    this.HFHOBOHMKPC = EControlType.AI;
+                }
+                else
+                {
+                    iVar11 = this.HFHOBOHMKPC;
+                }
+                this.BHFAOMOJMAL = iVar11;
+                return;
+            }
+        }
+        this.HFHOBOHMKPC = EControlType.NETWORK;
+        bVar1 = EditorGameOption.ReplayAI;
+        if (bVar1)
+        {
+            iVar11 = EControlType.AI;
+            this.HFHOBOHMKPC = EControlType.AI;
+        }
+        else
+        {
+            iVar11 = this.HFHOBOHMKPC;
+        }
+        this.BHFAOMOJMAL = iVar11;
+        return;
     }
+
+    public BattleController GetMyReference()
+    {
+        BattleController pBVar2;
+        WeakReference pWVar3;
+
+        pWVar3 = this.BHPPNFIDFFP;
+        if ((pWVar3) != (null))
+        {
+            pBVar2 = pWVar3.Target as BattleController;
+            return pBVar2;
+        }
+        return null;
+    }
+
 
     public void HideNotUserPawnInfo()
     {
@@ -583,6 +784,148 @@ public class BattleController : UnityEngine.Object
         return;
     }
 
+    public bool SelectSkill(int CGJMPPHBDIJ, bool HNNIELBALEA)
+    {
+        bool bVar1;
+        BattlePartyManager this_00;
+
+        this_00 = BattlePartyManager.Instance;
+        bVar1 = this_00.SelectSkill(this.NJOPLFPJECE, this.MJEODAJLKPB, CGJMPPHBDIJ, HNNIELBALEA, false, false);
+        return bVar1;
+    }
+
+    public void SelectTile(Vector2 ODLFELLHJPK)
+    {
+        bool bVar2;
+        GameDefine.EDIRECTION GVar3;
+        EPARTY_TYPE GVar4;
+        int iVar5;
+        int OPDMOBPPOEK;
+        BattlePartyManager pBVar6;
+        BattlePawn this_00;
+        List<Vector2> pLVar7;
+        Stage pSVar8;
+        GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO;
+        BattleParty NPOJGFKGIFE;
+        Vector2 VVar12;
+        Vector2 KOMIJCMCGKM;
+        BattlePawnSkillStr GStack_128;
+
+        if ((this.MJEODAJLKPB) < (1))
+        {
+            HideNotUserPawnInfo();
+            return;
+        }
+        pBVar6 = BattlePartyManager.Instance;
+        this_00 = pBVar6.GetPawnByUID(this.MJEODAJLKPB, false);
+        bVar2 = this_00.IsAppliedSpell_NotAction();
+        if (!(bVar2))
+        {
+            pLVar7 = new();
+            if ((this.DPCAGCLAIDP) == EBATTLE_CONTROLLER_SELECT_TYPE.SKILL)
+            {
+                iVar5 = this_00.GetCurrentActiveSkillIndex();
+                GStack_128 = this_00.GetNormalSkill(iVar5, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                if ((this_00) != (null))
+                {
+                    VVar12 = this_00.GetStandTile();
+                    GVar3 = this_00.GetCurrentDirection();
+                    GVar4 = this_00.GetPartyType();
+                    iVar5 = this_00.GetAttackRangeTableID();
+                    if ((GStack_128.mTargetTypeEnum) == ESKILL_TARGET_TYPE.EMPTY_TILE_IN_ATTACK_RANGE)
+                    {
+                        DFJNGGIOHHO = GameDefine.ESKILL_TARGET_TYPE.EMPTY_TILE_IN_ATTACK_RANGE;
+                        bVar2 = false;
+                    }
+                    else
+                    {
+                        bVar2 = true;
+                        GStack_128.mRangeTypeEnum = GameDefine.ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE;
+                        DFJNGGIOHHO = GameDefine.ESKILL_TARGET_TYPE.ENEMY;
+                    }
+                    pLVar7 = BattleUtility.GetAttackRangeTileList(VVar12, GVar3, GVar4, iVar5, bVar2, GStack_128.mRangeTypeEnum, DFJNGGIOHHO, false, true);
+                    bVar2 = pLVar7.Contains(ODLFELLHJPK, BaseUtil.comparerVector2);
+                    if (bVar2)
+                    {
+                        pSVar8 = Stage.Instance;
+                        iVar5 = pSVar8.GetCurrentMapTile(ODLFELLHJPK);
+                        if ((((iVar5) < (1)) && ((GStack_128.mTargetTypeEnum) == ESKILL_TARGET_TYPE.EMPTY_TILE_IN_ATTACK_RANGE)) && ((this.DPCAGCLAIDP) == EBATTLE_CONTROLLER_SELECT_TYPE.SKILL))
+                        {
+                            pBVar6 = BattlePartyManager.Instance;
+                            NPOJGFKGIFE = this.NJOPLFPJECE;
+                            iVar5 = this.MJEODAJLKPB;
+                            OPDMOBPPOEK = this_00.GetCurrentActiveSkillIndex();
+                            pBVar6.NotifyBattleDecideEnd(NPOJGFKGIFE, iVar5, 0, OPDMOBPPOEK, ODLFELLHJPK, false, false, false);
+                        }
+                    }
+                    else
+                    {
+                        this.ResetSelectPawn();
+                    }
+                    return;
+                }
+            }
+            if ((this.DPCAGCLAIDP) == EBATTLE_CONTROLLER_SELECT_TYPE.MOVE)
+            {
+                VVar12 = this_00.GetStandTile();
+                GVar3 = this_00.GetCurrentDirection();
+                GVar4 = this_00.GetPartyType();
+                iVar5 = this_00.GetAttackRangeTableID();
+                KOMIJCMCGKM = VVar12;
+                pLVar7 = BattleUtility.GetAttackRangeTileList(KOMIJCMCGKM, GVar3, GVar4, iVar5, true, GameDefine.ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE, GameDefine.ESKILL_TARGET_TYPE.ENEMY, false, true);
+                bVar2 = pLVar7.Contains(ODLFELLHJPK, BaseUtil.comparerVector2);
+                if (bVar2)
+                {
+                    pSVar8 = Stage.Instance;
+                    iVar5 = pSVar8.GetCurrentMapTile(ODLFELLHJPK);
+                    if ((0) < (iVar5))
+                    {
+                        return;
+                    }
+                    if ((this.DPCAGCLAIDP) != EBATTLE_CONTROLLER_SELECT_TYPE.MOVE)
+                    {
+                        return;
+                    }
+                    pBVar6 = BattlePartyManager.Instance;
+                    if ((pBVar6) != (null))
+                    {
+                        pBVar6.NotifyMoveDecideEnd(this.NJOPLFPJECE, this.MJEODAJLKPB, ODLFELLHJPK);
+                        return;
+                    }
+                }
+            }
+        }
+        this.ResetSelectPawn();
+        return;
+    }
+
+    public void ResetSelectPawn()
+    {
+        BattlePartyManager pAVar1;
+        Stage this_00;
+        BattlePartyManager this_01;
+        BattleCamera this_02;
+        UI_Battle this_03;
+
+        pAVar1 = BattlePartyManager.Instance;
+        if ((pAVar1.MGCMPNNPOAP) == (this.NJOPLFPJECE.FAAMEPPGLAJ))
+        {
+            this_00 = Stage.Instance;
+            this_00.HideAttackRange(true);
+            this.MJEODAJLKPB = 0;
+            this_01 = BattlePartyManager.Instance;
+            this_01.ResetSelectPawn(this.NJOPLFPJECE.FAAMEPPGLAJ);
+            this_02 = BattleCamera.Instance;
+            this_02.MoveToDefault();
+            this_03 = UI_Battle.Instance;
+            this_03.OffTargetMark();
+            HideNotUserPawnInfo();
+            this.DPCAGCLAIDP = 0;
+        }
+        return;
+    }
+
+
     private void ShowNotUserPawnInfo(BattlePawn AJJEPFPPHON)
     {
         throw new NotImplementedException();
@@ -630,5 +973,34 @@ public class BattleController : UnityEngine.Object
             this_00.NotifyPrepareRound();
             uVar1 = local_58.MoveNext();
         }
+    }
+
+    public void Tick()
+    {
+        bool bVar1;
+        InputAction pIVar2;
+
+        bVar1 = this.JNOFPEBKJHB.ContainsKey(this.HFHOBOHMKPC);
+        if (bVar1)
+        {
+            pIVar2 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
+            pIVar2.TickActionUnConditional();
+        }
+        if ((this.MOEOIJJBKLF) != (false))
+        {
+            bVar1 = this.JNOFPEBKJHB.ContainsKey(this.HFHOBOHMKPC);
+            if (bVar1)
+            {
+                pIVar2 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
+                pIVar2.TickAction();
+                return;
+            }
+        }
+        return;
+    }
+
+    public BattleController.EControlType GetControllerType()
+    {
+        return this.HFHOBOHMKPC;
     }
 }
