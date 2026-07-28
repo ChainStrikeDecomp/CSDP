@@ -12,4 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3aeb3abf08854142a850cd552ab80af, type: 3}
   m_Name: c_s_healer00_skill03_attack
   m_EditorClassIdentifier: 
-  mAttackEffectDataList: []
+  mAttackEffectDataList:
+  - mEventName: effect01_start
+    mPrefabObject: {fileID: 1628237946373222959, guid: 1ea9f1903ef082442841c5e308260fcf, type: 3}
+    mBaseTransformPath: 
+    mOffsetPosition: {x: 0, y: 0, z: 0}
+    mBasePositionTypeEnum: 0
+  - mEventName: ready_effect01
+    mPrefabObject: {fileID: 632543412387104379, guid: 0b7ebc1cb944e5f4397ac19758f35771, type: 3}
+    mBaseTransformPath: 
+    mOffsetPosition: {x: 0, y: 0, z: 0}
+    mBasePositionTypeEnum: 0
+  - mEventName: ready_effect02
+    mPrefabObject: {fileID: 958363345022018718, guid: 43fe57716cc55ea45b4e00a16aec98ca, type: 3}
+    mBaseTransformPath: 
+    mOffsetPosition: {x: 0, y: 0, z: 0}
+    mBasePositionTypeEnum: 0

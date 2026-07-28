@@ -7,14 +7,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.InteropServices;
-using System.Security.Cryptography;
-using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
-using static BattleCamera;
 using static ImportDeAtlas;
-using static UI_Lobby;
 
 public class ImportDePrefab : EditorWindow
 {
@@ -25,6 +20,7 @@ public class ImportDePrefab : EditorWindow
     Dictionary<string, string> assetMap = new();
     Dictionary<string, string> resourceMap = new();
     Dictionary<string, TypeInfo> typeMap = new();
+    Dictionary<string, List<TypeInfo>> _typeDictionary = null;
 
     Dictionary<string, SerializedMaterialDependency> materialDeps = new();
 
@@ -48,6 +44,12 @@ public class ImportDePrefab : EditorWindow
 
         public void SetValue(object target, object value)
         {
+            // handle specific conversions which can't be automatically handled.
+            if (this.field?.FieldType == typeof(LayerMask) || this.property?.PropertyType == typeof(LayerMask))
+            {
+                value = new LayerMask() { value = (int)value };
+            }
+
             if (this.field != null)
             {
                 if (this.field.FieldType.IsEnum)
@@ -56,7 +58,18 @@ public class ImportDePrefab : EditorWindow
                 }
                 else
                 {
-                    value = Convert.ChangeType(value, this.field.FieldType);
+                    try
+                    {
+                        value = Convert.ChangeType(value, this.field.FieldType);
+                    }
+                    catch (InvalidCastException) { }
+                }
+                if (typeof(Component).IsAssignableFrom(this.field.FieldType))
+                {
+                    if (value is GameObject objectTarget)
+                    {
+                        value = objectTarget.GetComponent(this.field.FieldType);
+                    }
                 }
                 this.field.SetValue(target, value);
             }
@@ -68,7 +81,18 @@ public class ImportDePrefab : EditorWindow
                 }
                 else
                 {
-                    value = Convert.ChangeType(value, this.property.PropertyType);
+                    try
+                    {
+                        value = Convert.ChangeType(value, this.property.PropertyType);
+                    }
+                    catch (InvalidCastException) { }
+                }
+                if (typeof(Component).IsAssignableFrom(this.property.PropertyType))
+                {
+                    if (value is GameObject objectTarget)
+                    {
+                        value = objectTarget.GetComponent(this.property.PropertyType);
+                    }
                 }
                 this.property.SetValue(target, value);
             }
@@ -365,7 +389,7 @@ public class ImportDePrefab : EditorWindow
         {
             var sourceComponent = createdComponentMap[$"{component.collection}:{component.pathId}"];
 
-            if (component.className != "Transform") continue;
+            if (component.className != "Transform" || sourceComponent is not Transform transformComponent) continue;
             var rotX = float.Parse(component.propertyReprs["m_LocalEulerAnglesHint.x"].Split('(')[1].Split(')')[0]);
             var rotY = float.Parse(component.propertyReprs["m_LocalEulerAnglesHint.y"].Split('(')[1].Split(')')[0]);
             var rotZ = float.Parse(component.propertyReprs["m_LocalEulerAnglesHint.z"].Split('(')[1].Split(')')[0]);
@@ -621,6 +645,12 @@ public class ImportDePrefab : EditorWindow
     {
         Debug.Log($"Attempt to set field {propertyName} with Reflection.");
 
+        if (target == null)
+        {
+            Debug.LogWarning("Component was null during property set.");
+            return target;
+        }
+
         var currentPropertyName = propertyName.Split('.')[0];
         var nextPropertyName = string.Join('.', propertyName.Split('.')[1..]);
 
@@ -649,7 +679,9 @@ public class ImportDePrefab : EditorWindow
                         {
                             newArrayValue.SetValue(arrayValue.GetValue(index), index);
                         }
-                        newArrayValue.SetValue(Activator.CreateInstance(fieldInfo.GetMemberType().GetElementType()), newArrayValue.Length - 1);
+                        // only need to create the instance if we are accessing a subproperty. if not accessing a subproperty we can just directly set the index later.
+                        if (!string.IsNullOrEmpty(nextPropertyName))
+                            newArrayValue.SetValue(Activator.CreateInstance(fieldInfo.GetMemberType().GetElementType()), newArrayValue.Length - 1);
                         arrayValue = newArrayValue;
                     }
                     if (!string.IsNullOrEmpty(nextPropertyName))
@@ -850,15 +882,17 @@ public class ImportDePrefab : EditorWindow
             // FOR NOW WE WILL ASSUME NO RECURSIVE ACCESS. likely need to fix later?
             var baseProperty = serializedObject.FindProperty(propertyName.Split('[')[0]);
             var targetIndex = int.Parse(propertyName.Split('[')[1].Split(']')[0]);
-            try
+            if (!baseProperty.isArray)
             {
-                baseProperty.DeleteArrayElementAtIndex(targetIndex);
+                Debug.LogWarning("Attempted array access on a type which is not an array.");
+                return null;
             }
-            catch
-            {
 
+            while (baseProperty.arraySize < targetIndex + 1)
+            {
+                baseProperty.InsertArrayElementAtIndex(baseProperty.arraySize);
             }
-            baseProperty.InsertArrayElementAtIndex(targetIndex);
+
             var unityProperty = baseProperty.GetArrayElementAtIndex(targetIndex);
             if (!string.IsNullOrEmpty(propertyName.Split(']')[1]))
             {
@@ -902,7 +936,9 @@ public class ImportDePrefab : EditorWindow
 
             if (!typeMap.ContainsKey(component.className))
             {
-                throw new Exception($"No Type was found with name {component.className}.");
+                Debug.LogError($"No Type was found with name {component.className}.");
+                createdComponentMap[cdid] = null;
+                continue;
             }
 
             var newComponent = createdObjectMap[did].AddComponent(typeMap[component.className]);
@@ -915,6 +951,7 @@ public class ImportDePrefab : EditorWindow
                 catch (ArgumentException)
                 {
                     Debug.LogWarning($"Type {typeMap[component.className].Name} could not be created or retrieved.");
+                    continue;
                 }
             }
             createdComponentMap[cdid] = newComponent;
@@ -1196,16 +1233,23 @@ public class ImportDePrefab : EditorWindow
         }
     }
 
-    private TypeInfo? SearchAssembliesForType(string className)
+    private List<TypeInfo> SearchAssembliesForType(string className)
     {
-        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+        if (_typeDictionary == null)
         {
-            foreach (var type in assembly.DefinedTypes)
+            _typeDictionary = new();
+            foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
             {
-                if (type.FullName.Split('.')[^1] == className) return type;
+                foreach (var type in assembly.DefinedTypes)
+                {
+                    var typeName = type.FullName.Split('.')[^1];
+                    _typeDictionary.TryAdd(typeName, new());
+                    _typeDictionary[typeName].Add(type);
+                }
             }
         }
-        return null;
+
+        return _typeDictionary.ContainsKey(className) ? _typeDictionary[className] : new();
     }
 
     private void RecursiveCheckScripts(SerializedPrefabAsset current)
@@ -1213,11 +1257,22 @@ public class ImportDePrefab : EditorWindow
         foreach (var component in current.components)
         {
             // the UnityEngine.xyz check here is super fragile. the exporter in AssetRipper may eventually need to export namespaces alongside classnames, if possible.
-            var maybeType = SearchAssembliesForType(component.className);
-            if (maybeType == null)
+            var maybeTypes = SearchAssembliesForType(component.className);
+            if (maybeTypes.Count == 0)
                 dependencyText.Add($"Script reference to {component.className} was unresolved for object with name {current.assetName}.");
+            else if (maybeTypes.Count == 1)
+                typeMap[component.className] = maybeTypes[0];
             else
-                typeMap[component.className] = maybeType;
+            {
+                foreach(var type in maybeTypes)
+                {
+                    if (typeof(Component).IsAssignableFrom(type.AsType()))
+                    {
+                        typeMap[component.className] = type;
+                        break;
+                    }
+                }
+            }
         }
 
         foreach (var child in current.children)

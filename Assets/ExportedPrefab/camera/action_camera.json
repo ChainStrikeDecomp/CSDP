@@ -1,0 +1,935 @@
+{
+    "assetName": "action_camera",
+    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+    "pathId": "7",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "Camera_5",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "6",
+            "enabled": false,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "16",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "float(-0.08605656)",
+                        "m_LocalRotation.y": "float(-0.19504456)",
+                        "m_LocalRotation.z": "float(-0.017300628)",
+                        "m_LocalRotation.w": "float(0.97685856)",
+                        "m_LocalPosition.x": "float(1.3299998)",
+                        "m_LocalPosition.y": "float(0.60000026)",
+                        "m_LocalPosition.z": "float(-1.7700005)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "float(-10.066113)",
+                        "m_LocalEulerAnglesHint.y": "float(22.584126)",
+                        "m_LocalEulerAnglesHint.z": "float(0.014322442)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "20",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)",
+                        "m_ClearFlags": "int(1)",
+                        "m_BackGroundColor.r": "int(0)",
+                        "m_BackGroundColor.g": "int(0)",
+                        "m_BackGroundColor.b": "int(0)",
+                        "m_BackGroundColor.a": "int(0)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_SensorSize.x": "int(36)",
+                        "m_SensorSize.y": "int(24)",
+                        "m_LensShift.x": "int(0)",
+                        "m_LensShift.y": "int(0)",
+                        "m_GateFitMode": "int(2)",
+                        "m_FocalLength": "int(50)",
+                        "m_NormalizedViewPortRect.x": "int(0)",
+                        "m_NormalizedViewPortRect.y": "int(0)",
+                        "m_NormalizedViewPortRect.width": "int(1)",
+                        "m_NormalizedViewPortRect.height": "int(1)",
+                        "near clip plane": "float(0.01)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(60)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "int(5)",
+                        "m_Depth": "int(0)",
+                        "m_CullingMask.m_Bits": "uint(4290215903)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_HDR": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)"
+                    }
+                },
+                {
+                    "className": "GUILayer",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "27",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "Bloom",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "42",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "_threshold": "float(0.9)",
+                        "_softKnee": "float(0)",
+                        "_radius": "float(1)",
+                        "_intensity": "float(0.7)",
+                        "_highQuality": "bool(false)",
+                        "_antiFlicker": "bool(true)",
+                        "_shader": "asset(invalid)"
+                    }
+                },
+                {
+                    "className": "ActionCameraData",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "37",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "UseWorldCoordinate": "bool(false)"
+                    }
+                },
+                {
+                    "className": "CameraShake",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "50",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "m_ShakeType": "int(0)",
+                        "m_NumberOfShakes": "int(2)",
+                        "m_ShakeAmount": "vec3(1, 1, 1)",
+                        "m_RotationAmount": "vec3(1, 1, 1)",
+                        "m_Distance": "float(0.1)",
+                        "m_Speed": "float(50)",
+                        "m_Decay": "float(0.2)",
+                        "m_UiShakeModifier": "float(1)",
+                        "m_MultiplyByTimeScale": "bool(true)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        },
+        {
+            "assetName": "Camera_4",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "3",
+            "enabled": false,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "15",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "float(-0.08605656)",
+                        "m_LocalRotation.y": "float(-0.19504456)",
+                        "m_LocalRotation.z": "float(-0.017300628)",
+                        "m_LocalRotation.w": "float(0.97685856)",
+                        "m_LocalPosition.x": "float(1.3299999)",
+                        "m_LocalPosition.y": "float(0.60000026)",
+                        "m_LocalPosition.z": "float(-1.7700005)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "float(-10.066113)",
+                        "m_LocalEulerAnglesHint.y": "float(22.584126)",
+                        "m_LocalEulerAnglesHint.z": "float(0.014322442)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "18",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)",
+                        "m_ClearFlags": "int(1)",
+                        "m_BackGroundColor.r": "int(0)",
+                        "m_BackGroundColor.g": "int(0)",
+                        "m_BackGroundColor.b": "int(0)",
+                        "m_BackGroundColor.a": "int(0)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_SensorSize.x": "int(36)",
+                        "m_SensorSize.y": "int(24)",
+                        "m_LensShift.x": "int(0)",
+                        "m_LensShift.y": "int(0)",
+                        "m_GateFitMode": "int(2)",
+                        "m_FocalLength": "int(50)",
+                        "m_NormalizedViewPortRect.x": "int(0)",
+                        "m_NormalizedViewPortRect.y": "int(0)",
+                        "m_NormalizedViewPortRect.width": "int(1)",
+                        "m_NormalizedViewPortRect.height": "int(1)",
+                        "near clip plane": "float(0.01)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(90)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "int(5)",
+                        "m_Depth": "int(0)",
+                        "m_CullingMask.m_Bits": "uint(4290215903)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_HDR": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)"
+                    }
+                },
+                {
+                    "className": "GUILayer",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "25",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "Bloom",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "40",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "_threshold": "float(0.9)",
+                        "_softKnee": "float(0)",
+                        "_radius": "float(1)",
+                        "_intensity": "float(0.7)",
+                        "_highQuality": "bool(false)",
+                        "_antiFlicker": "bool(true)",
+                        "_shader": "asset(invalid)"
+                    }
+                },
+                {
+                    "className": "ActionCameraData",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "39",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "UseWorldCoordinate": "bool(false)"
+                    }
+                },
+                {
+                    "className": "CameraShake",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "34",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "m_ShakeType": "int(0)",
+                        "m_NumberOfShakes": "int(2)",
+                        "m_ShakeAmount": "vec3(1, 1, 1)",
+                        "m_RotationAmount": "vec3(1, 1, 1)",
+                        "m_Distance": "float(0.1)",
+                        "m_Speed": "float(50)",
+                        "m_Decay": "float(0.2)",
+                        "m_UiShakeModifier": "float(1)",
+                        "m_MultiplyByTimeScale": "bool(true)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        },
+        {
+            "assetName": "Camera_3",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "8",
+            "enabled": false,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "12",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "float(0.851133)",
+                        "m_LocalRotation.y": "float(0.27654877)",
+                        "m_LocalRotation.z": "float(0.13788304)",
+                        "m_LocalRotation.w": "float(0.4243604)",
+                        "m_LocalPosition.x": "float(-1.3013446)",
+                        "m_LocalPosition.y": "float(0.71113926)",
+                        "m_LocalPosition.z": "float(4.0279474)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "float(126.99986)",
+                        "m_LocalEulerAnglesHint.y": "float(5.2168987E-05)",
+                        "m_LocalEulerAnglesHint.z": "float(-35.999893)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "21",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)",
+                        "m_ClearFlags": "int(1)",
+                        "m_BackGroundColor.r": "int(0)",
+                        "m_BackGroundColor.g": "int(0)",
+                        "m_BackGroundColor.b": "int(0)",
+                        "m_BackGroundColor.a": "int(0)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_SensorSize.x": "int(36)",
+                        "m_SensorSize.y": "int(24)",
+                        "m_LensShift.x": "int(0)",
+                        "m_LensShift.y": "int(0)",
+                        "m_GateFitMode": "int(2)",
+                        "m_FocalLength": "int(50)",
+                        "m_NormalizedViewPortRect.x": "int(0)",
+                        "m_NormalizedViewPortRect.y": "int(0)",
+                        "m_NormalizedViewPortRect.width": "int(1)",
+                        "m_NormalizedViewPortRect.height": "int(1)",
+                        "near clip plane": "float(0.01)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(70)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "int(5)",
+                        "m_Depth": "int(0)",
+                        "m_CullingMask.m_Bits": "uint(4290215903)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_HDR": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)"
+                    }
+                },
+                {
+                    "className": "GUILayer",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "29",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "Bloom",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "46",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "_threshold": "float(0.9)",
+                        "_softKnee": "float(0)",
+                        "_radius": "float(1)",
+                        "_intensity": "float(0.7)",
+                        "_highQuality": "bool(false)",
+                        "_antiFlicker": "bool(true)",
+                        "_shader": "asset(invalid)"
+                    }
+                },
+                {
+                    "className": "ActionCameraData",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "35",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "UseWorldCoordinate": "bool(false)"
+                    }
+                },
+                {
+                    "className": "CameraShake",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "48",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "m_ShakeType": "int(0)",
+                        "m_NumberOfShakes": "int(2)",
+                        "m_ShakeAmount": "vec3(1, 1, 1)",
+                        "m_RotationAmount": "vec3(1, 1, 1)",
+                        "m_Distance": "float(0.1)",
+                        "m_Speed": "float(50)",
+                        "m_Decay": "float(0.2)",
+                        "m_UiShakeModifier": "float(1)",
+                        "m_MultiplyByTimeScale": "bool(true)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        },
+        {
+            "assetName": "Camera_2",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "5",
+            "enabled": false,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "9",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "float(0.5677757)",
+                        "m_LocalRotation.y": "float(-0.5599331)",
+                        "m_LocalRotation.z": "float(-0.42369846)",
+                        "m_LocalRotation.w": "float(0.4296338)",
+                        "m_LocalPosition.x": "float(4.11393)",
+                        "m_LocalPosition.y": "float(-0.35044837)",
+                        "m_LocalPosition.z": "float(2.4870794)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "float(105.77074)",
+                        "m_LocalEulerAnglesHint.y": "float(5.688973E-05)",
+                        "m_LocalEulerAnglesHint.z": "float(89.20305)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "22",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)",
+                        "m_ClearFlags": "int(1)",
+                        "m_BackGroundColor.r": "int(0)",
+                        "m_BackGroundColor.g": "int(0)",
+                        "m_BackGroundColor.b": "int(0)",
+                        "m_BackGroundColor.a": "int(0)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_SensorSize.x": "int(36)",
+                        "m_SensorSize.y": "int(24)",
+                        "m_LensShift.x": "int(0)",
+                        "m_LensShift.y": "int(0)",
+                        "m_GateFitMode": "int(2)",
+                        "m_FocalLength": "int(50)",
+                        "m_NormalizedViewPortRect.x": "int(0)",
+                        "m_NormalizedViewPortRect.y": "int(0)",
+                        "m_NormalizedViewPortRect.width": "int(1)",
+                        "m_NormalizedViewPortRect.height": "int(1)",
+                        "near clip plane": "float(0.01)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(70)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "int(5)",
+                        "m_Depth": "int(0)",
+                        "m_CullingMask.m_Bits": "uint(4290215903)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_HDR": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)"
+                    }
+                },
+                {
+                    "className": "GUILayer",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "26",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "Bloom",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "33",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "_threshold": "float(0.9)",
+                        "_softKnee": "float(0)",
+                        "_radius": "float(1)",
+                        "_intensity": "float(0.7)",
+                        "_highQuality": "bool(false)",
+                        "_antiFlicker": "bool(true)",
+                        "_shader": "asset(invalid)"
+                    }
+                },
+                {
+                    "className": "ActionCameraData",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "38",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "UseWorldCoordinate": "bool(false)"
+                    }
+                },
+                {
+                    "className": "CameraShake",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "44",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "m_ShakeType": "int(0)",
+                        "m_NumberOfShakes": "int(2)",
+                        "m_ShakeAmount": "vec3(1, 1, 1)",
+                        "m_RotationAmount": "vec3(1, 1, 1)",
+                        "m_Distance": "float(0.1)",
+                        "m_Speed": "float(50)",
+                        "m_Decay": "float(0.2)",
+                        "m_UiShakeModifier": "float(1)",
+                        "m_MultiplyByTimeScale": "bool(true)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        },
+        {
+            "assetName": "Camera_1",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "4",
+            "enabled": false,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "11",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "float(0.5328945)",
+                        "m_LocalRotation.y": "float(0.7244543)",
+                        "m_LocalRotation.z": "float(0.35250846)",
+                        "m_LocalRotation.w": "float(0.25870302)",
+                        "m_LocalPosition.x": "float(-2.3198783)",
+                        "m_LocalPosition.y": "float(-0.95644593)",
+                        "m_LocalPosition.z": "float(2.7322557)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "float(128.14264)",
+                        "m_LocalEulerAnglesHint.y": "float(0.04942346)",
+                        "m_LocalEulerAnglesHint.z": "float(-107.349075)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "19",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)",
+                        "m_ClearFlags": "int(1)",
+                        "m_BackGroundColor.r": "int(0)",
+                        "m_BackGroundColor.g": "int(0)",
+                        "m_BackGroundColor.b": "int(0)",
+                        "m_BackGroundColor.a": "int(0)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_SensorSize.x": "int(36)",
+                        "m_SensorSize.y": "int(24)",
+                        "m_LensShift.x": "int(0)",
+                        "m_LensShift.y": "int(0)",
+                        "m_GateFitMode": "int(2)",
+                        "m_FocalLength": "int(50)",
+                        "m_NormalizedViewPortRect.x": "int(0)",
+                        "m_NormalizedViewPortRect.y": "int(0)",
+                        "m_NormalizedViewPortRect.width": "int(1)",
+                        "m_NormalizedViewPortRect.height": "int(1)",
+                        "near clip plane": "float(0.01)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(80)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "int(5)",
+                        "m_Depth": "int(0)",
+                        "m_CullingMask.m_Bits": "uint(4290215903)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_HDR": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)"
+                    }
+                },
+                {
+                    "className": "GUILayer",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "28",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "Bloom",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "47",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "_threshold": "float(0.9)",
+                        "_softKnee": "float(0)",
+                        "_radius": "float(1)",
+                        "_intensity": "float(0.7)",
+                        "_highQuality": "bool(false)",
+                        "_antiFlicker": "bool(true)",
+                        "_shader": "asset(invalid)"
+                    }
+                },
+                {
+                    "className": "ActionCameraData",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "32",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "UseWorldCoordinate": "bool(false)"
+                    }
+                },
+                {
+                    "className": "CameraShake",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "49",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "m_ShakeType": "int(0)",
+                        "m_NumberOfShakes": "int(2)",
+                        "m_ShakeAmount": "vec3(1, 1, 1)",
+                        "m_RotationAmount": "vec3(1, 1, 1)",
+                        "m_Distance": "float(0.1)",
+                        "m_Speed": "float(50)",
+                        "m_Decay": "float(0.2)",
+                        "m_UiShakeModifier": "float(1)",
+                        "m_MultiplyByTimeScale": "bool(true)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        },
+        {
+            "assetName": "Camera_0",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "2",
+            "enabled": false,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "14",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(-0)",
+                        "m_LocalRotation.y": "int(-1)",
+                        "m_LocalRotation.z": "int(-0)",
+                        "m_LocalRotation.w": "int(0)",
+                        "m_LocalPosition.x": "float(0.0009950893)",
+                        "m_LocalPosition.y": "float(1.3200004)",
+                        "m_LocalPosition.z": "float(1.5000001)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(180)",
+                        "m_LocalEulerAnglesHint.y": "int(0)",
+                        "m_LocalEulerAnglesHint.z": "int(180)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "17",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)",
+                        "m_ClearFlags": "int(1)",
+                        "m_BackGroundColor.r": "int(0)",
+                        "m_BackGroundColor.g": "int(0)",
+                        "m_BackGroundColor.b": "int(0)",
+                        "m_BackGroundColor.a": "int(0)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_SensorSize.x": "int(36)",
+                        "m_SensorSize.y": "int(24)",
+                        "m_LensShift.x": "int(0)",
+                        "m_LensShift.y": "int(0)",
+                        "m_GateFitMode": "int(2)",
+                        "m_FocalLength": "int(50)",
+                        "m_NormalizedViewPortRect.x": "int(0)",
+                        "m_NormalizedViewPortRect.y": "int(0)",
+                        "m_NormalizedViewPortRect.width": "int(1)",
+                        "m_NormalizedViewPortRect.height": "int(1)",
+                        "near clip plane": "float(0.01)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(60)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "float(0.35)",
+                        "m_Depth": "int(0)",
+                        "m_CullingMask.m_Bits": "uint(4290215903)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_HDR": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)"
+                    }
+                },
+                {
+                    "className": "GUILayer",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "30",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "Bloom",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "43",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "_threshold": "float(0.9)",
+                        "_softKnee": "float(0)",
+                        "_radius": "float(1)",
+                        "_intensity": "float(0.7)",
+                        "_highQuality": "bool(false)",
+                        "_antiFlicker": "bool(true)",
+                        "_shader": "asset(invalid)"
+                    }
+                },
+                {
+                    "className": "ActionCameraData",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "36",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "UseWorldCoordinate": "bool(false)"
+                    }
+                },
+                {
+                    "className": "CameraShake",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "41",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "m_ShakeType": "int(0)",
+                        "m_NumberOfShakes": "int(2)",
+                        "m_ShakeAmount": "vec3(1, 1, 1)",
+                        "m_RotationAmount": "vec3(1, 1, 1)",
+                        "m_Distance": "float(0.1)",
+                        "m_Speed": "float(50)",
+                        "m_Decay": "float(0.2)",
+                        "m_UiShakeModifier": "float(1)",
+                        "m_MultiplyByTimeScale": "bool(true)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        },
+        {
+            "assetName": "FadeInOut",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "1",
+            "enabled": false,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "10",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(0)",
+                        "m_LocalRotation.y": "int(0)",
+                        "m_LocalRotation.z": "int(0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "float(0.3292898)",
+                        "m_LocalScale.y": "float(0.32928982)",
+                        "m_LocalScale.z": "float(0.32928982)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                        "m_LocalEulerAnglesHint.z": "int(-0)"
+                    }
+                },
+                {
+                    "className": "MeshFilter",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "24",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Mesh": "asset(Plane001, fx/mesh/Plane001, Mesh_2018_3, asset)"
+                    }
+                },
+                {
+                    "className": "MeshRenderer",
+                    "collection": "ef7be7369aca28f4288edc501f98b2bf",
+                    "pathId": "23",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "bool(true)",
+                        "m_CastShadows": "int(0)",
+                        "m_ReceiveShadows": "int(0)",
+                        "m_DynamicOccludee": "int(1)",
+                        "m_MotionVectors": "int(0)",
+                        "m_LightProbeUsage": "int(0)",
+                        "m_ReflectionProbeUsage": "int(0)",
+                        "m_RenderingLayerMask": "int(1)",
+                        "m_RendererPriority": "int(0)",
+                        "m_Materials[0]": "asset(m_camera_fade, camera/m_camera_fade, Material_2018_3, mat)",
+                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                        "m_ScaleInLightmap": "int(1)",
+                        "m_PreserveUVs": "bool(false)",
+                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                        "m_ImportantGI": "bool(false)",
+                        "m_StitchLightmapSeams": "bool(false)",
+                        "m_SelectedEditorRenderState": "int(3)",
+                        "m_MinimumChartSize": "int(4)",
+                        "m_AutoUVMaxDistance": "float(0.5)",
+                        "m_AutoUVMaxAngle": "int(89)",
+                        "m_SortingLayerID": "int(0)",
+                        "m_SortingLayer": "int(0)",
+                        "m_SortingOrder": "int(0)"
+                    }
+                }
+            ],
+            "materialDeps": [
+                {
+                    "material": {
+                        "materialName": "m_camera_fade",
+                        "materialPath": "camera",
+                        "materialOverrides": {
+                            "_BRDFColor": "color(1, 1, 1, 1)",
+                            "_Color": "color(0, 0, 0, 1)",
+                            "_Emission": "color(0.99264705, 0.99264705, 0.99264705, 1)",
+                            "_EmissionColor": "color(0, 0, 0, 1)",
+                            "_HairSpecularColor": "color(1, 1, 1, 1)",
+                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                            "_SpecularColor": "color(1, 1, 1, 1)",
+                            "_TintColor": "color(0, 0, 0, 1)",
+                            "_AnisoOffset": "float(-0.43)",
+                            "_AnisoTick": "float(0.0113)",
+                            "_BgRimheight": "float(0.1)",
+                            "_BumpScale": "float(1)",
+                            "_ColorStrength": "float(1)",
+                            "_Cutoff": "float(0.5)",
+                            "_DetailNormalMapScale": "float(1)",
+                            "_Dimmed": "float(1)",
+                            "_DstBlend": "float(0)",
+                            "_Fresnel": "float(1)",
+                            "_GlossMapScale": "float(1)",
+                            "_Glossiness": "float(0.5)",
+                            "_GlossyReflections": "float(1)",
+                            "_MaxAlpha": "float(75.41)",
+                            "_MaxDistance": "float(3638.1)",
+                            "_Metallic": "float(0)",
+                            "_MinAlpha": "float(1.56)",
+                            "_MinDistance": "float(66.02)",
+                            "_Mode": "float(0)",
+                            "_OcclusionStrength": "float(1)",
+                            "_Parallax": "float(0.02)",
+                            "_ScrollYSpeed": "float(2.27)",
+                            "_SmoothnessTextureChannel": "float(0)",
+                            "_SpecOffsetX": "float(-0.38)",
+                            "_SpecOffsetY": "float(0.01)",
+                            "_SpecularHighlights": "float(1)",
+                            "_SrcBlend": "float(1)",
+                            "_UVSec": "float(0)",
+                            "_ZWrite": "float(1)",
+                            "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                            "_MainTex": "texture(, 1, 1, 0, 0)"
+                        }
+                    },
+                    "shader": {
+                        "shaderName": "UP_FX/alphaBlended",
+                        "shaderFileName": "fx_alphablend",
+                        "shaderPath": "shader/fx",
+                        "shaderProperties": {
+                            "_TintColor": "Color",
+                            "_ColorStrength": "Float",
+                            "_MainTex": "2D",
+                            "_AlphaTex": "2D",
+                            "_Dimmed": "Range(0, 1)"
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "13",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "Animator",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "31",
+            "builtin": true,
+            "propertyReprs": {
+                "m_Enabled": "int(1)",
+                "m_CullingMode": "int(0)",
+                "m_UpdateMode": "int(0)",
+                "m_ApplyRootMotion": "bool(false)",
+                "m_LinearVelocityBlending": "bool(false)",
+                "m_WarningMessage": "string()",
+                "m_HasTransformHierarchy": "bool(true)",
+                "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+            }
+        },
+        {
+            "className": "AnimationEvent",
+            "collection": "ef7be7369aca28f4288edc501f98b2bf",
+            "pathId": "45",
+            "builtin": false,
+            "propertyReprs": {}
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

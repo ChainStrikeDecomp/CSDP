@@ -18,6 +18,7 @@ public class RelinkCharacterAnimation
             Debug.Log($"Will relink animations on controller {controller.name}");
 
             var characterName = controller.name.Split("_")[0];
+            if (characterName == "emperor10") characterName = "emperor00";
 
             if (controller.name.EndsWith("_lobby_controller"))
             {

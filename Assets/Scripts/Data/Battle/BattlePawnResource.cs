@@ -929,7 +929,7 @@ public class BattlePawnResource : PawnResource
                                                 pGVar30[lVar44].mEffectRes = pUVar29;
                                                 pGVar30[lVar44].mOffset = pDVar35.mOffsetPosition;
                                                 pGVar30[lVar44].mIsFollowOffsetByRotation = false;
-                                                lVar44 = (lVar44) + (0x18);
+                                                lVar44 = (lVar44) + (1);
                                             } while (lVar44 != uVar15);
                                         }
                                         break;

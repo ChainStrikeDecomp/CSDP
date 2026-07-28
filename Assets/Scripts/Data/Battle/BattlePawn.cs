@@ -2222,7 +2222,7 @@ public class BattlePawn : Pawn
         TableManager this_00;
         object[] args;
         object pOVar5;
-        AnimationEvent[] pAVar7;
+        UnityEngine.AnimationEvent[] pAVar7;
         RuntimeAnimatorController pRVar8;
         AnimationClip[] pAVar9;
         AnimationClip pAVar10;
@@ -26492,4 +26492,8 @@ public class BattlePawn : Pawn
         } while (true);
     }
 
+    public bool IsReturnToPosForCoopAttackRunSound()
+    {
+        return this.NGNCHKBNHMA;
+    }
 }

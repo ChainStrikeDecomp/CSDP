@@ -51,4 +51,9 @@ public class BattleToolManager : SingletonT<BattleToolManager>
     {
         throw new NotImplementedException();
     }
+
+    internal void CreateBattleToolSceneCharacter(BattlePawn IGBLBAECHJP)
+    {
+        throw new NotImplementedException();
+    }
 }
