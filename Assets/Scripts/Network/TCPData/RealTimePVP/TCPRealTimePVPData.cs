@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using static GameDefine;
 
-public class TCPRealTimePVPData : UnityEngine.Object
+public class TCPRealTimePVPData
 {
     protected short KPHMNHJPJKM;
     protected int HLKIOHNLOAB;

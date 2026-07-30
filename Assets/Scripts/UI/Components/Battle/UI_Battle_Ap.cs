@@ -206,10 +206,32 @@ public class UI_Battle_Ap : MonoBehaviour
         }
     }
 
-    private void SetRenderQueue(GameObject KPABBBGBLAP, int OAGAEPOCKLE)
+    public void SetRenderQueue(GameObject KPABBBGBLAP, int OAGAEPOCKLE)
     {
-        throw new NotImplementedException();
+        Transform this_00;
+        ParticleSystemRenderer[] pSVar1;
+        Material this_01;
+        int uVar3;
+
+        this_00 = KPABBBGBLAP.transform;
+        pSVar1 = this_00.GetComponentsInChildren<ParticleSystemRenderer>(true);
+        uVar3 = 0;
+        while (true)
+        {
+            if ((pSVar1.Length) <= (uVar3))
+            {
+                return;
+            }
+            if ((pSVar1[uVar3]) == (null))
+            {
+                break;
+            }
+            this_01 = pSVar1[uVar3].material;
+            this_01.renderQueue = OAGAEPOCKLE;
+            uVar3 = (uVar3) + (1);
+        }
     }
+
 
     public void SetAp(EPARTY_TYPE EODEHPPLFGM, int GJFGDJHLAGM, bool LKHEJIEOAHH)
     {

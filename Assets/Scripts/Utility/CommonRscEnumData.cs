@@ -1,9 +1,7 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CommonRscEnumData : UnityEngine.Object
+public class CommonRscEnumData
 {
     public static readonly Data mResourceName_AttackGuide;
     public static readonly Data mResourceName_ProvocationGuide;
@@ -82,7 +80,7 @@ public class CommonRscEnumData : UnityEngine.Object
     public static readonly int mID_DissolveShaderVariableName;
     public static readonly int mID_TintColor_ShaderName;
 
-    public class Data : UnityEngine.Object
+    public class Data
     {
         public readonly string mKey;
         public int mId;

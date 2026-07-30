@@ -3266,4 +3266,9 @@ public class Pawn : MonoBehaviour
         }
     }
 
+    public EquipmentCostumeStr GetCostume()
+    {
+        return NFKJJIJFEDH;
+    }
+
 }

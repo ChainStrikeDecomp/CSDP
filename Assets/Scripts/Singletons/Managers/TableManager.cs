@@ -2141,7 +2141,7 @@ Load_LocalTableData_Binary_Top:
                     iVar1 = EENLEJDJOKP;
                     CLCBOKPKPHD = pSVar12;
                     EENLEJDJOKP = iVar1;
-                    if (((iVar1) - (0x46U)) < (5))
+                    if (((iVar1) - (70)) >= 0 && ((iVar1) - (70)) < (5))
                     {
                         pSVar12 = pSVar12.ToUpper();
                         ppSVar10 = "LoadData_Binary_";

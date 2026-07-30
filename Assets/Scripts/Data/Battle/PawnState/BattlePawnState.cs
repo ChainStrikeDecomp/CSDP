@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using static GameDefine;
 
-public class BattlePawnState : UnityEngine.Object
+public class BattlePawnState
 {
     public bool MOEOIJJBKLF;
     protected BattlePawn PODKGCPKEGF;

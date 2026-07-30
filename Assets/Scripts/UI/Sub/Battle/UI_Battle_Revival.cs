@@ -1,6 +1,6 @@
-using static EventDelegate;
 using System.Collections.Generic;
 using UnityEngine;
+using static EventDelegate;
 
 public class UI_Battle_Revival : BaseSubUI
 {
@@ -266,6 +266,145 @@ public class UI_Battle_Revival : BaseSubUI
         this_01 = UI_Battle.Instance;
         this_01.ShowNotification_CanNotRevival();
         return;
+    }
+
+    public void SetData(BattlePawn IGBLBAECHJP, bool LJGMDAPHJFO)
+    {
+        bool bVar1;
+        int iVar2;
+        GameObject this_00;
+        List<BattlePawn> this_01;
+        GameObject pGVar4;
+        BattlePawn IGBLBAECHJP_00;
+        GameInfo this_02;
+        BattlePartyManager this_03;
+        BattleParty this_04;
+        int uVar6;
+        UI_Battle_RevivalSlot[] pUVar7;
+        UI_Battle_RevivalSlot this_05;
+        UIToggle this_06;
+
+        iVar2 = IGBLBAECHJP.GetUID();
+        this.ENIFEDLFLPK = iVar2;
+        this_00 = this.gameObject;
+        UtilityClass.SetActiveSafe(this_00, true);
+        this_01 = this.GetSortedDeadMembers();
+        uVar6 = 0;
+        while (true)
+        {
+            if ((this.IGBLIAPOKPH.Length) <= (uVar6))
+            {
+                break;
+            }
+            pUVar7 = this.IGBLIAPOKPH;
+            pGVar4 = pUVar7[uVar6].gameObject;
+            UtilityClass.SetActiveSafe(pGVar4, false);
+            uVar6 = (uVar6) + (1);
+        }
+        uVar6 = 0;
+        while (true)
+        {
+            iVar2 = this_01.Count;
+            if ((iVar2) <= (uVar6))
+            {
+                this.KBAIKKALGIM.Play(true);
+                this_02 = GameInfo.Instance;
+                bVar1 = this_02.IsAutoBattle;
+                if (bVar1)
+                {
+                    return;
+                }
+                this_03 = BattlePartyManager.Instance;
+                this_04 = this_03.GetUserParty();
+                this_04.DisableController();
+                return;
+            }
+            pUVar7 = this.IGBLIAPOKPH;
+            pGVar4 = pUVar7[uVar6].gameObject;
+            UtilityClass.SetActiveSafe(pGVar4, true);
+            pUVar7 = this.IGBLIAPOKPH;
+            this_05 = pUVar7[uVar6];
+            IGBLBAECHJP_00 = this_01[uVar6];
+            this_05.SetData(IGBLBAECHJP_00, LJGMDAPHJFO);
+            pUVar7 = this.IGBLIAPOKPH;
+            this_06 = pUVar7[uVar6]._MHBODJMJMGK_k__BackingField;
+            bVar1 = this_06.value;
+            pUVar7 = this.IGBLIAPOKPH;
+            if ((pUVar7) == (null))
+            {
+                break;
+            }
+            pUVar7[uVar6].DoClick(bVar1);
+            uVar6 = (uVar6) + (1);
+        }
+    }
+
+    public List<BattlePawn> GetSortedDeadMembers()
+    {
+        int iVar1;
+        List<BattlePawn> this_00;
+        BattlePawn item;
+        BattlePartyManager pBVar2;
+        BattleParty pBVar3;
+        int IDMNGAEOCBB;
+
+        this_00 = new();
+        IDMNGAEOCBB = 0;
+        while (true)
+        {
+            pBVar2 = BattlePartyManager.Instance;
+            pBVar3 = pBVar2.GetUserParty();
+            iVar1 = pBVar3.GetDeadMemberCount(false);
+            if ((iVar1) <= (IDMNGAEOCBB))
+            {
+                break;
+            }
+            pBVar2 = BattlePartyManager.Instance;
+            pBVar3 = pBVar2.GetUserParty();
+            item = pBVar3.GetDeadMemberByIndex(IDMNGAEOCBB, false);
+            this_00.Add(item);
+            IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+        }
+        this_00.Sort((ANHELAKFIGB, PCOADJCPOEN) =>
+        {
+            bool bVar1;
+            int iVar2;
+            int iVar3;
+            bool uVar4;
+            int iStack_24;
+
+            iStack_24 = ANHELAKFIGB.GetGrade();
+            iVar2 = PCOADJCPOEN.GetGrade();
+            uVar4 = Inlined.FUN_024e61bc(iStack_24, iVar2);
+            if (!uVar4)
+            {
+                iStack_24 = ANHELAKFIGB.GetGrade();
+                iVar2 = PCOADJCPOEN.GetGrade();
+            }
+            else
+            {
+                bVar1 = PCOADJCPOEN.IsAwaken();
+                uVar4 = Inlined.FUN_012402dc(ANHELAKFIGB.IsAwaken(), bVar1);
+                if (!uVar4)
+                {
+                    bVar1 = PCOADJCPOEN.IsAwaken();
+                    iVar3 = Inlined.FUN_012403e4(ANHELAKFIGB.IsAwaken(), bVar1);
+                    return -(iVar3);
+                }
+                iStack_24 = ANHELAKFIGB.GetCurrentLevel();
+                iVar2 = PCOADJCPOEN.GetCurrentLevel();
+                uVar4 = Inlined.FUN_024e61bc(iStack_24, iVar2);
+                if (uVar4)
+                {
+                    return 0;
+                }
+                iStack_24 = ANHELAKFIGB.GetCurrentLevel();
+                iVar2 = PCOADJCPOEN.GetCurrentLevel();
+            }
+            iVar3 = Inlined.FUN_024e6118(iStack_24, iVar2);
+            return -(iVar3);
+        });
+        return this_00;
     }
 
 }

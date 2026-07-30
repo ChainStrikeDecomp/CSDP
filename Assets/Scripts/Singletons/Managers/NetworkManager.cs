@@ -1679,7 +1679,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
             }
             return;
         }
-        if (((GGENKBKPLEH) - (300U)) < (500))
+        if ((GGENKBKPLEH - 300) >= 0 && (GGENKBKPLEH - 300) < (500))
         {
             pTVar9 = TableManager.Instance;
             ppSVar12 = "invalid_condition_0001";

@@ -6271,4 +6271,131 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         return NPOJGFKGIFE.LOHAAKJEKDK == EPARTY_TYPE.USER || NPOJGFKGIFE.LOHAAKJEKDK == EPARTY_TYPE.ENEMY;
     }
 
+    public void DisableController(int AGPPIFAPBJM)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        UI_Battle this_00;
+        BattleParty this_01;
+
+        bVar1 = this.LAIMNCMCEOJ.ContainsKey(AGPPIFAPBJM);
+        if (!(bVar1))
+        {
+            LogClass.DebugLog("UIDê°? ì??ë?? í??í?°ì?? DisableControllerì?? ì??ì¼?ë ¤ê³  í??ì??.", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+            return;
+        }
+        GVar2 = this.GetPartyType(AGPPIFAPBJM);
+        if (GVar2 == (GameDefine.EPARTY_TYPE.USER))
+        {
+            this_00 = UI_Battle.Instance;
+            this_00.ShowTurnEndButton(false);
+        }
+        this_01 = this.LAIMNCMCEOJ[AGPPIFAPBJM];
+        this_01.DisableController();
+        return;
+    }
+
+    public void EnableTurn(int AGPPIFAPBJM, bool MDAPMFNJFEE)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        Stage this_00;
+        BattleParty this_01;
+        GameInfo this_02;
+        UI_Battle this_03;
+        StageStr GStack_128;
+
+        this.ResetTargetMarkAllPawns();
+        this_00 = Stage.Instance;
+        this_00.HideTileTargetMarkAll();
+        this.DNGLLKILLDO.Clear();
+        bVar1 = this.LAIMNCMCEOJ.ContainsKey(AGPPIFAPBJM);
+        if (!(bVar1))
+        {
+            LogClass.DebugLog("UIDê°? ì??ë?? í??í?°ì?? EnableTurnì?? ì??ì¼?ë ¤ê³  í??ì??.", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+            return;
+        }
+        if ((0) < (this.KFCKIPINCKF))
+        {
+            this.DisableTurn(this.KFCKIPINCKF);
+        }
+        GVar2 = this.GetPartyType(AGPPIFAPBJM);
+        bVar1 = false;
+        if (GVar2 == (GameDefine.EPARTY_TYPE.USER))
+        {
+            Flag.IsReturnMyTurnInBattle = true;
+        }
+        else
+        {
+            Flag.IsReturnMyTurnInBattle = false;
+            if (GVar2 == (GameDefine.EPARTY_TYPE.ENEMY))
+            {
+                bVar1 = true;
+            }
+        }
+        Flag.IsReturnEnemyTurnInBattle = bVar1;
+        this_01 = this.LAIMNCMCEOJ[AGPPIFAPBJM];
+        this_01.EnableTurn(false);
+        this.KFCKIPINCKF = AGPPIFAPBJM;
+        this.MGCMPNNPOAP = AGPPIFAPBJM;
+        this_02 = GameInfo.Instance;
+        GStack_128 = this_02.CurrentStage;
+        if ((GStack_128.mBattle_mode) == ESTAGE_BATTLE_TYPE.RAGE_MODE)
+        {
+            this_03 = UI_Battle.Instance;
+            this_03.SetTrun();
+        }
+        GVar2 = this.GetPartyType(AGPPIFAPBJM);
+        if (GVar2 == (GameDefine.EPARTY_TYPE.USER))
+        {
+            this.SetEnemyTotalAttackRangeTile();
+        }
+        return;
+    }
+
+    public void ResetActionPoint()
+    {
+        int iVar1;
+        int AGPPIFAPBJM;
+        Stage this_00;
+        List<int> this_01;
+        BattleParty this_02;
+        int index;
+
+        this_00 = Stage.Instance;
+        iVar1 = this_00.CurrentRoundIndex;
+        this_01 = this.GetPartyUIDListByRound(iVar1);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_01.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            AGPPIFAPBJM = this_01[index];
+            this_02 = this.GetPartyByUID(AGPPIFAPBJM);
+            if ((this_02) == (null))
+            {
+                break;
+            }
+            if (this_02.LOHAAKJEKDK == EPARTY_TYPE.USER || this_02.LOHAAKJEKDK == EPARTY_TYPE.ENEMY)
+            {
+                this_02.ResetActionPoint();
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public void ResetAttackerUIDList_ThisTurn()
+    {
+        this.DNGLLKILLDO.Clear();
+        return;
+    }
+
+    public void SetEnableTurnForward(int AGPPIFAPBJM)
+    {
+        this.MGCMPNNPOAP = AGPPIFAPBJM;
+        return;
+    }
 }

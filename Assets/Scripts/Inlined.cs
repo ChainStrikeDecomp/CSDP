@@ -1346,4 +1346,85 @@ public static class Inlined
         args[1] = param_1.y;
         return string.Format("({0:F1}, {1:F1})", args);
     }
+
+    internal static bool FUN_012082a4(float x, float y)
+    {
+        if (x == y)
+        {
+            return true;
+        }
+        if (float.IsNaN(x))
+        {
+            return float.IsNaN(y);
+        }
+        return false;
+    }
+
+    internal static void FUN_01a261bc(ref DungeonClearMissionTableStr param_1, int param_2, Dictionary<int, List<InnerDungeonClearMissionTableStr>> param_3)
+    {
+        int key;
+        int iVar3;
+        Dictionary<int, List<InnerDungeonClearMissionTableStr>> this_01;
+        bool uVar4;
+        List<InnerDungeonClearMissionTableStr> this_00;
+        List<InnerDungeonClearMissionTableStr> pLVar5;
+        int index;
+        InnerDungeonClearMissionTableStr GStack_130;
+        InnerDungeonClearMissionTableStr GStack_110;
+        InnerDungeonClearMissionTableStr local_f0;
+
+        param_1.mTableID = param_2;
+        this_01 = new();
+        param_1.mClearMissionInfoByRoundDictionary = this_01;
+        var local_a8 = param_3.GetEnumerator();
+        uVar4 = local_a8.MoveNext();
+        if (uVar4)
+        {
+            do
+            {
+                var auVar6 = local_a8.Current;
+                var local_b8 = auVar6;
+                key = local_b8.Key;
+                this_00 = new();
+                index = 0;
+                while (true)
+                {
+                    auVar6 = local_a8.Current;
+                    local_b8 = auVar6;
+                    pLVar5 = local_b8.Value;
+                    iVar3 = pLVar5.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        break;
+                    }
+                    auVar6 = local_a8.Current;
+                    local_b8 = auVar6;
+                    pLVar5 = local_b8.Value;
+                    local_f0 = pLVar5[index];
+                    var uVar2 = local_f0.mClearMissionTypeEnum;
+                    auVar6 = local_a8.Current;
+                    local_b8 = auVar6;
+                    pLVar5 = local_b8.Value;
+                    GStack_110 = pLVar5[index];
+                    var uVar1 = GStack_110.mDefeatMissionTypeEnum;
+                    auVar6 = local_a8.Current;
+                    local_b8 = auVar6;
+                    pLVar5 = local_b8.Value;
+                    GStack_130 = pLVar5[index];
+
+                    this_00.Add(new()
+                    {
+                        mClearMissionTypeEnum = uVar2,
+                        mDefeatMissionTypeEnum = uVar1,
+                        mDescriptionStr = GStack_130.mDescriptionStr,
+                        mIsClear = false
+                    });
+                    index = (index) + (1);
+                }
+                param_1.mClearMissionInfoByRoundDictionary.Add(key, this_00);
+                uVar4 = local_a8.MoveNext();
+            } while (uVar4);
+        }
+        return;
+    }
 }

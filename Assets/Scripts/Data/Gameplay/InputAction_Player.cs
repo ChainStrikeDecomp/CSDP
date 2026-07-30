@@ -39,7 +39,7 @@ public class InputAction_Player : InputAction
         obj = this.AOEIFPNOPBP;
         if ((obj) != (null))
         {
-            Object.Destroy(obj);
+            //Object.Destroy(obj);
             this.AOEIFPNOPBP = null;
         }
         return;

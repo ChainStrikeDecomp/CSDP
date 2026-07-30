@@ -544,18 +544,98 @@ public class UI_Battle_Hp : MonoBehaviour
 
     public void SetLevel(int ABHFMFJJJKM)
     {
-        throw new NotImplementedException();
+        TableManager this_00;
+        string pSVar1;
+        UILabel this_01;
+        int local_24;
+
+        this_01 = this.JNOCGLGJCKH;
+        this_00 = TableManager.Instance;
+        pSVar1 = this_00.GetDescription("battleready0021");
+        local_24 = ABHFMFJJJKM;
+        pSVar1 = UtilityClass.StrFormat(pSVar1, local_24);
+        this_01.text = pSVar1;
+        return;
     }
 
-    private void SetHpColor(UIProgressBar ACLNDPOEAJK, BattlePawn IGBLBAECHJP)
+
+    public void SetHpColor(UIProgressBar ACLNDPOEAJK, BattlePawn IGBLBAECHJP)
     {
-        throw new NotImplementedException();
+        EPARTY_TYPE GVar1;
+        UIWidget pUVar2;
+        UISprite this_00;
+        string ppSVar3;
+        GVar1 = IGBLBAECHJP.GetPartyType();
+        if (GVar1 != (GameDefine.EPARTY_TYPE.USER))
+        {
+            GVar1 = IGBLBAECHJP.GetPartyType();
+            if (GVar1 != (GameDefine.EPARTY_TYPE.USER_FRIEND))
+            {
+                GVar1 = IGBLBAECHJP.GetPartyType();
+                if (GVar1 != (GameDefine.EPARTY_TYPE.ENEMY))
+                {
+                    GVar1 = IGBLBAECHJP.GetPartyType();
+                    if (GVar1 != (GameDefine.EPARTY_TYPE.ENEMY_FRIEND))
+                    {
+                        return;
+                    }
+                }
+                pUVar2 = ACLNDPOEAJK.foregroundWidget;
+                this_00 = pUVar2.GetComponent<UISprite>();
+                ppSVar3 = "ui_in_battery_gauge_e";
+                this_00.spriteName = ppSVar3;
+                return;
+            }
+        }
+        pUVar2 = ACLNDPOEAJK.foregroundWidget;
+        this_00 = pUVar2.GetComponent<UISprite>();
+        ppSVar3 = "ui_in_battery_gauge_p";
+        this_00.spriteName = ppSVar3;
+        return;
     }
 
-    private eSTATE GetState(BattlePawn IGBLBAECHJP)
+
+    public UI_Battle_Hp.eSTATE GetState(BattlePawn IGBLBAECHJP)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        ECHARACTER_TYPE GVar2;
+        int iVar3;
+        UI_Battle_Hp.eSTATE UVar4;
+
+        GVar2 = IGBLBAECHJP.GetCharacterTypeEnum();
+        iVar3 = IGBLBAECHJP.GetAttackRangeTableID();
+        if ((GVar2) == (GameDefine.ECHARACTER_TYPE.CHARACTER))
+        {
+            UVar4 = UI_Battle_Hp.eSTATE._1;
+        }
+        else
+        {
+            if ((GVar2) == (GameDefine.ECHARACTER_TYPE.BOSS))
+            {
+                bVar1 = IGBLBAECHJP.IsFixedMoveType();
+                if (!(bVar1))
+                {
+                    return UI_Battle_Hp.eSTATE._2;
+                }
+            }
+            else if (GVar2 == GameDefine.ECHARACTER_TYPE.GIMMICK_TOWER)
+            {
+                if (((iVar3) - (100)) >= 0 && ((iVar3) - (100)) < (100))
+                {
+                    UVar4 = UI_Battle_Hp.eSTATE._1;
+                    return UVar4;
+                }
+                iVar3 = IGBLBAECHJP.GetNormalSkillCount(GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                if ((iVar3) == (1))
+                {
+                    return UI_Battle_Hp.eSTATE._3;
+                }
+            }
+            UVar4 = UI_Battle_Hp.eSTATE._4;
+        }
+        return UVar4;
     }
+
 
     public void SetHp(BattlePawn IGBLBAECHJP, bool ALCIFLKIKBP)
     {

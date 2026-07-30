@@ -1489,19 +1489,124 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    private bool IsContainEffect_MidBoss()
+    public bool IsContainEffect_MidBoss()
     {
-        throw new NotImplementedException();
+        ECHARACTER_TYPE GVar1;
+        GameDefine.EMOVE_TYPE GVar2;
+        int iVar3;
+        BattlePartyManager this_00;
+        List<BattlePawn> this_01;
+        BattlePawn pBVar4;
+        int index;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetAllRoundAllPawnList(false);
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_01.Count;
+            if ((iVar3) <= (index))
+            {
+                return false;
+            }
+            pBVar4 = this_01[index];
+            if ((pBVar4) == (null))
+            {
+                break;
+            }
+            GVar1 = pBVar4.GetCharacterTypeEnum();
+            if (GVar1 == (GameDefine.ECHARACTER_TYPE.BOSS))
+            {
+                pBVar4 = this_01[index];
+                GVar2 = pBVar4.GetMoveTypeEnum();
+                if (GVar2 == EMOVE_TYPE.NORMAL_MOVE)
+                {
+                    return true;
+                }
+            }
+            index = (index) + (1);
+        }
+        return false;
     }
 
-    private bool IsContainEffect_BossBig()
+
+    public bool IsContainEffect_BossBig()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        Stage this_00;
+        TableManager this_01;
+        GameInfo this_02;
+        int LILCPCEJMAP;
+        StageStr GStack_278;
+        RoundTableStr GStack_180;
+        StageStr GStack_158;
+
+        LILCPCEJMAP = 0;
+        while (true)
+        {
+            this_00 = Stage.Instance;
+            iVar1 = this_00.TotalRoundCount;
+            if ((iVar1) <= (LILCPCEJMAP))
+            {
+                return false;
+            }
+            this_01 = TableManager.Instance;
+            this_02 = GameInfo.Instance;
+            if ((this_02) == (null))
+            {
+                break;
+            }
+            GStack_158 = this_02.CurrentStage;
+            GStack_278 = GStack_158;
+            GStack_180 = this_01.GetRoundTable(GStack_278, LILCPCEJMAP);
+            LILCPCEJMAP = (LILCPCEJMAP) + (1);
+            if ((GStack_180.mIsAppearDirection) != (false))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
-    private bool IsContainEffect_BossAppear()
+
+    public bool IsContainEffect_BossAppear()
     {
-        throw new NotImplementedException();
+        ECHARACTER_TYPE GVar1;
+        GameDefine.EMOVE_TYPE GVar2;
+        int iVar3;
+        BattlePartyManager this_00;
+        List<BattlePawn> this_01;
+        BattlePawn pBVar4;
+        int index;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetAllRoundAllPawnList(false);
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_01.Count;
+            if ((iVar3) <= (index))
+            {
+                return false;
+            }
+            pBVar4 = this_01[index];
+            if ((pBVar4) == (null))
+            {
+                break;
+            }
+            GVar1 = pBVar4.GetCharacterTypeEnum();
+            if (GVar1 == (GameDefine.ECHARACTER_TYPE.BOSS))
+            {
+                pBVar4 = this_01[index];
+                GVar2 = pBVar4.GetMoveTypeEnum();
+                if (GVar2 != EMOVE_TYPE.NORMAL_MOVE)
+                {
+                    return true;
+                }
+            }
+            index = (index) + (1);
+        }
+        return false;
     }
 
     public UI_Battle_BossHp InitBossHpBar()
@@ -1651,34 +1756,47 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    internal void SetDefaultSkill()
+    public void SetDefaultSkill()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameObject this_00;
+
+        this_00 = this.CLJDIHNGHEG.gameObject;
+        bVar1 = this_00.activeSelf;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this.CLJDIHNGHEG.SelectFirstSkill();
+        return;
+    }
+    public void ShowNotification_NonRevival()
+    {
+        this.CHOGLBOFJJG.SetData_NonRevival();
+        return;
     }
 
-    internal void ShowNotification_NonRevival()
+    public void ShowNotification_Revival()
     {
-        throw new NotImplementedException();
+        this.CHOGLBOFJJG.SetData_Revival();
+        return;
     }
 
-    internal void ShowNotification_Revival()
+    public void ShowRevival(BattlePawn AJJEPFPPHON)
     {
-        throw new NotImplementedException();
+        this.NBJAEOFFJPB.SetData(AJJEPFPPHON, false);
+        return;
+    }
+    public void ShowNotification_RevivalAll()
+    {
+        this.CHOGLBOFJJG.SetData_RevivalAll();
+        return;
     }
 
-    internal void ShowRevival(BattlePawn AJJEPFPPHON)
+    public void ShowRevivalAll(BattlePawn AJJEPFPPHON)
     {
-        throw new NotImplementedException();
-    }
-
-    internal void ShowNotification_RevivalAll()
-    {
-        throw new NotImplementedException();
-    }
-
-    internal void ShowRevivalAll(BattlePawn AJJEPFPPHON)
-    {
-        throw new NotImplementedException();
+        this.NBJAEOFFJPB.SetData(AJJEPFPPHON, true);
+        return;
     }
 
     public void SetVisible_UI_ForTutorial(bool PDGPAHHFJCA)
@@ -1689,14 +1807,45 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    internal void ShowNotification_NonMove(EPARTY_TYPE KEKGGPKAPND)
+    public void ShowNotification_NonMove(EPARTY_TYPE KEKGGPKAPND)
     {
-        throw new NotImplementedException();
+        this.CHOGLBOFJJG.SetData_NonMove(KEKGGPKAPND);
+        return;
     }
 
-    internal void ShowTargetMark(BattlePawn IGBLBAECHJP, UI_Battle_Target_Boss.eCOLOR NHIGPGMIFJA)
+    public void ShowTargetMark(BattlePawn IGBLBAECHJP, UI_Battle_Target_Boss.eCOLOR NHIGPGMIFJA)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameInfo this_00;
+        UI_Battle_Hp pUVar2;
+
+        bVar1 = IGBLBAECHJP != null;
+        if (bVar1)
+        {
+            bVar1 = IGBLBAECHJP.GetBigBossShape();
+            if (bVar1)
+            {
+                this_00 = GameInfo.Instance;
+                bVar1 = this_00.IsAutoBattle;
+                if (!(bVar1))
+                {
+                    this.HHHBNDCHKHB.Show(IGBLBAECHJP, NHIGPGMIFJA);
+                    return;
+                }
+            }
+            else
+            {
+                pUVar2 = this.GetHpBar(IGBLBAECHJP);
+                bVar1 = pUVar2 != null;
+                if (bVar1)
+                {
+                    pUVar2 = this.GetHpBar(IGBLBAECHJP);
+                    pUVar2.ShowTargetMark(true);
+                    return;
+                }
+            }
+        }
+        return;
     }
 
     public void NotifyBossPawn(BattlePawn NNLFILHJENA)
@@ -2664,5 +2813,4 @@ public class UI_Battle : BaseMainUI
         this_01.SetPriority(IGBLBAECHJP);
         return;
     }
-
 }

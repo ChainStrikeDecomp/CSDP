@@ -71,7 +71,7 @@ public class UI_Battle_SpellInfo : MonoBehaviour
         this.CJFHKOCHLFA.enabled = false;
         iVar1 = JKAPBKMDFHI.mSpellInfo.mChangeValue01;
         uVar2 = JKAPBKMDFHI.mSpellInfo.mFunctionTypeEnum;
-        if ((iVar1 - 2U) < 98 && ((JKAPBKMDFHI.mSpellInfo.mCategoryTypeEnum02) != ESPELL_CATEGORY_TYPE_02.SKIP_DAMAGE_CALCULATE_SOME) && uVar2 != ESPELL_FUNCTION_TYPE.FUNCTION_7 && uVar2 != ESPELL_FUNCTION_TYPE.FUNCTION_9)
+        if ((iVar1 - 2) >= 0 && (iVar1 - 2) < 98 && ((JKAPBKMDFHI.mSpellInfo.mCategoryTypeEnum02) != ESPELL_CATEGORY_TYPE_02.SKIP_DAMAGE_CALCULATE_SOME) && uVar2 != ESPELL_FUNCTION_TYPE.FUNCTION_7 && uVar2 != ESPELL_FUNCTION_TYPE.FUNCTION_9)
         {
             if ((uVar2) != ESPELL_FUNCTION_TYPE.FUNCTION_15)
             {

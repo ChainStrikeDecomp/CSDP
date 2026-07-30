@@ -2685,4 +2685,30 @@ public class UIUtilityClass
         }
         return null;
     }
+
+    public static string GetCharacterPortrait(int AEPPHDCCIFG, EquipmentCostumeStr CJHEOPAAPAC)
+    {
+        TableManager pTVar6;
+        bool uVar9;
+        EquipmentCostumeStr local_210;
+        CharacterTableStr GStack_108;
+        CharRscTableStr auStack_1c0_1 = new();
+
+        GStack_108 = new();
+        pTVar6 = TableManager.Instance;
+        var auStack_1c0 = pTVar6.GetCharacterTable(AEPPHDCCIFG);
+        GStack_108 = auStack_1c0;
+        uVar9 = CJHEOPAAPAC.Equals(new EquipmentCostumeStr());
+        if (!uVar9)
+        {
+            local_210 = CJHEOPAAPAC;
+            Inlined.FUN_01a25648(ref auStack_1c0_1, GStack_108, local_210);
+        }
+        else
+        {
+            pTVar6 = TableManager.Instance;
+            auStack_1c0_1 = pTVar6.GetCharRscTable(AEPPHDCCIFG);
+        }
+        return auStack_1c0_1.mPortraitSprite;
+    }
 }

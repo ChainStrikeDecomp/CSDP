@@ -4307,7 +4307,7 @@ public class BattlePawn : Pawn
                 break;
             case GameDefine.ESPELL_BASE_VALUE_TYPE.SOURCE_CURRENT_ATTACK_VALUE:
                 pBVar12 = this_00.GetStatus();
-                if ((pBVar12) != (null))
+                if ((pBVar12) is not (null))
                 {
                     iVar2 = pBVar12.GetAttackValue_Current();
                     return iVar2;
@@ -4315,7 +4315,7 @@ public class BattlePawn : Pawn
                 break;
             case GameDefine.ESPELL_BASE_VALUE_TYPE.SOURCE_CURRENT_DEFENSE_VALUE:
                 pBVar12 = this_00.GetStatus();
-                if ((pBVar12) != (null))
+                if ((pBVar12) is not (null))
                 {
                     iVar2 = pBVar12.GetDefenseValue_Current();
                     return iVar2;
@@ -6313,7 +6313,7 @@ public class BattlePawn : Pawn
         this.AGIGKBCNFEH = 0;
         this_00 = this.IDPBNPEDBKM[EBATTLE_PAWN_STATE.DIE] as BattlePawnState_Die;
         this_00.ResetEnd();
-        if ((this.MMPFLGMBAPB) != (null))
+        if ((this.MMPFLGMBAPB) is not (null))
         {
             this.MMPFLGMBAPB.ResetWaveBattlePawnStatus(this.PPBLMDNHDHG, ref LFFIFAEIBNB, ref this.HHGNCMGPENA);
             this_01 = UI_Battle.Instance;
@@ -24704,8 +24704,8 @@ public class BattlePawn : Pawn
             this.EBFOKDEMEME = null;
         }
         this.NONNBLMABGL = null;
-        obj = this.MMPFLGMBAPB;
-        Destroy(obj);
+        //obj = this.MMPFLGMBAPB;
+        //Destroy(obj);
         this.MMPFLGMBAPB = null;
         return;
     }
@@ -25720,8 +25720,8 @@ public class BattlePawn : Pawn
             {
                 var auVar2 = auStack_68.Current;
                 var auStack_78 = auVar2;
-                obj = auStack_78.Value;
-                Destroy(obj);
+                //obj = auStack_78.Value;
+                //Destroy(obj);
                 uVar1 = auStack_68.MoveNext();
             }
             this.IDPBNPEDBKM.Clear();
@@ -26496,4 +26496,80 @@ public class BattlePawn : Pawn
     {
         return this.NGNCHKBNHMA;
     }
+
+    public bool IsExist_PreparePatternAttackAnimation()
+    {
+        return this.IGFKHOJFBHF;
+    }
+
+    public void ShowWaitingCoolSkillCancelInfo()
+    {
+        int iVar1;
+        int iVar2;
+        UI_Battle this_00;
+        List<BattlePawnSpellStr> pLVar3;
+        int iVar4;
+        int index;
+        int index_00;
+        int iVar5;
+        BattlePawnSpellStr GStack_168;
+        BattlePawnSkillStr GStack_118;
+        BattlePawnSpellStr GStack_118_1;
+
+        GStack_118 = this.GetNormalSkill(this.MGJLADPGLFP, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+        if ((0) < (GStack_118.mTotalHitValue))
+        {
+            index = 0;
+            do
+            {
+                iVar2 = GStack_118.mSpellList.Count;
+                if ((index) < (iVar2))
+                {
+                    index_00 = 0;
+                    while (true)
+                    {
+                        pLVar3 = GStack_118.mSpellList[index];
+                        iVar2 = pLVar3.Count;
+                        if ((iVar2) <= (index_00))
+                        {
+                            break;
+                        }
+                        pLVar3 = GStack_118.mSpellList[index];
+                        GStack_118_1 = pLVar3[index_00];
+                        if ((GStack_118_1.mTypeEnum) == (ESPELL_TYPE.WATING_SKILL_CANCEL_INFO))
+                        {
+                            pLVar3 = GStack_118.mSpellList[index];
+                            GStack_118_1 = pLVar3[index_00];
+                            iVar1 = GStack_118_1.mChangeValue02;
+                            pLVar3 = GStack_118.mSpellList[index];
+                            GStack_168 = pLVar3[index_00];
+                            iVar4 = this.DLJNFEBAMNC;
+                            this.INLCPNGDENN = GStack_168.mChangeValue01;
+                            iVar2 = GStack_168.mChangeValue01;
+                            if ((0) < (iVar4))
+                            {
+                                iVar5 = 0;
+                                do
+                                {
+                                    iVar2 = Mathf.RoundToInt(((iVar2) * (iVar1)) * (0.01f));
+                                    iVar4 = this.DLJNFEBAMNC;
+                                    iVar5 = (iVar5) + (1);
+                                    this.INLCPNGDENN = iVar2;
+                                } while ((iVar5) < (iVar4));
+                            }
+                            this.EKDEBKFFKGF = iVar2;
+                            this.DLJNFEBAMNC = (iVar4) + (1);
+                            this_00 = UI_Battle.Instance;
+                            this_00.ShowWaitingCoolSkillCancelHP(this.INLCPNGDENN, this.EKDEBKFFKGF, GStack_118.mIconNameStr, false);
+                        }
+                        index_00 = (index_00) + (1);
+                    }
+                }
+                index = (index) + (1);
+            } while ((index) != (GStack_118.mTotalHitValue));
+        }
+        return;
+    }
+
+
 }

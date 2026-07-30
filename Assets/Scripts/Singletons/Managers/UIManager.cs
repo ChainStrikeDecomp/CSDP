@@ -787,7 +787,7 @@ public class UIManager : MonoSingletonT<UIManager>
         if ((key) < eSUB_UI.UI_Guild_Battle_Defense)
         {
             /*Decomp note: these checks are probably brutally incorrect, we'll want to review these later.*/
-            if ((((int)(key) + (0xffffffbc)) < (0x3d)) && (((ulong)((1L) << (int)(((int)(key) + (0xffffffbc)) & (0x3f))) & (0x103000efe8c0002fU)) != (0)))
+            if ((((int)(key) - 68) < 61) && (((ulong)((1L) << (int)(((int)(key) + (0xffffffbc)) & (0x3f))) & (0x103000efe8c0002fU)) != (0)))
             {
                 x = this.DOHCFJEIABM[key];
                 bVar2 = x != null;

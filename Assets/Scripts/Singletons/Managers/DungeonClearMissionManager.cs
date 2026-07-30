@@ -30,6 +30,7 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
         this_02 = GameInfo.Instance;
         GStack_128 = this_02.CurrentStage;
         GVar1 = this_01.GetDungeonClearMissionTable(GStack_128.mClearMissionTableID);
+        Inlined.FUN_01a261bc(ref AIJOMDMLLJG, GVar1.mTableID, GVar1.mClearMissionInfoByRoundDictionary);
         return;
     }
 

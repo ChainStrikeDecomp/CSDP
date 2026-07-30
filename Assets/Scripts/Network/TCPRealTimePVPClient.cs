@@ -4,7 +4,7 @@ using System.Linq;
 using System.Net.Sockets;
 using System.Threading;
 
-public class TCPRealTimePVPClient : UnityEngine.Object
+public class TCPRealTimePVPClient
 {
     public static readonly string RandomSeed;
     public static readonly string Stage;

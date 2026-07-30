@@ -118,7 +118,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -139,7 +139,7 @@ public class Stage : MonoSingletonT<Stage>
             if ((NIAOLDPKEHA) < (iVar1))
             {
                 pDVar2 = this.INPDIIAIACC[NIAOLDPKEHA];
-                if ((pDVar2) == (null))
+                if ((pDVar2) is (null))
                 {
                     return null;
                 }
@@ -623,7 +623,7 @@ public class Stage : MonoSingletonT<Stage>
                 break;
             }
             pRVar3 = this.GetRound(NIAOLDPKEHA);
-            bVar1 = pRVar3.Equals(null);
+            bVar1 = object.Equals(pRVar3, null);
             if (!(bVar1))
             {
                 pRVar3 = this.GetRound(NIAOLDPKEHA);
@@ -650,7 +650,7 @@ public class Stage : MonoSingletonT<Stage>
                 break;
             }
             pRVar3 = this.GetRound(NIAOLDPKEHA);
-            bVar1 = pRVar3.Equals(null);
+            bVar1 = object.Equals(pRVar3, null);
             if (!(bVar1))
             {
                 pRVar3 = this.GetRound(NIAOLDPKEHA);
@@ -677,7 +677,7 @@ public class Stage : MonoSingletonT<Stage>
                 break;
             }
             pRVar3 = this.GetRound(NIAOLDPKEHA);
-            bVar1 = pRVar3.Equals(null);
+            bVar1 = object.Equals(pRVar3, null);
             if (!(bVar1))
             {
                 pRVar3 = this.GetRound(NIAOLDPKEHA);
@@ -867,7 +867,7 @@ public class Stage : MonoSingletonT<Stage>
         this_00 = this;
         while (true)
         {
-            if (((DKPPOLODFOJ) - (1U)) < (2))
+            if (((DKPPOLODFOJ) - 1) >= 0 && ((DKPPOLODFOJ) - 1) < (2))
             {
                 DKPPOLODFOJ = -(1);
                 if ((this_00.NBHJNBMGHPM) == EStageState.BeginRound)
@@ -1899,7 +1899,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -1918,7 +1918,7 @@ public class Stage : MonoSingletonT<Stage>
         BattleParty this_01;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -1937,7 +1937,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -1953,7 +1953,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -1969,7 +1969,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -1985,7 +1985,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -2001,7 +2001,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -2024,7 +2024,7 @@ public class Stage : MonoSingletonT<Stage>
         Transform pTVar3;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return null;
@@ -2040,7 +2040,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -2056,7 +2056,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -2108,7 +2108,7 @@ public class Stage : MonoSingletonT<Stage>
                     if ((iVar1) < (iVar2))
                     {
                         pDVar3 = this.INPDIIAIACC[this.NKGAAGJPCAN];
-                        if ((pDVar3) != (null))
+                        if ((pDVar3) is not (null))
                         {
                             this_01 = this.INPDIIAIACC[this.NKGAAGJPCAN];
                             this_01.NotifyClear();
@@ -2129,7 +2129,7 @@ public class Stage : MonoSingletonT<Stage>
         Vector2 ILFONPCPNGD_00;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -2146,7 +2146,7 @@ public class Stage : MonoSingletonT<Stage>
         Round pRVar2;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return;
@@ -2163,7 +2163,7 @@ public class Stage : MonoSingletonT<Stage>
         IntRect GVar3;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         GVar3 = new();
         if (!(bVar1))
         {
@@ -2180,7 +2180,7 @@ public class Stage : MonoSingletonT<Stage>
         Vector2 HCDMIDFEIBA_00;
 
         pRVar2 = this.GetRound(this.NKGAAGJPCAN);
-        bVar1 = pRVar2 == null;
+        bVar1 = object.Equals(pRVar2, null);
         if (bVar1)
         {
             return false;

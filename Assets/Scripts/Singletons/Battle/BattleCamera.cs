@@ -355,6 +355,17 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
             bVar1 = LocalPlayerData.GetBool(LocalPlayerData.Type.GAME_TOP_VIEW);
             return bVar1;
         }
+        set
+        {
+            var this_00 = GameInfo.Instance;
+            var GVar1 = this_00.GetStageType();
+            if (GVar1 == ESTAGE_TYPE.GUILD_WAR_BOSS)
+            {
+                OIKECJAIEJO = value;
+                return;
+            }
+            LocalPlayerData.SetData_1(LocalPlayerData.Type.GAME_TOP_VIEW, value);
+        }
     }
 
     public Vector3 InitLookAtToTopView_Boss
@@ -707,7 +718,369 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
 
     public void PlayAnimation(string MOIMOPLJOOJ)
     {
-        throw new NotImplementedException();
+        Vector3 b;
+        Vector3 b_00;
+        Vector3 b_01;
+        bool bVar1;
+        int iVar3;
+        int iVar4;
+        string pSVar5;
+        char[] separator;
+        string[] pSVar7;
+        bool uVar9;
+        Stage pSVar10;
+        BattlePartyManager pBVar11;
+        BattlePawn pBVar12 = null;
+        BattleCamera.TargetType BVar13;
+        UPTweenHelper.EasingType IFADMMDOCOM;
+        int iVar16;
+        float fVar18 = 0;
+        float fVar19 = 0;
+        float fVar20 = 0;
+        float fVar21;
+        Vector3 VVar22;
+        Vector3 other;
+        Vector3 VVar23;
+        Vector3 other_00;
+        Vector3 OBINPDIHABL;
+        Vector3 OPJNNAHODAA;
+        Vector2 VVar24;
+        Vector3 local_b0;
+        Vector2 local_a0;
+        Vector2 local_98;
+        Vector2 local_90;
+        Vector2 local_88;
+        float local_74 = 0;
+        float local_78 = 0;
+        float local_7c = 0;
+        int iVar17;
+
+        pSVar5 = string.Concat("Camera Effect Exec : ", MOIMOPLJOOJ);
+        LogClass.DebugLog(pSVar5, LogClass.EDEBUG_CATEGORY.DEBUG_CAMERA, 0, null);
+        separator = new char[1];
+        separator[0] = '_';
+        pSVar7 = MOIMOPLJOOJ.Split(separator);
+        if ((pSVar7) == (null))
+        {
+            return;
+        }
+        iVar17 = pSVar7.Length;
+        if ((iVar17) == (0))
+        {
+            return;
+        }
+        pSVar5 = pSVar7[0];
+        if ((1) < (iVar17))
+        {
+            float.TryParse(pSVar7[1], out local_74);
+            iVar17 = pSVar7.Length;
+        }
+        iVar16 = iVar17;
+        if ((2) < (iVar16))
+        {
+            float.TryParse(pSVar7[2], out local_78);
+            iVar16 = pSVar7.Length;
+        }
+        local_7c = 3.0f;
+        if ((3) < (iVar16))
+        {
+            float.TryParse(pSVar7[3], out local_7c);
+        }
+
+        if (pSVar5 == "zoomstartcenter")
+        {
+            VVar22 = this.StandardLookAt;
+            VVar23 = this.GPICDGDIBDH.localPosition;
+            fVar18 = Vector3.Distance(VVar22, VVar23);
+            VVar22 = this.GPICDGDIBDH.localPosition;
+            VVar23 = this.StandardLookAt;
+            VVar22 = Vector3.MoveTowards(VVar22, VVar23, (fVar18) * ((local_78) * (0.01f)));
+            fVar20 = VVar22.z;
+            fVar19 = VVar22.y;
+            fVar18 = VVar22.x;
+            BVar13 = BattleCamera.TargetType.CENTER_ZOOM;
+            fVar21 = (local_74) * (0.01f);
+            IFADMMDOCOM = (UPTweenHelper.EasingType)(int)local_7c;
+            OBINPDIHABL.y = fVar19;
+            OBINPDIHABL.x = fVar18;
+            OBINPDIHABL.z = fVar20;
+            OPJNNAHODAA = Vector3.zero;
+            this.ApplyDestination(BVar13, OBINPDIHABL, OPJNNAHODAA, fVar21, IFADMMDOCOM);
+            return;
+        }
+        else if (pSVar5 == "cameramovebytile")
+        {
+            local_98 = new(local_78, local_7c);
+            local_b0 = this.OFMAHHFLNOP;
+            uVar9 = Inlined.FUN_012082a4(local_98.x, local_b0.x);
+            if (uVar9)
+            {
+                return;
+            }
+            pSVar10 = Stage.Instance;
+            iVar3 = pSVar10.GetCurrentMapWidth();
+            pSVar10 = Stage.Instance;
+            iVar4 = pSVar10.GetCurrentMapHeight();
+            local_a0 = new((iVar3) * (0.5f), (iVar4) * (0.5f));
+            fVar20 = this.PFEDCMEJBFF.x;
+            fVar21 = this.PFEDCMEJBFF.y;
+            this.OFMAHHFLNOP = local_98;
+            fVar18 = (local_98.x) - (local_a0.x);
+            fVar19 = (local_98.y) - (local_a0.y);
+            VVar22 = this.StandardPosition;
+            local_b0 = Vector3.zero;
+            other = new((fVar18) * (fVar20), 0, (fVar19) * (fVar21));
+            local_b0 = new(other.x, other.y, other.z);
+            b = local_b0;
+            VVar22 = VVar22 + b;
+            fVar20 = VVar22.z;
+            fVar19 = VVar22.y;
+            fVar18 = VVar22.x;
+            BVar13 = BattleCamera.TargetType.MOVE_TO_TILE;
+            IFADMMDOCOM = UPTweenHelper.EasingType.EaseOut;
+            fVar21 = (local_74) * (0.01f);
+            OBINPDIHABL.y = fVar19;
+            OBINPDIHABL.x = fVar18;
+            OBINPDIHABL.z = fVar20;
+            OPJNNAHODAA = this.StandardLookAt;
+            this.ApplyDestination(BVar13, OBINPDIHABL, OPJNNAHODAA, fVar21, IFADMMDOCOM);
+            return;
+        }
+        else if (pSVar5 == "cameraup")
+        {
+            VVar22 = this.GPICDGDIBDH.localPosition;
+            local_b0 = Vector3.zero;
+            local_b0 = new(0, local_78, 0);
+            b_00 = local_b0;
+            VVar22 = VVar22 + b_00;
+            fVar20 = VVar22.z;
+            fVar19 = VVar22.y;
+            fVar18 = VVar22.x;
+            BVar13 = BattleCamera.TargetType.CENTER_ZOOM;
+            fVar21 = (local_74) * (0.01f);
+            IFADMMDOCOM = (UPTweenHelper.EasingType)(int)local_7c;
+            OBINPDIHABL.y = fVar19;
+            OBINPDIHABL.x = fVar18;
+            OBINPDIHABL.z = fVar20;
+            OPJNNAHODAA = this.StandardLookAt;
+            this.ApplyDestination(BVar13, OBINPDIHABL, OPJNNAHODAA, fVar21, IFADMMDOCOM);
+            return;
+        }
+        else if (pSVar5 == "cameraviewtop")
+        {
+            fVar18 = local_78;
+            bVar1 = Convert.ToBoolean(fVar18);
+            this.IsTopView = bVar1;
+            VVar22 = Vector3.zero;
+            fVar20 = VVar22.z;
+            fVar19 = VVar22.y;
+            fVar18 = VVar22.x;
+            BVar13 = BattleCamera.TargetType.VIEW_TRANSITION_TOP;
+            VVar22.y = fVar19;
+            VVar22.x = fVar18;
+            VVar22.z = fVar20;
+            VVar23 = Vector3.zero;
+            this.ApplyDestination(BVar13, VVar22, VVar23, (local_74) * (0.01f), UPTweenHelper.EasingType.EaseOut);
+            this._HNNMOHKAPBG_k__BackingField = false;
+            return;
+        }
+        else if (pSVar5 == "zoomtarget")
+        {
+            pBVar11 = BattlePartyManager.Instance;
+            iVar3 = pBVar11.GetCurrentTurnActionPawnUID();
+            pBVar11 = BattlePartyManager.Instance;
+            pBVar12 = pBVar11.GetPawnByUID(iVar3, false);
+            bVar1 = pBVar12 == null;
+            if (bVar1)
+            {
+                return;
+            }
+            iVar3 = pBVar12.GetSelectTargetUID();
+            pBVar11 = BattlePartyManager.Instance;
+            pBVar12 = pBVar11.GetPawnByUID(iVar3, false);
+            bVar1 = pBVar12 == null;
+            if (bVar1)
+            {
+                return;
+            }
+            pSVar10 = Stage.Instance;
+            iVar3 = pSVar10.GetCurrentMapWidth();
+            pSVar10 = Stage.Instance;
+            iVar4 = pSVar10.GetCurrentMapHeight();
+            local_90 = new((iVar3) * (0.5f), (iVar4) * (0.5f));
+            VVar24 = pBVar12.GetStandTile();
+            fVar20 = ((VVar24.x) - (local_90.x)) * ((this.PFEDCMEJBFF.x) * (5.0f));
+            VVar24 = pBVar12.GetStandTile();
+            fVar19 = VVar24.y;
+            fVar18 = local_90.y;
+        }
+        else if (pSVar5 == "cameraviewnormal")
+        {
+            fVar18 = local_78;
+            bVar1 = Convert.ToBoolean(fVar18);
+            this.IsTopView = bVar1;
+            VVar22 = Vector3.zero;
+            fVar20 = VVar22.z;
+            fVar19 = VVar22.y;
+            fVar18 = VVar22.x;
+            BVar13 = BattleCamera.TargetType.VIEW_TRANSITION_NORMAL;
+            VVar22.y = fVar19;
+            VVar22.x = fVar18;
+            VVar22.z = fVar20;
+            VVar23 = Vector3.zero;
+            this.ApplyDestination(BVar13, VVar22, VVar23, (local_74) * (0.01f), UPTweenHelper.EasingType.EaseOut);
+            this._HNNMOHKAPBG_k__BackingField = false;
+            return;
+        }
+        else if (pSVar5 == "zoomend")
+        {
+            fVar20 = 0.0f;
+            IFADMMDOCOM = UPTweenHelper.EasingType.EaseOut;
+            fVar21 = (local_74) * (0.01f);
+            fVar18 = 0.0f;
+            fVar19 = 0.0f;
+            BVar13 = BattleCamera.TargetType.INIT_MOVE;
+            OBINPDIHABL.y = fVar19;
+            OBINPDIHABL.x = fVar18;
+            OBINPDIHABL.z = fVar20;
+            OPJNNAHODAA = Vector3.zero;
+            this.ApplyDestination(BVar13, OBINPDIHABL, OPJNNAHODAA, fVar21, IFADMMDOCOM);
+            return;
+        }
+        else if (pSVar5 == "zoomfollow")
+        {
+            pBVar11 = BattlePartyManager.Instance;
+            iVar3 = pBVar11.GetCurrentTurnActionPawnUID();
+            pBVar11 = BattlePartyManager.Instance;
+            pBVar12 = pBVar11.GetPawnByUID(iVar3, false);
+            bVar1 = pBVar12 == null;
+            if (bVar1)
+            {
+                return;
+            }
+            if ((pBVar12) != (null))
+            {
+                VVar22 = pBVar12.GetCurrentPosition();
+                this.EIABCHLKMKN.x = VVar22.x;
+                this.EIABCHLKMKN.y = VVar22.y;
+                this.EIABCHLKMKN.z = VVar22.z;
+                this._HNNMOHKAPBG_k__BackingField = true;
+                return;
+            }
+        }
+        else if (pSVar5 == "camerashake")
+        {
+            fVar18 = local_74;
+            iVar3 = Convert.ToInt32(fVar18);
+            this.Shake(iVar3);
+            return;
+        }
+        else if (pSVar5 == "zoomstartpos")
+        {
+            pBVar11 = BattlePartyManager.Instance;
+            iVar3 = pBVar11.GetCurrentTurnActionPawnUID();
+            pBVar11 = BattlePartyManager.Instance;
+            pBVar12 = pBVar11.GetPawnByUID(iVar3, false);
+            bVar1 = pBVar12 == null;
+            if (bVar1)
+            {
+                return;
+            }
+            pSVar10 = Stage.Instance;
+            iVar3 = pSVar10.GetCurrentMapWidth();
+            pSVar10 = Stage.Instance;
+            iVar4 = pSVar10.GetCurrentMapHeight();
+            local_88 = new((iVar3) * (0.5f), (iVar4) * (0.5f));
+            VVar24 = pBVar12.GetStandTile();
+            fVar20 = ((VVar24.x) - (local_88.x)) * ((this.PFEDCMEJBFF.x) * (5.0f));
+            VVar24 = pBVar12.GetStandTile();
+            fVar19 = VVar24.y;
+            fVar18 = local_88.y;
+        }
+        fVar19 = ((fVar19) - (fVar18)) * ((this.PFEDCMEJBFF.y) * (5.0f));
+        fVar18 = (fVar19) + (fVar19);
+        if ((0.0f) <= (fVar19))
+        {
+            fVar18 = fVar19;
+        }
+        VVar22 = pBVar12.GetCurrentPosition();
+        local_b0 = Vector3.zero;
+        other_00 = new(fVar20, 0, fVar18);
+        local_b0 = new(other_00.x, other_00.y, other_00.z);
+        b_01 = local_b0;
+        VVar22 = VVar22 + b_01;
+        VVar23 = this.GPICDGDIBDH.localPosition;
+        fVar18 = Vector3.Distance(VVar23, VVar22);
+        VVar23 = this.GPICDGDIBDH.localPosition;
+        VVar22 = Vector3.MoveTowards(VVar23, VVar22, (fVar18) * ((local_78) * (0.01f)));
+        fVar20 = VVar22.z;
+        fVar19 = VVar22.y;
+        fVar18 = VVar22.x;
+        BVar13 = BattleCamera.TargetType.PAWN_ZOOM;
+        fVar21 = (local_74) * (0.01f);
+        IFADMMDOCOM = (UPTweenHelper.EasingType)(int)local_7c;
+        OBINPDIHABL.y = fVar19;
+        OBINPDIHABL.x = fVar18;
+        OBINPDIHABL.z = fVar20;
+        OPJNNAHODAA = Vector3.zero;
+        this.ApplyDestination(BVar13, OBINPDIHABL, OPJNNAHODAA, fVar21, IFADMMDOCOM);
+        return;
+    }
+
+    public void Shake(int DACPJPKFMAG)
+    {
+        bool bVar1;
+        UPResourceManager this_00;
+        TableManager this_01;
+        string pSVar2;
+        CameraShakeAssetSettingData x;
+        BattlePartyManager pBVar3;
+        Camera pCVar4;
+        CameraShake this_02;
+        CameraShakeAssetData local_88;
+        int local_34;
+
+        local_34 = DACPJPKFMAG;
+        local_88 = null;
+        bVar1 = this.AGHJMKLDHPM.ContainsKey(DACPJPKFMAG);
+        if (!(bVar1))
+        {
+            this_00 = UPResourceManager.Instance;
+            this_01 = TableManager.Instance;
+            pSVar2 = this_01.GetCameraShakeAssetSettingDataFileName(DACPJPKFMAG);
+            x = this_00.LoadResource<CameraShakeAssetSettingData>(pSVar2, null, -(1), null, UPSoundManager.Type.None);
+            bVar1 = x == null;
+            if (bVar1)
+            {
+                pSVar2 = Inlined.FUN_024e61d4(local_34);
+                pSVar2 = string.Concat("BattleCamera.Shake. asset is null!!!  ", pSVar2);
+                LogClass.DebugLogWarning(pSVar2, null);
+                return;
+            }
+            if (x.mCameraShakeAssetData != (null))
+            {
+                this.AGHJMKLDHPM[DACPJPKFMAG] = x.mCameraShakeAssetData;
+            }
+        }
+        this.AGHJMKLDHPM.TryGetValue(DACPJPKFMAG, out local_88);
+        if ((local_88) != (null))
+        {
+            pBVar3 = BattlePartyManager.Instance;
+            pCVar4 = pBVar3.GetCurSkillCamera();
+            bVar1 = pCVar4 == null;
+            if (bVar1)
+            {
+                this_02 = this.DCPOOPPJIAE;
+            }
+            else
+            {
+                pBVar3 = BattlePartyManager.Instance;
+                pCVar4 = pBVar3.GetCurSkillCamera();
+                this_02 = pCVar4.GetComponent<CameraShake>();
+            }
+            this_02.Shake_1(local_88.shakeType, local_88.numberOfShakes, local_88.shakeAmount, (local_88.rotationAmount), local_88.distance, (local_88.speed), local_88.decay, local_88.uiShakeModifier, (local_88.multiplyByTimeScale));
+        }
+        return;
     }
 
     public void OnLeftMouseDown(Vector3 AOBHAHKJLNJ)

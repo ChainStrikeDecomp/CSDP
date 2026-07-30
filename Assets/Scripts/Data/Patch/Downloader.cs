@@ -216,7 +216,7 @@ public class Downloader : MonoBehaviour
             else
             {
                 this_00 = deleEventReceiver;
-                if (((1) < ((piVar7) - (1U))) || this_00 == null)
+                if ((piVar7 != 1 && piVar7 != 2) || this_00 == null)
                 {
                     pPVar2 = PCore.Instance;
                     pPVar2.SaveLocalInfo();

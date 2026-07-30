@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerInput : Object
+public class PlayerInput
 {
 
     public event Delegate_OnLButtonDown OnLButtonDownEvent;

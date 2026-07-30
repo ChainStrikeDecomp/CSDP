@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
+using static GameDefine;
 
 public class UI_Battle_RevivalSlot : MonoBehaviour
 {
@@ -142,4 +144,144 @@ public class UI_Battle_RevivalSlot : MonoBehaviour
         return;
     }
 
+    public void SetData(BattlePawn IGBLBAECHJP, bool LJGMDAPHJFO)
+    {
+        bool bVar2;
+        int iVar3;
+        ECHAR_ATTACK_RANGE_TYPE OMFLOJFMKNO;
+        EPARTY_TYPE NPOJGFKGIFE;
+        string pSVar4;
+        TableManager this_00;
+        GameObject pGVar6;
+        uint uVar7;
+        TweenScale[] pTVar8;
+        UnityEngine.Object pOVar9;
+        Collider this_01;
+        UISprite[] pUVar10;
+        UILabel this_02;
+        UISprite pUVar11;
+        bool uVar12;
+        int local_64;
+
+        iVar3 = IGBLBAECHJP.GetUID();
+        this._BMEKKHBMEKE_k__BackingField = iVar3;
+        iVar3 = IGBLBAECHJP.GetCharacterTableID();
+        var local_148 = IGBLBAECHJP.GetCostume();
+        var local_90 = local_148;
+        pSVar4 = UIUtilityClass.GetCharacterPortrait(iVar3, local_90);
+        UIUtilityClass.SetSprite(pSVar4, this.ADPGKHJFOIO);
+        uVar7 = 0;
+        while (true)
+        {
+            if ((this.MCAHEPGLOOO.Length) <= (uVar7))
+            {
+                break;
+            }
+            pUVar10 = this.MCAHEPGLOOO;
+            pGVar6 = pUVar10[uVar7].gameObject;
+            UtilityClass.SetActiveSafe(pGVar6, false);
+            uVar7 = (uVar7) + (1);
+        }
+        uVar7 = 0;
+        while (true)
+        {
+            iVar3 = IGBLBAECHJP.GetGrade();
+            if ((iVar3) <= (uVar7))
+            {
+                break;
+            }
+            this_00 = TableManager.Instance;
+            iVar3 = IGBLBAECHJP.GetCharacterTableID();
+            var local_148_1 = this_00.GetCharacterTable(iVar3);
+            pUVar10 = this.MCAHEPGLOOO;
+            pUVar11 = pUVar10[uVar7];
+            uVar12 = local_148_1.mIsAwaken;
+            if ((local_148_1.mLegendType) == ELEGEND_CHAR_TYPE.NONE)
+            {
+                pSVar4 = UIUtilityClass.GetSpriteName_Grade(uVar12);
+            }
+            else
+            {
+                pSVar4 = UIUtilityClass.GetSpriteName_GradeLegend(uVar12);
+            }
+            pUVar11.spriteName = pSVar4;
+            pUVar10 = this.MCAHEPGLOOO;
+            pGVar6 = pUVar10[uVar7].gameObject;
+            UtilityClass.SetActiveSafe(pGVar6, true);
+            uVar7 = (uVar7) + (1);
+        }
+        this_02 = this.JNOCGLGJCKH;
+        local_64 = IGBLBAECHJP.GetCurrentLevel();
+        pSVar4 = Inlined.FUN_024e61d4(local_64);
+        this_02.text = pSVar4;
+        pUVar11 = this.GBACGFILNNI;
+        OMFLOJFMKNO = IGBLBAECHJP.GetAttackRangeTypeEnum();
+        NPOJGFKGIFE = IGBLBAECHJP.GetPartyType();
+        pSVar4 = UIUtilityClass.GetSpriteName_Pattern_2(OMFLOJFMKNO, NPOJGFKGIFE, false);
+        pUVar11.spriteName = pSVar4;
+        this.OIGJDBCJMKP = LJGMDAPHJFO;
+        if (LJGMDAPHJFO)
+        {
+            pTVar8 = this.mTsEffects;
+            pGVar6 = pTVar8[0].gameObject;
+            UtilityClass.SetActiveSafe(pGVar6, true);
+            pOVar9 = this.CCLLAOJHONO;
+            bVar2 = pOVar9 != null;
+            if (!(bVar2))
+            {
+                bVar2 = IGBLBAECHJP.IsAppliedSpell(GameDefine.ESPELL_TYPE.CAN_NOT_REVIVAL, false);
+                if (bVar2)
+                {
+                    pGVar6 = this.LKELEBALAOA;
+                    UtilityClass.SetActiveSafe(pGVar6, true);
+                    pOVar9 = this.CCLLAOJHONO;
+                    bVar2 = pOVar9 != null;
+                    if (bVar2)
+                    {
+                        this.CCLLAOJHONO.enabled = false;
+                    }
+                }
+                return;
+            }
+            this_01 = this.CCLLAOJHONO;
+            bVar2 = false;
+        }
+        else
+        {
+            pOVar9 = this.CCLLAOJHONO;
+            bVar2 = pOVar9 != null;
+            if (!(bVar2))
+            {
+                bVar2 = IGBLBAECHJP.IsAppliedSpell(GameDefine.ESPELL_TYPE.CAN_NOT_REVIVAL, false);
+                if (bVar2)
+                {
+                    pGVar6 = this.LKELEBALAOA;
+                    UtilityClass.SetActiveSafe(pGVar6, true);
+                    pOVar9 = this.CCLLAOJHONO;
+                    bVar2 = pOVar9 != null;
+                    if (bVar2)
+                    {
+                        this.CCLLAOJHONO.enabled = false;
+                    }
+                }
+                return;
+            }
+            this_01 = this.CCLLAOJHONO;
+            bVar2 = true;
+        }
+        this_01.enabled = bVar2;
+        bVar2 = IGBLBAECHJP.IsAppliedSpell(GameDefine.ESPELL_TYPE.CAN_NOT_REVIVAL, false);
+        if (bVar2)
+        {
+            pGVar6 = this.LKELEBALAOA;
+            UtilityClass.SetActiveSafe(pGVar6, true);
+            pOVar9 = this.CCLLAOJHONO;
+            bVar2 = pOVar9 != null;
+            if (bVar2)
+            {
+                this.CCLLAOJHONO.enabled = false;
+            }
+        }
+        return;
+    }
 }

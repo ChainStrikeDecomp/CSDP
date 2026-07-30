@@ -3078,7 +3078,7 @@ public class UI_Ready : Base_UI_Ready
             GVar3 = pTVar5.GetAttackRangeType(GStack_200.mAttackRangeTableID);
             pGVar4 = GameInfo.Instance;
             auStack_148 = pGVar4.CurrentStage;
-            if ((int)GVar3 != ((auStack_148.mCompulsoryAttackRange) + (0x9cU)))
+            if ((int)GVar3 != ((auStack_148.mCompulsoryAttackRange) + (156)))
             {
                 this.ShowOverlapPopup_1(UI_Ready_Overlap.eMessageType.FOLLOWING_DUNGEON_DIRECTION);
                 return;

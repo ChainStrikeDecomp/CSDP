@@ -33,4 +33,20 @@ public class Helper
         return arg0;
     }
 
+    public static string GetDescription(string DACPJPKFMAG)
+    {
+        bool bVar1;
+        TableManager this_00;
+        string value;
+
+        this_00 = TableManager.Instance;
+        value = this_00.GetDescription(DACPJPKFMAG);
+        bVar1 = string.IsNullOrEmpty(value);
+        if (!(bVar1))
+        {
+            DACPJPKFMAG = value;
+        }
+        return DACPJPKFMAG;
+    }
+
 }

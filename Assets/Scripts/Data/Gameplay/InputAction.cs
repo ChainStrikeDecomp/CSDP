@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class InputAction : UnityEngine.Object
+public class InputAction
 {
     protected bool MOEOIJJBKLF;
     protected BattleParty NJOPLFPJECE;
@@ -106,6 +106,13 @@ public class InputAction : UnityEngine.Object
     public void NotifyPrepareRound()
     {
         this.InnerNotifyPrepareRound();
+        return;
+    }
+
+    public void DisableInput()
+    {
+        this.PAJNMPMGOBP = false;
+        this.InnerDisableInput();
         return;
     }
 }

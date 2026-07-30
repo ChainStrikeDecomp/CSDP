@@ -1,0 +1,149 @@
+{
+    "material": {
+        "materialName": "atlas_ingame",
+        "materialPath": "ui/atlas",
+        "materialOverrides": {
+            "_Color": "color(0.5, 0.5, 0.5, 0.5)",
+            "_MainTex": "texture(atlas_ingame, 1, 1, 0, 0)",
+            "_MaskTex": "texture(atlas_ingame-a, 1, 1, 0, 0)"
+        }
+    },
+    "shader": {
+        "shaderName": "UP/03_UI_AlphaMask",
+        "shaderFileName": "ui_alphamask",
+        "shaderPath": "shader/ui",
+        "shaderProperties": {
+            "_MainTex": "2D",
+            "_MaskTex": "2D",
+            "_Color": "Color"
+        }
+    },
+    "rect": "rect(0.5058594, 0.90234375, 0.1171875, 0.02734375)",
+    "bmFont": "font(32, 26, 120, 28, levelfont)",
+    "bmGlyphs": [
+        {
+            "index": 48,
+            "x": 13,
+            "y": 0,
+            "width": 11,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 9,
+            "channel": 15,
+            "kerning": []
+        },
+        {
+            "index": 49,
+            "x": 109,
+            "y": 0,
+            "width": 8,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 6,
+            "channel": 15,
+            "kerning": []
+        },
+        {
+            "index": 50,
+            "x": 25,
+            "y": 0,
+            "width": 11,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 9,
+            "channel": 15,
+            "kerning": []
+        },
+        {
+            "index": 51,
+            "x": 37,
+            "y": 0,
+            "width": 11,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 9,
+            "channel": 15,
+            "kerning": []
+        },
+        {
+            "index": 52,
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 10,
+            "channel": 15,
+            "kerning": []
+        },
+        {
+            "index": 53,
+            "x": 49,
+            "y": 0,
+            "width": 11,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 9,
+            "channel": 15,
+            "kerning": []
+        },
+        {
+            "index": 54,
+            "x": 61,
+            "y": 0,
+            "width": 11,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 9,
+            "channel": 15,
+            "kerning": []
+        },
+        {
+            "index": 55,
+            "x": 73,
+            "y": 0,
+            "width": 11,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 9,
+            "channel": 15,
+            "kerning": []
+        },
+        {
+            "index": 56,
+            "x": 85,
+            "y": 0,
+            "width": 11,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 9,
+            "channel": 15,
+            "kerning": []
+        },
+        {
+            "index": 57,
+            "x": 97,
+            "y": 0,
+            "width": 11,
+            "height": 24,
+            "offsetX": -1,
+            "offsetY": -1,
+            "advance": 9,
+            "channel": 15,
+            "kerning": []
+        }
+    ],
+    "atlas": "asset(atlas_ingame_A, ui/atlas/atlas_ingame_A, MonoBehaviour_2018_3)",
+    "dynamicFont": "asset(invalid)",
+    "fontSize": 16,
+    "fontStyle": 0
+}

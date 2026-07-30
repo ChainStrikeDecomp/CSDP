@@ -5,7 +5,7 @@ using UnityEngine;
 using static GameDefine;
 using static InputAction;
 
-public class BattleController : UnityEngine.Object
+public class BattleController
 {
     private bool MOEOIJJBKLF;
     private BattleParty NJOPLFPJECE;
@@ -1002,5 +1002,21 @@ public class BattleController : UnityEngine.Object
     public BattleController.EControlType GetControllerType()
     {
         return this.HFHOBOHMKPC;
+    }
+
+    public void DisableInput()
+    {
+        bool bVar1;
+        InputAction this_00;
+
+        bVar1 = this.JNOFPEBKJHB.ContainsKey(this.HFHOBOHMKPC);
+        if (!(bVar1))
+        {
+            return;
+        }
+        this.DPCAGCLAIDP = 0;
+        this_00 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
+        this_00.DisableInput();
+        return;
     }
 }

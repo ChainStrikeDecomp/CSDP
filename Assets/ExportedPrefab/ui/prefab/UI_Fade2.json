@@ -58,7 +58,7 @@
                         "mWidth": "int(1280)",
                         "mHeight": "int(1280)",
                         "mDepth": "int(1000)",
-                        "mMat": "asset(e_m_fade2, ui/fx_material/e_m_fade2, Material_2018_3)",
+                        "mMat": "asset(e_m_fade2, ui/fx_material/e_m_fade2, Material_2018_3, mat)",
                         "autoResizeBoxCollider": "bool(true)",
                         "hideIfOffScreen": "bool(false)",
                         "keepAspectRatio": "int(2)",
@@ -78,7 +78,7 @@
                         "topType": "int(1)",
                         "mRect": "rect(-0.5, -0.5, 2, 2)",
                         "mTexture": "asset(invalid)",
-                        "mShader": "asset(unlit - transparent colored, shaders/unlit - transparent colored, Shader_2018_3)",
+                        "mShader": "asset(unlit - transparent colored, shaders/unlit - transparent colored, Shader_2018_3, shader)",
                         "mBorder": "vec4(0, 0, 0, 0)",
                         "mFixedAspect": "bool(false)"
                     }
@@ -214,5 +214,6 @@
             }
         }
     ],
-    "materialDeps": []
+    "materialDeps": [],
+    "wasAutoImported": true
 }

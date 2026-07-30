@@ -120,7 +120,7 @@ public class InputAction_AI : InputAction
             {
                 return;
             }
-            Destroy(pPVar2);
+            //UnityEngine.Object.Destroy(pPVar2);
         }
         this.AOEIFPNOPBP = null;
         return;
@@ -1213,7 +1213,7 @@ public class InputAction_AI : InputAction
                 iVar2 = this_01[index];
                 iVar3 = Mathf.FloorToInt((iVar2) * (0.0001f));
                 pSVar10 = null;
-                if ((1) < ((iVar2) - (999U)))
+                if (iVar2 != 999 && iVar2 != 1000)
                 {
                     if (((iVar3) == (7)) || ((iVar3) == (1)))
                     {
@@ -1913,7 +1913,7 @@ public class InputAction_AI : InputAction
 
         this_00 = new();
         iVar2 = Mathf.FloorToInt((POALDBGOGKE) * (0.01f));
-        if ((1) < ((iVar2) - (7U)))
+        if (iVar2 != 7 && iVar2 != 8)
         {
             index = 0;
             while (true)

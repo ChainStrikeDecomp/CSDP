@@ -70,7 +70,7 @@ public class BattleParty
         this.PDPODKMDLOD = 0;
         if ((obj) != (null))
         {
-            UnityEngine.Object.Destroy(obj);
+            //UnityEngine.Object.Destroy(obj);
             this.OLLHKJLKODJ = null;
         }
         this.LGABNHJKCEG.Clear();
@@ -2856,5 +2856,99 @@ public class BattleParty
             iVar2 = 0;
         }
         return iVar2;
+    }
+
+    public void DisableController()
+    {
+        this.OLLHKJLKODJ.DisableInput();
+        return;
+    }
+
+    public void GotoState_Prepare_PatternAttack(int GAOMHIDIAED)
+    {
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPawnByUID(GAOMHIDIAED, true);
+        this_01.GotoState_Prepare_PatternAttack();
+        return;
+    }
+
+    public void GotoState_StartActiveSkill(int GAOMHIDIAED, int JAGFKANNONE, Vector2 ODLFELLHJPK)
+    {
+        EPARTY_TYPE bVar1;
+        bool bVar2;
+        int iVar3;
+        int IDAGPABMNKO;
+        EPARTY_TYPE GVar4;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        DungeonRankMissionManager this_02;
+        TableManager this_03;
+        UI_Battle pUVar5;
+        BattleChartManager this_04;
+        BattlePawnSkillStr GStack_2f0;
+        SkillTableLevelDataStr GStack_248;
+        BattlePawnSkillStr GStack_1c0;
+        BattlePawnSkillStr local_118;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPawnByUID(GAOMHIDIAED, false);
+        this_02 = DungeonRankMissionManager.Instance;
+        bVar1 = this.LOHAAKJEKDK;
+        iVar3 = this_01.GetCurrentActiveSkillIndex();
+        IDAGPABMNKO = this.PDPINFFHALN.Count;
+        this_02.NotifyStartActiveSkill(bVar1, GAOMHIDIAED, iVar3, IDAGPABMNKO);
+        if ((0) < (JAGFKANNONE))
+        {
+            iVar3 = this.PDPINFFHALN.Count;
+            if ((0) < (iVar3))
+            {
+                //this.PDPINFFHALN.Count;
+                iVar3 = this_01.GetCurrentActiveSkillIndex();
+                bVar2 = this_01.IsShowSkillNameWhenUseSkill(iVar3);
+                if (bVar2)
+                {
+                    pUVar5 = UI_Battle.Instance;
+                    iVar3 = this_01.GetCurrentActiveSkillIndex();
+                    local_118 = this_01.GetNormalSkill(iVar3, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                    GStack_1c0 = local_118;
+                    pUVar5.ShowSkillName(this_01, GStack_1c0);
+                }
+                GVar4 = this_01.GetPartyType();
+                if (GVar4 == (GameDefine.EPARTY_TYPE.USER))
+                {
+                    Quest.Manager.Counting(Quest.Enum.HighCond._143, 1);
+                }
+                this_01.GotoState_StartActiveSkill(JAGFKANNONE, true, ODLFELLHJPK);
+                this_04 = BattleChartManager.Instance;
+                this_04.NotifyUseActiveSkill(GAOMHIDIAED);
+                return;
+            }
+        }
+        iVar3 = this_01.GetCurrentActiveSkillIndex();
+        local_118 = this_01.GetNormalSkill(iVar3, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+        this_03 = TableManager.Instance;
+        GStack_248 = this_03.GetSkillTableLevelData(local_118.mTableID, local_118.mLevel);
+        iVar3 = this_01.GetCurrentActiveSkillIndex();
+        bVar2 = this_01.IsShowSkillNameWhenUseSkill(iVar3);
+        if (bVar2)
+        {
+            pUVar5 = UI_Battle.Instance;
+            iVar3 = this_01.GetCurrentActiveSkillIndex();
+            local_118 = this_01.GetNormalSkill(iVar3, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            GStack_2f0 = local_118;
+            pUVar5.ShowSkillName(this_01, GStack_2f0);
+        }
+        GVar4 = this_01.GetPartyType();
+        if (GVar4 == (GameDefine.EPARTY_TYPE.USER))
+        {
+            Quest.Manager.Counting(Quest.Enum.HighCond._143, 1);
+        }
+        this_01.GotoState_StartActiveSkill(JAGFKANNONE, false, ODLFELLHJPK);
+        this_04 = BattleChartManager.Instance;
+        this_04.NotifyUseActiveSkill(GAOMHIDIAED);
+        return;
     }
 }

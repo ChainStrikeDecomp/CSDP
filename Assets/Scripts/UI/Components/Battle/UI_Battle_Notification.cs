@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using static GameDefine;
 
 public class UI_Battle_Notification : MonoBehaviour
 {
@@ -88,5 +89,112 @@ public class UI_Battle_Notification : MonoBehaviour
             }
             yield break;
         }
+    }
+
+    public void SetData_NonMove(EPARTY_TYPE KEKGGPKAPND)
+    {
+        GameObject BGPFPBHEKJL;
+        TableManager this_00;
+        string LNENGBAHBKI;
+        IEnumerator routine;
+        string ppSVar1;
+        UILabel this_01;
+
+        if (KEKGGPKAPND > EPARTY_TYPE.ENEMY)
+        {
+            return;
+        }
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        if (KEKGGPKAPND == (GameDefine.EPARTY_TYPE.ENEMY))
+        {
+            this_01 = this.DDNLDGNMECP;
+            this_00 = TableManager.Instance;
+            ppSVar1 = "battle0002";
+        }
+        else
+        {
+            if (KEKGGPKAPND != (GameDefine.EPARTY_TYPE.USER))
+            {
+                this.StopAllCoroutines();
+                routine = this.OffNotification();
+                this.StartCoroutine(routine);
+                this.CJFHKOCHLFA.PlayForward();
+                return;
+            }
+            this_01 = this.DDNLDGNMECP;
+            this_00 = TableManager.Instance;
+            ppSVar1 = "battle0001";
+        }
+        LNENGBAHBKI = this_00.GetDescription(ppSVar1);
+        this_01.text = LNENGBAHBKI;
+        this.StopAllCoroutines();
+        routine = this.OffNotification();
+        this.StartCoroutine(routine);
+        this.CJFHKOCHLFA.PlayForward();
+        return;
+    }
+
+    public void SetData_NonRevival()
+    {
+        GameObject BGPFPBHEKJL;
+        TableManager this_00;
+        string LNENGBAHBKI;
+        IEnumerator routine;
+        UILabel this_01;
+
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this_01 = this.DDNLDGNMECP;
+        this_00 = TableManager.Instance;
+        LNENGBAHBKI = this_00.GetDescription("battle0007");
+        this_01.text = LNENGBAHBKI;
+        this.StopAllCoroutines();
+        routine = this.OffNotification();
+        this.StartCoroutine(routine);
+        this.CJFHKOCHLFA.PlayForward();
+        return;
+    }
+
+    public void SetData_Revival()
+    {
+        GameObject BGPFPBHEKJL;
+        TableManager this_00;
+        string LNENGBAHBKI;
+        IEnumerator routine;
+        UILabel this_01;
+
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this_01 = this.DDNLDGNMECP;
+        this_00 = TableManager.Instance;
+        LNENGBAHBKI = this_00.GetDescription("battle0006");
+        this_01.text = LNENGBAHBKI;
+        this.StopAllCoroutines();
+        routine = this.OffNotification();
+        this.StartCoroutine(routine);
+        this.CJFHKOCHLFA.PlayForward();
+        return;
+    }
+
+    public void SetData_RevivalAll()
+    {
+        GameObject BGPFPBHEKJL;
+        TableManager this_00;
+        string LNENGBAHBKI;
+        IEnumerator routine;
+        UILabel this_01;
+
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this_01 = this.DDNLDGNMECP;
+        this_00 = TableManager.Instance;
+        LNENGBAHBKI = this_00.GetDescription("battle0068");
+        this_01.text = LNENGBAHBKI;
+        this.StopAllCoroutines();
+        routine = this.OffNotification();
+        this.StartCoroutine(routine);
+        this.CJFHKOCHLFA.PlayForward();
+        return;
     }
 }

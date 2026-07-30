@@ -45,7 +45,7 @@ public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManage
             GStack_138 = pGVar1.CurrentStage;
             GVar2 = this_01.GetDungeonRankMissionTable(GStack_138.mRankMissionTableID);
         }
-        this.KHOCAHPCJIC = new();
+        this.KHOCAHPCJIC = new() { mDieMyPartyMemberUIDList = new() };
         this.PHHMJIBAMEJ = new();
         return;
     }

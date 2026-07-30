@@ -2,7 +2,7 @@ using System;
 using static GameDefine;
 using UnityEngine;
 
-public class BattlePawnStatus : UnityEngine.Object
+public class BattlePawnStatus
 {
     private BattlePawn PODKGCPKEGF;
     private GameDefine.BattlePawnStatStr IPHAGELHNPP;

@@ -384,7 +384,7 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
             }
             else
             {
-                if (((int)(iVar1) - (1U)) < (5))
+                if (((int)(iVar1) - (1)) >= 0 && ((int)(iVar1) - (1)) < (5))
                 {
                     PreProcessor();
                     this.SceneFadeOut(KAIGIGINLLJ, () => UPSceneManager_c_DisplayClass56_0__ChangeScene_b__0(iVar1, CEHDOIIFLBC));

@@ -10,8 +10,30 @@ public static class BattleUtility
 
     public static void SortPawnList_RealTimePvp(List<BattlePawn> KKKFKFCOAOM)
     {
-        throw new NotImplementedException();
+        GameDefine.ESTAGE_TYPE GVar1;
+        GameInfo this_01;
+
+        this_01 = GameInfo.Instance;
+        GVar1 = this_01.GetStageType();
+        if (GVar1 != ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            return;
+        }
+
+        KKKFKFCOAOM.Sort((BattlePawn PCOADJCPOEN, BattlePawn EDCIMDLOCGM) =>
+        {
+            var iVar2 = PCOADJCPOEN.GetUID();
+            var iVar3 = EDCIMDLOCGM.GetUID();
+            var iVar1 = 1;
+            if (iVar3 < iVar2)
+            {
+                iVar1 = -1;
+            }
+            return iVar1;
+        });
+        return;
     }
+
 
     static BattleUtility()
     {

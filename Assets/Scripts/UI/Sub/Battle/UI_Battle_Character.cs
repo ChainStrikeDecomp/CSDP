@@ -958,4 +958,60 @@ public class UI_Battle_Character : MonoBehaviour
         return;
     }
 
+    public void SelectFirstSkill()
+    {
+        bool bVar1;
+        IEnumerator routine;
+
+        bVar1 = this.MIOAPOCFEDA.IsCanUseSkill(false, false);
+        if (bVar1)
+        {
+            routine = this.StartSelectFirstSkill();
+        }
+        else
+        {
+            routine = this.StartSelectMove();
+        }
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    public IEnumerator StartSelectFirstSkill()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        UI_Battle_Character this_02;
+        UI_Battle_CharacterSkill[] pUVar3;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                this_02 = this;
+                DKPPOLODFOJ = -(1);
+                this_02.OffAllButton();
+                this_00 = BattlePartyManager.Instance;
+                this_01 = this_00.GetUserParty();
+                iVar1 = this_01.GetActionPoint();
+                if ((1) < (iVar1))
+                {
+                    pUVar3 = this_02.IMIGDKPGBNJ;
+                    pUVar3[0].SetCheck(true);
+                    pUVar3 = this_02.IMIGDKPGBNJ;
+                    this_02.SetSkill(pUVar3[0]);
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+    }
 }

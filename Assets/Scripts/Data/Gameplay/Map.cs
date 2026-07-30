@@ -5,7 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using static GameDefine;
 
-public class Map : UnityEngine.Object
+public class Map
 {
 
     private GameObject[] GKBBEBFIMKI;
@@ -1427,7 +1427,7 @@ public class Map : UnityEngine.Object
         if ((GVar1) < (GameDefine.EDevicePerformanceType.Normal))
         {
             obj = this.FKDEHPCOFPC;
-            Destroy(obj);
+            UnityEngine.Object.Destroy(obj);
             this_00 = UPResourceManager.Instance;
             this_00.ClearMemoryAndResource();
             return;
