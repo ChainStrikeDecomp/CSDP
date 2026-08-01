@@ -71,6 +71,26 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         }
     }
 
+    public float DungeonIntroSecondFade_Time
+    {
+        get
+        {
+            var pDVar3 = OOJHBADHOKK;
+            var pGVar2 = GameInfo.Instance;
+            var GStack_138 = pGVar2.CurrentStage;
+            var bVar1 = pDVar3.ContainsKey(GStack_138.mStage_type);
+            if (bVar1)
+            {
+                var BStack_1f8 = pDVar3[GStack_138.mStage_type];
+                if (BStack_1f8.mDungeonIntroSecondFade_Time.mIsOverride != false)
+                {
+                    return BStack_1f8.mDungeonIntroSecondFade_Time.mValue;
+                }
+            }
+            return OOJHBADHOKK[0].mDungeonIntroSecondFade_Time.mValue;
+        }
+    }
+
     public float DungeonIntroFirstFade_Time
     {
         get
@@ -1976,6 +1996,31 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
     public bool GetCurFrameExcuteFlict()
     {
         return this.mCurFrameExcuteFlict;
+    }
+
+    public void TransformViewGuildBossTurn(bool GINEAKGLDBL)
+    {
+        string ppSVar1;
+        bool bVar2;
+        string pSVar3;
+        string IPJKHGDPJFJ;
+        int local_38;
+
+        this.GNIABFHNKOG = GINEAKGLDBL;
+        bVar2 = this.IsTopView;
+        pSVar3 = "{0}_{1}_{2}";
+        ppSVar1 = "cameraviewtop";
+        if (!(bVar2))
+        {
+            ppSVar1 = "cameraviewnormal";
+        }
+        IPJKHGDPJFJ = ppSVar1;
+        var local_34 = 100.0f;
+        bVar2 = this.IsTopView;
+        local_38 = bVar2 ? 1 : 0;
+        pSVar3 = UtilityClass.StrFormat(pSVar3, IPJKHGDPJFJ, local_34, local_38);
+        this.PlayAnimation(pSVar3);
+        return;
     }
 
 }

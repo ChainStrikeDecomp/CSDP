@@ -197,4 +197,31 @@ public class UI_Battle_Portraits : MonoBehaviour
             uVar4 = (uVar4) + (1);
         }
     }
+
+    public void ReadyEffect()
+    {
+        GameObject pGVar1;
+        UI_Battle_PortraitSlot[] pUVar3;
+        uint uVar4;
+
+        pGVar1 = this.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        uVar4 = 0;
+        while (true)
+        {
+            if ((this.CIOICHDIEAK.Length) <= (uVar4))
+            {
+                return;
+            }
+            pUVar3 = this.CIOICHDIEAK;
+            if ((pUVar3.Length) <= (uVar4))
+            {
+                break;
+            }
+            pGVar1 = pUVar3[uVar4].gameObject;
+            UtilityClass.SetActiveSafe(pGVar1, false);
+            uVar4 = (uVar4) + (1);
+        }
+    }
+
 }

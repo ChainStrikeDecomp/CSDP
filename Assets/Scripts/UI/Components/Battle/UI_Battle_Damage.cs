@@ -463,4 +463,30 @@ public class UI_Battle_Damage : MonoBehaviour
         return;
     }
 
+    public void ShowSkillName(BattlePawn AJJEPFPPHON, BattlePawnSkillStr JLAEHBJFNMH)
+    {
+        GameObject pGVar1;
+        string BGJPPJGAGKJ;
+        UILabel this_00;
+        UISprite AFGHGGHIJIN;
+        Vector3 VVar2;
+
+        this.FILHEECGAEO = AJJEPFPPHON;
+        VVar2 = AJJEPFPPHON.GetCurrentPosition();
+        this.BDBIMBDFEOI = VVar2;
+        this.MoveToTarget();
+        BGJPPJGAGKJ = JLAEHBJFNMH.mIconNameStr;
+        AFGHGGHIJIN = this.HDMBABNAMBK.mSpIcon;
+        UIUtilityClass.SetSprite(BGJPPJGAGKJ, AFGHGGHIJIN);
+        this_00 = this.HDMBABNAMBK.mLbSkillName;
+        this_00.text = JLAEHBJFNMH.mNameStr;
+        pGVar1 = this.HDMBABNAMBK.mGoThis;
+        pGVar1 = pGVar1.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        pGVar1 = this.KBAIKKALGIM.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        this.KBAIKKALGIM.Play(true);
+        this.GHFBFNBOAMI = true;
+        return;
+    }
 }

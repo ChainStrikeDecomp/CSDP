@@ -1277,4 +1277,19 @@ public static class BattleUtility
         return iVar11;
     }
 
+    public static int ComparePawnSlotLow(BattlePawn PCOADJCPOEN, BattlePawn EDCIMDLOCGM)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        iVar2 = PCOADJCPOEN.GetSlotNumber();
+        iVar3 = EDCIMDLOCGM.GetSlotNumber();
+        iVar1 = -(1);
+        if ((iVar3) <= (iVar2))
+        {
+            iVar1 = 1;
+        }
+        return iVar1;
+    }
+
 }

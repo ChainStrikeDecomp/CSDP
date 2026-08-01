@@ -17,11 +17,11 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
 {
     private Dictionary<int, List<int>> JOLJKDCDGGA;
     public BattleParty HJLFDPCPHNE;
-    private BattleParty PEHHOGGPEND;
+    public BattleParty PEHHOGGPEND;
     private Dictionary<int, BattleParty> APIHALDILAG;
     private Dictionary<int, BattleParty> DIHDFGPMGMG;
     private Dictionary<int, BattleParty> MMBMMGCMMEA;
-    private Dictionary<int, BattleParty> LAIMNCMCEOJ;
+    public Dictionary<int, BattleParty> LAIMNCMCEOJ;
     private Dictionary<int, BattlePawn> NMLKKAGPBGP;
     private Dictionary<int, Dictionary<int, BattlePawn>> PHBAHNDBBNJ;
     private Dictionary<int, BattlePawn> CEEDLJABCOK;
@@ -6398,4 +6398,183 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         this.MGCMPNNPOAP = AGPPIFAPBJM;
         return;
     }
+
+    public void NotifyStartIdle()
+    {
+        int key;
+        Stage this_00;
+        Dictionary<int, List<int>> this_01;
+
+        this_01 = this.JOLJKDCDGGA;
+        this_00 = Stage.Instance;
+        key = this_00.CurrentRoundIndex;
+        Inlined.FUN_01a1a148(this, this_01[key]);
+        return;
+    }
+
+    public void ResetPawnInfoForAttack()
+    {
+        int iVar1;
+        List<BattlePawn> this_00;
+        BattlePawn this_01;
+        int index;
+
+        this_00 = this.GetCurrentRoundAllPawnList(false);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            this_01 = this_00[index];
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            this_01.Reset_Attack_EachTurn();
+            index = (index) + (1);
+        }
+    }
+
+    public void ResetValue_ByCoopAttackBonus()
+    {
+        BattleParty pBVar1;
+        pBVar1 = this.HJLFDPCPHNE;
+        pBVar1.DGCAJDFNEIH = 0;
+        pBVar1.CFBHHFIMKAF = 0;
+        pBVar1 = this.PEHHOGGPEND;
+        pBVar1.DGCAJDFNEIH = 0;
+        pBVar1.CFBHHFIMKAF = 0;
+        return;
+    }
+
+    public void DisableTurn(int AGPPIFAPBJM)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        Stage this_00;
+        BattleParty this_01;
+
+        this.ResetTargetMarkAllPawns();
+        this_00 = Stage.Instance;
+        this_00.HideTileTargetMarkAll();
+        bVar1 = this.LAIMNCMCEOJ.ContainsKey(AGPPIFAPBJM);
+        if (!(bVar1))
+        {
+            LogClass.DebugLog("UID�? �??�?? �??�?��?? DisableTurn�?? �??�?려고 �??�??.", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+            return;
+        }
+        this_01 = this.LAIMNCMCEOJ[AGPPIFAPBJM];
+        this_01.DisableTurn();
+        GVar2 = this.GetPartyType(AGPPIFAPBJM);
+        if (GVar2 != (GameDefine.EPARTY_TYPE.USER))
+        {
+            return;
+        }
+        this.OKNOEBAJFOH.Clear();
+        return;
+    }
+
+    public bool IsMemberAllDead(int AGPPIFAPBJM)
+    {
+        bool bVar1;
+        BattleParty this_00;
+
+        this_00 = this.LAIMNCMCEOJ[AGPPIFAPBJM];
+        bVar1 = this_00.IsMemberAllDead(false);
+        return bVar1;
+    }
+
+    public void NotifyEndTurn(int PHNKEIKDGBI)
+    {
+        BattleParty pBVar1;
+        pBVar1 = this.GetPartyByUID(PHNKEIKDGBI);
+        pBVar1.GKPGLEMPEIG = false;
+        return;
+    }
+
+    public void PlayStoryGimmickIdle()
+    {
+        int iVar1;
+        int iVar2;
+        BattleParty pBVar3;
+        BattlePawn pBVar4;
+        int iVar5;
+        int iVar6;
+
+        iVar1 = this.GetUserFriendPartyCount();
+        if ((0) < (iVar1))
+        {
+            iVar5 = 0;
+            do
+            {
+                pBVar3 = this.GetUserFriendPartyByIndex(iVar5);
+                iVar2 = pBVar3.GetMemberCount(false, true);
+                if ((0) < (iVar2))
+                {
+                    iVar6 = 0;
+                    do
+                    {
+                        pBVar4 = pBVar3.GetMemberByIndex(iVar6, false, true);
+                        pBVar4.NotifyStartIdle();
+                        iVar6 = (iVar6) + (1);
+                    } while ((iVar2) != (iVar6));
+                }
+                iVar5 = (iVar5) + (1);
+            } while ((iVar5) != (iVar1));
+        }
+        iVar1 = this.GetEnemyFriendPartyCount();
+        if ((0) < (iVar1))
+        {
+            iVar5 = 0;
+            do
+            {
+                pBVar3 = this.GetEnemyFriendPartyByIndex(iVar5);
+                if ((pBVar3.JPJEGFMPCKA) == (false))
+                {
+                    iVar2 = pBVar3.GetMemberCount(false, true);
+                    if ((0) < (iVar2))
+                    {
+                        iVar6 = 0;
+                        do
+                        {
+                            pBVar4 = pBVar3.GetMemberByIndex(iVar6, false, true);
+                            pBVar4.NotifyStartIdle();
+                            iVar6 = (iVar6) + (1);
+                        } while ((iVar2) != (iVar6));
+                    }
+                }
+                iVar5 = (iVar5) + (1);
+            } while ((iVar5) != (iVar1));
+        }
+        return;
+    }
+
+    public void ResetTargetMarkAllPawns()
+    {
+        int iVar1;
+        List<BattlePawn> this_00;
+        BattlePawn this_01;
+        int index;
+        this_00 = this.GetCurrentRoundAllPawnList(false);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            this_01 = this_00[index];
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            this_01.HideTargetMarkAll();
+            index = (index) + (1);
+        }
+    }
+
 }

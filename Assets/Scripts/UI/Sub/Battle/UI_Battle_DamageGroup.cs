@@ -301,4 +301,30 @@ public class UI_Battle_DamageGroup : BaseSubUI
         this_00.ShowSpellStr(AJJEPFPPHON, AGGGAEMKNJN, FGNBLEPEEJI);
         return;
     }
+
+    public void ShowSkillName(BattlePawn AJJEPFPPHON, BattlePawnSkillStr JLAEHBJFNMH)
+    {
+        bool bVar1;
+        bool uVar4;
+        UI_Battle_Damage this_00;
+        BattlePawnSkillStr GStack_2e0;
+        BattlePawnSkillStr GStack_190;
+
+        bVar1 = string.IsNullOrEmpty(JLAEHBJFNMH.mNameStr);
+        if (!(bVar1))
+        {
+            GStack_190 = AJJEPFPPHON.GetNormalSkill(0, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+            var auStack_e8 = GStack_190;
+            var auStack_238 = JLAEHBJFNMH;
+            uVar4 = auStack_e8.Equals(auStack_238);
+            if (!uVar4)
+            {
+                this_00 = this.GetFirstUI();
+                GStack_190 = JLAEHBJFNMH;
+                GStack_2e0 = GStack_190;
+                this_00.ShowSkillName(AJJEPFPPHON, GStack_2e0);
+            }
+        }
+        return;
+    }
 }

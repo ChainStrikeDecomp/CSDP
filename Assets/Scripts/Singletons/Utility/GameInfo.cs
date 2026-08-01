@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -1428,6 +1428,29 @@ public class GameInfo : SingletonT<GameInfo>
             bVar1 = true;
         }
         return bVar1;
+    }
+
+    internal bool IsUseWithdrawOffer()
+    {
+        throw new NotImplementedException();
+    }
+
+    public string GetDungeonUniqueID(int IDKBGMDNJGG)
+    {
+        bool bVar1;
+        DungeonStageObj local_68;
+
+        bVar1 = this.EEPHANMAIAA.ContainsKey(IDKBGMDNJGG);
+        if (bVar1)
+        {
+            local_68 = this.EEPHANMAIAA[IDKBGMDNJGG];
+        }
+        else
+        {
+            LogClass.DebugLogError("�??�? 고�?� �?��?�?? 찾�?? �?? �??�?�.", null);
+            local_68.mDungeonUniqueID = String.Empty;
+        }
+        return local_68.mDungeonUniqueID;
     }
 
 }

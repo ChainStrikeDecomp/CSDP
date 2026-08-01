@@ -1,6 +1,7 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Tutorial;
 using static GameDefine;
 
 public class TurnManager
@@ -519,4 +520,348 @@ public class TurnManager
         return;
     }
 
+    public void AddUserSpendTurnCount(bool LBPOPLMAHNH)
+    {
+        bool bVar1;
+        GameDefine.ETURN_START_TYPE GVar2;
+        EPARTY_TYPE GVar3;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetPartyByUID(this.NBLLHOJGJND);
+        GVar2 = this_01.GetTurnStartTypeEnum();
+        if ((GVar2) == (GameDefine.ETURN_START_TYPE.LATER_TURN))
+        {
+            this.AKMJAOJPLIJ = (this.AKMJAOJPLIJ) + (1);
+        }
+        GVar3 = this_01.GetPartyType();
+        bVar1 = GVar3 == (GameDefine.EPARTY_TYPE.USER);
+        if (LBPOPLMAHNH)
+        {
+            if (bVar1)
+            {
+                this.FIPLPPFNDNF = (this.FIPLPPFNDNF) + (1);
+                return;
+            }
+            GVar3 = this_01.GetPartyType();
+            bVar1 = GVar3 == (GameDefine.EPARTY_TYPE.USER_FRIEND);
+        }
+        if (!(bVar1))
+        {
+            return;
+        }
+        this.FIPLPPFNDNF = (this.FIPLPPFNDNF) + (1);
+        return;
+    }
+
+    public int DecideTurn(bool HJADNHHFABG, bool HNHAIEICCII, bool LBPOPLMAHNH)
+    {
+        bool bVar1;
+        int iVar2;
+        int index;
+        EPARTY_TYPE GVar3;
+        int iVar4;
+        EPARTY_TYPE OICJEJNOPHB;
+        GameDefine.EFRIEND_FOE_TYPE GVar5;
+        GameDefine.ESTAGE_TYPE GVar6;
+        BattlePartyManager pBVar7;
+        BattleParty pBVar8;
+        BattleCamera pBVar9;
+        object[] args;
+        string message;
+        UI_Battle pUVar13;
+        GameInfo this_00;
+        FollowCharacterBoneCamera this_01;
+        BattlePawn AJJEPFPPHON;
+        List<int> pLVar15;
+        int iVar16;
+        int local_68;
+        int local_64;
+
+        if ((HJADNHHFABG) || (HNHAIEICCII))
+        {
+            pLVar15 = this.BDMNOLPKPHA;
+            if ((this.NBLLHOJGJND) < (1))
+            {
+                iVar2 = pLVar15[0];
+                this.NBLLHOJGJND = iVar2;
+                if ((LBPOPLMAHNH) && ((this.IHONCMNPKAG) == EFRIEND_FOE_TYPE.FRIEND))
+                {
+                    this.AddUserSpendTurnCount(true);
+                    pUVar13 = UI_Battle.Instance;
+                    pUVar13.SetTrun();
+                }
+                iVar2 = this.BDMNOLPKPHA[0];
+                pLVar15 = this.BDMNOLPKPHA;
+                this.KFCKIPINCKF = iVar2;
+                iVar2 = 0;
+            }
+            else
+            {
+                iVar2 = pLVar15.IndexOf(this.NBLLHOJGJND);
+                iVar4 = this.BDMNOLPKPHA[iVar2];
+                this.NBLLHOJGJND = iVar4;
+                if ((LBPOPLMAHNH) && ((this.IHONCMNPKAG) == EFRIEND_FOE_TYPE.FRIEND))
+                {
+                    this.AddUserSpendTurnCount(true);
+                    pUVar13 = UI_Battle.Instance;
+                    pUVar13.SetTrun();
+                }
+                iVar4 = this.BDMNOLPKPHA[iVar2];
+                pLVar15 = this.BDMNOLPKPHA;
+                this.KFCKIPINCKF = iVar4;
+            }
+            iVar2 = pLVar15[iVar2];
+            return iVar2;
+        }
+        pLVar15 = this.BDMNOLPKPHA;
+        if ((this.ONLDEGNJKFE) == (false))
+        {
+            iVar2 = pLVar15.IndexOf(this.NBLLHOJGJND);
+            index = (iVar2) + (1);
+        }
+        else
+        {
+            pBVar7 = BattlePartyManager.Instance;
+            pBVar8 = pBVar7.GetUserParty();
+            iVar2 = pBVar8.GetUID();
+            index = pLVar15.IndexOf(iVar2);
+            this.ONLDEGNJKFE = false;
+        }
+        iVar2 = this.BDMNOLPKPHA.Count;
+        if ((iVar2) <= (index))
+        {
+            index = 0;
+        }
+        pBVar7 = BattlePartyManager.Instance;
+        GVar3 = pBVar7.GetPartyType(this.NBLLHOJGJND);
+        if (GVar3 != (GameDefine.EPARTY_TYPE.USER))
+        {
+            pBVar9 = BattleCamera.Instance;
+            pBVar9.MoveToDefault();
+        }
+        pLVar15 = new();
+        iVar16 = 0;
+        while (true)
+        {
+            iVar2 = this.BDMNOLPKPHA.Count;
+            if ((iVar2) <= (iVar16))
+            {
+                break;
+            }
+            pBVar7 = BattlePartyManager.Instance;
+            iVar2 = this.BDMNOLPKPHA[iVar16];
+            bVar1 = pBVar7.IsMemberAllDead(iVar2);
+            if (bVar1)
+            {
+                iVar2 = this.BDMNOLPKPHA[iVar16];
+                pLVar15.Add(iVar2);
+            }
+            iVar16 = (iVar16) + (1);
+        }
+        iVar2 = pLVar15.Count;
+        iVar4 = this.BDMNOLPKPHA.Count;
+        if ((iVar4) <= (iVar2))
+        {
+            args = new object[4];
+            args[0] = "모�?� �??�?��? �?� 죽�??�?� : ";
+            local_64 = pLVar15.Count;
+            args[1] = local_64;
+            args[2] = ", ";
+            local_68 = this.BDMNOLPKPHA.Count;
+            args[3] = local_68;
+            message = string.Concat(args);
+            LogClass.DebugLogError(message, null);
+        }
+        iVar16 = 0;
+        while (true)
+        {
+            iVar2 = pLVar15.Count;
+            if ((iVar2) <= (iVar16))
+            {
+                break;
+            }
+            iVar2 = pLVar15[iVar16];
+            iVar4 = this.BDMNOLPKPHA[index];
+            if ((iVar2) == (iVar4))
+            {
+                pBVar7 = BattlePartyManager.Instance;
+                pBVar8 = pBVar7.GetPartyByUID(iVar2);
+                GVar3 = pBVar8.GetPartyType();
+                if (GVar3 == EPARTY_TYPE.USER || GVar3 == EPARTY_TYPE.ENEMY)
+                {
+                    iVar2 = pBVar8.GetMemberCount(false, false);
+                    if ((0) < (iVar2))
+                    {
+                        pUVar13 = UI_Battle.Instance;
+                        pUVar13.ShowNotification_NonMove(GVar3);
+                    }
+                }
+                index = (index) + (1);
+                iVar2 = this.BDMNOLPKPHA.Count;
+                if ((iVar2) <= (index))
+                {
+                    index = 0;
+                }
+            }
+            iVar16 = (iVar16) + (1);
+        }
+        iVar2 = this.BDMNOLPKPHA[index];
+        this.NBLLHOJGJND = iVar2;
+        pBVar7 = BattlePartyManager.Instance;
+        GVar3 = pBVar7.GetPartyType(this.KFCKIPINCKF);
+        pBVar7 = BattlePartyManager.Instance;
+        OICJEJNOPHB = pBVar7.GetPartyType(this.NBLLHOJGJND);
+        GVar5 = BattleUtility.IsFriendOrFoe(GVar3, OICJEJNOPHB);
+        if (GVar5 != (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+        {
+            GVar5 = BattleUtility.IsFriendOrFoe(GameDefine.EPARTY_TYPE.USER, OICJEJNOPHB);
+            GVar3 = GameDefine.EPARTY_TYPE.USER;
+            if (GVar5 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+            {
+                GVar3 = GameDefine.EPARTY_TYPE.ENEMY;
+            }
+            pUVar13 = UI_Battle.Instance;
+            pUVar13.SetTurnEffect(GVar3);
+        }
+        this.KFCKIPINCKF = this.NBLLHOJGJND;
+        this_00 = GameInfo.Instance;
+        GVar6 = this_00.GetStageType();
+        if (GVar6 != ESTAGE_TYPE.GUILD_WAR_BOSS)
+        {
+            if ((this.BDMNOLPKPHA) != (null))
+            {
+                iVar2 = this.BDMNOLPKPHA[index];
+                return iVar2;
+            }
+            return 0;
+        }
+        pBVar7 = BattlePartyManager.Instance;
+        pBVar8 = pBVar7.GetPartyByUID(this.NBLLHOJGJND);
+        GVar3 = pBVar8.GetPartyType();
+        if (GVar3 == (GameDefine.EPARTY_TYPE.NEUTRAL))
+        {
+            pBVar9 = BattleCamera.Instance;
+            pBVar9.TransformViewGuildBossTurn(false);
+            this_01 = FollowCharacterBoneCamera.Instance;
+            AJJEPFPPHON = null;
+        }
+        else
+        {
+            GVar3 = pBVar8.GetPartyType();
+            if (GVar3 == (GameDefine.EPARTY_TYPE.USER))
+            {
+                pBVar9 = BattleCamera.Instance;
+                pBVar9.TransformViewGuildBossTurn(false);
+                this_01 = FollowCharacterBoneCamera.Instance;
+                AJJEPFPPHON = null;
+            }
+            else
+            {
+                GVar3 = pBVar8.GetPartyType();
+                if (GVar3 == (GameDefine.EPARTY_TYPE.USER_FRIEND))
+                {
+                    pBVar9 = BattleCamera.Instance;
+                    pBVar9.TransformViewGuildBossTurn(false);
+                    this_01 = FollowCharacterBoneCamera.Instance;
+                    AJJEPFPPHON = null;
+                }
+                else
+                {
+                    pBVar9 = BattleCamera.Instance;
+                    pBVar9.TransformViewGuildBossTurn(true);
+                    this_01 = FollowCharacterBoneCamera.Instance;
+                    pUVar13 = UI_Battle.Instance;
+                    AJJEPFPPHON = pUVar13.GetBoss();
+                }
+            }
+        }
+        this_01.SetCharacterBone(AJJEPFPPHON, false);
+        if ((this.BDMNOLPKPHA) != (null))
+        {
+            iVar2 = this.BDMNOLPKPHA[index];
+            return iVar2;
+        }
+        return iVar2;
+    }
+
+    public int GetLaterTurnPartyTurnSpendCountForSuddenDeath()
+    {
+        return this.AKMJAOJPLIJ;
+    }
+
+    public bool IsOverTurnLimit()
+    {
+        if (((0) < (this.GPKFDKBKMOD)) && ((this.GPKFDKBKMOD) <= (this.FIPLPPFNDNF)))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public void SetCurrentUserSpendTurnCountForCheatMode()
+    {
+        GameInfo pGVar1;
+        TableManager this_00;
+        StageStr GStack_230;
+        StageStr local_138;
+
+        pGVar1 = GameInfo.Instance;
+        local_138 = pGVar1.CurrentStage;
+        if ((local_138.mID) == (100))
+        {
+            if ((Flag._EFNADKFDPBN_k__BackingField) != (false))
+            {
+                this_00 = TableManager.Instance;
+                pGVar1 = GameInfo.Instance;
+                local_138 = pGVar1.CurrentStage;
+                GStack_230 = this_00.GetStage_1(local_138.mID);
+                this.FIPLPPFNDNF = GStack_230.mUserSpendTurn_Min;
+            }
+        }
+        return;
+    }
+
+    public void SetLastTurnParty(int AGPPIFAPBJM)
+    {
+        EPARTY_TYPE OICJEJNOPHB;
+        GameDefine.EFRIEND_FOE_TYPE GVar1;
+        BattlePartyManager this_00;
+
+        this_00 = BattlePartyManager.Instance;
+        OICJEJNOPHB = this_00.GetPartyType(AGPPIFAPBJM);
+        GVar1 = BattleUtility.IsFriendOrFoe(GameDefine.EPARTY_TYPE.USER, OICJEJNOPHB);
+        this.IHONCMNPKAG = GVar1;
+        return;
+    }
+
+    public void ReduceCurrentRoundLimitTurnCount(int BFIPFFPCNML)
+    {
+        int iVar1;
+        iVar1 = (this.FIPLPPFNDNF) + (BFIPFFPCNML);
+        if ((iVar1) < (this.GPKFDKBKMOD))
+        {
+            this.GPKFDKBKMOD = iVar1;
+        }
+        return;
+    }
+
+    public void SetContinueInfo()
+    {
+        TableManager this_00;
+        GameInfo this_01;
+        ChapterStr GStack_1b0;
+        StageStr GStack_128;
+
+        this_00 = TableManager.Instance;
+        this_01 = GameInfo.Instance;
+        GStack_128 = this_01.CurrentStage;
+        GStack_1b0 = this_00.GetChapter_1(GStack_128.mChapter_id);
+        this.ONLDEGNJKFE = true;
+        GStack_1b0.mcontinueAddTurn = (this.DAKPBILBPCK) + (GStack_1b0.mcontinueAddTurn);
+        this.DAKPBILBPCK = GStack_1b0.mcontinueAddTurn;
+        this.GPKFDKBKMOD = (this.GPKFDKBKMOD) + (GStack_1b0.mcontinueAddTurn);
+        return;
+    }
 }

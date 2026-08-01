@@ -285,4 +285,9 @@ public class WaveManager : SingletonT<WaveManager>
         iVar3 = Mathf.FloorToInt(iVar2);
         return iVar3;
     }
+
+    public int GetTotalWaveCount()
+    {
+        return this.EPOAGGCEHHO;
+    }
 }

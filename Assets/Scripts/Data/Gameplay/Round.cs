@@ -452,4 +452,10 @@ public class Round
         bVar1 = this.GCHBKAMHCHC.IsWarningTile(ILFONPCPNGD);
         return bVar1;
     }
+
+    public void ShowWarningTileEffect(int GIEFNOMKNBA, List<Vector2> LGFIPLCALIN)
+    {
+        this.GCHBKAMHCHC.ShowWarningTileEffect(GIEFNOMKNBA, LGFIPLCALIN);
+        return;
+    }
 }

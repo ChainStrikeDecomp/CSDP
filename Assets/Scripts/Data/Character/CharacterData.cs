@@ -745,4 +745,9 @@ public class CharacterData : MonoBehaviour
     {
         return this.IsPlayIdleAni;
     }
+
+    public float GetFollowCharacterBoneCamereRatio()
+    {
+        return this.mFollowCharacterBoneCamereRatio;
+    }
 }

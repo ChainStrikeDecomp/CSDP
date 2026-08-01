@@ -406,4 +406,34 @@ public class UI_Battle_Ap : MonoBehaviour
         return VVar5;
     }
 
+    public void ReadyEffect_Player()
+    {
+        this.IINLFHHJDEC.PlayForward();
+        return;
+    }
+
+    public void ShowMultiActionMode(EPARTY_TYPE EODEHPPLFGM, bool ONABENKMFJP)
+    {
+        GameObject pGVar1;
+        switch (EODEHPPLFGM)
+        {
+            case GameDefine.EPARTY_TYPE.USER:
+            case GameDefine.EPARTY_TYPE.USER_FRIEND:
+                pGVar1 = this.GCOOLHBFNKK;
+                UtilityClass.SetActiveSafe(pGVar1, ONABENKMFJP);
+                if (ONABENKMFJP)
+                {
+                    SoundHelper.Play("se_battle_rage", 0.0f);
+                    return;
+                }
+                break;
+            case GameDefine.EPARTY_TYPE.ENEMY:
+            case GameDefine.EPARTY_TYPE.ENEMY_FRIEND:
+                pGVar1 = this.PLCLOIJKDPG;
+                UtilityClass.SetActiveSafe(pGVar1, ONABENKMFJP);
+                return;
+        }
+        return;
+    }
+
 }

@@ -2813,4 +2813,216 @@ public class UI_Battle : BaseMainUI
         this_01.SetPriority(IGBLBAECHJP);
         return;
     }
+
+    public void NotifyEnableTurn()
+    {
+        bool bVar1;
+        UI_Battle_Btn_BossSkill x;
+
+        x = this.NLLBMHGJLPL;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.NLLBMHGJLPL.Refresh();
+            return;
+        }
+        return;
+    }
+
+    public void ReadyPortraitsEffect()
+    {
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        GameInfo pGVar3;
+        GameObject this_00;
+
+        pGVar3 = GameInfo.Instance;
+        bVar1 = pGVar3.IsAutoBattle;
+        if (!(bVar1))
+        {
+            this.CIOICHDIEAK.SetData();
+            this.CIOICHDIEAK.ReadyEffect();
+            this.PAAJNDFDNIJ.ReadyEffect_Player();
+        }
+        pGVar3 = GameInfo.Instance;
+        GVar2 = pGVar3.GetStageType();
+        if (GVar2 == ESTAGE_TYPE.WORLD_BOSS_ATTACK)
+        {
+            this.UpdateWorldBossAttackHP();
+            this_00 = this.LKDIGAIMHPM;
+            bVar1 = true;
+        }
+        else
+        {
+            this_00 = this.LKDIGAIMHPM;
+            bVar1 = false;
+        }
+        this_00.SetActive(bVar1);
+        return;
+    }
+
+    public void SendTurnWorldBossAttack()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void SendTurnWorldBoss()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void SetTrun()
+    {
+        this.MOCLJFOGDJK.SetTurn();
+        return;
+    }
+
+    public void ShowAp(bool ONABENKMFJP)
+    {
+        this.PAAJNDFDNIJ.Hide(!ONABENKMFJP);
+        return;
+    }
+
+    public void HideStartBoss()
+    {
+        bool bVar1;
+        BattlePawn x;
+        GameInfo this_00;
+        StageStr GStack_128;
+
+        x = GetBoss();
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this_00 = GameInfo.Instance;
+            GStack_128 = this_00.CurrentStage;
+            if ((GStack_128.mStage_type) == ESTAGE_TYPE.GUILD_WAR_BOSS)
+            {
+                this.EHELOCNHMKG.HideBoss();
+            }
+            else
+            {
+                this.CJMHJIDDGLG.HideBoss();
+            }
+        }
+        return;
+    }
+
+    public void SetArenaWaitingTime(EPARTY_TYPE KEKGGPKAPND, float IJMABHLMILL)
+    {
+        this.KLJPALPBHBF.SetGauge(KEKGGPKAPND, IJMABHLMILL);
+        return;
+    }
+
+    public void SetTurnEffect(EPARTY_TYPE KEKGGPKAPND)
+    {
+        this.MOCLJFOGDJK.SetTurnEffect(KEKGGPKAPND);
+        return;
+    }
+
+    public void ShowMission()
+    {
+        this.MOCLJFOGDJK.SetMission();
+        return;
+    }
+
+    public void ShowMultiActionMode(EPARTY_TYPE MHFOPKHOGND, bool ONABENKMFJP)
+    {
+        ushort uVar1;
+        RealTimePvPManager.EREALTIMEPVP_STATE RVar2;
+        GameObject BGPFPBHEKJL;
+        RealTimePvPManager pRVar3;
+
+        BGPFPBHEKJL = this.MANOHKJIALD.gameObject;
+        if (ONABENKMFJP)
+        {
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            this.MANOHKJIALD.Show(MHFOPKHOGND);
+        }
+        else
+        {
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        }
+        pRVar3 = RealTimePvPManager.Instance;
+        RVar2 = pRVar3.GetRealTimePvpState();
+        if ((RVar2) != (RealTimePvPManager.EREALTIMEPVP_STATE.WATCHING))
+        {
+            pRVar3 = RealTimePvPManager.Instance;
+            RVar2 = pRVar3.GetRealTimePvpState();
+            if ((RVar2) != (RealTimePvPManager.EREALTIMEPVP_STATE.REPLAY))
+            {
+                this.PAAJNDFDNIJ.ShowMultiActionMode(MHFOPKHOGND, ONABENKMFJP);
+                return;
+            }
+        }
+        this.LLOEIJDHKJA.ShowMultiActionMode(MHFOPKHOGND, ONABENKMFJP);
+        return;
+    }
+
+    public void ShowSkillName(BattlePawn AJJEPFPPHON, BattlePawnSkillStr JLAEHBJFNMH)
+    {
+        UI_Battle_DamageGroup this_00;
+        BattlePawnSkillStr GStack_180;
+
+        this_00 = this.EEJAPJPGIDP;
+        var auStack_d8 = JLAEHBJFNMH;
+        GStack_180 = auStack_d8;
+        this_00.ShowSkillName(AJJEPFPPHON, GStack_180);
+        return;
+    }
+
+    public void ShowTurnOver()
+    {
+        this.NOILKHIOAJJ.Show();
+        return;
+    }
+
+    public void RefreshGoal()
+    {
+        this.MGPNDHJMMLA.Refresh();
+        return;
+    }
+
+    public void ShowArenaWaitingTime(bool ONABENKMFJP)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.KLJPALPBHBF.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, ONABENKMFJP);
+        return;
+    }
+
+    public void ShowCoopAtt(BattlePawn IGBLBAECHJP)
+    {
+        UI_Battle_Hp this_00;
+        this_00 = this.GetHpBar(IGBLBAECHJP);
+        this_00.ShowCoopAtt();
+        return;
+    }
+
+    public void ShowNotification_Attack(BattlePawn AJJEPFPPHON)
+    {
+        this.CHOGLBOFJJG.SetData_Attack(AJJEPFPPHON);
+        return;
+    }
+
+    public void ShowResult()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ShowSuddenDeath()
+    {
+        this.PMLCNDOBEOO.Show();
+        return;
+    }
+
+    internal bool GetActive_RepeatBattle()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void TurnOff_RepeatBattle()
+    {
+        throw new NotImplementedException();
+    }
 }

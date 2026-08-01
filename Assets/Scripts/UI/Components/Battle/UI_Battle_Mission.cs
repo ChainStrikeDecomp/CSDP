@@ -271,4 +271,50 @@ public class UI_Battle_Mission : MonoBehaviour
         return;
     }
 
+    public void SetMission()
+    {
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = this.FONCBAECJDO;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        return;
+    }
+
+    public void SetTurnEffect(EPARTY_TYPE KEKGGPKAPND)
+    {
+        GameObject pGVar1;
+        UILabel this_00;
+
+        this.AALDCDDFMKD.ResetToBeginning();
+        this.AALDCDDFMKD.PlayForward();
+        if (KEKGGPKAPND == (GameDefine.EPARTY_TYPE.ENEMY))
+        {
+            pGVar1 = this.FFONEEEFPJM.gameObject;
+            UtilityClass.SetActiveSafe(pGVar1, false);
+            pGVar1 = this.OGKHPNMJJAD.gameObject;
+            UtilityClass.SetActiveSafe(pGVar1, false);
+            pGVar1 = this.BFEDHGCFPBE.gameObject;
+            UtilityClass.SetActiveSafe(pGVar1, true);
+            this.BFEDHGCFPBE.Play(true);
+            this_00 = this.DIINCFKAODF;
+        }
+        else
+        {
+            if (KEKGGPKAPND != (GameDefine.EPARTY_TYPE.USER))
+            {
+                return;
+            }
+            pGVar1 = this.BFEDHGCFPBE.gameObject;
+            UtilityClass.SetActiveSafe(pGVar1, false);
+            pGVar1 = this.DIINCFKAODF.gameObject;
+            UtilityClass.SetActiveSafe(pGVar1, false);
+            pGVar1 = this.FFONEEEFPJM.gameObject;
+            UtilityClass.SetActiveSafe(pGVar1, true);
+            this.FFONEEEFPJM.Play(true);
+            this_00 = this.OGKHPNMJJAD;
+        }
+        pGVar1 = this_00.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        return;
+    }
 }

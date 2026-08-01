@@ -3271,4 +3271,10 @@ public class Pawn : MonoBehaviour
         return NFKJJIJFEDH;
     }
 
+    public float GetFollowCharacterBoneCamereRatio()
+    {
+        float fVar1;
+        fVar1 = this.EHOLBFPCOKE.GetFollowCharacterBoneCamereRatio();
+        return fVar1;
+    }
 }

@@ -167,4 +167,15 @@ public class ReplayManager : SingletonT<ReplayManager>
     {
         throw new NotImplementedException();
     }
+
+    public bool GetBattleContinue()
+    {
+        return this.CPGCGFDPFIL;
+    }
+
+    public void ResetBattleContinue()
+    {
+        this.CPGCGFDPFIL = false;
+        return;
+    }
 }

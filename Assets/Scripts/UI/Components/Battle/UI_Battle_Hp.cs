@@ -1550,4 +1550,13 @@ public class UI_Battle_Hp : MonoBehaviour
         return;
     }
 
+    public void ShowCoopAtt()
+    {
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = this.PIIGDBGAGHG.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this.PIIGDBGAGHG.Play(true);
+        return;
+    }
 }

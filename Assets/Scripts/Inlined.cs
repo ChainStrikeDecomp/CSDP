@@ -6,6 +6,7 @@ using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using static BattleRule;
 using static GameDefine;
 using static UPResourceManager;
 
@@ -1426,5 +1427,163 @@ public static class Inlined
             } while (uVar4);
         }
         return;
+    }
+
+    internal static void FUN_01a1a148(BattlePartyManager unaff_x19, List<int> param_1)
+    {
+        var index = 0;
+        while(true)
+        {
+            var iVar1 = param_1.Count;
+            if (iVar1 < index)
+            {
+                return;
+            }
+            iVar1 = param_1[index];
+            var this_00 = unaff_x19.LAIMNCMCEOJ;
+            var this_01 = this_00[iVar1];
+            this_01.SetEnableCheckIdle(true);
+            index = index + 1;
+        }
+    }
+
+    internal static void FUN_020f2cdc(BattleRule unaff_x19)
+    {
+        BattleRule.EBATTLE_RULE_STATE BJEPGOLHPMH;
+
+        var this_xx = BattlePartyManager.Instance;
+        var iVar2 = unaff_x19.ECHLHPKPELI.GetCurrentTurnPartyUID();
+        var this_00 = this_xx.GetPartyByUID(iVar2);
+        iVar2 = this_00.GetMemberCount(false, false);
+
+        if (0 < iVar2)
+        {
+            var iVar3 = 0;
+            do
+            {
+                var this_01 = this_00.GetMemberByIndex(iVar3, false, false);
+                var bVar1 = this_01.IsCanUsePassiveSkill_TurnEnd1();
+                if (bVar1)
+                {
+                    var this_02 = unaff_x19.FLCJADDDCIE;
+                    var item = this_01.GetUID();
+                    this_02.Add(item);
+                }
+                iVar3 = iVar3 + 1;
+            } while (iVar2 != iVar3);
+        }
+
+        iVar2 = unaff_x19.FLCJADDDCIE.Count;
+        if (0 < iVar2)
+        {
+            var iVar3 = unaff_x19.FLCJADDDCIE.Count;
+            if (iVar3 < iVar2)
+            {
+                iVar2 = unaff_x19.FLCJADDDCIE[unaff_x19.PELCFJHFEDC];
+                unaff_x19.FDMIJBFFOMO = iVar2;
+                unaff_x19.PELCFJHFEDC += 1;
+                unaff_x19.IEDLEDCBPCA = BattleRule.EBATTLE_RULE_STATE.ActivePassive_TurnEnd1;
+                if (0.0f < unaff_x19.LKMMLKABHEH)
+                {
+                    iVar2 = 0x14;
+                    unaff_x19.MHGKEHIOKCN = (BattleRule.EBATTLE_RULE_STATE)iVar2;
+                    return;
+                }
+                BJEPGOLHPMH = BattleRule.EBATTLE_RULE_STATE.SetInfo_SkillReAct;
+                unaff_x19.SetState(BJEPGOLHPMH);
+                return;
+            }
+        }
+        if (0.0 < unaff_x19.LKMMLKABHEH)
+        {
+            iVar2 = 0x14;
+            unaff_x19.MHGKEHIOKCN = (BattleRule.EBATTLE_RULE_STATE)iVar2;
+            return;
+        }
+        BJEPGOLHPMH = BattleRule.EBATTLE_RULE_STATE.ActivePassive_TurnEnd2;
+        unaff_x19.SetState(BJEPGOLHPMH);
+        return;
+    }
+
+    internal static DungeonClearMissionManager.EDUNGEON_CLEAR_RESULT_TYPE FUN_018d4868(DungeonClearMissionManager dungeonClearMissionManager)
+    {
+        var pBVar5 = BattlePartyManager.Instance;
+        var iVar1 = pBVar5.GetEnemyFriendPartyCount();
+        if (0 < iVar1)
+        {
+            var iVar10 = 0;
+            var iVar8 = 0;
+            do
+            {
+                var pBVar6 = pBVar5.GetEnemyFriendPartyByIndex(iVar8);
+                var iVar2 = pBVar6.GetMemberCount(true, true);
+                if (0 < iVar2)
+                {
+                    var iVar9 = 0;
+                    do
+                    {
+                        var pBVar7 = pBVar6.GetMemberByIndex(iVar9, true, true);
+                        var GVar3 = pBVar7.GetCharacterTypeEnum();
+                        if (GVar3 == ECHARACTER_TYPE.GIMMICK_TOWER)
+                        {
+                            var iVar4 = pBVar7.GetPlacementTableID();
+                            if (0 < iVar4)
+                            {
+                                iVar10 = iVar10 + 1;
+                            }
+                        }
+                        iVar9 += 1;
+                    } while (iVar2 != iVar9);
+                }
+                iVar8 += 1;
+            } while (iVar8 != iVar1);
+            if (0 < iVar1)
+            {
+                var iVar9 = 0;
+                var iVar8_1 = 0;
+                do
+                {
+                    var pBVar6 = pBVar5.GetEnemyFriendPartyByIndex(iVar8_1);
+                    var iVar2 = pBVar6.GetDeadMemberCount(true);
+                    if (0 < iVar2)
+                    {
+                        var IDMNGAEOCBB = 0;
+                        do
+                        {
+                            var pBVar7 = pBVar6.GetDeadMemberByIndex(IDMNGAEOCBB, true);
+                            var GVar3 = pBVar7.GetCharacterTypeEnum();
+                            if (GVar3 == ECHARACTER_TYPE.GIMMICK_TOWER)
+                            {
+                                var iVar4 = pBVar7.GetPlacementTableID();
+                                if (0 < iVar4)
+                                {
+                                    iVar9 += 1;
+                                }
+                            }
+                            IDMNGAEOCBB += 1;
+                        } while (iVar2 != IDMNGAEOCBB);
+                    }
+                    iVar8_1 += 1;
+                    if (iVar8_1 == iVar1)
+                    {
+                        return iVar10 <= iVar9 ? DungeonClearMissionManager.EDUNGEON_CLEAR_RESULT_TYPE.SUCCESS : DungeonClearMissionManager.EDUNGEON_CLEAR_RESULT_TYPE.NONE;
+                    }
+                } while (true);
+            }
+        }
+        return DungeonClearMissionManager.EDUNGEON_CLEAR_RESULT_TYPE.NONE;
+    }
+
+    internal static void FUN_020f2cd4(List<BattlePawn> param_1)
+    {
+        var index = 0;
+        while (true)
+        {
+            var iVar1 = param_1.Count;
+            if (iVar1 <= index) return;
+            var this_00 = param_1[index];
+            this_00.ActivatePassiveSkill_PreMissionCheck_2();
+            index += 1;
+        }
     }
 }

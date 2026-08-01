@@ -112,4 +112,13 @@ public class UI_Battle_Boss_Appear_Big : BaseSubUI
             yield break;
         }
     }
+
+    public void HideBoss()
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        this.StopAllCoroutines();
+        return;
+    }
 }

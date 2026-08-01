@@ -201,6 +201,101 @@ public class FollowCharacterBoneCamera : MonoSingletonT<FollowCharacterBoneCamer
             }
             yield break;
         }
+    }
 
+    public void SetCharacterBone(Pawn AJJEPFPPHON, bool MDKLBFLKIAG)
+    {
+        bool bVar1;
+        Object x;
+        IEnumerator routine;
+        bVar1 = AJJEPFPPHON == null;
+        if (!(bVar1))
+        {
+            x = AJJEPFPPHON.GetRootBoneTransform();
+            bVar1 = x == null;
+            if (!(bVar1))
+            {
+                routine = this.CoroutineSetCharacterBone(AJJEPFPPHON, MDKLBFLKIAG);
+                this.StartCoroutine(routine);
+                return;
+            }
+        }
+        this.NJIALGODNHG = null;
+        return;
+    }
+
+    public IEnumerator CoroutineSetCharacterBone(Pawn pawn, bool initPosition)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        Transform pTVar2;
+        Pawn pPVar3;
+        List<Vector3> this_00;
+        FollowCharacterBoneCamera pFVar4;
+        float fVar5;
+        Vector3 VVar6;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                pFVar4 = this;
+                DKPPOLODFOJ = -(1);
+                pTVar2 = pFVar4.PEJONOPCOJM;
+                bVar1 = pTVar2 == null;
+                if (!(bVar1))
+                {
+                    pTVar2 = pFVar4.PEJONOPCOJM.transform;
+                    bVar1 = pTVar2 == null;
+                    if (!(bVar1))
+                    {
+                        pPVar3 = pawn;
+                        bVar1 = pPVar3 == null;
+                        if (!(bVar1))
+                        {
+                            if ((initPosition) != (false))
+                            {
+                                pTVar2 = pFVar4.PEJONOPCOJM.transform;
+                                pTVar2.localPosition = pFVar4.BJHIKEOFGKP;
+                            }
+                            pTVar2 = pFVar4.PEJONOPCOJM.transform;
+                            VVar6 = pTVar2.localPosition;
+                            pTVar2 = pFVar4.PEJONOPCOJM;
+                            pFVar4.NEAFFGOLGCB = VVar6;
+                            pTVar2 = pTVar2.transform;
+                            pTVar2.localPosition = pFVar4.NEAFFGOLGCB;
+                            pPVar3 = pawn;
+                            pTVar2 = pPVar3.GetRootBoneTransform();
+                            pFVar4.NJIALGODNHG = pTVar2;
+                            VVar6 = Vector3.zero;
+                            pFVar4.ICPOJHDAAJM = VVar6;
+                            VVar6 = Vector3.zero;
+                            this_00 = pFVar4.LAINIDGJOOJ;
+                            pFVar4.JIKPKLJCJCH = VVar6;
+                            if ((this_00) != (null))
+                            {
+                                this_00.Clear();
+                                pPVar3 = pawn;
+                                if ((pPVar3) != (null))
+                                {
+                                    fVar5 = pPVar3.GetFollowCharacterBoneCamereRatio();
+                                    pFVar4.BAJLNEIAJJJ = fVar5;
+                                    yield break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
     }
 }
