@@ -123,6 +123,7 @@ public class BattlePawnStatus
             iVar8 = Mathf.FloorToInt((iVar9 * iVar8 * iVar10) * 0.001f);
             SetHPValue_Table(iVar1 + iVar3 + iVar2 + iVar11 + iVar4 + iVar5 + iVar6 + iVar7 + iVar8);
             SetHPValue_Origin(iVar1 + iVar3 + iVar2 + iVar11 + iVar4 + iVar5 + iVar6 + iVar7 + iVar8);
+            GJDOHNNONPF.mHPValue = BFIPKDKNEIG.mHPValue;
 
             iVar3 = IPHAGELHNPP.mDefenseValue;
             iVar1 = KGDENFNJNOO.mEquipStat.mDefenseValue;
