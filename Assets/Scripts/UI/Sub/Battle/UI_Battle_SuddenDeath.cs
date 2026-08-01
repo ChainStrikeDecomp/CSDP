@@ -90,4 +90,119 @@ public class UI_Battle_SuddenDeath : BaseSubUI
         return;
     }
 
+    public void Show()
+    {
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        int iVar3;
+        TableManager pTVar4;
+        GameInfo pGVar5;
+        BattleRule pBVar6;
+        string FJIFEIABLFE;
+        int piVar7;
+        string ppSVar8;
+        GameObject pGVar9;
+        Animation pAVar10;
+        UILabel this_00;
+        string pSVar11;
+        int iStack_48;
+        int iStack_44;
+
+        pGVar9 = this.KKOJDOGJGBK;
+        UtilityClass.SetActiveSafe(pGVar9, true);
+        pGVar9 = this.CJFHKOCHLFA.gameObject;
+        pGVar9.SetActive(true);
+        this.CJFHKOCHLFA.ResetToBeginning();
+        this.CJFHKOCHLFA.PlayForward();
+        pTVar4 = TableManager.Instance;
+        bVar1 = pTVar4.IsBlockedFunctionControl("201_7_4");
+        if (!(bVar1))
+        {
+            if ((this.OPHLMJDDDIN) == (0))
+            {
+                pGVar5 = GameInfo.Instance;
+                GVar2 = pGVar5.GetStageType();
+                if (GVar2 == GameDefine.ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                {
+                    pAVar10 = this.MDBHEJDOKFK;
+                    pSVar11 = this.KDGGBKLPGHI;
+                    ppSVar8 = "Ani_Battle_SuddenDeath_02{0}";
+                }
+                else
+                {
+                    pGVar5 = GameInfo.Instance;
+                    GVar2 = pGVar5.GetStageType();
+                    if (GVar2 == GameDefine.ESTAGE_TYPE.RIVAL)
+                    {
+                        pAVar10 = this.MDBHEJDOKFK;
+                        pSVar11 = this.KDGGBKLPGHI;
+                        ppSVar8 = "Ani_Battle_SuddenDeath_02{0}";
+                    }
+                    else
+                    {
+                        pAVar10 = this.MDBHEJDOKFK;
+                        pSVar11 = this.KDGGBKLPGHI;
+                        ppSVar8 = "Ani_Battle_SuddenDeath_01{0}";
+                    }
+                }
+                pSVar11 = UtilityClass.StrFormat(ppSVar8, pSVar11);
+                pAVar10.Play(pSVar11);
+            }
+            pBVar6 = BattleRule.Instance;
+            iVar3 = pBVar6.GetSuddenDeathValue();
+            this_00 = this.CPJBNAHENGN;
+            pTVar4 = TableManager.Instance;
+            pSVar11 = pTVar4.GetDescription("sudden_death_01");
+            iStack_44 = iVar3;
+            pTVar4 = TableManager.Instance;
+            FJIFEIABLFE = pTVar4.GetDescription("battle0054");
+            pSVar11 = UtilityClass.StrFormat("{0} {1}% {2}", pSVar11, iStack_44, FJIFEIABLFE);
+            this_00.text = pSVar11;
+            this.OPHLMJDDDIN = (this.OPHLMJDDDIN) + (1);
+            return;
+        }
+        if ((this.OPHLMJDDDIN) == (0))
+        {
+            pGVar5 = GameInfo.Instance;
+            GVar2 = pGVar5.GetStageType();
+            if (GVar2 == GameDefine.ESTAGE_TYPE.REALTIME_PVP_STAGE)
+            {
+                pAVar10 = this.MDBHEJDOKFK;
+                pSVar11 = this.KDGGBKLPGHI;
+                ppSVar8 = "Ani_Battle_SuddenDeath_02{0}";
+            }
+            else
+            {
+                pGVar5 = GameInfo.Instance;
+                GVar2 = pGVar5.GetStageType();
+                if (GVar2 == GameDefine.ESTAGE_TYPE.RIVAL)
+                {
+                    pAVar10 = this.MDBHEJDOKFK;
+                    pSVar11 = this.KDGGBKLPGHI;
+                    ppSVar8 = "Ani_Battle_SuddenDeath_02{0}";
+                }
+                else
+                {
+                    pAVar10 = this.MDBHEJDOKFK;
+                    pSVar11 = this.KDGGBKLPGHI;
+                    ppSVar8 = "Ani_Battle_SuddenDeath_01{0}";
+                }
+            }
+            pSVar11 = UtilityClass.StrFormat(ppSVar8, pSVar11);
+            pAVar10.Play(pSVar11);
+        }
+        pBVar6 = BattleRule.Instance;
+        iVar3 = pBVar6.GetSuddenDeathValue();
+        this_00 = this.CPJBNAHENGN;
+        pTVar4 = TableManager.Instance;
+        pSVar11 = pTVar4.GetDescription("common1001");
+        iStack_48 = iVar3;
+        pTVar4 = TableManager.Instance;
+        FJIFEIABLFE = pTVar4.GetDescription("battle0054");
+        pSVar11 = UtilityClass.StrFormat("{0} {1}% {2}", pSVar11, iStack_48, FJIFEIABLFE);
+        this_00.text = pSVar11;
+        this.OPHLMJDDDIN = (this.OPHLMJDDDIN) + (1);
+        return;
+    }
+
 }

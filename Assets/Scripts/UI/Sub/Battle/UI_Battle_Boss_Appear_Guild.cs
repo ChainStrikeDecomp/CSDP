@@ -130,4 +130,13 @@ public class UI_Battle_Boss_Appear_Guild : BaseSubUI
             yield break;
         }
     }
+
+    public void HideBoss()
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        this.StopAllCoroutines();
+        return;
+    }
 }

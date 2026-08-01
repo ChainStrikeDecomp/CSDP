@@ -17481,4 +17481,12 @@ Load_LocalTableData_Binary_Top:
         }
         return this.GECDKCFEMDD[POALDBGOGKE];
     }
+
+    public SuddenDeathStr GetSuddenDeath(int NBFKAKBLABM)
+    {
+        SuddenDeathStr GVar1;
+        GVar1 = this.KKBKBGFEMOL[NBFKAKBLABM];
+        return GVar1;
+    }
+
 }

@@ -206,4 +206,9 @@ public class BattlePawnState_Die : BattlePawnState
         this.HKJMHHHHCDN = false;
         return;
     }
+
+    public bool IsEnd()
+    {
+        return this.HKJMHHHHCDN;
+    }
 }

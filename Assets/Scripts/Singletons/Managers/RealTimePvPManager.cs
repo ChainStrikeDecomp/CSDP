@@ -515,4 +515,106 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     {
         return this.NAKADMPHACE;
     }
+
+    public void EnableTurnBattleRule()
+    {
+        int AGPPIFAPBJM;
+        EPARTY_TYPE KEKGGPKAPND;
+        BattlePartyManager this_00;
+        BattleRule this_01;
+        BattleParty this_02;
+        UI_Battle this_03;
+
+        this.CMDLMKCNFEE = 0.0f;
+        this.SendBattleCheck();
+        this.ShowArenaWaitingTimeUI(true);
+        this_00 = BattlePartyManager.Instance;
+        this_01 = BattleRule.Instance;
+        AGPPIFAPBJM = this_01.GetCurrentTurnPartyUID();
+        this_02 = this_00.GetPartyByUID(AGPPIFAPBJM);
+        this_03 = UI_Battle.Instance;
+        KEKGGPKAPND = this_02.GetPartyType();
+        this_03.SetArenaWaitingTime(KEKGGPKAPND, 1.0f);
+        return;
+    }
+
+    public void EndTurnBattleRule()
+    {
+        this.ShowArenaWaitingTimeUI(false);
+        return;
+    }
+
+    public void StartTurnBattleRule()
+    {
+        if (((this.CMAHGBLPKCE) == EREALTIMEPVP_STATE.BATTLE) && ((this.NAKADMPHACE) != (false)))
+        {
+            this.ChangeMatchingUserControlType(BattleController.EControlType.AI);
+            return;
+        }
+        return;
+    }
+
+    public void ChangeMatchingUserControlType(BattleController.EControlType EODEHPPLFGM)
+    {
+        int iVar1;
+        BattlePartyManager pBVar2;
+        BattleParty pBVar3;
+        int IDMNGAEOCBB;
+
+        pBVar2 = BattlePartyManager.Instance;
+        pBVar3 = pBVar2.GetEnemyParty();
+        if ((pBVar3) != (null))
+        {
+            pBVar2 = BattlePartyManager.Instance;
+            pBVar3 = pBVar2.GetEnemyParty();
+            pBVar3.ChangeControlType(EODEHPPLFGM);
+            IDMNGAEOCBB = 0;
+            while (true)
+            {
+                pBVar2 = BattlePartyManager.Instance;
+                iVar1 = pBVar2.GetEnemyFriendPartyCount();
+                if ((iVar1) <= (IDMNGAEOCBB))
+                {
+                    break;
+                }
+                pBVar2 = BattlePartyManager.Instance;
+                pBVar3 = pBVar2.GetEnemyFriendPartyByIndex(IDMNGAEOCBB);
+                pBVar3.ChangeControlType(EODEHPPLFGM);
+                IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+            }
+        }
+        return;
+    }
+
+    public void SendBattleCheck()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ShowArenaWaitingTimeUI(bool ONABENKMFJP)
+    {
+        int AGPPIFAPBJM;
+        EPARTY_TYPE GVar1;
+        BattlePartyManager this_00;
+        BattleRule this_01;
+        BattleParty this_02;
+        UI_Battle this_03;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = BattleRule.Instance;
+        AGPPIFAPBJM = this_01.GetCurrentTurnPartyUID();
+        this_02 = this_00.GetPartyByUID(AGPPIFAPBJM);
+        GVar1 = this_02.GetPartyType();
+        if (GVar1 != (GameDefine.EPARTY_TYPE.USER))
+        {
+            GVar1 = this_02.GetPartyType();
+            if (GVar1 != (GameDefine.EPARTY_TYPE.ENEMY))
+            {
+                return;
+            }
+        }
+        this_03 = UI_Battle.Instance;
+        this_03.ShowArenaWaitingTime(ONABENKMFJP);
+        return;
+    }
 }

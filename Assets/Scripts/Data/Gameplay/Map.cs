@@ -1551,4 +1551,57 @@ public class Map
         return false;
     }
 
+    public void ShowWarningTileEffect(int GIEFNOMKNBA, List<Vector2> LGFIPLCALIN)
+    {
+        bool bVar1;
+        int IDMNGAEOCBB;
+        int iVar2;
+        int index;
+        WarningTileInfo[] pMVar5;
+        List<int> pLVar6;
+        EffectData pEVar7;
+        Vector2 IMPDMNPAFLN;
+        Vector3 ELKGHHPHIHC;
+
+        if ((this.IJKCBJOLJEB) != (null))
+        {
+            index = 0;
+            while (true)
+            {
+                iVar2 = LGFIPLCALIN.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                IMPDMNPAFLN = LGFIPLCALIN[index];
+                IDMNGAEOCBB = this.GetIndex(IMPDMNPAFLN);
+                if ((-(1)) < (IDMNGAEOCBB))
+                {
+                    pMVar5 = this.IJKCBJOLJEB;
+                    pLVar6 = pMVar5[IDMNGAEOCBB].mListPawnUID;
+                    bVar1 = pLVar6.Contains(GIEFNOMKNBA);
+                    if (!(bVar1))
+                    {
+                        pMVar5 = this.IJKCBJOLJEB;
+                        pLVar6 = pMVar5[IDMNGAEOCBB].mListPawnUID;
+                        pLVar6.Add(GIEFNOMKNBA);
+                        pMVar5 = this.IJKCBJOLJEB;
+                        pEVar7 = pMVar5[IDMNGAEOCBB].mWarningTileEffect;
+                        bVar1 = pEVar7.GetIsPlaying();
+                        if (!(bVar1))
+                        {
+                            pMVar5 = this.IJKCBJOLJEB;
+                            pEVar7 = pMVar5[IDMNGAEOCBB].mWarningTileEffect;
+                            ELKGHHPHIHC = this.GetTilePosition(IDMNGAEOCBB);
+                            pEVar7.Play_1(null, string.Empty, ELKGHHPHIHC, 1.0f, Vector3.zero, false);
+                        }
+                        pMVar5 = this.IJKCBJOLJEB;
+                        RefreshWarningTileEffectState(ref pMVar5[IDMNGAEOCBB]);
+                    }
+                }
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
 }

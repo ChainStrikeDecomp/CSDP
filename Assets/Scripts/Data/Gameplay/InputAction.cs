@@ -115,4 +115,23 @@ public class InputAction
         this.InnerDisableInput();
         return;
     }
+
+    public void BeginAction()
+    {
+        this.MOEOIJJBKLF = true;
+        this.InnerBeginAction();
+        return;
+    }
+
+    public void EndAction()
+    {
+        MOEOIJJBKLF = false;
+        InnerEndAction();
+    }
+
+    public void SetActive(bool KFANMCOGEGM)
+    {
+        this.MOEOIJJBKLF = KFANMCOGEGM;
+        return;
+    }
 }

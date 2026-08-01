@@ -197,4 +197,31 @@ public class UI_Battle_Notification : MonoBehaviour
         this.CJFHKOCHLFA.PlayForward();
         return;
     }
+
+    public void SetData_Attack(BattlePawn AJJEPFPPHON)
+    {
+        GameObject BGPFPBHEKJL;
+        TableManager this_00;
+        string pSVar1;
+        string IBCMBJBAJOD;
+        IEnumerator routine;
+        UILabel this_01;
+        int local_34;
+
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this_00 = TableManager.Instance;
+        pSVar1 = this_00.GetDescription("battle0005");
+        this_01 = this.DDNLDGNMECP;
+        local_34 = AJJEPFPPHON.GetWaitingCoolTime();
+        IBCMBJBAJOD = AJJEPFPPHON.GetName();
+        pSVar1 = UtilityClass.StrFormat(pSVar1, local_34, IBCMBJBAJOD);
+        this_01.text = pSVar1;
+        this.StopAllCoroutines();
+        routine = this.OffNotification();
+        this.StartCoroutine(routine);
+        this.CJFHKOCHLFA.PlayForward();
+        return;
+    }
+
 }

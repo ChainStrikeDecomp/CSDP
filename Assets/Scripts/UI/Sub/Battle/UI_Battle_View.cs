@@ -248,4 +248,39 @@ public class UI_Battle_View : BaseSubUI
         VVar1 = this_00.position;
         return VVar1;
     }
+
+    public void ShowMultiActionMode(EPARTY_TYPE EODEHPPLFGM, bool ONABENKMFJP)
+    {
+        bool LNENGBAHBKI;
+        GameObject BGPFPBHEKJL;
+
+        switch (EODEHPPLFGM)
+        {
+            case GameDefine.EPARTY_TYPE.USER:
+            case GameDefine.EPARTY_TYPE.USER_FRIEND:
+                BGPFPBHEKJL = this.JIJOGKKPPPD;
+                if (ONABENKMFJP)
+                {
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    SoundHelper.Play("se_battle_rage", 0.0f);
+                    return;
+                }
+                break;
+            case GameDefine.EPARTY_TYPE.ENEMY:
+            case GameDefine.EPARTY_TYPE.ENEMY_FRIEND:
+                BGPFPBHEKJL = this.GJJCOIMCGCD;
+                if (ONABENKMFJP)
+                {
+                    LNENGBAHBKI = true;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, LNENGBAHBKI);
+                    return;
+                }
+                break;
+            default:
+                return;
+        }
+        LNENGBAHBKI = false;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, LNENGBAHBKI);
+        return;
+    }
 }

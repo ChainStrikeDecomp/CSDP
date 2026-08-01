@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class UI_Battle_NoMoreTurn : BaseSubUI
@@ -87,4 +88,55 @@ public class UI_Battle_NoMoreTurn : BaseSubUI
         }
     }
 
+    public void Show()
+    {
+        GameObject BGPFPBHEKJL;
+        IEnumerator routine;
+
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        routine = this.StartShow();
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    public IEnumerator StartShow()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        GameObject BGPFPBHEKJL;
+        BattleRule this_00;
+        WaitForSeconds pWVar1;
+        UI_Battle_NoMoreTurn pUVar2;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_00 = BattleRule.Instance;
+                this_00.NotifyEndDirection_TurnOverUI();
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                pUVar2 = this;
+                DKPPOLODFOJ = -(1);
+                if ((pUVar2.DJBJJOCINMO) != (null))
+                {
+                    BGPFPBHEKJL = pUVar2.DJBJJOCINMO.gameObject;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    if ((pUVar2.DJBJJOCINMO) != (null))
+                    {
+                        pUVar2.DJBJJOCINMO.Play();
+                        pWVar1 = pUVar2.HFHNDHPMOEA;
+                        DKPPOLODFOJ = 1;
+                        HNDLHAEMIJF = pWVar1;
+                        yield return HNDLHAEMIJF; continue;
+                    }
+                }
+            }
+            yield break;
+        }
+    }
 }

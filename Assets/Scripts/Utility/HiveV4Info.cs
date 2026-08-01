@@ -117,6 +117,11 @@ public static class HiveV4Info
         
     }
 
+    internal static void LoadIapV4ShopInfoInHive(Action value1, Action value2)
+    {
+        throw new NotImplementedException();
+    }
+
     public static HiveV4Info.Account Player
     {
         get => new();

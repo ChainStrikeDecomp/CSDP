@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Tutorial;
 using UnityEngine;
 using static GameDefine;
 using static InputAction;
@@ -9,7 +10,7 @@ public class BattleController
 {
     private bool MOEOIJJBKLF;
     private BattleParty NJOPLFPJECE;
-    private int MJEODAJLKPB;
+    public int MJEODAJLKPB;
     public EControlType HFHOBOHMKPC;
     private EControlType BHFAOMOJMAL;
     private bool OFPKHAJNOEC;
@@ -1018,5 +1019,183 @@ public class BattleController
         this_00 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
         this_00.DisableInput();
         return;
+    }
+
+    public void EnableTurn()
+    {
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        GameInfo pGVar3;
+        RealTimePvPManager this_00;
+        InputAction this_01;
+        EControlType iVar4;
+
+        pGVar3 = GameInfo.Instance;
+        bVar1 = pGVar3.IsAutoBattle;
+        iVar4 = this.BHFAOMOJMAL;
+        if (bVar1)
+        {
+            if ((iVar4) != EControlType.AI)
+            {
+                if ((iVar4) == EControlType.NETWORK)
+                {
+                    this.MJEODAJLKPB = 0;
+                    this.HFHOBOHMKPC = iVar4;
+                    this.MOEOIJJBKLF = true;
+                    this.OFPKHAJNOEC = true;
+                    pGVar3 = GameInfo.Instance;
+                    GVar2 = pGVar3.GetStageType();
+                    if (GVar2 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                    {
+                        this_00 = RealTimePvPManager.Instance;
+                        bVar1 = this_00.GetMatchingUserDisconnected();
+                        if (bVar1)
+                        {
+                            if ((this.NJOPLFPJECE.LOHAAKJEKDK) == EPARTY_TYPE.ENEMY_FRIEND)
+                            {
+                                this.ChangeControlType(BattleController.EControlType.AI);
+                            }
+                        }
+                    }
+                    this.DPCAGCLAIDP = 0;
+                    bVar1 = this.JNOFPEBKJHB.ContainsKey(this.HFHOBOHMKPC);
+                    if (!(bVar1))
+                    {
+                        return;
+                    }
+                    this_01 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
+                    this_01.BeginAction();
+                    return;
+                }
+                this.HEGHLEEMPPK = true;
+            }
+            iVar4 = EControlType.AI;
+            this.BHFAOMOJMAL = EControlType.AI;
+        }
+        this.MJEODAJLKPB = 0;
+        this.HFHOBOHMKPC = iVar4;
+        this.MOEOIJJBKLF = true;
+        this.OFPKHAJNOEC = true;
+        pGVar3 = GameInfo.Instance;
+        GVar2 = pGVar3.GetStageType();
+        if (GVar2 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            this_00 = RealTimePvPManager.Instance;
+            bVar1 = this_00.GetMatchingUserDisconnected();
+            if (bVar1)
+            {
+                if ((this.NJOPLFPJECE.LOHAAKJEKDK) == EPARTY_TYPE.ENEMY_FRIEND)
+                {
+                    this.ChangeControlType(BattleController.EControlType.AI);
+                }
+            }
+        }
+        this.DPCAGCLAIDP = 0;
+        bVar1 = this.JNOFPEBKJHB.ContainsKey(this.HFHOBOHMKPC);
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_01 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
+        this_01.BeginAction();
+        return;
+    }
+
+    public void ChangeControlType(BattleController.EControlType EODEHPPLFGM)
+    {
+        bool bVar1;
+        InputAction pOVar2;
+        InputAction pIVar3;
+        BattleRule this_00;
+
+        var key = this.BHFAOMOJMAL;
+        this.BHFAOMOJMAL = EODEHPPLFGM;
+        if (((EODEHPPLFGM) == (BattleController.EControlType.AI)) && ((key) != (EControlType.AI)))
+        {
+            this.HEGHLEEMPPK = true;
+            pOVar2 = this.JNOFPEBKJHB[EControlType.AI];
+            pOVar2.SetPriorityTargetAuto_ByTargetAIOption();
+        }
+        if ((this.OFPKHAJNOEC) != (false))
+        {
+            this.HFHOBOHMKPC = this.BHFAOMOJMAL;
+            bVar1 = this.JNOFPEBKJHB.ContainsKey(this.BHFAOMOJMAL);
+            if (bVar1)
+            {
+                pIVar3 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
+                pIVar3.BeginAction();
+            }
+            this_00 = BattleRule.Instance;
+            bVar1 = this_00.IsDecideState();
+            if (bVar1)
+            {
+                Flag.IsValidAutoState = true;
+                bVar1 = this.JNOFPEBKJHB.ContainsKey(this.HFHOBOHMKPC);
+                if (bVar1)
+                {
+                    pIVar3 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
+                    pIVar3.EnableInput((this.HEGHLEEMPPK) != (false));
+                }
+            }
+            bVar1 = this.JNOFPEBKJHB.ContainsKey(key);
+            if (bVar1)
+            {
+                pIVar3 = this.JNOFPEBKJHB[key];
+                pIVar3.EndAction();
+                return;
+            }
+        }
+        return;
+    }
+
+    public void DisableTurn()
+    {
+        bool bVar1;
+        InputAction this_00;
+        GameInfo this_01;
+
+        this.MJEODAJLKPB = 0;
+        this.MOEOIJJBKLF = false;
+        this.DPCAGCLAIDP = 0;
+        bVar1 = this.JNOFPEBKJHB.ContainsKey(this.HFHOBOHMKPC);
+        if (bVar1)
+        {
+            this_00 = this.JNOFPEBKJHB[this.HFHOBOHMKPC];
+            this_00.EndAction();
+        }
+        this_01 = GameInfo.Instance;
+        bVar1 = this_01.IsAutoBattle;
+        if ((bVar1) && ((this.BHFAOMOJMAL) != (EControlType.NETWORK)))
+        {
+            this.HFHOBOHMKPC = EControlType.AI;
+        }
+        this.OFPKHAJNOEC = false;
+        this.HEGHLEEMPPK = false;
+        return;
+    }
+
+    public void SetDisActiveAllInput()
+    {
+        bool uVar1;
+        InputAction this_00;
+
+        var local_58 = this.JNOFPEBKJHB.GetEnumerator();
+        uVar1 = local_58.MoveNext();
+        while (true)
+        {
+            if (!uVar1)
+            {
+                return;
+            }
+            var auVar2 = local_58.Current;
+            var local_68 = auVar2;
+            this_00 = local_68.Value;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.SetActive(false);
+            uVar1 = local_58.MoveNext();
+        }
     }
 }

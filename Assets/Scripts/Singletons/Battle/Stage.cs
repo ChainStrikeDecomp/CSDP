@@ -19,7 +19,7 @@ public class Stage : MonoSingletonT<Stage>
     private EStageState NBHJNBMGHPM;
 
     public int CurrentRoundIndex { get => NKGAAGJPCAN; }
-    public int CurrentWaveIndex { get => NEOJPJEOJDG; }
+    public int CurrentWaveIndex { get => NEOJPJEOJDG; set { return; } }
     public int TotalRoundCount { get => INPDIIAIACC.Count; }
 
     public enum EStageState
@@ -2208,4 +2208,68 @@ public class Stage : MonoSingletonT<Stage>
         bVar1 = pRVar2.IsWarningTile(ILFONPCPNGD_00);
         return bVar1;
     }
+
+    public bool IsEndRoundClear()
+    {
+        bool bVar1;
+        int iVar2;
+        BattleRule this_00;
+        GameInfo this_01;
+        WaveManager this_02;
+        int iVar3;
+        StageStr GStack_128;
+
+        this_00 = BattleRule.Instance;
+        bVar1 = this_00.IsStageClearForCheat();
+        if (!(bVar1))
+        {
+            this_01 = GameInfo.Instance;
+            GStack_128 = this_01.CurrentStage;
+            if ((GStack_128.mBattle_mode) == ESTAGE_BATTLE_TYPE.WAVE)
+            {
+                iVar3 = this.NEOJPJEOJDG;
+                this_02 = WaveManager.Instance;
+                iVar2 = this_02.GetTotalWaveCount();
+            }
+            else
+            {
+                iVar3 = this.NKGAAGJPCAN;
+                iVar2 = this.TotalRoundCount;
+            }
+            if ((iVar3) < ((iVar2) + (-(1))))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public void StartGameEnd(EBATTLE_RESULT_TYPE NLJDAHGDMBH)
+    {
+        this.GotoState(Stage.EStageState.Ending);
+        return;
+    }
+
+    public void StartRoundEnd()
+    {
+        this.GotoState(Stage.EStageState.ClearRound);
+        return;
+    }
+
+    public void ShowWarningTileEffect(int GIEFNOMKNBA, List<Vector2> LGFIPLCALIN)
+    {
+        bool bVar1;
+        Round pRVar2;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = object.Equals(pRVar2, null);
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        pRVar2.ShowWarningTileEffect(GIEFNOMKNBA, LGFIPLCALIN);
+        return;
+    }
+
 }
