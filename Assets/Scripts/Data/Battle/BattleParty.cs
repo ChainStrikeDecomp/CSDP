@@ -678,25 +678,77 @@ public class BattleParty
         return;
     }
 
-    internal int GetDeadMemberCount(bool FKOICDLLEKK)
+    public int GetDeadMemberCount(bool FKOICDLLEKK)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        BattlePartyManager pBVar3;
+        BattlePawn pBVar4;
+        int iVar5;
+        int index;
+
+        index = 0;
+        if (FKOICDLLEKK)
+        {
+            iVar5 = 0;
+            while (true)
+            {
+                iVar2 = this.DGMCDKPANPE.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                pBVar3 = BattlePartyManager.Instance;
+                iVar2 = this.DGMCDKPANPE[index];
+                pBVar4 = pBVar3.GetPawnByUID(iVar2, false);
+                bVar1 = pBVar4.IsDead();
+                iVar5 = (iVar5) + (bVar1 ? 1 : 0);
+                index = (index) + (1);
+            }
+        }
+        else
+        {
+            iVar5 = 0;
+            while (true)
+            {
+                iVar2 = this.LGABNHJKCEG.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                pBVar3 = BattlePartyManager.Instance;
+                iVar2 = this.LGABNHJKCEG[index];
+                pBVar4 = pBVar3.GetPawnByUID(iVar2, false);
+                bVar1 = pBVar4.IsDead();
+                iVar5 = (iVar5) + (bVar1 ? 1 : 0);
+                index = (index) + (1);
+            }
+        }
+        return iVar5;
     }
 
-    internal BattlePawn GetSelectPawn()
+    public BattlePawn GetSelectPawn()
     {
-        throw new NotImplementedException();
+        BattlePartyManager this_00;
+        BattlePawn pBVar1;
+
+        this_00 = BattlePartyManager.Instance;
+        pBVar1 = this_00.GetPawnByUID(this.EGCLGMGOJHH, false);
+        return pBVar1;
     }
+
 
     internal void HideAllShareDamageLine()
     {
         throw new NotImplementedException();
     }
 
-    internal void SelectSkillToController(int OPDMOBPPOEK)
+    public void SelectSkillToController(int OPDMOBPPOEK)
     {
-        throw new NotImplementedException();
+        this.OLLHKJLKODJ.SelectSkill(OPDMOBPPOEK, false);
+        return;
     }
+
 
     public void SetForceClickTilePosForTutorial(Vector2 ILFONPCPNGD)
     {
@@ -1502,7 +1554,7 @@ public class BattleParty
             iVar4 = pSVar5.CurrentWaveIndex;
             if ((iVar4) < (1))
             {
-                if ((bVar7 || uVar1 != EPARTY_TYPE.USER || bVar2) && bVar3 == false)
+                if (((bVar7 || uVar1 != EPARTY_TYPE.USER || bVar2) && !bVar3) == false)
                 {
                     pSVar5 = Stage.Instance;
                     iVar4 = pSVar5.CurrentWaveIndex;
@@ -3886,6 +3938,16 @@ public class BattleParty
     public void DisActiveControllerForGameEnd()
     {
         this.OLLHKJLKODJ.SetDisActiveAllInput();
+        return;
+    }
+
+    public void ResetClickForClickSystemMenu()
+    {
+        if ((this.OLLHKJLKODJ.HFHOBOHMKPC) == BattleController.EControlType.PLAYER)
+        {
+            this.HideNotUserPawnInfo();
+            return;
+        }
         return;
     }
 }

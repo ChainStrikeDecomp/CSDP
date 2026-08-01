@@ -16,6 +16,9 @@ public class LoadingTimeProfiler : SingletonT<LoadingTimeProfiler>
 
     public void ProfilingLoad(string BGJPPJGAGKJ)
     {
+        // note that this doesn't exist in the original build
+        // but i'm adding it to help with debugging.
+        LogClass.DebugLog($"ProfilingLoad {BGJPPJGAGKJ}", LogClass.EDEBUG_CATEGORY.DEBUG_PROFILER, 0, null);
         return;
     }
 

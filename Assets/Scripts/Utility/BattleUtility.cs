@@ -322,29 +322,1065 @@ public static class BattleUtility
         return __return_storage_ptr__;
     }
 
-    internal static List<Vector2> GetAttackRangeTileList(Vector2 KOMIJCMCGKM, GameDefine.EDIRECTION KDKICOPMFKN, GameDefine.EPARTY_TYPE KJOBEDEELDL, int FGGGBHAEMIN, bool OPONOCLGPBH, GameDefine.ESKILL_RANGE_TYPE DMAOBFPEHBO, GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO, bool EMALFJMOCNF = false, bool DEIHGEOAJGE = true)
+    public static List<Vector2> GetAttackRangeTileList(Vector2 KOMIJCMCGKM, GameDefine.EDIRECTION KDKICOPMFKN, EPARTY_TYPE KJOBEDEELDL, int FGGGBHAEMIN, bool OPONOCLGPBH, GameDefine.ESKILL_RANGE_TYPE DMAOBFPEHBO, GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO, bool EMALFJMOCNF, bool DEIHGEOAJGE)
     {
-        throw new NotImplementedException();
+        bool cVar2;
+        Vector2 VVar3;
+        bool bVar4;
+        int uVar5;
+        EPARTY_TYPE GVar6;
+        GameDefine.EFRIEND_FOE_TYPE GVar7;
+        int iVar8;
+        List <Vector2> this_05;
+        TableManager this_00;
+        Stage this_01;
+        BattlePartyManager this_02;
+        BattlePawn pBVar9;
+        ECHAR_ATTACK_RANGE_TYPE uVar14;
+        Vector2[] pVVar15;
+        int iVar16;
+        int[] pIVar18;
+        List<float> this_03;
+        int iVar19;
+        List<float> this_04;
+        float fVar20;
+        float fVar21;
+        float fVar22;
+        Vector2 VVar23;
+        Vector2 local_b8;
+        Vector2 local_b0;
+        Vector2 local_a8;
+        CharacterAttackRangeTableStr local_e8;
+
+        if ((OPONOCLGPBH) || ((DMAOBFPEHBO) == (GameDefine.ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE)))
+        {
+            this_00 = TableManager.Instance;
+            local_e8 = this_00.GetAttackRangeTable(FGGGBHAEMIN);
+            uVar14 = local_e8.mAttackRangeTypeEnum;
+            pIVar18 = local_e8.mCheckDirectionValue;
+            this_03 = local_e8.mCheckPositionXList;
+            this_04 = local_e8.mCheckPositionYList;
+            cVar2 = local_e8.mIsRotThrough;
+        }
+        else
+        {
+            if ((DMAOBFPEHBO) != (GameDefine.ESKILL_RANGE_TYPE.ALL))
+            {
+                this_00 = TableManager.Instance;
+                FGGGBHAEMIN = (int)DMAOBFPEHBO;
+                local_e8 = this_00.GetAttackRangeTable(FGGGBHAEMIN);
+                uVar14 = local_e8.mAttackRangeTypeEnum;
+                pIVar18 = local_e8.mCheckDirectionValue;
+                this_03 = local_e8.mCheckPositionXList;
+                this_04 = local_e8.mCheckPositionYList;
+                cVar2 = local_e8.mIsRotThrough;
+            } else
+            {
+                uVar14 = ECHAR_ATTACK_RANGE_TYPE.NONE;
+                pIVar18 = null;
+                this_03 = null;
+                this_04 = null;
+                cVar2 = false;
+            }
+        }
+        local_a8 = Vector2.zero;
+        this_05 = new();
+        if (DFJNGGIOHHO == ESKILL_TARGET_TYPE.MYSELF)
+        {
+            this_05.Add(KOMIJCMCGKM);
+            return this_05;
+        }
+        uVar5 = Mathf.FloorToInt(((int)DFJNGGIOHHO) * (0.1f));
+        local_b0 = Vector2.zero;
+        if ((((((uVar5) == 10 || uVar5 == 2) || ((uVar14) == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_JUMP)) && (DFJNGGIOHHO != ESKILL_TARGET_TYPE.MY_FRIEND_EXCEPT_ME)) && ((uVar14) != ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED)))
+        {
+            this_05.Add(KOMIJCMCGKM);
+        }
+        this_01 = Stage.Instance;
+        this_02 = BattlePartyManager.Instance;
+        if ((DMAOBFPEHBO) == (GameDefine.ESKILL_RANGE_TYPE.ALL))
+        {
+            iVar16 = 0;
+            do
+            {
+                iVar8 = this_01.GetCurrentMapWidth();
+                if ((iVar8) <= (iVar16))
+                {
+                    return this_05;
+                }
+                iVar19 = 0;
+                while (true)
+                {
+                    iVar8 = this_01.GetCurrentMapHeight();
+                    if ((iVar8) <= (iVar19))
+                    {
+                        break;
+                    }
+                    local_b0 = new(iVar16, iVar19);
+                    iVar8 = this_01.GetCurrentMapTile(local_b0);
+                    if ((iVar8) < (1))
+                    {
+                        VVar23 = local_b0;
+                        bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                        if (!(bVar4))
+                        {
+                            this_05.Add(local_b0);
+                        }
+                    }
+                    else if (iVar8 != 10000)
+                    {
+                        pBVar9 = this_02.GetPawnByUID(iVar8, false);
+                        GVar6 = pBVar9.GetPartyType();
+                        if ((EMALFJMOCNF) || ((uVar5) == (3)))
+                        {
+                            VVar23 = local_b0;
+                            bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                            if (!(bVar4))
+                            {
+                                this_05.Add(local_b0);
+                            }
+                            iVar19 = (iVar19) + (1);
+                            continue;
+                        }
+                        if ((uVar5) == (2))
+                        {
+                            GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                            if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                            {
+                                VVar23 = local_b0;
+                                bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                if (!(bVar4))
+                                {
+                                    this_05.Add(local_b0);
+                                }
+                                iVar19 = (iVar19) + (1);
+                                continue;
+                            }
+                        }
+                        else if (uVar5 == 1)
+                        {
+                            GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                            if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                            {
+                                VVar23 = local_b0;
+                                bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                if (!(bVar4))
+                                {
+                                    this_05.Add(local_b0);
+                                }
+                                iVar19 = (iVar19) + (1);
+                                continue;
+                            }
+                        }
+                    }
+                    iVar19 = (iVar19) + (1);
+                }
+                iVar16 = (iVar16) + (1);
+            } while (true);
+        }
+        if ((uVar14) < ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED)
+        {
+            if ((uVar14) <= ECHAR_ATTACK_RANGE_TYPE.REDUCTION)
+            {
+                if (new ECHAR_ATTACK_RANGE_TYPE[] {
+                    ECHAR_ATTACK_RANGE_TYPE.ROOK, 
+                    ECHAR_ATTACK_RANGE_TYPE.BISHOP, 
+                    ECHAR_ATTACK_RANGE_TYPE.KING, 
+                    ECHAR_ATTACK_RANGE_TYPE.QUEEN, 
+                    ECHAR_ATTACK_RANGE_TYPE.WIDE_QUEEN
+                }.Contains(uVar14))
+                {
+                    var uVar14_1 = 0;
+                    while (true)
+                    {
+                        if ((pIVar18.Length) <= (uVar14_1))
+                        {
+                            break;
+                        }
+                        pVVar15 = BattleUtility.mArr_Direction;
+                        local_a8 = pVVar15[uVar14_1];
+                        iVar16 = 0;
+                        local_b0 = KOMIJCMCGKM;
+                        while (true)
+                        {
+                            VVar3 = local_a8;
+                            VVar23 = local_b0;
+                            if ((pIVar18[uVar14_1]) <= (iVar16))
+                            {
+                                break;
+                            }
+                            VVar23 = VVar23 + VVar3;
+                            local_b0 = BattleUtility.ConvertVector2ToInt(VVar23);
+                            bVar4 = this_01.GetIsTouchInTile(local_b0);
+                            if (!(bVar4))
+                            {
+                                break;
+                            }
+                            iVar8 = this_01.GetCurrentMapTile(local_b0);
+                            if ((iVar8) < (1))
+                            {
+                                VVar23 = local_b0;
+                                bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                if (!(bVar4))
+                                {
+                                    this_05.Add(local_b0);
+                                }
+                            }
+                            else
+                            {
+                                if ((iVar8) == (10000))
+                                {
+                                    if ((cVar2) == false)
+                                    {
+                                        break;
+                                    }
+                                    iVar16 += 1;
+                                    continue;
+                                }
+                                pBVar9 = this_02.GetPawnByUID(iVar8, false);
+                                GVar6 = pBVar9.GetPartyType();
+                                if (EMALFJMOCNF)
+                                {
+                                    VVar23 = local_b0;
+                                    bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                    if (!(bVar4))
+                                    {
+                                        this_05.Add(local_b0);
+                                    }
+                                    iVar16 = (iVar16) + (1);
+                                    continue;
+                                }
+                                if ((DEIHGEOAJGE) && ((uVar5) != (3)))
+                                {
+                                    if ((uVar5) == (2))
+                                    {
+                                        GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                                        if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                                        {
+                                            VVar23 = local_b0;
+                                            bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                            if (!(bVar4))
+                                            {
+                                                this_05.Add(local_b0);
+                                            }
+                                            if ((cVar2) == false)
+                                            {
+                                                break;
+                                            }
+                                            iVar16 = (iVar16) + (1);
+                                            continue;
+                                        }
+                                    }
+                                    else if (uVar5 == 1)
+                                    {
+                                        GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                                        if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                                        {
+                                            VVar23 = local_b0;
+                                            bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                            if (!(bVar4))
+                                            {
+                                                this_05.Add(local_b0);
+                                            }
+                                            if ((cVar2) == false)
+                                            {
+                                                break;
+                                            }
+                                            iVar16 = (iVar16) + (1);
+                                            continue;
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    VVar23 = local_b0;
+                                    bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                    if (!(bVar4))
+                                    {
+                                        this_05.Add(local_b0);
+                                    }
+                                }
+                                if ((cVar2) == false)
+                                {
+                                    break;
+                                }
+                            }
+                            iVar16 = (iVar16) + (1);
+                        }
+                        uVar14_1 = (uVar14_1) + (1);
+                    }
+                }
+                else if (new ECHAR_ATTACK_RANGE_TYPE[] {
+                    ECHAR_ATTACK_RANGE_TYPE.NONE,
+                    ECHAR_ATTACK_RANGE_TYPE.KNIGHT,
+                    ECHAR_ATTACK_RANGE_TYPE.REDUCTION
+                }.Contains(uVar14))
+                {
+                    iVar16 = 0;
+                    while (true)
+                    {
+                        iVar8 = this_03.Count;
+                        if ((iVar8) <= (iVar16))
+                        {
+                            break;
+                        }
+                        fVar20 = this_03[iVar16];
+                        fVar21 = this_04[iVar16];
+                        var local_e8_1 = new Vector2(fVar20, fVar21);
+                        local_a8 = BattleUtility.ConvertVector2ToInt(local_e8_1);
+                        fVar20 = local_a8.y;
+                        fVar21 = local_a8.x;
+                        if (uVar14 == ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED || uVar14 == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_STRAIGHTLINE)
+                        {
+                            if ((KDKICOPMFKN) <= EDIRECTION.DIRECTION_RIGHT)
+                            {
+                                if ((KDKICOPMFKN) == (GameDefine.EDIRECTION.DIRECTION_RIGHT))
+                                {
+                                    fVar21 = -(fVar21);
+                                    local_a8 = new(fVar20, fVar21);
+                                }
+                            }
+                            else if (KDKICOPMFKN == GameDefine.EDIRECTION.DIRECTION_LEFT)
+                            {
+                                fVar20 = -(fVar20);
+                                local_a8 = new(fVar20, fVar21);
+                            }
+                            else
+                            {
+                                if ((KDKICOPMFKN) == (GameDefine.EDIRECTION.DIRECTION_DOWN))
+                                {
+                                    fVar22 = -(fVar21);
+                                    fVar21 = -(fVar20);
+                                    fVar20 = fVar22;
+                                    local_a8 = new(fVar20, fVar21);
+                                }
+                            }
+                        }
+                        VVar23 = local_a8;
+                        VVar23 = KOMIJCMCGKM + VVar23;
+                        local_b0 = BattleUtility.ConvertVector2ToInt(VVar23);
+                        bVar4 = this_01.GetIsTouchInTile(local_b0);
+                        if (bVar4)
+                        {
+                            iVar8 = this_01.GetCurrentMapTile(local_b0);
+                            if ((iVar8) < (1))
+                            {
+                                VVar23 = local_b0;
+                                bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                if (!(bVar4))
+                                {
+                                    this_05.Add(local_b0);
+                                }
+                            }
+                            else if (iVar8 != 10000)
+                            {
+                                pBVar9 = this_02.GetPawnByUID(iVar8, false);
+                                GVar6 = pBVar9.GetPartyType();
+                                if (((EMALFJMOCNF) || (!(DEIHGEOAJGE))) || ((uVar5) == (3)))
+                                {
+                                    VVar23 = local_b0;
+                                    bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                    if (!(bVar4))
+                                    {
+                                        this_05.Add(local_b0);
+                                    }
+                                    iVar16 = (iVar16) + (1);
+                                    continue;
+                                }
+                                if ((uVar5) == (2))
+                                {
+                                    GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                                    if ((GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND)))
+                                    {
+                                        VVar23 = local_b0;
+                                        bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                        if (!(bVar4))
+                                        {
+                                            this_05.Add(local_b0);
+                                        }
+                                        iVar16 = (iVar16) + (1);
+                                        continue;
+                                    }
+                                }
+                                else if (uVar5 == 1)
+                                {
+                                    GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                                    if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                                    {
+                                        VVar23 = local_b0;
+                                        bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                        if (!(bVar4))
+                                        {
+                                            this_05.Add(local_b0);
+                                        }
+                                        iVar16 = (iVar16) + (1);
+                                        continue;
+                                    }
+                                }
+                            }
+                        }
+                        iVar16 = (iVar16) + (1);
+                    }
+                }
+            }
+        }
+        else if (uVar14 == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_DIAGONAL || uVar14 == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_JUMP)
+        {
+            var uVar14_1 = 0;
+            while (true)
+            {
+                if ((pIVar18.Length) <= (uVar14_1))
+                {
+                    break;
+                }
+                pVVar15 = BattleUtility.mArr_Direction;
+                local_a8 = pVVar15[uVar14_1];
+                iVar16 = 0;
+                local_b0 = KOMIJCMCGKM;
+                while (true)
+                {
+                    VVar3 = local_a8;
+                    VVar23 = local_b0;
+                    if ((pIVar18[uVar14_1]) <= (iVar16))
+                    {
+                        break;
+                    }
+                    VVar23 = VVar23 + VVar3;
+                    local_b0 = BattleUtility.ConvertVector2ToInt(VVar23);
+                    bVar4 = this_01.GetIsTouchInTile(local_b0);
+                    if (!(bVar4))
+                    {
+                        break;
+                    }
+                    iVar8 = this_01.GetCurrentMapTile(local_b0);
+                    if ((iVar8) < (1))
+                    {
+                        VVar23 = local_b0;
+                        bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                        if (!(bVar4))
+                        {
+                            this_05.Add(local_b0);
+                        }
+                    }
+                    else
+                    {
+                        if ((iVar8) == (10000))
+                        {
+                            if ((cVar2) == false)
+                            {
+                                break;
+                            }
+                            iVar16 += 1;
+                            continue;
+                        }
+                        pBVar9 = this_02.GetPawnByUID(iVar8, false);
+                        GVar6 = pBVar9.GetPartyType();
+                        if (EMALFJMOCNF)
+                        {
+                            VVar23 = local_b0;
+                            bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                            if (!(bVar4))
+                            {
+                                this_05.Add(local_b0);
+                            }
+                            iVar16 = (iVar16) + (1);
+                            continue;
+                        }
+                        if ((DEIHGEOAJGE) && ((uVar5) != (3)))
+                        {
+                            if ((uVar5) == (2))
+                            {
+                                GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                                if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                                {
+                                    VVar23 = local_b0;
+                                    bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                    if (!(bVar4))
+                                    {
+                                        this_05.Add(local_b0);
+                                    }
+                                    if ((cVar2) == false)
+                                    {
+                                        break;
+                                    }
+                                    iVar16 = (iVar16) + (1);
+                                    continue;
+                                }
+                            }
+                            else if (uVar5 == 1)
+                            {
+                                GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                                if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                                {
+                                    VVar23 = local_b0;
+                                    bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                    if (!(bVar4))
+                                    {
+                                        this_05.Add(local_b0);
+                                    }
+                                    if ((cVar2) == false)
+                                    {
+                                        break;
+                                    }
+                                    iVar16 = (iVar16) + (1);
+                                    continue;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            VVar23 = local_b0;
+                            bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                            if (!(bVar4))
+                            {
+                                this_05.Add(local_b0);
+                            }
+                        }
+                        if ((cVar2) == false)
+                        {
+                            break;
+                        }
+                    }
+                    iVar16 = (iVar16) + (1);
+                }
+                uVar14_1 = (uVar14_1) + (1);
+            }
+        }
+        else if (uVar14 == ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED)
+        {
+            iVar16 = 0;
+            while (true)
+            {
+                iVar8 = this_03.Count;
+                if ((iVar8) <= (iVar16))
+                {
+                    break;
+                }
+                fVar20 = this_03[iVar16];
+                fVar21 = this_04[iVar16];
+                var local_e8_1 = new Vector2(fVar20, fVar21);
+                local_a8 = BattleUtility.ConvertVector2ToInt(local_e8_1);
+                fVar20 = local_a8.y;
+                fVar21 = local_a8.x;
+                if (uVar14 == ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED || uVar14 == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_STRAIGHTLINE)
+                {
+                    if ((KDKICOPMFKN) <= EDIRECTION.DIRECTION_RIGHT)
+                    {
+                        if ((KDKICOPMFKN) == (GameDefine.EDIRECTION.DIRECTION_RIGHT))
+                        {
+                            fVar21 = -(fVar21);
+                            local_a8 = new(fVar20, fVar21);
+                        }
+                    }
+                    else if (KDKICOPMFKN == GameDefine.EDIRECTION.DIRECTION_LEFT)
+                    {
+                        fVar20 = -(fVar20);
+                        local_a8 = new(fVar20, fVar21);
+                    }
+                    else
+                    {
+                        if ((KDKICOPMFKN) == (GameDefine.EDIRECTION.DIRECTION_DOWN))
+                        {
+                            fVar22 = -(fVar21);
+                            fVar21 = -(fVar20);
+                            fVar20 = fVar22;
+                            local_a8 = new(fVar20, fVar21);
+                        }
+                    }
+                }
+                VVar23 = local_a8;
+                VVar23 = KOMIJCMCGKM + VVar23;
+                local_b0 = BattleUtility.ConvertVector2ToInt(VVar23);
+                bVar4 = this_01.GetIsTouchInTile(local_b0);
+                if (bVar4)
+                {
+                    iVar8 = this_01.GetCurrentMapTile(local_b0);
+                    if ((iVar8) < (1))
+                    {
+                        VVar23 = local_b0;
+                        bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                        if (!(bVar4))
+                        {
+                            this_05.Add(local_b0);
+                        }
+                    }
+                    else if (iVar8 != 10000)
+                    {
+                        pBVar9 = this_02.GetPawnByUID(iVar8, false);
+                        GVar6 = pBVar9.GetPartyType();
+                        if (((EMALFJMOCNF) || (!(DEIHGEOAJGE))) || ((uVar5) == (3)))
+                        {
+                            VVar23 = local_b0;
+                            bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                            if (!(bVar4))
+                            {
+                                this_05.Add(local_b0);
+                            }
+                            iVar16 = (iVar16) + (1);
+                            continue;
+                        }
+                        if ((uVar5) == (2))
+                        {
+                            GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                            if ((GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND)))
+                            {
+                                VVar23 = local_b0;
+                                bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                if (!(bVar4))
+                                {
+                                    this_05.Add(local_b0);
+                                }
+                                iVar16 = (iVar16) + (1);
+                                continue;
+                            }
+                        }
+                        else if (uVar5 == 1)
+                        {
+                            GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                            if (GVar7 == (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                            {
+                                VVar23 = local_b0;
+                                bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                if (!(bVar4))
+                                {
+                                    this_05.Add(local_b0);
+                                }
+                                iVar16 = (iVar16) + (1);
+                                continue;
+                            }
+                        }
+                    }
+                }
+                iVar16 = (iVar16) + (1);
+            }
+        }
+        else if (uVar14 == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_STRAIGHTLINE)
+        {
+            iVar16 = 0;
+            do
+            {
+                local_b8 = Vector2.zero;
+                switch (iVar16)
+                {
+                    case 1:
+                    case 7:
+                        local_b8 = new(-(1.0f), 0.0f);
+                        if ((iVar16) == (5))
+                        {
+                            fVar21 = 0.0f;
+                            fVar20 = 1.0f;
+                            local_b8 = new(fVar21, fVar20);
+                            break;
+                        }
+                        if ((iVar16) == (4))
+                        {
+                            fVar21 = 0.0f;
+                            fVar20 = -(1.0f);
+                        }
+                        else
+                        {
+                            if ((iVar16) != (2))
+                            {
+                                break;
+                            }
+                            fVar20 = 0.0f;
+                            fVar21 = 1.0f;
+                        }
+                        local_b8 = new(fVar21, fVar20);
+                        break;
+                    case 2:
+                    case 8:
+                        local_b8 = new(1.0f, 0.0f);
+                        if ((iVar16) == (5))
+                        {
+                            fVar21 = 0.0f;
+                            fVar20 = 1.0f;
+                            local_b8 = new(fVar21, fVar20);
+                            break;
+                        }
+                        if ((iVar16) == (4))
+                        {
+                            fVar21 = 0.0f;
+                            fVar20 = -(1.0f);
+                            local_b8 = new(fVar21, fVar20);
+                            break;
+                        }
+                        break;
+                    case 4:
+                    case 10:
+                        local_b8 = new(0.0f, -(1.0f));
+                        if ((iVar16) == (5))
+                        {
+                            fVar21 = 0.0f;
+                            fVar20 = 1.0f;
+                            local_b8 = new(fVar21, fVar20);
+                            break;
+                        }
+                        break;
+                    case 5:
+                    case 0xb:
+                        fVar21 = 0.0f;
+                        fVar20 = 1.0f;
+                        local_b8 = new(fVar21, fVar20);
+                        break;
+                }
+                var uVar14_2 = 0;
+            LAB_0173c28c:
+                if ((uVar14_2) < (pIVar18.Length))
+                {
+                    VVar23 = local_b8;
+                    pVVar15 = BattleUtility.mArr_Direction;
+                    local_a8 = pVVar15[uVar14_2];
+                    local_b0 = KOMIJCMCGKM + VVar23;
+                    iVar19 = 0;
+                    do
+                    {
+                        VVar3 = local_a8;
+                        VVar23 = local_b0;
+                        if ((pIVar18[uVar14_2]) <= (iVar19))
+                        {
+                            uVar14_2 = (uVar14_2) + (1);
+                            goto LAB_0173c28c;
+                        }
+                        VVar23 = VVar23 + VVar3;
+                        local_b0 = BattleUtility.ConvertVector2ToInt(VVar23);
+                        bVar4 = this_01.GetIsTouchInTile(local_b0);
+                        if (!(bVar4))
+                        {
+                            uVar14_2 = (uVar14_2) + (1);
+                            goto LAB_0173c28c;
+                        }
+                        iVar8 = this_01.GetCurrentMapTile(local_b0);
+                        if ((0) < (iVar8))
+                        {
+                            if ((iVar8) == (10000))
+                            {
+                                uVar14_2 = (uVar14_2) + (1);
+                                goto LAB_0173c28c;
+                            }
+                            pBVar9 = this_02.GetPawnByUID(iVar8, false);
+                            GVar6 = pBVar9.GetPartyType();
+                            VVar23 = local_b0;
+                            if (!(EMALFJMOCNF))
+                            {
+                                if (DEIHGEOAJGE)
+                                {
+                                    if ((uVar5) != (3))
+                                    {
+                                        if ((uVar5) == (2))
+                                        {
+                                            GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                                            if (GVar7 != (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                                            {
+                                                uVar14_2 = (uVar14_2) + (1);
+                                                goto LAB_0173c28c;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            if ((uVar5) != (1))
+                                            {
+                                                uVar14_2 = (uVar14_2) + (1);
+                                                goto LAB_0173c28c;
+                                            }
+                                            GVar7 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar6);
+                                            if (GVar7 != (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                                            {
+                                                uVar14_2 = (uVar14_2) + (1);
+                                                goto LAB_0173c28c;
+                                            }
+                                        }
+                                        VVar23 = local_b0;
+                                        bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                        if (bVar4)
+                                        {
+                                            uVar14_2 = (uVar14_2) + (1);
+                                            goto LAB_0173c28c;
+                                        }
+                                        this_05.Add(local_b0);
+                                        uVar14_2 = (uVar14_2) + (1);
+                                        goto LAB_0173c28c;
+                                    }
+                                    bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                    if (bVar4)
+                                    {
+                                        uVar14_2 = (uVar14_2) + (1);
+                                        goto LAB_0173c28c;
+                                    }
+                                    fVar20 = local_b0.x;
+                                    fVar21 = local_b0.y;
+                                    fVar21 = (KOMIJCMCGKM.y) - (fVar21);
+                                    if (((((0.0f) <= (fVar21)) && ((fVar21) < (1.0f)))))
+                                    {
+                                        fVar20 = KOMIJCMCGKM.x - fVar20;
+                                        if (fVar20 < 1.0f)
+                                        {
+                                            uVar14_2 = (uVar14_2) + (1);
+                                            goto LAB_0173c28c;
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    VVar23 = local_b0;
+                                    bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                                    if (bVar4)
+                                    {
+                                        uVar14_2 = (uVar14_2) + (1);
+                                        goto LAB_0173c28c;
+                                    }
+                                }
+                                this_05.Add(local_b0);
+                                uVar14_2 = (uVar14_2) + (1);
+                                goto LAB_0173c28c;
+                            }
+                        }
+                        VVar23 = local_b0;
+                        bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, VVar23);
+                        if (!(bVar4))
+                        {
+                            this_05.Add(local_b0);
+                        }
+                        iVar19 = (iVar19) + (1);
+                    } while (true);
+                }
+                iVar16 = (iVar16) + (1);
+                if ((iVar16) == (0xc))
+                {
+                    break;
+                }
+            } while (true);
+        }
+        if (DEIHGEOAJGE)
+        {
+            return this_05;
+        }
+        bVar4 = BattleUtility.ContainsattackRangeTileList(this_05, KOMIJCMCGKM);
+        if (bVar4)
+        {
+            return this_05;
+        }
+        this_05.Add(KOMIJCMCGKM);
+        return this_05;
     }
 
-    internal static List<BattlePawn> GetTargetListInRange(Vector2 KOMIJCMCGKM, GameDefine.EDIRECTION KDKICOPMFKN, GameDefine.EPARTY_TYPE KJOBEDEELDL, int FGGGBHAEMIN, bool OPONOCLGPBH, GameDefine.ESKILL_RANGE_TYPE DMAOBFPEHBO, GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO)
+
+    public static List<BattlePawn> GetTargetListInRange(Vector2 KOMIJCMCGKM, GameDefine.EDIRECTION KDKICOPMFKN, EPARTY_TYPE KJOBEDEELDL, int FGGGBHAEMIN, bool OPONOCLGPBH, GameDefine.ESKILL_RANGE_TYPE DMAOBFPEHBO, GameDefine.ESKILL_TARGET_TYPE DFJNGGIOHHO)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        GameDefine.EFRIEND_FOE_TYPE GVar3;
+        int iVar4;
+        List<Vector2> this_05;
+        List<BattlePawn> KKKFKFCOAOM;
+        Stage this_00;
+        BattlePawnStatus this_01;
+        TableManager this_02;
+        BattlePartyManager pBVar5;
+        List<BattlePawn> this_03;
+        BattlePawn item;
+        BattlePawn pBVar6;
+        int index;
+        int iVar8;
+        float fVar9;
+        float fVar10;
+        Vector2 VVar11;
+        CharacterAttackRangeTableStr GStack_c0;
+
+        this_05 = BattleUtility.GetAttackRangeTileList(KOMIJCMCGKM, KDKICOPMFKN, KJOBEDEELDL, FGGGBHAEMIN, OPONOCLGPBH, DMAOBFPEHBO, DFJNGGIOHHO, false, true);
+        KKKFKFCOAOM = new();
+        iVar8 = 0;
+        while (true)
+        {
+            iVar4 = this_05.Count;
+            if ((iVar4) <= (iVar8))
+            {
+                break;
+            }
+            this_00 = Stage.Instance;
+            VVar11 = this_05[iVar8];
+            iVar4 = this_00.GetCurrentMapTile(VVar11);
+            if (((0) < (iVar4)) && ((iVar4) != (10000)))
+            {
+                pBVar5 = BattlePartyManager.Instance;
+                pBVar6 = pBVar5.GetPawnByUID(iVar4, false);
+                if (DFJNGGIOHHO == (ESKILL_TARGET_TYPE.MY_FRIEND_USER_ENEMY_PARTY_DEAD_MEMBER))
+                {
+                    this_01 = pBVar6.GetStatus();
+                    iVar4 = this_01.GetHPValue_Current();
+                    if ((iVar4) < (1))
+                    {
+                        GVar2 = pBVar6.GetPartyType();
+                        GVar3 = BattleUtility.IsFriendOrFoe(KJOBEDEELDL, GVar2);
+                        if (GVar3 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                        {
+                            GVar2 = pBVar6.GetPartyType();
+                            if (GVar2 != (GameDefine.EPARTY_TYPE.USER))
+                            {
+                                GVar2 = pBVar6.GetPartyType();
+                                if (GVar2 != (GameDefine.EPARTY_TYPE.ENEMY))
+                                {
+                                    iVar8 = (iVar8) + (1);
+                                    continue;
+                                }
+                            }
+                            bVar1 = KKKFKFCOAOM.Contains(pBVar6);
+                            if (!(bVar1))
+                            {
+                                KKKFKFCOAOM.Add(pBVar6);
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    bVar1 = pBVar6.IsDead();
+                    if (!(bVar1))
+                    {
+                        bVar1 = KKKFKFCOAOM.Contains(pBVar6);
+                        if (!(bVar1))
+                        {
+                            KKKFKFCOAOM.Add(pBVar6);
+                        }
+                    }
+                }
+            }
+            iVar8 = (iVar8) + (1);
+        }
+        if (DMAOBFPEHBO == ESKILL_RANGE_TYPE.NONE)
+        {
+            this_02 = TableManager.Instance;
+            GStack_c0 = this_02.GetAttackRangeTable((int)DMAOBFPEHBO);
+            if ((GStack_c0.mAttackRangeTypeEnum) == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_JUMP)
+            {
+                pBVar5 = BattlePartyManager.Instance;
+                this_03 = pBVar5.GetCurrentRoundAllPawnList(false);
+                iVar8 = 0;
+                BattlePawn item_00 = null;
+                BattlePawn pMVar7 = null;
+                while (true)
+                {
+                    iVar4 = this_03.Count;
+                    if ((iVar4) <= (iVar8))
+                    {
+                        break;
+                    }
+                    pBVar6 = this_03[iVar8];
+                    VVar11 = pBVar6.GetStandTile();
+                    fVar9 = (KOMIJCMCGKM.x) - (VVar11.x);
+                    fVar10 = (KOMIJCMCGKM.y) - (VVar11.y);
+                    pMVar7 = this_03[iVar8];
+                    if (((fVar10) < (0.0)) || (((1.0) <= (fVar10)) || (((fVar9) < (0.0)) || ((1.0) <= (fVar9)))))
+                    {
+                        bVar1 = KKKFKFCOAOM.Contains(pMVar7);
+                        pMVar7 = item_00;
+                        if (!(bVar1))
+                        {
+                            item = this_03[iVar8];
+                            KKKFKFCOAOM.Add(item);
+                        }
+                    }
+                    item_00 = pMVar7;
+                    iVar8 = (iVar8) + (1);
+                }
+                bVar1 = item_00 != null;
+                if (bVar1)
+                {
+                    bVar1 = KKKFKFCOAOM.Contains(item_00);
+                    if (bVar1)
+                    {
+                        KKKFKFCOAOM.Remove(item_00);
+                    }
+                }
+            }
+        }
+        if (DFJNGGIOHHO == ESKILL_TARGET_TYPE.MY_FRIEND_EXCEPT_ME)
+        {
+            index = 0;
+            while (true)
+            {
+                iVar4 = KKKFKFCOAOM.Count;
+                if ((iVar4) <= (index))
+                {
+                    BattleUtility.SortPawnList_RealTimePvp(KKKFKFCOAOM);
+                    return KKKFKFCOAOM;
+                }
+                pBVar6 = KKKFKFCOAOM[index];
+                VVar11 = pBVar6.GetStandTile();
+                bVar1 = VVar11 == KOMIJCMCGKM;
+                if (bVar1)
+                {
+                    break;
+                }
+                index = (index) + (1);
+            }
+            if ((-(1)) < (index))
+            {
+                KKKFKFCOAOM.RemoveAt(index);
+            }
+        }
+        BattleUtility.SortPawnList_RealTimePvp(KKKFKFCOAOM);
+        return KKKFKFCOAOM;
     }
 
-    internal static EFRIEND_FOE_TYPE IsFriendOrFoe(GameDefine.EPARTY_TYPE FBKBDMKMEHE, GameDefine.EPARTY_TYPE OICJEJNOPHB)
+
+    public static GameDefine.EFRIEND_FOE_TYPE IsFriendOrFoe(EPARTY_TYPE FBKBDMKMEHE, EPARTY_TYPE OICJEJNOPHB)
     {
-        throw new NotImplementedException();
+        GameDefine.EFRIEND_FOE_TYPE GVar1;
+
+        switch (FBKBDMKMEHE)
+        {
+            case GameDefine.EPARTY_TYPE.NEUTRAL:
+                GVar1 = GameDefine.EFRIEND_FOE_TYPE.FRIEND;
+                if (FBKBDMKMEHE != OICJEJNOPHB)
+                {
+                    GVar1 = GameDefine.EFRIEND_FOE_TYPE.FOE;
+                }
+                return GVar1;
+            case GameDefine.EPARTY_TYPE.USER:
+            case GameDefine.EPARTY_TYPE.USER_FRIEND:
+                if (OICJEJNOPHB == EPARTY_TYPE.NEUTRAL || OICJEJNOPHB == EPARTY_TYPE.ENEMY || OICJEJNOPHB == EPARTY_TYPE.ENEMY_FRIEND)
+                    return EFRIEND_FOE_TYPE.FOE;
+                else
+                    return EFRIEND_FOE_TYPE.FRIEND;
+            case GameDefine.EPARTY_TYPE.ENEMY:
+            case GameDefine.EPARTY_TYPE.ENEMY_FRIEND:
+                if (OICJEJNOPHB == EPARTY_TYPE.NEUTRAL || OICJEJNOPHB == EPARTY_TYPE.USER || OICJEJNOPHB == EPARTY_TYPE.USER_FRIEND)
+                    return EFRIEND_FOE_TYPE.FOE;
+                else
+                    return EFRIEND_FOE_TYPE.FRIEND;
+        }
+        if (OICJEJNOPHB != (GameDefine.EPARTY_TYPE.NEUTRAL))
+        {
+            return GameDefine.EFRIEND_FOE_TYPE.NONE;
+        }
+        GVar1 = GameDefine.EFRIEND_FOE_TYPE.FRIEND;
+        if (FBKBDMKMEHE != OICJEJNOPHB)
+        {
+            GVar1 = GameDefine.EFRIEND_FOE_TYPE.FOE;
+        }
+        return GVar1;
     }
+
 
     internal static Vector2 ConvertVector2ToInt(Vector2 IMPDMNPAFLN)
     {
-        throw new NotImplementedException();
+        Vector2 local_18;
+
+        local_18 = new(Mathf.FloorToInt(IMPDMNPAFLN.x), Mathf.FloorToInt(IMPDMNPAFLN.y));
+        return local_18;
     }
 
-    internal static void GetReversePosition(Vector2 COCDDHKLANB, GameDefine.MapTableStr KPDJLPLEEHP)
+    internal static Vector2 GetReversePosition(Vector2 COCDDHKLANB, GameDefine.MapTableStr KPDJLPLEEHP)
     {
-        throw new NotImplementedException();
+        var s2 = KPDJLPLEEHP.mWidth;
+        var s3 = KPDJLPLEEHP.mHeight;
+        var s4 = -1.0f;
+        COCDDHKLANB.x = s2 - COCDDHKLANB.x;
+        COCDDHKLANB.y = s3 - COCDDHKLANB.y;
+        COCDDHKLANB.x = COCDDHKLANB.x + s4;
+        COCDDHKLANB.y = COCDDHKLANB.y + s4;
+        return COCDDHKLANB;
     }
 
     public static Vector3 ConvertTileToWorldPos(Vector2 IMPDMNPAFLN)
@@ -1292,4 +2328,34 @@ public static class BattleUtility
         return iVar1;
     }
 
+    public static bool ContainsattackRangeTileList(List<Vector2> HOANMGJKHFM, Vector2 COCDDHKLANB)
+    {
+        int iVar1;
+        int index;
+        float fVar2;
+        Vector2 VVar3;
+
+        fVar2 = COCDDHKLANB.x;
+        index = 0;
+        do
+        {
+            iVar1 = HOANMGJKHFM.Count;
+            if ((iVar1) <= (index))
+            {
+                return false;
+            }
+            VVar3 = HOANMGJKHFM[index];
+            fVar2 = VVar3.x;
+            if ((fVar2) == (COCDDHKLANB.x))
+            {
+                VVar3 = HOANMGJKHFM[index];
+                fVar2 = VVar3.x;
+                if ((VVar3.y) == (COCDDHKLANB.y))
+                {
+                    return true;
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
 }

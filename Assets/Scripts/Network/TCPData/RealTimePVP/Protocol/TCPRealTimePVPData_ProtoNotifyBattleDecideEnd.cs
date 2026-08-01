@@ -54,6 +54,7 @@ public class TCPRealTimePVPData_ProtoNotifyBattleDecideEnd : TCPRealTimePVPData
                 this_03 = TableManager.Instance;
                 var GStack_f0_m = this_03.GetMapTableByRound(0);
                 GStack_138 = GStack_f0_m;
+                // TODO: this is WRONG, it returns a vector
                 BattleUtility.GetReversePosition(ODLFELLHJPK, GStack_138);
             }
         }

@@ -750,4 +750,40 @@ public class CharacterData : MonoBehaviour
     {
         return this.mFollowCharacterBoneCamereRatio;
     }
+
+    public GameDefine.BoneSocketInfo GetEffectSocketInfo_01()
+    {
+        return this.AKMIMGGJALG;
+    }
+
+    public GameDefine.BoneSocketInfo GetEffectSocketInfo_02()
+    {
+        return this.HLNGPPLAJFI;
+    }
+
+    public GameDefine.BoneSocketInfo GetEffectSocketInfo_03()
+    {
+        return this.LMKFGDAOHHM;
+    }
+
+    public GameDefine.BoneSocketInfo GetEffectSocketInfo_04()
+    {
+        return this.DDECLOLKNHN;
+    }
+
+    public GameDefine.BoneSocketInfo GetEffectSocketInfo_05()
+    {
+        return this.ODFGAKKHEBI;
+    }
+
+    public GameDefine.BoneSocketInfo GetEffectSocketInfo_Legend()
+    {
+        return this.GOFBNMEJJCG;
+    }
+
+    public Vector3 GetOffsetHeight()
+    {
+        return this.FJLOOEMJPMO;
+    }
+
 }

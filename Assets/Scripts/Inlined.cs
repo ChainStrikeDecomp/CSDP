@@ -1435,7 +1435,7 @@ public static class Inlined
         while(true)
         {
             var iVar1 = param_1.Count;
-            if (iVar1 < index)
+            if (iVar1 <= index)
             {
                 return;
             }
@@ -1610,5 +1610,10 @@ public static class Inlined
                 return;
             }
         }
+    }
+
+    internal static bool FUN_0160dcc0(AnimatorStateInfo local_a0)
+    {
+        return local_a0.loop;
     }
 }

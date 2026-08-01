@@ -106,9 +106,147 @@ public class UI_Battle_SystemMenu : BaseSubUI
         return;
     }
 
-    private void ClickAuto_1(UIToggle GAMBDAIAECF)
+    public void ClickAuto_1(UIToggle GAMBDAIAECF)
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        GameDefine.ESTAGE_TYPE GVar3;
+        BattlePartyManager pBVar4;
+        BattleParty pBVar5;
+        UI_Battle pUVar6;
+        GameInfo pGVar7;
+        TableManager pTVar8;
+        string NIALLLEJJJA;
+        CommonMessageBox pCVar9;
+        GameTableDataStr GVar11;
+        StageStr GStack_158;
+
+        pBVar4 = BattlePartyManager.Instance;
+        pBVar5 = pBVar4.GetUserParty();
+        if ((pBVar5) != (null))
+        {
+            pBVar4 = BattlePartyManager.Instance;
+            pBVar5 = pBVar4.GetUserParty();
+            pBVar5.ResetClickForClickSystemMenu();
+        }
+        pUVar6 = UI_Battle.Instance;
+        pUVar6.OffPlayerInfo();
+        pUVar6 = UI_Battle.Instance;
+        pUVar6.OffEnemyInfo();
+        pGVar7 = GameInfo.Instance;
+        pTVar8 = TableManager.Instance;
+        GVar11 = pTVar8.GetGameInfo(0x927d1, 0);
+        bVar2 = pGVar7.IsClearedStage(GVar11.mValue01, true);
+        if (!(bVar2))
+        {
+            pGVar7 = GameInfo.Instance;
+            GStack_158 = pGVar7.CurrentStage;
+            if ((GStack_158.mStage_type) != ESTAGE_TYPE.PVP_STAGE)
+            {
+                pGVar7 = GameInfo.Instance;
+                GStack_158 = pGVar7.CurrentStage;
+                if ((GStack_158.mStage_type) != ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                {
+                    pGVar7 = GameInfo.Instance;
+                    GStack_158 = pGVar7.CurrentStage;
+                    if ((GStack_158.mStage_type) != ESTAGE_TYPE.GUILD_WAR_STONE)
+                    {
+                        pGVar7 = GameInfo.Instance;
+                        GStack_158 = pGVar7.CurrentStage;
+                        if ((GStack_158.mStage_type) != ESTAGE_TYPE.GUILD_WAR_BOSS)
+                        {
+                            pTVar8 = TableManager.Instance;
+                            NIALLLEJJJA = pTVar8.GetDescription("battle0016");
+                            pCVar9 = CommonMessageBox.Instance;
+                            pCVar9 = pCVar9.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+                            pCVar9 = pCVar9.SetDepthOnce(CommonMessageBox.DepthDefine.Top);
+                            pCVar9.SetPopupID(CommonMessageBox.MessageBoxID.Battle_001);
+                            GAMBDAIAECF.value = false;
+                            pGVar7 = GameInfo.Instance;
+                            bVar2 = GAMBDAIAECF.value;
+                            pGVar7.SetAutoBattleLocal(bVar2);
+                            pGVar7 = GameInfo.Instance;
+                            GVar3 = pGVar7.GetStageType();
+                            if (GVar3 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+                            {
+                                pUVar6 = UI_Battle.Instance;
+                                bVar2 = GAMBDAIAECF.value;
+                                pUVar6.ShowIsAuto(bVar2);
+                            }
+                            else
+                            {
+                                bVar2 = GAMBDAIAECF.value;
+                                if (bVar2)
+                                {
+                                    pGVar7 = GameInfo.Instance;
+                                    pGVar7.SetScreenSleepTime_Never();
+                                }
+                                else
+                                {
+                                    pGVar7 = GameInfo.Instance;
+                                    pGVar7.RollbackScreenSleepTime();
+                                }
+                            }
+                            bVar2 = GAMBDAIAECF.value;
+                            if (bVar2)
+                            {
+                                pUVar6 = UI_Battle.Instance;
+                                pUVar6.OffTargetMark();
+                            }
+                            pUVar6 = UI_Battle.Instance;
+                            pUVar6.DeactiveRevivalUI();
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        bVar2 = GAMBDAIAECF.value;
+        if (bVar2)
+        {
+            pBVar4 = BattlePartyManager.Instance;
+            pBVar4.ChangeUserPartyControl(BattleController.EControlType.AI);
+        }
+        else
+        {
+            pBVar4 = BattlePartyManager.Instance;
+            pBVar4.ChangeUserPartyControl(BattleController.EControlType.PLAYER);
+            pUVar6 = UI_Battle.Instance;
+            pUVar6.TurnOff_RepeatBattle();
+        }
+        pGVar7 = GameInfo.Instance;
+        bVar2 = GAMBDAIAECF.value;
+        pGVar7.SetAutoBattleLocal(bVar2);
+        pGVar7 = GameInfo.Instance;
+        GVar3 = pGVar7.GetStageType();
+        if (GVar3 == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            pUVar6 = UI_Battle.Instance;
+            bVar2 = GAMBDAIAECF.value;
+            pUVar6.ShowIsAuto(bVar2);
+        }
+        else
+        {
+            bVar2 = GAMBDAIAECF.value;
+            if (bVar2)
+            {
+                pGVar7 = GameInfo.Instance;
+                pGVar7.SetScreenSleepTime_Never();
+            }
+            else
+            {
+                pGVar7 = GameInfo.Instance;
+                pGVar7.RollbackScreenSleepTime();
+            }
+        }
+        bVar2 = GAMBDAIAECF.value;
+        if (bVar2)
+        {
+            pUVar6 = UI_Battle.Instance;
+            pUVar6.OffTargetMark();
+        }
+        pUVar6 = UI_Battle.Instance;
+        pUVar6.DeactiveRevivalUI();
+        return;
     }
 
     public void Init(Action PDKJMAFIFCE)
@@ -332,8 +470,15 @@ public class UI_Battle_SystemMenu : BaseSubUI
         }
     }
 
-    internal void SetVisible_UI_ForTutorial(bool PDGPAHHFJCA)
+    public void SetVisible_UI_ForTutorial(bool EHBAEIFKANF)
     {
-        throw new NotImplementedException();
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = this.AKMLOEOPCDL;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, !EHBAEIFKANF);
+        UtilityClass.SetActiveSafe(this.MDBFHLKFFMM, !EHBAEIFKANF);
+        this.ShowChat(EHBAEIFKANF);
+        return;
     }
+
 }

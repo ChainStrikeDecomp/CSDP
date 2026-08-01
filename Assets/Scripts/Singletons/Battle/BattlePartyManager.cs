@@ -6577,4 +6577,73 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         }
     }
 
+    public void ChangeUserPartyControl(BattleController.EControlType EODEHPPLFGM)
+    {
+        bool bVar1;
+        int iVar2;
+        int LAGADCPBHJG;
+        Stage pSVar3;
+        UI_Battle pUVar4;
+        BattlePawn this_00;
+        BattleParty this_01;
+        int IDMNGAEOCBB;
+        if ((EODEHPPLFGM) == (BattleController.EControlType.PLAYER))
+        {
+            if ((this.MGCMPNNPOAP) == (this.HJLFDPCPHNE.FAAMEPPGLAJ))
+            {
+                this_01 = this.HJLFDPCPHNE;
+                iVar2 = this_01.GetMemberCount(false, false);
+                if ((0) < (iVar2))
+                {
+                    IDMNGAEOCBB = 0;
+                    do
+                    {
+                        this_00 = this.HJLFDPCPHNE.GetMemberByIndex(IDMNGAEOCBB, false, false);
+                        LAGADCPBHJG = this_00.GetUID();
+                        bVar1 = this_01.IsContains_DidActionPawnUIDList(LAGADCPBHJG);
+                        if (!(bVar1))
+                        {
+                            this_00.SetVisibleEffect_Selectable(true);
+                        }
+                        IDMNGAEOCBB = (IDMNGAEOCBB) + (1);
+                    } while ((iVar2) != (IDMNGAEOCBB));
+                }
+            }
+            else
+            {
+                pUVar4 = UI_Battle.Instance;
+                pUVar4.ShowPortraits(false);
+            }
+            pUVar4 = UI_Battle.Instance;
+            bVar1 = true;
+        }
+        else
+        {
+            if ((EODEHPPLFGM) != (BattleController.EControlType.AI))
+            {
+                if ((this.HJLFDPCPHNE) != (null))
+                {
+                    this.HJLFDPCPHNE.ChangeControlType(EODEHPPLFGM);
+                    return;
+                }
+            }
+            pSVar3 = Stage.Instance;
+            iVar2 = pSVar3.CurrentRoundIndex;
+            if ((-(1)) < (iVar2))
+            {
+                pSVar3 = Stage.Instance;
+                pSVar3.HideAttackRange(true);
+            }
+            pUVar4 = UI_Battle.Instance;
+            pUVar4.ShowPortraits(true);
+            pUVar4 = UI_Battle.Instance;
+            bVar1 = false;
+        }
+        pUVar4.ShowAp(bVar1);
+        if ((this.HJLFDPCPHNE) != (null))
+        {
+            this.HJLFDPCPHNE.ChangeControlType(EODEHPPLFGM);
+            return;
+        }
+    }
 }

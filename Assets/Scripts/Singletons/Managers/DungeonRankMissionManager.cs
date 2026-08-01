@@ -38,6 +38,7 @@ public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManage
         StageStr GStack_138;
 
         this.MFFLPMHDAEF = new();
+        MFFLPMHDAEF.mRankMissionInfoList = new();
         pGVar1 = GameInfo.Instance;
         GStack_138 = pGVar1.CurrentStage;
         if ((0) < (GStack_138.mRankMissionTableID))

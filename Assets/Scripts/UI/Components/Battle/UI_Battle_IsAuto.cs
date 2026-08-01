@@ -26,4 +26,11 @@ public class UI_Battle_IsAuto : MonoBehaviour
         return;
     }
 
+    public void Show(bool ONABENKMFJP)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.JNBBENINIGL;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, ONABENKMFJP);
+        return;
+    }
 }

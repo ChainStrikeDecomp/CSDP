@@ -32,7 +32,8 @@ public static class LogClass
         DEBUG_QUEST = 65536,
         DEBUG_PATCH = 131072,
         DEBUG_HIVE = 262144,
-        DEBUG_NONE = 524288
+        DEBUG_NONE = 524288,
+        DEBUG_PROFILER = 1048576
     }
 
     static LogClass()
@@ -41,7 +42,7 @@ public static class LogClass
         LogClass.DebugFlags = EDEBUG_CATEGORY.DEBUG_NONE;
         LogClass.mIsDevice = false;
         LogClass.mIsForceShowLog = false;
-        pSVar1 = new string[0x14];
+        pSVar1 = new string[0x15];
         pSVar1[0] = "FF0000";
         pSVar1[1] = "FF9933";
         pSVar1[2] = "669999";
@@ -62,6 +63,7 @@ public static class LogClass
         pSVar1[0x11] = "EEE8AA";
         pSVar1[0x12] = "20B2AA";
         pSVar1[0x13] = "AC5930";
+        pSVar1[0x14] = "FF0000";
         LogClass.DebugColors = pSVar1;
         return;
     }

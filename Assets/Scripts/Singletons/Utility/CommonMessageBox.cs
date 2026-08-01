@@ -275,4 +275,9 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         return this;
     }
 
+    public void SetPopupID(CommonMessageBox.MessageBoxID DACPJPKFMAG)
+    {
+        this.PFKJHHNKLDD = DACPJPKFMAG;
+        return;
+    }
 }

@@ -3021,8 +3021,17 @@ public class UI_Battle : BaseMainUI
         throw new NotImplementedException();
     }
 
-    internal void TurnOff_RepeatBattle()
+    public void TurnOff_RepeatBattle()
     {
-        throw new NotImplementedException();
+        this.FFHHALMAMLF.TurnOff();
+        this.FFHHALMAMLF.TurnOffCronousSeriesBattle();
+        this.FFHHALMAMLF.TurnOffPvpSeriesBattle();
+        return;
+    }
+
+    public void ShowIsAuto(bool ONABENKMFJP)
+    {
+        this.DMHFHKMLIFE.Show(ONABENKMFJP);
+        return;
     }
 }

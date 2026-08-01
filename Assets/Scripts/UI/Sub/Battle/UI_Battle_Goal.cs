@@ -866,8 +866,11 @@ public class UI_Battle_Goal : BaseSubUI
         throw new NotImplementedException();
     }
 
-    internal void SetVisible_UI_ForTutorial(bool PDGPAHHFJCA)
+    public void SetVisible_UI_ForTutorial(bool EHBAEIFKANF)
     {
-        throw new NotImplementedException();
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.DAEOHPJKFDI.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EHBAEIFKANF);
+        return;
     }
 }

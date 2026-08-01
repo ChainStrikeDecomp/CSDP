@@ -4509,6 +4509,7 @@ Load_LocalTableData_Binary_Top:
                         auStack_f0.mAdditionalCoolTime = iVar17;
                         auStack_f0.mReActRate = iVar20;
                         uStack_1d0.mLevelDataList.Add(auStack_f0);
+                        uStack_1d0._mIconSprite_k__BackingField = pSVar35;
                         iVar10 = uStack_1d0.mTableID;
                         pDVar40 = this.mSkillTableDictionary;
                         auStack_268 = uStack_1d0;

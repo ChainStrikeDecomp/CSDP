@@ -852,20 +852,53 @@ public class Pawn : MonoBehaviour
         return;
     }
 
-
     public virtual bool IsCrossFade()
     {
         throw new NotImplementedException();
     }
 
-    public virtual bool IsEndPlayAnimation(GameDefine.EPAWN_ANIMATION_TYPE DKCINHCHMBM)
+    public virtual bool IsEndPlayAnimation(EPAWN_ANIMATION_TYPE DKCINHCHMBM)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        string message;
+        GameObject context;
+        float fVar4;
+        AnimatorStateInfo AStack_60;
+
+        bVar1 = this.BAEAFMCBAOD.ContainsKey(DKCINHCHMBM);
+        if (bVar1)
+        {
+            var uStack_88 = this.OLJJMNCCJCD.GetCurrentAnimatorStateInfo(0);
+            AStack_60 = uStack_88;
+            iVar2 = Inlined.FUN_0160dca8(AStack_60);
+            iVar3 = this.BAEAFMCBAOD[DKCINHCHMBM];
+            if ((iVar2) == (iVar3))
+            {
+                uStack_88 = this.OLJJMNCCJCD.GetCurrentAnimatorStateInfo(0);
+                AStack_60 = uStack_88;
+                fVar4 = Inlined.FUN_0160dcb0(AStack_60);
+                if ((1.0f) <= (fVar4))
+                {
+                    return true;
+                }
+            }
+            bVar1 = false;
+        }
+        else
+        {
+            message = UtilityClass.StrFormat("No Exist Animation [{0}]", DKCINHCHMBM);
+            context = this.gameObject;
+            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_PAWN, 0, context);
+            bVar1 = true;
+        }
+        return bVar1;
     }
 
     public virtual void OnReceiveAnimEvent(string DOHKEPLHLIO)
     {
-        throw new NotImplementedException();
+        return;
     }
 
     public virtual void SetAnimationID()
@@ -3276,5 +3309,47 @@ public class Pawn : MonoBehaviour
         float fVar1;
         fVar1 = this.EHOLBFPCOKE.GetFollowCharacterBoneCamereRatio();
         return fVar1;
+    }
+
+    public BoneSocketInfo GetEffectSocketInfo_01()
+    {
+        return EHOLBFPCOKE.GetEffectSocketInfo_01();
+    }
+
+    public BoneSocketInfo GetEffectSocketInfo_02()
+    {
+        return EHOLBFPCOKE.GetEffectSocketInfo_02();
+    }
+
+    public BoneSocketInfo GetEffectSocketInfo_03()
+    {
+        return EHOLBFPCOKE.GetEffectSocketInfo_03();
+    }
+
+    public BoneSocketInfo GetEffectSocketInfo_04()
+    {
+        return EHOLBFPCOKE.GetEffectSocketInfo_04();
+    }
+
+    public BoneSocketInfo GetEffectSocketInfo_05()
+    {
+        return EHOLBFPCOKE.GetEffectSocketInfo_05();
+    }
+
+    public BoneSocketInfo GetEffectSocketInfo_Legend()
+    {
+        return EHOLBFPCOKE.GetEffectSocketInfo_Legend();
+    }
+
+    public Vector3 GetMeshOffsetHeight()
+    {
+        var VVar2 = EHOLBFPCOKE.GetOffsetHeight();
+        var VVar3 = GetMeshBounds();
+        return new(VVar2.x, VVar2.y + VVar3.y, VVar2.z);
+    }
+
+    public float GetEffectScale()
+    {
+        return HNCFEPOAJJP;
     }
 }

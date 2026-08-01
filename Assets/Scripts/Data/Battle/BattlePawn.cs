@@ -1152,11 +1152,6 @@ public class BattlePawn : Pawn
         return;
     }
 
-    private float GetEffectScale()
-    {
-        throw new NotImplementedException();
-    }
-
     public BattlePawn GetBattlePawnReference()
     {
         BattlePawn pBVar2;
@@ -1299,10 +1294,57 @@ public class BattlePawn : Pawn
         throw new NotImplementedException();
     }
 
-    internal void HideTargetMarkAll()
+    public void HideTargetMarkAll()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        PawnResource pPVar2;
+        EffectData this_00;
+        EffectData this_01;
+        EffectData this_02;
+        EffectData this_03;
+        UI_Battle this_04;
+
+        pPVar2 = this.HPOFEHFBNFI;
+        if ((pPVar2) != (null))
+        {
+            this_00 = pPVar2.GetCommonEffect(8, 0);
+            pPVar2 = this.HPOFEHFBNFI;
+            this_01 = pPVar2.GetCommonEffect(9, 0);
+            pPVar2 = this.HPOFEHFBNFI;
+            this_02 = pPVar2.GetCommonEffect(6, 0);
+            pPVar2 = this.HPOFEHFBNFI;
+            this_03 = pPVar2.GetCommonEffect(7, 0);
+            bVar1 = this_00 != null;
+            if (bVar1)
+            {
+                this_00.Stop(false);
+            }
+            bVar1 = this_01 != null;
+            if (bVar1)
+            {
+                this_01.Stop(false);
+            }
+            bVar1 = this_02 != null;
+            if (bVar1)
+            {
+                this_02.Stop(false);
+            }
+            bVar1 = this_03 != null;
+            if (bVar1)
+            {
+                this_03.Stop(false);
+            }
+            this.ResetRimColorValue_Targeted();
+            if ((this.PKOPBFLHNKH) != (false))
+            {
+                this_04 = UI_Battle.Instance;
+                this_04.OffTargetMark();
+                return;
+            }
+        }
+        return;
     }
+
 
     internal bool IsAppliedSpell_NotMove()
     {
@@ -29126,4 +29168,10 @@ public class BattlePawn : Pawn
         this_00.ResetEachHitAllPawnsInCurrentRound();
         return;
     }
+
+    public int GetDamageSkillAttackerUID_EachTurn()
+    {
+        return this.HGFMODNPJIB.mDamageSkillAttackerUID;
+    }
+
 }
