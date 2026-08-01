@@ -124,4 +124,9 @@ public class UI_Popup_Skill_Tooltip : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    public override void UpdateTarget()
+    {
+        throw new NotImplementedException();
+    }
 }

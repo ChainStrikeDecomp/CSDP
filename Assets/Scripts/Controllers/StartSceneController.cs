@@ -64,6 +64,10 @@ public class StartSceneController : MonoBehaviour
         if (bVar1)
         {
             LogClass.SetForceShowLog(true);
+            foreach(LogClass.EDEBUG_CATEGORY log in Enum.GetValues(typeof(LogClass.EDEBUG_CATEGORY)))
+            {
+                LogClass.AddShowLogDebugCategory(log);
+            }
         }
         this_02 = UPSceneManager.Instance;
         this_02.GameStart(false);

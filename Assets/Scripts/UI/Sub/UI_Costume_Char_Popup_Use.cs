@@ -89,4 +89,14 @@ public class UI_Costume_Char_Popup_Use : UI_Costume_Char_Popup_Base
     {
         throw new NotImplementedException();
     }
+
+    public override void SetData(CharacterObj EANLOPNHBIE, EquipmentCostumeStr NJHDLAAILAP, bool KCIHJIMHDDA, Action PJHADGLDCNE, Action<int> MNENCCOOJKB = null)
+    {
+        throw new NotImplementedException();
+    }
+
+    public override void SetCostumeData(EquipmentCostumeStr NJHDLAAILAP)
+    {
+        throw new NotImplementedException();
+    }
 }

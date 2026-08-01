@@ -3271,7 +3271,7 @@ public class Pawn : MonoBehaviour
         return NFKJJIJFEDH;
     }
 
-    public float GetFollowCharacterBoneCamereRatio()
+    public virtual float GetFollowCharacterBoneCamereRatio()
     {
         float fVar1;
         fVar1 = this.EHOLBFPCOKE.GetFollowCharacterBoneCamereRatio();

@@ -173,7 +173,7 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
                     bVar2 = (local_80.mIsClear) == (false);
                     if (bVar2)
                     {
-                        DVar6 = this.InnerCheckClearMission(local_80);
+                        DVar6 = this.InnerCheckClearMission(ref local_80);
                         if ((DVar6) == (DungeonClearMissionManager.EDUNGEON_CLEAR_RESULT_TYPE.SUCCESS))
                         {
                             local_80.mIsClear = true;
@@ -225,7 +225,7 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
                     bVar2 = (local_a0.mIsClear) == (false);
                     if (bVar2)
                     {
-                        DVar6 = this.InnerCheckClearMission(local_a0);
+                        DVar6 = this.InnerCheckClearMission(ref local_a0);
                         if ((DVar6) == (DungeonClearMissionManager.EDUNGEON_CLEAR_RESULT_TYPE.SUCCESS))
                         {
                             local_a0.mIsClear = true;
@@ -266,7 +266,7 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
                     var this_04 = this.BDCIKPJIBDN;
                     local_1b0_1 = this_04[iVar10];
                     var local_c0 = local_1b0_1;
-                    bVar2 = IsDefeatMission(local_c0);
+                    bVar2 = IsDefeatMission(ref local_c0);
                     iVar10 = (iVar10) + (1);
                 } while (!(bVar2));
                 if (!bVar4) bVar2 = true;
@@ -302,7 +302,7 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
                     var this_04 = this.BDCIKPJIBDN;
                     local_1b0_1 = this_04[iVar10];
                     var local_e0 = local_1b0_1;
-                    bVar3 = IsDefeatMission(local_e0);
+                    bVar3 = IsDefeatMission(ref local_e0);
                     iVar10 = (iVar10) + (1);
                 } while (!(bVar3));
             }
@@ -385,7 +385,7 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
         return;
     }
 
-    public DungeonClearMissionManager.EDUNGEON_CLEAR_RESULT_TYPE InnerCheckClearMission(InnerDungeonClearMissionTableStr GMEIACLMIAH)
+    public DungeonClearMissionManager.EDUNGEON_CLEAR_RESULT_TYPE InnerCheckClearMission(ref InnerDungeonClearMissionTableStr GMEIACLMIAH)
     {
         bool bVar1;
         ECHARACTER_TYPE GVar2;
@@ -560,7 +560,7 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
         return DungeonClearMissionManager.EDUNGEON_CLEAR_RESULT_TYPE.NONE;
     }
 
-    public bool IsDefeatMission(InnerDungeonClearMissionTableStr GMEIACLMIAH)
+    public bool IsDefeatMission(ref InnerDungeonClearMissionTableStr GMEIACLMIAH)
     {
         bool bVar1;
         int iVar2;

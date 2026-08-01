@@ -40,15 +40,35 @@ public class BaseStoryUI : MonoBehaviour
         this.KHJEIGOKPEN = this_01;
     }
 
-    internal void Skip()
+    public void Skip()
     {
-        throw new NotImplementedException();
+        this.NOLECACLPFK.Clear();
+        this.Next();
+        return;
     }
 
-    internal void Next()
+
+    public void Next()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        StoryTableStr auStack_120;
+        StoryTableStr GStack_d0;
+        StoryTableStr auStack_80;
+
+        SoundHelper.Stop(UPSoundManager.Type.Voice);
+        iVar1 = this.NOLECACLPFK.Count;
+        if ((iVar1) < (1))
+        {
+            this.Release();
+            return;
+        }
+        GStack_d0 = this.NOLECACLPFK.Dequeue();
+        auStack_120 = GStack_d0;
+        auStack_80 = auStack_120;
+        Show(auStack_80);
+        return;
     }
+
 
     public void Init(Transform EEEDHJHDAME, List<StoryTableStr> NPCGMCIPLPE)
     {

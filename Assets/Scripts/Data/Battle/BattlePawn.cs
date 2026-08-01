@@ -26962,6 +26962,7 @@ public class BattlePawn : Pawn
         BattlePawnSkillStr GStack_148;
         Vector2 local_58;
 
+        LMFFNBHAIHA = new();
         GStack_250 = new();
         Inlined.FUN_01df8d68(ref this.HBMPLFNKPJN);
         Inlined.FUN_01df8e60(ref this.NNAHCJADDMG);
@@ -26980,19 +26981,20 @@ public class BattlePawn : Pawn
                 switch ((uint)GStack_178.mAttackRangeTypeEnum)
                 {
                     case 100:
-                        this.SetPreparePatternAttack_Fixed(local_58, LMFFNBHAIHA);
+                        this.SetPreparePatternAttack_Fixed(out local_58, out LMFFNBHAIHA);
                         break;
                     case 0x65:
-                        this.SetPreparePatternAttack_Straight(local_58, LMFFNBHAIHA);
+                        this.SetPreparePatternAttack_Straight(out local_58, out LMFFNBHAIHA);
                         break;
                     case 0x66:
-                        this.SetPreparePatternAttack_EightDirection(local_58, LMFFNBHAIHA);
+                        this.SetPreparePatternAttack_EightDirection(out local_58, out LMFFNBHAIHA);
                         break;
                     case 0x67:
-                        this.SetPreparePatternAttack_Jump(local_58, LMFFNBHAIHA);
+                        this.SetPreparePatternAttack_Jump(out local_58, out LMFFNBHAIHA);
                         break;
                 }
             }
+            this.MMIABAIGEOA = LMFFNBHAIHA; // note: added because of & above before the switch
             IMPDMNPAFLN = local_58;
             this.OHGNJPIAOCK = local_58;
             VVar4 = BattleUtility.ConvertTileToWorldPos(IMPDMNPAFLN);
@@ -27012,7 +27014,7 @@ public class BattlePawn : Pawn
                     if ((uVar1) == ECHARACTER_TYPE.GIMMICK_TOWER)
                     {
                         GStack_1c0 = auStack_a0;
-                        this.GotoState(GameDefine.EBATTLE_PAWN_STATE.STAND, GStack_1c0);
+                        this.StartCoroutine(this.GotoState(GameDefine.EBATTLE_PAWN_STATE.STAND, GStack_1c0));
                         return;
                     }
                     GStack_208 = auStack_a0;
@@ -27648,7 +27650,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void SetPreparePatternAttack_EightDirection(Vector2 ADHOAFACOOF, List<Vector2> LMFFNBHAIHA)
+    public void SetPreparePatternAttack_EightDirection(out Vector2 ADHOAFACOOF, out List<Vector2> LMFFNBHAIHA)
     {
         Vector2 VVar1;
         bool bVar2;
@@ -28325,7 +28327,7 @@ public class BattlePawn : Pawn
         return;
     }
 
-    public void SetPreparePatternAttack_Fixed(Vector2 ADHOAFACOOF, List<Vector2> LMFFNBHAIHA)
+    public void SetPreparePatternAttack_Fixed(out Vector2 ADHOAFACOOF, out List<Vector2> LMFFNBHAIHA)
     {
         GameDefine.EDIRECTION KDKICOPMFKN;
         float fVar1;
@@ -28372,7 +28374,7 @@ public class BattlePawn : Pawn
         } while (true);
     }
 
-    public void SetPreparePatternAttack_Jump(Vector2 ADHOAFACOOF, List<Vector2> LMFFNBHAIHA)
+    public void SetPreparePatternAttack_Jump(out Vector2 ADHOAFACOOF, out List<Vector2> LMFFNBHAIHA)
     {
         GameDefine.EDIRECTION KDKICOPMFKN;
         EPARTY_TYPE OICJEJNOPHB;
@@ -28492,7 +28494,7 @@ public class BattlePawn : Pawn
         } while (true);
     }
 
-    public void SetPreparePatternAttack_Straight(Vector2 ADHOAFACOOF, List<Vector2> LMFFNBHAIHA)
+    public void SetPreparePatternAttack_Straight(out Vector2 ADHOAFACOOF, out List<Vector2> LMFFNBHAIHA)
     {
         Vector2 VVar1;
         bool bVar2;

@@ -1586,4 +1586,29 @@ public static class Inlined
             index += 1;
         }
     }
+
+    internal static void FUN_01b87490(UI_Battle_Portrait_SkillGroup unaff_x19, Transform param_1)
+    {
+        var pCVar1 = param_1.GetComponent<UIGrid>();
+        unaff_x19.KNLGJKILICE = pCVar1;
+        var iStack0c = 0;
+        while(true)
+        {
+            var pTVar1 = unaff_x19.transform;
+            var pSVar2 = Inlined.FUN_024e61d4(iStack0c);
+            pSVar2 = string.Concat("Skill", pSVar2);
+            pTVar1 = pTVar1.Find(pSVar2);
+            var this_01 = pTVar1.gameObject;
+            this_01.SetActive(false);
+            var this_00 = new UI_Battle_Portrait_SkillGroup.SlotInfo();
+            this_00.Init(pTVar1);
+            unaff_x19.ADDKAAINAKP.Add(this_00);
+            iStack0c += 1;
+            if (2 < iStack0c)
+            {
+                unaff_x19.IPDDFLPKDJB = 0;
+                return;
+            }
+        }
+    }
 }

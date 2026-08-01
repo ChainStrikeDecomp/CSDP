@@ -300,9 +300,7 @@ public class BattleRule : MonoSingletonT<BattleRule>
     {
         EBATTLE_RULE_STATE BVar1;
         object IPJKHGDPJFJ;
-        long plVar2;
         object IBCMBJBAJOD;
-        EBATTLE_RULE_STATE pBVar3;
         string message;
         IEnumerator routine;
         Coroutine pCVar4;
@@ -326,7 +324,7 @@ public class BattleRule : MonoSingletonT<BattleRule>
         }
         BVar1 = this.AGIGKBCNFEH;
         if (((BattleRule.EBATTLE_RULE_STATE.GameEnd) < (BVar1)) || 
-        (BVar1 != EBATTLE_RULE_STATE.AppearEnemyBoss && BVar1 != EBATTLE_RULE_STATE.AppearEnemy && BVar1 != EBATTLE_RULE_STATE.Story_Intro && 
+        (BVar1 != EBATTLE_RULE_STATE.AppearUser && BVar1 != EBATTLE_RULE_STATE.AppearEnemy && BVar1 != EBATTLE_RULE_STATE.Story_Intro && 
          BVar1 != EBATTLE_RULE_STATE.Decide && BVar1 != EBATTLE_RULE_STATE.Check_Continue && BVar1 != EBATTLE_RULE_STATE.Show_BattleResult && 
          BVar1 != EBATTLE_RULE_STATE.Next_Round && BVar1 != EBATTLE_RULE_STATE.GameEnd))
         {
@@ -8678,7 +8676,7 @@ public class BattleRule : MonoSingletonT<BattleRule>
         piVar1 = (int)this.AGIGKBCNFEH;
         pOVar4 = AGIGKBCNFEH.ToString();
         pSVar6 = UtilityClass.StrFormat("BattleRule �?�? �?�??: {0}", pOVar4);
-        this_00.RequestCrashReport(pSVar6);
+        //this_00.RequestCrashReport(pSVar6);
         pOVar4 = AGIGKBCNFEH.ToString();
         pSVar6 = UtilityClass.StrFormat("BattleRule �?�? �?�??: {0}", pOVar4);
         LogClass.DebugLogWarning(pSVar6, null);

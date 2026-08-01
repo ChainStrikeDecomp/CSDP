@@ -1,12 +1,27 @@
 using System;
 using UnityEngine;
+using static GameDefine;
 
 public class Helper
 {
-    internal static GameDefine.CharRscTableStr GetCharRscTable(int BPFMJAGIOGM, GameDefine.EquipmentCostumeStr CDFDNGMFLDD)
+    public static CharRscTableStr GetCharRscTable(int BPFMJAGIOGM, EquipmentCostumeStr CDFDNGMFLDD)
     {
-        throw new NotImplementedException();
+        TableManager this_00;
+        EquipmentCostumeStr local_1e0;
+        CharacterTableStr GStack_1b0;
+        CharacterTableStr GStack_f8;
+
+        CharRscTableStr result = new();
+
+        GStack_f8 = new();
+        this_00 = TableManager.Instance;
+        GStack_1b0 = this_00.GetCharacterTable(BPFMJAGIOGM);
+        GStack_f8 = GStack_1b0;
+        local_1e0 = CDFDNGMFLDD;
+        Inlined.FUN_01a25648(ref result, GStack_f8, local_1e0);
+        return result;
     }
+
 
     public static string GetAIActionLog(int POALDBGOGKE, string BCLIJBDDECA)
     {

@@ -2012,8 +2012,8 @@ public class InputAction_AI : InputAction
         this.OJBDBCNOFGB.Clear();
         this_06 = this.CBMGIHBOPDL;
         this_06.Clear();
-        bVar3 = this.CheckActiveRate_ActionSkill(GStack_c0);
-        if (((bVar3) && this.CheckTargetFiltering(GStack_c0) && this.CheckHaveSkill(GStack_c0.mTargetFilteringType, GStack_c0.mUseSkillType)))
+        bVar3 = this.CheckActiveRate_ActionSkill(ref GStack_c0);
+        if (((bVar3) && this.CheckTargetFiltering(ref GStack_c0) && this.CheckHaveSkill(GStack_c0.mTargetFilteringType, GStack_c0.mUseSkillType)))
         {
             pLVar8 = this.CheckSourcePawnExcept(GStack_c0.mSourceExceptTypeList, GStack_c0.mTargetFilteringType);
             bVar3 = this.CheckSourcePawnPriority(GStack_c0.mSourcePriorityTypeList, pLVar8);
@@ -2241,7 +2241,7 @@ public class InputAction_AI : InputAction
                 return false;
             }
         }
-        bVar1 = this.CheckActiveRate_ActionMove(auStack_a0);
+        bVar1 = this.CheckActiveRate_ActionMove(ref auStack_a0);
         if (bVar1)
         {
             bVar1 = this.CheckCharacterCount((auStack_a0.mIsCheckMemberOnlyOne) != (false));
@@ -3075,7 +3075,7 @@ public class InputAction_AI : InputAction
         return bVar3;
     }
 
-    public bool CheckActiveRate_ActionSkill(AI_SkillTableStr ENOOFDPLHGO)
+    public bool CheckActiveRate_ActionSkill(ref AI_SkillTableStr ENOOFDPLHGO)
     {
         bool bVar1;
         int iVar2;
@@ -3182,7 +3182,7 @@ public class InputAction_AI : InputAction
         return bVar1;
     }
 
-    public bool CheckTargetFiltering(AI_SkillTableStr ENOOFDPLHGO)
+    public bool CheckTargetFiltering(ref AI_SkillTableStr ENOOFDPLHGO)
     {
         bool bVar1;
         bVar1 = this.InnerCheckTargetFiltering_Party(ENOOFDPLHGO.mTargetFilteringType);
@@ -3199,7 +3199,7 @@ public class InputAction_AI : InputAction
         return false;
     }
 
-    public bool CheckActiveRate_ActionMove(AI_MoveTableStr BJEOJJAALCC)
+    public bool CheckActiveRate_ActionMove(ref AI_MoveTableStr BJEOJJAALCC)
     {
         bool bVar1;
         int iVar2;

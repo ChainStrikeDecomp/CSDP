@@ -45,9 +45,13 @@ public class ImportDePrefab : EditorWindow
         public void SetValue(object target, object value)
         {
             // handle specific conversions which can't be automatically handled.
-            if (this.field?.FieldType == typeof(LayerMask) || this.property?.PropertyType == typeof(LayerMask))
+            if (this.GetMemberType() == typeof(LayerMask))
             {
                 value = new LayerMask() { value = (int)value };
+            }
+            if (this.GetMemberType() == typeof(UnityEngine.Font) && value is GameObject go)
+            {
+                value = go.GetComponent<UIFont>().dynamicFont;
             }
 
             if (this.field != null)

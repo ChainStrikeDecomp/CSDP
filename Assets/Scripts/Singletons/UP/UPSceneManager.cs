@@ -292,6 +292,7 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         if ((OMFLOJFMKNO) == (LogType.Exception))
         {
             UtilityClass.DeviceTestLogger("success catch exception message!\n", JHKCJFBIDOI);
+            UtilityClass.DeviceTestLogger("exception detail message,\n", KGLABNIDGKH);
             bVar1 = EditorGameOption.UseCrashReporter;
             if (bVar1)
             {

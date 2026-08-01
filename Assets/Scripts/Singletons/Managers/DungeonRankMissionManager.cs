@@ -266,7 +266,7 @@ public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManage
             bVar1 = (local_d0.mResultTypeEnum) == EDungeonRankMissionResultType.NONE;
             if (bVar1)
             {
-                this.InnerCheckRankMission(local_d0);
+                this.InnerCheckRankMission(ref local_d0);
                 pLVar4 = this.MFFLPMHDAEF.mRankMissionInfoList;
                 local_90 = local_d0;
                 pLVar4[index] = local_90;
@@ -301,7 +301,7 @@ public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManage
             if (bVar1)
             {
                 local_d0.mCurrentTurnLimitCount = Mathf.Max(local_d0.mCurrentTurnLimitCount - 1, 0);
-                this.InnerCheckRankMission(local_d0);
+                this.InnerCheckRankMission(ref local_d0);
                 pLVar4 = this.MFFLPMHDAEF.mRankMissionInfoList;
                 local_90 = local_d0;
                 pLVar4[index] = local_90;
@@ -371,7 +371,7 @@ public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManage
         return;
     }
 
-    public void InnerCheckRankMission(InnerDungeonRankMissionTableStr GMEIACLMIAH)
+    public void InnerCheckRankMission(ref InnerDungeonRankMissionTableStr GMEIACLMIAH)
     {
         int key;
         EDungeonRankMissionType sVar1;
