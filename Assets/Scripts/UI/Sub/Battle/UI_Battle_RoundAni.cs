@@ -144,10 +144,18 @@ public class UI_Battle_RoundAni : MonoBehaviour
         return;
     }
 
-    private void EndAni()
+    public void EndAni()
     {
-        throw new NotImplementedException();
+        GameObject BGPFPBHEKJL;
+        if ((this.MCFJIPGEHJB) != (null))
+        {
+            this.MCFJIPGEHJB.Invoke();
+        }
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        return;
     }
+
 
     public void Show(UI_Battle_RoundAni.eSTATE DJGCFHHJPLL, Action IFPABIPOPIC)
     {
