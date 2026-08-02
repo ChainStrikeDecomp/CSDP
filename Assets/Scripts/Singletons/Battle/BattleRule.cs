@@ -11992,4 +11992,16 @@ public class BattleRule : MonoSingletonT<BattleRule>
             index = (index) + (1);
         }
     }
+
+    public void StartSuccessRoundForTutorial()
+    {
+        this.IMAEGAIDDAA = false;
+        this.BKAFKPIDALF = true;
+        if ((this.AGIGKBCNFEH) == EBATTLE_RULE_STATE.Decide)
+        {
+            this.CheckRoundEnd();
+            return;
+        }
+        return;
+    }
 }

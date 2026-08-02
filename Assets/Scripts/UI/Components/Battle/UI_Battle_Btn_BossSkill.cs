@@ -166,7 +166,7 @@ public class UI_Battle_Btn_BossSkill : MonoBehaviour
                 DKPPOLODFOJ = -(1);
                 this_00 = BattlePartyManager.Instance;
                 AJJEPFPPHON = this_00.GetPawnByUID(this_03.NMBHBDKBNGN, false);
-                IDMNGAEOCBB = AJJEPFPPHON.GetSkillIndex(AJJEPFPPHON);
+                IDMNGAEOCBB = GetSkillIndex(AJJEPFPPHON);
                 GStack_1b0 = AJJEPFPPHON.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
                 auStack_108 = GStack_1b0;
                 this_01 = UIManager.Instance;

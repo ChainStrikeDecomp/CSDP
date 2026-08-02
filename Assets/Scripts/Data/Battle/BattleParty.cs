@@ -3967,4 +3967,36 @@ public class BattleParty
         }
         return;
     }
+
+    public EffectData GetSelectMark(int LAGADCPBHJG)
+    {
+        bool bVar1;
+        int iVar2;
+        BattlePawn this_00;
+        EffectData ppEVar3;
+        int index;
+
+        index = 0;
+        do
+        {
+            iVar2 = this.LGABNHJKCEG.Count;
+            if ((iVar2) <= (index))
+            {
+                ppEVar3 = this.OBMIMKKGFKO;
+                return ppEVar3;
+            }
+            iVar2 = this.LGABNHJKCEG[index];
+            if ((iVar2) == (LAGADCPBHJG))
+            {
+                this_00 = this.GetMemberByIndex(index, true, false);
+                bVar1 = this_00.GetIsBoss();
+                if (bVar1)
+                {
+                    ppEVar3 = this.MCNEOIBBMAK;
+                    return ppEVar3;
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
 }

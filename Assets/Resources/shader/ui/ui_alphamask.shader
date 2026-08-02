@@ -9,7 +9,7 @@ Shader "UP/03_UI_AlphaMask"
         SubShader
         {
                 LOD 200
-                Tags { "IGNOREPROJECTOR" = "true" "QUEUE" = "Transparent" "RenderType" = "Transparent" "PreviewType" = "Plane" }
+                Tags { "IGNOREPROJECTOR" = "true" "QUEUE" = "Transparent" "RenderType" = "Transparent" }
                 Pass
                 {
                         LOD 200
@@ -50,14 +50,16 @@ Shader "UP/03_UI_AlphaMask"
                         v2f vert(appdata i)
                         {
                                 v2f o;
-                                u_xlat0 = i.in_POSITION0.yyyy * unity_ObjectToWorld[1];
-                                u_xlat0 = unity_ObjectToWorld[0] * i.in_POSITION0.xxxx + u_xlat0;
-                                u_xlat0 = unity_ObjectToWorld[2] * i.in_POSITION0.zzzz + u_xlat0;
-                                u_xlat0 = u_xlat0 + unity_ObjectToWorld[3];
-                                u_xlat1 = u_xlat0.yyyy * unity_MatrixVP[1];
-                                u_xlat1 = unity_MatrixVP[0] * u_xlat0.xxxx + u_xlat1;
-                                u_xlat1 = unity_MatrixVP[2] * u_xlat0.zzzz + u_xlat1;
-                                o.vs_POSITION = unity_MatrixVP[3] * u_xlat0.wwww + u_xlat1;
+                                float4x4 unity_ObjectToWorld_t = transpose(unity_ObjectToWorld);
+                                float4x4 unity_MatrixVP_t = transpose(unity_MatrixVP);
+                                u_xlat0 = i.in_POSITION0.yyyy * unity_ObjectToWorld_t[1];
+                                u_xlat0 = unity_ObjectToWorld_t[0] * i.in_POSITION0.xxxx + u_xlat0;
+                                u_xlat0 = unity_ObjectToWorld_t[2] * i.in_POSITION0.zzzz + u_xlat0;
+                                u_xlat0 = u_xlat0 + unity_ObjectToWorld_t[3];
+                                u_xlat1 = u_xlat0.yyyy * unity_MatrixVP_t[1];
+                                u_xlat1 = unity_MatrixVP_t[0] * u_xlat0.xxxx + u_xlat1;
+                                u_xlat1 = unity_MatrixVP_t[2] * u_xlat0.zzzz + u_xlat1;
+                                o.vs_POSITION = unity_MatrixVP_t[3] * u_xlat0.wwww + u_xlat1;
                                 o.vs_TEXCOORD0.xy = i.in_TEXCOORD0.xy * _MainTex_ST.xy + _MainTex_ST.zw;
                                 o.vs_TEXCOORD1.xy = i.in_TEXCOORD1.xy * _MaskTex_ST.xy + _MaskTex_ST.zw;
                                 o.vs_COLOR0 = i.in_COLOR0;

@@ -197,6 +197,10 @@ public static class UtilityClass
                 return true;
             }
         }
+        else if (Input.GetMouseButtonDown(0))
+        {
+            return true;
+        }
         return false;
     }
 
@@ -218,6 +222,10 @@ public static class UtilityClass
                 return true;
             }
         }
+        else if (Input.GetMouseButton(0))
+        {
+            return true;
+        }
         return false;
     }
 
@@ -235,7 +243,7 @@ public static class UtilityClass
         iVar1 = Input.touchCount;
         if ((iVar1) < (1))
         {
-            if (Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButton(0))
             {
                 VVar5 = Input.mousePosition;
             }
@@ -1170,6 +1178,10 @@ public static class UtilityClass
             {
                 return true;
             }
+        }
+        else if (Input.GetMouseButtonUp(0))
+        {
+            return true;
         }
         return false;
     }

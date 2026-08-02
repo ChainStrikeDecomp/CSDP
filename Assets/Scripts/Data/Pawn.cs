@@ -854,7 +854,7 @@ public class Pawn : MonoBehaviour
 
     public virtual bool IsCrossFade()
     {
-        throw new NotImplementedException();
+        return false;
     }
 
     public virtual bool IsEndPlayAnimation(EPAWN_ANIMATION_TYPE DKCINHCHMBM)
@@ -1397,19 +1397,21 @@ public class Pawn : MonoBehaviour
         return bVar2;
     }
 
-    internal Vector3 GetOffsetForUIDamage()
+    public Vector3 GetOffsetForUIDamage()
     {
-        throw new NotImplementedException();
+        CharacterData this_00;
+        Vector3 VVar2;
+
+        this_00 = this.EHOLBFPCOKE;
+        VVar2 = this_00.GetOffsetUIDamage();
+        return VVar2;
     }
 
-    internal Vector3 GetOffsetForUISpell()
+    public Vector3 GetOffsetForUISpell()
     {
-        throw new NotImplementedException();
-    }
-
-    internal int GetSkillIndex(BattlePawn aJJEPFPPHON)
-    {
-        throw new NotImplementedException();
+        Vector3 VVar1;
+        VVar1 = this.EHOLBFPCOKE.GetOffsetUISpell();
+        return VVar1;
     }
 
     public void SetActive(bool POCNBNHDDBG)

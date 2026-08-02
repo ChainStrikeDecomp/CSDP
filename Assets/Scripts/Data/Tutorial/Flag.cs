@@ -46,6 +46,7 @@ namespace Tutorial
         public static bool IsReturnMyTurnInBattle { get => _LEHCAACJOFG_k__BackingField; set => _LEHCAACJOFG_k__BackingField = value; }
         public static bool IsValidAutoState { get => _PMHDFJMAKCL_k__BackingField; set => _PMHDFJMAKCL_k__BackingField = value; }
         public static bool IsReturnEnemyTurnInBattle { get => _KJEEILMGLGL_k__BackingField; set => _KJEEILMGLGL_k__BackingField = value; }
+        public static bool IsSkipPrequelBattle { get => _KFGMFFKJAPJ_k__BackingField; set => _KFGMFFKJAPJ_k__BackingField = value; }
 
         public static void Init()
         {

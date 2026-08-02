@@ -947,10 +947,13 @@ public class UI_Battle_Hp : MonoBehaviour
         return;
     }
 
-    private int GetDepth(BattlePawn IGBLBAECHJP)
+    public int GetDepth(BattlePawn IGBLBAECHJP)
     {
-        throw new NotImplementedException();
+        Vector2 VVar1;
+        VVar1 = IGBLBAECHJP.GetStandTile();
+        return Mathf.FloorToInt((VVar1.x) + (((6.0f) - (VVar1.y)) * (5.0f)));
     }
+
 
     public void SetEtcGauges(BattlePawn IGBLBAECHJP)
     {

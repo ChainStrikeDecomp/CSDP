@@ -786,4 +786,8 @@ public class CharacterData : MonoBehaviour
         return this.FJLOOEMJPMO;
     }
 
+    internal Vector3 GetOffsetUISpell()
+    {
+        return this.OffsetUISpell;
+    }
 }

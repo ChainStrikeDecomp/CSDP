@@ -1187,10 +1187,50 @@ public class UI_Tutorial : BaseSubUI
         return;
     }
 
-    private void ClickPrequelSkip()
+    public void ClickPrequelSkip()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        CommonMessageBox this_00;
+        TableManager pTVar2;
+        string NIALLLEJJJA;
+        string AHFAENKFOJE;
+        string AACDGMKJPIM;
+
+        bVar1 = Flag.IsOpenning;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_00 = CommonMessageBox.Instance;
+        pTVar2 = TableManager.Instance;
+        NIALLLEJJJA = pTVar2.GetDescription("common0061");
+        AACDGMKJPIM = String.Empty;
+        pTVar2 = TableManager.Instance;
+        AHFAENKFOJE = pTVar2.GetDescription("common0003");
+        this_00.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, (PIMCCONDLBI) =>
+        {
+            UPTutorialManager this_00;
+            BattleRule this_01;
+            NetworkManager this_02;
+            HttpData_PrequelSkip BMNGCPCMGPJ;
+
+            if ((PIMCCONDLBI) != (UI_MessageBox.Action.Yes))
+            {
+                return;
+            }
+            Flag.IsSkipPrequelBattle = true;
+            this_00 = UPTutorialManager.Instance;
+            this_00.Skip();
+            this_01 = BattleRule.Instance;
+            this_01.StartSuccessRoundForTutorial();
+            this_02 = NetworkManager.Instance;
+            BMNGCPCMGPJ = new();
+            this_02.SendPacket<HttpData_PrequelSkip>(BMNGCPCMGPJ, null, true);
+            return;
+        });
+        return;
     }
+
 
     private void OnClicked_Step()
     {
@@ -1240,10 +1280,32 @@ public class UI_Tutorial : BaseSubUI
     }
 
 
-    internal bool IsInputType(Tutorial.Enum.InputType IINBFAGPPKF, string IDOAPEIBAAG = "")
+    public bool IsInputType(Tutorial.Enum.InputType IINBFAGPPKF, string IDOAPEIBAAG)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        Step pCVar3;
+        string this_00;
+
+        bVar1 = string.IsNullOrEmpty(IDOAPEIBAAG);
+        if (bVar1)
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            this_00 = this.AMHMOLPLJAG.mTargetObjectName;
+            iVar2 = this_00.CompareTo(IDOAPEIBAAG);
+            bVar1 = (iVar2) == (0);
+        }
+        pCVar3 = this.AMHMOLPLJAG;
+        if ((pCVar3) != (null))
+        {
+            return (pCVar3.mInputState) == (IINBFAGPPKF) && bVar1;
+        }
+        return false;
     }
+
 
     public void ShowDescription(int NELNOEAKPOH)
     {

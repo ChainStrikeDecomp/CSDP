@@ -409,20 +409,43 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         return bVar1;
     }
 
-    internal void CheckToInput(Tutorial.Enum.InputType IINBFAGPPKF)
+    public bool CheckToInput(Tutorial.Enum.InputType IINBFAGPPKF)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        bVar1 = this.IsRunning;
+        if (!(bVar1))
+        {
+            return true;
+        }
+        bVar1 = this.AAJDGFMBEOC.DoInput(IINBFAGPPKF);
+        return bVar1;
     }
 
-    internal void PressCancel()
+    public void PressCancel()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        bVar1 = this.IsReady;
+        if (!(bVar1))
+        {
+            return;
+        }
+        //this.AAJDGFMBEOC.IsActive;
+        return;
     }
 
-    internal void PressStart()
+
+    public void PressStart()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        bVar1 = this.IsReady;
+        if (!(bVar1))
+        {
+            return;
+        }
+        //this.AAJDGFMBEOC.IsActive;
+        return;
     }
+
 
     public void AddItem(TutorialTableStr FPFPKMALOOM)
     {
@@ -671,4 +694,21 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         bVar1 = this.AAJDGFMBEOC.DoInput(IINBFAGPPKF);
         return bVar1;
     }
+
+    public void Skip()
+    {
+        bool bVar1;
+        UI_Tutorial x;
+
+        UtilityClass.DeviceTestLogger("Tutorial Skip", string.Empty);
+        x = this.AAJDGFMBEOC;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.AAJDGFMBEOC.Clear();
+            return;
+        }
+        return;
+    }
+
 }
