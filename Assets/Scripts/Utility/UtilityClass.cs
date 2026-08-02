@@ -235,7 +235,14 @@ public static class UtilityClass
         iVar1 = Input.touchCount;
         if ((iVar1) < (1))
         {
-            VVar5 = Vector3.zero;
+            if (Input.GetMouseButtonDown(0))
+            {
+                VVar5 = Input.mousePosition;
+            }
+            else
+            {
+                VVar5 = Vector3.zero;
+            }
             fVar4 = VVar5.z;
             fVar3 = VVar5.y;
             fVar2 = VVar5.x;
