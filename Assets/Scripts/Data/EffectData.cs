@@ -1338,10 +1338,7 @@ public class EffectData : MonoBehaviour
                 if (bVar2)
                 {
                     pTVar11 = pBVar8.GetTransform();
-                    pBVar8.GetMeshOffsetHeight();
-                    this.BHKJKGBALII.x = fVar12;
-                    this.BHKJKGBALII.y = fVar14;
-                    this.BHKJKGBALII.z = fVar16;
+                    this.BHKJKGBALII = pBVar8.GetMeshOffsetHeight();
                 }
                 this.SetTransformParent(pTVar10, pTVar11);
                 this.Play(APOEDBONDJF, GHAOEPKGFLJ, IKIAJKBLMEA, LFMBEOFLOJM);
@@ -1530,7 +1527,7 @@ public class EffectData : MonoBehaviour
                 this_00 = pGVar4.transform;
                 value = this_00.rotation;
                 pTVar11.rotation = value;
-                pTVar11 = null;
+                //pTVar11 = null; is this real? this seems like a mistake.
                 this.SetTransformParent(pTVar10, pTVar11);
                 this.Play(APOEDBONDJF, GHAOEPKGFLJ, IKIAJKBLMEA, LFMBEOFLOJM);
                 return;

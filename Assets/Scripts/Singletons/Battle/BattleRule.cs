@@ -12012,4 +12012,90 @@ public class BattleRule : MonoSingletonT<BattleRule>
         }
         return;
     }
+
+    public void NotifyBattleDecideEnd(int GAOMHIDIAED, int JAGFKANNONE, int OPDMOBPPOEK, Vector2 ODLFELLHJPK)
+    {
+        bool bVar1;
+        EPARTY_TYPE ALPCFOBOJJK;
+        int iVar2;
+        int uVar3;
+        BattlePartyManager pBVar4;
+        BattlePawn this_00;
+        List<int> this_01;
+        UPTutorialManager this_02;
+        RandomClass this_03;
+        EBATTLE_RULE_STATE BJEPGOLHPMH;
+        Dictionary<int, int> this_04;
+        BattlePawnSkillStr GStack_118;
+
+        int pMVar5 = JAGFKANNONE;
+        this.BKMHMGGJMHI = JAGFKANNONE;
+        this.LHCDPIOFCHH = GAOMHIDIAED;
+        this.GGEBJLBMPCG = OPDMOBPPOEK;
+        this.JBMHLKKICAG.x = ODLFELLHJPK.x;
+        this.JBMHLKKICAG.y = ODLFELLHJPK.y;
+        pBVar4 = BattlePartyManager.Instance;
+        this_00 = pBVar4.GetPawnByUID(GAOMHIDIAED, true);
+        GStack_118 = this_00.GetNormalSkill(OPDMOBPPOEK, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+        if ((GStack_118.mTargetTypeEnum) == ESKILL_TARGET_TYPE.RANDOM_FOE)
+        {
+            pBVar4 = BattlePartyManager.Instance;
+            ALPCFOBOJJK = this_00.GetPartyType();
+            this_01 = pBVar4.GetCurrentRoundFoeAllPawnUIDList(ALPCFOBOJJK, false);
+            iVar2 = this_01.Count;
+            if ((0) < (iVar2))
+            {
+                this_02 = UPTutorialManager.Instance;
+                bVar1 = this_02.IsRunning;
+                if (bVar1)
+                {
+                    iVar2 = 0;
+                }
+                else
+                {
+                    this_03 = RandomClass.Instance;
+                    iVar2 = this_01.Count;
+                    iVar2 = this_03.Random_BaseInt(0, iVar2, true);
+                }
+                uVar3 = this_01[iVar2];
+                pMVar5 = uVar3;
+                this.BKMHMGGJMHI = uVar3;
+            }
+        }
+        if ((0) < (GStack_118.mWaitingCoolTime_Origin))
+        {
+            bVar1 = this.LCKBFMIHMMP.ContainsKey(GAOMHIDIAED);
+            this_04 = this.LCKBFMIHMMP;
+            if (bVar1)
+            {
+                this_04[GAOMHIDIAED] = pMVar5;
+            }
+            else
+            {
+                this_04.Add(GAOMHIDIAED, pMVar5);
+            }
+        }
+        if (((this.FDMIJBFFOMO) < (1)) || ((this.ILMFGJIKHDK) < (0)))
+        {
+            if ((0.0) < (this.LKMMLKABHEH))
+            {
+                iVar2 = 0x13;
+                this.MHGKEHIOKCN = (EBATTLE_RULE_STATE)iVar2;
+                return;
+            }
+            BJEPGOLHPMH = BattleRule.EBATTLE_RULE_STATE.Check_PrepareWaitingCoolSkill;
+        }
+        else
+        {
+            if ((0.0) < (this.LKMMLKABHEH))
+            {
+                iVar2 = 0x15;
+                this.MHGKEHIOKCN = (EBATTLE_RULE_STATE)iVar2;
+                return;
+            }
+            BJEPGOLHPMH = BattleRule.EBATTLE_RULE_STATE.AttackerAction;
+        }
+        this.SetState(BJEPGOLHPMH);
+        return;
+    }
 }

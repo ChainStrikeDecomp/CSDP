@@ -1221,10 +1221,127 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         return false;
     }
 
-
-    private void Inner_NotifyBattleDecideEnd(BattleParty NPOJGFKGIFE, int GAOMHIDIAED, int JAGFKANNONE, int OPDMOBPPOEK, Vector2 ODLFELLHJPK, bool HNNIELBALEA, bool PFAHNFGLOCO = false, bool DEABGGFHENJ = false)
+    public void Inner_NotifyBattleDecideEnd(BattleParty NPOJGFKGIFE, int GAOMHIDIAED, int JAGFKANNONE, int OPDMOBPPOEK, Vector2 ODLFELLHJPK, bool HNNIELBALEA, bool PFAHNFGLOCO, bool DEABGGFHENJ)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        ECHARACTER_TYPE GVar3;
+        Stage pSVar4;
+        GameInfo this_00;
+        UI_Battle pUVar5;
+        BattlePawn this_01;
+        BattlePawn IGBLBAECHJP;
+        ReplayManager this_02;
+        TCPRealTimePVPData_NotifyBattleDecideEnd this_03;
+        BattleRule this_04;
+        int method_00;
+        BattlePawnSkillStr GStack_118;
+
+        Flag.IsReturnMyTurnInBattle = false;
+        Flag.IsReturnEnemyTurnInBattle = false;
+        pSVar4 = Stage.Instance;
+        pSVar4.HideAttackRange(false);
+        this_00 = GameInfo.Instance;
+        bVar1 = this_00.IsAutoBattle;
+        if (!(bVar1))
+        {
+            pUVar5 = UI_Battle.Instance;
+            pUVar5.OffEnemyInfo();
+            pUVar5 = UI_Battle.Instance;
+            pUVar5.OffPlayerInfo();
+        }
+        this_01 = this.GetPawnByUID(GAOMHIDIAED, false);
+        IGBLBAECHJP = this.GetPawnByUID(JAGFKANNONE, false);
+        bVar1 = this_01.IsDoingPassiveActiveSkill();
+        if ((!(bVar1)) && (!(DEABGGFHENJ)))
+        {
+            this_02 = ReplayManager.Instance;
+            iVar2 = NPOJGFKGIFE.FAAMEPPGLAJ;
+            this_03 = new TCPRealTimePVPData_NotifyBattleDecideEnd(iVar2, GAOMHIDIAED, JAGFKANNONE, OPDMOBPPOEK, ODLFELLHJPK, HNNIELBALEA, PFAHNFGLOCO, false);
+            this_02.AddReplayBuffer(this_03);
+        }
+        this.PKGNIGMOKFK = GAOMHIDIAED;
+        this.HideAllAttackGuide(0);
+        this.HideAllShareDamageLine();
+        pSVar4 = Stage.Instance;
+        pSVar4.HideAttackRange(true);
+        this_01.SetDoingReActSkill(DEABGGFHENJ);
+        GStack_118 = this_01.GetNormalSkill(OPDMOBPPOEK, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+        if ((GStack_118.mIsCharacterUseAgain) == (false))
+        {
+            NPOJGFKGIFE.SetDidActionPawn(GAOMHIDIAED, (0) < (GStack_118.mWaitingCoolTime_Origin));
+        }
+        NPOJGFKGIFE.HMJJCCNAMAO = true;
+        if (!(PFAHNFGLOCO))
+        {
+            bVar1 = IGBLBAECHJP != null;
+            if (bVar1)
+            {
+                iVar2 = this_01.GetCurrentActiveSkillIndex();
+                NPOJGFKGIFE.SetCoopInfo(GAOMHIDIAED, iVar2, JAGFKANNONE);
+            }
+        }
+        this_04 = BattleRule.Instance;
+        this_04.NotifyBattleDecideEnd(GAOMHIDIAED, JAGFKANNONE, OPDMOBPPOEK, ODLFELLHJPK);
+        pUVar5 = UI_Battle.Instance;
+        pUVar5.ShowCharInfo(0);
+        bVar1 = IGBLBAECHJP != null;
+        if (((GStack_118.mTypeEnum) == (ESKILL_TYPE.DAMAGE)) && (bVar1))
+        {
+            pUVar5 = UI_Battle.Instance;
+            pUVar5.ShowTargetMark(IGBLBAECHJP, UI_Battle_Target_Boss.eCOLOR.RED);
+            //method_00 = IGBLBAECHJP;
+        }
+        if ((GStack_118.mWaitingCoolTime_Origin) < (1))
+        {
+            if (DEABGGFHENJ)
+            {
+                NPOJGFKGIFE.HideAllSelectMark();
+                NPOJGFKGIFE.HideSelectableMark();
+                pSVar4 = Stage.Instance;
+                if ((pSVar4) != (null))
+                {
+                    pSVar4.HideAttackRange(false);
+                    return;
+                }
+                return;
+            }
+            method_00 = GStack_118.mUseAP;
+        }
+        else
+        {
+            GVar3 = this_01.GetCharacterTypeEnum();
+            if (GVar3 == (GameDefine.ECHARACTER_TYPE.GIMMICK_TOWER))
+            {
+                if (DEABGGFHENJ)
+                {
+                    NPOJGFKGIFE.HideAllSelectMark();
+                    NPOJGFKGIFE.HideSelectableMark();
+                    pSVar4 = Stage.Instance;
+                    if ((pSVar4) != (null))
+                    {
+                        pSVar4.HideAttackRange(false);
+                        return;
+                    }
+                    return;
+                }
+                method_00 = GStack_118.mUseAP;
+            }
+            else 
+            {
+                method_00 = 1;
+            }
+        }
+        NPOJGFKGIFE.MinusActionPoint(method_00, this_01);
+        NPOJGFKGIFE.HideAllSelectMark();
+        NPOJGFKGIFE.HideSelectableMark();
+        pSVar4 = Stage.Instance;
+        if ((pSVar4) != (null))
+        {
+            pSVar4.HideAttackRange(false);
+            return;
+        }
+        return;
     }
 
     public void ResetTargetMark()

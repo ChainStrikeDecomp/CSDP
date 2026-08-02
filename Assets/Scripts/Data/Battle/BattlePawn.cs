@@ -11625,6 +11625,7 @@ public class BattlePawn : Pawn
                                                 }
                                             }
                                         }
+                                        uVar4 = uVar4 + 1;
                                     } while ((uVar5) != (uVar4));
                                 }
                             }
@@ -29504,5 +29505,61 @@ public class BattlePawn : Pawn
             this_00.ShowAttackRange(true, LEFFDGDJLMK, GameDefine.ETILE_SHOW_COLOR_TYPE.MY_MEMBER_CAN_NOT_ANYTHING, null, GStack_190);
         }
         return;
+    }
+
+    public void SetDoingReActSkill(bool GJFLDLAPPNJ)
+    {
+        this.NMBBDDEMAEI = GJFLDLAPPNJ;
+        return;
+    }
+
+    public bool IsDoingReActSkill()
+    {
+        return this.NMBBDDEMAEI;
+    }
+
+    public void ResetBrightness()
+    {
+        int iVar1;
+        SkinnedMeshRenderer pDVar2;
+        Material pMVar3;
+        int iVar4;
+        Color CVar5;
+
+        iVar4 = 0;
+        while (true)
+        {
+            iVar1 = this.LHFOMFAIACE.Count;
+            if ((iVar1) <= (iVar4))
+            {
+                break;
+            }
+            pDVar2 = this.LHFOMFAIACE[iVar4];
+            pMVar3 = pDVar2.material;
+            iVar1 = CommonRscEnumData.mID_CharacterDamageRimColorName;
+            CVar5 = Color.black;
+            pMVar3.SetColor(iVar1, CVar5);
+            iVar4 = (iVar4) + (1);
+        }
+        iVar4 = 0;
+        while (true)
+        {
+            iVar1 = this.HCFKIGPIGOO.Count;
+            if ((iVar1) <= (iVar4))
+            {
+                this.SetCharacterShadowShaderValueFromMap();
+                return;
+            }
+            pDVar2 = this.HCFKIGPIGOO[iVar4];
+            if ((pDVar2) == (null))
+            {
+                break;
+            }
+            pMVar3 = pDVar2.material;
+            iVar1 = CommonRscEnumData.mID_CharacterDamageRimColorName;
+            CVar5 = Color.black;
+            pMVar3.SetColor(iVar1, CVar5);
+            iVar4 = (iVar4) + (1);
+        }
     }
 }

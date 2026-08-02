@@ -949,6 +949,7 @@ public class BattlePawnResource : PawnResource
                                 lVar39[uVar58].mAnimationEventName = pDVar24_01.mEventName;
                                 pDVar24_02 = pAVar40_attackeff.mAttackEffectDataList[iVar16];
                                 lVar39[uVar58].mBasePositionTypeEnum = pDVar24_02.mBasePositionTypeEnum;
+                                lVar39[uVar58].effectDatas = pGVar42.effectDatas;
                                 uVar58 = (uVar58) + (1);
                             } while ((uVar58) != (uVar12));
                         }
