@@ -109,9 +109,9 @@ public class InputAction_Player : InputAction
         {
             pCVar4 = Camera.main;
             RStack_118 = pCVar4.ScreenPointToRay(AOBHAHKJLNJ);
-            uVar2 = LayerMask.NameToLayer("CHAR");
+            uVar2 = LayerMask.GetMask("CHAR");
             RStack_150 = RStack_118;
-            bVar1 = Physics.Raycast(RStack_150, out RStack_c8, 100.0f, (1) << ((uVar2) & (0x1f)));
+            bVar1 = Physics.Raycast(RStack_150, out RStack_c8, 100.0f, uVar2);
             if (bVar1)
             {
                 this_00 = Inlined.FUN_0161eed4(RStack_c8);
@@ -124,9 +124,9 @@ public class InputAction_Player : InputAction
             }
             pCVar4 = Camera.main;
             RStack_118 = pCVar4.ScreenPointToRay(AOBHAHKJLNJ);
-            uVar2 = LayerMask.NameToLayer("TILE");
+            uVar2 = LayerMask.GetMask("TILE");
             RStack_170 = RStack_118;
-            bVar1 = Physics.Raycast(RStack_170, out RStack_f8, 100.0f, (1) << ((uVar2) & (0x1f)));
+            bVar1 = Physics.Raycast(RStack_170, out RStack_f8, 100.0f, uVar2);
             if (!(bVar1))
             {
                 fVar8 = Time.time;
@@ -164,9 +164,9 @@ public class InputAction_Player : InputAction
         {
             pCVar4 = Camera.main;
             RStack_118 = pCVar4.ScreenPointToRay(AOBHAHKJLNJ);
-            uVar2 = LayerMask.NameToLayer("TILE");
+            uVar2 = LayerMask.GetMask("TILE");
             RStack_130 = RStack_118;
-            bVar1 = Physics.Raycast(RStack_130, out RStack_90, 100.0f, (1) << ((uVar2) & (0x1f)));
+            bVar1 = Physics.Raycast(RStack_130, out RStack_90, 100.0f, uVar2);
             if (!(bVar1))
             {
                 fVar8 = Time.time;
@@ -279,10 +279,10 @@ public class InputAction_Player : InputAction
             {
                 pCVar8 = Camera.main;
                 RStack_148 = pCVar8.ScreenPointToRay(AOBHAHKJLNJ);
-                uVar2 = LayerMask.NameToLayer("TILE");
+                uVar2 = LayerMask.GetMask("TILE");
                 VStack_88 = new(-1, -1);
                 VStack_160 = RStack_148;
-                bVar1 = Physics.Raycast(VStack_160, out RStack_b8, 100.0f, (1) << ((uVar2) & (0x1f)));
+                bVar1 = Physics.Raycast(VStack_160, out RStack_b8, 100.0f, uVar2);
                 if (bVar1)
                 {
                     fVar17 = Inlined.FUN_0161eeb4(RStack_b8);
@@ -344,9 +344,9 @@ public class InputAction_Player : InputAction
         }
         pCVar8 = Camera.main;
         RStack_148 = pCVar8.ScreenPointToRay(AOBHAHKJLNJ);
-        uVar2 = LayerMask.NameToLayer("CHAR");
+        uVar2 = LayerMask.GetMask("CHAR");
         VStack_180 = RStack_148;
-        bVar1 = Physics.Raycast(VStack_180, out RStack_f0, 100.0f, (1) << ((uVar2) & (0x1f)));
+        bVar1 = Physics.Raycast(VStack_180, out RStack_f0, 100.0f, uVar2);
         if (bVar1)
         {
             this_01 = Inlined.FUN_0161eed4(RStack_f0);
@@ -373,10 +373,10 @@ public class InputAction_Player : InputAction
         }
         pCVar8 = Camera.main;
         RStack_148 = pCVar8.ScreenPointToRay(AOBHAHKJLNJ);
-        uVar2 = LayerMask.NameToLayer("TILE");
+        uVar2 = LayerMask.GetMask("TILE");
         VStack_f8 = new(-1, -1);
         VStack_1a0 = RStack_148;
-        bVar1 = Physics.Raycast(VStack_1a0, out RStack_128, 100.0f, (1) << ((uVar2) & (0x1f)));
+        bVar1 = Physics.Raycast(VStack_1a0, out RStack_128, 100.0f, uVar2);
         if (bVar1)
         {
             fVar17 = Inlined.FUN_0161eeb4(RStack_128);
