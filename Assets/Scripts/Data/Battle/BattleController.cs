@@ -926,10 +926,107 @@ public class BattleController
         return;
     }
 
-
-    private void ShowNotUserPawnInfo(BattlePawn AJJEPFPPHON)
+    public void ShowNotUserPawnInfo(BattlePawn AJJEPFPPHON)
     {
-        throw new NotImplementedException();
+        GameDefine.ETILE_SHOW_COLOR_TYPE MNHMJBLHNJF;
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        GameDefine.EDIRECTION KDKICOPMFKN;
+        int iVar3;
+        GameDefine.EFRIEND_FOE_TYPE GVar4;
+        GameInfo this_00;
+        UI_Battle pUVar5;
+        bool uVar8;
+        List<Vector2> LEFFDGDJLMK;
+        Stage this_01;
+        GameDefine.ETILE_SHOW_COLOR_TYPE GVar10;
+        Vector2 VVar11;
+        BattlePawnSkillStr GStack_620;
+
+        this_00 = GameInfo.Instance;
+        bVar1 = this_00.IsAutoBattle;
+        if ((bVar1) && ((this.HFHOBOHMKPC) == EControlType.NETWORK))
+        {
+            return;
+        }
+        GVar2 = AJJEPFPPHON.GetPartyType();
+        if (GVar2 == (GameDefine.EPARTY_TYPE.USER_FRIEND))
+        {
+            pUVar5 = UI_Battle.Instance;
+            pUVar5.ShowPlayerInfo(AJJEPFPPHON);
+        }
+        else
+        {
+            var GStack_3c0 = AJJEPFPPHON.GetAppliedSpellBySpellType(GameDefine.ESPELL_TYPE.CHARM);
+            var auStack_208 = GStack_3c0;
+            AppliedSpellStr auStack_578 = new();
+            uVar8 = auStack_208.Equals(auStack_578);
+            if (!uVar8)
+            {
+                GVar2 = AJJEPFPPHON.GetPartyType_Origin();
+                GVar4 = BattleUtility.IsFriendOrFoe(GameDefine.EPARTY_TYPE.USER, GVar2);
+                if (GVar4 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                {
+                    pUVar5 = UI_Battle.Instance;
+                    iVar3 = AJJEPFPPHON.GetUID();
+                    pUVar5.ShowCharInfo(iVar3);
+                    bVar1 = AJJEPFPPHON.GetBigBossShape();
+                    if (!(bVar1))
+                    {
+                        VVar11 = AJJEPFPPHON.GetStandTile();
+                        KDKICOPMFKN = AJJEPFPPHON.GetCurrentDirection();
+                        GVar2 = AJJEPFPPHON.GetPartyType();
+                        iVar3 = AJJEPFPPHON.GetAttackRangeTableID();
+                        LEFFDGDJLMK = BattleUtility.GetAttackRangeTileList(VVar11, KDKICOPMFKN, GVar2, iVar3, false, GameDefine.ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE, GameDefine.ESKILL_TARGET_TYPE.ENEMY, false, false);
+                        GVar2 = AJJEPFPPHON.GetPartyType();
+                        GVar4 = BattleUtility.IsFriendOrFoe(GameDefine.EPARTY_TYPE.USER, GVar2);
+                        GVar10 = GameDefine.ETILE_SHOW_COLOR_TYPE.FRIEND_SIDE;
+                        if (GVar4 != (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+                        {
+                            GVar10 = GameDefine.ETILE_SHOW_COLOR_TYPE.NONE;
+                        }
+                        MNHMJBLHNJF = GameDefine.ETILE_SHOW_COLOR_TYPE.FOE_SIDE;
+                        if (GVar4 != (GameDefine.EFRIEND_FOE_TYPE.FOE))
+                        {
+                            MNHMJBLHNJF = GVar10;
+                        }
+                        this_01 = Stage.Instance;
+                        BattlePawnSkillStr GStack_3c0_1 = new();
+                        GStack_620 = GStack_3c0_1;
+                        this_01.ShowAttackRange(false, LEFFDGDJLMK, MNHMJBLHNJF, null, GStack_620);
+                    }
+                    return;
+                }
+            }
+            pUVar5 = UI_Battle.Instance;
+            pUVar5.ShowEnemyInfo(AJJEPFPPHON);
+        }
+        bVar1 = AJJEPFPPHON.GetBigBossShape();
+        if (!(bVar1))
+        {
+            VVar11 = AJJEPFPPHON.GetStandTile();
+            KDKICOPMFKN = AJJEPFPPHON.GetCurrentDirection();
+            GVar2 = AJJEPFPPHON.GetPartyType();
+            iVar3 = AJJEPFPPHON.GetAttackRangeTableID();
+            LEFFDGDJLMK = BattleUtility.GetAttackRangeTileList(VVar11, KDKICOPMFKN, GVar2, iVar3, false, GameDefine.ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE, GameDefine.ESKILL_TARGET_TYPE.ENEMY, false, false);
+            GVar2 = AJJEPFPPHON.GetPartyType();
+            GVar4 = BattleUtility.IsFriendOrFoe(GameDefine.EPARTY_TYPE.USER, GVar2);
+            GVar10 = GameDefine.ETILE_SHOW_COLOR_TYPE.FRIEND_SIDE;
+            if (GVar4 != (GameDefine.EFRIEND_FOE_TYPE.FRIEND))
+            {
+                GVar10 = GameDefine.ETILE_SHOW_COLOR_TYPE.NONE;
+            }
+            MNHMJBLHNJF = GameDefine.ETILE_SHOW_COLOR_TYPE.FOE_SIDE;
+            if (GVar4 != (GameDefine.EFRIEND_FOE_TYPE.FOE))
+            {
+                MNHMJBLHNJF = GVar10;
+            }
+            this_01 = Stage.Instance;
+            BattlePawnSkillStr GStack_3c0 = new();
+            GStack_620 = GStack_3c0;
+            this_01.ShowAttackRange(false, LEFFDGDJLMK, MNHMJBLHNJF, null, GStack_620);
+        }
+        return;
     }
 
     public void SetPriorityTargetAuto_ByTargetAIOption()

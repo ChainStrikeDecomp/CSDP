@@ -29477,4 +29477,32 @@ public class BattlePawn : Pawn
         return this.KOIBBIEFNBK;
     }
 
+    public void SetSelectDidActionPawn()
+    {
+        GameDefine.EDIRECTION KDKICOPMFKN;
+        int FGGGBHAEMIN;
+        Vector2 KOMIJCMCGKM;
+        BattleController.EControlType BVar1;
+        EPARTY_TYPE KJOBEDEELDL;
+        List<Vector2> LEFFDGDJLMK;
+        Stage this_00;
+        BattlePawnSkillStr GStack_190;
+
+        BVar1 = this.NJOPLFPJECE.GetControllerType();
+        if ((BVar1) == (BattleController.EControlType.PLAYER))
+        {
+            this.ShowSelectMark(true);
+            this.SetVisibleEffect_Selectable(false);
+            KOMIJCMCGKM = this.LGJNABFPJOO;
+            KDKICOPMFKN = this.PBNDPBLIHGB;
+            KJOBEDEELDL = this.GetPartyType();
+            FGGGBHAEMIN = this.LDGHLMLGEDA;
+            LEFFDGDJLMK = BattleUtility.GetAttackRangeTileList(KOMIJCMCGKM, KDKICOPMFKN, KJOBEDEELDL, FGGGBHAEMIN, true, GameDefine.ESKILL_RANGE_TYPE.CHAR_ATTACK_RANGE, GameDefine.ESKILL_TARGET_TYPE.ENEMY, false, false);
+            this_00 = Stage.Instance;
+            BattlePawnSkillStr auStack_e8 = new();
+            GStack_190 = auStack_e8;
+            this_00.ShowAttackRange(true, LEFFDGDJLMK, GameDefine.ETILE_SHOW_COLOR_TYPE.MY_MEMBER_CAN_NOT_ANYTHING, null, GStack_190);
+        }
+        return;
+    }
 }

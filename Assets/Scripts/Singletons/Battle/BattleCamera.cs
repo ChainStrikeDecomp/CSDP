@@ -1677,10 +1677,20 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         }
     }
 
-    internal void MoveToTile(Vector2 KPAPICPDMGK)
+    public void MoveToTile(Vector2 KPAPICPDMGK)
     {
-        throw new NotImplementedException();
+        string MOIMOPLJOOJ;
+        float local_4c;
+        float local_48;
+
+        var local_44 = 100.0f;
+        local_48 = KPAPICPDMGK.x;
+        local_4c = KPAPICPDMGK.y;
+        MOIMOPLJOOJ = UtilityClass.StrFormat("{0}_{1}_{2}_{3}", "cameramovebytile", local_44, local_48, local_4c);
+        this.PlayAnimation(MOIMOPLJOOJ);
+        return;
     }
+
 
     public BattleCamera()
     {

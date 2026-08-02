@@ -508,7 +508,7 @@ public class UI_Tutorial : BaseSubUI
         if ((UVar5) == (UPSceneManager.SceneType.Battle))
         {
             pBVar12 = BattlePartyManager.Instance;
-            bVar4 = (piVar2) != Tutorial.Enum.UIFocusType.Brim;
+            bVar4 = (piVar2) != Tutorial.Enum.UIFocusType.Tile;
         }
         else
         {

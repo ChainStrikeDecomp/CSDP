@@ -243,7 +243,8 @@ public static class UtilityClass
         iVar1 = Input.touchCount;
         if ((iVar1) < (1))
         {
-            if (Input.GetMouseButton(0))
+            // only true if mouse is held, or frame mouse is released.
+            if (Input.GetMouseButton(0) || Input.GetMouseButtonUp(0))
             {
                 VVar5 = Input.mousePosition;
             }

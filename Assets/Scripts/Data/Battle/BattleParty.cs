@@ -26,7 +26,7 @@ public class BattleParty
     private bool LGMJPBGNDOB;
     public bool AEIJALINIAJ;
     public bool JPJEGFMPCKA;
-    private int DEFDPFEDBGL;
+    public int DEFDPFEDBGL;
     private int MFPECPMJAEF;
     private int DJNAHDGNPGK;
     private int KFIHJBINFON;
@@ -3998,5 +3998,163 @@ public class BattleParty
             }
             index = (index) + (1);
         } while (true);
+    }
+
+    public bool SelectPawn(int LAGADCPBHJG)
+    {
+        bool bVar1;
+        int LAGADCPBHJG_00;
+        BattlePartyManager pBVar2;
+        BattlePawn pBVar3;
+        UI_Battle this_00;
+        GameDefine.EBATTLE_CONTROLLER_SELECT_TYPE HCNOMMIKGGP;
+
+        if ((this.EGCLGMGOJHH) == (LAGADCPBHJG))
+        {
+            return false;
+        }
+        bVar1 = this.OGHFENEDLJG.Contains(LAGADCPBHJG);
+        if (bVar1)
+        {
+            HCNOMMIKGGP = GameDefine.EBATTLE_CONTROLLER_SELECT_TYPE.NONE;
+            this.SetSelectButtonControlType(HCNOMMIKGGP);
+            if ((0) < (this.EGCLGMGOJHH))
+            {
+                pBVar2 = BattlePartyManager.Instance;
+                pBVar3 = pBVar2.GetPawnByUID(this.EGCLGMGOJHH, false);
+                pBVar3.SetSelect(false);
+                if ((LAGADCPBHJG) < (1))
+                {
+                    this.EGCLGMGOJHH = LAGADCPBHJG;
+                    return true;
+                }
+                LAGADCPBHJG_00 = pBVar3.GetUID();
+                bVar1 = this.IsContains_DidActionPawnUIDList(LAGADCPBHJG_00);
+                if (!(bVar1))
+                {
+                    pBVar3.SetVisibleEffect_Selectable(true);
+                }
+                this.EGCLGMGOJHH = LAGADCPBHJG;
+                this_00 = UI_Battle.Instance;
+                this_00.ShowCharInfo(this.EGCLGMGOJHH);
+                pBVar2 = BattlePartyManager.Instance;
+                pBVar3 = pBVar2.GetPawnByUID(this.EGCLGMGOJHH, false);
+                bVar1 = this.OGHFENEDLJG.Contains(this.EGCLGMGOJHH);
+                if ((pBVar3) != (null))
+                {
+                    if (bVar1)
+                    {
+                        pBVar3.SetSelectDidActionPawn();
+                        return true;
+                    }
+                    pBVar3.SetSelect(true);
+                    return true;
+                }
+                return false;
+            }
+        }
+        else if (0 < this.EGCLGMGOJHH)
+        {
+            pBVar2 = BattlePartyManager.Instance;
+            pBVar3 = pBVar2.GetPawnByUID(this.EGCLGMGOJHH, false);
+            bVar1 = pBVar3.GetDidMoveForMultiActionModeInCurrentTurn();
+            if (!(bVar1))
+            {
+                HCNOMMIKGGP = GameDefine.EBATTLE_CONTROLLER_SELECT_TYPE.MOVE;
+                this.SetSelectButtonControlType(HCNOMMIKGGP);
+                if ((0) < (this.EGCLGMGOJHH))
+                {
+                    pBVar2 = BattlePartyManager.Instance;
+                    pBVar3 = pBVar2.GetPawnByUID(this.EGCLGMGOJHH, false);
+                    pBVar3.SetSelect(false);
+                    if ((LAGADCPBHJG) < (1))
+                    {
+                        this.EGCLGMGOJHH = LAGADCPBHJG;
+                        return true;
+                    }
+                    LAGADCPBHJG_00 = pBVar3.GetUID();
+                    bVar1 = this.IsContains_DidActionPawnUIDList(LAGADCPBHJG_00);
+                    if (!(bVar1))
+                    {
+                        pBVar3.SetVisibleEffect_Selectable(true);
+                    }
+                    this.EGCLGMGOJHH = LAGADCPBHJG;
+                    this_00 = UI_Battle.Instance;
+                    this_00.ShowCharInfo(this.EGCLGMGOJHH);
+                    pBVar2 = BattlePartyManager.Instance;
+                    pBVar3 = pBVar2.GetPawnByUID(this.EGCLGMGOJHH, false);
+                    bVar1 = this.OGHFENEDLJG.Contains(this.EGCLGMGOJHH);
+                    if ((pBVar3) != (null))
+                    {
+                        if (bVar1)
+                        {
+                            pBVar3.SetSelectDidActionPawn();
+                            return true;
+                        }
+                        pBVar3.SetSelect(true);
+                        return true;
+                    }
+                    return false;
+                }
+            }
+            else
+            {
+                if ((0) < (this.EGCLGMGOJHH))
+                {
+                    pBVar2 = BattlePartyManager.Instance;
+                    pBVar3 = pBVar2.GetPawnByUID(this.EGCLGMGOJHH, false);
+                    pBVar3.SetSelect(false);
+                    if ((LAGADCPBHJG) < (1))
+                    {
+                        this.EGCLGMGOJHH = LAGADCPBHJG;
+                        return true;
+                    }
+                    LAGADCPBHJG_00 = pBVar3.GetUID();
+                    bVar1 = this.IsContains_DidActionPawnUIDList(LAGADCPBHJG_00);
+                    if (!(bVar1))
+                    {
+                        pBVar3.SetVisibleEffect_Selectable(true);
+                    }
+                    this.EGCLGMGOJHH = LAGADCPBHJG;
+                    this_00 = UI_Battle.Instance;
+                    this_00.ShowCharInfo(this.EGCLGMGOJHH);
+                    pBVar2 = BattlePartyManager.Instance;
+                    pBVar3 = pBVar2.GetPawnByUID(this.EGCLGMGOJHH, false);
+                    bVar1 = this.OGHFENEDLJG.Contains(this.EGCLGMGOJHH);
+                    if ((pBVar3) != (null))
+                    {
+                        if (bVar1)
+                        {
+                            pBVar3.SetSelectDidActionPawn();
+                            return true;
+                        }
+                        pBVar3.SetSelect(true);
+                        return true;
+                    }
+                    return false;
+                }
+            }
+        }
+        this.EGCLGMGOJHH = LAGADCPBHJG;
+        if ((LAGADCPBHJG) < (1))
+        {
+            return true;
+        }
+        this_00 = UI_Battle.Instance;
+        this_00.ShowCharInfo(this.EGCLGMGOJHH);
+        pBVar2 = BattlePartyManager.Instance;
+        pBVar3 = pBVar2.GetPawnByUID(this.EGCLGMGOJHH, false);
+        bVar1 = this.OGHFENEDLJG.Contains(this.EGCLGMGOJHH);
+        if ((pBVar3) != (null))
+        {
+            if (bVar1)
+            {
+                pBVar3.SetSelectDidActionPawn();
+                return true;
+            }
+            pBVar3.SetSelect(true);
+            return true;
+        }
+        return false;
     }
 }

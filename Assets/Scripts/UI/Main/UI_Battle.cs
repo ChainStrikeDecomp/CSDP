@@ -3034,4 +3034,48 @@ public class UI_Battle : BaseMainUI
         this.DMHFHKMLIFE.Show(ONABENKMFJP);
         return;
     }
+
+    public void ShowPlayerInfo(BattlePawn AJJEPFPPHON)
+    {
+        int MKNMIOGMMGI;
+        GameObject pGVar1;
+        UI_Battle_PlayerInfo this_00;
+
+        if ((this.NLBGHJDMEHL) == (false))
+        {
+            return;
+        }
+        pGVar1 = this.JGCNNLIODOA.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, false);
+        pGVar1 = this.AKOPDKPLLNL.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        this_00 = this.AKOPDKPLLNL;
+        MKNMIOGMMGI = AJJEPFPPHON.GetUID();
+        this_00.SetData(MKNMIOGMMGI);
+        return;
+    }
+
+    public void ShowEnemyInfo(BattlePawn AJJEPFPPHON)
+    {
+        int MKNMIOGMMGI;
+        GameObject pGVar1;
+        UPTutorialManager this_00;
+        UI_Battle_EnemyInfo this_01;
+
+        if ((this.NLBGHJDMEHL) == (false))
+        {
+            return;
+        }
+        pGVar1 = this.AKOPDKPLLNL.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, false);
+        pGVar1 = this.JGCNNLIODOA.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        this_01 = this.JGCNNLIODOA;
+        MKNMIOGMMGI = AJJEPFPPHON.GetUID();
+        this_01.SetData(MKNMIOGMMGI);
+        this_00 = UPTutorialManager.Instance;
+        this_00.ShowSkipButtonPrequel(false);
+        return;
+    }
+
 }

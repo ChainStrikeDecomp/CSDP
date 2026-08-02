@@ -1191,8 +1191,36 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
 
     public bool IsEnoughActionPoint(BattleParty NPOJGFKGIFE, int GAOMHIDIAED, bool KGEPJNKJMFC, int OPDMOBPPOEK, bool HNNIELBALEA = false)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        bool bVar2;
+        BattlePawn this_00;
+        BattlePawnSkillStr GStack_f8;
+
+        if ((NPOJGFKGIFE) != (null))
+        {
+            if (NPOJGFKGIFE.LOHAAKJEKDK == EPARTY_TYPE.NEUTRAL || NPOJGFKGIFE.LOHAAKJEKDK == EPARTY_TYPE.ENEMY_FRIEND || NPOJGFKGIFE.LOHAAKJEKDK == EPARTY_TYPE.USER_FRIEND)
+            {
+                return true;
+            }
+            iVar1 = NPOJGFKGIFE.DEFDPFEDBGL;
+            this_00 = this.GetPawnByUID(GAOMHIDIAED, false);
+            bVar2 = this_00 == null;
+            if (!(bVar2))
+            {
+                if (KGEPJNKJMFC)
+                {
+                    GStack_f8 = this_00.GetNormalSkill(OPDMOBPPOEK, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+                    if (!(HNNIELBALEA))
+                    {
+                        return (GStack_f8.mUseAP) <= (iVar1);
+                    }
+                }
+                return (0) < (iVar1);
+            }
+        }
+        return false;
     }
+
 
     private void Inner_NotifyBattleDecideEnd(BattleParty NPOJGFKGIFE, int GAOMHIDIAED, int JAGFKANNONE, int OPDMOBPPOEK, Vector2 ODLFELLHJPK, bool HNNIELBALEA, bool PFAHNFGLOCO = false, bool DEABGGFHENJ = false)
     {
@@ -1228,9 +1256,48 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         }
     }
 
-    internal bool SelectPawn(BattleParty NPOJGFKGIFE, int LAGADCPBHJG)
+    public bool SelectPawn(BattleParty NPOJGFKGIFE, int LAGADCPBHJG)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        BattlePawn pBVar3;
+        BattlePartyManager this_00;
+
+        pBVar3 = NPOJGFKGIFE.GetSelectPawn();
+        bVar1 = pBVar3 == null;
+        if (((0) < (LAGADCPBHJG)) && (!(bVar1)))
+        {
+            this_00 = BattlePartyManager.Instance;
+            pBVar3 = this_00.GetPawnByUID(LAGADCPBHJG, false);
+            iVar2 = pBVar3.GetPartyUID();
+            if ((iVar2) == (NPOJGFKGIFE.FAAMEPPGLAJ))
+            {
+                pBVar3 = NPOJGFKGIFE.GetSelectPawn();
+                iVar2 = pBVar3.GetUID();
+                if ((iVar2) == (LAGADCPBHJG))
+                {
+                    this.HideAllAttackGuide(0);
+                    this.HideAllShareDamageLine();
+                    if ((NPOJGFKGIFE) != (null))
+                    {
+                        bVar1 = NPOJGFKGIFE.SelectPawn(LAGADCPBHJG);
+                        NPOJGFKGIFE.CheckAllCoopInfo(LAGADCPBHJG, 0);
+                        return bVar1;
+                    }
+                    return false;
+                }
+            }
+        }
+        this.ResetTargetMark();
+        this.HideAllAttackGuide(0);
+        this.HideAllShareDamageLine();
+        if ((NPOJGFKGIFE) != (null))
+        {
+            bVar1 = NPOJGFKGIFE.SelectPawn(LAGADCPBHJG);
+            NPOJGFKGIFE.CheckAllCoopInfo(LAGADCPBHJG, 0);
+            return bVar1;
+        }
+        return false;
     }
 
     public void HideAllPriorityMarkForTutorial(EPARTY_TYPE KJOBEDEELDL)
