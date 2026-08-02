@@ -19942,7 +19942,8 @@ public class BattlePawn : Pawn
             mSkillIndex = JKAPBKMDFHI.mActiveSkillIndex,
             mIsCoopAttack = JKAPBKMDFHI.mIsCoopAttack,
             mIsRealCoopAttack = JKAPBKMDFHI.mIsCoopAttack,
-            mIsShareDamage = CHIEFNIDJFA
+            mIsShareDamage = CHIEFNIDJFA,
+            mShowSpellTextDictionary = new()
         };
         iVar52 = JKAPBKMDFHI.mActiveSkillIndex;
         bVar11 = JKAPBKMDFHI.mIsCoopAttack;
@@ -19950,11 +19951,14 @@ public class BattlePawn : Pawn
         if (!CHIEFNIDJFA)
         {
             cVar58 = bVar11;
+            local_d8.mIsCritical = false;
             local_d8.mIsCoopAttack = false;
         }
         if ((CHIEFNIDJFA) || HPBANCAFGOH)
         {
             cVar58 = false;
+            local_d8.mIsCritical = false;
+            local_d8.mIsCoopAttack = false;
         }
         if (((bVar11) == (false)) || (!(CHIEFNIDJFA)))
         {
