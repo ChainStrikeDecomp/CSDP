@@ -133,9 +133,8 @@ public class InputAction_Player : InputAction
                 this.PEKFEEHIBNK = fVar8;
                 return;
             }
-            fVar7 = Inlined.FUN_0161eeb4(RStack_f8);
-            //FUN_0161eeb4(RStack_f8);
-            VStack_100 = new(fVar7, fVar8);
+            var fVar7_1 = Inlined.FUN_0161eeb4(RStack_f8);
+            VStack_100 = new(fVar7_1.x, fVar7_1.z);
             pSVar6 = Stage.Instance;
             bVar1 = pSVar6.GetIsTouchInTile(VStack_100);
             if (!(bVar1))
@@ -173,9 +172,8 @@ public class InputAction_Player : InputAction
                 this.PEKFEEHIBNK = fVar8;
                 return;
             }
-            fVar7 = Inlined.FUN_0161eeb4(RStack_90);
-            //FUN_0161eeb4(RStack_90, 0);
-            VStack_98 = new(fVar7, fVar8);
+            var fVar7_1 = Inlined.FUN_0161eeb4(RStack_90);
+            VStack_98 = new(fVar7_1.x, fVar7_1.z);
             MACPLHLJBKI = VStack_98;
             MIMGGCNAINK = this.PKPMKFJKKGE;
             bVar1 = BattleUtility.GetIsEqualTile(MIMGGCNAINK, MACPLHLJBKI);
@@ -285,9 +283,8 @@ public class InputAction_Player : InputAction
                 bVar1 = Physics.Raycast(VStack_160, out RStack_b8, 100.0f, uVar2);
                 if (bVar1)
                 {
-                    fVar17 = Inlined.FUN_0161eeb4(RStack_b8);
-                    //Inlined_FUN_0161eeb4(RStack_b8);
-                    VStack_c0 = new(fVar17, fVar18);
+                    var fVar17_1 = Inlined.FUN_0161eeb4(RStack_b8);
+                    VStack_c0 = new(fVar17_1.x, fVar17_1.z);
                     MACPLHLJBKI = VStack_c0;
                     VVar19 = this.PKPMKFJKKGE;
                     bVar1 = BattleUtility.GetIsEqualTile(VVar19, MACPLHLJBKI);
@@ -379,9 +376,8 @@ public class InputAction_Player : InputAction
         bVar1 = Physics.Raycast(VStack_1a0, out RStack_128, 100.0f, uVar2);
         if (bVar1)
         {
-            fVar17 = Inlined.FUN_0161eeb4(RStack_128);
-            //Inlined_FUN_0161eeb4(RStack_128);
-            VStack_130 = new(fVar17, fVar18);
+            var fVar17_1 = Inlined.FUN_0161eeb4(RStack_128);
+            VStack_130 = new(fVar17_1.x, fVar17_1.z);
             pSVar9 = Stage.Instance;
             bVar1 = pSVar9.GetIsTouchInTile(VStack_130);
             pBVar10 = null;

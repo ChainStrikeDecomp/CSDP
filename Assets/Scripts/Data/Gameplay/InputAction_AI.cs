@@ -187,9 +187,8 @@ public class InputAction_AI : InputAction
             bVar1 = Physics.Raycast(RStack_120, out RStack_c0, 100.0f, uVar2);
             if (bVar1)
             {
-                fVar11 = Inlined.FUN_0161eeb4(RStack_c0);
-                //Inlined_FUN_0161eeb4(RStack_c0);
-                VStack_c8 = new(fVar11, fVar12);
+                var fVar11_1 = Inlined.FUN_0161eeb4(RStack_c0);
+                VStack_c8 = new(fVar11_1.x, fVar11_1.z);
                 this_01 = Stage.Instance;
                 bVar1 = this_01.GetIsTouchInTile(VStack_c8);
                 if (bVar1)

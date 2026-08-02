@@ -1335,9 +1335,9 @@ public static class Inlined
         return null;
     }
 
-    internal static float FUN_0161eeb4(RaycastHit param_1)
+    internal static Vector3 FUN_0161eeb4(RaycastHit param_1)
     {
-        return param_1.point.x;
+        return param_1.point;
     }
 
     internal static object FUN_031e8cf0(Vector2 param_1)
