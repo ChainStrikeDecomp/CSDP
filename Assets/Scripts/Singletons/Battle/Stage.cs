@@ -172,9 +172,20 @@ public class Stage : MonoSingletonT<Stage>
         return;
     }
 
-    internal void HideTileTargetMarkAll()
+    public void HideTileTargetMarkAll()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        Round pRVar2;
+
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        bVar1 = object.Equals(pRVar2, null);
+        if (bVar1)
+        {
+            return;
+        }
+        pRVar2 = this.GetRound(this.NKGAAGJPCAN);
+        pRVar2.HideTileTargetMarkAll();
+        return;
     }
 
     public void HideTileMarkForTutorial(Vector2 ILFONPCPNGD)
@@ -2271,5 +2282,4 @@ public class Stage : MonoSingletonT<Stage>
         pRVar2.ShowWarningTileEffect(GIEFNOMKNBA, LGFIPLCALIN);
         return;
     }
-
 }

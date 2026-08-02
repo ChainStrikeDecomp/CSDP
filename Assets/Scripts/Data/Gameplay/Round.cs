@@ -458,4 +458,11 @@ public class Round
         this.GCHBKAMHCHC.ShowWarningTileEffect(GIEFNOMKNBA, LGFIPLCALIN);
         return;
     }
+
+    public void HideTileTargetMarkAll()
+    {
+        this.GCHBKAMHCHC.HideTileTargetMarkAll();
+        return;
+    }
+
 }

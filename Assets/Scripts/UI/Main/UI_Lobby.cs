@@ -172,6 +172,30 @@ public class UI_Lobby : BaseMainUI
         }
     }
 
+    public float CurrentViewPositionRateToContentsPage
+    {
+        get
+        {
+            bool bVar1;
+            int iVar2;
+            UI_Lobby_BackGroundCameraScroll x;
+            float fVar3;
+
+            iVar2 = PageIndex;
+            if ((iVar2) == (2))
+            {
+                x = this.GBFBPPKBNHO;
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    fVar3 = this.GBFBPPKBNHO.CurrentViewPositionRate;
+                    return fVar3;
+                }
+            }
+            return -(1.0f);
+        }
+    }
+
     public void OnEnable()
     {
         HiveV4Info.SetEngagementReady(true);
@@ -2858,5 +2882,51 @@ public class UI_Lobby : BaseMainUI
             GVar1 = GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE.LobbyRecommend2;
         }
         return GVar1;
+    }
+
+    public void UpdateContentsPageScroll(float LOAFJAFLDFN)
+    {
+        bool bVar1;
+        UI_Lobby_BackGroundCameraScroll x;
+
+        x = this.GBFBPPKBNHO;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.GBFBPPKBNHO.UpdateScrollPosition(LOAFJAFLDFN);
+            return;
+        }
+        return;
+    }
+
+    public void TransformView(bool PMBBIECNAAL)
+    {
+        UI_Lobby.ECAMERA_STATE DJGCFHHJPLL;
+        ECAMERA_STATE iVar1;
+
+        iVar1 = UI_Lobby.JNHHAHGGEHA;
+        if (((iVar1) != ECAMERA_STATE.MAIN) || (PMBBIECNAAL))
+        {
+            if (((iVar1) != ECAMERA_STATE.CONTENTS) || (!(PMBBIECNAAL)))
+            {
+                if ((iVar1) != ECAMERA_STATE.MAIN_TO_CONTENTS)
+                {
+                    if ((iVar1) != ECAMERA_STATE.CONTENTS_TO_MAIN)
+                    {
+                        if (PMBBIECNAAL)
+                        {
+                            DJGCFHHJPLL = ECAMERA_STATE.MAIN_TO_CONTENTS;
+                        }
+                        else
+                        {
+                            DJGCFHHJPLL = ECAMERA_STATE.CONTENTS_TO_MAIN;
+                        }
+                        this.PlayCameraAnimation(DJGCFHHJPLL);
+                        return;
+                    }
+                }
+            }
+        }
+        return;
     }
 }

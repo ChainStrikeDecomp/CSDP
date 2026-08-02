@@ -738,10 +738,27 @@ public class BattleParty
     }
 
 
-    internal void HideAllShareDamageLine()
+    public void HideAllShareDamageLine()
     {
-        throw new NotImplementedException();
+        GameObject[] pGVar2;
+        GameObject BGPFPBHEKJL;
+        long lVar3;
+        // this might also include NEUTRAL
+        if (this.LOHAAKJEKDK == EPARTY_TYPE.USER || this.LOHAAKJEKDK == EPARTY_TYPE.ENEMY)
+        {
+            lVar3 = 4;
+            do
+            {
+                pGVar2 = this.mShareDamageObjectArray;
+                BGPFPBHEKJL = pGVar2[(lVar3) + (-(4))];
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                lVar3 = (lVar3) + (1);
+            } while ((lVar3) != (0xe));
+            this.mShareDamageLineIndex = 0;
+        }
+        return;
     }
+
 
     public void SelectSkillToController(int OPDMOBPPOEK)
     {

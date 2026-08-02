@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using UnityEngine;
 
 public class UI_Lobby_BackGroundCameraScroll : MonoBehaviour
@@ -24,6 +25,16 @@ public class UI_Lobby_BackGroundCameraScroll : MonoBehaviour
         Offset = 1,
         Momentum = 2,
         MomentumAndOffset = 3
+    }
+
+    public float CurrentViewPositionRate
+    {
+        get
+        {
+            var this_00 = transform;
+            var VVar1 = this_00.localPosition;
+            return VVar1.y / this.maxPosY;
+        }
     }
 
     public void Update()
@@ -75,4 +86,29 @@ public class UI_Lobby_BackGroundCameraScroll : MonoBehaviour
         VVar2 = Vector3.zero;
         HGPMCBFANHG = VVar2;
     }
+
+    public void UpdateScrollPosition(float IPPGFNMFNIL)
+    {
+        Transform pTVar1;
+        float fVar3;
+        float fVar4;
+        float max;
+        Vector3 VVar5;
+
+        pTVar1 = this.transform;
+        VVar5 = pTVar1.localPosition;
+        fVar3 = this.mScrollRate;
+        fVar4 = this.FGKLLPAKHIJ;
+        max = this.maxPosY;
+        fVar3 = Mathf.Clamp((VVar5.y) + ((fVar3) * ((IPPGFNMFNIL) * (fVar4))), 0.0f, max);
+        pTVar1 = this.transform;
+        VVar5.y = fVar3;
+        pTVar1.localPosition = VVar5;
+        HGPMCBFANHG.x = VVar5.x;
+        HGPMCBFANHG.y = fVar3;
+        HGPMCBFANHG.z = VVar5.z;
+        this.UpdateGroupContents();
+        return;
+    }
+
 }

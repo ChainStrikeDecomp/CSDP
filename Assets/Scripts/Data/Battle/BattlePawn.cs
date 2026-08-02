@@ -1307,13 +1307,13 @@ public class BattlePawn : Pawn
         pPVar2 = this.HPOFEHFBNFI;
         if ((pPVar2) != (null))
         {
-            this_00 = pPVar2.GetCommonEffect(8, 0);
+            this_00 = pPVar2.GetCommonEffect(PawnResource.EEffectType.BeTargeted_Buff_Ground, 0);
             pPVar2 = this.HPOFEHFBNFI;
-            this_01 = pPVar2.GetCommonEffect(9, 0);
+            this_01 = pPVar2.GetCommonEffect(PawnResource.EEffectType.BeTargeted_Buff_Ground_All, 0);
             pPVar2 = this.HPOFEHFBNFI;
-            this_02 = pPVar2.GetCommonEffect(6, 0);
+            this_02 = pPVar2.GetCommonEffect(PawnResource.EEffectType.BeTargeted_Debuff_Ground, 0);
             pPVar2 = this.HPOFEHFBNFI;
-            this_03 = pPVar2.GetCommonEffect(7, 0);
+            this_03 = pPVar2.GetCommonEffect(PawnResource.EEffectType.BeTargeted_Debuff_Ground_All, 0);
             bVar1 = this_00 != null;
             if (bVar1)
             {
@@ -29172,6 +29172,11 @@ public class BattlePawn : Pawn
     public int GetDamageSkillAttackerUID_EachTurn()
     {
         return this.HGFMODNPJIB.mDamageSkillAttackerUID;
+    }
+
+    public int GetScaleType()
+    {
+        return this.KOIBBIEFNBK;
     }
 
 }

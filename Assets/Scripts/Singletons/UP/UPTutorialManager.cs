@@ -32,6 +32,11 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         get => AAJDGFMBEOC != null;
     }
 
+    public int CurrentID
+    {
+        get => PCMNECMKENM;
+    }
+
     public void SetBlock(bool ADKDOLJJAHD)
     {
         bool bVar1;

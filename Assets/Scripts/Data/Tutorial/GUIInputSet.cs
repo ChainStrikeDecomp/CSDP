@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
+using static UPSceneManager;
 
 namespace Tutorial
 {
@@ -224,26 +225,200 @@ namespace Tutorial
                     {
                         GKMEFHBPPKM = pUVar9.onDrag;
                         pEVar9 = MotionDrag;
-                        EventDelegate.Set(GKMEFHBPPKM, pEVar9);
+                        EventDelegate.Set(GKMEFHBPPKM, MotionDrag);
                         return;
                     }
                 }
             }
         }
 
-        private void MotionDrag()
+        public void MotionDrag()
         {
-            throw new NotImplementedException();
+            bool bVar1;
+            float fVar2;
+            float fVar4;
+            float fVar5;
+            Vector3 VVar6;
+            float fStack_44;
+
+            VVar6 = KEIAEFOPMNP;
+            fStack_44 = VVar6.magnitude;
+            bVar1 = Inlined.CompareFloat(fStack_44, 0.0f);
+            if (!(bVar1))
+            {
+                VVar6 = UtilityClass.GetMousePosition();
+                fVar4 = (VVar6.y) - (this.KEIAEFOPMNP.y);
+                fVar2 = Time.realtimeSinceStartup;
+                fVar5 = this.GPPDCAOMAPI;
+                // binds fVar4
+                UIUtilityClass.CheckFlickMotion((fVar2) - (fVar5), Mathf.Abs(fVar4), () => GUIInputSet_c_DisplayClass40_0(fVar4));
+            }
+            return;
         }
 
-        private void MotionRelease()
+        private void GUIInputSet_c_DisplayClass40_0(float fVar4)
         {
-            throw new NotImplementedException();
+            bool bVar2;
+            int iVar3;
+            SceneType UVar4;
+            UPTutorialManager pUVar5;
+            UPSceneManager pUVar6;
+            UIManager pUVar7;
+            UI_Lobby pUVar8;
+            BattleCamera this_00;
+            Tutorial.Enum.InputType IINBFAGPPKF;
+
+            pUVar5 = UPTutorialManager.Instance;
+            iVar3 = pUVar5.CurrentID;
+            if ((iVar3) != (0x514))
+            {
+                pUVar5 = UPTutorialManager.Instance;
+                iVar3 = pUVar5.CurrentID;
+                if ((iVar3) != (0x6a6))
+                {
+                    float fVar9 = fVar4;
+                    if ((fVar9) < (0.0f))
+                    {
+                        pUVar5 = UPTutorialManager.Instance;
+                        bVar2 = pUVar5.CheckToInputForBattle(Enum.InputType.FlickDown);
+                        if (bVar2)
+                        {
+                            pUVar6 = UPSceneManager.Instance;
+                            UVar4 = pUVar6.CurrentSceneType;
+                            if ((UVar4) == (UPSceneManager.SceneType.Battle))
+                            {
+                                this_00 = BattleCamera.Instance;
+                                bVar2 = true;
+                                this_00.TransformView(bVar2);
+                                return;
+                            }
+                            pUVar7 = UIManager.Instance;
+                            pUVar8 = pUVar7.GetCurrentMainUI() as UI_Lobby;
+                            bVar2 = pUVar8 != null;
+                            if (!(bVar2))
+                            {
+                                return;
+                            }
+                            bVar2 = true;
+                            pUVar8.TransformView(bVar2);
+                            return;
+                        }
+                        fVar9 = fVar4;
+                    }
+                    if ((fVar9) <= (0.0f))
+                    {
+                        return;
+                    }
+                    pUVar5 = UPTutorialManager.Instance;
+                    bVar2 = pUVar5.CheckToInputForBattle(Enum.InputType.FlickUp);
+                    if (!(bVar2))
+                    {
+                        return;
+                    }
+                    pUVar6 = UPSceneManager.Instance;
+                    UVar4 = pUVar6.CurrentSceneType;
+                    if ((UVar4) == (UPSceneManager.SceneType.Battle))
+                    {
+                        this_00 = BattleCamera.Instance;
+                        bVar2 = false;
+                        this_00.TransformView(bVar2);
+                        return;
+                    }
+                    pUVar7 = UIManager.Instance;
+                    pUVar8 = pUVar7.GetCurrentMainUI() as UI_Lobby;
+                    bVar2 = pUVar8 != null;
+                    if (!(bVar2))
+                    {
+                        return;
+                    }
+                    bVar2 = false;
+                    pUVar8.TransformView(bVar2);
+                    return;
+                }
+            }
+            pUVar6 = UPSceneManager.Instance;
+            UVar4 = pUVar6.CurrentSceneType;
+            if ((UVar4) != (UPSceneManager.SceneType.Lobby))
+            {
+                return;
+            }
+            pUVar7 = UIManager.Instance;
+            pUVar8 = pUVar7.GetCurrentMainUI() as UI_Lobby;
+            bVar2 = pUVar8 != null;
+            if (bVar2)
+            {
+                iVar3 = pUVar8.PageIndex;
+                if ((iVar3) == (2))
+                {
+                    float fVar9 = pUVar8.CurrentViewPositionRateToContentsPage;
+                    if ((fVar9) != (-(1.0f)))
+                    {
+                        pUVar5 = UPTutorialManager.Instance;
+                        bVar2 = pUVar5.IsInputType(Enum.InputType.FlickDown, string.Empty);
+                        if ((!(bVar2)) || ((0.0f) <= fVar4))
+                        {
+                            pUVar5 = UPTutorialManager.Instance;
+                            bVar2 = pUVar5.IsInputType(Enum.InputType.FlickUp, string.Empty);
+                            if (!(bVar2))
+                            {
+                                return;
+                            }
+                            if ((fVar4) <= (0.0))
+                            {
+                                return;
+                            }
+                            fVar9 = pUVar8.CurrentViewPositionRateToContentsPage;
+                            if ((0.0) < (fVar9))
+                            {
+                                pUVar8.UpdateContentsPageScroll((fVar4) * (0.1f));
+                                return;
+                            }
+                            pUVar5 = UPTutorialManager.Instance;
+                            IINBFAGPPKF = Enum.InputType.FlickUp;
+                        }
+                        else
+                        {
+                            fVar9 = pUVar8.CurrentViewPositionRateToContentsPage;
+                            if ((fVar9) < (1.0f))
+                            {
+                                pUVar8.UpdateContentsPageScroll((fVar4) * (0.1f));
+                                return;
+                            }
+                            pUVar5 = UPTutorialManager.Instance;
+                            IINBFAGPPKF = Enum.InputType.FlickDown;
+                        }
+                        pUVar5.CheckToInputForBattle(IINBFAGPPKF);
+                        return;
+                    }
+                }
+            }
+            return;
         }
 
-        private void MotionPress()
+        public void MotionRelease()
         {
-            throw new NotImplementedException();
+            Vector3 VVar1;
+
+            VVar1 = Vector3.zero;
+            this.KEIAEFOPMNP.x = VVar1.x;
+            this.KEIAEFOPMNP.y = VVar1.y;
+            this.KEIAEFOPMNP.z = VVar1.z;
+            this.GPPDCAOMAPI = 0.0f;
+            return;
+        }
+
+        public void MotionPress()
+        {
+            float fVar1;
+            Vector3 VVar2;
+
+            VVar2 = UtilityClass.GetMousePosition();
+            this.KEIAEFOPMNP.x = VVar2.x;
+            this.KEIAEFOPMNP.y = VVar2.y;
+            this.KEIAEFOPMNP.z = 0.0f;
+            fVar1 = Time.realtimeSinceStartup;
+            this.GPPDCAOMAPI = fVar1;
+            return;
         }
 
         public void InitMultiBrim(int MHNPPIJJMCF)

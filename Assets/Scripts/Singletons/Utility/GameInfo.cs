@@ -1299,11 +1299,62 @@ public class GameInfo : SingletonT<GameInfo>
         return 0;
     }
 
-
-    internal void SetAutoBattleLocal(bool LONICKFDBFN)
+    public void SetAutoBattleLocal(bool LONICKFDBFN)
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        int key;
+        GameInfo this_00;
+        bool uVar3;
+        object IPJKHGDPJFJ;
+        object IBCMBJBAJOD;
+        string HHHAAPFAKPI;
+        Dictionary<int, bool> this_01;
+        int iVar4;
+
+        this_00 = this;
+        key = this_00.GetCurrentChapterTypeForAutoBattle();
+        this.FMKDKNINPJJ = LONICKFDBFN;
+        bVar2 = this.EPNONBIKPGG.ContainsKey(key);
+        this_01 = this.EPNONBIKPGG;
+        if (bVar2)
+        {
+            this_01[key] = LONICKFDBFN;
+        }
+        else
+        {
+            this_01.Add(key, LONICKFDBFN);
+        }
+        HHHAAPFAKPI = string.Empty;
+        var local_b0 = this.EPNONBIKPGG.GetEnumerator();
+        var local_80 = local_b0;
+        uVar3 = local_80.MoveNext();
+        if (uVar3)
+        {
+            iVar4 = 0;
+            do
+            {
+                var local_88 = local_80.Current;
+                var local_8c = local_88.Key;
+                IPJKHGDPJFJ = Inlined.FUN_024e61d4(local_8c);
+                local_88 = local_80.Current;
+                var local_90 = local_88.Value;
+                IBCMBJBAJOD = Inlined.FUN_01240194(local_90);
+                if ((iVar4) == (0))
+                {
+                    HHHAAPFAKPI = UtilityClass.StrFormat("{0},{1}", IPJKHGDPJFJ, IBCMBJBAJOD);
+                }
+                else
+                {
+                    HHHAAPFAKPI = UtilityClass.StrFormat("{0},{1},{2}", HHHAAPFAKPI, IPJKHGDPJFJ, IBCMBJBAJOD);
+                }
+                uVar3 = local_80.MoveNext();
+                iVar4 = (iVar4) + (-(1));
+            } while (uVar3);
+        }
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.GAME_AUTO_PLAY_LIST, HHHAAPFAKPI);
+        return;
     }
+
 
     internal SaveData_RepeatOption LoadRepeatOption()
     {
