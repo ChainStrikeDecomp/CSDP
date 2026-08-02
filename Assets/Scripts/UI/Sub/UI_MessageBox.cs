@@ -356,7 +356,7 @@ public class UI_MessageBox : BaseSubUI
     {
         if (EDFGNHCDMDO != null)
         {
-            UtilityClass.SetActiveSafe(EDFGNHCDMDO.gameObject, JMCHNEEBCJC);
+            UtilityClass.SetActiveSafe(transform.gameObject, JMCHNEEBCJC);
             if (JMCHNEEBCJC)
             {
                 SetUIDepth(0);

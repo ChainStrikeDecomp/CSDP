@@ -1402,15 +1402,23 @@ public class BattleRule : MonoSingletonT<BattleRule>
         return;
     }
 
-    internal bool IsTutorialPrequelBattleMode()
+    public bool IsTutorialPrequelBattleMode()
     {
-        throw new NotImplementedException();
+        return this.LLHFKBLOJPI;
     }
 
-    internal bool IsUserPartyCanCoopAttackForTutorial(int GAOMHIDIAED, int KKAIGNGFNCN)
+    public bool IsUserPartyCanCoopAttackForTutorial(int GAOMHIDIAED, int KKAIGNGFNCN)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        BattlePartyManager this_00;
+        BattleParty this_01;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetUserParty();
+        bVar1 = this_01.IsCoopAvailableForTutorial(GAOMHIDIAED, KKAIGNGFNCN);
+        return bVar1;
     }
+
 
     public List<int> GetTutorialUserPartyDidActionPawnUIDList()
     {

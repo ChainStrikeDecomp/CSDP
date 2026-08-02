@@ -112,6 +112,7 @@ public class UI_Battle_CharacterSkill : MonoBehaviour
         local_64 = 0;
         aEStack_220 = new();
         this._NHMMPPAGECM_k__BackingField = IGBLBAECHJP;
+        this._LCJPBEHGKIL_k__BackingField = JLAEHBJFNMH;
         this.AKMGIPFFEIG = DNKPIGPBBGP;
         pSVar9 = JLAEHBJFNMH.mIconNameStr;
         pUVar12 = this.PHLKOKIHKLC;

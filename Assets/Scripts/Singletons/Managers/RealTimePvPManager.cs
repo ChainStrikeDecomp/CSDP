@@ -312,9 +312,9 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         return;
     }
 
-    internal int GetBattleCommandIndex()
+    public int GetBattleCommandIndex()
     {
-        throw new NotImplementedException();
+        return this.LFJLJBMIHJA;
     }
 
     internal bool GetThreeGradeBattle()

@@ -6413,12 +6413,12 @@ public class GameDefine
         TEXTURE_STONE_STATE = "Char/Texture/c_t_stone00";
         TEXTURE_STONE_BUMPMAP = pSVar2;
         ADDITIONAL_EFFECT_CAMERA = "Camera/AdditionalEffectCamera";
-        TILE_COLOR_GREEN = new(0, 0, 0);
-        TILE_COLOR_BLACK = new(0, 0, 0);
-        TILE_COLOR_RED = new(0, 0, 0);
-        TILE_COLOR_BLUE = new(0, 0, 0);
-        TILE_COLOR_ORANGE = new(0, 0, 0);
-        TILE_COLOR_SKY_BLUE = new(0, 0, 0);
+        TILE_COLOR_GREEN = new(0.04f, 0.47f, 0.0f, 0.71f);
+        TILE_COLOR_BLACK = new(0, 0, 0, 0.5f);
+        TILE_COLOR_RED = new(1.0f, 0f, 0f, 1.0f);
+        TILE_COLOR_BLUE = new(0, 0.2f, 1.0f, 1.0f);
+        TILE_COLOR_ORANGE = new(0.96f, 0.31f, 0, 0.8f);
+        TILE_COLOR_SKY_BLUE = new(0, 0.49f, 1.0f, 0.75f);
         return;
     }
 }

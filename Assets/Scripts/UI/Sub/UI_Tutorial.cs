@@ -343,6 +343,7 @@ public class UI_Tutorial : BaseSubUI
                     HNDLHAEMIJF = null;
                     DKPPOLODFOJ = iVar4;
                     yield return HNDLHAEMIJF;
+                    continue;
                 }
             }
             else
@@ -361,6 +362,7 @@ public class UI_Tutorial : BaseSubUI
                         iVar4 = 3;
                         DKPPOLODFOJ = iVar4;
                         yield return HNDLHAEMIJF;
+                        continue;
                     }
                 }
                 else
@@ -403,6 +405,7 @@ public class UI_Tutorial : BaseSubUI
                             iVar4 = 4;
                             DKPPOLODFOJ = iVar4;
                             yield return HNDLHAEMIJF;
+                            continue;
                         }
                         LCAFBPNLPHC = null;
                     }
@@ -553,6 +556,7 @@ public class UI_Tutorial : BaseSubUI
             {
                 pTVar14 = pTVar13.GetComponentsInParent<Transform>();
                 uVar27 = 0;
+                VVar54 = new();
                 while (true)
                 {
                     if ((pTVar14.Length) <= (uVar27))
@@ -563,8 +567,9 @@ public class UI_Tutorial : BaseSubUI
                     VVar52 = pTVar13.localPosition;
                     VVar54.y = fVar49;
                     VVar54.x = fVar33;
-                    VVar54.z = uVar15;
                     VVar54 += VVar52;
+                    fVar49 = VVar54.y;
+                    fVar33 = VVar54.x;
                     uVar27 = (uVar27) + (1);
                 }
                 VStack_a8 = new(fVar33, fVar49);

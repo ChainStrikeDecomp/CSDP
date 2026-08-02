@@ -2,6 +2,7 @@ using static EventDelegate;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using static GameDefine;
 
 public class UI_Popup_Skill_Tooltip : BaseSubUI
 {
@@ -99,7 +100,7 @@ public class UI_Popup_Skill_Tooltip : BaseSubUI
         pSVar3 = UIUtilityClass.GetSpriteName_GetAttackRange(iVar1, GStack_1c0, local_430);
         this_01.spriteName = pSVar3;
         pUVar4 = this.LJGPIBIDCMC;
-        pSVar3 = JLAEHBJFNMH.ToString();
+        pSVar3 = JLAEHBJFNMH.mNameStr;
         pUVar4.text = pSVar3;
         pUVar4 = this.CPJBNAHENGN;
         iVar1 = IGBLBAECHJP.GetGrade();
@@ -120,13 +121,40 @@ public class UI_Popup_Skill_Tooltip : BaseSubUI
         return;
     }
 
-    private string GetAp(GameDefine.SkillTableStr MJKPKLFIFEJ)
+    public string GetAp(SkillTableStr MJKPKLFIFEJ)
     {
-        throw new NotImplementedException();
+        TableManager pTVar1;
+        string pSVar2;
+        string ppSVar3;
+
+        if ((MJKPKLFIFEJ.mIsPassive) == (false))
+        {
+            if ((MJKPKLFIFEJ.mIsLeaderSkill) == (false))
+            {
+                var local_24 = MJKPKLFIFEJ.mUseAP;
+                pTVar1 = TableManager.Instance;
+                pSVar2 = pTVar1.GetDescription("common0004");
+                pSVar2 = UtilityClass.StrFormat("[{0}{1}]", local_24, pSVar2);
+                return pSVar2;
+            }
+            pTVar1 = TableManager.Instance;
+            ppSVar3 = "common2012";
+        }
+        else
+        {
+            pTVar1 = TableManager.Instance;
+            ppSVar3 = "common2011";
+        }
+        pSVar2 = pTVar1.GetDescription(ppSVar3);
+        return pSVar2;
     }
+
 
     public override void UpdateTarget()
     {
-        throw new NotImplementedException();
+        GameObject this_00;
+        this_00 = this.gameObject;
+        this_00.SetActive(false);
+        return;
     }
 }

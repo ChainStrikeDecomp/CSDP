@@ -10607,7 +10607,7 @@ public class BattlePawn : Pawn
         this_01 = this.mNormalSkillList;
         var local_1d0 = local_100;
         local_100 = local_1d0;
-        local_100.mCoolTime_Current = uVar1;
+        local_100.mCoolTime_Current = Mathf.Max(0, uVar1);
         this_01[IDMNGAEOCBB] = local_100;
         this_00 = UI_Battle.Instance;
         AJJEPFPPHON = this.GetBattlePawnReference();

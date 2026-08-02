@@ -25,8 +25,27 @@ public class UI_Video : BaseSubUI
 
     public override void CustomBackFunction()
     {
-        throw new NotImplementedException();
+        CommonMessageBox this_00;
+        TableManager this_01;
+        string NIALLLEJJJA;
+        string AACDGMKJPIM;
+
+        this_00 = CommonMessageBox.Instance;
+        this_01 = TableManager.Instance;
+        NIALLLEJJJA = this_01.GetDescription("common_msg0028");
+        AACDGMKJPIM = String.Empty;
+        this_00.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, (NMBLPJMLCOC) =>
+        {
+            if ((NMBLPJMLCOC) == (UI_MessageBox.Action.Yes))
+            {
+                this.OnVideoEnd();
+                return;
+            }
+            return;
+        });
+        return;
     }
+
 
     public void Update() => UpdateCaption();
 
