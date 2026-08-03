@@ -3354,4 +3354,14 @@ public class Pawn : MonoBehaviour
     {
         return HNCFEPOAJJP;
     }
+
+    public void OnStopEffect(string EIMMMHDBNHP)
+    {
+        return;
+    }
+
+    public void OnStopEffect_1(string HCHAAJELBLG, string EIMMMHDBNHP)
+    {
+        return;
+    }
 }

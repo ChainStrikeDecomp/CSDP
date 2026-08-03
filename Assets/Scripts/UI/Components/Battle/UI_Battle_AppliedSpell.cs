@@ -56,6 +56,7 @@ public class UI_Battle_AppliedSpell : MonoBehaviour
         UILabel this_00;
         UISprite this_01;
 
+        this._BDENEAPNLOF_k__BackingField = JKAPBKMDFHI;
         this.EOEAMHCBKNC = MCHAIMBOCLG;
         bVar2 = string.IsNullOrEmpty(JKAPBKMDFHI.mResourceTable.mIconRsc);
         this_01 = this.GGKLDCHNAEE;

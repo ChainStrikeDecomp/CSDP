@@ -137,9 +137,6 @@ public class Projectile : MonoBehaviour
         GameObject this_00;
         Transform pTVar1;
         IEnumerator routine;
-        float uVar3;
-        float uVar4;
-        float uVar5;
         Vector3 VVar6;
         Quaternion value;
 
@@ -150,15 +147,9 @@ public class Projectile : MonoBehaviour
         pTVar1.position = VVar6;
         pTVar1 = this.EOKFAOPJIBH;
         value = Quaternion.identity;
-        uVar5 = value.z;
-        uVar4 = value.y;
-        uVar3 = value.x;
         pTVar1.localRotation = value;
         pTVar1 = this.EOKFAOPJIBH;
         VVar6 = Vector3.one;
-        VVar6.x = uVar3;
-        VVar6.y = uVar4;
-        VVar6.z = uVar5;
         pTVar1.localScale = VVar6;
         this.AGIGKBCNFEH = 0;
         this.ADIBBEIKLJC = false;

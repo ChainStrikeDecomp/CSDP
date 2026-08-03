@@ -1527,7 +1527,7 @@ public class EffectData : MonoBehaviour
                 this_00 = pGVar4.transform;
                 value = this_00.rotation;
                 pTVar11.rotation = value;
-                //pTVar11 = null; is this real? this seems like a mistake.
+                pTVar11 = null;
                 this.SetTransformParent(pTVar10, pTVar11);
                 this.Play(APOEDBONDJF, GHAOEPKGFLJ, IKIAJKBLMEA, LFMBEOFLOJM);
                 return;
@@ -1963,7 +1963,6 @@ public class EffectData : MonoBehaviour
         Transform pTVar10;
         Transform this_01;
         float fVar11;
-        float in_s1;
         float fVar12;
         float fVar13;
         float fVar14;
@@ -2062,7 +2061,7 @@ public class EffectData : MonoBehaviour
         VVar16 = VVar16 + this.BFDBJKDFKDH;
         pTVar10.position = VVar16;
         uVar1 = (this.RotationFollowType);
-        if (uVar1 != EFFECT_FOLLOW_TYPE.CHARACTER_BASE && uVar1 != EFFECT_FOLLOW_TYPE.WORLD_ZERO && uVar1 != EFFECT_FOLLOW_TYPE.LOCAL_ZERO)
+        if (uVar1 != EFFECT_FOLLOW_TYPE.NONE && uVar1 != EFFECT_FOLLOW_TYPE.WORLD_ZERO && uVar1 != EFFECT_FOLLOW_TYPE.LOCAL_ZERO)
         {
             pTVar10 = this.LBGLNKLKCMK;
             bVar3 = pTVar10 == null;
@@ -2401,7 +2400,7 @@ public class EffectData : MonoBehaviour
         float fVar15;
 
         var uVar5_2 = this.PositionFollowType;
-        if (((this.IsFollowOnPlaying) != (false)) && (uVar5_2 != EFFECT_FOLLOW_TYPE.CHARACTER_BASE && uVar5_2 != EFFECT_FOLLOW_TYPE.WORLD_ZERO && uVar5_2 != EFFECT_FOLLOW_TYPE.LOCAL_ZERO))
+        if (((this.IsFollowOnPlaying) != (false)) && (uVar5_2 != EFFECT_FOLLOW_TYPE.NONE && uVar5_2 != EFFECT_FOLLOW_TYPE.WORLD_ZERO && uVar5_2 != EFFECT_FOLLOW_TYPE.LOCAL_ZERO))
         {
             pTVar7 = this.OEOJJLABFMK;
             bVar1 = pTVar7 != null;
@@ -2467,7 +2466,7 @@ public class EffectData : MonoBehaviour
             }
         }
         var uVar5_1 = (this.RotationFollowType);
-        if (uVar5_1 != EFFECT_FOLLOW_TYPE.CHARACTER_BASE && uVar5_1 != EFFECT_FOLLOW_TYPE.WORLD_ZERO && uVar5_1 != EFFECT_FOLLOW_TYPE.LOCAL_ZERO)
+        if (uVar5_1 != EFFECT_FOLLOW_TYPE.NONE && uVar5_1 != EFFECT_FOLLOW_TYPE.WORLD_ZERO && uVar5_1 != EFFECT_FOLLOW_TYPE.LOCAL_ZERO)
         {
             pTVar7 = this.LBGLNKLKCMK;
             bVar1 = pTVar7 != null;

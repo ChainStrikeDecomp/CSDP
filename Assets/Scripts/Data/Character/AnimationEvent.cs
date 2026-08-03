@@ -282,6 +282,53 @@ public class AnimationEvent : MonoBehaviour
             }
             yield break;
         }
+    }
 
+    public void HideStart(string LIONCDHNHCF)
+    {
+        bool bVar2;
+        BattlePawn this_00;
+        Pawn x;
+
+        x = this.JHGMMLLPKOE as BattlePawn;
+        bVar2 = x != null;
+        if (!(bVar2))
+        {
+            return;
+        }
+        this_00 = this.JHGMMLLPKOE as BattlePawn;
+        this_00.OnReceiveAnimEvent_HideEvent(LIONCDHNHCF);
+        return;
+    }
+
+    public void StopEffect(string DOHKEPLHLIO)
+    {
+        bool bVar1;
+        string pSVar2;
+        string pSVar3;
+        Pawn pPVar4;
+
+        pPVar4 = this.JHGMMLLPKOE;
+        bVar1 = pPVar4 == null;
+        if (!(bVar1))
+        {
+            this.BJJLFFPEGPJ.DoParse(DOHKEPLHLIO);
+            bVar1 = this.BJJLFFPEGPJ.ContainsKey("res");
+            if (!(bVar1))
+            {
+                pPVar4 = this.JHGMMLLPKOE;
+                pPVar4.OnStopEffect(DOHKEPLHLIO);
+                return;
+            }
+            pSVar2 = this.BJJLFFPEGPJ.GetString("res", null);
+            pSVar3 = this.BJJLFFPEGPJ.GetString("effect", null);
+            if (((pSVar2) != (null)) && ((pSVar3) != (null)))
+            {
+                pPVar4 = this.JHGMMLLPKOE;
+                pPVar4.OnStopEffect_1(pSVar2, pSVar3);
+                return;
+            }
+        }
+        return;
     }
 }
