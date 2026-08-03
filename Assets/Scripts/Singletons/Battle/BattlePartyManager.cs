@@ -4950,6 +4950,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
             GVar3 = BattleUtility.IsFriendOrFoe(ALPCFOBOJJK, bVar1);
             if ((GVar3 == (GameDefine.EFRIEND_FOE_TYPE.FRIEND)) && 0 < this_03.GetMemberCount(ABIOPGBEPPF, false))
             {
+                iVar4 = this_03.GetMemberCount(ABIOPGBEPPF, false);
                 IDMNGAEOCBB = 0;
                 do
                 {

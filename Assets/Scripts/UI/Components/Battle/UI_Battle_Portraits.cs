@@ -48,8 +48,8 @@ public class UI_Battle_Portraits : MonoBehaviour
         this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Buff_Tooltip) as UI_Popup_Buff_Tooltip;
         if ((this_01) != (null))
         {
+            this.KBAMNEAGJED = this_01;
             ppUVar7 = this.KBAMNEAGJED;
-            ppUVar7 = this_01;
             this_01.Init();
             this_02 = ppUVar7.transform;
             this_02.parent = pTVar2;

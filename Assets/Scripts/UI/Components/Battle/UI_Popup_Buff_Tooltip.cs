@@ -29,6 +29,12 @@ public class UI_Popup_Buff_Tooltip : BaseSubUI
         public string mDesc;
     }
 
+    public UI_Popup_Buff_Tooltip() : base()
+    {
+        MNFAKHIGPFJ = new Item[0x1e];
+        GJECCIAPDCN = Vector3.zero;
+    }
+
     public void Init()
     {
         int iVar1;

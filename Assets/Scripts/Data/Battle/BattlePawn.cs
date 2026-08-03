@@ -489,6 +489,12 @@ public class BattlePawn : Pawn
         return this.GDOBJHAKGOO;
     }
 
+    public bool GetNormalSkill(out BattlePawnSkillStr param_1, int IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE KDIONFLLCFM)
+    {
+        param_1 = GetNormalSkill(IDMNGAEOCBB, KDIONFLLCFM);
+        return true;
+    }
+
     public BattlePawnSkillStr GetNormalSkill(int IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE KDIONFLLCFM)
     {
         int iVar1;
@@ -3631,7 +3637,7 @@ public class BattlePawn : Pawn
         UI_Battle this_01;
         BattlePawn AJJEPFPPHON;
 
-        this.ChangeVisible(FMJMPNAMHEN);
+        base.ChangeVisible(FMJMPNAMHEN);
         this_00 = UIManager.Instance;
         x = this_00.GetSubUI(UIManager.eSUB_UI.UI_Battle_Boss_Direction_Skip);
         bVar1 = x == null;
@@ -8650,9 +8656,8 @@ public class BattlePawn : Pawn
 
         a.z = BBDGAEMODGM.z;
         a.x = BBDGAEMODGM.x;
-        GStack_f8 = GetNormalSkill(MGJLADPGLFP, ESKILL_DIVIDE_TYPE.ACTIVE);
         if ((this.AHNIGPPJMFD != EMOVE_TYPE.FIXED_GIMMICK && this.AHNIGPPJMFD != EMOVE_TYPE.FIXED) && 
-            ((GKMFEGNBPBF) || GStack_f8.mReachTypeEnum == ESKILL_REACH_TYPE.CLOSE || GStack_f8.mReachTypeEnum == ESKILL_REACH_TYPE.FA_RUN_CLOSE || GStack_f8.mReachTypeEnum == ESKILL_REACH_TYPE.FA_TELEPORT_CLOSE))
+            ((GKMFEGNBPBF) || (GetNormalSkill(out GStack_f8, MGJLADPGLFP, ESKILL_DIVIDE_TYPE.ACTIVE) && (GStack_f8.mReachTypeEnum == ESKILL_REACH_TYPE.CLOSE || GStack_f8.mReachTypeEnum == ESKILL_REACH_TYPE.FA_RUN_CLOSE || GStack_f8.mReachTypeEnum == ESKILL_REACH_TYPE.FA_TELEPORT_CLOSE))))
         {
             VVar4 = this.GetCurrentPosition();
             a.y = 0.0f;
@@ -29566,4 +29571,35 @@ public class BattlePawn : Pawn
             iVar4 = (iVar4) + (1);
         }
     }
+
+    public void NotifyEnd_AttackAction_Projectile()
+    {
+        int iVar1;
+        Projectile this_00;
+        List<Projectile> pLVar2;
+
+        pLVar2 = this.NNAHCJADDMG.mFireProjectileList;
+        iVar1 = pLVar2.Count;
+        if ((0) < (iVar1))
+        {
+            pLVar2 = this.NNAHCJADDMG.mFireProjectileList;
+            pLVar2.RemoveAt(0);
+            pLVar2 = this.NNAHCJADDMG.mFireProjectileList;
+            iVar1 = pLVar2.Count;
+            if ((iVar1) < (1))
+            {
+                this.NotifyAttackActionAllEnd();
+                return;
+            }
+            pLVar2 = this.NNAHCJADDMG.mFireProjectileList;
+            this_00 = pLVar2[0];
+            if ((this_00.mMovingTypeEnum) == EPROJECTILE_MOVING_TYPE.CHAIN_LIGHTNING)
+            {
+                this_00.GotoState(Projectile.EProjectileState.Fire);
+                return;
+            }
+        }
+        return;
+    }
+
 }

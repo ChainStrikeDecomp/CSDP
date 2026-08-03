@@ -1330,7 +1330,7 @@ public static class Inlined
             var pOVar3 = FUN_0161ee04(param_1);
             if (pOVar3 == null) return null;
             pOVar3 = FUN_0161ee04(param_1);
-            if (pOVar3 != null) return pOVar2.transform;
+            if (pOVar3 != null) return pOVar3.transform;
         }
         return null;
     }

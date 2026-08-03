@@ -659,4 +659,588 @@ public class Projectile : MonoBehaviour
         return;
     }
 
+    public IEnumerator Fire()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        ProjectileData pDVar2;
+        GameObject BGPFPBHEKJL;
+        Projectile this_00;
+        int iVar3;
+
+        while (true)
+        {
+            iVar3 = DKPPOLODFOJ;
+            this_00 = this;
+            if (iVar3 == 2 || iVar3 == 3)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_00.AGIGKBCNFEH) == (Projectile.EProjectileState.Fire))
+                {
+                    iVar1 = 3;
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = iVar1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            else
+            {
+                if ((iVar3) == (1))
+                {
+                    DKPPOLODFOJ = -(1);
+                    this_00.DoFire();
+                    HNDLHAEMIJF = null;
+                    iVar1 = 2;
+                    DKPPOLODFOJ = iVar1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+                if ((iVar3) == (0))
+                {
+                    DKPPOLODFOJ = -(1);
+                    iVar3 = 0;
+                    while (true)
+                    {
+                        iVar1 = this_00.FLDNIHADFGP.Count;
+                        if ((iVar1) <= (iVar3))
+                        {
+                            HNDLHAEMIJF = null;
+                            DKPPOLODFOJ = 1;
+                            yield return HNDLHAEMIJF; break;
+                        }
+                        if ((this_00.FLDNIHADFGP) == (null))
+                        {
+                            break;
+                        }
+                        pDVar2 = this_00.FLDNIHADFGP[iVar3];
+                        BGPFPBHEKJL = pDVar2.mEffectData.gameObject;
+                        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                        iVar3 = (iVar3) + (1);
+                    }
+                    if ((this_00.FLDNIHADFGP) != (null))
+                        continue;
+                }
+            }
+            yield break;
+        }
+    }
+
+    public void DoFire()
+    {
+        int iVar1;
+        ProjectileData pDVar2;
+        Transform pTVar3;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        int index;
+        EffectData this_02;
+        Quaternion value;
+        Vector3 VVar8;
+
+        index = 0;
+        do
+        {
+            iVar1 = this.FLDNIHADFGP.Count;
+            if ((iVar1) <= (index))
+            {
+                this.AGIGKBCNFEH = Projectile.EProjectileState.Move;
+                return;
+            }
+            pDVar2 = this.FLDNIHADFGP[index];
+            if ((pDVar2) != (null))
+            {
+                pTVar3 = pDVar2.mMonoBehaviourEffect.transform;
+                pTVar3.position = this.MMOPFNDCFEL;
+                if ((0) < (this.LHCDPIOFCHH))
+                {
+                    this_00 = BattlePartyManager.Instance;
+                    this_01 = this_00.GetPawnByUID(this.LHCDPIOFCHH, false);
+                    pTVar3 = pDVar2.mMonoBehaviourEffect.transform;
+                    VVar8 = this_01.GetCurrentRotation();
+                    value = Quaternion.Euler(VVar8);
+                    pTVar3.rotation = value;
+                }
+                this_02 = pDVar2.mEffectData;
+                VVar8 = Vector3.zero;
+                this_02.Play_2(null, string.Empty, VVar8, pDVar2.mMonoBehaviourEffect, pDVar2.mMonoBehaviourEffect, 1.0f, Vector3.zero, false, null);
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public IEnumerator Move()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        Projectile this_00;
+
+        while(true)
+        {
+            if ((DKPPOLODFOJ) < (2))
+            {
+                this_00 = this;
+                DKPPOLODFOJ = -(1);
+                this_00.DoMove();
+                if ((this_00.AGIGKBCNFEH) == (Projectile.EProjectileState.Move))
+                {
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+    }
+
+    public void DoMove()
+    {
+        Vector3 value;
+        Vector3 a;
+        bool bVar1;
+        int iVar2;
+        UI_Battle this_00;
+        ProjectileData pDVar3;
+        BattlePartyManager pBVar4;
+        BattlePawn pBVar5;
+        int iVar6;
+        int index;
+        AnimationCurve[] pAVar7;
+        Transform pTVar8;
+        ProjectileSetting pPVar9;
+        float fVar10;
+        float fVar11;
+        float fVar12;
+        float fVar13;
+        float fVar14;
+        float fVar18;
+        float fVar19;
+        Quaternion QVar20;
+        Vector3 VVar21;
+        Vector3 VVar22;
+        Vector3 VVar23;
+        Vector3 other;
+        float fStack_dc;
+        Vector3 VStack_d0;
+        Vector3 VStack_c0;
+        Vector3 VStack_b0;
+
+        if ((this.ADIBBEIKLJC) != (false))
+        {
+            this_00 = UI_Battle.Instance;
+            this.FLMOMBNOFBN = this_00.GetApWorldPosition((this.PJJFIMEAJMI) != (false));
+        }
+        fVar18 = this.EKGCJEHIGLL;
+        fVar10 = Time.deltaTime;
+        fVar18 = (fVar18) + ((fVar10) * (this.mSpeed));
+        this.EKGCJEHIGLL = fVar18;
+        fVar10 = this.CMGIGEGJDDM;
+        fVar10 = Mathf.Min(1.0f, (fVar18) / (fVar10));
+        fStack_dc = 180.0f;
+        index = 0;
+        do
+        {
+            iVar2 = this.FLDNIHADFGP.Count;
+            if ((iVar2) <= (index))
+            {
+                if ((this.CMGIGEGJDDM) <= (this.EKGCJEHIGLL))
+                {
+                    this.AGIGKBCNFEH = Projectile.EProjectileState.Hit;
+                }
+                return;
+            }
+            pDVar3 = this.FLDNIHADFGP[index];
+            if (((pDVar3) != (null)) && pDVar3.mProjectileSetting != null)
+            {
+                pPVar9 = pDVar3.mProjectileSetting;
+                fVar18 = pPVar9.mAcceleration.Evaluate(fVar10);
+                VVar21.x = pPVar9.mCurveX.Evaluate(fVar10);
+                fVar11 = pPVar9.mCurveY.Evaluate(fVar10);
+                fVar12 = pPVar9.mCurveZ.Evaluate(fVar10);
+                VVar21.y = fVar11;
+                VVar21.z = fVar12;
+                VStack_b0 = new(VVar21.x, VVar21.y, VVar21.z);
+                pAVar7 = pDVar3.mArrShakeCurve;
+                fVar11 = pAVar7[0].Evaluate(fVar10);
+                pAVar7 = pDVar3.mArrShakeCurve;
+                fVar12 = pPVar9.mShakeRange.x;
+                fVar13 = pAVar7[1].Evaluate(fVar10);
+                pAVar7 = pDVar3.mArrShakeCurve;
+                fVar19 = pPVar9.mShakeRange.y;
+                fVar14 = pAVar7[2].Evaluate(fVar10);
+                VVar22.y = (fVar13) * ((fVar19) * (15.0f));
+                VVar22.z = (fVar14) * ((pPVar9.mShakeRange.z) * (15.0f));
+                VVar22.x = (fVar11) * ((fVar12) * (15.0f));
+                VStack_c0 = new(VVar22.x, VVar22.y, VVar22.z);
+                VVar21 = this.MMOPFNDCFEL;
+                VVar22 = this.FLMOMBNOFBN;
+                VVar21 = Vector3.Lerp(VVar21, VVar22, fVar18);
+                fVar12 = VVar21.z;
+                fVar11 = VVar21.y;
+                fVar18 = VVar21.x;
+                pTVar8 = pDVar3.mTransformCurveDummy;
+                bVar1 = pTVar8 != null;
+                if (bVar1)
+                {
+                    pTVar8 = pDVar3.mTransformCurveDummy;
+                    a.z = VStack_b0.z;
+                    a.x = VStack_b0.x;
+                    a.y = VStack_b0.y;
+                    VVar23.z = VStack_c0.z;
+                    VVar23.x = VStack_c0.x;
+                    VVar23.y = VStack_c0.y;
+                    VVar22 = a + VVar23;
+                    VVar22 = VVar22 * this.mCurveScale;
+                    fVar12 = VVar22.z;
+                    fVar11 = VVar22.y;
+                    fVar18 = VVar22.x;
+                    pTVar8.localPosition = VVar22;
+                    if ((pDVar3.mIsDuplicateXaxis) != (false))
+                    {
+                        pTVar8 = pDVar3.mTransformCurveDummy;
+                        VVar22 = pTVar8.localPosition;
+                        VVar23 = pDVar3.mTransformCurveDummy.localPosition;
+                        other.y = VVar23.y;
+                        VVar23 = pDVar3.mTransformCurveDummy.localPosition;
+                        other.z = VVar23.z;
+                        other.x = -(VVar22.x);
+                        VStack_d0 = new(other.x, other.y, other.z);
+                        value.y = VStack_d0.y;
+                        value.x = VStack_d0.x;
+                        value.z = VStack_d0.z;
+                        fVar18 = VStack_d0.x;
+                        fVar11 = VStack_d0.y;
+                        fVar12 = VStack_d0.z;
+                        pTVar8.localPosition = value;
+                        iVar6 = this.LHCDPIOFCHH;
+                        if ((pDVar3.mIsDuplicateXaxis) == (false))
+                        {
+                            if ((iVar6) < (1))
+                            {
+                                pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                                fVar18 = 0.0f;
+                                fVar11 = 0.0f;
+                                fVar12 = 0.0f;
+                            }
+                            else
+                            {
+                                pBVar4 = BattlePartyManager.Instance;
+                                pBVar5 = pBVar4.GetPawnByUID(this.LHCDPIOFCHH, false);
+                                pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                                VVar22 = pBVar5.GetCurrentRotation();
+                                fVar18 = VVar22.x;
+                                fVar11 = VVar22.y;
+                                fVar12 = VVar22.z;
+                            }
+                        }
+                        else
+                        {
+                            if ((iVar6) < (1))
+                            {
+                                pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                                fVar18 = 0.0f;
+                                fVar12 = 0.0f;
+                                fVar11 = fStack_dc;
+                            }
+                            else
+                            {
+                                pBVar4 = BattlePartyManager.Instance;
+                                pBVar5 = pBVar4.GetPawnByUID(this.LHCDPIOFCHH, false);
+                                pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                                VVar22 = pBVar5.GetCurrentRotation();
+                                fVar18 = VVar22.x;
+                                fVar11 = VVar22.y;
+                                fVar12 = VVar22.z;
+                                fVar11 = (fVar11) + (180.0f);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        iVar6 = this.LHCDPIOFCHH;
+                        if ((iVar6) < (1))
+                        {
+                            pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                            fVar18 = 0.0f;
+                            fVar11 = 0.0f;
+                            fVar12 = 0.0f;
+                        }
+                        else
+                        {
+                            pBVar4 = BattlePartyManager.Instance;
+                            pBVar5 = pBVar4.GetPawnByUID(this.LHCDPIOFCHH, false);
+                            pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                            VVar22 = pBVar5.GetCurrentRotation();
+                            fVar18 = VVar22.x;
+                            fVar11 = VVar22.y;
+                            fVar12 = VVar22.z;
+                        }
+                    }
+                }
+                else
+                {
+                    iVar6 = this.LHCDPIOFCHH;
+                    if ((pDVar3.mIsDuplicateXaxis) == (false))
+                    {
+                        if ((iVar6) < (1))
+                        {
+                            pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                            fVar18 = 0.0f;
+                            fVar11 = 0.0f;
+                            fVar12 = 0.0f;
+                        }
+                        else
+                        {
+                            pBVar4 = BattlePartyManager.Instance;
+                            pBVar5 = pBVar4.GetPawnByUID(this.LHCDPIOFCHH, false);
+                            pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                            VVar22 = pBVar5.GetCurrentRotation();
+                            fVar18 = VVar22.x;
+                            fVar11 = VVar22.y;
+                            fVar12 = VVar22.z;
+                        }
+                    } 
+                    else
+                    {
+                        if ((iVar6) < (1))
+                        {
+                            pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                            fVar18 = 0.0f;
+                            fVar12 = 0.0f;
+                            fVar11 = fStack_dc;
+                        }
+                        else
+                        {
+                            pBVar4 = BattlePartyManager.Instance;
+                            pBVar5 = pBVar4.GetPawnByUID(this.LHCDPIOFCHH, false);
+                            pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                            VVar22 = pBVar5.GetCurrentRotation();
+                            fVar18 = VVar22.x;
+                            fVar11 = VVar22.y;
+                            fVar12 = VVar22.z;
+                            fVar11 = (fVar11) + (180.0f);
+                        }
+                    }
+                }
+                QVar20 = Quaternion.Euler(fVar18, fVar11, fVar12);
+                pTVar8.localRotation = QVar20;
+                pTVar8 = this.EOKFAOPJIBH;
+                bVar1 = pTVar8 != null;
+                if (bVar1)
+                {
+                    this.EOKFAOPJIBH.localRotation = this.CFCDOKELAHA;
+                }
+                VVar22 = pDVar3.mTransformCurveDummy.position;
+                VVar21 = VVar21 + VVar22;
+                pTVar8 = this.EOKFAOPJIBH;
+                QVar20 = Quaternion.identity;
+                pTVar8.localRotation = QVar20;
+                if ((pDVar3.mIsLookAt) != (false))
+                {
+                    pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                    pTVar8.LookAt(VVar21);
+                }
+                pTVar8 = pDVar3.mMonoBehaviourEffect.transform;
+                pTVar8.position = VVar21;
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public IEnumerator Hit()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        Projectile this_00;
+        while (true)
+        {
+            this_00 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                this_00.DoHit();
+            }
+            if ((this_00.AGIGKBCNFEH) != (Projectile.EProjectileState.Hit))
+            {
+                yield break;
+            }
+            HNDLHAEMIJF = null;
+            DKPPOLODFOJ = 1;
+            yield return HNDLHAEMIJF; continue;
+        }
+    }
+
+    public void DoHit()
+    {
+        int GIKPAEAMKNG;
+        bool bVar1;
+        int iVar2;
+        ProjectileData pDVar3;
+        int JAGFKANNONE;
+        BattlePartyManager pBVar3;
+        BattlePawn pBVar4;
+        List<int> pLVar5;
+        ProjectileData pDVar6;
+        ProjectileData pDVar7;
+        BattlePawn OEOJJLABFMK;
+        BattlePawn LBGLNKLKCMK;
+        int iVar6;
+        EffectData pEVar7;
+        string ENJMEJBJNEL;
+        Vector3 KPJMPKCIFPB;
+        BattlePawnSkillStr GStack_148;
+
+        iVar6 = 0;
+        while (true)
+        {
+            iVar2 = this.FLDNIHADFGP.Count;
+            if ((iVar2) <= (iVar6))
+            {
+                break;
+            }
+            pDVar3 = this.FLDNIHADFGP[iVar6];
+            pDVar3.mEffectData.Stop(false);
+            bVar1 = string.IsNullOrEmpty(this.mHitSoundTableID);
+            if (!(bVar1))
+            {
+                SoundHelper.Play(this.mHitSoundTableID, 0.0f);
+            }
+            iVar6 = (iVar6) + (1);
+        }
+        if ((this.KFNKCOBGPJE) != (null))
+        {
+            this.KFNKCOBGPJE.Invoke();
+        }
+        if ((this.LHCDPIOFCHH) < (1))
+        {
+            pBVar3 = BattlePartyManager.Instance;
+            pBVar4 = pBVar3.GetPawnByUID(this.BCBOKLOEEOD, false);
+            bVar1 = pBVar4 != null;
+            if (bVar1)
+            {
+                iVar6 = 0;
+                while (true)
+                {
+                    iVar2 = this.FLDNIHADFGP.Count;
+                    if ((iVar2) <= (iVar6))
+                    {
+                        break;
+                    }
+                    pDVar6 = this.FLDNIHADFGP[iVar6];
+                    pEVar7 = pDVar6.mEffectDataHit;
+                    bVar1 = pEVar7 != null;
+                    if (bVar1)
+                    {
+                        pDVar7 = this.FLDNIHADFGP[iVar6];
+                        pEVar7 = pDVar7.mEffectDataHit;
+                        ENJMEJBJNEL = String.Empty;
+                        KPJMPKCIFPB = Vector3.zero;
+                        OEOJJLABFMK = pBVar4.GetBattlePawnReference();
+                        LBGLNKLKCMK = pBVar4.GetBattlePawnReference();
+                        pEVar7.Play_2(null, ENJMEJBJNEL, KPJMPKCIFPB, OEOJJLABFMK, LBGLNKLKCMK, 1.0f, this.mHitPrefabOffect, false, null);
+                    }
+                    iVar6 = (iVar6) + (1);
+                }
+            }
+            this.AGIGKBCNFEH = Projectile.EProjectileState.None;
+            return;
+        }
+        pBVar3 = BattlePartyManager.Instance;
+        pBVar4 = pBVar3.GetPawnByUID(this.LHCDPIOFCHH, false);
+        bVar1 = string.IsNullOrEmpty(this.mHitCameraAnimEventName);
+        if (bVar1)
+        {
+            iVar2 = this.KAMNGIFFIAF;
+            bVar1 = false;
+        }
+        else
+        {
+            iVar2 = this.mHitCameraAnimEventName.Length;
+            if ((iVar2) < (2))
+            {
+                iVar2 = this.KAMNGIFFIAF;
+                bVar1 = false;
+            }
+            else
+            {
+                pBVar4.OnReceiveAnimEvent(this.mHitCameraAnimEventName);
+                iVar2 = this.KAMNGIFFIAF;
+                bVar1 = (pBVar4) == (null);
+            }
+        }
+        GStack_148 = pBVar4.GetNormalSkill(iVar2, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
+        if ((GStack_148.mWaitingCoolTime_Origin) < (1))
+        {
+            pBVar4.ActivateActiveSkill(this.KAMNGIFFIAF, this.PLBNBOAOLCE, (this.IBBIFKACJDO) != (false), this.BCBOKLOEEOD);
+        }
+        else
+        {
+            pLVar5 = new();
+            pLVar5.Clear();
+            pLVar5 = pBVar4.GetTargetListInWarningTile();
+            iVar6 = 0;
+            while (true)
+            {
+                iVar2 = pLVar5.Count;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                iVar2 = this.KAMNGIFFIAF;
+                GIKPAEAMKNG = this.PLBNBOAOLCE;
+                bVar1 = this.IBBIFKACJDO;
+                JAGFKANNONE = pLVar5[iVar6];
+                pBVar4.ActivateActiveSkill(iVar2, GIKPAEAMKNG, (bVar1) != (false), JAGFKANNONE);
+                iVar6 = (iVar6) + (1);
+            }
+        }
+        pBVar4.NotifyEnd_AttackAction_Projectile();
+        pBVar3 = BattlePartyManager.Instance;
+        pBVar4 = pBVar3.GetPawnByUID(this.BCBOKLOEEOD, false);
+        bVar1 = pBVar4 != null;
+        if (bVar1)
+        {
+            iVar6 = 0;
+            while (true)
+            {
+                iVar2 = this.FLDNIHADFGP.Count;
+                if ((iVar2) <= (iVar6))
+                {
+                    break;
+                }
+                pDVar6 = this.FLDNIHADFGP[iVar6];
+                pEVar7 = pDVar6.mEffectDataHit;
+                bVar1 = pEVar7 != null;
+                if (bVar1)
+                {
+                    pDVar7 = this.FLDNIHADFGP[iVar6];
+                    pEVar7 = pDVar7.mEffectDataHit;
+                    ENJMEJBJNEL = String.Empty;
+                    KPJMPKCIFPB = Vector3.zero;
+                    OEOJJLABFMK = pBVar4.GetBattlePawnReference();
+                    LBGLNKLKCMK = pBVar4.GetBattlePawnReference();
+                    pEVar7.Play_2(null, ENJMEJBJNEL, KPJMPKCIFPB, OEOJJLABFMK, LBGLNKLKCMK, 1.0f, this.mHitPrefabOffect, false, null);
+                }
+                iVar6 = (iVar6) + (1);
+            }
+        }
+        this.AGIGKBCNFEH = Projectile.EProjectileState.None;
+        return;
+    }
+
+    public void GotoState(EProjectileState BJEPGOLHPMH)
+    {
+        this.AGIGKBCNFEH = BJEPGOLHPMH;
+        return;
+    }
 }
