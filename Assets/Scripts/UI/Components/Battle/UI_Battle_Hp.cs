@@ -438,7 +438,7 @@ public class UI_Battle_Hp : MonoBehaviour
         pTVar5 = pTVar5.Find("Group_Buff_Coop/Item");
         pUVar7_Tween = pTVar5.GetComponent<UIPlayTween>();
         this.PIIGDBGAGHG = pUVar7_Tween;
-        pGVar8 = pUVar7.gameObject;
+        pGVar8 = pUVar7_Tween.gameObject;
         UtilityClass.SetActiveSafe(pGVar8, false);
         EventDelegate.Set(this.PIIGDBGAGHG.onFinished, _Init_b__64_1);
         pTVar5 = this.transform;
@@ -668,7 +668,7 @@ public class UI_Battle_Hp : MonoBehaviour
         iVar5 = pBVar7.GetHPValue_Origin();
         if ((iVar14) == (iVar4))
         {
-            fVar13 = (iVar4) / (iVar5);
+            fVar13 = (iVar4) / (float)(iVar5);
             this.MMPCGBINFHM.value = fVar13;
             this.JNLPDNHPKHJ.value = fVar13;
             this.OGLFBDOFAGG.value = fVar13;
@@ -701,10 +701,10 @@ public class UI_Battle_Hp : MonoBehaviour
             this.StopCoroutine(this.GOKANINJKAI);
             this.GOKANINJKAI = null;
         }
-        fVar13 = (iVar4) / (iVar5);
+        fVar13 = (iVar4) / (float)(iVar5);
         if (ALCIFLKIKBP)
         {
-            MMIECIEEAOJ = (iVar14) / (iVar5);
+            MMIECIEEAOJ = (iVar14) / (float)(iVar5);
             pGVar6 = this.gameObject;
             bVar2 = pGVar6.activeSelf;
             if (((MMIECIEEAOJ) <= (fVar13)) || (!(bVar2)))
@@ -1055,7 +1055,7 @@ public class UI_Battle_Hp : MonoBehaviour
             GVar1 = IGBLBAECHJP.GetPartyType();
             iVar3 = auStack_e8.mCoolTime_Origin;
             iVar3 = Mathf.Max(1, iVar3);
-            this_00.value = ((iVar2) - auStack_e8.mCoolTime_Current) / (iVar3);
+            this_00.value = ((iVar2) - auStack_e8.mCoolTime_Current) / (float)(iVar3);
             pUVar4 = this.PIFHMENBJFO;
             pUVar4.Reposition();
         }

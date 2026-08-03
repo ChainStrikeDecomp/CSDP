@@ -201,6 +201,64 @@ public class ScriptableObjectImporter
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
     }
 
+    [MenuItem("CSDP/Objects/CameraShakeAssetSettingData")]
+
+    public static void Create_CameraShakeAssetSettingData()
+    {
+        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
+
+        var targetFile = inputFile.Split("ExportedPrefab/")[1].Replace(".json", "");
+        var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabComponent>(File.ReadAllText(inputFile));
+
+        var obj = Resources.Load<CameraShakeAssetSettingData>(targetFile);
+        if (obj == null)
+        {
+            obj = ScriptableObject.CreateInstance<CameraShakeAssetSettingData>();
+            obj.mCameraShakeAssetData = new();
+            AssetDatabase.CreateAsset(obj, $"Assets/Resources/{targetFile}.asset");
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            obj = Resources.Load<CameraShakeAssetSettingData>(targetFile);
+        }
+        foreach (var (key, value) in inputAsset.propertyReprs)
+        {
+            switch (key.Split('.')[^1])
+            {
+                case "shakeType":
+                    obj.mCameraShakeAssetData.shakeType = GetEnum<CameraShake.ShakeType>(value);
+                    break;
+                case "numberOfShakes":
+                    obj.mCameraShakeAssetData.numberOfShakes = GetInt(value);
+                    break;
+                case "shakeAmount":
+                    obj.mCameraShakeAssetData.shakeAmount = GetVector(value);
+                    break;
+                case "rotationAmount":
+                    obj.mCameraShakeAssetData.rotationAmount = GetVector(value);
+                    break;
+                case "distance":
+                    obj.mCameraShakeAssetData.distance = GetFloat(value);
+                    break;
+                case "speed":
+                    obj.mCameraShakeAssetData.speed = GetFloat(value);
+                    break;
+                case "decay":
+                    obj.mCameraShakeAssetData.decay = GetFloat(value);
+                    break;
+                case "uiShakeModifier":
+                    obj.mCameraShakeAssetData.uiShakeModifier = GetFloat(value);
+                    break;
+                case "multiplyByTimeScale":
+                    obj.mCameraShakeAssetData.multiplyByTimeScale = GetBool(value);
+                    break;
+            }
+        }
+
+        EditorUtility.SetDirty(obj);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+    }
+
     private static void SetSDEEffectData(string key, string value, SkillDamageEffectScriptableObjectData obj)
     {
         switch (key)

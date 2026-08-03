@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class UI_Battle_Portraits : MonoBehaviour
@@ -128,15 +129,64 @@ public class UI_Battle_Portraits : MonoBehaviour
         }
     }
 
-    internal void TurnOffTooltip()
+    public void TurnOffTooltip()
     {
-        throw new NotImplementedException();
+        UI_Popup_Buff_Tooltip this_01;
+
+        if ((this.HANNGHDINAM) != (null))
+        {
+            this.StopCoroutine(this.HANNGHDINAM);
+        }
+        this_01 = this.KBAMNEAGJED;
+        this_01.Hide(() =>
+        {
+            if ((this.HANNGHDINAM) != (null))
+            {
+                this.HANNGHDINAM = null;
+            }
+            return;
+        });
+        return;
     }
 
-    internal void TurnOnTooltip(int MKNMIOGMMGI)
+    public void TurnOnTooltip(int MKNMIOGMMGI)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameObject this_00;
+        IEnumerator routine;
+        Coroutine pCVar2;
+        WaitForSeconds ppWVar3;
+
+        if ((this.HANNGHDINAM) != (null))
+        {
+            this_00 = this.KBAMNEAGJED.gameObject;
+            bVar1 = this_00.activeSelf;
+            pCVar2 = this.HANNGHDINAM;
+            if (bVar1)
+            {
+                if ((pCVar2) != (null))
+                {
+                    this.StopCoroutine(pCVar2);
+                }
+                ppWVar3 = this.EDHOLMPIDOC;
+                routine = this.ShowTooltip(MKNMIOGMMGI, ppWVar3);
+                pCVar2 = this.StartCoroutine(routine);
+                this.HANNGHDINAM = pCVar2;
+                return;
+            }
+            if ((pCVar2) != (null))
+            {
+                this.StopCoroutine(pCVar2);
+                this.HANNGHDINAM = null;
+            }
+        }
+        ppWVar3 = this.MHCCNLKNHBJ;
+        routine = this.ShowTooltip(MKNMIOGMMGI, ppWVar3);
+        pCVar2 = this.StartCoroutine(routine);
+        this.HANNGHDINAM = pCVar2;
+        return;
     }
+
 
     public void ShowPortraitEffect(BattlePawn IGBLBAECHJP)
     {
@@ -224,4 +274,33 @@ public class UI_Battle_Portraits : MonoBehaviour
         }
     }
 
+    public IEnumerator ShowTooltip(int pawnUid, WaitForSeconds waitForSeconds)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        BattlePartyManager this_00;
+        BattlePawn IGBLBAECHJP;
+        UI_Popup_Buff_Tooltip this_01;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_01 = this.KBAMNEAGJED;
+                this_00 = BattlePartyManager.Instance;
+                IGBLBAECHJP = this_00.GetPawnByUID(pawnUid, false);
+                this_01.Show(IGBLBAECHJP);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = waitForSeconds;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+
+    }
 }

@@ -19432,7 +19432,7 @@ public class BattlePawn : Pawn
                         iVar4 = ((uVar25) * (GVar66.mValue01)) / (iVar52);
                     }
                     iVar52 = GVar65.mValue01;
-                    iVar16 = Mathf.FloorToInt(((iVar52) / ((iVar4) + (iVar52))) * (1000.0f));
+                    iVar16 = Mathf.FloorToInt(((iVar52) / (float)((iVar4) + (iVar52))) * (1000.0f));
                     if (bVar9)
                     {
                         pBVar30 = this.GetStatus();

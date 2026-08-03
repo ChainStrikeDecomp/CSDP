@@ -210,7 +210,7 @@ public class UI_Battle_PortraitSlot : MonoBehaviour
                 iVar5 = pBVar7.GetHPValue_Origin();
                 if ((pUVar9) != (null))
                 {
-                    pUVar9.fillAmount = (iVar4) / (iVar5);
+                    pUVar9.fillAmount = (iVar4) / (float) (iVar5);
                     this_00 = BattlePartyManager.Instance;
                     this_01 = this_00.GetUserParty();
                     bVar3 = this_01.IsContains_DidActionPawnUIDList(this._BMEKKHBMEKE_k__BackingField);

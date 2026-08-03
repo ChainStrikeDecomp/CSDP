@@ -1423,4 +1423,25 @@ public class BattlePawnStatus
         iVar1 = value;
         return iVar1;
     }
+
+    public BattlePawnStatStr GetAddStatByStageSkill_1()
+    {
+        return this.HNIAMKDCLGB;
+    }
+
+    public BattlePawnStatStr GetAddStatByNexusSkill()
+    {
+        return this.BCAOGJKMNLG;
+    }
+
+    public BattlePawnStatStr GetAddStatByGuildBuff()
+    {
+        return this.INDHPIMNILD;
+    }
+
+    public BattlePawnStatStr GetAddStatByCollection()
+    {
+        return this.OENNBMCKICL;
+    }
+
 }
