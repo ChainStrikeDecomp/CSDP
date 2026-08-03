@@ -460,8 +460,10 @@ public class BattlePawnResource : PawnResource
             do
             {
                 uVar19 = uVar27;
-                CKNCLBKBLOG = Inlined.FUN_01a259a0(GStack_118, uVar27);
+                CKNCLBKBLOG = Inlined.FUN_01a259a0(GStack_118, uVar27, out uVar19);
                 iVar3 = iVar22;
+                // it's not 100% clear what is happening here, but i have reason to believe there's an extra output from FUN_01a259a0
+                // which Ghidra is not capturing.
                 if (((uVar19) & (0xff)) == (1))
                 {
                     pTVar12 = TableManager.Instance;

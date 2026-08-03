@@ -534,7 +534,7 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
             this_01.Remove(0, length);
             iVar1 = (iVar3) + (1);
             this_01.AppendFormat("skill_{0}_level", iVar1.ToString());
-            var iVar3_check = Inlined.FUN_01a259a0(GStack_118, iVar3);
+            var iVar3_check = Inlined.FUN_01a259a0(GStack_118, iVar3, out var _);
             if ((iVar3_check) < (1))
             {
                 key = this_01.ToString();

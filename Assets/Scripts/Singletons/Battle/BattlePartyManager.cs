@@ -856,9 +856,9 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
             var IDMNGAEOCBB = 0;
             while (true)
             {
-                iVar2 = this.HJLFDPCPHNE.GetMemberCount(unaff_w19, true);
+                iVar2 = this_00.GetMemberCount(unaff_w19, true);
                 if (iVar2 <= IDMNGAEOCBB) break;
-                var pBVar3 = this.HJLFDPCPHNE.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
+                var pBVar3 = this_00.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
                 var bVar1 = pBVar3 != null;
                 if (bVar1)
                 {
@@ -868,21 +868,21 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
                         bVar1 = pBVar3.IsSummoned();
                         if (bVar1)
                         {
-                            pBVar3 = this.HJLFDPCPHNE.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
+                            pBVar3 = this_00.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
                             bVar1 = unaff_x20.Contains(pBVar3);
                             if (!bVar1)
                             {
-                                pBVar3 = this.HJLFDPCPHNE.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
+                                pBVar3 = this_00.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
                                 unaff_x20.Add(pBVar3);
                             }
                         }
                     } else
                     {
-                        pBVar3 = this.HJLFDPCPHNE.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
+                        pBVar3 = this_00.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
                         bVar1 = unaff_x20.Contains(pBVar3);
                         if (!bVar1)
                         {
-                            pBVar3 = this.HJLFDPCPHNE.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
+                            pBVar3 = this_00.GetMemberByIndex(IDMNGAEOCBB, unaff_w19, true);
                             unaff_x20.Add(pBVar3);
                         }
                     }

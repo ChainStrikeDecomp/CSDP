@@ -98,7 +98,7 @@ public class UI_Battle_Boss_Appear_Big : BaseSubUI
                         pWVar2 = this_00.CGHIBKNHPKD;
                         DKPPOLODFOJ = 1;
                         HNDLHAEMIJF = pWVar2;
-                        yield return HNDLHAEMIJF; continue;
+                        yield return HNDLHAEMIJF; break;
                     }
                     pPVar3 = this_00.GLODAFGNEEK;
                     if ((pPVar3) == (null))
@@ -108,6 +108,7 @@ public class UI_Battle_Boss_Appear_Big : BaseSubUI
                     pPVar3[uVar4].Play(false);
                     uVar4 = (uVar4) + (1);
                 }
+                continue;
             }
             yield break;
         }

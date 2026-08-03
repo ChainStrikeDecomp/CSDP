@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using Tutorial;
 using UnityEngine;
-using UnityEngine.UIElements;
 using static GameDefine;
 using static Story.Enum;
 
@@ -2136,6 +2135,10 @@ public class BattleRule : MonoSingletonT<BattleRule>
     public void NotifyAppearEnd_EnemyBoss()
     {
         this.KABENNIEHOG = true;
+        // this is a cop-out for a bug i can't figure out, it was not in the source.
+        // i suspect it's caused by BattleRule being destroyed and recreated in scene changes.
+        // this bool is set by NotifyAppearEnd_Enemy, which happens in round 1, but not in round 2.
+        //this.DBDKMMGIBPH = true;
         this.CheckAppearEnd_EnemyBossAll();
         return;
     }

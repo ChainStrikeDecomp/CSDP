@@ -2933,7 +2933,7 @@ public class BattlePawn : Pawn
             iVar43 = 0;
             do
             {
-                iVar44 = Inlined.FUN_01a259a0(GStack_118, iVar43);
+                iVar44 = Inlined.FUN_01a259a0(GStack_118, iVar43, out var _);
                 iVar42 = OCIMCLKAHPF.mNormalSkillLevelList[iVar43];
                 iVar45 = this.GetUID();
                 local_770 = OCIMCLKAHPF.mCostumeInfo;

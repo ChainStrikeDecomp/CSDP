@@ -39,7 +39,7 @@ public class UI_Battle_MidBoss_Appear : MonoBehaviour
         UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
         this.KBAIKKALGIM.Play(true);
         // binds: IFPABIPOPIC
-        EventDelegate.Set(this.KBAIKKALGIM.onFinished, () => IFPABIPOPIC.Invoke());
+        EventDelegate.Set(this.KBAIKKALGIM.onFinished, IFPABIPOPIC.Invoke);
         uVar3 = 0;
         while (true)
         {

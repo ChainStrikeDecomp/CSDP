@@ -11,7 +11,7 @@ public class MonoSingletonT<T> : MonoBehaviour where T : MonoSingletonT<T>
             if (_instance == null)
             {
                 _instance = FindFirstObjectByType<T>(); // this is an assumption
-                if (_instance != null) _instance.name = string.Format("dynamically retrieved {0}", typeof(T));
+                //if (_instance != null) _instance.name = string.Format("dynamically retrieved {0}", typeof(T));
             }
 
             if (_instance == null)

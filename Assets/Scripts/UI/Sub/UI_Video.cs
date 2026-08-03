@@ -70,6 +70,8 @@ public class UI_Video : BaseSubUI
         Vector3 other;
         Caption GStack_d8;
 
+        this.transform.localPosition = new(0, 0, 1);
+
         if ((0.0f) <= (this.ODMDKKGAJGM))
         {
             iVar3 = this.BKMEDOFGGHA.Count;

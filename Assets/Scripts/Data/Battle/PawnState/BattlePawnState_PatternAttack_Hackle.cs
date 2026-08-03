@@ -94,7 +94,7 @@ public class BattlePawnState_PatternAttack_Hackle : BattlePawnState_PatternAttac
         this.JCLBAEFJBBM = 0;
         this.PODKGCPKEGF.mIsEnd_Pattern_Hackle = false;
         this.BAMNDIODGMM = EHACKLE_STEP_TYPE.ANIM_START;
-        this.InnerBeginState();
+        base.InnerBeginState();
         this.MCDKHFOCACB.Clear();
         pBVar2 = this.PODKGCPKEGF;
         iVar1 = pBVar2.GetCurrentActiveSkillIndex();

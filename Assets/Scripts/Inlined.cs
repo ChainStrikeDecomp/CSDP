@@ -213,13 +213,14 @@ public static class Inlined
         return acStack_24 ? "True" : "False";
     }
 
-    internal static int FUN_01a259a0(CharacterTableStr param_1, int param_2)
+    internal static int FUN_01a259a0(CharacterTableStr param_1, int param_2, out int param_3)
     {
         int iVar1;
         int index;
         int iVar2;
         SkillInfoInCharacterTableStr GVar3;
 
+        param_3 = 0;
         index = 0;
         iVar2 = -(1);
         while (true)
@@ -230,6 +231,7 @@ public static class Inlined
                 return 0;
             }
             GVar3 = param_1.mSkillInfoList[index];
+            param_3 = (int)GVar3.mNaturalTypeEnum;
             if (GVar3.mNaturalTypeEnum == ESKILL_NATURAL_TYPE.NORMAL_SKILL && ++iVar2 == param_2)
             {
                 break;
