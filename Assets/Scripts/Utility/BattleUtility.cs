@@ -1247,7 +1247,7 @@ public static class BattleUtility
             }
             iVar8 = (iVar8) + (1);
         }
-        if (DMAOBFPEHBO == ESKILL_RANGE_TYPE.NONE)
+        if (DMAOBFPEHBO == ESKILL_RANGE_TYPE.NONE || (int)DMAOBFPEHBO > 255)
         {
             this_02 = TableManager.Instance;
             GStack_c0 = this_02.GetAttackRangeTable((int)DMAOBFPEHBO);

@@ -118,7 +118,7 @@ public class UI_Battle_EnemyInfo : BaseSubUI
                     {
                         if ((pUVar7.Length) <= (uVar16))
                         {
-                            pUVar9 = new UI_Battle_AppliedSpell[9];
+                            pUVar9 = new UI_Battle_AppliedSpell[12];
                             this.OHPJPEEGCLP = pUVar9;
                             uVar16 = 0;
                             while (true)
@@ -403,7 +403,7 @@ public class UI_Battle_EnemyInfo : BaseSubUI
 
         this_00 = GameInfo.Instance;
         GVar1 = this_00.GetStageType();
-        if (!Enum.IsDefined(typeof(ESTAGE_TYPE), (int) GVar1))
+        if (!Enum.IsDefined(typeof(ESTAGE_TYPE), (byte) GVar1))
         {
             pUVar4 = this.JNOCGLGJCKH;
             pTVar2 = TableManager.Instance;

@@ -528,7 +528,7 @@ public class UIManager : MonoSingletonT<UIManager>
         {
             iVar2 = Screen.height;
             iVar3 = Screen.width;
-            if ((1.8) < ((iVar2) / (iVar3)))
+            if ((1.8) < ((iVar2) / (float) (iVar3)))
             {
                 bVar1 = ABNFLBGGMOM.orthographic;
                 iVar2 = Screen.height;
@@ -536,11 +536,11 @@ public class UIManager : MonoSingletonT<UIManager>
                 if (!(bVar1))
                 {
                     fVar4 = ABNFLBGGMOM.fieldOfView;
-                    ABNFLBGGMOM.fieldOfView = ((((iVar2) / (iVar3)) * (fVar4)) / (1.77f));
+                    ABNFLBGGMOM.fieldOfView = ((((iVar2) / (float)(iVar3)) * (fVar4)) / (1.77f));
                     return;
                 }
                 fVar4 = ABNFLBGGMOM.orthographicSize;
-                ABNFLBGGMOM.orthographicSize = ((((iVar2) / (iVar3)) * (fVar4)) / (1.77f));
+                ABNFLBGGMOM.orthographicSize = ((((iVar2) / (float)(iVar3)) * (fVar4)) / (1.77f));
                 return;
             }
         }

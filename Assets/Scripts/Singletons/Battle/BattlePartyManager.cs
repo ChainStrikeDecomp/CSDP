@@ -277,7 +277,6 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         float uVar11;
         float uVar12;
         float uVar13;
-        Vector3 value_00;
         Vector3 VVar14;
         Quaternion value_01;
         Vector3 VStack_a0;
@@ -303,11 +302,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
             uVar11 = VStack_a0.x;
             pTVar3.localEulerAngles = (value);
             pTVar3 = this.EHHBDMFKIIJ.transform;
-            VVar14 = Vector3.one;
-            value_00.x = uVar11;
-            value_00.y = uVar12;
-            value_00.z = uVar13;
-            pTVar3.localScale = (value_00);
+            pTVar3.localScale = (Vector3.one);
         }
         pOVar7 = this.FKKBIEBNFME;
         bVar1 = pOVar7 != null;

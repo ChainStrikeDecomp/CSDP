@@ -29602,4 +29602,31 @@ public class BattlePawn : Pawn
         return;
     }
 
+    public void DelayDoDamageProcessWithoutDamageAnimation()
+    {
+        bool bVar2;
+        int AGPPIFAPBJM;
+        BattlePartyManager pBVar3;
+        BattleRule this_00;
+        BattlePawn AJJEPFPPHON;
+
+        pBVar3 = BattlePartyManager.Instance;
+        bVar2 = pBVar3.IsRealFinalHit();
+        if (bVar2)
+        {
+            pBVar3 = BattlePartyManager.Instance;
+            AGPPIFAPBJM = this.GetPartyUID();
+            bVar2 = pBVar3.IsEnableTurnParty(AGPPIFAPBJM);
+            if (((bVar2) || ((this.FEGDGIOCCEK.mSpellCategoryType02Enum) == (ESPELL_CATEGORY_TYPE_02.SKIP_DAMAGE_CALCULATE_SOME)) || ((this.FEGDGIOCCEK.mSpellCategoryType02Enum) == (ESPELL_CATEGORY_TYPE_02.ATTACK))))
+            {
+                this.HGFMODNPJIB.mIsDamageAction = false;
+                this.NotifyDamageActionAllEnd(true, true, true);
+            }
+            this_00 = BattleRule.Instance;
+            AJJEPFPPHON = this.GetBattlePawnReference();
+            this_00.NotifyActionEnd_ReduceSpellKeepTurn(AJJEPFPPHON);
+        }
+        this.CancelInvoke("DelayDoDamageProcessWithoutDamageAnimation");
+        return;
+    }
 }

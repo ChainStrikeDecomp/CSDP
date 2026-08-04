@@ -77,6 +77,7 @@ public class UI_Battle_EnemySkill : MonoBehaviour
 
         local_54 = 0;
         this._NHMMPPAGECM_k__BackingField = IGBLBAECHJP;
+        this._LCJPBEHGKIL_k__BackingField = JLAEHBJFNMH;
         this.EOEAMHCBKNC = MCHAIMBOCLG;
         pSVar7 = JLAEHBJFNMH.mIconNameStr;
         pUVar9 = this.PHLKOKIHKLC;
