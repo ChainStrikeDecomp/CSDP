@@ -15,7 +15,7 @@ public class HttpData_EndDungeon : HttpData_EndBattle_Base
     private List<CountSet> JEKEACIHKDE; // 0x80
     private long BOLLAPPBCLC; // 0x88
 
-    public HttpData_EndDungeon(int KKOIHNODLJE, List<int> LEEMGDKECPH, List<int> BDCLLLKCKPE, List<int> ECDIAANPMMO, int JBENOKOPAIK, int ACHELMABAMC, List<CountSet> HOIPIFIBPKM, int64_t LDMLOAKEBCN, List<Deck_Info> BNBJGDKKEMK)
+    public HttpData_EndDungeon(int KKOIHNODLJE, List<int> LEEMGDKECPH, List<int> BDCLLLKCKPE, List<int> ECDIAANPMMO, int JBENOKOPAIK, int ACHELMABAMC, List<CountSet> HOIPIFIBPKM, long LDMLOAKEBCN, List<Deck_Info> BNBJGDKKEMK)
         : base(BNBJGDKKEMK)
     {
         UserInfo this_00;
