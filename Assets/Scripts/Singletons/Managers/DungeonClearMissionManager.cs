@@ -622,4 +622,57 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
         return false;
     }
 
+    public List<int> GetSuccessClearMissionTypeList()
+    {
+        int iVar1;
+        int iVar2;
+        List<int> this_00;
+        bool uVar3;
+        List<InnerDungeonClearMissionTableStr> pLVar4;
+        int index;
+        Dictionary<int, List<InnerDungeonClearMissionTableStr>> pDVar5;
+        InnerDungeonClearMissionTableStr local_b8;
+
+        this_00 = new();
+        pDVar5 = this.AIJOMDMLLJG.mClearMissionInfoByRoundDictionary;
+        var local_88 = pDVar5.GetEnumerator();
+        uVar3 = local_88.MoveNext();
+        while (uVar3)
+        {
+            index = 0;
+            while (true)
+            {
+                var auVar6 = local_88.Current;
+                var local_98 = auVar6;
+                pLVar4 = local_98.Value;
+                iVar1 = pLVar4.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                auVar6 = local_88.Current;
+                local_98 = auVar6;
+                pLVar4 = local_98.Value;
+                local_b8 = pLVar4[index];
+                if ((local_b8.mIsClear) != (false))
+                {
+                    auVar6 = local_88.Current;
+                    local_98 = auVar6;
+                    pLVar4 = local_98.Value;
+                    local_b8 = pLVar4[index];
+                    this_00.Add((int)local_b8.mClearMissionTypeEnum);
+                }
+                index = (index) + (1);
+            }
+            uVar3 = local_88.MoveNext();
+        }
+        iVar1 = this_00.Count;
+        pDVar5 = this.AIJOMDMLLJG.mClearMissionInfoByRoundDictionary;
+        iVar2 = pDVar5.Count;
+        if ((iVar1) < (iVar2))
+        {
+            this_00.Clear();
+        }
+        return this_00;
+    }
 }

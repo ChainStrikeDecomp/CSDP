@@ -522,4 +522,8 @@ public class BattleChartManager : MonoSingletonT<BattleChartManager>
         return;
     }
 
+    public Dictionary<int, BattleChartStr> GetBattleCharDictionary()
+    {
+        return this.DPIBMGHGFBN;
+    }
 }

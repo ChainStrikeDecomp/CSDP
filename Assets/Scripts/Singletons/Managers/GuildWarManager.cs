@@ -349,4 +349,9 @@ public class GuildWarManager : MonoSingletonT<GuildWarManager>
     {
         return this.PGOPODCMGKG;
     }
+
+    public GuildBattleCommonInfo GetGuildBattleCommonInfo()
+    {
+        return this.LPJPEEOGLEJ;
+    }
 }

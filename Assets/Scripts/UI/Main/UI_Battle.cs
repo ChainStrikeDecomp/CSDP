@@ -1,3 +1,4 @@
+using Quest.Struct;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,6 +7,9 @@ using Tutorial;
 using Unity.VisualScripting;
 using UnityEngine;
 using static GameDefine;
+using static Goto.ToMove;
+using static Story.Enum;
+using static UPResourceManager;
 
 public class UI_Battle : BaseMainUI
 {
@@ -3007,8 +3011,904 @@ public class UI_Battle : BaseMainUI
 
     public void ShowResult()
     {
-        throw new NotImplementedException();
+        ActionPack HOEKIKJFBFP;
+        bool bVar3;
+        bool IJKCPKGAIEF;
+        bool bVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        GameDefine.ESTAGE_TYPE GVar8;
+        GameDefine.EPVP_STATE GVar9;
+        RealTimePvPManager.EREALTIMEPVP_STATE RVar10;
+        EBATTLE_RESULT_TYPE GVar11;
+        int iVar12;
+        int iVar13;
+        GameInfo pGVar14;
+        GameObject BGPFPBHEKJL;
+        TableManager pTVar15;
+        UIManager pUVar16;
+        List<Deck_Info> pLVar17;
+        BattleChartManager this_01;
+        Dictionary<int, BattleChartStr> this_02;
+        bool uVar18;
+        BattlePartyManager pBVar19;
+        BattlePawn pBVar20;
+        PvPManager pPVar21;
+        UI_Result_PVP this_03;
+        RealTimePvPManager pRVar22;
+        UserGoodsObj pGVar23;
+        TCPRealTimePVPData this_04;
+        WaveManager this_05;
+        Stage this_06;
+        IEnumerator routine;
+        WorldBossAttackManager this_07;
+        List<int> pLVar24;
+        BattleParty pBVar25;
+        BattleRule pBVar26;
+        DungeonClearMissionManager this_09;
+        DungeonRankMissionManager this_10;
+        List<InnerDungeonRankMissionTableStr> this_11;
+        ChapterStr[] pGVar27;
+        GameInfo pGVar29;
+        NetworkManager pUVar30;
+        UI_Result_Story this_12;
+        HttpData this_14;
+        Action<Dictionary<string, object>> this_15;
+        BattleParty pBVar31;
+        GuildWarManager pAVar32;
+        GuildWarManager pGVar33;
+        List<CountSet> pLVar34;
+        UserInfo pUVar35;
+        CommonMessageBox this_16;
+        string pSVar36;
+        RealTimePvPManager.ETCP_SERVER_TYPE EODEHPPLFGM;
+        string AACDGMKJPIM;
+        uint uVar41;
+        List<int> pLVar42;
+        List<int> pLVar43;
+        List<int> NPJNCPOIJDH;
+        int iVar44;
+        double dVar45;
+        EquipmentCostumeStr GStack_238;
+        TimeSpan local_110;
+        TimeSpan local_108;
+        Deck_Info local_78;
+        long local_3f0;
+        long local_3f8;
+
+        pGVar14 = GameInfo.Instance;
+        iVar5 = pGVar14.ContentsSceneChangedCount;
+        pGVar14.ContentsSceneChangedCount = (iVar5) + (1);
+        UtilityClass.DeviceTestLogger("ì ?í?¬ ì¢?ë£? ë¡?ì§?", "Calling ShowResult");
+        BGPFPBHEKJL = this.GFFKHJCBHBL.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        pTVar15 = TableManager.Instance;
+        bVar3 = pTVar15.IsBlockedFunctionControl("chat_auto_close_disable");
+        if (bVar3)
+        {
+            pUVar16 = UIManager.Instance;
+            pUVar16.DeleteSubUI(UIManager.eSUB_UI.UI_Community_Info_Popup);
+            pUVar16 = UIManager.Instance;
+            pUVar16.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_PlayerInfo);
+            pUVar16 = UIManager.Instance;
+            pUVar16.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Equip);
+            pUVar16 = UIManager.Instance;
+            pUVar16.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Relic);
+            pUVar16 = UIManager.Instance;
+            pUVar16.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Skill_Tooltip);
+        }
+        pLVar17 = new();
+        this_01 = BattleChartManager.Instance;
+        this_02 = this_01.GetBattleCharDictionary();
+        var local_388 = this_02.GetEnumerator();
+        var auStack_c0 = local_388;
+        uVar18 = auStack_c0.MoveNext();
+        while (uVar18)
+        {
+            pBVar19 = BattlePartyManager.Instance;
+            var local_388_1 = auStack_c0.Current;
+            var local_100 = local_388_1;
+            iVar5 = local_100.Key;
+            pBVar20 = pBVar19.GetPawnByUID(iVar5, true);
+            iVar6 = pBVar20.GetCharacterTableID();
+            var local_3d8 = auStack_c0.Current;
+            local_100 = local_3d8;
+            var auStack_140 = local_100.Value;
+            iVar12 = auStack_140.mTotalAttackValue;
+            var local_178 = auStack_c0.Current;
+            local_100 = local_178;
+            var auStack_1a8 = local_100.Value;
+            iVar13 = auStack_140.mTotalAssistValue;
+            var local_1e0 = auStack_c0.Current;
+            local_100 = local_1e0;
+            var auStack_210 = local_100.Value;
+            iVar5 = auStack_140.mTotalGiveHealValue;
+            iVar7 = pBVar20.GetCurrentLevel();
+            GStack_238 = pBVar20.GetCostume();
+            local_78.to_damage = iVar12;
+            local_78.assist = iVar13;
+            local_78.heal = iVar5;
+            local_78.costume_id = GStack_238.mTableID;
+            local_78.char_id = iVar6;
+            local_78.level = iVar7;
+            pLVar17.Add(local_78);
+            uVar18 = auStack_c0.MoveNext();
+        }
+        pGVar14 = GameInfo.Instance;
+        GVar8 = pGVar14.GetStageType();
+        switch (GVar8)
+        {
+            case GameDefine.ESTAGE_TYPE.PVP_STAGE:
+                pPVar21 = PvPManager.Instance;
+                GVar9 = pPVar21.mPvpState;
+                if ((GVar9) == (GameDefine.EPVP_STATE.FRIEND))
+                {
+                    pUVar16 = UIManager.Instance;
+                    this_03 = pUVar16.CreateSubUI(UIManager.eSUB_UI.UI_Result_PVP) as UI_Result_PVP;
+                }
+                pPVar21 = PvPManager.Instance;
+                GVar9 = pPVar21.mPvpState;
+                if ((GVar9) == (GameDefine.EPVP_STATE.NORMAL))
+                {
+                    pPVar21 = PvPManager.Instance;
+                    var local_388_2 = pPVar21.mSelectedEnemyBattleList;
+                    pBVar26 = BattleRule.Instance;
+                    GVar11 = pBVar26.GetBattleResultTypeEnum();
+                    if ((GVar11) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
+                    {
+                        pUVar35 = UserInfo.Instance;
+                        var local_388_11 = pUVar35.UserInfoObj;
+                        local_3f8 = local_388_11.mUserId;
+                    }
+                    else
+                    {
+                        local_3f8 = local_388_2.mUser_id;
+                        if ((GVar11) != (GameDefine.EBATTLE_RESULT_TYPE.FAIL))
+                        {
+                            local_3f8 = 0;
+                        }
+                    }
+                    pBVar19 = BattlePartyManager.Instance;
+                    pBVar25 = pBVar19.GetUserParty();
+                    pBVar19 = BattlePartyManager.Instance;
+                    pBVar31 = pBVar19.GetEnemyParty();
+                    iVar5 = pBVar25.GetMemberCount(true, true);
+                    iVar13 = pBVar25.GetMemberCount(false, true);
+                    iVar12 = pBVar31.GetMemberCount(true, true);
+                    iVar6 = pBVar31.GetMemberCount(false, true);
+                    pPVar21 = PvPManager.Instance;
+                    pUVar35 = UserInfo.Instance;
+                    pGVar23 = pUVar35.Goods;
+                    //pBVar25 = pGVar23.mHonorPoint;
+                    pPVar21.mPrevHonorPoint = pGVar23.mHonorPoint;
+                    pUVar30 = NetworkManager.Instance;
+                    // TODO: this is wrong but i don't really understand why.
+                    bVar4 = this.IsNexusDie(pBVar25);
+                    IJKCPKGAIEF = this.IsNexusDie(pBVar25);
+                    bVar3 = this.BECLONGMKLB;
+                    this_14 = new HttpData_EndBattleRank(local_388_2.mUser_id, local_3f8, iVar5, iVar13, iVar12, iVar6, bVar4, IJKCPKGAIEF, bVar3, pLVar17);
+                    this_15 = UI_Battle_ReceiveResult_PVP_Normal;
+                }
+                else
+                {
+                    pPVar21 = PvPManager.Instance;
+                    GVar9 = pPVar21.mPvpState;
+                    if ((GVar9) != (GameDefine.EPVP_STATE.REVENGE))
+                    {
+                        pGVar14 = GameInfo.Instance;
+                        if ((pGVar14) != (null))
+                        {
+                            bVar3 = pGVar14.IsVibration;
+                            if (bVar3)
+                            {
+                                pGVar14 = GameInfo.Instance;
+                                bVar3 = pGVar14.IsPlayingRepeatBattle();
+                                if (!(bVar3))
+                                {
+                                    Handheld.Vibrate();
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    pPVar21 = PvPManager.Instance;
+                    var local_388_11 = pPVar21.mSelectedEnemyBattleList;
+                    pBVar26 = BattleRule.Instance;
+                    GVar11 = pBVar26.GetBattleResultTypeEnum();
+                    if ((GVar11) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
+                    {
+                        pUVar35 = UserInfo.Instance;
+                        var local_388_2 = pUVar35.UserInfoObj;
+                        local_3f0 = local_388_2.mUserId;
+                    }
+                    else
+                    {
+                        local_3f0 = local_388_11.mUser_id;
+                        if ((GVar11) != (GameDefine.EBATTLE_RESULT_TYPE.FAIL))
+                        {
+                            local_3f0 = 0;
+                        }
+                    }
+                    pBVar19 = BattlePartyManager.Instance;
+                    pBVar25 = pBVar19.GetUserParty();
+                    pBVar19 = BattlePartyManager.Instance;
+                    pBVar31 = pBVar19.GetEnemyParty();
+                    iVar5 = pBVar25.GetMemberCount(true, true);
+                    iVar13 = pBVar25.GetMemberCount(false, true);
+                    iVar12 = pBVar31.GetMemberCount(true, true);
+                    iVar6 = pBVar31.GetMemberCount(false, true);
+                    pPVar21 = PvPManager.Instance;
+                    pUVar35 = UserInfo.Instance;
+                    pGVar23 = pUVar35.Goods;
+                    //pBVar25 = pGVar23.mHonorPoint;
+                    pPVar21.mPrevHonorPoint = pGVar23.mHonorPoint;
+                    pUVar30 = NetworkManager.Instance;
+                    bVar3 = this.IsNexusDie(pBVar25);
+                    bVar4 = this.IsNexusDie(pBVar25);
+                    this_14 = new HttpData_EndRevengeBattle(local_388_11.mUser_id, local_3f0, iVar5, iVar13, iVar12, iVar6, bVar3, bVar4, pLVar17);
+                    this_15 = UI_Battle_ReceiveResult_PVP_Revenge;
+                }
+                break;
+            case GameDefine.ESTAGE_TYPE.REALTIME_PVP_STAGE:
+                pRVar22 = RealTimePvPManager.Instance;
+                RVar10 = pRVar22.GetRealTimePvpState();
+                if ((RVar10) == (RealTimePvPManager.EREALTIMEPVP_STATE.BATTLE))
+                {
+                    pRVar22 = RealTimePvPManager.Instance;
+                    pUVar35 = UserInfo.Instance;
+                    pGVar23 = pUVar35.Goods;
+                    pRVar22.mPrevHonorPoint = pGVar23.mHonorPoint;
+                    bVar3 = EditorGameOption.ProtoBufRealTimePvp;
+                    if (bVar3)
+                    {
+                        pRVar22 = RealTimePvPManager.Instance;
+                        this_04 = new TCPRealTimePVPData_ProtoEndGame();
+                        EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.MATCHING;
+                    }
+                    else
+                    {
+                        pRVar22 = RealTimePvPManager.Instance;
+                        this_04 = new TCPRealTimePVPData_EndGame();
+                        EODEHPPLFGM = RealTimePvPManager.ETCP_SERVER_TYPE.BATTLE;
+                    }
+                    pRVar22.Send(EODEHPPLFGM, this_04);
+                    pUVar16 = UIManager.Instance;
+                    pUVar16.CreateSubUI(UIManager.eSUB_UI.UI_Arena_Synchronization);
+                }
+                else
+                {
+                    pBVar26 = BattleRule.Instance;
+                    GVar11 = pBVar26.GetBattleResultTypeEnum();
+                    if ((GVar11) == (GameDefine.EBATTLE_RESULT_TYPE.DRAW))
+                    {
+                        pGVar14 = GameInfo.Instance;
+                        var local_388_11 = pGVar14.CurrentStage;
+                        ActionPack local_3d8_1 = new();
+                        Inlined.FUN_01c238e4(ref local_3d8_1, Goto.Type.StageNotReady, local_388_11.mID, 0);
+                        HOEKIKJFBFP = local_3d8_1;
+                        UIUtilityClass.GotoScene(HOEKIKJFBFP, false, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                    }
+                    else
+                    {
+                        this_16 = CommonMessageBox.Instance;
+                        pTVar15 = TableManager.Instance;
+                        pSVar36 = pTVar15.GetDescription("arena_0065");
+                        AACDGMKJPIM = String.Empty;
+                        this_16.ShowOk(pSVar36, AACDGMKJPIM, AACDGMKJPIM, (HAIGDEJKPGC) =>
+                        {
+                            ActionPack HOEKIKJFBFP;
+                            GameInfo this_00;
+                            ActionPack TStack_138;
+                            StageStr GStack_128;
+                            if ((HAIGDEJKPGC) == (UI_MessageBox.Action.OKorNO))
+                            {
+                                this_00 = GameInfo.Instance;
+                                GStack_128 = this_00.CurrentStage;
+                                TStack_138 = new();
+                                Inlined.FUN_01c238e4(ref TStack_138, Goto.Type.StageNotReady, GStack_128.mID, 0);
+                                HOEKIKJFBFP = TStack_138;
+                                UIUtilityClass.GotoScene(HOEKIKJFBFP, false, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                            }
+                            return;
+                        });
+                    }
+                }
+                pGVar14 = GameInfo.Instance;
+                if ((pGVar14) != (null))
+                {
+                    bVar3 = pGVar14.IsVibration;
+                    if (bVar3)
+                    {
+                        pGVar14 = GameInfo.Instance;
+                        bVar3 = pGVar14.IsPlayingRepeatBattle();
+                        if (!(bVar3))
+                        {
+                            Handheld.Vibrate();
+                        }
+                    }
+                    return;
+                }
+                return;
+            case GameDefine.ESTAGE_TYPE.WAVE_STAGE:
+                this_05 = WaveManager.Instance;
+                pLVar24 = this_05.GetUserCharServerUIDList();
+                pGVar14 = GameInfo.Instance;
+                var local_388_1 = pGVar14.CurrentStage;
+                iVar5 = local_388_1.mID;
+                this_06 = Stage.Instance;
+                iVar13 = this_06.CurrentWaveIndex;
+                pBVar26 = BattleRule.Instance;
+                GVar11 = pBVar26.GetBattleResultTypeEnum();
+                if ((GVar11) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
+                {
+                    iVar13 = (iVar13) + (1);
+                }
+                pBVar19 = BattlePartyManager.Instance;
+                iVar12 = pBVar19.GetTotalEnemyKillCount();
+                pTVar15 = TableManager.Instance;
+                pGVar27 = pTVar15.GetChapters(GameDefine.ChapterType.Cronous);
+                uVar41 = 0;
+                do
+                {
+                    if ((pGVar27.Length) <= (uVar41))
+                    {
+                        pGVar14 = GameInfo.Instance;
+                        var local_388_2 = pGVar14.CurrentChapter;
+                        if ((local_388_2.mType) != ChapterType.Event)
+                        {
+                            pGVar14 = GameInfo.Instance;
+                            if ((pGVar14) != (null))
+                            {
+                                bVar3 = pGVar14.IsVibration;
+                                if (bVar3)
+                                {
+                                    pGVar14 = GameInfo.Instance;
+                                    bVar3 = pGVar14.IsPlayingRepeatBattle();
+                                    if (!(bVar3))
+                                    {
+                                        Handheld.Vibrate();
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        pBVar26 = BattleRule.Instance;
+                        iVar6 = pBVar26.GetUserCurrentSpendTurnCount();
+                        pUVar30 = NetworkManager.Instance;
+                        this_14 = new HttpData_EndEventDungeon(iVar5, pLVar24, iVar12, iVar6, iVar13, pLVar17);
+                        this_15 = UI_Battle_ReceiveResult_EventDungeon;
+                        goto LAB_01820020;
+                    }
+                    iVar44 = pGVar27[uVar41].mID;
+                    pGVar14 = GameInfo.Instance;
+                    local_388_1 = pGVar14.CurrentStage;
+                    uVar41 = (uVar41) + (1);
+                } while ((iVar44) != (local_388_1.mChapter_id));
+                pBVar26 = BattleRule.Instance;
+                iVar6 = pBVar26.GetUserCurrentSpendTurnCount();
+                pLVar42 = new();
+                pBVar19 = BattlePartyManager.Instance;
+                pBVar25 = pBVar19.GetUserParty();
+                pGVar14 = GameInfo.Instance;
+                pGVar29 = GameInfo.Instance;
+                local_388_1 = pGVar29.CurrentStage;
+                var local_3d8 = pGVar14.GetStageInProgress(local_388_1.mID);
+                if ((local_3d8.mRank) == (0))
+                {
+                    iVar44 = 0;
+                    while (true)
+                    {
+                        iVar7 = pBVar25.GetMemberCount(true, true);
+                        if ((iVar7) <= (iVar44))
+                        {
+                            break;
+                        }
+                        pBVar20 = pBVar25.GetMemberByIndex(iVar44, true, true);
+                        iVar7 = pBVar20.GetServerUID();
+                        bVar3 = pLVar24.Contains(iVar7);
+                        if (!(bVar3))
+                        {
+                            bVar3 = pBVar20.IsDead();
+                            if (bVar3)
+                            {
+                                iVar7 = pBVar20.GetServerUID();
+                                pLVar42.Add(iVar7);
+                            }
+                        }
+                        iVar44 = (iVar44) + (1);
+                    }
+                }
+                pUVar30 = NetworkManager.Instance;
+                this_14 = new HttpData_CronusHiddenDungeonEnd(iVar5, pLVar24, pLVar42, iVar12, iVar6, iVar13, pLVar17);
+                this_15 = UI_Battle_ReceiveResult_CronusDungeon;
+            LAB_01820020:
+                break;
+            default:
+                bVar3 = Flag.IsOpenning;
+                if (bVar3)
+                {
+                    bVar3 = Flag.IsSkipPrequelBattle;
+                    if (bVar3)
+                    {
+                        Flag.EnumBattleResult = GameDefine.EBATTLE_RESULT_TYPE.SUCCESS;
+                        routine = this.CheckTutorialOpenningBattle();
+                        this.StartCoroutine(routine);
+                    }
+                    else
+                    {
+                        // binds pLVar17?
+                        Story.Manager.Check(Story.Enum.MainType.GameLeave, () =>
+                        {
+                            IEnumerator routine;
+
+                            Flag.EnumBattleResult = GameDefine.EBATTLE_RESULT_TYPE.SUCCESS;
+                            routine = this.CheckTutorialOpenningBattle();
+                            this.StartCoroutine(routine);
+                            return;
+                        });
+                    }
+                    pGVar14 = GameInfo.Instance;
+                    if ((pGVar14) != (null))
+                    {
+                        bVar3 = pGVar14.IsVibration;
+                        if (bVar3)
+                        {
+                            pGVar14 = GameInfo.Instance;
+                            bVar3 = pGVar14.IsPlayingRepeatBattle();
+                            if (!(bVar3))
+                            {
+                                Handheld.Vibrate();
+                            }
+                        }
+                        return;
+                    }
+                    return;
+                }
+                pLVar24 = new();
+                var charUids = pLVar24;
+                pLVar24 = new();
+                var dieCharUids = pLVar24;
+                pBVar19 = BattlePartyManager.Instance;
+                pBVar25 = pBVar19.GetUserParty();
+                iVar44 = 0;
+                while (true)
+                {
+                    iVar5 = pBVar25.GetMemberCount(true, true);
+                    if ((iVar5) <= (iVar44))
+                    {
+                        break;
+                    }
+                    pBVar20 = pBVar25.GetMemberByIndex(iVar44, true, true);
+                    pLVar24 = charUids;
+                    iVar5 = pBVar20.GetServerUID();
+                    bVar3 = pLVar24.Contains(iVar5);
+                    if (!(bVar3))
+                    {
+                        bVar3 = pBVar20.IsFriend();
+                        if (!(bVar3))
+                        {
+                            pLVar24 = charUids;
+                            iVar5 = pBVar20.GetServerUID();
+                            pLVar24.Add(iVar5);
+                            bVar3 = pBVar20.IsDead();
+                            if (bVar3)
+                            {
+                                pLVar24 = dieCharUids;
+                                iVar5 = pBVar20.GetServerUID();
+                                pLVar24.Add(iVar5);
+                            }
+                        }
+                    }
+                    iVar44 = (iVar44) + (1);
+                }
+                pGVar14 = GameInfo.Instance;
+                local_388_1 = pGVar14.CurrentStage;
+                var nStageId = local_388_1.mID;
+                pBVar19 = BattlePartyManager.Instance;
+                iVar5 = pBVar19.GetTotalEnemyKillCount();
+                pBVar26 = BattleRule.Instance;
+                iVar13 = pBVar26.GetUserCurrentSpendTurnCount();
+                var nTurn = iVar13;
+                this_09 = DungeonClearMissionManager.Instance;
+                pLVar24 = this_09.GetSuccessClearMissionTypeList();
+                var nCearMissions = pLVar24;
+                this_10 = DungeonRankMissionManager.Instance;
+                this_11 = this_10.GetDungeonRankMissions();
+                pLVar24 = new();
+                var nRankMissions = pLVar24;
+                iVar44 = 0;
+                while (true)
+                {
+                    iVar13 = this_11.Count;
+                    if ((iVar13) <= (iVar44))
+                    {
+                        break;
+                    }
+                    var local_388_2 = this_11[iVar44];
+                    if ((local_388_2.mResultTypeEnum) == EDungeonRankMissionResultType.SUCCESS)
+                    {
+                        pLVar24 = nRankMissions;
+                        local_388_2 = this_11[iVar44];
+                        pLVar24.Add((int)local_388_2.mRankMissionTypeEnum);
+                    }
+                    iVar44 = (iVar44) + (1);
+                }
+                pTVar15 = TableManager.Instance;
+                pGVar27 = pTVar15.GetChapters(GameDefine.ChapterType.Cronous);
+                uVar41 = 0;
+                do
+                {
+                    if ((pGVar27.Length) <= (uVar41))
+                    {
+                        if ((this.BECLONGMKLB) != (false))
+                        {
+                            pLVar24 = new();
+                            nCearMissions = pLVar24;
+                            pLVar24 = new();
+                            nRankMissions = pLVar24;
+                        }
+                        if ((LocalPlayerData.mSeason2) != (false))
+                        {
+                            pUVar16 = UIManager.Instance;
+                            this_12 = pUVar16.CreateSubUI(UIManager.eSUB_UI.UI_Result_Story) as UI_Result_Story;
+                        }
+                        pGVar14 = GameInfo.Instance;
+                        var local_388_2 = pGVar14.CurrentChapter;
+                        if ((local_388_2.mType) == (ChapterType.GuildWarGod))
+                        {
+                            pGVar33 = GuildWarManager.Instance;
+                            var local_388_3 = pGVar33.GetGuildBattleCommonInfo();
+                            local_110 = ServerTimeInfo.TempGetRemainTimeSpan(local_388_3.mNextStepRemainSecond);
+                            dVar45 = local_110.Ticks;
+                            if ((dVar45) <= (0.0))
+                            {
+                                pAVar32 = GuildWarManager.Instance;
+                                if (pAVar32.mPractice == false)
+                                {
+                                    pGVar33 = GuildWarManager.Instance;
+                                    var local_388_4 = pGVar33.GetGuildBattleCommonInfo();
+                                    if ((local_388_4.mDay) != (6))
+                                    {
+                                        pAVar32 = GuildWarManager.Instance;
+                                        pAVar32.mIsOverTime = true;
+                                        this_16 = CommonMessageBox.Instance;
+                                        pTVar15 = TableManager.Instance;
+                                        pSVar36 = pTVar15.GetDescription("guild_default_41");
+                                        AACDGMKJPIM = String.Empty;
+                                        this_16.ShowOk(pSVar36, AACDGMKJPIM, AACDGMKJPIM, (IHDIMAPMCNH) =>
+                                        {
+                                            this.SendGuildBattleGod(nStageId, charUids, dieCharUids, nCearMissions, nRankMissions, nTurn, pLVar17);
+                                            return;
+                                        });
+                                        pGVar14 = GameInfo.Instance;
+                                        if ((pGVar14) != (null))
+                                        {
+                                            bVar3 = pGVar14.IsVibration;
+                                            if (bVar3)
+                                            {
+                                                pGVar14 = GameInfo.Instance;
+                                                bVar3 = pGVar14.IsPlayingRepeatBattle();
+                                                if (!(bVar3))
+                                                {
+                                                    Handheld.Vibrate();
+                                                }
+                                            }
+                                            return;
+                                        }
+                                        return;
+                                    }
+                                }
+                            }
+                            this.SendGuildBattleGod(nStageId, charUids, dieCharUids, nCearMissions, nRankMissions, nTurn, pLVar17);
+                            pGVar14 = GameInfo.Instance;
+                            if ((pGVar14) != (null))
+                            {
+                                bVar3 = pGVar14.IsVibration;
+                                if (bVar3)
+                                {
+                                    pGVar14 = GameInfo.Instance;
+                                    bVar3 = pGVar14.IsPlayingRepeatBattle();
+                                    if (!(bVar3))
+                                    {
+                                        Handheld.Vibrate();
+                                    }
+                                }
+                                return;
+                            }
+                            return;
+                        }
+                        if ((local_388_2.mType) != ChapterType.GuildWarStone)
+                        {
+                            if ((local_388_2.mType) == ChapterType.Week)
+                            {
+                                pUVar30 = NetworkManager.Instance;
+                                iVar13 = nStageId;
+                                pLVar24 = nCearMissions;
+                                pLVar42 = nRankMissions;
+                                pLVar43 = charUids;
+                                iVar12 = nTurn;
+                                pLVar34 = Story.Manager.GetCountedList();
+                                this_14 = new HttpData_DayDungeonEnd(iVar13, pLVar24, pLVar42, pLVar43, iVar5, iVar12, pLVar34);
+                                this_15 = UI_Battle_ReceiveResult_Dungeon;
+                            }
+                            else
+                            {
+                                pUVar30 = NetworkManager.Instance;
+                                iVar13 = nStageId;
+                                pLVar24 = nCearMissions;
+                                pLVar42 = nRankMissions;
+                                pLVar43 = charUids;
+                                iVar12 = nTurn;
+                                pLVar34 = Story.Manager.GetCountedList();
+                                pUVar35 = UserInfo.Instance;
+                                var local_388_4 = pUVar35.mFriendRepObj;
+                                this_14 = new HttpData_EndDungeon(iVar13, pLVar24, pLVar42, pLVar43, iVar5, iVar12, pLVar34, local_388_4.mUser_id, pLVar17);
+                                this_15 = UI_Battle_ReceiveResult_Dungeon;
+                            }
+                            goto LAB_01820f20;
+                        }
+                        pGVar33 = GuildWarManager.Instance;
+                        var local_388_6 = pGVar33.GetGuildBattleCommonInfo();
+                        local_108 = ServerTimeInfo.TempGetRemainTimeSpan(local_388_6.mNextStepRemainSecond);
+                        dVar45 = local_108.Ticks;
+                        if ((dVar45) <= (0.0))
+                        {
+                            pGVar33 = GuildWarManager.Instance;
+                            local_388_6 = pGVar33.GetGuildBattleCommonInfo();
+                            if ((local_388_6.mDay) != (6))
+                            {
+                                this_16 = CommonMessageBox.Instance;
+                                pTVar15 = TableManager.Instance;
+                                pSVar36 = pTVar15.GetDescription("guild_default_41");
+                                AACDGMKJPIM = String.Empty;
+                                this_16.ShowOk(pSVar36, AACDGMKJPIM, AACDGMKJPIM, (IHDIMAPMCNH) =>
+                                {
+                                    this.SendGuildBattleGuildWarStone(nStageId, charUids, dieCharUids, nCearMissions, nRankMissions, nTurn, pLVar17);
+                                    return;
+                                });
+                                pGVar14 = GameInfo.Instance;
+                                if ((pGVar14) != (null))
+                                {
+                                    bVar3 = pGVar14.IsVibration;
+                                    if (bVar3)
+                                    {
+                                        pGVar14 = GameInfo.Instance;
+                                        bVar3 = pGVar14.IsPlayingRepeatBattle();
+                                        if (!(bVar3))
+                                        {
+                                            Handheld.Vibrate();
+                                        }
+                                    }
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        this.SendGuildBattleGuildWarStone(nStageId, charUids, dieCharUids, nCearMissions, nRankMissions, nTurn, pLVar17);
+                        pGVar14 = GameInfo.Instance;
+                        if ((pGVar14) != (null))
+                        {
+                            bVar3 = pGVar14.IsVibration;
+                            if (bVar3)
+                            {
+                                pGVar14 = GameInfo.Instance;
+                                bVar3 = pGVar14.IsPlayingRepeatBattle();
+                                if (!(bVar3))
+                                {
+                                    Handheld.Vibrate();
+                                }
+                            }
+                            return;
+                        }
+                        return;
+                    }
+                    iVar44 = pGVar27[uVar41].mID;
+                    pGVar14 = GameInfo.Instance;
+                    local_388_1 = pGVar14.CurrentStage;
+                    uVar41 = (uVar41) + (1);
+                } while ((iVar44) != (local_388_1.mChapter_id));
+                pGVar14 = GameInfo.Instance;
+                pGVar29 = GameInfo.Instance;
+                local_388_1 = pGVar29.CurrentStage;
+                local_3d8 = pGVar14.GetStageInProgress(local_388_1.mID);
+                if ((local_3d8.mRank) != (0))
+                {
+                    dieCharUids.Clear();
+                }
+                if ((this.BECLONGMKLB) != (false))
+                {
+                    pLVar24 = new();
+                    nCearMissions = pLVar24;
+                    pLVar24 = new();
+                    nRankMissions = pLVar24;
+                }
+                pUVar30 = NetworkManager.Instance;
+                iVar13 = nStageId;
+                pLVar24 = nCearMissions;
+                pLVar42 = nRankMissions;
+                pLVar43 = charUids;
+                NPJNCPOIJDH = dieCharUids;
+                iVar12 = nTurn;
+                this_14 = new HttpData_CronusDungeonEnd(iVar13, pLVar24, pLVar42, pLVar43, NPJNCPOIJDH, iVar5, iVar12, pLVar17);
+                this_15 = UI_Battle_ReceiveResult_CronusDungeon;
+            LAB_01820f20:
+                break;
+            case GameDefine.ESTAGE_TYPE.WORLD_BOSS:
+                pLVar24 = new();
+                pBVar19 = BattlePartyManager.Instance;
+                pBVar25 = pBVar19.GetUserParty();
+                iVar44 = 0;
+                while (true)
+                {
+                    iVar5 = pBVar25.GetMemberCount(true, true);
+                    if ((iVar5) <= (iVar44))
+                    {
+                        break;
+                    }
+                    pBVar20 = pBVar25.GetMemberByIndex(iVar44, true, true);
+                    iVar5 = pBVar20.GetServerUID();
+                    bVar3 = pLVar24.Contains(iVar5);
+                    if (!(bVar3))
+                    {
+                        bVar3 = pBVar20.IsFriend();
+                        if (!(bVar3))
+                        {
+                            iVar5 = pBVar20.GetServerUID();
+                            pLVar24.Add(iVar5);
+                        }
+                    }
+                    iVar44 = (iVar44) + (1);
+                }
+                pBVar26 = BattleRule.Instance;
+                iVar5 = pBVar26.GetUserCurrentSpendTurnCount();
+                pUVar30 = NetworkManager.Instance;
+                pGVar14 = GameInfo.Instance;
+                local_388_1 = pGVar14.CurrentStage;
+                WorldBossManager pAVar32_1 = WorldBossManager.Instance;
+                pSVar36 = pAVar32_1.mDungeon_unique_key;
+                pBVar19 = BattlePartyManager.Instance;
+                iVar13 = pBVar19.GetGuildBossAccrueDamage();
+                this_14 = new HttpData_EndWorldBoss(local_388_1.mID, pSVar36, pLVar24, iVar5, iVar13, pLVar17);
+                bVar3 = true;
+                pUVar30.SendPacket(this_14, (KPKFOPLHEJN) =>
+                {
+                    UIManager this_00;
+                    UI_Result_WorldBoss this_01;
+                    UserInfo this_02;
+
+                    this_00 = UIManager.Instance;
+                    this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_WorldBoss) as UI_Result_WorldBoss;
+                    this_01.Init(KPKFOPLHEJN);
+                    this_02 = UserInfo.Instance;
+                    if ((this_02) != (null))
+                    {
+                        this_02.AddDungeonEnterLimit(KPKFOPLHEJN);
+                        return;
+                    }
+                }, bVar3);
+                pGVar14 = GameInfo.Instance;
+                if ((pGVar14) != (null))
+                {
+                    bVar3 = pGVar14.IsVibration;
+                    if (bVar3)
+                    {
+                        pGVar14 = GameInfo.Instance;
+                        bVar3 = pGVar14.IsPlayingRepeatBattle();
+                        if (!(bVar3))
+                        {
+                            Handheld.Vibrate();
+                        }
+                    }
+                    return;
+                }
+                return;
+            case GameDefine.ESTAGE_TYPE.WORLD_BOSS_ATTACK:
+                pLVar24 = new();
+                pBVar19 = BattlePartyManager.Instance;
+                pBVar25 = pBVar19.GetUserParty();
+                iVar44 = 0;
+                while (true)
+                {
+                    iVar5 = pBVar25.GetMemberCount(true, true);
+                    if ((iVar5) <= (iVar44))
+                    {
+                        break;
+                    }
+                    pBVar20 = pBVar25.GetMemberByIndex(iVar44, true, true);
+                    iVar5 = pBVar20.GetServerUID();
+                    bVar3 = pLVar24.Contains(iVar5);
+                    if (!(bVar3))
+                    {
+                        bVar3 = pBVar20.IsFriend();
+                        if (!(bVar3))
+                        {
+                            iVar5 = pBVar20.GetServerUID();
+                            pLVar24.Add(iVar5);
+                        }
+                    }
+                    iVar44 = (iVar44) + (1);
+                }
+                pBVar26 = BattleRule.Instance;
+                iVar5 = pBVar26.GetUserCurrentSpendTurnCount();
+                pUVar30 = NetworkManager.Instance;
+                this_07 = WorldBossAttackManager.Instance;
+                var local_3d8_2 = this_07.mWorldBossAttackSeasonObj;
+                iVar13 = local_3d8_2.mSeason;
+                pGVar14 = GameInfo.Instance;
+                local_388_1 = pGVar14.CurrentStage;
+                var pAVar32_2 = WorldBossAttackManager.Instance;
+                pSVar36 = pAVar32_2.mDungeon_unique_key;
+                pBVar19 = BattlePartyManager.Instance;
+                iVar12 = pBVar19.GetGuildBossAccrueDamage();
+                pAVar32_2 = WorldBossAttackManager.Instance;
+                var FLMGGMCJHHP = pAVar32_2.mTurnDamage;
+                this_14 = new HttpData_EndWorldBossAttack(iVar13, local_388_1.mID, pSVar36, pLVar24, iVar5, iVar12, FLMGGMCJHHP, pLVar17);
+                bVar3 = true;
+                pUVar30.SendPacket(this_14, (KPKFOPLHEJN) =>
+                {
+                    UIManager this_00;
+                    UI_Result_WorldBoss this_01;
+                    WorldBossAttackManager pWVar2;
+                    List<object> KPKFOPLHEJN_00;
+                    Dictionary<string, object> KPKFOPLHEJN_01;
+                    UserInfo this_02;
+
+                    this_00 = UIManager.Instance;
+                    this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_WorldBoss) as UI_Result_WorldBoss;
+                    this_01.Init(KPKFOPLHEJN);
+                    pWVar2 = WorldBossAttackManager.Instance;
+                    KPKFOPLHEJN_00 = KPKFOPLHEJN["ban_info_list"] as List<object>;
+                    pWVar2.SetBanCharIDList(KPKFOPLHEJN_00);
+                    pWVar2 = WorldBossAttackManager.Instance;
+                    KPKFOPLHEJN_01 = KPKFOPLHEJN["goods_buy_info"] as Dictionary<string, object>;
+                    pWVar2.SetWorldBossAttackGoodsBuyInfoObj(KPKFOPLHEJN_01);
+                    this_02 = UserInfo.Instance;
+                    if ((this_02) != (null))
+                    {
+                        this_02.AddDungeonEnterLimit(KPKFOPLHEJN);
+                        return;
+                    }
+                }, bVar3);
+                pGVar14 = GameInfo.Instance;
+                if ((pGVar14) != (null))
+                {
+                    bVar3 = pGVar14.IsVibration;
+                    if (bVar3)
+                    {
+                        pGVar14 = GameInfo.Instance;
+                        bVar3 = pGVar14.IsPlayingRepeatBattle();
+                        if (!(bVar3))
+                        {
+                            Handheld.Vibrate();
+                        }
+                    }
+                    return;
+                }
+                return;
+        }
+        bVar3 = false;
+        pUVar30.SendPacket(this_14, this_15, bVar3);
+        pGVar14 = GameInfo.Instance;
+        if ((pGVar14) != (null))
+        {
+            bVar3 = pGVar14.IsVibration;
+            if (bVar3)
+            {
+                pGVar14 = GameInfo.Instance;
+                bVar3 = pGVar14.IsPlayingRepeatBattle();
+                if (!(bVar3))
+                {
+                    Handheld.Vibrate();
+                }
+            }
+            return;
+        }
+        return;
     }
+
 
     public void ShowSuddenDeath()
     {
@@ -3078,4 +3978,308 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
+    public bool IsNexusDie(BattleParty GPHGFFEOMMD)
+    {
+        bool bVar1;
+        EPARTY_TYPE GVar2;
+        int iVar3;
+        BattlePartyManager this_00;
+        List<BattlePawn> this_01;
+        BattlePawn pBVar4;
+        BattlePawnStatus this_02;
+        BattleParty extraout_x1;
+        int index;
+
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetAllRoundAllPawnList(true);
+        index = 0;
+        do
+        {
+            iVar3 = this_01.Count;
+            if ((iVar3) <= (index))
+            {
+                return false;
+            }
+            pBVar4 = this_01[index];
+            bVar1 = pBVar4.IsNexus();
+            if (bVar1)
+            {
+                pBVar4 = this_01[index];
+                GVar2 = pBVar4.GetPartyType();
+                if (GVar2 == (GameDefine.EPARTY_TYPE.ENEMY_FRIEND))
+                {
+                    pBVar4 = this_01[index];
+                    this_02 = pBVar4.GetStatus();
+                    iVar3 = this_02.GetHPValue_Current();
+                    if ((iVar3) < (1))
+                    {
+                        return true;
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public void ReceiveResult_CronusDungeon(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        EBATTLE_RESULT_TYPE GVar3;
+        TableManager this_01;
+        GameInfo pGVar5;
+        Dictionary<string, object> pDVar6;
+        object pUVar8;
+        UserInfo this_02;
+        Dictionary<string, object> ppDVar10;
+        CronustowerStr GStack_178;
+        StageStr GStack_148;
+
+        var mIWhisper = GDCDAPAAKAG;
+        ppDVar10 = mIWhisper;
+        var mIUiTabType = this;
+        GVar3 = this.GetResult(GDCDAPAAKAG);
+        //this_00.m_CachedPtr = GVar3;
+        if ((GVar3) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
+        {
+            this.DoFade(UI_Battle_c_DisplayClass169_0__ReceiveResult_CronusDungeon_b__1);
+            this_01 = TableManager.Instance;
+            pGVar5 = GameInfo.Instance;
+            GStack_148 = pGVar5.CurrentStage;
+            GStack_178 = this_01.GetCronustowerInfo(GStack_148.mID);
+            if ((GStack_178.mIsHidden) == (0))
+            {
+                bVar2 = ppDVar10.ContainsKey("dungeon_stage_info");
+                if (bVar2)
+                {
+                    pGVar5 = GameInfo.Instance;
+                    pDVar6 = ppDVar10["dungeon_stage_info"] as Dictionary<string, object>;
+                    pGVar5.UpdateClearedStage(pDVar6);
+                }
+            }
+        }
+        else
+        {
+            this.DoFade(UI_Battle_c_DisplayClass169_0__ReceiveResult_CronusDungeon_b__0);
+        }
+        bVar2 = ppDVar10.ContainsKey("cronus_record");
+        if (bVar2)
+        {
+            pUVar8 = ppDVar10["cronus_record"];
+            if ((pUVar8) != (null))
+            {
+                pGVar5 = GameInfo.Instance;
+                pDVar6 = ppDVar10["cronus_record"] as Dictionary<string, object>;
+                pGVar5.SetCronusRecordData(pDVar6);
+            }
+        }
+        bVar2 = ppDVar10.ContainsKey("cronus_hidden_stage");
+        if (!(bVar2))
+        {
+            this_02 = UserInfo.Instance;
+            if ((this_02) != (null))
+            {
+                this_02.SetGmsHotTimeEvent(ppDVar10);
+                return;
+            }
+            return;
+        }
+        pUVar8 = ppDVar10["cronus_hidden_stage"];
+        if ((pUVar8) == (null))
+        {
+            this_02 = UserInfo.Instance;
+            if ((this_02) != (null))
+            {
+                this_02.SetGmsHotTimeEvent(ppDVar10);
+                return;
+            }
+            return;
+        }
+        pGVar5 = GameInfo.Instance;
+        pDVar6 = ppDVar10["cronus_hidden_stage"] as Dictionary<string, object>;
+        pGVar5.SetCronusHiddenStage(pDVar6);
+        this_02 = UserInfo.Instance;
+        if ((this_02) != (null))
+        {
+            this_02.SetGmsHotTimeEvent(ppDVar10);
+            return;
+        }
+        return;
+    }
+
+    public void ReceiveResult_Dungeon(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        GameDefine.ESTAGE_TYPE GVar3;
+        EBATTLE_RESULT_TYPE GVar4;
+        MainType OMFLOJFMKNO;
+        UserInfo pUVar6;
+        GameInfo pGVar7;
+        UI_Battle pUVar8;
+        Action this_00;
+        UI_Battle pUVar9;
+        Dictionary<string, object> HHHAAPFAKPI;
+        Dictionary<string, object> pDVar12;
+        Dictionary<string, object> ppDVar13;
+
+        var receiveData = GDCDAPAAKAG;
+        ppDVar13 = receiveData;
+        pUVar6 = UserInfo.Instance;
+        pUVar6.AddDungeonEnterLimit(ppDVar13);
+        pUVar6 = UserInfo.Instance;
+        pUVar6.SetCollectionStoryRewardCount(ppDVar13);
+        pUVar6 = UserInfo.Instance;
+        pUVar6.SetGmsHotTimeEvent(ppDVar13);
+        pUVar6 = UserInfo.Instance;
+        pUVar6.SetUserBoosterObj(ppDVar13);
+        pGVar7 = GameInfo.Instance;
+        GVar3 = pGVar7.GetStageType();
+        if (GVar3 == ESTAGE_TYPE.STORY_STAGE)
+        {
+        LAB_01825990:
+            GVar4 = this.GetResult(receiveData);
+            //pUVar8.m_CachedPtr = GVar4;
+            if ((GVar4) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
+            {
+                this_00 = UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__0;
+                OMFLOJFMKNO = Story.Enum.MainType.GameLeave;
+            }
+            else
+            {
+                this_00 = UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__1;
+                OMFLOJFMKNO = Story.Enum.MainType.GameLeave_Small;
+            }
+            Story.Manager.Check(OMFLOJFMKNO, this_00);
+            return;
+        }
+        pGVar7 = GameInfo.Instance;
+        GVar3 = pGVar7.GetStageType();
+        if (GVar3 == ESTAGE_TYPE.RIVAL)
+        {
+            GVar4 = this.GetResult(receiveData);
+            //pUVar8.m_CachedPtr = GVar4;
+            if ((GVar4) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
+            {
+                this_00 = UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__0;
+                OMFLOJFMKNO = Story.Enum.MainType.GameLeave;
+            }
+            else
+            {
+                this_00 = UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__1;
+                OMFLOJFMKNO = Story.Enum.MainType.GameLeave_Small;
+            }
+            Story.Manager.Check(OMFLOJFMKNO, this_00);
+            return;
+        }
+        pGVar7 = GameInfo.Instance;
+        GVar3 = pGVar7.GetStageType();
+        if (GVar3 == ESTAGE_TYPE.WEEK)
+        {
+            GVar4 = this.GetResult(receiveData);
+            //pUVar8.m_CachedPtr = GVar4;
+            if ((GVar4) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
+            {
+                this_00 = UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__0;
+                OMFLOJFMKNO = Story.Enum.MainType.GameLeave;
+            }
+            else
+            {
+                this_00 = UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__1;
+                OMFLOJFMKNO = Story.Enum.MainType.GameLeave_Small;
+            }
+            Story.Manager.Check(OMFLOJFMKNO, this_00);
+            return;
+        }
+        GVar4 = this.GetResult(receiveData);
+        //pUVar8.m_CachedPtr = GVar4;
+        if ((GVar4) != (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
+        {
+            this.DoFade(UI_Battle_c_DisplayClass171_3__ReceiveResult_Dungeon_b__11);
+            return;
+        }
+        this.DoFade(UI_Battle_c_DisplayClass171_3__ReceiveResult_Dungeon_b__10);
+        pDVar12 = receiveData;
+        bVar2 = pDVar12.ContainsKey("dungeon_stage_info");
+        if (!(bVar2))
+        {
+            return;
+        }
+        pGVar7 = GameInfo.Instance;
+        pDVar12 = receiveData;
+        HHHAAPFAKPI = pDVar12["dungeon_stage_info"] as Dictionary<string, object>;
+        pGVar7.UpdateClearedStage(HHHAAPFAKPI);
+        return;
+    }
+
+    public void ReceiveResult_EventDungeon(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        byte bVar1;
+        bool bVar2;
+        EBATTLE_RESULT_TYPE GVar3;
+        UI_Battle this_00;
+        UI_Battle pUVar4;
+        GameInfo this_01;
+        Dictionary<string, object> HHHAAPFAKPI;
+        UI_Battle pUVar5;
+        UserInfo pUVar6;
+        MethodInfo pMVar7;
+        Dictionary<string, object> ppDVar8;
+        this_00 = thunk_FUN_00c5ba84(UI_Battle_c_DisplayClass170_0__TypeInfo);
+        pUVar4 = this_00;
+        this_00._ctor();
+        ppDVar8 = this_00.mIWhisper;
+        ppDVar8 = GDCDAPAAKAG;
+        this_00.mIUiTabType = this;
+        GVar3 = pUVar4.GetResult(GDCDAPAAKAG);
+        this_00.m_CachedPtr = GVar3;
+        pUVar4 = thunk_FUN_00c5ba84(Action__TypeInfo);
+        if ((GVar3) != (GameDefine_EBATTLE_RESULT_TYPE__Enum_SUCCESS))
+        {
+            pUVar5 = pUVar4;
+            pMVar7 = UI_Battle_c_DisplayClass170_0__ReceiveResult_EventDungeon_b__1__MethodInfo;
+            pUVar4._ctor(this_00, UI_Battle_c_DisplayClass170_0__ReceiveResult_EventDungeon_b__1__MethodInfo);
+            pUVar5.DoFade(pUVar4);
+            goto LAB_018256bc;
+        }
+        pUVar5 = pUVar4;
+        pMVar7 = UI_Battle_c_DisplayClass170_0__ReceiveResult_EventDungeon_b__0__MethodInfo;
+        pUVar4._ctor(this_00, UI_Battle_c_DisplayClass170_0__ReceiveResult_EventDungeon_b__0__MethodInfo);
+        pUVar5.DoFade(pUVar4);
+        bVar2 = ppDVar8.ContainsKey("dungeon_stage_info");
+        if (!(bVar2))
+        {
+            goto LAB_018256bc;
+        }
+        this_01 = GameInfo.Instance;
+        HHHAAPFAKPI = ppDVar8["dungeon_stage_info"];
+        if ((HHHAAPFAKPI) == (null))
+        {
+        LAB_01825694:
+            HHHAAPFAKPI = null;
+        }
+        else
+        {
+            bVar1 = Dictionary_2_System_String_System_Object___TypeInfo._1.typeHierarchyDepth;
+            if ((HHHAAPFAKPI.klass._1.typeHierarchyDepth) < (bVar1))
+            {
+                goto LAB_01825694;
+            }
+            if ((HHHAAPFAKPI.klass._1.typeHierarchy[(bVar1) - (1)]) != (Dictionary_2_System_String_System_Object___TypeInfo))
+            {
+                HHHAAPFAKPI = null;
+            }
+        }
+        this_01.UpdateClearedStage(HHHAAPFAKPI);
+    LAB_018256bc:
+        pUVar6 = UserInfo.Instance;
+        pUVar6.AddDungeonEnterLimit(ppDVar8);
+        pUVar6 = UserInfo.Instance;
+        if ((this_00) != (null))
+        {
+            if ((pUVar6) != (null))
+            {
+                pUVar6.SetGmsHotTimeEvent(ppDVar8);
+                return;
+            }
+        }
+    }
 }

@@ -6826,4 +6826,9 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
             return;
         }
     }
+
+    public int GetTotalEnemyKillCount()
+    {
+        return this.GEAIHIFBFFK;
+    }
 }

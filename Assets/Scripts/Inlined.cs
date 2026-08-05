@@ -1,4 +1,5 @@
 
+using Goto;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -1617,5 +1618,12 @@ public static class Inlined
     internal static bool FUN_0160dcc0(AnimatorStateInfo local_a0)
     {
         return local_a0.loop;
+    }
+
+    internal static void FUN_01c238e4(ref ToMove.ActionPack param_1, Goto.Type param_2, int param_3, int param_4)
+    {
+        param_1.mType = param_2;
+        param_1.mValue1 = param_3;
+        param_1.mValue2 = param_4;
     }
 }
