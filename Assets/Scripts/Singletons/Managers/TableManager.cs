@@ -17490,4 +17490,11 @@ Load_LocalTableData_Binary_Top:
         return GVar1;
     }
 
+    public CronustowerStr GetCronustowerInfo(int BOPIODIANLI)
+    {
+        List<CronustowerStr> this_02;
+
+        this_02 = this.KGBJKFBFDKJ;
+        return this_02.Find((LGMPNDOONNL) => LGMPNDOONNL.mId == BOPIODIANLI);
+    }
 }

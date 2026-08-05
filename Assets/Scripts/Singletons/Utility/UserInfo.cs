@@ -3182,4 +3182,94 @@ public class UserInfo : SingletonT<UserInfo>
         };
     }
 
+    public void AddDungeonEnterLimit(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        object pUVar3;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        Dictionary<int, DungeonEnterLimitLogObj> this_00;
+        DungeonEnterLimitLogObj GStack_48;
+
+        bVar2 = LKOBEGMOCCD.ContainsKey("dungeon_enter_limit_log_obj");
+        if (bVar2)
+        {
+            pUVar3 = LKOBEGMOCCD["dungeon_enter_limit_log_obj"];
+            if ((pUVar3) != (null))
+            {
+                LKOBEGMOCCD_00 = LKOBEGMOCCD["dungeon_enter_limit_log_obj"] as Dictionary<string, object>;
+                GStack_48 = ServerObjectParser.ParseDungeonEnterLimitLogObj(LKOBEGMOCCD_00);
+                bVar2 = this.DJFMOIHOJAA.ContainsKey(GStack_48.mId);
+                this_00 = this.DJFMOIHOJAA;
+                if (bVar2)
+                {
+                    this_00[GStack_48.mId] = GStack_48;
+                }
+                else
+                {
+                    this_00.Add(GStack_48.mId, GStack_48);
+                }
+            }
+        }
+        return;
+    }
+
+    public void SetGmsHotTimeEvent(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        int index;
+        GmsHotTimeEventObj local_90;
+        GmsHotTimeEventObj local_70;
+
+        this.IAHLOHJOPAJ.Clear();
+        bVar2 = LKOBEGMOCCD.ContainsKey("gms_hot_time_event_list");
+        if (!(bVar2))
+        {
+            return;
+        }
+        this_00 = LKOBEGMOCCD["gms_hot_time_event_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            LKOBEGMOCCD_00 = this_00[index] as Dictionary<string, object>;
+            local_90 = ServerObjectParser.ParseGmsHotTimeEventObj(LKOBEGMOCCD_00);
+            if ((this.IAHLOHJOPAJ) == (null))
+            {
+                break;
+            }
+            local_70 = local_90;
+            this.IAHLOHJOPAJ.Add(local_70);
+            index = (index) + (1);
+        }
+    }
+
+    public void SetUserBoosterObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        List<object> this_00;
+        List<UserBoosterObj> pLVar4;
+
+        this.mUserBoosterObjList.Clear();
+        bVar2 = LKOBEGMOCCD.ContainsKey("booster_list");
+        if (bVar2)
+        {
+            this_00 = LKOBEGMOCCD["booster_list"] as List<object>;
+            if ((this_00) != (null))
+            {
+                if (((this_00) != (null)) && this_00.Count != 0)
+                {
+                    pLVar4 = ServerObjectParser.ParseUserBoosterObj(this_00);
+                    this.mUserBoosterObjList = pLVar4;
+                }
+            }
+        }
+        return;
+    }
 }

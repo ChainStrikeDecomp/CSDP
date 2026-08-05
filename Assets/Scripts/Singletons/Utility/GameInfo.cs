@@ -1504,4 +1504,92 @@ public class GameInfo : SingletonT<GameInfo>
         return local_68.mDungeonUniqueID;
     }
 
+    public void SetCronusHiddenStage(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        CronusHiddenStageObj pGVar1;
+        int index;
+        List<CronusHiddenStageObj> pLVar2;
+        CronusHiddenStageObj local_70;
+
+        local_70 = ServerObjectParser.ParseCronusHiddenStageObj(LKOBEGMOCCD);
+        var this_00_obj = local_70;
+        pLVar2 = this.mCronusHiddenStageList;
+        pGVar1 = this_00_obj;
+        index = pLVar2.FindIndex(GameInfo_c_DisplayClass246_0__SetCronusHiddenStage_b__0);
+        pLVar2 = this.mCronusHiddenStageList;
+        if ((index) < (0))
+        {
+            local_70.mEndTime = this_00_obj.mEndTime;
+            local_70.mBeginTime = this_00_obj.mBeginTime;
+            local_70.mBestTime = this_00_obj.mBestTime;
+            local_70.mWave = this_00_obj.mWave;
+            local_70.mRemainCount = this_00_obj.mRemainCount;
+            local_70.mId = pGVar1.mId;
+            local_70.mState = pGVar1.mState;
+            pLVar2.Add(local_70);
+        }
+        else
+        {
+            local_70.mEndTime = this_00_obj.mEndTime;
+            local_70.mBeginTime = this_00_obj.mBeginTime;
+            local_70.mBestTime = this_00_obj.mBestTime;
+            local_70.mWave = this_00_obj.mWave;
+            local_70.mRemainCount = this_00_obj.mRemainCount;
+            local_70.mId = pGVar1.mId;
+            local_70.mState = pGVar1.mState;
+            pLVar2[index] = local_70;
+        }
+        return;
+    }
+
+    public void SetCronusRecordData(Dictionary<string, object> HHHAAPFAKPI)
+    {
+        int index;
+        List<CronusRecordObj> this_02;
+
+        var local_60 = ServerObjectParser.ParseCronusRecordObj(HHHAAPFAKPI);
+        var this_00 = local_60;
+        this_02 = this.IBLLMDOKMKC;
+        index = this_02.FindIndex(GameInfo_c_DisplayClass244_0__SetCronusRecordData_b__0);
+        if ((-(1)) < (index))
+        {
+            this.IBLLMDOKMKC.RemoveAt(index);
+        }
+        local_60 = this_00;
+        this.IBLLMDOKMKC.Add(local_60);
+        return;
+    }
+
+    public void UpdateClearedStage(Dictionary<string, object> HHHAAPFAKPI)
+    {
+        int iVar2;
+        BattleRank iVar3;
+        bool bVar6;
+        int key;
+        Dictionary<int, DungeonStageObj> this_00;
+        DungeonStageObj local_a0;
+
+        local_a0 = ServerObjectParser.ParseDungeonStageObj(HHHAAPFAKPI);
+        iVar2 = local_a0.mBestTurnCount;
+        iVar3 = local_a0.mRank;
+        bVar6 = this.EEPHANMAIAA.ContainsKey(this._IFIBMNKBJKJ_k__BackingField.mID);
+        this_00 = this.EEPHANMAIAA;
+        key = this._IFIBMNKBJKJ_k__BackingField.mID;
+        if (bVar6)
+        {
+            local_a0 = this_00[key];
+            if ((local_a0.mBestTurnCount) <= (iVar2))
+            {
+                local_a0.mBestTurnCount = iVar2;
+            }
+            if ((local_a0.mRank) <= (iVar3))
+            {
+                local_a0.mRank = iVar3;
+            }
+            this_00 = this.EEPHANMAIAA;
+            key = this._IFIBMNKBJKJ_k__BackingField.mID;
+        }
+        this_00[key] = local_a0;
+        return;
+    }
 }

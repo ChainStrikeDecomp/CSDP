@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using static GameDefine;
+using static UPResourceManager;
 
 public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
 {
@@ -25,6 +27,8 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
     public long mTurnDamage;
     public Dictionary<string, object> mDicWorldBossAttackMainRecv;
     public bool mVisit;
+
+    private WorldBossAttackGoodsBuyInfoObj _FGBEPPCPKFH_k__BackingField;
 
     private WorldBossAttackSeasonObj _EGMLNLLINNA_k__BackingField;
     public WorldBossAttackManager.WorldBossAttackSeasonObj mWorldBossAttackSeasonObj
@@ -518,4 +522,74 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
         this.mProgressBarValue = (uVar2) / ((float)this.HJDLIFGABHI);
         return;
     }
+
+    public void SetBanCharIDList(List<object> KPKFOPLHEJN)
+    {
+        byte bVar1;
+        int iVar2;
+        int iVar3;
+        List<int> pLVar4;
+        Dictionary<string, object> this_00;
+        object pUVar5;
+        TableManager this_01;
+        List<CharacterTableStr> this_02;
+        int index;
+        int index_00;
+        CharacterTableStr GStack_118;
+        
+        pLVar4 = new();
+        this.mBanCharIDList = pLVar4;
+        index = 0;
+        while (true)
+        {
+            iVar3 = KPKFOPLHEJN.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            this_00 = KPKFOPLHEJN[index] as Dictionary<string, object>;
+            pUVar5 = this_00["attack_range_id"];
+            iVar3 = Convert.ToInt32(pUVar5);
+            this_01 = TableManager.Instance;
+            pUVar5 = this_00["char_group"];
+            iVar2 = Convert.ToInt32(pUVar5);
+            this_02 = this_01.GetCharacterTableListByGroupId(iVar2);
+            index_00 = 0;
+            while (true)
+            {
+                iVar2 = this_02.Count;
+                if ((iVar2) <= (index_00))
+                {
+                    break;
+                }
+                GStack_118 = this_02[index_00];
+                if ((iVar3) == (GStack_118.mAttackRangeTableID))
+                {
+                    pLVar4 = this.mBanCharIDList;
+                    GStack_118 = this_02[index_00];
+                    pLVar4.Add(GStack_118.mID);
+                }
+                index_00 = (index_00) + (1);
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public void SetWorldBossAttackGoodsBuyInfoObj(Dictionary<string, object> KPKFOPLHEJN)
+    {
+        WorldBossAttackGoodsBuyInfoObj WVar1;
+        int iVar2;
+        int iVar3;
+        object pUVar4;
+
+        pUVar4 = KPKFOPLHEJN["count"];
+        iVar2 = Convert.ToInt32(pUVar4);
+        pUVar4 = KPKFOPLHEJN["price"];
+        iVar3 = Convert.ToInt32(pUVar4);
+        WVar1.mPrice = iVar3;
+        WVar1.mCount = iVar2;
+        this._FGBEPPCPKFH_k__BackingField = WVar1;
+        return;
+    }
+
 }

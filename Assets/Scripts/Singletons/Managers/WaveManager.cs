@@ -290,4 +290,9 @@ public class WaveManager : SingletonT<WaveManager>
     {
         return this.EPOAGGCEHHO;
     }
+
+    public List<int> GetUserCharServerUIDList()
+    {
+        return this.GDGMOGGEAOJ;
+    }
 }
