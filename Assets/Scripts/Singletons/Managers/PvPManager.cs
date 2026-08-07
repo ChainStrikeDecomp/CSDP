@@ -148,4 +148,8 @@ public class PvPManager : MonoSingletonT<PvPManager>
         return this_00;
     }
 
+    internal void CheckRefreshList(EBATTLE_RESULT_TYPE aBGAJNCDLLL)
+    {
+        throw new NotImplementedException();
+    }
 }

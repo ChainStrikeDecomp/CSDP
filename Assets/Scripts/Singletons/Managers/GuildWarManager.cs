@@ -354,4 +354,24 @@ public class GuildWarManager : MonoSingletonT<GuildWarManager>
     {
         return this.LPJPEEOGLEJ;
     }
+
+    internal GuildBattleEnd GetGuildBattleEnd()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal GuildBattleStart GetGuildBattleStart()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal EBATTLE_RESULT_TYPE GetResult(Dictionary<string, object> gDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ParseGuildBattleEnd(Dictionary<string, object> gDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
 }

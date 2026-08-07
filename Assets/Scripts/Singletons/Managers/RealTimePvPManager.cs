@@ -623,4 +623,9 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         this_03.ShowArenaWaitingTime(ONABENKMFJP);
         return;
     }
+
+    internal bool IsAutoConnect()
+    {
+        throw new NotImplementedException();
+    }
 }

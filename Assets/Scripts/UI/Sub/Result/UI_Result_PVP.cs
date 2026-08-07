@@ -117,6 +117,20 @@ public class UI_Result_PVP : Base_UI_Result
         return;
     }
 
+    private void InitDaily()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void InitInfo()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void InitRewardPoint()
+    {
+        throw new NotImplementedException();
+    }
 
     public void Show(EBATTLE_RESULT_TYPE ABGAJNCDLLL, Dictionary<string, object> GDCDAPAAKAG, Action PJHADGLDCNE)
     {
@@ -183,6 +197,35 @@ public class UI_Result_PVP : Base_UI_Result
         return;
     }
 
+    private void SetBackImageAndSoundByResult(EBATTLE_RESULT_TYPE aBGAJNCDLLL)
+    {
+        throw new NotImplementedException();
+    }
+
+    private IEnumerator StartEffect()
+    {
+        throw new NotImplementedException();
+    }
+
+    private int GetDailyHonorCount(Dictionary<string, object> gDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetDaily(EBATTLE_RESULT_TYPE aBGAJNCDLLL, Dictionary<string, object> gDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetRewardPoint(EBATTLE_RESULT_TYPE aBGAJNCDLLL_00, Dictionary<string, object> gDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetInfo(EBATTLE_RESULT_TYPE aBGAJNCDLLL, Dictionary<string, object> gDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
 
     public override void CustomBackFunction()
     {
@@ -197,6 +240,10 @@ public class UI_Result_PVP : Base_UI_Result
         return;
     }
 
+    private void ClickBack()
+    {
+        throw new NotImplementedException();
+    }
 
     public UI_Result_PVP() : base()
     {
@@ -207,4 +254,127 @@ public class UI_Result_PVP : Base_UI_Result
         return;
     }
 
+    public void InitButtons()
+    {
+        GameDefine.ESTAGE_TYPE GVar1;
+        UPSceneManager.SceneType UVar2;
+        GameDefine.EPVP_STATE GVar3;
+        Transform pTVar4;
+        UIButton this_00;
+        UILabel pUVar6;
+        TableManager pTVar7;
+        string pSVar8;
+        TweenAlpha[] pTVar9;
+        UIButton this_01;
+        GameInfo this_02;
+        UPSceneManager this_03;
+        PvPManager pPVar11;
+        GameObject pGVar12;
+        object IPJKHGDPJFJ;
+        List<EventDelegate> pLVar13;
+        TweenAlpha pTVar14;
+        uint uVar15;
+        int local_64;
+
+        local_64 = 0;
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Root/Group_Btn/Button_Exit");
+        this_00 = pTVar4.GetComponent<UIButton>();
+        EventDelegate.Set(this_00.onClick, this.ClickBack);
+        this_00.CacheDefaultColor();
+        pTVar4 = this_00.transform;
+        pTVar4 = pTVar4.Find("Background/Label");
+        pUVar6 = pTVar4.GetComponent<UILabel>();
+        pTVar7 = TableManager.Instance;
+        if ((pTVar7) != (null))
+        {
+            pSVar8 = pTVar7.GetDescription("battleresult_0033");
+            pUVar6.text = pSVar8;
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("Root/Group_Btn/Button_Exit/Background");
+            pTVar9 = pTVar4.GetComponents<TweenAlpha>();
+            uVar15 = 0;
+            while (true)
+            {
+                if ((pTVar9.Length) <= (uVar15))
+                {
+                    break;
+                }
+                pTVar14 = pTVar9[uVar15];
+                if ((pTVar14.duration) != (0.0))
+                {
+                    pTVar14 = pTVar9[uVar15];
+                    pLVar13 = pTVar14.onFinished;
+                    EventDelegate.Set(pLVar13, this.OnFxFinished);
+                }
+                uVar15 = (uVar15) + (1);
+            }
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("Root/Group_Btn/Button_Regame");
+            this_01 = pTVar4.GetComponent<UIButton>();
+            pTVar4 = this_01.transform;
+            if ((pTVar4) != (null))
+            {
+                pTVar4 = pTVar4.Find("Background/Label");
+                pUVar6 = pTVar4.GetComponent<UILabel>();
+                pTVar7 = TableManager.Instance;
+                pSVar8 = pTVar7.GetDescription("arena_0125");
+                pUVar6.text = pSVar8;
+                this_02 = GameInfo.Instance;
+                GVar1 = this_02.GetStageType();
+                if (GVar1 == ESTAGE_TYPE.PVP_STAGE)
+                {
+                    this_03 = UPSceneManager.Instance;
+                    UVar2 = this_03.CurrentSceneType;
+                    if ((UVar2) == (UPSceneManager.SceneType.Battle))
+                    {
+                        pPVar11 = PvPManager.Instance;
+                        GVar3 = pPVar11.mPvpState;
+                        if ((GVar3) == (GameDefine.EPVP_STATE.NORMAL))
+                        {
+                            pGVar12 = this_01.gameObject;
+                            pGVar12.SetActive(true);
+                            pTVar4 = this_01.transform;
+                            if ((pTVar4) != (null))
+                            {
+                                pTVar4 = pTVar4.Find("Background/Icon/Label_Info");
+                                pUVar6 = pTVar4.GetComponent<UILabel>();
+                                pPVar11 = PvPManager.Instance;
+                                if ((pPVar11) != (null))
+                                {
+                                    local_64 = pPVar11.GetNeedPvpTicket();
+                                    IPJKHGDPJFJ = Inlined.FUN_024e61d4(local_64);
+                                    pSVar8 = UtilityClass.StrFormat("-{0}", IPJKHGDPJFJ);
+                                    if ((pUVar6) != (null))
+                                    {
+                                        pUVar6.text = pSVar8;
+                                        if ((this_01) != (null))
+                                        {
+                                            // UI_Result_PVP__InitButtons_b__25_0
+                                            EventDelegate.Set(this_01.onClick, () =>
+                                            {
+                                                throw new NotImplementedException();
+                                            });
+                                            return;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                pGVar12 = this_01.gameObject;
+                if ((pGVar12) != (null))
+                {
+                    pGVar12.SetActive(false);
+                    return;
+                }
+            }
+        }
+    }
+
+    public void OnFxFinished()
+    {
+        throw new NotImplementedException();
+    }
 }

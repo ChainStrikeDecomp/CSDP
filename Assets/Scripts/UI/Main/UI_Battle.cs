@@ -3910,6 +3910,10 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
+    private IEnumerator CheckTutorialOpenningBattle()
+    {
+        throw new NotImplementedException();
+    }
 
     public void ShowSuddenDeath()
     {
@@ -4139,6 +4143,11 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
+    private void CheckPlatformSocial()
+    {
+        throw new NotImplementedException();
+    }
+
     public void ReceiveResult_Dungeon(Dictionary<string, object> GDCDAPAAKAG)
     {
         bool bVar2;
@@ -4176,7 +4185,7 @@ public class UI_Battle : BaseMainUI
             }
             else
             {
-                this_00 = ReceiveResult_Dungeon_b__1;
+                this_00 = () => ReceiveResult_Dungeon_b__1(receiveData);
                 OMFLOJFMKNO = Story.Enum.MainType.GameLeave_Small;
             }
             Story.Manager.Check(OMFLOJFMKNO, this_00);
@@ -4195,7 +4204,7 @@ public class UI_Battle : BaseMainUI
             }
             else
             {
-                this_00 = ReceiveResult_Dungeon_b__1;
+                this_00 = () => ReceiveResult_Dungeon_b__1(receiveData);
                 OMFLOJFMKNO = Story.Enum.MainType.GameLeave_Small;
             }
             Story.Manager.Check(OMFLOJFMKNO, this_00);
@@ -4214,7 +4223,7 @@ public class UI_Battle : BaseMainUI
             }
             else
             {
-                this_00 = ReceiveResult_Dungeon_b__1;
+                this_00 = () => ReceiveResult_Dungeon_b__1(receiveData);
                 OMFLOJFMKNO = Story.Enum.MainType.GameLeave_Small;
             }
             Story.Manager.Check(OMFLOJFMKNO, this_00);
@@ -4272,7 +4281,7 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    private void ReceiveResult_Dungeon_b__1()
+    private void ReceiveResult_Dungeon_b__1(Dictionary<string, object> receiveData)
     {
         GameDefine.ESTAGE_TYPE GVar1;
         GameInfo pGVar2;
@@ -4281,7 +4290,33 @@ public class UI_Battle : BaseMainUI
         GVar1 = pGVar2.GetStageType();
         if (GVar1 == ESTAGE_TYPE.STORY_STAGE)
         {
-            this.DoFade(UI_Battle_c_DisplayClass171_0__ReceiveResult_Dungeon_b__7);
+            this.DoFade(() =>
+            {
+                EBATTLE_RESULT_TYPE ABGAJNCDLLL;
+                GameInfo this_00;
+                GameInfo this_01;
+                UIManager this_02;
+                UI_Result_Story this_03;
+                DungeonStageObj GStack_180;
+                StageStr GStack_148;
+
+                this_00 = GameInfo.Instance;
+                this_01 = GameInfo.Instance;
+                GStack_148 = this_01.CurrentStage;
+                GStack_180 = this_00.GetStageInProgress(GStack_148.mID);
+                this_02 = UIManager.Instance;
+                if ((this_02) != (null))
+                {
+                    this_03 = this_02.CreateSubUI(UIManager.eSUB_UI.UI_Result_Story) as UI_Result_Story;
+                    if ((this_03) != (null))
+                    {
+                        this_03.Init();
+                        ABGAJNCDLLL = this.GetResult(receiveData);
+                        this_03.Show(ABGAJNCDLLL, receiveData, (this.BECLONGMKLB) != (false), (GStack_180.mRank) != BattleRank.S);
+                        return;
+                    }
+                }
+            });
             return;
         }
         else
@@ -4301,7 +4336,33 @@ public class UI_Battle : BaseMainUI
                 {
                     return;
                 }
-                this.DoFade(UI_Battle_c_DisplayClass171_0__ReceiveResult_Dungeon_b__9);
+                this.DoFade(() =>
+                {
+                    EBATTLE_RESULT_TYPE ABGAJNCDLLL;
+                    GameInfo this_00;
+                    GameInfo this_01;
+                    UIManager this_02;
+                    UI_Result_Story this_03;
+                    DungeonStageObj GStack_180;
+                    StageStr GStack_148;
+
+                    this_00 = GameInfo.Instance;
+                    this_01 = GameInfo.Instance;
+                    GStack_148 = this_01.CurrentStage;
+                    GStack_180 = this_00.GetStageInProgress(GStack_148.mID);
+                    this_02 = UIManager.Instance;
+                    if ((this_02) != (null))
+                    {
+                        this_03 = this_02.CreateSubUI(UIManager.eSUB_UI.UI_Result_Story) as UI_Result_Story;
+                        if ((this_03) != (null))
+                        {
+                            this_03.Init();
+                            ABGAJNCDLLL = this.GetResult(receiveData);
+                            this_03.Show(ABGAJNCDLLL, receiveData, (this.BECLONGMKLB) != (false), (GStack_180.mRank) != BattleRank.S);
+                            return;
+                        }
+                    }
+                });
                 return;
             }
         }
@@ -4309,7 +4370,11 @@ public class UI_Battle : BaseMainUI
 
     private void ReceiveResult_Dungeon_b__0()
     {
-        Story.Manager.Check(Story.Enum.MainType.GameLeave_Dialogue, UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__2);
+        Story.Manager.Check(Story.Enum.MainType.GameLeave_Dialogue, () =>
+        {
+            Story.Manager.Check(Story.Enum.MainType.GameLeave_Movie, UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__3);
+            return;
+        });
         return;
     }
 
@@ -4523,7 +4588,36 @@ public class UI_Battle : BaseMainUI
         LLEANCNNGCL = this_04.GetGuildBossAccrueDamage();
         AMKKFDMIOKK = this.BECLONGMKLB;
         this_05 = new HttpData_GuildBattleEnd(1, JDBNKMAIGHI, BMEPFAGEOKB, BMLIGGIBEKD, GBABMBHMKAH, BDCLLLKCKPE, NDNFJPIDPDO, GVar3.mDungeonUniqueKey, LLEANCNNGCL, AMKKFDMIOKK, BNBJGDKKEMK);
-        this_02.SendPacket<HttpData_GuildBattleEnd>(this_05, UI_Battle__SendGuildBattleGod_b__187_0, true);
+        this_02.SendPacket<HttpData_GuildBattleEnd>(this_05, (GDCDAPAAKAG) =>
+        {
+            EBATTLE_RESULT_TYPE ABGAJNCDLLL;
+            UIManager this_00;
+            UI_Result_Guild_Battle_God this_01;
+            GuildWarManager pGVar2;
+            GameDefine.GuildBattleEnd GStack_d0;
+            GameDefine.GuildBattleEnd GStack_88;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_Guild_Battle_God) as UI_Result_Guild_Battle_God;
+            if ((this_01) != (null))
+            {
+                this_01.Init();
+                pGVar2 = GuildWarManager.Instance;
+                if ((pGVar2) != (null))
+                {
+                    pGVar2.ParseGuildBattleEnd(GDCDAPAAKAG);
+                    ABGAJNCDLLL = pGVar2.GetResult(GDCDAPAAKAG);
+                    pGVar2 = GuildWarManager.Instance;
+                    if ((pGVar2) != (null))
+                    {
+                        GStack_88 = pGVar2.GetGuildBattleEnd();
+                        GStack_d0 = GStack_88;
+                        this_01.Show(ABGAJNCDLLL, GStack_d0);
+                        return;
+                    }
+                }
+            }
+        }, true);
         return;
     }
 
@@ -4540,9 +4634,48 @@ public class UI_Battle : BaseMainUI
         GVar1 = this_01.GetGuildBattleStart();
         AMKKFDMIOKK = this.BECLONGMKLB;
         this_02 = new HttpData_GuildBattleEnd(0, JDBNKMAIGHI, BMEPFAGEOKB, BMLIGGIBEKD, GBABMBHMKAH, BDCLLLKCKPE, NDNFJPIDPDO, GVar1.mDungeonUniqueKey, 0, AMKKFDMIOKK, BNBJGDKKEMK);
-        this_00.SendPacket<HttpData_GuildBattleEnd>(this_02, UI_Battle__SendGuildBattleGuildWarStone_b__188_0, true);
+        this_00.SendPacket<HttpData_GuildBattleEnd>(this_02, (GDCDAPAAKAG) =>
+        {
+            EBATTLE_RESULT_TYPE ABGAJNCDLLL;
+            UIManager this_00;
+            UI_Result_Guild_Battle_Stone this_01;
+            GuildWarManager pGVar2;
+            GameDefine.GuildBattleEnd GStack_d0;
+            GameDefine.GuildBattleEnd GStack_88;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_Guild_Battle_Stone) as UI_Result_Guild_Battle_Stone;
+            if ((this_01) != (null))
+            {
+                this_01.Init();
+                pGVar2 = GuildWarManager.Instance;
+                if ((pGVar2) != (null))
+                {
+                    pGVar2.ParseGuildBattleEnd(GDCDAPAAKAG);
+                    ABGAJNCDLLL = pGVar2.GetResult(GDCDAPAAKAG);
+                    pGVar2 = GuildWarManager.Instance;
+                    if ((pGVar2) != (null))
+                    {
+                        GStack_88 = pGVar2.GetGuildBattleEnd();
+                        GStack_d0 = GStack_88;
+                        this_01.Show(ABGAJNCDLLL, GStack_d0);
+                        return;
+                    }
+                }
+            }
+        }, true);
         return;
     }
 
+    public void SetActive_RepeatBattleBlock(bool HMJKFJGNEOP)
+    {
+        this.FFHHALMAMLF.SetBlock(HMJKFJGNEOP);
+        return;
+    }
+
+    public void CheckMarketTrackingEvent()
+    {
+        throw new NotImplementedException();
+    }
 
 }

@@ -1521,7 +1521,7 @@ public class GameInfo : SingletonT<GameInfo>
         var this_00_obj = local_70;
         pLVar2 = this.mCronusHiddenStageList;
         pGVar1 = this_00_obj;
-        index = pLVar2.FindIndex(GameInfo_c_DisplayClass246_0__SetCronusHiddenStage_b__0);
+        index = pLVar2.FindIndex((LGMPNDOONNL) => LGMPNDOONNL.mId == this_00_obj.mId);
         pLVar2 = this.mCronusHiddenStageList;
         if ((index) < (0))
         {
@@ -1556,7 +1556,7 @@ public class GameInfo : SingletonT<GameInfo>
         var local_60 = ServerObjectParser.ParseCronusRecordObj(HHHAAPFAKPI);
         var this_00 = local_60;
         this_02 = this.IBLLMDOKMKC;
-        index = this_02.FindIndex(GameInfo_c_DisplayClass244_0__SetCronusRecordData_b__0);
+        index = this_02.FindIndex((LGMPNDOONNL) => LGMPNDOONNL.mGrade == this_00.mGrade);
         if ((-(1)) < (index))
         {
             this.IBLLMDOKMKC.RemoveAt(index);

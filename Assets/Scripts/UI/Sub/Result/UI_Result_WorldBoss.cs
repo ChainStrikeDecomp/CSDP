@@ -97,6 +97,35 @@ public class UI_Result_WorldBoss : Base_UI_Result // TypeDefIndex: 7937
         return;
     }
 
+    private IEnumerator StartEffect()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetInfo(Dictionary<string, object> gDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetRank(Dictionary<string, object> gDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetReward(Dictionary<string, object> gDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetChars()
+    {
+        throw new NotImplementedException();
+    }
+
+    private void SetButtons()
+    {
+        throw new NotImplementedException();
+    }
 
     public override void CustomBackFunction()
     {
