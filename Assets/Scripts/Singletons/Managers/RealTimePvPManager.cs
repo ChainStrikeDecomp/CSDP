@@ -102,6 +102,12 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         get => this.OPBBDHNLDMM;
     }
 
+    public int mPrevHonorPoint
+    {
+        get => _AMAPHILEEOC_k__BackingField;
+        set => _AMAPHILEEOC_k__BackingField = value;
+    }
+
     public RealTimePvPManager()
     {
         CMAHGBLPKCE = EREALTIMEPVP_STATE.NONE;

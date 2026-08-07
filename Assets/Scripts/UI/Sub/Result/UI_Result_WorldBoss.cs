@@ -132,18 +132,12 @@ public class UI_Result_WorldBoss : Base_UI_Result // TypeDefIndex: 7937
     }
 
 
-    public void _ctor()
+    public UI_Result_WorldBoss() : base()
     {
         WaitForSeconds this_00;
-        MethodInfo extraout_x1;
-        if (((bRam00000000043ab600) & (1)) == (0))
-        {
-            method = extraout_x1;
-        }
-        this_00 = thunk_FUN_00c5ba84(WaitForSeconds__TypeInfo, method);
-        this_00._ctor(2.0);
+
+        this_00 = new(2.0f);
         this.LHEIJMEHAKN = this_00;
-        this._ctor();
         return;
     }
 

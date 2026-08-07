@@ -4475,7 +4475,7 @@ public class UI_Battle : BaseMainUI
             BattleRule this_02;
 
             this_00 = UIManager.Instance;
-            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_PVP) UI_Result_PVP;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_PVP) as UI_Result_PVP;
             if ((this_01) != (null))
             {
                 this_01.Init();

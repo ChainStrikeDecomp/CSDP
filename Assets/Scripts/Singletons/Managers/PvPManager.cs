@@ -23,6 +23,8 @@ public class PvPManager : MonoSingletonT<PvPManager>
 
     public GameDefine.BattleInfo mBattleInfo { get => _JJICOIFNMMB_k__BackingField; }
     public BattleListData mSelectedEnemyBattleList { get => _JGMOBEGCIAD_k__BackingField; }
+    public int mPrevHonorPoint { get => _AMAPHILEEOC_k__BackingField; set => _AMAPHILEEOC_k__BackingField = value; }
+    public EPVP_STATE mPvpState { get => _EJANINIIPCL_k__BackingField; set => _EJANINIIPCL_k__BackingField = value; }
 
     public void Awake()
     {

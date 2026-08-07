@@ -4469,4 +4469,40 @@ public class BattleParty
         }
     }
 
+    public bool IsNexusDead()
+    {
+        bool bVar1;
+        int iVar2;
+        BattlePartyManager this_00;
+        BattlePawn this_01;
+        int index;
+
+        iVar2 = this.DGMCDKPANPE.Count;
+        if ((0) < (iVar2))
+        {
+            index = 0;
+            while (true)
+            {
+                iVar2 = this.DGMCDKPANPE.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                this_00 = BattlePartyManager.Instance;
+                iVar2 = this.DGMCDKPANPE[index];
+                this_01 = this_00.GetPawnByUID(iVar2, false);
+                bVar1 = this_01.IsNexus();
+                if (bVar1)
+                {
+                    bVar1 = this_01.IsDead();
+                    if (bVar1)
+                    {
+                        return true;
+                    }
+                }
+                index = (index) + (1);
+            }
+        }
+        return false;
+    }
 }
