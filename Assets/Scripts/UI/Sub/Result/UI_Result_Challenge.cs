@@ -157,7 +157,13 @@ public class UI_Result_Challenge : Base_UI_Result
         routine = this.StartEffect();
         this.StartCoroutine(routine);
         GKMEFHBPPKM = this.GAGDKEJODJE.onFinished;
-        EventDelegate.Set(GKMEFHBPPKM, UI_Result_Challenge_c_DisplayClass25_0__Show_b__0);
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            UI_Result_Sub_UserLv this_00;
+            this_00 = this.CIOJFJICHHL;
+            this_00.DoUserExpEffect(GDCDAPAAKAG);
+            return;
+        });
         this.SetBackImageAndSoundByResult(ABGAJNCDLLL);
         this.HBIILPJGMLF.SetResult(ABGAJNCDLLL);
         this.SetCurTicket();

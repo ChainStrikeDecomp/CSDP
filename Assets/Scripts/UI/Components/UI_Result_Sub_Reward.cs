@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using static GameDefine;
+using static UI_Battle_Timebar;
 
 public class UI_Result_Sub_Reward : MonoBehaviour
 {
@@ -352,7 +353,18 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                                 UStack_280 = pUVar25[uVar31];
                                 this.SetReward(UStack_280, GVar38, false, uVar31);
                                 pGVar21 = GameInfo.Instance;
-                                pGVar21.AddReward_RepeatBattle(GVar38, UI_Result_Sub_Reward_c_DisplayClass11_0__SetRewards_b__0);
+                                pGVar21.AddReward_RepeatBattle(GVar38, () =>
+                                {
+                                    UI_Result_Sub_Reward this_00;
+                                    UI_Result_Sub_Reward.Reward UStack_f0;
+                                    Reward auStack_88;
+
+                                    this_00 = this;
+                                    auStack_88 = UStack_280;
+                                    UStack_f0 = auStack_88;
+                                    this_00.RemoveSlot(UStack_f0);
+                                    return;
+                                });
                                 pSVar26 = this.PDPPBNOMDCB;
                                 fVar36 = pSVar26[uVar31];
                                 pTVar12 = TimeController.Instance;
@@ -368,7 +380,18 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                             UStack_280 = pUVar25[uVar31];
                             this.SetReward(UStack_280, GVar38, false, uVar31);
                             pGVar21 = GameInfo.Instance;
-                            pGVar21.AddReward_RepeatBattle(GVar38, UI_Result_Sub_Reward_c_DisplayClass11_0__SetRewards_b__0);
+                            pGVar21.AddReward_RepeatBattle(GVar38, () =>
+                            {
+                                UI_Result_Sub_Reward this_00;
+                                UI_Result_Sub_Reward.Reward UStack_f0;
+                                Reward auStack_88;
+
+                                this_00 = this;
+                                auStack_88 = UStack_280;
+                                UStack_f0 = auStack_88;
+                                this_00.RemoveSlot(UStack_f0);
+                                return;
+                            });
                             pSVar26 = this.PDPPBNOMDCB;
                             fVar36 = pSVar26[uVar31];
                             pTVar12 = TimeController.Instance;
@@ -458,7 +481,26 @@ public class UI_Result_Sub_Reward : MonoBehaviour
             if (!uVar16)
             {
                 this.InsertToInven(pOVar33_1);
-                this.PJDOFJMDGOC = UI_Result_Sub_Reward_c_DisplayClass11_1__SetRewards_b__1;
+                this.PJDOFJMDGOC = () =>
+                {
+                    UIManager this_00;
+                    UI_Popup_Reward this_01;
+                    TableManager pTVar2;
+                    string GAFAKDPMIEG;
+                    string JOPFAMBEBEI;
+
+                    this_00 = UIManager.Instance;
+                    this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+                    pTVar2 = TableManager.Instance;
+                    if ((pTVar2) != (null))
+                    {
+                        GAFAKDPMIEG = pTVar2.GetDescription("battleresult_0106");
+                        pTVar2 = TableManager.Instance;
+                        JOPFAMBEBEI = pTVar2.GetDescription("battleresult_0107");
+                        this_01.Init(GAFAKDPMIEG, JOPFAMBEBEI, pOVar33_1, null, 0, string.Empty);
+                        return;
+                    }
+                };
             }
         }
         bVar5 = GDCDAPAAKAG.ContainsKey("daily_mission_reward_list");
@@ -494,7 +536,10 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                     iVar6 = this_02.Count;
                 } while ((iVar30) < (iVar6));
             }
-            this.ANKIALENEAE = UI_Result_Sub_Reward_c_DisplayClass11_2__SetRewards_b__2;
+            this.ANKIALENEAE = () =>
+            {
+                this.ShowRewardRecursive(pOVar18);
+            };
         }
         iVar30 = 0;
         int local_78 = 0;
@@ -654,6 +699,153 @@ public class UI_Result_Sub_Reward : MonoBehaviour
         pTVar19 = TableManager.Instance;
         var local_218 = pTVar19.GetCommonRscInfo(local_1c8_2.mReward_ResourceId);
         this.GEEGEJJPFEB.spriteName = local_218.mRsc1_Sprite;
+        return;
+    }
+
+    public void InsertToInven(RewardItemObj EOLKNNEFNDK)
+    {
+        EGAME_GOODS_TYPE uVar1;
+        int iVar2;
+        UserInfo pUVar3;
+        List<RewardItemObj.Item> this_00;
+        int index;
+        EquipmentObj GStack_360;
+        CharacterObj GStack_318;
+
+        this_00 = EOLKNNEFNDK.mReward_item_obj_list;
+        index = 0;
+        uVar1 = (EOLKNNEFNDK.mItemType);
+        while (true)
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+            {
+                pUVar3 = UserInfo.Instance;
+                var auStack_198 = this_00[index];
+                var auStack_258 = auStack_198.mEquipObj;
+                GStack_360 = auStack_258;
+                pUVar3.AddNewEquip(GStack_360);
+            }
+            else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+            {
+                pUVar3 = UserInfo.Instance;
+                var auStack_198 = this_00[index];
+                pUVar3.AddItemObj(auStack_198.mItemObj);
+            }
+            else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+            {
+                pUVar3 = UserInfo.Instance;
+                var auStack_198 = this_00[index];
+                var auStack_258 = auStack_198.mCharObj;
+                GStack_318 = auStack_258;
+                pUVar3.AddNewChar(GStack_318);
+            }
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void SetReward(Reward FGIDDIALBHN, RewardItemObj LDINNJBBFJJ, bool EFLFOODCBJI, int LCGDOCKGKMG)
+    {
+        EGAME_GOODS_TYPE uVar1;
+        bool bVar2;
+        TableManager pTVar4;
+        UserInfo pPVar5;
+        string pSVar7;
+        UIAtlas LNENGBAHBKI;
+        Transform pTVar8;
+        List<EventDelegate> GKMEFHBPPKM_00;
+        UILabel this_01;
+        UISprite this_02;
+        GameObject pGVar11;
+        CommonRscStr GStack_2c0;
+        EquipmentObj GStack_2a0;
+        CharacterObj GStack_258;
+        RewardItemObj.Item GStack_198;
+        List<EventDelegate> GKMEFHBPPKM;
+
+        UtilityClass.SetActiveSafe(FGIDDIALBHN.mGoThis, true);
+        UtilityClass.SetActiveSafe(FGIDDIALBHN.mGoNotOpen, true);
+        if (EFLFOODCBJI)
+        {
+            var pOVar10 = FGIDDIALBHN.mGoSrank;
+            bVar2 = pOVar10 != null;
+            if (bVar2)
+            {
+                pOVar10 = FGIDDIALBHN.mGoSrank;
+                UtilityClass.SetActiveSafe(pOVar10, true);
+            }
+        }
+        GStack_198 = LDINNJBBFJJ.mReward_item_obj_list[0];
+        uVar1 = (LDINNJBBFJJ.mItemType);
+        if (EGAME_GOODS_TYPE.EQUIPMENT < (uVar1))
+        {
+            if ((uVar1) != (EGAME_GOODS_TYPE.EVENT_CASH))
+            {
+                Inlined.FUN_01fa4b2c(UI_Result_Sub_Reward_c_DisplayClass15_3);
+                return;
+            }
+            pTVar4 = TableManager.Instance;
+            pPVar5 = UserInfo.Instance;
+            pSVar7 = string.Format("event_item_{0:D2}", pPVar5.mEventGoodsType);
+            pTVar4.GetCommonRscUID(pSVar7);
+            pTVar4 = TableManager.Instance;
+            if ((pTVar4) != (null))
+            {
+                var GStack_198_1 = pTVar4.GetGoodsTable(GameDefine.EGAME_GOODS_TYPE.EVENT_CASH);
+                Inlined.FUN_01f91214(UI_Result_Sub_Reward_c_DisplayClass15_2);
+                return;
+            }
+        }
+        switch (LDINNJBBFJJ.mItemType)
+        {
+            case EGAME_GOODS_TYPE.NONE:
+                return;
+            case EGAME_GOODS_TYPE.CHAR:
+                GStack_258 = GStack_198.mCharObj;
+                FGIDDIALBHN.mChar.SetData(GStack_258, GameDefine.EPARTY_TYPE.USER, null);
+                pGVar11 = FGIDDIALBHN.mChar.gameObject;
+                UtilityClass.SetActiveSafe(pGVar11, true);
+                GKMEFHBPPKM_00 = FGIDDIALBHN.mEtChar.onPress;
+                EventDelegate.Set(GKMEFHBPPKM_00, UI_Result_Sub_Reward_c_DisplayClass15_0__SetReward_b__0);
+                GKMEFHBPPKM = FGIDDIALBHN.mEtChar.onRelease;
+                EventDelegate.Set(GKMEFHBPPKM, this.StopAllCoroutines);
+                break;
+            case EGAME_GOODS_TYPE.ITEM:
+                pTVar4 = TableManager.Instance;
+                var GStack_198_1 = pTVar4.GetItemInfo(GStack_198.mItemObj.mId);
+                pTVar4 = TableManager.Instance;
+                GStack_2c0 = pTVar4.GetCommonRscInfo(GStack_198_1.mCommonRscTableId);
+                this_02 = FGIDDIALBHN.mSpItem;
+                LNENGBAHBKI = UIUtilityClass.LoadAtlas(GStack_2c0.mRsc1);
+                this_02.atlas = LNENGBAHBKI;
+                FGIDDIALBHN.mSpItem.spriteName = GStack_2c0.mRsc1_Sprite;
+                this_01 = FGIDDIALBHN.mLbNum;
+                var local_2c4 = GStack_198.mItemObj.mCount;
+                pSVar7 = UtilityClass.StrFormat("x{0}", local_2c4);
+                this_01.text = pSVar7;
+                pTVar8 = FGIDDIALBHN.mSpItem.transform;
+                pTVar8 = pTVar8.parent;
+                pGVar11 = pTVar8.gameObject;
+                UtilityClass.SetActiveSafe(pGVar11, true);
+                GKMEFHBPPKM = FGIDDIALBHN.mEtItem.onClick;
+                EventDelegate.Set(GKMEFHBPPKM, UI_Result_Sub_Reward_c_DisplayClass15_1__SetReward_b__4);
+                break;
+            case EGAME_GOODS_TYPE.EQUIPMENT:
+                var pOVar10 = FGIDDIALBHN.mEquip;
+                var GStack_198_2 = GStack_198.mEquipObj;
+                GStack_2a0 = GStack_198_2;
+                pOVar10.SetData(GStack_2a0, false);
+                pGVar11 = FGIDDIALBHN.mEtEquip.gameObject;
+                UtilityClass.SetActiveSafe(pGVar11, true);
+                GKMEFHBPPKM = FGIDDIALBHN.mEtEquip.onClick;
+                EventDelegate.Set(GKMEFHBPPKM, UI_Result_Sub_Reward_c_DisplayClass15_0__SetReward_b__1);
+                break;
+        }
         return;
     }
 }

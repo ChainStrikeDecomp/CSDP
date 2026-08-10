@@ -4180,7 +4180,7 @@ public class UI_Battle : BaseMainUI
             //pUVar8.m_CachedPtr = GVar4;
             if ((GVar4) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
             {
-                this_00 = ReceiveResult_Dungeon_b__0;
+                this_00 = () => ReceiveResult_Dungeon_b__0(receiveData, GVar4);
                 OMFLOJFMKNO = Story.Enum.MainType.GameLeave;
             }
             else
@@ -4199,7 +4199,7 @@ public class UI_Battle : BaseMainUI
             //pUVar8.m_CachedPtr = GVar4;
             if ((GVar4) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
             {
-                this_00 = ReceiveResult_Dungeon_b__0;
+                this_00 = () => ReceiveResult_Dungeon_b__0(receiveData, GVar4);
                 OMFLOJFMKNO = Story.Enum.MainType.GameLeave;
             }
             else
@@ -4218,7 +4218,7 @@ public class UI_Battle : BaseMainUI
             //pUVar8.m_CachedPtr = GVar4;
             if ((GVar4) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
             {
-                this_00 = ReceiveResult_Dungeon_b__0;
+                this_00 = () => ReceiveResult_Dungeon_b__0(receiveData, GVar4);
                 OMFLOJFMKNO = Story.Enum.MainType.GameLeave;
             }
             else
@@ -4368,7 +4368,7 @@ public class UI_Battle : BaseMainUI
         }
     }
 
-    private void ReceiveResult_Dungeon_b__0(Dictionary<string, object> receiveData)
+    private void ReceiveResult_Dungeon_b__0(Dictionary<string, object> receiveData, EBATTLE_RESULT_TYPE eResult)
     {
         Story.Manager.Check(Story.Enum.MainType.GameLeave_Dialogue, () =>
         {
@@ -4401,7 +4401,22 @@ public class UI_Battle : BaseMainUI
                 if (GVar3 == ESTAGE_TYPE.STORY_STAGE)
                 {
                     // binds '(GStack_180.mRank) != (3)'
-                    this.DoFade(UI_Battle_c_DisplayClass171_2__ReceiveResult_Dungeon_b__4);
+                    this.DoFade(() =>
+                    {
+                        UPTutorialManager this_00;
+                        UIManager this_01;
+                        UI_Result_Story this_02;
+
+                        this_00 = UPTutorialManager.Instance;
+                        this_00.Skip();
+                        this_01 = UIManager.Instance;
+                        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Result_Story) as UI_Result_Story;
+                        this_02.Init();
+                        this_02.Show(eResult, receiveData, (BECLONGMKLB) != (false), (GStack_180.mRank) != BattleRank.S);
+                        this.CheckPlatformSocial();
+                        this.CheckMarketTrackingEvent();
+                        return;
+                    });
                     return;
                 }
                 else
@@ -4411,7 +4426,20 @@ public class UI_Battle : BaseMainUI
                     if (GVar3 == ESTAGE_TYPE.RIVAL)
                     {
                         // binds '(GStack_180.mRank) != (3)'
-                        this.DoFade(UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__5);
+                        this.DoFade(() =>
+                        {
+                            UIManager this_00;
+                            UI_Result_Rival this_01;
+
+                            this_00 = UIManager.Instance;
+                            if ((this_00) != (null))
+                            {
+                                this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_Rival) as UI_Result_Rival;
+                                this_01.Init();
+                                this_01.Show(eResult, receiveData);
+                                return;
+                            }
+                        });
                         return;
                     }
                     pGVar4 = GameInfo.Instance;
@@ -4421,7 +4449,22 @@ public class UI_Battle : BaseMainUI
                         return;
                     }
                     // binds '(GStack_180.mRank) != (3)'
-                    this.DoFade(UI_Battle_c_DisplayClass171_2__ReceiveResult_Dungeon_b__6);
+                    this.DoFade(() =>
+                    {
+                        UPTutorialManager this_00;
+                        UIManager this_01;
+                        UI_Result_Story this_02;
+
+                        this_00 = UPTutorialManager.Instance;
+                        this_00.Skip();
+                        this_01 = UIManager.Instance;
+                        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Result_Story) as UI_Result_Story;
+                        this_02.Init();
+                        this_02.Show(eResult, receiveData, (BECLONGMKLB) != (false), (GStack_180.mRank) != BattleRank.S);
+                        this.CheckPlatformSocial();
+                        this.CheckMarketTrackingEvent();
+                        return;
+                    });
                     return;
                 }
             });

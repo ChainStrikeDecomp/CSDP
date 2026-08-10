@@ -192,4 +192,10 @@ public class UI_Battle_Notification_Repeat : MonoBehaviour
         UtilityClass.SetActiveSafe(BGPFPBHEKJL, HMJKFJGNEOP);
         return;
     }
+
+    public void SetDepth(int MPFFGBMJENO)
+    {
+        this.DIPAEFNKOJG.depth = MPFFGBMJENO;
+        return;
+    }
 }

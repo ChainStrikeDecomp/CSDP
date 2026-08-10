@@ -3272,4 +3272,11 @@ public class UserInfo : SingletonT<UserInfo>
         }
         return;
     }
+
+    public bool IsInFriendAtSaveSlot()
+    {
+        bool bVar1;
+        bVar1 = this.NMKJEBAPNAP.IsInFriendAtSaveSlot();
+        return bVar1;
+    }
 }

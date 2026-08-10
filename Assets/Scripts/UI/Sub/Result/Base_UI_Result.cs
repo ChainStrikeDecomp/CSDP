@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Tutorial;
 using UnityEngine;
 using static GameDefine;
+using static Goto.ToMove;
 
 public class Base_UI_Result : BaseSubUI
 {
@@ -71,5 +74,169 @@ public class Base_UI_Result : BaseSubUI
         this.NMCHHCHCDLJ = this_00;
         return;
     }
+
+    public void ClickCharacter()
+    {
+        this.GotoCharacter(0, 0);
+        return;
+    }
+
+    public void ClickDungeon()
+    {
+        Goto.ToMove.ActionPack HOEKIKJFBFP;
+        UserInfo this_00;
+        GameInfo this_01;
+        Goto.ToMove.ActionPack uStack_368;
+        StageStr GStack_358;
+        FriendRepresentativeObj GStack_260;
+        FriendRepresentativeObj auStack_148;
+
+        this.DisableButtons();
+        this_00 = UserInfo.Instance;
+        auStack_148 = new();
+        GStack_260 = auStack_148;
+        this_00.mFriendRepObj = GStack_260;
+        this_01 = GameInfo.Instance;
+        GStack_358 = this_01.CurrentStage;
+        uStack_368 = new();
+        Inlined.FUN_01c238e4(ref uStack_368, Goto.Type.StageNotReady, GStack_358.mID, 0);
+        HOEKIKJFBFP = uStack_368;
+        UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NEXT_STAGE);
+        return;
+    }
+
+    public void ClickLobby()
+    {
+        ActionPack HOEKIKJFBFP;
+        UserInfo this_00;
+        ActionPack uStack_270;
+        FriendRepresentativeObj GStack_260;
+        FriendRepresentativeObj auStack_148;
+
+        this.DisableButtons();
+        this_00 = UserInfo.Instance;
+        auStack_148 = new();
+        GStack_260 = auStack_148;
+        this_00.mFriendRepObj = GStack_260;
+        uStack_270 = new();
+        Inlined.FUN_01c238e4(ref uStack_270, Goto.Type.Lobby, 0, 0);
+        HOEKIKJFBFP = uStack_270;
+        UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NEXT_STAGE);
+        return;
+    }
+
+    public void ClickNext()
+    {
+        ActionPack HOEKIKJFBFP;
+        UserInfo this_00;
+        GameInfo this_01;
+        ActionPack uStack_368;
+        StageStr GStack_358;
+        FriendRepresentativeObj GStack_260;
+        FriendRepresentativeObj auStack_148;
+
+        this.DisableButtons();
+        this_00 = UserInfo.Instance;
+        auStack_148 = new();
+        GStack_260 = auStack_148;
+        this_00.mFriendRepObj = GStack_260;
+        this_01 = GameInfo.Instance;
+        GStack_358 = this_01.CurrentStage;
+        uStack_368 = new();
+        Inlined.FUN_01c238e4(ref uStack_368, Goto.Type.StageReady, GStack_358.mNext_stage, 0);
+        HOEKIKJFBFP = uStack_368;
+        UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NEXT_STAGE);
+        return;
+    }
+
+    public void ClickPrev()
+    {
+        ActionPack HOEKIKJFBFP;
+        UserInfo this_00;
+        GameInfo this_01;
+        ActionPack uStack_368;
+        StageStr GStack_358;
+        FriendRepresentativeObj GStack_260;
+        FriendRepresentativeObj auStack_148;
+
+        this.DisableButtons();
+        this_00 = UserInfo.Instance;
+        auStack_148 = new();
+        GStack_260 = auStack_148;
+        this_00.mFriendRepObj = GStack_260;
+        this_01 = GameInfo.Instance;
+        GStack_358 = this_01.CurrentStage;
+        uStack_368 = new();
+        Inlined.FUN_01c238e4(ref uStack_368, Goto.Type.StageReady, GStack_358.mPrev_stage, 0);
+        HOEKIKJFBFP = uStack_368;
+        UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NEXT_STAGE);
+        return;
+    }
+
+    public void ClickReGame()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ClickRetry()
+    {
+        ActionPack HOEKIKJFBFP;
+        bool bVar1;
+        UserInfo this_00;
+        GameInfo pGVar2;
+        UI_Result_Sub_RepeatBattle x;
+        ChapterStr GStack_2f8;
+        FriendRepresentativeObj GStack_270;
+        FriendRepresentativeObj GStack_158;
+
+        this.DisableButtons();
+        this_00 = UserInfo.Instance;
+        GStack_158 = new();
+        GStack_270 = GStack_158;
+        this_00.mFriendRepObj = GStack_270;
+        pGVar2 = GameInfo.Instance;
+        GStack_2f8 = pGVar2.CurrentChapter;
+        if ((GStack_2f8.mType) == ChapterType.Cronous)
+        {
+            pGVar2 = GameInfo.Instance;
+            bVar1 = pGVar2.IsPlayingCronusSeriesBattle();
+            if (!(bVar1))
+            {
+                x = this.HBIILPJGMLF;
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    bVar1 = this.HBIILPJGMLF.IsCheckedRepeatBattle();
+                    if (bVar1)
+                    {
+                        pGVar2 = GameInfo.Instance;
+                        bVar1 = pGVar2.IsPlayingCronusSeriesBattle();
+                        if (!(bVar1))
+                        {
+                            pGVar2 = GameInfo.Instance;
+                            pGVar2.StartCronusSeriesBattle();
+                        }
+                    }
+                    else
+                    {
+                        bVar1 = UIUtilityClass.IsValidCronousSeriesBattle(0);
+                        if (bVar1)
+                        {
+                            pGVar2 = GameInfo.Instance;
+                            pGVar2.TurnOffCronusSeriesBattle();
+                        }
+                    }
+                }
+            }
+        }
+        pGVar2 = GameInfo.Instance;
+        var GStack_158_1 = pGVar2.CurrentStage;
+        ActionPack GStack_2f8_1 = new();
+        Inlined.FUN_01c238e4(ref GStack_2f8_1, Goto.Type.StageReady, GStack_158_1.mID, 0);
+        HOEKIKJFBFP = GStack_2f8_1;
+        UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NEXT_STAGE);
+        return;
+    }
+
 
 }

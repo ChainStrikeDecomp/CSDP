@@ -50,4 +50,9 @@ public class UI_Result_Guild_Battle_God : Base_UI_Result
     {
         throw new NotImplementedException();
     }
+
+    internal void ShowPractice(EBATTLE_RESULT_TYPE sUCCESS)
+    {
+        throw new NotImplementedException();
+    }
 }

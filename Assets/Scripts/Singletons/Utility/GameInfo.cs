@@ -1615,4 +1615,19 @@ public class GameInfo : SingletonT<GameInfo>
         }
         return;
     }
+
+    public void AddReward_RepeatBattle(RewardItemObj LDINNJBBFJJ, Action GLNKIHPMOCK)
+    {
+        RepeatReward local_60;
+        if (((this.BHDLHGANHID) != (false)) || ((this.KBLCNPMOKDM) != (false)))
+        {
+            local_60 = new();
+            local_60.mRewardItemObj = LDINNJBBFJJ;
+            local_60.mState = RepeatReward.eSTATE.NONE;
+            local_60.mOnRemove = GLNKIHPMOCK;
+            this.MFCAHDGJIBG.Add(local_60);
+        }
+        return;
+    }
+
 }

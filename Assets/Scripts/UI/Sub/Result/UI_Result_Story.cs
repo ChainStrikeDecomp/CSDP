@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
+using static UI_Battle_Timebar;
 using static UPResourceManager;
 
 [CanBack] // 0x00DFFF20-0x00DFFF34
@@ -520,7 +521,11 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         pTVar1 = pTVar1.Find("Tooltip_Position");
         pLVar13 = pUVar9.onPress;
         // binds pTVar1
-        EventDelegate.Set(pLVar13, UI_Result_Story_c_DisplayClass41_0__InitButtons_b__0);
+        EventDelegate.Set(pLVar13, () =>
+        {
+            this.CreateGoal(pTVar1, (this.MFHAKFHFIPE) != (false));
+            return;
+        });
         pLVar13 = pUVar9.onRelease;
         EventDelegate.Set(pLVar13, this.DeleteGoal);
         pTVar1 = pUVar9.transform;
@@ -536,7 +541,11 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         var pOVar10 = pTVar1.Find("Tooltip_Position");
         pLVar13 = pUVar9.onPress;
         // binds pOVar10
-        EventDelegate.Set(pLVar13, UI_Result_Story_c_DisplayClass41_0__InitButtons_b__1);
+        EventDelegate.Set(pLVar13, () =>
+        {
+            this.CreateGoal(pOVar10, (this.MFHAKFHFIPE) != (false));
+            return;
+        });
         pLVar13 = pUVar9.onRelease;
         EventDelegate.Set(pLVar13, this.DeleteGoal);
         pTVar1 = pUVar9.transform;
@@ -549,7 +558,16 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         pTVar1 = pTVar1.Find("Root/Group_Result Info/Group_Result/Button_Stats");
         var pUVar9_1 = pTVar1.GetComponent<UIButton>();
         pLVar13 = pUVar9_1.onClick;
-        EventDelegate.Set(pLVar13, UI_Result_Story_c__InitButtons_b__41_2);
+        EventDelegate.Set(pLVar13, () =>
+        {
+            UIManager this_00;
+            UI_Result_Stats this_01;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_Stats) as UI_Result_Stats;
+            this_01.Init(UI_Result_Stats.eTYPE.NORMAL);
+            return;
+        });
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Root/Group_Result Info/Group_Result/Button_Stats/Label");
         pUVar4 = pTVar1.GetComponent<UILabel>();
@@ -560,7 +578,16 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         pTVar1 = pTVar1.Find("Root/Group_Result Info/Group_Result - Defeat/Button_Stats");
         pUVar9_1 = pTVar1.GetComponent<UIButton>();
         pLVar13 = pUVar9_1.onClick;
-        EventDelegate.Set(pLVar13, UI_Result_Story_c__InitButtons_b__41_3);
+        EventDelegate.Set(pLVar13, () =>
+        {
+            UIManager this_00;
+            UI_Result_Stats this_01;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_Stats) as UI_Result_Stats;
+            this_01.Init(UI_Result_Stats.eTYPE.NORMAL);
+            return;
+        });
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Root/Group_Result Info/Group_Result - Defeat/Button_Stats/Label");
         pUVar4 = pTVar1.GetComponent<UILabel>();
@@ -899,4 +926,12 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         return;
     }
 
+    public void DeleteGoal()
+    {
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Story);
+        return;
+    }
 }

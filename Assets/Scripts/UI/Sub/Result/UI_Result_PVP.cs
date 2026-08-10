@@ -177,7 +177,7 @@ public class UI_Result_PVP : Base_UI_Result
             var uVar3 = pPVar6.mPrevHonorPoint;
             var iVar4 = this.GetDailyHonorCount(GDCDAPAAKAG);
             var pGVar7 = GameInfo.Instance;
-            pGVar7.AddReward_RepeatBattle_1(0, 0, 0, 0, ABGAJNCDLLL == EBATTLE_RESULT_TYPE.SUCCESS, ABGAJNCDLLL != EBATTLE_RESULT_TYPE.SUCCESS, w22, iVar3, (iVar1 - uVar3) - iVar4);
+            pGVar7.AddReward_RepeatBattle_1(0, 0, 0, 0, ABGAJNCDLLL == EBATTLE_RESULT_TYPE.SUCCESS ? 1 : 0, ABGAJNCDLLL != EBATTLE_RESULT_TYPE.SUCCESS ? 1 : 0, w22, iVar3, (iVar1 - uVar3) - iVar4);
         }
         routine = this.StartEffect();
         this.StartCoroutine(routine);

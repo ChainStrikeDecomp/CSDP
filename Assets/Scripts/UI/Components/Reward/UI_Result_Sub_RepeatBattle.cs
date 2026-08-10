@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
@@ -48,7 +49,47 @@ public class UI_Result_Sub_RepeatBattle : MonoBehaviour
         pUVar3.value = bVar1;
         pUVar5 = this.MOKNJOMKKFL.GetComponent<UIButton>();
         GKMEFHBPPKM = pUVar5.onClick;
-        EventDelegate.Set(GKMEFHBPPKM, UI_Result_Sub_RepeatBattle__Awake_b__2_0);
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            bool bVar2;
+            GameInfo this_00;
+            UIManager this_01;
+            UI_Result_Repeat_Option this_02;
+            Action this_03;
+            CommonMessageBox this_04;
+            TableManager pTVar3;
+            string NIALLLEJJJA;
+            string AACDGMKJPIM;
+            ChapterStr GStack_c8;
+
+            bVar2 = this.MOKNJOMKKFL.value;
+            if (bVar2)
+            {
+                bVar2 = UIUtilityClass.IsValidRepeatStage();
+                if (!(bVar2))
+                {
+                    this_00 = GameInfo.Instance;
+                    GStack_c8 = this_00.CurrentChapter;
+                    if ((GStack_c8.mType) != ChapterType.Event)
+                    {
+                        this_04 = CommonMessageBox.Instance;
+                        pTVar3 = TableManager.Instance;
+                        NIALLLEJJJA = pTVar3.GetDescription("battleready0058");
+                        pTVar3 = TableManager.Instance;
+                        AACDGMKJPIM = pTVar3.GetDescription("battleready0059");
+                        if ((this_04) != (null))
+                        {
+                            this_04.ShowOk(NIALLLEJJJA, AACDGMKJPIM, string.Empty, UI_Result_Sub_RepeatBattle__Awake_b__2_2);
+                            return;
+                        }
+                    }
+                }
+                this_01 = UIManager.Instance;
+                this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Result_Repeat_Option) as UI_Result_Repeat_Option;
+                this_02.Init(UI_Result_Sub_RepeatBattle__Awake_b__2_1);
+            }
+            return;
+        });
         if ((GStack_148.mBattle_repeat) < (1))
         {
             this_03 = this.gameObject;
@@ -81,4 +122,106 @@ public class UI_Result_Sub_RepeatBattle : MonoBehaviour
         this_03.SetActive(bVar1);
         return;
     }
+
+    public void SetResult(EBATTLE_RESULT_TYPE ABGAJNCDLLL)
+    {
+        int iVar2;
+        bool bVar3;
+        GameInfo pGVar4;
+        GameObject pGVar5;
+        UI_Battle pUVar6;
+        bool uVar9;
+        StageStr local_148;
+        SaveData_RepeatOption local_50;
+
+        local_50 = new();
+        pGVar4 = GameInfo.Instance;
+        var local_148_1 = pGVar4.CurrentChapter;
+        if ((local_148_1.mBattle_repeat) < (1))
+        {
+            pGVar5 = this.gameObject;
+            if ((pGVar5) != (null))
+            {
+                pGVar5.SetActive(false);
+                return;
+            }
+            return;
+        }
+        pGVar4 = GameInfo.Instance;
+        local_148 = pGVar4.CurrentStage;
+        if ((local_148.mTicket_type) != EGAME_GOODS_TYPE.PVE_TICKET)
+        {
+            pGVar4 = GameInfo.Instance;
+            local_148_1 = pGVar4.CurrentChapter;
+            if ((local_148_1.mType) != ChapterType.Event)
+            {
+                pGVar4 = GameInfo.Instance;
+                local_148_1 = pGVar4.CurrentChapter;
+                if ((local_148_1.mType) != ChapterType.Awaken_Material)
+                {
+                    pGVar5 = this.gameObject;
+                    if ((pGVar5) != (null))
+                    {
+                        pGVar5.SetActive(false);
+                        return;
+                    }
+                    return;
+                }
+            }
+        }
+        if ((ABGAJNCDLLL) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
+        {
+            pGVar5 = this.gameObject;
+        }
+        else
+        {
+            pGVar4 = GameInfo.Instance;
+            local_148_1 = pGVar4.CurrentChapter;
+            pGVar5 = this.gameObject;
+            if ((local_148_1.mType) != (ChapterType.Event))
+            {
+                pGVar5.SetActive(false);
+                pGVar4 = GameInfo.Instance;
+                local_50 = pGVar4.LoadRepeatOption();
+                uVar9 = local_50.Equals(new SaveData_RepeatOption());
+                if ((!uVar9) && !local_50.mIgnoreDepeat)
+                {
+                    pUVar6 = UI_Battle.Instance;
+                    pUVar6.TurnOff_RepeatBattle();
+                }
+                pGVar4 = GameInfo.Instance;
+                bVar3 = pGVar4.IsPlayingRepeatBattle();
+                if (bVar3)
+                {
+                    pUVar6 = UI_Battle.Instance;
+                    pUVar6.SetActive_RepeatBattleBlock(true);
+                    pUVar6 = UI_Battle.Instance;
+                    pUVar6.SetPanelDepth_RepeatBattle(0x3e9);
+                }
+                else
+                {
+                    pUVar6 = UI_Battle.Instance;
+                    pUVar6.SetActive_RepeatBattle(false);
+                }
+                return;
+            }
+        }
+        pGVar5.SetActive(true);
+        pGVar4 = GameInfo.Instance;
+        bVar3 = pGVar4.IsPlayingRepeatBattle();
+        if (bVar3)
+        {
+            pUVar6 = UI_Battle.Instance;
+            pUVar6.SetActive_RepeatBattleBlock(true);
+            pUVar6 = UI_Battle.Instance;
+            pUVar6.SetPanelDepth_RepeatBattle(0x3e9);
+        }
+        else
+        {
+            pUVar6 = UI_Battle.Instance;
+            pUVar6.SetActive_RepeatBattle(false);
+        }
+        return;
+    }
+
 }
