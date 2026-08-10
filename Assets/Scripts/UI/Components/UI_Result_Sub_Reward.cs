@@ -260,7 +260,6 @@ public class UI_Result_Sub_Reward : MonoBehaviour
 
     public void SetRewards(Dictionary<string, object> GDCDAPAAKAG, EBATTLE_RESULT_TYPE ABGAJNCDLLL)
     {
-        byte bVar1;
         int iVar3;
         bool bVar4;
         bool bVar5;
@@ -269,18 +268,14 @@ public class UI_Result_Sub_Reward : MonoBehaviour
         object value;
         List<object> pLVar8;
         Dictionary<string, object> pDVar10;
-        object pOVar11;
         TimeController pTVar12;
         UITweener[] pUVar13;
         bool uVar16;
-        UI_Result_Sub_Reward pUVar17;
-        Action this_01;
         List<object> this_02;
         TableManager pTVar19;
         string pSVar20;
         GameInfo pGVar21;
         List<RewardItemObj.Item> pLVar22;
-        Action pAVar23;
         uint uVar24;
         Reward[] pUVar25;
         float[] pSVar26;
@@ -318,25 +313,55 @@ public class UI_Result_Sub_Reward : MonoBehaviour
         if (bVar4)
         {
             pLVar8 = GDCDAPAAKAG["additional_reward_list"] as List<object>;
-            iVar6 = pLVar8.Count;
-            if ((iVar6) < (1))
+            if (pLVar8 == null)
             {
+                bVar4 = false;
                 uVar31 = 0;
+                pUVar25 = this.HHKMPDFEDAG;
+                pGVar27 = pUVar25[0].mGoThis;
+                UtilityClass.SetActiveSafe(pGVar27, true);
+                pUVar25 = this.HHKMPDFEDAG;
+                UtilityClass.SetActiveSafe(pUVar25[0].mGoNone, true);
+                pUVar25 = this.HHKMPDFEDAG;
+                UtilityClass.SetActiveSafe(pUVar25[0].mGoNotOpen, false);
             }
             else
             {
-                uVar31 = 0;
-                iVar30 = 0;
-                do
+                iVar6 = pLVar8.Count;
+                if ((iVar6) < (1))
                 {
-                    pDVar10 = pLVar8[iVar30] as Dictionary<string, object>;
-                    GVar38 = ServerObjectParser.ParseRewardItemObj(pDVar10, false);
-                    if (GVar38.mItemType == EGAME_GOODS_TYPE.ITEM)
+                    uVar31 = 0;
+                }
+                else
+                {
+                    uVar31 = 0;
+                    iVar30 = 0;
+                    do
                     {
-                        pTVar19 = TableManager.Instance;
-                        var local_1c8 = GVar38.mReward_item_obj_list[0];
-                        var local_218 = pTVar19.GetItemInfo(local_1c8.mItemObj.mId);
-                        if ((local_218.mTableID) != (0))
+                        pDVar10 = pLVar8[iVar30] as Dictionary<string, object>;
+                        GVar38 = ServerObjectParser.ParseRewardItemObj(pDVar10, false);
+                        if (GVar38.mItemType == EGAME_GOODS_TYPE.ITEM)
+                        {
+                            pTVar19 = TableManager.Instance;
+                            var local_1c8 = GVar38.mReward_item_obj_list[0];
+                            var local_218_3 = pTVar19.GetItemInfo(local_1c8.mItemObj.mId);
+                            if ((local_218_3.mTableID) != (0))
+                            {
+                                this.InsertToInven(GVar38);
+                                pUVar25 = this.HHKMPDFEDAG;
+                                UStack_280 = pUVar25[uVar31];
+                                this.SetReward(UStack_280, GVar38, false, uVar31);
+                                pGVar21 = GameInfo.Instance;
+                                pGVar21.AddReward_RepeatBattle(GVar38, UI_Result_Sub_Reward_c_DisplayClass11_0__SetRewards_b__0);
+                                pSVar26 = this.PDPPBNOMDCB;
+                                fVar36 = pSVar26[uVar31];
+                                pTVar12 = TimeController.Instance;
+                                fVar35 = pTVar12.GetCurrentGameSpeed();
+                                SoundHelper.Play("se_battle_result_02", (fVar36) / (fVar35));
+                                uVar31 = (uVar31) + (1);
+                            }
+                        }
+                        else
                         {
                             this.InsertToInven(GVar38);
                             pUVar25 = this.HHKMPDFEDAG;
@@ -351,41 +376,29 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                             SoundHelper.Play("se_battle_result_02", (fVar36) / (fVar35));
                             uVar31 = (uVar31) + (1);
                         }
-                    }
-                    else
-                    {
-                        this.InsertToInven(GVar38);
-                        pUVar25 = this.HHKMPDFEDAG;
-                        UStack_280 = pUVar25[uVar31];
-                        this.SetReward(UStack_280, GVar38, false, uVar31);
-                        pGVar21 = GameInfo.Instance;
-                        pGVar21.AddReward_RepeatBattle(GVar38, UI_Result_Sub_Reward_c_DisplayClass11_0__SetRewards_b__0);
-                        pSVar26 = this.PDPPBNOMDCB;
-                        fVar36 = pSVar26[uVar31];
-                        pTVar12 = TimeController.Instance;
-                        fVar35 = pTVar12.GetCurrentGameSpeed();
-                        SoundHelper.Play("se_battle_result_02", (fVar36) / (fVar35));
-                        uVar31 = (uVar31) + (1);
-                    }
-                    iVar30 = (iVar30) + (1);
-                    iVar6 = pLVar8.Count;
-                } while ((iVar30) < (iVar6));
-            }
-            iVar6 = pLVar8.Count;
-            bVar4 = true;
-            if ((iVar6) == (0))
-            {
-                goto LAB_01f8af7c;
+                        iVar30 = (iVar30) + (1);
+                        iVar6 = pLVar8.Count;
+                    } while ((iVar30) < (iVar6));
+                }
+                iVar6 = pLVar8.Count;
+                bVar4 = true;
+                if ((iVar6) == (0))
+                {
+                    pUVar25 = this.HHKMPDFEDAG;
+                    pGVar27 = pUVar25[0].mGoThis;
+                    UtilityClass.SetActiveSafe(pGVar27, true);
+                    pUVar25 = this.HHKMPDFEDAG;
+                    UtilityClass.SetActiveSafe(pUVar25[0].mGoNone, true);
+                    pUVar25 = this.HHKMPDFEDAG;
+                    UtilityClass.SetActiveSafe(pUVar25[0].mGoNotOpen, false);
+                }
             }
         }
         else
         {
-        LAB_01f8af70:
             pLVar8 = null;
-        LAB_01f8af78:
             bVar4 = false;
             uVar31 = 0;
-        LAB_01f8af7c:
             pUVar25 = this.HHKMPDFEDAG;
             pGVar27 = pUVar25[0].mGoThis;
             UtilityClass.SetActiveSafe(pGVar27, true);
@@ -428,10 +441,11 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                 }
                 uVar24 = (uVar24) + (1);
             }
-            goto LAB_01f8b0d4;
+        } 
+        else
+        {
+            local_2f8 = null;
         }
-        local_2f8 = null;
-    LAB_01f8b0d4:
         pUVar28 = this.AOKMGKLPDOE;
         pUVar28.Reposition();
         bVar5 = GDCDAPAAKAG.ContainsKey("first_clear_reward");
@@ -464,8 +478,8 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                     {
                         pTVar19 = TableManager.Instance;
                         var local_1c8 = GVar38.mReward_item_obj_list[0];
-                        var local_218 = pTVar19.GetItemInfo(local_1c8.mItemObj.mId);
-                        if ((local_218.mTableID) != (0))
+                        var local_218_3 = pTVar19.GetItemInfo(local_1c8.mItemObj.mId);
+                        if ((local_218_3.mTableID) != (0))
                         {
                             this.InsertToInven(GVar38);
                             pOVar18.Add(GVar38);
@@ -536,7 +550,7 @@ public class UI_Result_Sub_Reward : MonoBehaviour
             GVar38 = ServerObjectParser.ParseRewardItemObj(local_2f8, false);
             iVar32 = local_84;
             pLVar22 = GVar38.mReward_item_obj_list;
-            uVar31_1 = (GVar38);
+            uVar31_1 = (GVar38.mItemType);
             if ((uVar31_1) < (EGAME_GOODS_TYPE.PVP_TICKET))
             {
                 if ((uVar31_1) == (EGAME_GOODS_TYPE.GOLD))
@@ -579,7 +593,7 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                         GVar38 = ServerObjectParser.ParseRewardItemObj(pDVar10, false);
                         iVar3 = local_84;
                         pLVar22 = GVar38.mReward_item_obj_list;
-                        uVar31_1 = (GVar38);
+                        uVar31_1 = (GVar38.mItemType);
                         if ((uVar31_1) < EGAME_GOODS_TYPE.PVP_TICKET)
                         {
                             if ((uVar31_1) == (EGAME_GOODS_TYPE.GOLD))
