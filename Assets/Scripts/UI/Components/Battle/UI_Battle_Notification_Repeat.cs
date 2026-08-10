@@ -184,4 +184,12 @@ public class UI_Battle_Notification_Repeat : MonoBehaviour
         UtilityClass.ChangeLayersRecursively(AFLMBLNFPKE, IBNNNEKJJJF);
         return;
     }
+
+    public void SetBlock(bool HMJKFJGNEOP)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.OGHGCODMBDN;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, HMJKFJGNEOP);
+        return;
+    }
 }

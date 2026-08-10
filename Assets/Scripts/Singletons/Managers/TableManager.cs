@@ -17497,4 +17497,14 @@ Load_LocalTableData_Binary_Top:
         this_02 = this.KGBJKFBFDKJ;
         return this_02.Find((LGMPNDOONNL) => LGMPNDOONNL.mId == BOPIODIANLI);
     }
+
+    internal ChapterStr GetSeasonalSchedule(int v1, int v2)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal bool IsSeasonOpened_LocalTime(ChapterStr local_220)
+    {
+        throw new NotImplementedException();
+    }
 }

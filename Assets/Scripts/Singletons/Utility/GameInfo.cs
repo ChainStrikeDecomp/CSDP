@@ -1598,4 +1598,21 @@ public class GameInfo : SingletonT<GameInfo>
         this_00[key] = local_a0;
         return;
     }
+
+    public void AddReward_RepeatBattle_1(int ADBLFDBCEHE, int MDKNCCLALFM, int PKPGMHBPMEI, int OCPOLAHBDAN, int OIEOKCOBHNG, int OLOHLNCODGG, int GAKNNNIAMLB, int EFJNFCBLEFK, int NJAKHGCPHCN)
+    {
+        if ((((this.BHDLHGANHID) != (false)) || ((this.KBLCNPMOKDM) != (false))) || ((this.KLJONAEBOIA) != (false)))
+        {
+            this.JDEKKFECMJF = GAKNNNIAMLB;
+            this.HAJEOANJKDA = (this.HAJEOANJKDA) + (ADBLFDBCEHE);
+            this.JIILCIFAGGL = (this.JIILCIFAGGL) + (MDKNCCLALFM);
+            this.ONGODLFINME = (this.ONGODLFINME) + (PKPGMHBPMEI);
+            this.JFHBHNEKAOE = (this.JFHBHNEKAOE) + (OCPOLAHBDAN);
+            this.DGEOKBEHAKI = (this.DGEOKBEHAKI) + (NJAKHGCPHCN);
+            this.LLMJCFCOMAD = (this.LLMJCFCOMAD) + (OIEOKCOBHNG);
+            this.BDADMCMONIA = (this.BDADMCMONIA) + (OLOHLNCODGG);
+            this.HMNMIBOPMGE = EFJNFCBLEFK;
+        }
+        return;
+    }
 }

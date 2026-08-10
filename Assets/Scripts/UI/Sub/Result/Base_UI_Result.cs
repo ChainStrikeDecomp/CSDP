@@ -56,7 +56,7 @@ public class Base_UI_Result : BaseSubUI
     }
 
 
-    public new void OnDestroy()
+    public virtual new void OnDestroy()
     {
         this.StopAllCoroutines();
         return;

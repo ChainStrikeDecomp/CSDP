@@ -4368,11 +4368,63 @@ public class UI_Battle : BaseMainUI
         }
     }
 
-    private void ReceiveResult_Dungeon_b__0()
+    private void ReceiveResult_Dungeon_b__0(Dictionary<string, object> receiveData)
     {
         Story.Manager.Check(Story.Enum.MainType.GameLeave_Dialogue, () =>
         {
-            Story.Manager.Check(Story.Enum.MainType.GameLeave_Movie, UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__3);
+            Story.Manager.Check(Story.Enum.MainType.GameLeave_Movie, () =>
+            {
+                bool bVar2;
+                GameDefine.ESTAGE_TYPE GVar3;
+                GameInfo pGVar4;
+                GameInfo this_01;
+                Dictionary<string, object> HHHAAPFAKPI;
+                Dictionary<string, object> pDVar6;
+                DungeonStageObj GStack_180;
+                StageStr GStack_148;
+
+                pGVar4 = GameInfo.Instance;
+                this_01 = GameInfo.Instance;
+                GStack_148 = this_01.CurrentStage;
+                GStack_180 = pGVar4.GetStageInProgress(GStack_148.mID);
+                pDVar6 = receiveData;
+                bVar2 = pDVar6.ContainsKey("dungeon_stage_info");
+                if (bVar2)
+                {
+                    pGVar4 = GameInfo.Instance;
+                    pDVar6 = receiveData;
+                    HHHAAPFAKPI = pDVar6["dungeon_stage_info"] as Dictionary<string, object>;
+                    pGVar4.UpdateClearedStage(HHHAAPFAKPI);
+                }
+                pGVar4 = GameInfo.Instance;
+                GVar3 = pGVar4.GetStageType();
+                if (GVar3 == ESTAGE_TYPE.STORY_STAGE)
+                {
+                    // binds '(GStack_180.mRank) != (3)'
+                    this.DoFade(UI_Battle_c_DisplayClass171_2__ReceiveResult_Dungeon_b__4);
+                    return;
+                }
+                else
+                {
+                    pGVar4 = GameInfo.Instance;
+                    GVar3 = pGVar4.GetStageType();
+                    if (GVar3 == ESTAGE_TYPE.RIVAL)
+                    {
+                        // binds '(GStack_180.mRank) != (3)'
+                        this.DoFade(UI_Battle_c_DisplayClass171_1__ReceiveResult_Dungeon_b__5);
+                        return;
+                    }
+                    pGVar4 = GameInfo.Instance;
+                    GVar3 = pGVar4.GetStageType();
+                    if (GVar3 != ESTAGE_TYPE.WEEK)
+                    {
+                        return;
+                    }
+                    // binds '(GStack_180.mRank) != (3)'
+                    this.DoFade(UI_Battle_c_DisplayClass171_2__ReceiveResult_Dungeon_b__6);
+                    return;
+                }
+            });
             return;
         });
         return;
@@ -4676,6 +4728,12 @@ public class UI_Battle : BaseMainUI
     public void CheckMarketTrackingEvent()
     {
         throw new NotImplementedException();
+    }
+
+    public void SetPanelDepth_RepeatBattle(int MPFFGBMJENO)
+    {
+        this.FFHHALMAMLF.SetDepth(MPFFGBMJENO);
+        return;
     }
 
 }

@@ -148,16 +148,38 @@ public class UI_Result_WorldBoss : Base_UI_Result // TypeDefIndex: 7937
         {
             this_01 = NetworkManager.Instance;
             BMNGCPCMGPJ = new HttpData_GetWorldBossAttackMain();
-            this_02 = UI_Result_WorldBoss__CustomBackFunction_b__6_0;
+            this_01.SendPacket(BMNGCPCMGPJ, (KPKFOPLHEJN) =>
+            {
+                WorldBossAttackManager pAVar1;
+
+                this.EEOBOJLICMO = false;
+                pAVar1 = WorldBossAttackManager.Instance;
+                pAVar1.mDicWorldBossAttackMainRecv = KPKFOPLHEJN;
+                pAVar1 = WorldBossAttackManager.Instance;
+                pAVar1.mVisit = false;
+                base.ClickDungeon();
+                return;
+            }, true);
+            return;
         }
         else
         {
             this_01 = NetworkManager.Instance;
             BMNGCPCMGPJ = new HttpData_GetWorldBossMain();
-            this_02 = UI_Result_WorldBoss__CustomBackFunction_b__6_1;
+            this_01.SendPacket(BMNGCPCMGPJ, (KPKFOPLHEJN) =>
+            {
+                WorldBossManager pAVar1;
+
+                this.EEOBOJLICMO = false;
+                pAVar1 = WorldBossManager.Instance;
+                pAVar1.mDicWorldBossMainRecv = KPKFOPLHEJN;
+                pAVar1 = WorldBossManager.Instance;
+                pAVar1.mVisit = false;
+                base.ClickDungeon();
+                return;
+            }, true);
+            return;
         }
-        this_01.SendPacket(BMNGCPCMGPJ, this_02, true);
-        return;
     }
 
 

@@ -152,4 +152,39 @@ public class PvPManager : MonoSingletonT<PvPManager>
     {
         throw new NotImplementedException();
     }
+
+    public int GetNeedPvpTicket()
+    {
+        int iVar1;
+        TableManager pTVar2;
+        List<StageStr> this_00;
+        int index;
+        StageStr local_138;
+
+        pTVar2 = TableManager.Instance;
+        var local_138_1 = pTVar2.GetChapter(GameDefine.ChapterType.PVP, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        pTVar2 = TableManager.Instance;
+        this_00 = pTVar2.GetStageList(local_138_1.mID);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return 0;
+            }
+            local_138 = this_00[index];
+            if ((local_138.mStage_type) == ESTAGE_TYPE.PVP_STAGE)
+            {
+                break;
+            }
+            index = (index) + (1);
+        }
+        if ((this_00) != (null))
+        {
+            local_138 = this_00[index];
+            return local_138.mTicket_value;
+        }
+        return 0;
+    }
 }
