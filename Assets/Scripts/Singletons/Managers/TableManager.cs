@@ -17507,4 +17507,45 @@ Load_LocalTableData_Binary_Top:
     {
         throw new NotImplementedException();
     }
+
+    public int GetCharacterMaxLevel(int KLNBJIGCNCJ, int MGDMOKAMCKF)
+    {
+        bool bVar1;
+        string message;
+        CharacterTableStr local_e8;
+
+        if ((MGDMOKAMCKF) < (1))
+        {
+            bVar1 = this.mCharacterTableDictionary.ContainsKey(KLNBJIGCNCJ);
+            if (bVar1)
+            {
+                local_e8 = this.mCharacterTableDictionary[KLNBJIGCNCJ];
+                return local_e8.mMaxLevel;
+            }
+            else
+            {
+                message = string.Concat("Not Exist Character (ID:", KLNBJIGCNCJ, ") in CharacterTable");
+                LogClass.DebugLogError(message, null);
+                return 1;
+            }
+        }
+        else
+        {
+            return this.GetUltimateTable(MGDMOKAMCKF).mMax_level;
+        }
+    }
+
+    public int GetNeedExp(int GJBNPDOIFKG, int OMAHPJCPLCM)
+    {
+        int iVar1;
+        CharacterExpTableStr GVar2;
+        CharGradeTable GStack_178;
+        CharacterTableStr GStack_f8;
+
+        GStack_f8 = this.GetCharacterTable(GJBNPDOIFKG);
+        GStack_178 = this.GetCharGradeTable(GStack_f8.mBorn_grade, GStack_f8.mGrade, GStack_f8.mAttackRangeTableID, GStack_f8.mLegendType);
+        GVar2 = this.BJIJLIBGIFC[GStack_178.mChar_exp];
+        iVar1 = GVar2.mNeedExpValueByLevel[OMAHPJCPLCM];
+        return iVar1;
+    }
 }

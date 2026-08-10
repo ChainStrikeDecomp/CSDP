@@ -238,5 +238,81 @@ public class Base_UI_Result : BaseSubUI
         return;
     }
 
+    public void DisableButtons()
+    {
+        bool bVar1;
+        UPTutorialManager this_00;
+        BoxCollider[] pUVar2;
+        int uVar5;
+        int iVar4;
 
+        this_00 = UPTutorialManager.Instance;
+        bVar1 = this_00.IsRunning;
+        if (bVar1)
+        {
+            pUVar2 = this.LOOBBJGDEEF.GetComponentsInChildren<BoxCollider>();
+            if (((pUVar2) != (null)) && pUVar2.Length > 0)
+            {
+                uVar5 = 0;
+                do
+                {
+                    pUVar2[uVar5].enabled = false;
+                    iVar4 = pUVar2.Length;
+                    uVar5 = (uVar5) + (1);
+                } while ((uVar5) < (iVar4));
+            }
+        }
+        return;
+    }
+
+    public void GotoCharacter(int GJFGDJHLAGM, int PLLDLJHECJA)
+    {
+        ActionPack HOEKIKJFBFP;
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UserInfo this_01;
+        FriendRepresentativeObj GStack_280;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_character");
+        if (!(bVar1))
+        {
+            this.DisableButtons();
+            this_01 = UserInfo.Instance;
+            FriendRepresentativeObj uStack_168 = new();
+            if ((this_01) != (null))
+            {
+                GStack_280 = uStack_168;
+                this_01.mFriendRepObj = GStack_280;
+                pTVar2 = TableManager.Instance;
+                if ((pTVar2) != (null))
+                {
+                    bVar1 = pTVar2.IsBlockedFunctionControl("135_7_3");
+                    if (bVar1)
+                    {
+                        GJFGDJHLAGM = 0;
+                        PLLDLJHECJA = 0;
+                    }
+                    ActionPack uStack_168_1 = new();
+                    Inlined.FUN_01c238e4(ref uStack_168_1, Goto.Type.Char, GJFGDJHLAGM, PLLDLJHECJA);
+                    HOEKIKJFBFP = uStack_168_1;
+                    UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NEXT_STAGE);
+                    return;
+                }
+            }
+        }
+        this_00 = CommonMessageBox.Instance;
+        pTVar2 = TableManager.Instance;
+        if ((pTVar2) != (null))
+        {
+            NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+            if ((this_00) != (null))
+            {
+                this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+                return;
+            }
+        }
+    }
 }

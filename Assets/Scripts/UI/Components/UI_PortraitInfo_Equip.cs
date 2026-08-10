@@ -1,4 +1,5 @@
 using UnityEngine;
+using static GameDefine;
 
 public class UI_PortraitInfo_Equip : MonoBehaviour
 {
@@ -222,4 +223,79 @@ public class UI_PortraitInfo_Equip : MonoBehaviour
     {
         throw new System.NotImplementedException();
     }
+
+    public void SetData(EquipmentObj DKEENLDPPDI, bool EPLLLKGOCIE)
+    {
+        int iVar1;
+        bool bVar2;
+        int iVar3;
+        TableManager pTVar4;
+        string pSVar5;
+        GameObject pGVar6;
+        UISprite pUVar9;
+        UILabel pUVar10;
+        UISprite[] pUVar11;
+        Object x;
+        int[] pIVar12;
+        int uVar13;
+        EquipmentObj GStack_1c8;
+        int local_17c;
+        EquipmentObj GStack_178;
+        EquipmentMainStr GStack_130;
+        EquipmentMainStr GStack_c8;
+
+        this.Show(true);
+        pTVar4 = TableManager.Instance;
+        GStack_c8 = pTVar4.GetEquipmentMainTable(DKEENLDPPDI.mID);
+        GStack_130 = GStack_c8;
+        this.SetData_1(GStack_130, false);
+        pIVar12 = DKEENLDPPDI.mSub_opt_value_list;
+        pUVar9 = this.KHMNBGHIMDF;
+        pSVar5 = UIUtilityClass.GetSpriteName_EquipBackground(pIVar12.Length);
+        pUVar9.spriteName = pSVar5;
+        pUVar10 = this.PDEIGAGHPCD;
+        bVar2 = pUVar10 != null;
+        if (bVar2)
+        {
+            pUVar10 = this.PDEIGAGHPCD;
+            GStack_178 = DKEENLDPPDI;
+            local_17c = UIUtilityClass.GetEquipEnchant(GStack_178);
+            pSVar5 = UtilityClass.StrFormat("+{0}", local_17c);
+            pUVar10.text = pSVar5;
+            pGVar6 = this.PDEIGAGHPCD.gameObject;
+            GStack_1c8 = DKEENLDPPDI;
+            iVar3 = UIUtilityClass.GetEquipEnchant(GStack_1c8);
+            UtilityClass.SetActiveSafe(pGVar6, (iVar3) != (0));
+        }
+        uVar13 = 0;
+        while (true)
+        {
+            if ((this.MCAHEPGLOOO.Length) <= (uVar13))
+            {
+                var uVar13_1 = DKEENLDPPDI.mMain_opt_type;
+                this.SetOption(uVar13_1 == EEQUIPMENT_STAT_TYPE.ATTACK_RATE || uVar13_1 == EEQUIPMENT_STAT_TYPE.DEFENSE_RATE || uVar13_1 == EEQUIPMENT_STAT_TYPE.HP_RATE);
+                x = this.FGJMAIIAEPM;
+                bVar2 = x != null;
+                if (bVar2)
+                {
+                    pGVar6 = this.FGJMAIIAEPM;
+                    pTVar4 = TableManager.Instance;
+                    GStack_c8 = pTVar4.GetEquipmentMainTable(DKEENLDPPDI.mID);
+                    pGVar6.SetActive((GStack_c8.mIsWorldBoss) != (false));
+                }
+                return;
+            }
+            pUVar11 = this.MCAHEPGLOOO;
+            if ((pUVar11.Length) <= (uVar13))
+            {
+                break;
+            }
+            pUVar9 = pUVar11[uVar13];
+            iVar1 = DKEENLDPPDI.mEnchantLevel;
+            pSVar5 = UIUtilityClass.GetSpriteName_Grade((iVar1) == (0x10));
+            pUVar9.spriteName = pSVar5;
+            uVar13 = (uVar13) + (1);
+        }
+    }
+
 }

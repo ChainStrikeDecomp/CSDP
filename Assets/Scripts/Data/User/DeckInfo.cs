@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 using System.Linq;
+using MiniJSON;
 
 public class DeckInfo
 {
@@ -551,4 +552,66 @@ public class DeckInfo
             index = (index) + (1);
         } while (true);
     }
+
+    public bool IsInFriendAtSaveSlot()
+    {
+        int iVar1;
+        string json;
+        AllSaveData OFLHNHKBCNO;
+        GameInfo this_00;
+        List<ArrangedChar> this_01;
+        List<SaveSlot> this_02;
+        int iVar2;
+        SaveData GVar3;
+        SaveSlot GVar4;
+        ArrangedChar GStack_158;
+
+        json = LocalPlayerData.GetString(LocalPlayerData.Type.SLOT_BATCH_NORMAL);
+        OFLHNHKBCNO = JsonUtility.FromJson<GameDefine.AllSaveData>(json);
+        GVar3 = this.GetMySaveData(OFLHNHKBCNO.mUserDatas);
+        this_02 = GVar3.mSlots;
+        this_00 = GameInfo.Instance;
+        var GStack_158_1 = this_00.CurrentStage;
+        this_01 = new();
+        iVar2 = 0;
+        do
+        {
+            iVar1 = this_02.Count;
+            if ((iVar1) <= (iVar2))
+            {
+                iVar2 = 0;
+                do
+                {
+                    iVar1 = this_01.Count;
+                    if ((iVar1) <= (iVar2))
+                    {
+                        return false;
+                    }
+                    GStack_158 = this_01[iVar2];
+                    iVar2 = (iVar2) + (1);
+                } while ((GStack_158.mIsFriend) == (false));
+                return true;
+            }
+            GVar4 = this_02[iVar2];
+            if ((GStack_158_1.mSave_slot) == (GVar4.mSlotNum))
+            {
+                GVar4 = this_02[iVar2];
+                this_01 = GVar4.mArrangedChars;
+                iVar2 = 0;
+                do
+                {
+                    iVar1 = this_01.Count;
+                    if ((iVar1) <= (iVar2))
+                    {
+                        return false;
+                    }
+                    GStack_158 = this_01[iVar2];
+                    iVar2 = (iVar2) + (1);
+                } while ((GStack_158.mIsFriend) == (false));
+                return true;
+            }
+            iVar2 = (iVar2) + (1);
+        } while (true);
+    }
+
 }
