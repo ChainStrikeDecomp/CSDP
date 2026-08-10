@@ -224,4 +224,8 @@ public class UI_Result_Sub_RepeatBattle : MonoBehaviour
         return;
     }
 
+    internal bool IsCheckedRepeatBattle()
+    {
+        throw new NotImplementedException();
+    }
 }

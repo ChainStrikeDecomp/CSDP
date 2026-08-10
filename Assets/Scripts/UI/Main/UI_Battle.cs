@@ -4779,4 +4779,8 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
+    internal void SetActive_RepeatBattle(bool v)
+    {
+        throw new NotImplementedException();
+    }
 }

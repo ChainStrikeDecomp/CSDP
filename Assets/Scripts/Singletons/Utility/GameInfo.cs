@@ -1630,4 +1630,13 @@ public class GameInfo : SingletonT<GameInfo>
         return;
     }
 
+    internal void StartCronusSeriesBattle()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void TurnOffCronusSeriesBattle()
+    {
+        throw new NotImplementedException();
+    }
 }

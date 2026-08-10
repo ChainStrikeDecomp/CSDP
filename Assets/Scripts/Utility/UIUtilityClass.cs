@@ -2711,4 +2711,9 @@ public class UIUtilityClass
         }
         return auStack_1c0_1.mPortraitSprite;
     }
+
+    internal static bool IsValidCronousSeriesBattle(int v)
+    {
+        throw new NotImplementedException();
+    }
 }
