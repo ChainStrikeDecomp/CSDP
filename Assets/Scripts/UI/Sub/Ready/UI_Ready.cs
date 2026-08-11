@@ -217,7 +217,7 @@ public class UI_Ready : Base_UI_Ready
         {
             pUVar15 = pTVar4.GetComponent<UISprite>();
             this.GEEGEJJPFEB = pUVar15;
-            this.SetCurTicket();
+            base.SetCurTicket();
             pTVar4 = this.transform;
             pTVar4 = pTVar4.Find("Black/Sprite");
             pUVar15 = pTVar4.GetComponent<UISprite>();

@@ -93,7 +93,7 @@ public class UI_Result_Challenge : Base_UI_Result
         pTVar1 = pTVar1.Find("Root/Goods_Info/Icon");
         pUVar7 = pTVar1.GetComponent<UISprite>();
         this.GEEGEJJPFEB = pUVar7;
-        this.SetCurTicket();
+        base.SetCurTicket();
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Root/Background");
         pUVar7 = pTVar1.GetComponent<UISprite>();
@@ -105,11 +105,6 @@ public class UI_Result_Challenge : Base_UI_Result
         pUVar8 = pGVar5.AddComponent<UI_Result_Sub_RepeatBattle>();
         this.HBIILPJGMLF = pUVar8;
         return;
-    }
-
-    private void SetCurTicket()
-    {
-        throw new NotImplementedException();
     }
 
     private void InitChars()
@@ -164,15 +159,10 @@ public class UI_Result_Challenge : Base_UI_Result
             this_00.DoUserExpEffect(GDCDAPAAKAG);
             return;
         });
-        this.SetBackImageAndSoundByResult(ABGAJNCDLLL);
+        base.SetBackImageAndSoundByResult(ABGAJNCDLLL);
         this.HBIILPJGMLF.SetResult(ABGAJNCDLLL);
-        this.SetCurTicket();
+        base.SetCurTicket();
         return;
-    }
-
-    private void SetBackImageAndSoundByResult(EBATTLE_RESULT_TYPE aBGAJNCDLLL)
-    {
-        throw new NotImplementedException();
     }
 
     private IEnumerator StartEffect()

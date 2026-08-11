@@ -119,7 +119,7 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         pTVar1 = pTVar1.Find("Root/Goods_Info/Icon");
         pUVar8 = pTVar1.GetComponent<UISprite>();
         this.GEEGEJJPFEB = pUVar8;
-        this.SetCurTicket();
+        base.SetCurTicket();
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Root/Background");
         pUVar8 = pTVar1.GetComponent<UISprite>();
@@ -173,7 +173,7 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         });
         base.SetBackImageAndSoundByResult(this.JOEPFJACBNN);
         this.HBIILPJGMLF.SetResult(this.JOEPFJACBNN);
-        this.SetCurTicket();
+        base.SetCurTicket();
         return;
     }
 

@@ -134,13 +134,8 @@ public class UI_Result_Rival : Base_UI_Result
         this.StartCoroutine(routine);
         pGVar2 = this.PGDINMDGFLL.gameObject;
         UtilityClass.SetActiveSafe(pGVar2, (ABGAJNCDLLL) != (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS));
-        this.SetBackImageAndSoundByResult(ABGAJNCDLLL);
+        base.SetBackImageAndSoundByResult(ABGAJNCDLLL);
         return;
-    }
-
-    private void SetBackImageAndSoundByResult(EBATTLE_RESULT_TYPE aBGAJNCDLLL)
-    {
-        throw new System.NotImplementedException();
     }
 
     private IEnumerator StartEffect()

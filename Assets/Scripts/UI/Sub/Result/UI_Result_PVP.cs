@@ -181,7 +181,7 @@ public class UI_Result_PVP : Base_UI_Result
         }
         routine = this.StartEffect();
         this.StartCoroutine(routine);
-        this.SetBackImageAndSoundByResult(ABGAJNCDLLL);
+        base.SetBackImageAndSoundByResult(ABGAJNCDLLL);
         pPVar5 = PvPManager.Instance;
         pPVar5.CheckRefreshList(ABGAJNCDLLL);
         this_00 = GameInfo.Instance;
@@ -195,11 +195,6 @@ public class UI_Result_PVP : Base_UI_Result
         pUVar7 = UI_Battle.Instance;
         pUVar7.SetPanelDepth_RepeatBattle(0x3e9);
         return;
-    }
-
-    private void SetBackImageAndSoundByResult(EBATTLE_RESULT_TYPE aBGAJNCDLLL)
-    {
-        throw new NotImplementedException();
     }
 
     private IEnumerator StartEffect()
