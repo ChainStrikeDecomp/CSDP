@@ -205,7 +205,15 @@ public class UI_Popup_Equip_Result : BaseSubUI
         pTVar5 = pTVar5.Find("Btn_Sell");
         pUVar6 = pTVar5.GetComponent<UIButton>();
         pLVar25 = pUVar6.onClick;
-        EventDelegate.Set(pLVar25, UI_Popup_Equip_Result_c_DisplayClass5_0__Init_b__0);
+        EventDelegate.Set(pLVar25, () =>
+        {
+            EquipmentObj GStack_b0;
+
+            var auStack_68 = DKEENLDPPDI;
+            GStack_b0 = auStack_68;
+            this.ClickSell(GStack_b0, MGCFOAADLMH);
+            return;
+        });
         pTVar5 = pUVar6.transform;
         pTVar5 = pTVar5.Find("Label");
         pUVar8 = pTVar5.GetComponent<UILabel>();
@@ -234,12 +242,27 @@ public class UI_Popup_Equip_Result : BaseSubUI
         pSVar10 = Inlined.FUN_024e6208(iStack_64, "N0");
         pUVar8.text = pSVar10;
         pLVar25 = pUVar6.onClick;
-        EventDelegate.Set(pLVar25, UI_Popup_Equip_Result_c_DisplayClass5_0__Init_b__1);
+        EventDelegate.Set(pLVar25, () =>
+        {
+            EquipmentObj GStack_b0;
+
+            var auStack_68 = DKEENLDPPDI;
+            GStack_b0 = auStack_68;
+            this.ClickDismantle(GStack_b0, MGCFOAADLMH);
+            return;
+        });
         pTVar5 = this.transform;
         pTVar5 = pTVar5.Find("Btn_Exit");
         pUVar6 = pTVar5.GetComponent<UIButton>();
         pLVar25 = pUVar6.onClick;
-        EventDelegate.Set(pLVar25, UI_Popup_Equip_Result_c__Init_b__5_2);
+        EventDelegate.Set(pLVar25, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Equip_Result);
+            return;
+        });
         pTVar5 = this.transform;
         pTVar5 = pTVar5.Find("UI_Popup_Equip_Result_Btn_Lock");
         pUVar19 = pTVar5.GetComponent<UIToggle>();
@@ -264,7 +287,15 @@ public class UI_Popup_Equip_Result : BaseSubUI
         else
         {
             var pUVar20_1 = pGVar12.GetComponent<UIButton>();
-            EventDelegate.Set(pUVar20_1.onClick, UI_Popup_Equip_Result_c_DisplayClass5_0__Init_b__4);
+            EventDelegate.Set(pUVar20_1.onClick, () =>
+            {
+                EquipmentObj GStack_b0;
+
+                var auStack_68 = DKEENLDPPDI;
+                GStack_b0 = auStack_68;
+                this.ClickLock(GStack_b0);
+                return;
+            });
         }
         pTVar5 = this.transform;
         pTVar5 = pTVar5.Find("UI_Popup_Equip_Result_Btn_Get");
@@ -280,7 +311,14 @@ public class UI_Popup_Equip_Result : BaseSubUI
             pGVar12 = pUVar6.gameObject;
             pGVar12.SetActive(true);
             pLVar25 = pUVar6.onClick;
-            EventDelegate.Set(pLVar25, UI_Popup_Equip_Result_c_DisplayClass5_0__Init_b__3);
+            EventDelegate.Set(pLVar25, () =>
+            {
+                UIManager this_00;
+
+                this_00 = UIManager.Instance;
+                this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Equip_Result);
+                return;
+            });
         }
         else
         {

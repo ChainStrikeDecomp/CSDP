@@ -459,4 +459,23 @@ public class Base_UI_Result : BaseSubUI
         }
         return;
     }
+
+    public void ClickEventShop()
+    {
+        ActionPack HOEKIKJFBFP;
+        bool bVar1;
+        GameInfo this_00;
+
+        this_00 = GameInfo.Instance;
+        bVar1 = this_00.IsPlayingRepeatBattle();
+        if (!(bVar1))
+        {
+            ActionPack uStack_30 = new();
+            Inlined.FUN_01c238e4(ref uStack_30, Goto.Type.Shop_Event, 0, 0);
+            HOEKIKJFBFP = uStack_30;
+            UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NEXT_STAGE);
+        }
+        return;
+    }
+
 }

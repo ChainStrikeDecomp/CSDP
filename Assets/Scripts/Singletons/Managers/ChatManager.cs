@@ -746,6 +746,29 @@ public class ChatManager : MonoSingletonT<ChatManager>
                 yield return HNDLHAEMIJF; continue;
             }
         }
-
     }
+
+    public bool IsActive()
+    {
+        bool bVar2;
+        UIManager this_00;
+        BaseSubUI x;
+        GameObject this_01;
+
+        this_00 = UIManager.Instance;
+        x = this_00.GetSubUI(UIManager.eSUB_UI.UI_Community_Chat) as UI_Community_Chat;
+        bVar2 = x != null;
+        if (!(bVar2))
+        {
+            return false;
+        }
+        this_01 = x.gameObject;
+        if ((this_01) != (null))
+        {
+            bVar2 = this_01.activeSelf;
+            return bVar2;
+        }
+        return false;
+    }
+
 }
