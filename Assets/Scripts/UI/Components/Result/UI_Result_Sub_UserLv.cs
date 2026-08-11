@@ -302,4 +302,28 @@ public class UI_Result_Sub_UserLv : MonoBehaviour
             yield return HNDLHAEMIJF; continue;
         }
     }
+
+    public int GetGainedExp(int HOBAECHIJCC, int OAHOMMCKAIB, int FCHHGHJKABH, int MJILEADMBMK)
+    {
+        TableManager this_00;
+        int iVar1;
+        UserExpStr GStack_68;
+
+        if ((HOBAECHIJCC) < (OAHOMMCKAIB))
+        {
+            iVar1 = 0;
+            do
+            {
+                this_00 = TableManager.Instance;
+                GStack_68 = this_00.GetUserLevel(HOBAECHIJCC);
+                HOBAECHIJCC = (HOBAECHIJCC) + (1);
+                iVar1 = (GStack_68.mExp) + (iVar1);
+            } while ((OAHOMMCKAIB) != (HOBAECHIJCC));
+        }
+        else
+        {
+            iVar1 = 0;
+        }
+        return ((MJILEADMBMK) - (FCHHGHJKABH)) + (iVar1);
+    }
 }

@@ -61,7 +61,14 @@ public class UI_Result_Stats : BaseSubUI
         pTVar1 = pTVar1.Find("Btn_Exit");
         var pUVar3_1 = pTVar1.GetComponent<UIButton>();
         GKMEFHBPPKM = pUVar3_1.onClick;
-        EventDelegate.Set(GKMEFHBPPKM, UI_Result_Stats_c__Init_b__1_0);
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Result_Stats);
+            return;
+        });
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Top_Menu/Btn_Tab1/Background/Label");
         pUVar4 = pTVar1.GetComponent<UILabel>();

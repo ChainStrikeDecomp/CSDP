@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static GameDefine;
 
@@ -324,4 +325,41 @@ public static class SoundHelper
         return iVar2 != 0;
     }
 
+    public static void Stop_1(string IKDDFLFAMGN)
+    {
+        List<string> pLVar3;
+        bool bVar4;
+        int iVar5;
+        TableManager this_01;
+        string pSVar6;
+        string value;
+        UPSoundManager this_00;
+
+        // this might be wrong!
+        bVar4 = string.IsNullOrEmpty(IKDDFLFAMGN);
+        if (!(bVar4))
+        {
+            this_01 = TableManager.Instance;
+            var auStack_80 = this_01.GetSoundTable(IKDDFLFAMGN);
+            pLVar3 = auStack_80.mListFileName;
+            bVar4 = string.IsNullOrEmpty(auStack_80.mTextID);
+            if (bVar4)
+            {
+                pSVar6 = string.Concat("find not id in sound.xlsx table!! - ", IKDDFLFAMGN);
+                LogClass.DebugLogWarning(pSVar6, null);
+            }
+            else if ((auStack_80.mListFileName != null) && auStack_80.mListFileName.Count != 0)
+            {
+                iVar5 = auStack_80.mListFileName.Count;
+                value = auStack_80.mListFileName[0];
+                bVar4 = string.IsNullOrEmpty(value);
+                if (!(bVar4))
+                {
+                    this_00 = UPSoundManager.Instance;
+                    this_00.Stop(auStack_80.mType);
+                }
+            }
+        }
+        return;
+    }
 }

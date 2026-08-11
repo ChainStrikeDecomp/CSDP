@@ -997,7 +997,15 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
                     uVar4 = (uVar4) + (1);
                 }
                 GKMEFHBPPKM = this_02.KBAIKKALGIM.onFinished;
-                EventDelegate.Set(GKMEFHBPPKM, UI_Result_Story__StartEffect_b__49_0);
+                EventDelegate.Set(GKMEFHBPPKM, () =>
+                {
+                    UIManager this_00;
+
+                    this_00 = UIManager.Instance;
+                    this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                    this.FinishSequence();
+                    return;
+                });
                 this_02.KBAIKKALGIM.Play(true);
                 uVar4 = 0;
                 while (true)

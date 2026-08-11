@@ -1626,4 +1626,65 @@ public static class Inlined
         param_1.mValue1 = param_3;
         param_1.mValue2 = param_4;
     }
+
+    public static bool FUN_01b27aa8(QuestAchievementObj param_1)
+    {
+        if (((0) < (param_1.mID)) && (((param_1.mReward_ID) != (0)) || ((param_1.mCondition_Value) < (param_1.mGoalValue))))
+        {
+            return (param_1.mReward_ID) == (0);
+        }
+        return false;
+    }
+
+    public static bool FUN_01b27b14(QuestAchievementObj param_1)
+    {
+        if ((0) < (param_1.mID))
+        {
+            return (param_1.mReward_ID) != (0);
+        }
+        return false;
+    }
+
+    public static void FUN_01f91214(int param_1, UI_Result_Sub_Reward.Reward param_2, RewardItemObj.Item param_3)
+    {
+        var pTVar1 = TableManager.Instance;
+        var pPVar2 = UserInfo.Instance;
+        var param_13 = pPVar2.mEventGoodsType;
+        var mNameDesStr = string.Format("event_item_{0:D2}", param_13);
+        var mDescriptionStr = string.Format("event_item_description_{0:D2}", param_13);
+        var mResourceID = param_1;
+        var stack20 = pTVar1.GetCommonRscInfo(param_1);
+        var LNENGBAHBKI = stack20.mRsc1_Sprite;
+        var LNENGBAHBKI_00 = UIUtilityClass.LoadAtlas(stack20.mRsc1);
+        param_2.mSpItem.atlas = LNENGBAHBKI_00;
+        param_2.mSpItem.spriteName = LNENGBAHBKI;
+        var param_11 = param_3.mItemObj.mCount;
+        var this_00 = param_2.mLbNum;
+        var pSVar3 = UtilityClass.StrFormat("x{0}", param_11);
+        this_00.text = pSVar3;
+        UtilityClass.SetActiveSafe(param_2.mSpItem.transform.parent.gameObject, true);
+        EventDelegate.Set(param_2.mEtItem.onClick, UI_Result_Sub_Reward_c_DisplayClass15_2__SetReward_b__5);
+    }
+
+    public static void FUN_01fa4b2c(EGAME_GOODS_TYPE param_1, UI_Result_Sub_Reward.Reward param_2, RewardItemObj.Item param_3)
+    {
+        var pTVar1 = TableManager.Instance;
+        var goodsTable = pTVar1.GetGoodsTable(param_1);
+        var stack20 = pTVar1.GetCommonRscInfo(goodsTable.mResourceID);
+        var LNENGBAHBKI = stack20.mRsc1_Sprite;
+        var LNENGBAHBKI_00 = UIUtilityClass.LoadAtlas(stack20.mRsc1);
+        param_2.mSpItem.atlas = LNENGBAHBKI_00;
+        param_2.mSpItem.spriteName = LNENGBAHBKI;
+        var param_11 = param_3.mItemObj.mCount;
+        var this_00 = param_2.mLbNum;
+        var pSVar3 = UtilityClass.StrFormat("x{0}", param_11);
+        this_00.text = pSVar3;
+        UtilityClass.SetActiveSafe(param_2.mSpItem.transform.parent.gameObject, true);
+        EventDelegate.Set(param_2.mEtItem.onPress, UI_Result_Sub_Reward_c_DisplayClass15_3__SetReward_b__6);
+    }
+
+    internal static string FUN_0120842c(float param_1, string param_2)
+    {
+        return param_1.ToString(param_2, NumberFormatInfo.CurrentInfo);
+    }
 }

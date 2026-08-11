@@ -786,18 +786,18 @@ public class UI_Result_Sub_Reward : MonoBehaviour
         {
             if ((uVar1) != (EGAME_GOODS_TYPE.EVENT_CASH))
             {
-                Inlined.FUN_01fa4b2c(UI_Result_Sub_Reward_c_DisplayClass15_3);
+                Inlined.FUN_01fa4b2c(LDINNJBBFJJ.mItemType, FGIDDIALBHN, GStack_198);
                 return;
             }
             pTVar4 = TableManager.Instance;
             pPVar5 = UserInfo.Instance;
             pSVar7 = string.Format("event_item_{0:D2}", pPVar5.mEventGoodsType);
-            pTVar4.GetCommonRscUID(pSVar7);
+            var rscID = pTVar4.GetCommonRscUID(pSVar7);
             pTVar4 = TableManager.Instance;
             if ((pTVar4) != (null))
             {
                 var GStack_198_1 = pTVar4.GetGoodsTable(GameDefine.EGAME_GOODS_TYPE.EVENT_CASH);
-                Inlined.FUN_01f91214(UI_Result_Sub_Reward_c_DisplayClass15_2);
+                Inlined.FUN_01f91214(rscID, FGIDDIALBHN, GStack_198);
                 return;
             }
         }
@@ -888,7 +888,15 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                         this_01 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Equip_Result) as UI_Popup_Equip_Result;
                         if ((this_01) != (null))
                         {
-                            this_01.Init(pGVar7, UI_Result_Sub_Reward_c_DisplayClass15_0__SetReward_b__2, LCGDOCKGKMG, this.SetEquipLock, false);
+                            this_01.Init(pGVar7, () =>
+                            {
+                                UI_Result_Sub_Reward.Reward UStack_f0;
+
+                                var auStack_88 = FGIDDIALBHN;
+                                UStack_f0 = auStack_88;
+                                this.RemoveSlot(UStack_f0);
+                                return;
+                            }, LCGDOCKGKMG, this.SetEquipLock, false);
                             return;
                         }
                     }
@@ -896,7 +904,15 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                     this_02 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Relic_Result) as UI_Popup_Relic_Result;
                     if ((this_02) != (null))
                     {
-                        this_02.Init(pGVar7, UI_Result_Sub_Reward_c_DisplayClass15_0__SetReward_b__3);
+                        this_02.Init(pGVar7, () =>
+                        {
+                            UI_Result_Sub_Reward.Reward UStack_f0;
+
+                            var auStack_88 = FGIDDIALBHN;
+                            UStack_f0 = auStack_88;
+                            this.RemoveSlot(UStack_f0);
+                            return;
+                        });
                         return;
                     }
                 });
@@ -954,7 +970,10 @@ public class UI_Result_Sub_Reward : MonoBehaviour
             if ((pTVar3) != (null))
             {
                 PNKODJJAHCG = pTVar3.GetDescription("day_daily_reward_03");
-                this_02.Init(GAFAKDPMIEG, JOPFAMBEBEI, LDINNJBBFJJ, UI_Result_Sub_Reward_c_DisplayClass18_0__ShowRewardRecursive_b__0, 0, PNKODJJAHCG);
+                this_02.Init(GAFAKDPMIEG, JOPFAMBEBEI, LDINNJBBFJJ, () =>
+                {
+                    this.ShowRewardRecursive(BMGJAIKDNCB);
+                }, 0, PNKODJJAHCG);
                 if ((BMGJAIKDNCB) != (null))
                 {
                     BMGJAIKDNCB.RemoveAt(0);
@@ -962,5 +981,31 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                 }
             }
         }
+    }
+
+    public void SetEquipLock(int LCGDOCKGKMG, bool FBLHDFJALGJ)
+    {
+        bool bVar1;
+        Reward[] pUVar3;
+        UI_PortraitInfo_Equip pUVar4;
+        GameObject this_00;
+
+        pUVar3 = this.HHKMPDFEDAG;
+        pUVar4 = pUVar3[LCGDOCKGKMG].mEquip;
+        bVar1 = pUVar4 != null;
+        if (bVar1)
+        {
+            pUVar3 = this.HHKMPDFEDAG;
+            this_00 = pUVar3[LCGDOCKGKMG].mGoThis;
+            bVar1 = this_00.activeSelf;
+            if (bVar1)
+            {
+                pUVar3 = this.HHKMPDFEDAG;
+                pUVar4 = pUVar3[LCGDOCKGKMG].mEquip;
+                pUVar4.LockItem(FBLHDFJALGJ);
+                return;
+            }
+        }
+        return;
     }
 }

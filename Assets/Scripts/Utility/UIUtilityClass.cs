@@ -2716,4 +2716,16 @@ public class UIUtilityClass
     {
         throw new NotImplementedException();
     }
+
+    public static int GetEquipEnchant(EquipmentObj DKEENLDPPDI)
+    {
+        int iVar1;
+
+        iVar1 = 0xf;
+        if ((DKEENLDPPDI.mEnchantLevel) != (0x10))
+        {
+            iVar1 = DKEENLDPPDI.mEnchantLevel;
+        }
+        return iVar1;
+    }
 }

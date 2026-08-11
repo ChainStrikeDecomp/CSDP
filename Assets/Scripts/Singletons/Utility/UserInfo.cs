@@ -3300,4 +3300,15 @@ public class UserInfo : SingletonT<UserInfo>
         return;
     }
 
+    public void SetUserExp(int BMGBLMLAIHM)
+    {
+        this.ALLJPPADCJC.mExp = BMGBLMLAIHM;
+        return;
+    }
+
+    public void SetUserLevel(int ABHFMFJJJKM)
+    {
+        this.ALLJPPADCJC.mLevel = ABHFMFJJJKM;
+        return;
+    }
 }
