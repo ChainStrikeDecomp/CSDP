@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using static GameDefine;
 
@@ -88,4 +90,14 @@ public class UI_Result_Sub_UserLv : MonoBehaviour
         this._IKDFODBMCFJ_k__BackingField = false;
         return;
     }
+
+    public void DoUserExpEffect(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        IEnumerator routine;
+
+        routine = this.StartUserExp(GDCDAPAAKAG);
+        this.StartCoroutine(routine);
+        return;
+    }
+
 }

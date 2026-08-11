@@ -1,4 +1,4 @@
-using Quest.Enum;
+﻿using Quest.Enum;
 using Quest.Struct;
 using Quest.Table;
 using Story;
@@ -974,6 +974,134 @@ namespace Quest
         public static int[] GetArrayCountByWorkType()
         {
             throw new NotImplementedException();
+        }
+
+        public static List<CountSet> GetCountedList()
+        {
+            HighCond EDHMHILKEAO;
+            int LNENGBAHBKI;
+            int DACPJPKFMAG;
+            WorkType BJNMJLJEPAF;
+            bool bVar1;
+            int iVar2;
+            List<CountSet> this_02;
+            bool uVar3;
+            CountSet pDVar4;
+            object[] args;
+            string message;
+            CountSet this_00;
+            List<CountSet> pLVar8;
+            int index;
+            Dictionary<HighCond, List<CountSet>> this_01;
+
+            this_02 = new();
+            this_01 = Manager.PFCELJJIAIJ;
+            var local_f8 = this_01.GetEnumerator();
+            var local_90 = local_f8;
+            uVar3 = local_90.MoveNext();
+            do
+            {
+                if (!uVar3)
+                {
+                    return this_02;
+                }
+                index = 0;
+                while (true)
+                {
+                    var local_a0 = local_90.Current;
+                    pLVar8 = local_a0.Value;
+                    iVar2 = pLVar8.Count;
+                    if ((iVar2) <= (index))
+                    {
+                        break;
+                    }
+                    local_a0 = local_90.Current;
+                    pLVar8 = local_a0.Value;
+                    pDVar4 = pLVar8[index];
+                    if ((0) < (pDVar4.mValue))
+                    {
+                        EDHMHILKEAO = (HighCond) pDVar4.mCondType;
+                        LNENGBAHBKI = (pDVar4.mCondValue);
+                        bVar1 = Manager.CheckCondition(EDHMHILKEAO, LNENGBAHBKI);
+                        if (bVar1)
+                        {
+                            if ((pDVar4.mWorkType) == WorkType.Quest)
+                            {
+                                iVar2 = (pDVar4.mID);
+                                var local_f8_1 = Manager.Get(iVar2);
+                                var local_d0 = local_f8_1;
+                                bVar1 = Inlined.FUN_01b27aa8(local_d0);
+                                if (!(bVar1))
+                                {
+                                    index = (index) + (1);
+                                    continue;
+                                }
+                            }
+                            args = new object[4];
+                            args[0] = pDVar4.mID;
+                            local_a0 = local_90.Current;
+                            var local_fc = local_a0.Key;
+                            args[1] = local_fc;
+                            var local_100 = pDVar4.mValue;
+                            args[2] = local_100;
+                            var local_104 = (pDVar4.mCondValue);
+                            args[3] = local_104;
+                            message = string.Format("�?�?� 결과 카�?��?? �?보 : {0} | {1} | {2}/{3}", args);
+                            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_QUEST, 0, null);
+                            iVar2 = pDVar4.mValue;
+                            DACPJPKFMAG = (pDVar4.mID);
+                            BJNMJLJEPAF = pDVar4.mWorkType;
+                            this_00 = new(DACPJPKFMAG, iVar2, 0, 0, BJNMJLJEPAF);
+                            this_02.Add(this_00);
+                        }
+                    }
+                    index = (index) + (1);
+                }
+                uVar3 = local_90.MoveNext();
+            } while (true);
+        }
+
+        private static QuestAchievementObj Get(int DACPJPKFMAG)
+        {
+            return GINANJDKLAK.Find((JPEPGIHBKDG) => JPEPGIHBKDG.mID == DACPJPKFMAG);
+        }
+
+        public static bool CheckCondition(HighCond EDHMHILKEAO, int LNENGBAHBKI)
+        {
+            bool bVar1;
+            GameInfo this_01;
+            bool uVar2;
+            UserInfo this_00;
+
+            if ((EDHMHILKEAO) == (HighCond) 150)
+            {
+                var local_138 = Manager.Get(LNENGBAHBKI);
+                var local_70 = local_138;
+                uVar2 = Inlined.FUN_01b27b14(local_70);
+                if (!uVar2)
+                {
+                    return false;
+                }
+            }
+            else if (EDHMHILKEAO == (HighCond) 129)
+            {
+                this_00 = UserInfo.Instance;
+                var local_138 = this_00.UserInfoObj;
+                if ((local_138.mLevel) < (LNENGBAHBKI))
+                {
+                    return false;
+                }
+            }
+            else if (EDHMHILKEAO == (HighCond) 102)
+            {
+                this_01 = GameInfo.Instance;
+                bVar1 = this_01.IsClearedStage(LNENGBAHBKI, true);
+                if (!(bVar1))
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
     }

@@ -17548,4 +17548,16 @@ Load_LocalTableData_Binary_Top:
         iVar1 = GVar2.mNeedExpValueByLevel[OMAHPJCPLCM];
         return iVar1;
     }
+
+    public CharGradeTable GetCharGradeTable(int AEPLIAGOBHF, int POFIFLJJOEE, int GILHBGPLAHJ, ELEGEND_CHAR_TYPE FAPCMDDKEON)
+    {
+        int iVar1;
+        iVar1 = 100000;
+        if ((FAPCMDDKEON) == (GameDefine.ELEGEND_CHAR_TYPE.NONE))
+        {
+            iVar1 = 0;
+        }
+        return this.IANNPJPEEIJ[((AEPLIAGOBHF) * (10000)) + (((POFIFLJJOEE) * (1000)) + ((GILHBGPLAHJ) + (iVar1)))];
+    }
+
 }

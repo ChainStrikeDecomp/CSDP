@@ -3631,7 +3631,7 @@ public class UI_Battle : BaseMainUI
                                 pLVar42 = nRankMissions;
                                 pLVar43 = charUids;
                                 iVar12 = nTurn;
-                                pLVar34 = Story.Manager.GetCountedList();
+                                pLVar34 = Quest.Manager.GetCountedList();
                                 this_14 = new HttpData_DayDungeonEnd(iVar13, pLVar24, pLVar42, pLVar43, iVar5, iVar12, pLVar34);
                                 this_15 = this.ReceiveResult_Dungeon;
                             }
@@ -3643,7 +3643,7 @@ public class UI_Battle : BaseMainUI
                                 pLVar42 = nRankMissions;
                                 pLVar43 = charUids;
                                 iVar12 = nTurn;
-                                pLVar34 = Story.Manager.GetCountedList();
+                                pLVar34 = Quest.Manager.GetCountedList();
                                 pUVar35 = UserInfo.Instance;
                                 var local_388_4 = pUVar35.mFriendRepObj;
                                 this_14 = new HttpData_EndDungeon(iVar13, pLVar24, pLVar42, pLVar43, iVar5, iVar12, pLVar34, local_388_4.mUser_id, pLVar17);

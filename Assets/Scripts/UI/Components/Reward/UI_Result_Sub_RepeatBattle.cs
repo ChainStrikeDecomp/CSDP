@@ -79,14 +79,21 @@ public class UI_Result_Sub_RepeatBattle : MonoBehaviour
                         AACDGMKJPIM = pTVar3.GetDescription("battleready0059");
                         if ((this_04) != (null))
                         {
-                            this_04.ShowOk(NIALLLEJJJA, AACDGMKJPIM, string.Empty, UI_Result_Sub_RepeatBattle__Awake_b__2_2);
+                            this_04.ShowOk(NIALLLEJJJA, AACDGMKJPIM, string.Empty, (_) =>
+                            {
+                                this.MOKNJOMKKFL.value = false;
+                                return;
+                            });
                             return;
                         }
                     }
                 }
                 this_01 = UIManager.Instance;
                 this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Result_Repeat_Option) as UI_Result_Repeat_Option;
-                this_02.Init(UI_Result_Sub_RepeatBattle__Awake_b__2_1);
+                this_02.Init(() =>
+                {
+                    this.MOKNJOMKKFL.value = false;
+                });
             }
             return;
         });
@@ -228,4 +235,6 @@ public class UI_Result_Sub_RepeatBattle : MonoBehaviour
     {
         throw new NotImplementedException();
     }
+
+
 }

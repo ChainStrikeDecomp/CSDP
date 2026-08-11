@@ -811,7 +811,21 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                 pGVar11 = FGIDDIALBHN.mChar.gameObject;
                 UtilityClass.SetActiveSafe(pGVar11, true);
                 GKMEFHBPPKM_00 = FGIDDIALBHN.mEtChar.onPress;
-                EventDelegate.Set(GKMEFHBPPKM_00, UI_Result_Sub_Reward_c_DisplayClass15_0__SetReward_b__0);
+                EventDelegate.Set(GKMEFHBPPKM_00, () =>
+                {
+                    int EEMBMICGNJJ;
+                    int OMAHPJCPLCM;
+                    UIManager this_00;
+                    UI_Popup_PlayerInfo this_01;
+
+                    this_00 = UIManager.Instance;
+                    this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_PlayerInfo) as UI_Popup_PlayerInfo;
+                    EEMBMICGNJJ = GStack_198.mCharObj.mID;
+                    OMAHPJCPLCM = GStack_198.mCharObj.mLevel;
+                    var auStack_1c0 = GStack_198.mCharObj;
+                    this_01.Init(EEMBMICGNJJ, OMAHPJCPLCM, false, auStack_1c0);
+                    return;
+                });
                 GKMEFHBPPKM = FGIDDIALBHN.mEtChar.onRelease;
                 EventDelegate.Set(GKMEFHBPPKM, this.StopAllCoroutines);
                 break;
@@ -833,7 +847,16 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                 pGVar11 = pTVar8.gameObject;
                 UtilityClass.SetActiveSafe(pGVar11, true);
                 GKMEFHBPPKM = FGIDDIALBHN.mEtItem.onClick;
-                EventDelegate.Set(GKMEFHBPPKM, UI_Result_Sub_Reward_c_DisplayClass15_1__SetReward_b__4);
+                EventDelegate.Set(GKMEFHBPPKM, () =>
+                {
+                    UIManager this_00;
+                    UI_Common_MaterialTooltip this_01;
+
+                    this_00 = UIManager.Instance;
+                    this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Common_MaterialTooltip) as UI_Common_MaterialTooltip;
+                    this_01.SetData(GStack_198_1);
+                    return;
+                });
                 break;
             case EGAME_GOODS_TYPE.EQUIPMENT:
                 var pOVar10 = FGIDDIALBHN.mEquip;
@@ -843,9 +866,101 @@ public class UI_Result_Sub_Reward : MonoBehaviour
                 pGVar11 = FGIDDIALBHN.mEtEquip.gameObject;
                 UtilityClass.SetActiveSafe(pGVar11, true);
                 GKMEFHBPPKM = FGIDDIALBHN.mEtEquip.onClick;
-                EventDelegate.Set(GKMEFHBPPKM, UI_Result_Sub_Reward_c_DisplayClass15_0__SetReward_b__1);
+                EventDelegate.Set(GKMEFHBPPKM, () =>
+                {
+                    TableManager this_00;
+                    UIManager pUVar3;
+                    UI_Popup_Equip_Result this_01;
+                    UI_Popup_Relic_Result this_02;
+                    EquipmentObj pGVar7;
+                    EquipmentMainStr GStack_1c8;
+
+                    this_00 = TableManager.Instance;
+                    pGVar7 = GStack_198.mEquipObj;
+                    GStack_1c8 = this_00.GetEquipmentMainTable(pGVar7.mID);
+                    if ((GStack_1c8.mEquipmentType) != EQUIPMENT_TYPE.RELIC)
+                    {
+                        if ((GStack_1c8.mEquipmentType) != EQUIPMENT_TYPE.EQUIP)
+                        {
+                            return;
+                        }
+                        pUVar3 = UIManager.Instance;
+                        this_01 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Equip_Result) as UI_Popup_Equip_Result;
+                        if ((this_01) != (null))
+                        {
+                            this_01.Init(pGVar7, UI_Result_Sub_Reward_c_DisplayClass15_0__SetReward_b__2, LCGDOCKGKMG, this.SetEquipLock, false);
+                            return;
+                        }
+                    }
+                    pUVar3 = UIManager.Instance;
+                    this_02 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Relic_Result) as UI_Popup_Relic_Result;
+                    if ((this_02) != (null))
+                    {
+                        this_02.Init(pGVar7, UI_Result_Sub_Reward_c_DisplayClass15_0__SetReward_b__3);
+                        return;
+                    }
+                });
                 break;
         }
         return;
+    }
+
+    public void RemoveSlot(UI_Result_Sub_Reward.Reward FGIDDIALBHN)
+    {
+        bool bVar1;
+        UIGrid pUVar2;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = FGIDDIALBHN.mGoThis;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = FGIDDIALBHN.mGoThis;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            pUVar2 = this.AOKMGKLPDOE;
+            pUVar2.Reposition();
+            return;
+        }
+        return;
+    }
+
+    public void ShowRewardRecursive(List<RewardItemObj> BMGJAIKDNCB)
+    {
+        int iVar2;
+        UIManager this_01;
+        UI_Popup_Reward this_02;
+        TableManager pTVar3;
+        string GAFAKDPMIEG;
+        string JOPFAMBEBEI;
+        string PNKODJJAHCG;
+        RewardItemObj LDINNJBBFJJ;
+
+        iVar2 = BMGJAIKDNCB.Count;
+        if ((iVar2) < (1))
+        {
+            return;
+        }
+        this_01 = UIManager.Instance;
+        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+        pTVar3 = TableManager.Instance;
+        if ((pTVar3) != (null))
+        {
+            GAFAKDPMIEG = pTVar3.GetDescription("day_daily_reward_02");
+            pTVar3 = TableManager.Instance;
+            JOPFAMBEBEI = pTVar3.GetDescription("day_daily_reward_04");
+            LDINNJBBFJJ = BMGJAIKDNCB[0];
+            pTVar3 = TableManager.Instance;
+            if ((pTVar3) != (null))
+            {
+                PNKODJJAHCG = pTVar3.GetDescription("day_daily_reward_03");
+                this_02.Init(GAFAKDPMIEG, JOPFAMBEBEI, LDINNJBBFJJ, UI_Result_Sub_Reward_c_DisplayClass18_0__ShowRewardRecursive_b__0, 0, PNKODJJAHCG);
+                if ((BMGJAIKDNCB) != (null))
+                {
+                    BMGJAIKDNCB.RemoveAt(0);
+                    return;
+                }
+            }
+        }
     }
 }

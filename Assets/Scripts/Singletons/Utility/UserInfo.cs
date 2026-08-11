@@ -3279,4 +3279,25 @@ public class UserInfo : SingletonT<UserInfo>
         bVar1 = this.NMKJEBAPNAP.IsInFriendAtSaveSlot();
         return bVar1;
     }
+
+    public void AddItemObj(ItemObj EFIHBIMFICB)
+    {
+        int key;
+        bool bVar1;
+        ItemObj GVar2;
+        Dictionary<int, ItemObj> this_00;
+
+        key = EFIHBIMFICB.mId;
+        bVar1 = this.EKHHMPLDNCC.ContainsKey(key);
+        this_00 = this.EKHHMPLDNCC;
+        if (!(bVar1))
+        {
+            this_00.Add(key, EFIHBIMFICB);
+            return;
+        }
+        GVar2 = this_00[key];
+        this.EKHHMPLDNCC[key] = new() { mId = EFIHBIMFICB.mId, mCount = GVar2.mCount + EFIHBIMFICB.mCount };
+        return;
+    }
+
 }

@@ -171,7 +171,7 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
             this_00.StartCoroutine(routine);
             return;
         });
-        this.SetBackImageAndSoundByResult(this.JOEPFJACBNN);
+        base.SetBackImageAndSoundByResult(this.JOEPFJACBNN);
         this.HBIILPJGMLF.SetResult(this.JOEPFJACBNN);
         this.SetCurTicket();
         return;
@@ -933,5 +933,97 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         this_00 = UIManager.Instance;
         this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Story);
         return;
+    }
+
+    public void CreateGoal(Transform NOACMEFJMLE, bool MFHAKFHFIPE)
+    {
+        UIManager this_00;
+        UI_Goal_Ready_Story this_01;
+        Transform pTVar3;
+        Vector3 value;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Goal_Ready_Story) as UI_Goal_Ready_Story;
+        this_01.Init();
+        this_01.SetData(true, MFHAKFHFIPE);
+        pTVar3 = this_01.transform;
+        pTVar3.parent = NOACMEFJMLE;
+        pTVar3 = this_01.transform;
+        value = Vector3.zero;
+        if ((pTVar3) != (null))
+        {
+            pTVar3.localPosition = value;
+            return;
+        }
+    }
+
+    public IEnumerator StartEffect()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        UIManager this_00;
+        UITweener[] pSVar1;
+        UI_Result_Story this_02;
+        List<EventDelegate> GKMEFHBPPKM;
+        ParticleSystem[] pPVar3;
+        int uVar4;
+        UITweener ppSVar5;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                this_02 = this;
+                DKPPOLODFOJ = -(1);
+                pSVar1 = this_02.GetComponentsInChildren<UITweener>(true);
+                uVar4 = 0;
+                while (true)
+                {
+                    if ((pSVar1.Length) <= (uVar4))
+                    {
+                        break;
+                    }
+                    ppSVar5 = (pSVar1[uVar4]);
+                    if ((ppSVar5.style) != (0))
+                    {
+                        ppSVar5.tweenGroup = 9999;
+                    }
+                    if ((ppSVar5.duration) == (0.0f))
+                    {
+                        ppSVar5.PlayForward();
+                        ppSVar5.tweenGroup = 9999;
+                    }
+                    uVar4 = (uVar4) + (1);
+                }
+                GKMEFHBPPKM = this_02.KBAIKKALGIM.onFinished;
+                EventDelegate.Set(GKMEFHBPPKM, UI_Result_Story__StartEffect_b__49_0);
+                this_02.KBAIKKALGIM.Play(true);
+                uVar4 = 0;
+                while (true)
+                {
+                    if ((this_02.GLODAFGNEEK.Length) <= (uVar4))
+                    {
+                        break;
+                    }
+                    pPVar3 = this_02.GLODAFGNEEK;
+                    pPVar3[uVar4].Play();
+                    uVar4 = (uVar4) + (1);
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                this_00 = UIManager.Instance;
+                if ((this_00) != (null))
+                {
+                    this_00.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
     }
 }

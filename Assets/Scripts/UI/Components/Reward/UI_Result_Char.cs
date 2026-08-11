@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using static GameDefine;
@@ -136,7 +137,12 @@ public class UI_Result_Char : MonoBehaviour
         UtilityClass.SetActiveSafe(pGVar10, false);
         if ((GStack_128.mLegendType) != (0))
         {
-            this.AFFKGKJAOPD = UI_Result_Char__SetData_b__12_0;
+            this.AFFKGKJAOPD = () =>
+            {
+                var BGPFPBHEKJL = this.BOJEDACNLGE;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                return;
+            };
         }
         pTVar7 = this.transform;
         pTVar7 = pTVar7.Find("base/Label_Lv");
@@ -259,6 +265,226 @@ public class UI_Result_Char : MonoBehaviour
                 UtilityClass.SetActiveSafe(pGVar10, false);
             }
             return;
+        }
+    }
+
+    public void DoEffect()
+    {
+        IEnumerator routine;
+
+        if ((this.AFFKGKJAOPD) != (null))
+        {
+            this.AFFKGKJAOPD.Invoke();
+        }
+        routine = this.StartEffect();
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    public int GetGainedExp(CharacterObj PHHLDMDNDKP, CharacterObj KBHAFLOBAFI)
+    {
+        int iVar1;
+        TableManager this_00;
+        int OMAHPJCPLCM;
+        int iVar2;
+
+        OMAHPJCPLCM = PHHLDMDNDKP.mLevel;
+        if ((OMAHPJCPLCM) < (KBHAFLOBAFI.mLevel))
+        {
+            iVar2 = 0;
+            do
+            {
+                this_00 = TableManager.Instance;
+                iVar1 = this_00.GetNeedExp(PHHLDMDNDKP.mID, OMAHPJCPLCM);
+                OMAHPJCPLCM = (OMAHPJCPLCM) + (1);
+                iVar2 = (iVar1) + (iVar2);
+            } while ((OMAHPJCPLCM) < (KBHAFLOBAFI.mLevel));
+        }
+        else
+        {
+            iVar2 = 0;
+        }
+        return ((iVar2) - (PHHLDMDNDKP.mExp)) + (KBHAFLOBAFI.mExp);
+    }
+
+    public IEnumerator StartEffect()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        TableManager pTVar4;
+        IEnumerator routine;
+        bool LNENGBAHBKI;
+        UI_Result_Char this_01;
+        GameObject pGVar6;
+        UIProgressBar pUVar7;
+        ParticleSystem[] pPVar8;
+        uint uVar9;
+        UIProgressBar ppUVar10;
+        float fVar11;
+        float fVar12;
+        CharacterObj GStack_1e0;
+        CharacterObj GStack_120;
+
+        int FCMOIGKAKBJ = 0;
+        int GJDIOEMDIDK = 0;
+        int EAAGDKBNGOH = 0;
+        int AFLGJDFADBP = 0;
+
+        while (true)
+        {
+
+            this_01 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                if ((FCMOIGKAKBJ) == (this_01.PNCOAOKCCCL.mLevel))
+                {
+                    iVar1 = GJDIOEMDIDK;
+                    if ((iVar1) == (0))
+                    {
+                        pUVar7 = this_01.CMAHBDOBENA;
+                        if ((FCMOIGKAKBJ) == (EAAGDKBNGOH))
+                        {
+                            fVar11 = 1.0f;
+                        }
+                        else
+                        {
+                            iVar1 = this_01.PNCOAOKCCCL.mExp;
+                            iVar2 = GJDIOEMDIDK;
+                            fVar11 = UIUtilityClass.CalcUserLevelPercent(iVar1, iVar2, false);
+                        }
+                        pUVar7.value = fVar11;
+                        yield break;
+                    }
+                    iVar2 = this_01.PNCOAOKCCCL.mExp;
+                    fVar11 = this_01.CMAHBDOBENA.value;
+                    if (((iVar2) / (iVar1)) <= (fVar11))
+                    {
+                        pUVar7 = this_01.CMAHBDOBENA;
+                        if ((FCMOIGKAKBJ) == (EAAGDKBNGOH))
+                        {
+                            fVar11 = 1.0f;
+                        }
+                        else
+                        {
+                            iVar1 = this_01.PNCOAOKCCCL.mExp;
+                            iVar2 = GJDIOEMDIDK;
+                            fVar11 = UIUtilityClass.CalcUserLevelPercent(iVar1, iVar2, false);
+                        }
+                        pUVar7.value = fVar11;
+                        yield break;
+                    }
+                }
+                ppUVar10 = this_01.CMAHBDOBENA;
+                pUVar7 = ppUVar10;
+                fVar11 = pUVar7.value;
+                fVar12 = Time.deltaTime;
+                pUVar7.value = (fVar11) + (((fVar12) * (AFLGJDFADBP)) / (GJDIOEMDIDK));
+                if ((FCMOIGKAKBJ) < (this_01.PNCOAOKCCCL.mLevel))
+                {
+                    fVar11 = ppUVar10.value;
+                    if ((1.0) <= (fVar11))
+                    {
+                        iVar1 = (FCMOIGKAKBJ) + (1);
+                        FCMOIGKAKBJ = iVar1;
+                        routine = this_01.StartLevelUp(iVar1);
+                        this_01.StartCoroutine(routine);
+                        pTVar4 = TableManager.Instance;
+                        iVar3 = pTVar4.GetNeedExp(this_01.HENMCELDHDI.mID, FCMOIGKAKBJ);
+                        GJDIOEMDIDK = iVar3;
+                        ppUVar10.value = 0.0f;
+                        if ((FCMOIGKAKBJ) == (EAAGDKBNGOH))
+                        {
+                            pGVar6 = this_01.CJBOEMGFHHF;
+                            UtilityClass.SetActiveSafe(pGVar6, true);
+                            pGVar6 = this_01.CAFIMBHJMNK;
+                            LNENGBAHBKI = false;
+                        }
+                        else
+                        {
+                            pGVar6 = this_01.CAFIMBHJMNK;
+                            LNENGBAHBKI = true;
+                        }
+                        UtilityClass.SetActiveSafe(pGVar6, LNENGBAHBKI);
+                        pGVar6 = this_01.KBAIKKALGIM.gameObject;
+                        UtilityClass.SetActiveSafe(pGVar6, true);
+                        this_01.KBAIKKALGIM.Play(true);
+                        uVar9 = 0;
+                        while (true)
+                        {
+                            if ((this_01.GLODAFGNEEK.Length) <= (uVar9))
+                            {
+                                break;
+                            }
+                            pPVar8 = this_01.GLODAFGNEEK;
+                            pPVar8[uVar9].Play();
+                            uVar9 = (uVar9) + (1);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                FCMOIGKAKBJ = this_01.HENMCELDHDI.mLevel;
+                pTVar4 = TableManager.Instance;
+                iVar3 = pTVar4.GetNeedExp(this_01.HENMCELDHDI.mID, FCMOIGKAKBJ);
+                GJDIOEMDIDK = iVar3;
+                GStack_120 = this_01.HENMCELDHDI;
+                GStack_1e0 = this_01.PNCOAOKCCCL;
+                iVar3 = this.GetGainedExp(GStack_120, GStack_1e0);
+                AFLGJDFADBP = iVar3;
+                EAAGDKBNGOH = 1;
+                pTVar4 = TableManager.Instance;
+                iVar3 = pTVar4.GetCharacterMaxLevel(this_01.PNCOAOKCCCL.mID, this_01.PNCOAOKCCCL.mUltimate_transcendence_level);
+                EAAGDKBNGOH = iVar3;
+            }
+            HNDLHAEMIJF = null;
+            DKPPOLODFOJ = 1;
+            yield return HNDLHAEMIJF; continue;
+        }
+    }
+
+    public IEnumerator StartLevelUp(int nLevel)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        string LNENGBAHBKI;
+        WaitForSeconds pWVar1;
+        UI_Result_Char pUVar2;
+        UILabel this_00;
+
+        while (true)
+        {
+            pUVar2 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_00 = pUVar2.JNOCGLGJCKH;
+                LNENGBAHBKI = Inlined.FUN_024e61d4(nLevel);
+                this_00.text = LNENGBAHBKI;
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((pUVar2) != (null))
+                {
+                    pWVar1 = pUVar2.JPIKOPIFGJG;
+                    DKPPOLODFOJ = 1;
+                    HNDLHAEMIJF = pWVar1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
         }
     }
 }
