@@ -22,7 +22,7 @@ public class Base_UI_Result : BaseSubUI
     private Coroutine LKNPJICBPJF; // 0x78
     private bool _ILDEJFGEGOP_k__BackingField; // 0x80
 
-    public bool CanUseBackFunction { get => _ILDEJFGEGOP_k__BackingField; }
+    public bool CanUseBackFunction { get => _ILDEJFGEGOP_k__BackingField; set => _ILDEJFGEGOP_k__BackingField = value; }
 
     public override void CustomBackFunction()
     {

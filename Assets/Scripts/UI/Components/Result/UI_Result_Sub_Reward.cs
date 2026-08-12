@@ -14,7 +14,7 @@ public class UI_Result_Sub_Reward : MonoBehaviour
     private UISprite GEEGEJJPFEB;
     private UIGrid AOKMGKLPDOE;
     private Action PJDOFJMDGOC;
-    private Action ANKIALENEAE;
+    public Action ANKIALENEAE;
     private float[] PDPPBNOMDCB;
 
     public struct Reward
@@ -671,7 +671,7 @@ public class UI_Result_Sub_Reward : MonoBehaviour
             }
         }
         pUVar29 = this.LLIMFFJHENA;
-        pSVar20 = Inlined.FUN_024e6208((local_78) + (4), "N0");
+        pSVar20 = Inlined.FUN_024e6208(local_78_4, "N0");
         pUVar29.text = pSVar20;
         pUVar29 = this.FCDIOPONOKN;
         pSVar20 = Inlined.FUN_024e6208(local_78, "N0");

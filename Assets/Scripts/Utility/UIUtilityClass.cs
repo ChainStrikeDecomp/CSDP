@@ -2728,4 +2728,271 @@ public class UIUtilityClass
         }
         return iVar1;
     }
+
+    public static string GetDescription_EquipPrefix(GameDefine.EEQUIPMENT_STAT_TYPE CILHICBJAPH)
+    {
+        TableManager this_00;
+        string pSVar1;
+        string ppSVar2;
+
+        switch (CILHICBJAPH )
+        {
+            case GameDefine.EEQUIPMENT_STAT_TYPE.ATTACK:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0001";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.ATTACK_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0002";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.DEFENSE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0003";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.DEFENSE_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0004";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.HP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0005";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.HP_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0006";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.COOPATTACK:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0007";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.COOPATTACK_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0008";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.CRITICAL_HIT_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0009";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.CRITICAL_DAMAGE_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0010";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.SPELL_HIT_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0011";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.SPELL_RESISTANCE_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_prefix_0012";
+                break;
+            default:
+                return String.Empty;
+        }
+        pSVar1 = this_00.GetDescription(ppSVar2);
+        return pSVar1;
+    }
+
+    public static string GetDescription_EquipSetEffect_Full(EEQUIPMENT_SET_TYPE OGDMNBKFDAK)
+    {
+        TableManager this_00;
+        string pSVar1;
+        string ppSVar2;
+
+        switch (OGDMNBKFDAK)
+        {
+            case GameDefine.EEQUIPMENT_SET_TYPE.ATTACK_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0001";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.DEFENSE_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0002";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.COOPATTACK_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0003";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.HP_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0004";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.CRITICAL_HIT_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0005";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.CRITICAL_DAMAGE_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0006";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.SPELL_HIT_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0007";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.SPELL_RESISTANCE_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0008";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.COUNTER_ATTACK:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0009";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.BLOOD_SUCK:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0010";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.DESTROY:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0011";
+                break;
+            case GameDefine.EEQUIPMENT_SET_TYPE.SWOON:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_set_0012";
+                break;
+            default:
+                return String.Empty;
+        }
+        pSVar1 = this_00.GetDescription(ppSVar2);
+        return pSVar1;
+    }
+
+    public static string GetDescription_StatName(GameDefine.EEQUIPMENT_STAT_TYPE EMJMHOGCCFE)
+    {
+        TableManager this_00;
+        string pSVar1;
+        string ppSVar2;
+
+        switch (EMJMHOGCCFE)
+        {
+            case GameDefine.EEQUIPMENT_STAT_TYPE.ATTACK:
+            case GameDefine.EEQUIPMENT_STAT_TYPE.ATTACK_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "common1001";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.DEFENSE:
+            case GameDefine.EEQUIPMENT_STAT_TYPE.DEFENSE_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "common1002";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.HP:
+            case GameDefine.EEQUIPMENT_STAT_TYPE.HP_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "common1004";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.COOPATTACK:
+            case GameDefine.EEQUIPMENT_STAT_TYPE.COOPATTACK_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "common1003";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.CRITICAL_HIT_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "common1005";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.CRITICAL_DAMAGE_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "common1006";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.SPELL_HIT_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "common1007";
+                break;
+            case GameDefine.EEQUIPMENT_STAT_TYPE.SPELL_RESISTANCE_RATE:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "common1008";
+                break;
+            default:
+                return String.Empty;
+        }
+        pSVar1 = this_00.GetDescription(ppSVar2);
+        return pSVar1;
+    }
+
+    public static string GetDescription_StatValue_1(GameDefine.EEQUIPMENT_STAT_TYPE EMJMHOGCCFE, int LNENGBAHBKI)
+    {
+        string pSVar2;
+        int local_28;
+        int local_24;
+
+        local_24 = LNENGBAHBKI;
+        if (EMJMHOGCCFE == EEQUIPMENT_STAT_TYPE.NONE)
+        {
+            pSVar2 = String.Empty;
+        }
+        else if (EMJMHOGCCFE == EEQUIPMENT_STAT_TYPE.ATTACK || EMJMHOGCCFE == EEQUIPMENT_STAT_TYPE.DEFENSE || EMJMHOGCCFE == EEQUIPMENT_STAT_TYPE.HP || EMJMHOGCCFE == EEQUIPMENT_STAT_TYPE.COOPATTACK)
+        {
+            pSVar2 = Inlined.FUN_024e61d4(local_24);
+        }
+        else
+        {
+            local_28 = LNENGBAHBKI;
+            pSVar2 = UtilityClass.StrFormat("{0}%", local_28);
+        }
+        return pSVar2;
+    }
+
+    public static int GetEquipDismantlePrice(EquipmentObj DKEENLDPPDI)
+    {
+        TableManager this_00;
+        EquipmentGradeTable GStack_88;
+
+        this_00 = TableManager.Instance;
+        if ((this_00) != (null))
+        {
+            GStack_88 = this_00.GetEquipmentGrade(DKEENLDPPDI.mGrade, DKEENLDPPDI.mEnchantLevel);
+            if ((DKEENLDPPDI.mSub_opt_value_list) != (null))
+            {
+                switch (DKEENLDPPDI.mSub_opt_value_list.Length)
+                {
+                    case 1:
+                        GStack_88.mExtract_price = GStack_88.mExtract_price_01;
+                        break;
+                    case 2:
+                        GStack_88.mExtract_price = GStack_88.mExtract_price_02;
+                        break;
+                    case 3:
+                        GStack_88.mExtract_price = GStack_88.mExtract_price_03;
+                        break;
+                    case 4:
+                        GStack_88.mExtract_price = GStack_88.mExtract_price_04;
+                        break;
+                }
+                return GStack_88.mExtract_price;
+            }
+        }
+        return 0;
+    }
+
+    public static int GetEquipPrice(EquipmentObj DKEENLDPPDI)
+    {
+        int uVar1;
+        TableManager pTVar2;
+        List<EquipmentSet> this_00;
+        int iVar4;
+        float fVar5;
+        EquipmentOptionCountStr GVar6;
+        EquipmentSet GStack_140;
+        EquipmentMainStr GStack_120;
+        EquipmentGradeTable GStack_b8;
+
+        pTVar2 = TableManager.Instance;
+        GStack_b8 = pTVar2.GetEquipmentGrade(DKEENLDPPDI.mGrade, DKEENLDPPDI.mEnchantLevel);
+        pTVar2 = TableManager.Instance;
+        GVar6 = pTVar2.GetEquipmentOptionCount(DKEENLDPPDI.mSub_opt_type_list.Length);
+        pTVar2 = TableManager.Instance;
+        GStack_120 = pTVar2.GetEquipmentMainTable(DKEENLDPPDI.mID);
+        pTVar2 = TableManager.Instance;
+        this_00 = pTVar2.GetEquipmentSets(GStack_120.mSetType);
+        GStack_140 = this_00[0];
+        fVar5 = 0.0f;
+        if ((DKEENLDPPDI.mPrefix_opt_type) != (0))
+        {
+            fVar5 = 0.15f;
+        }
+        if ((DKEENLDPPDI.mSub_opt_type_list) != (null))
+        {
+            uVar1 = DKEENLDPPDI.mSub_opt_type_list.Length;
+            iVar4 = GStack_140.mSet_weights[uVar1];
+            return Mathf.FloorToInt((((((GVar6.mOption_count_weight) / (100.0f)) + ((fVar5) + (((iVar4) / (100.0f)) + (1.0f)))) * (GStack_b8.mSell_price)) / (10.0f)) * (10.0f));
+        }
+        return 0;
+    }
 }

@@ -89,7 +89,7 @@ public class UI_Result_Char : MonoBehaviour
         uVar19 = 0;
         while (true)
         {
-            lVar17 = 3; // ??? so this only goes for grades 4 -> 6?
+            lVar17 = plVar11.Length;
             if ((lVar17) <= (uVar19))
             {
                 break;
@@ -98,7 +98,7 @@ public class UI_Result_Char : MonoBehaviour
             pSVar9 = UtilityClass.StrFormat("base/GradeGroup/Grade{0}", uVar19);
             pTVar7 = pTVar7.Find(pSVar9);
             var pUVar15 = pTVar7.GetComponent<UISprite>();
-            plVar11[(uVar19) + (4)] = pUVar15;
+            plVar11[uVar19] = pUVar15;
             pGVar10 = pUVar15.gameObject;
             UtilityClass.SetActiveSafe(pGVar10, false);
             uVar19 = (uVar19) + (1);
@@ -108,11 +108,11 @@ public class UI_Result_Char : MonoBehaviour
             uVar19 = 0;
             while (true)
             {
-                pUVar8 = plVar11[(uVar19) + (4)];
+                pUVar8 = plVar11[uVar19];
                 pGVar10 = pUVar8.gameObject;
                 UtilityClass.SetActiveSafe(pGVar10, true);
                 bVar4 = GStack_128.mIsAwaken;
-                pUVar8 = plVar11[(uVar19) + (4)];
+                pUVar8 = plVar11[uVar19];
                 if (((GStack_128.mLegendType) == (0)) || ((GStack_128.mIsAwaken) == (false)))
                 {
                     pSVar9 = UIUtilityClass.GetSpriteName_Grade((bVar4) != (false));

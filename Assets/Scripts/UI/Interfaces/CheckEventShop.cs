@@ -17,7 +17,8 @@ public class CheckEventShop : ICheckEventShop
         local_28 = ServerTimeInfo.GetServerCurrentTime(true);
         this_00 = TableManager.Instance;
         GVar3 = this_00.GetGameInfo(0x497c9, 0);
-        local_38 = Inlined.FUN_013a39e8(local_28.Year, local_28.Month, GVar3);
+        local_38 = new();
+        Inlined.FUN_013a39e8(ref local_38, local_28.Year, local_28.Month, GVar3.mValue03);
         this.DKCCNGAEHIF = local_38;
         return;
     }

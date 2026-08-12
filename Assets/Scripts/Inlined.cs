@@ -1687,4 +1687,9 @@ public static class Inlined
     {
         return param_1.ToString(param_2, NumberFormatInfo.CurrentInfo);
     }
+
+    internal static void FUN_013a39e8(ref DateTime param_1, int param_2, int param_3, int param_4)
+    {
+        param_1 = new(param_2, param_3, param_4);
+    }
 }

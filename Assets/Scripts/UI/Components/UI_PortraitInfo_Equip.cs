@@ -298,4 +298,33 @@ public class UI_PortraitInfo_Equip : MonoBehaviour
         }
     }
 
+    public void LockItem(bool FBLHDFJALGJ)
+    {
+        bool bVar2;
+        TableManager this_00;
+        GameObject BGPFPBHEKJL;
+        Transform x;
+
+        x = this.BMKFAAKBNII;
+        bVar2 = x != null;
+        if (!(bVar2))
+        {
+            return;
+        }
+        this_00 = TableManager.Instance;
+        if ((this_00) != (null))
+        {
+            bVar2 = this_00.IsBlockedFunctionControl("309006");
+            if ((this.BMKFAAKBNII) != (null))
+            {
+                BGPFPBHEKJL = this.BMKFAAKBNII.gameObject;
+                if (bVar2)
+                {
+                    FBLHDFJALGJ = false;
+                }
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, FBLHDFJALGJ);
+                return;
+            }
+        }
+    }
 }

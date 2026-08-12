@@ -657,7 +657,7 @@ public class UI_Community : BaseSubUI
                 this.SetGuildView(UI_Community.GuildTabType.SearchBefore);
                 pPVar4 = GameInfo.Instance;
                 iVar2 = pPVar4.mGuildRecommendList.Count;
-                this.OJJIMNJFOIB.UpdateSlotDatas((iVar2) + (4));
+                this.OJJIMNJFOIB.UpdateSlotDatas(iVar2);
                 return;
             }
         }

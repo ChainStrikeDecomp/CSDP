@@ -12,7 +12,7 @@ public class UI_Result_Sub_UserLv : MonoBehaviour
     private UILabel BCNEHLGKABM; // 0x28
     private UIProgressBar CMAHBDOBENA; // 0x30
     private UILabel DPFHBBJNCLL; // 0x38
-    private bool _IKDFODBMCFJ_k__BackingField; // 0x40
+    public bool _IKDFODBMCFJ_k__BackingField; // 0x40
 
     public void Init()
     {

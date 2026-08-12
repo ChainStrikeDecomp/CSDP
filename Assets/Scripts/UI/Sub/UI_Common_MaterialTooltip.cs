@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
+using static GameDefine;
 
 [CanBack]
 public class UI_Common_MaterialTooltip : BaseSubUI
@@ -51,4 +52,37 @@ public class UI_Common_MaterialTooltip : BaseSubUI
         this_00.SetActive(false);
         return;
     }
+
+    public void ClickClose()
+    {
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Common_MaterialTooltip);
+        return;
+    }
+
+    public void SetData(ItemTableStr IEKHCBHNJPG)
+    {
+        TableManager this_00;
+        UserInfo this_01;
+        ItemObj GVar1;
+        CommonRscStr GStack_70;
+        CommonRscStr GStack_50;
+
+        this.LJGPIBIDCMC.text = IEKHCBHNJPG.mNameStr;
+        this.CPJBNAHENGN.text = IEKHCBHNJPG.mDescriptionStr;
+        this_00 = TableManager.Instance;
+        GStack_50 = this_00.GetCommonRscInfo(IEKHCBHNJPG.mCommonRscTableId);
+        GStack_70.mRsc1 = GStack_50.mRsc1;
+        GStack_70.mId = GStack_50.mId;
+        GStack_70.mRscInfoStr = GStack_50.mRscInfoStr;
+        GStack_70.mRsc1_Sprite = GStack_50.mRsc1_Sprite;
+        this.SetIcon(GStack_70);
+        this_01 = UserInfo.Instance;
+        GVar1 = this_01.GetItemObj(IEKHCBHNJPG.mTableID);
+        this.SetTotalCount(GVar1.mCount, (IEKHCBHNJPG.mType) != EITEM_TYPE.event_item);
+        return;
+    }
+
 }

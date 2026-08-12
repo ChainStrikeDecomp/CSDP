@@ -227,7 +227,7 @@ public class UI_Result_Stats_Defence : MonoBehaviour
                 return this_00;
             }
             pDVar6 = this_00[iVar9];
-            if ((pDVar6[1].searchOption) == (0))
+            if ((pDVar6._OFMEKMBOEKI_k__BackingField) == (0))
             {
                 pDVar6 = this_00[iVar9];
                 pGVar5 = pDVar6.gameObject;

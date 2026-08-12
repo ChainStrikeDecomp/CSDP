@@ -787,7 +787,7 @@ public class UI_Tutorial : BaseSubUI
                     pMVar16 = pDVar23.GetComponentInChildren<BoxCollider>();
                     lVar29 = uVar27;
                     uVar27 = (uVar27) + (1);
-                    plVar22[(lVar29) + (4)] = pMVar16;
+                    plVar22[lVar29] = pMVar16;
                 }
                 pOVar30 = plVar22[4];
                 bVar4 = pOVar30 != null;
@@ -903,7 +903,7 @@ public class UI_Tutorial : BaseSubUI
                     pMVar16 = pDVar23.GetComponentInChildren<BoxCollider>();
                     lVar29 = uVar27;
                     uVar27 = (uVar27) + (1);
-                    plVar22[(lVar29) + (4)] = pMVar16;
+                    plVar22[lVar29] = pMVar16;
                 }
                 pOVar30 = plVar22[4];
                 bVar4 = pOVar30 != null;

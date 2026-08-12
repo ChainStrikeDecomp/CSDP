@@ -338,4 +338,13 @@ public class UI_Popup_Equip_Result : BaseSubUI
             return;
         }
     }
+
+    public void ClickClose()
+    {
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Equip_Result);
+        return;
+    }
 }

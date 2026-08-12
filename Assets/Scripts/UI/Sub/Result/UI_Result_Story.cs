@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Tutorial;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -1033,5 +1034,92 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
             }
             yield break;
         }
+    }
+
+    public void FinishSequence()
+    {
+        EBATTLE_RESULT_TYPE ABGAJNCDLLL;
+        bool bVar1;
+        UPTutorialManager pUVar2;
+        IEnumerator routine;
+        UI_Battle pUVar3;
+        Action pAVar4;
+        GameInfo pGVar5;
+        UI_Result_Sub_Reward object0;
+        List<CharacterObj> IBJCCAGHOBK;
+        UI_Result_Sub_UserLv pUVar7;
+        Flag.EnumBattleResult = this.JOEPFJACBNN;
+
+        pUVar2 = UPTutorialManager.Instance;
+        pUVar2.Check();
+        if ((this.JOEPFJACBNN) == EBATTLE_RESULT_TYPE.SUCCESS)
+        {
+            pUVar2 = UPTutorialManager.Instance;
+            bVar1 = pUVar2.IsRunning;
+            if (!(bVar1))
+            {
+                this.CheckQuest();
+            }
+        }
+        this.CheckDefeatUI();
+        ABGAJNCDLLL = this.JOEPFJACBNN;
+        IBJCCAGHOBK = this.JEDGFIKJKGH;
+        bVar1 = UIUtilityClass.IsValidRepeatBattle(ABGAJNCDLLL, IBJCCAGHOBK);
+        if (bVar1)
+        {
+            bVar1 = UIUtilityClass.IsEnoughTicket();
+            if (bVar1)
+            {
+                bVar1 = UIUtilityClass.IsEnoughEquipSlot(GameDefine.EQUIPMENT_TYPE.EQUIP, 1);
+                if (bVar1)
+                {
+                    bVar1 = UIUtilityClass.IsEnoughEquipSlot(GameDefine.EQUIPMENT_TYPE.RELIC, 1);
+                    if (bVar1)
+                    {
+                        bVar1 = UIUtilityClass.IsEnoughSlot(1);
+                        if (bVar1)
+                        {
+                            if ((this.CIOJFJICHHL._IKDFODBMCFJ_k__BackingField) != (false))
+                            {
+                                this.ShowLevelUpEffect(null, null);
+                            }
+                            routine = this.StartDelayedRepeat();
+                            this.StartCoroutine(routine);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        this.CanUseBackFunction = true;
+        pUVar3 = UI_Battle.Instance;
+        bVar1 = pUVar3.GetActive_RepeatBattle();
+        if (bVar1)
+        {
+            this.SendEquipDismantle(UI_Result_Story__FinishSequence_b__36_0);
+        }
+        else
+        {
+            pGVar5 = GameInfo.Instance;
+            pGVar5.ShowRepeatBattleReward();
+            pGVar5 = GameInfo.Instance;
+            pGVar5.InitRepeatBattle();
+        }
+        pUVar3 = UI_Battle.Instance;
+        pUVar3.SetActive_RepeatBattle(false);
+        if ((this.CIOJFJICHHL._IKDFODBMCFJ_k__BackingField) != (false))
+        {
+            object0 = this.KHPHNMJNDJK;
+            pUVar7 = this.CIOJFJICHHL;
+            this.ShowLevelUpEffect(this.ShowDailyReward, null);
+            return;
+        }
+        pAVar4 = this.KHPHNMJNDJK.ANKIALENEAE;
+        if ((pAVar4) != (null))
+        {
+            pAVar4.Invoke();
+            return;
+        }
+        return;
     }
 }
