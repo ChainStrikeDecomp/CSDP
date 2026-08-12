@@ -3311,4 +3311,20 @@ public class UserInfo : SingletonT<UserInfo>
         this.ALLJPPADCJC.mLevel = ABHFMFJJJKM;
         return;
     }
+
+    public ItemObj GetItemObj(int JCCKOJJLIHL)
+    {
+        bool bVar1;
+        ItemObj GVar2;
+
+        GVar2.mCount = 0;
+        GVar2.mId = JCCKOJJLIHL;
+        bVar1 = this.EKHHMPLDNCC.ContainsKey(JCCKOJJLIHL);
+        if (!(bVar1))
+        {
+            return GVar2;
+        }
+        GVar2 = this.EKHHMPLDNCC[JCCKOJJLIHL];
+        return GVar2;
+    }
 }

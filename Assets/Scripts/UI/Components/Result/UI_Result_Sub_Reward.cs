@@ -797,7 +797,7 @@ public class UI_Result_Sub_Reward : MonoBehaviour
             if ((pTVar4) != (null))
             {
                 var GStack_198_1 = pTVar4.GetGoodsTable(GameDefine.EGAME_GOODS_TYPE.EVENT_CASH);
-                Inlined.FUN_01f91214(rscID, FGIDDIALBHN, GStack_198);
+                Inlined.FUN_01f91214(rscID, FGIDDIALBHN, GStack_198, GStack_198_1);
                 return;
             }
         }

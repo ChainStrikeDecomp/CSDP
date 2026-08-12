@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static GameDefine;
 
@@ -347,4 +348,250 @@ public class UI_Popup_Equip_Result : BaseSubUI
         this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Equip_Result);
         return;
     }
+
+    public void ClickDismantle(EquipmentObj DKEENLDPPDI, Action MGCFOAADLMH)
+    {
+        bool bVar1;
+        int OIBALPNOHPD;
+        TableManager pTVar2;
+        UserInfo this_01;
+        CommonMessageBox pCVar3;
+        string pSVar4;
+        string pSVar7;
+        EquipmentObj GStack_128;
+        EquipmentObj GStack_98;
+
+        GStack_98 = DKEENLDPPDI;
+        GStack_128 = DKEENLDPPDI;
+        OIBALPNOHPD = UIUtilityClass.GetEquipDismantlePrice(GStack_128);
+        pTVar2 = TableManager.Instance;
+        if ((pTVar2) != (null))
+        {
+            bVar1 = pTVar2.IsBlockedFunctionControl("309006");
+            if (!(bVar1))
+            {
+                this_01 = UserInfo.Instance;
+                GStack_98 = this_01.GetEquip(DKEENLDPPDI.mUID);
+                if ((GStack_98.mIsLock) == (1))
+                {
+                    pCVar3 = CommonMessageBox.Instance;
+                    pTVar2 = TableManager.Instance;
+                    if ((pTVar2) != (null))
+                    {
+                        pSVar4 = pTVar2.GetDescription("equip_lock_01");
+                        pSVar4 = UtilityClass.StrFormat("{0}", pSVar4);
+                        pSVar7 = String.Empty;
+                        if ((pCVar3) != (null))
+                        {
+                            pCVar3.ShowYesNo(pSVar4, pSVar7, pSVar7, (HPKAGJKGDMC) =>
+                            {
+                                if ((HPKAGJKGDMC) == (UI_MessageBox.Action.Yes))
+                                {
+                                    this.ClickLock(DKEENLDPPDI);
+                                }
+                            });
+                            return;
+                        }
+                    }
+                }
+            }
+            bVar1 = UIUtilityClass.IsEnoughGoods(GameDefine.EGAME_GOODS_TYPE.GOLD, OIBALPNOHPD);
+            if (bVar1)
+            {
+                pTVar2 = TableManager.Instance;
+                pSVar4 = pTVar2.GetDescription("guardianmanage_0149");
+                pTVar2 = TableManager.Instance;
+                pSVar7 = pTVar2.GetDescription("guardianmanage_0137");
+                pSVar4 = UtilityClass.StrFormat(pSVar4, 1);
+                pSVar7 = UtilityClass.StrFormat("{0} {1}", OIBALPNOHPD, pSVar7);
+                pCVar3 = CommonMessageBox.Instance;
+                pCVar3.ShowYesNo_UseIcon(GameDefine.EGAME_GOODS_TYPE.GOLD, pSVar4, pSVar7, string.Empty, (HPKAGJKGDMC) =>
+                {
+                    List<int> this_00;
+                    NetworkManager this_01;
+                    HttpData_SetEquipmentDisassemble BMNGCPCMGPJ;
+                    Action<Dictionary<string, object>> this_02;
+
+                    if ((HPKAGJKGDMC) != (UI_MessageBox.Action.Yes))
+                    {
+                        return;
+                    }
+                    this_00 = new();
+                    this_00.Add(DKEENLDPPDI.mUID);
+                    this_01 = NetworkManager.Instance;
+                    BMNGCPCMGPJ = new(this_00);
+                    this_01.SendPacket<HttpData_SetEquipmentDisassemble>(BMNGCPCMGPJ, UI_Popup_Equip_Result_c_DisplayClass9_0__ClickDismantle_b__2, true);
+                    return;
+                });
+            }
+            else
+            {
+                UIUtilityClass.ShowNotEnoughGoodsPopup(GameDefine.EGAME_GOODS_TYPE.GOLD, null, null);
+            }
+            return;
+        }
+    }
+
+    public void ClickLock(EquipmentObj DKEENLDPPDI)
+    {
+        int BPEEGAMCDDK;
+        bool bVar1;
+        NetworkManager this_00;
+        HttpData_SetEquipmentLock BMNGCPCMGPJ;
+        GameObject BGPFPBHEKJL;
+
+        bVar1 = this.NHOIOIPDFKI;
+        this.NHOIOIPDFKI = !bVar1;
+        this.AFDDHFDAKBF.value = (bVar1) == (false);
+        BGPFPBHEKJL = this.BBMIHHJDODE;
+        bVar1 = this.NHOIOIPDFKI;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, (bVar1) != (false));
+        this_00 = NetworkManager.Instance;
+        BPEEGAMCDDK = DKEENLDPPDI.mUID;
+        BMNGCPCMGPJ = new(BPEEGAMCDDK);
+        this_00.SendPacket<HttpData_SetEquipmentLock>(BMNGCPCMGPJ, (GDCDAPAAKAG) =>
+        {
+            bool bVar2;
+            UI_Popup_Result_Repeat.eSTATE UVar3;
+            UserInfo this_00;
+            Dictionary<string, object> MGNOGPGEAGL;
+            UIManager pUVar4;
+            UI_Popup_Result_Repeat this_01;
+            UI_Expedition_Result this_02;
+            EquipmentObj GStack_88;
+
+            bVar2 = GDCDAPAAKAG.ContainsKey("equipment");
+            if (!(bVar2))
+            {
+                return;
+            }
+            this_00 = UserInfo.Instance;
+            MGNOGPGEAGL = GDCDAPAAKAG["equipment"] as Dictionary<string, object>;
+            GStack_88 = this_00.UpdateEquipment(MGNOGPGEAGL);
+            if ((this.LPMLJNBLPBM) != (null))
+            {
+                this.LPMLJNBLPBM.Invoke(this.AKNPFKMPJEB, this.NHOIOIPDFKI);
+            }
+            pUVar4 = UIManager.Instance;
+            this_01 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Popup_Result_Repeat) as UI_Popup_Result_Repeat;
+            bVar2 = this_01 != null;
+            if (bVar2)
+            {
+                UVar3 = this_01.mState;
+                this_01.Refresh(UVar3);
+            }
+            pUVar4 = UIManager.Instance;
+            this_02 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Expedition_Result) as UI_Expedition_Result;
+            bVar2 = this_02 != null;
+            if (bVar2)
+            {
+                UVar3 = this_02.mState;
+                this_02.Refresh(UVar3);
+            }
+            return;
+        }, true);
+        return;
+    }
+
+    public void ClickSell(EquipmentObj DKEENLDPPDI, Action MGCFOAADLMH)
+    {
+        bool bVar2;
+        TableManager pTVar3;
+        CommonMessageBox pCVar4;
+        string pSVar5;
+        UserInfo this_01;
+        string pSVar7;
+        EquipmentObj GStack_148;
+        EquipmentObj GStack_100;
+        EquipmentMainStr GStack_b8;
+        int iStack_44;
+
+        var GStack_b8_1 = DKEENLDPPDI;
+        pTVar3 = TableManager.Instance;
+        bVar2 = pTVar3.IsBlockedFunctionControl("CharEquipSell");
+        if (!(bVar2))
+        {
+            pTVar3 = TableManager.Instance;
+            bVar2 = pTVar3.IsBlockedFunctionControl("309006");
+            if (!(bVar2))
+            {
+                this_01 = UserInfo.Instance;
+                GStack_b8_1 = this_01.GetEquip(DKEENLDPPDI.mUID);
+                if ((GStack_b8_1.mIsLock) == (1))
+                {
+                    pCVar4 = CommonMessageBox.Instance;
+                    pTVar3 = TableManager.Instance;
+                    pSVar5 = pTVar3.GetDescription("equip_lock_01");
+                    pSVar5 = UtilityClass.StrFormat("{0}", pSVar5);
+                    pSVar7 = String.Empty;
+                    if ((pCVar4) != (null))
+                    {
+                        pCVar4.ShowYesNo(pSVar5, pSVar7, pSVar7, (HPKAGJKGDMC) =>
+                        {
+                            if ((HPKAGJKGDMC) == (UI_MessageBox.Action.Yes))
+                            {
+                                this.ClickLock(DKEENLDPPDI);
+                            }
+                            return;
+                        });
+                        return;
+                    }
+                }
+            }
+            pTVar3 = TableManager.Instance;
+            GStack_b8 = pTVar3.GetEquipmentMainTable(DKEENLDPPDI.mID);
+            if ((GStack_b8.mGrade) < (4))
+            {
+                GStack_148 = DKEENLDPPDI;
+                this.Sell(GStack_148, MGCFOAADLMH);
+            }
+            else
+            {
+                pTVar3 = TableManager.Instance;
+                pSVar5 = pTVar3.GetDescription("guardianmanage_0074");
+                pTVar3 = TableManager.Instance;
+                pSVar7 = pTVar3.GetDescription("guardianmanage_0075");
+                pCVar4 = CommonMessageBox.Instance;
+                GStack_b8_1 = DKEENLDPPDI;
+                GStack_100 = GStack_b8_1;
+                iStack_44 = UIUtilityClass.GetEquipPrice(GStack_100);
+                pSVar7 = UtilityClass.StrFormat("{0} {1}", pSVar7, iStack_44);
+                pCVar4.ShowYesNo_UseIcon(GameDefine.EGAME_GOODS_TYPE.GOLD, pSVar5, pSVar7, string.Empty, (HPKAGJKGDMC) =>
+                {
+                    if ((HPKAGJKGDMC) == (UI_MessageBox.Action.Yes))
+                    {
+                        this.Sell(DKEENLDPPDI, MGCFOAADLMH);
+                    }
+                    return;
+                });
+            }
+            return;
+        }
+        pCVar4 = CommonMessageBox.Instance;
+        pTVar3 = TableManager.Instance;
+        if ((pTVar3) != (null))
+        {
+            pSVar5 = pTVar3.GetDescription("common_msg0052");
+            if ((pCVar4) != (null))
+            {
+                pCVar4.ShowOk(pSVar5, string.Empty, string.Empty, null);
+                return;
+            }
+        }
+    }
+
+    public void Sell(EquipmentObj DKEENLDPPDI, Action MGCFOAADLMH)
+    {
+        NetworkManager this_01;
+        List<int> this_02;
+        HttpData_SellEquipment BMNGCPCMGPJ;
+
+        this_01 = NetworkManager.Instance;
+        this_02 = new();
+        this_02.Add(DKEENLDPPDI.mUID);
+        BMNGCPCMGPJ = new(this_02);
+        this_01.SendPacket<HttpData_SellEquipment>(BMNGCPCMGPJ, UI_Popup_Equip_Result_c_DisplayClass8_0__Sell_b__0, true);
+        return;
+    }
+
 }

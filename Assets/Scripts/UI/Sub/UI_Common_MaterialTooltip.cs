@@ -85,4 +85,62 @@ public class UI_Common_MaterialTooltip : BaseSubUI
         return;
     }
 
+    public void SetIcon(CommonRscStr DDIPELAIPNO)
+    {
+        UIAtlas LNENGBAHBKI;
+        UISprite this_00;
+        string IKJABLBJKOG;
+
+        this_00 = this.PHLKOKIHKLC;
+        IKJABLBJKOG = DDIPELAIPNO.mRsc1;
+        LNENGBAHBKI = UIUtilityClass.LoadAtlas(IKJABLBJKOG);
+        this_00.atlas = LNENGBAHBKI;
+        this.PHLKOKIHKLC.spriteName = DDIPELAIPNO.mRsc1_Sprite;
+        return;
+    }
+
+    public void SetTotalCount(int NPKGEJBHFOE, bool BLEEFFLNHIC)
+    {
+        GameObject this_00;
+        TableManager this_01;
+        string pSVar1;
+        object IBCMBJBAJOD;
+        UILabel this_02;
+        int iStack_24;
+
+        iStack_24 = NPKGEJBHFOE;
+        this_00 = this.HOGJIPHFPNN.gameObject;
+        this_00.SetActive(BLEEFFLNHIC);
+        this_02 = this.HOGJIPHFPNN;
+        this_01 = TableManager.Instance;
+        pSVar1 = this_01.GetDescription("guardianmanage_0188");
+        IBCMBJBAJOD = Inlined.FUN_024e6208(iStack_24, "N0");
+        pSVar1 = UtilityClass.StrFormat("{0} : {1}", pSVar1, IBCMBJBAJOD);
+        this_02.text = pSVar1;
+        return;
+    }
+
+    public void SetData_1(GoodsStr JDDLFBIPNEG)
+    {
+        int NPKGEJBHFOE;
+        TableManager this_00;
+        UserInfo this_01;
+        CommonRscStr GStack_70;
+        CommonRscStr GStack_50;
+
+        this.LJGPIBIDCMC.text = JDDLFBIPNEG.mNameDesStr;
+        this.CPJBNAHENGN.text = JDDLFBIPNEG.mDescriptionStr;
+        this_00 = TableManager.Instance;
+        GStack_50 = this_00.GetCommonRscInfo(JDDLFBIPNEG.mResourceID);
+        GStack_70.mRsc1 = GStack_50.mRsc1;
+        GStack_70.mId = GStack_50.mId;
+        GStack_70.mRscInfoStr = GStack_50.mRscInfoStr;
+        GStack_70.mRsc1_Sprite = GStack_50.mRsc1_Sprite;
+        this.SetIcon(GStack_70);
+        this_01 = UserInfo.Instance;
+        NPKGEJBHFOE = this_01.GetGoodsCount((EGAME_GOODS_TYPE)JDDLFBIPNEG.mID);
+        this.SetTotalCount(NPKGEJBHFOE, true);
+        return;
+    }
+
 }

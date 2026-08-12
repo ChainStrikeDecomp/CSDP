@@ -17560,4 +17560,20 @@ Load_LocalTableData_Binary_Top:
         return this.IANNPJPEEIJ[((AEPLIAGOBHF) * (10000)) + (((POFIFLJJOEE) * (1000)) + ((GILHBGPLAHJ) + (iVar1)))];
     }
 
+    public EquipmentGradeTable GetEquipmentGrade(int MBIPNOLBBLM, int PHBPBNMIEPL)
+    {
+        Dictionary<int, EquipmentGradeTable> this_00;
+        this_00 = this.OLPEENHGFBN[MBIPNOLBBLM];
+        return this_00[PHBPBNMIEPL];
+    }
+
+    public EquipmentOptionCountStr GetEquipmentOptionCount(int CKMJEBNEMEI)
+    {
+        Dictionary<int, EquipmentOptionCountStr> this_00;
+        EquipmentOptionCountStr GVar1;
+        this_00 = this.NOMNDMGMFNF[300000];
+        GVar1 = this_00[CKMJEBNEMEI];
+        return GVar1;
+    }
+
 }

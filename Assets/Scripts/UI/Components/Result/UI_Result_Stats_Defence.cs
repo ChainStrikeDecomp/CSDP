@@ -85,7 +85,18 @@ public class UI_Result_Stats_Defence : MonoBehaviour
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Defence_Sub_Menu/Toggle_Get_Damage");
         var pOVar2 = pTVar1.GetComponent<UIToggle>();
-        EventDelegate.Set(pOVar2.onChange, UI_Result_Stats_Defence_c_DisplayClass6_0__InitTabs_b__0);
+        EventDelegate.Set(pOVar2.onChange, () =>
+        {
+            bool bVar1;
+
+            bVar1 = pOVar2.value;
+            if (bVar1)
+            {
+                this.SetState(eTAB.TAB1);
+                return;
+            }
+            return;
+        });
         pTVar1 = pOVar2.transform;
         pTVar1 = pTVar1.Find("Background/Label");
         pUVar4 = pTVar1.GetComponent<UILabel>();
@@ -101,7 +112,18 @@ public class UI_Result_Stats_Defence : MonoBehaviour
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Defence_Sub_Menu/Toggle_Defence_Damage");
         pOVar2 = pTVar1.GetComponent<UIToggle>();
-        EventDelegate.Set(pOVar2.onChange, UI_Result_Stats_Defence_c_DisplayClass6_0__InitTabs_b__1);
+        EventDelegate.Set(pOVar2.onChange, () =>
+        {
+            bool bVar1;
+
+            bVar1 = pOVar2.value;
+            if (bVar1)
+            {
+                this.SetState(eTAB.TAB2);
+                return;
+            }
+            return;
+        });
         pTVar1 = pOVar2.transform;
         pTVar1 = pTVar1.Find("Background/Label");
         pUVar4 = pTVar1.GetComponent<UILabel>();
@@ -117,7 +139,18 @@ public class UI_Result_Stats_Defence : MonoBehaviour
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Defence_Sub_Menu/Toggle_Heal");
         var pUVar7 = pTVar1.GetComponent<UIToggle>();
-        EventDelegate.Set(pUVar7.onChange, UI_Result_Stats_Defence_c_DisplayClass6_0__InitTabs_b__2);
+        EventDelegate.Set(pOVar2.onChange, () =>
+        {
+            bool bVar1;
+
+            bVar1 = pOVar2.value;
+            if (bVar1)
+            {
+                this.SetState(eTAB.TAB3);
+                return;
+            }
+            return;
+        });
         pTVar1 = pOVar2.transform;
         pTVar1 = pTVar1.Find("Background/Label");
         pUVar4 = pTVar1.GetComponent<UILabel>();
@@ -239,4 +272,147 @@ public class UI_Result_Stats_Defence : MonoBehaviour
         } while (true);
     }
 
+    public void SetState(eTAB OJONMFMKKMO)
+    {
+        int iVar1;
+        List<UI_Result_Stats_Defence_Slot> this_01;
+        UI_Result_Stats_Defence_Slot pUVar2;
+        UI_Result_Stats_Defence_Slot pDVar3;
+        UI_Result_Stats_Defence.eTAB OJONMFMKKMO_00;
+        bool CLKPBIDJEKB;
+        eTAB iVar4;
+        int iVar4_1;
+        int iVar5;
+
+        this_01 = new();
+        iVar5 = 0;
+        while (true)
+        {
+            iVar1 = this.IGBLIAPOKPH.Count;
+            if ((iVar1) <= (iVar5))
+            {
+                break;
+            }
+            pDVar3 = this.IGBLIAPOKPH[iVar5];
+            this_01.Add(pDVar3);
+            iVar5 = (iVar5) + (1);
+        }
+        this_01.Sort(UI_Result_Stats_Defence_c_DisplayClass8_0__SetState_b__0);
+        iVar5 = 0;
+        do
+        {
+            iVar1 = this.IGBLIAPOKPH.Count;
+            if ((iVar1) <= (iVar5))
+            {
+                iVar5 = 0;
+                while (true)
+                {
+                    iVar1 = this_01.Count;
+                    if ((iVar1) <= (iVar5))
+                    {
+                        this.KBMPEEPIHBP = false;
+                        return;
+                    }
+                    pUVar2 = this_01[iVar5];
+                    if ((this.ENHBNCOJOCA) == (null))
+                    {
+                        break;
+                    }
+                    var pDVar3_1 = this.ENHBNCOJOCA[iVar5];
+                    pUVar2.MovePos(pDVar3_1, (this.KBMPEEPIHBP) != (false));
+                    iVar5 = (iVar5) + (1);
+                }
+            }
+            pUVar2 = this.IGBLIAPOKPH[iVar5];
+            pUVar2.SetBackground(OJONMFMKKMO);
+            iVar4 = OJONMFMKKMO;
+            if ((iVar4) == eTAB.TAB1)
+            {
+                pDVar3 = this.IGBLIAPOKPH[iVar5];
+                iVar4_1 = pDVar3._KGCCDPEKGJH_k__BackingField.mTotalDamageValue;
+                pDVar3 = this_01[0];
+                if ((iVar4_1) != (pDVar3._KGCCDPEKGJH_k__BackingField.mTotalDamageValue))
+                {
+                    iVar4 = OJONMFMKKMO;
+                    if ((iVar4) == eTAB.TAB2)
+                    {
+                        pDVar3 = this.IGBLIAPOKPH[iVar5];
+                        var iVar4_2 = pDVar3._KGCCDPEKGJH_k__BackingField.mTotalDefensePercent;
+                        pDVar3 = this_01[0];
+                        if ((iVar4_2) == (pDVar3._KGCCDPEKGJH_k__BackingField.mTotalDefensePercent))
+                        {
+                            pUVar2 = this.IGBLIAPOKPH[iVar5];
+                            OJONMFMKKMO_00 = OJONMFMKKMO;
+                            CLKPBIDJEKB = true;
+                            pUVar2.SetNo1(OJONMFMKKMO_00, CLKPBIDJEKB);
+                            iVar5 = (iVar5) + (1);
+                            continue;
+                        }
+                    }
+                    if ((iVar4) == eTAB.TAB3)
+                    {
+                        pDVar3 = this.IGBLIAPOKPH[iVar5];
+                        var iVar4_2 = pDVar3._KGCCDPEKGJH_k__BackingField.mTotalGiveHealValue;
+                        pDVar3 = this_01[0];
+                        if ((iVar4_2) == (pDVar3._KGCCDPEKGJH_k__BackingField.mTotalGiveHealValue))
+                        {
+                            pUVar2 = this.IGBLIAPOKPH[iVar5];
+                            OJONMFMKKMO_00 = OJONMFMKKMO;
+                            CLKPBIDJEKB = true;
+                            pUVar2.SetNo1(OJONMFMKKMO_00, CLKPBIDJEKB);
+                            iVar5 = (iVar5) + (1);
+                            continue;
+                        }
+                    }
+                    pUVar2 = this.IGBLIAPOKPH[iVar5];
+                    OJONMFMKKMO_00 = OJONMFMKKMO;
+                    CLKPBIDJEKB = false;
+                    pUVar2.SetNo1(OJONMFMKKMO_00, CLKPBIDJEKB);
+                    iVar5 = (iVar5) + (1);
+                    continue;
+                }
+                pUVar2 = this.IGBLIAPOKPH[iVar5];
+                OJONMFMKKMO_00 = OJONMFMKKMO;
+                CLKPBIDJEKB = true;
+            }
+            else
+            {
+                if ((iVar4) == eTAB.TAB2)
+                {
+                    pDVar3 = this.IGBLIAPOKPH[iVar5];
+                    var iVar4_2 = pDVar3._KGCCDPEKGJH_k__BackingField.mTotalDefensePercent;
+                    pDVar3 = this_01[0];
+                    if ((iVar4_2) == (pDVar3._KGCCDPEKGJH_k__BackingField.mTotalDefensePercent))
+                    {
+                        pUVar2 = this.IGBLIAPOKPH[iVar5];
+                        OJONMFMKKMO_00 = OJONMFMKKMO;
+                        CLKPBIDJEKB = true;
+                        pUVar2.SetNo1(OJONMFMKKMO_00, CLKPBIDJEKB);
+                        iVar5 = (iVar5) + (1);
+                        continue;
+                    }
+                }
+                if ((iVar4) == eTAB.TAB3)
+                {
+                    pDVar3 = this.IGBLIAPOKPH[iVar5];
+                    var iVar4_2 = pDVar3._KGCCDPEKGJH_k__BackingField.mTotalGiveHealValue;
+                    pDVar3 = this_01[0];
+                    if ((iVar4_2) == (pDVar3._KGCCDPEKGJH_k__BackingField.mTotalGiveHealValue))
+                    {
+                        pUVar2 = this.IGBLIAPOKPH[iVar5];
+                        OJONMFMKKMO_00 = OJONMFMKKMO;
+                        CLKPBIDJEKB = true;
+                        pUVar2.SetNo1(OJONMFMKKMO_00, CLKPBIDJEKB);
+                        iVar5 = (iVar5) + (1);
+                        continue;
+                    }
+                }
+                pUVar2 = this.IGBLIAPOKPH[iVar5];
+                OJONMFMKKMO_00 = OJONMFMKKMO;
+                CLKPBIDJEKB = false;
+            }
+            pUVar2.SetNo1(OJONMFMKKMO_00, CLKPBIDJEKB);
+            iVar5 = (iVar5) + (1);
+        } while (true);
+    }
 }

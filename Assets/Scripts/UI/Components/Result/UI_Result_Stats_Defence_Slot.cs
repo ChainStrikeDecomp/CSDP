@@ -6,7 +6,7 @@ using static GameDefine;
 
 public class UI_Result_Stats_Defence_Slot : MonoBehaviour
 {
-    private GameDefine.BattleChartStr _KGCCDPEKGJH_k__BackingField; // 0x18
+    public GameDefine.BattleChartStr _KGCCDPEKGJH_k__BackingField; // 0x18
     public int _OFMEKMBOEKI_k__BackingField; // 0x48
     private List<Column> NHNLMOJBDEJ; // 0x50
     private TweenTransform IOFNFBOPFJB; // 0x58
@@ -142,4 +142,22 @@ public class UI_Result_Stats_Defence_Slot : MonoBehaviour
         return;
     }
 
+    public void SetText(Column BAECHAPIMFI, float FFKGAOKGKID, string JAKIFKABDKO, string KLBNBALEBPG)
+    {
+        object pOVar1;
+        string pSVar2;
+        UILabel pUVar3;
+        float fStack_44;
+
+        fStack_44 = FFKGAOKGKID;
+        pUVar3 = BAECHAPIMFI.mLbNo1;
+        pOVar1 = Inlined.FUN_0120842c(fStack_44, JAKIFKABDKO);
+        pSVar2 = UtilityClass.StrFormat("{0}{1}", pOVar1, KLBNBALEBPG);
+        pUVar3.text = pSVar2;
+        pUVar3 = BAECHAPIMFI.mLbNormal;
+        pOVar1 = Inlined.FUN_0120842c(fStack_44, JAKIFKABDKO);
+        pSVar2 = UtilityClass.StrFormat("{0}{1}", pOVar1, KLBNBALEBPG);
+        pUVar3.text = pSVar2;
+        return;
+    }
 }

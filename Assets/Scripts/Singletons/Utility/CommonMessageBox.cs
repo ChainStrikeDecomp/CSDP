@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static GameDefine;
 
 public class CommonMessageBox : SingletonT<CommonMessageBox>
 {
@@ -279,5 +280,35 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
     {
         this.PFKJHHNKLDD = DACPJPKFMAG;
         return;
+    }
+
+    public CommonMessageBox ShowYesNo_UseIcon(EGAME_GOODS_TYPE OMFLOJFMKNO, string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, Action<UI_MessageBox.Action> CLMJEMIFADL)
+    {
+        Vector3 AOBHAHKJLNJ;
+        bool bVar1;
+        UPSceneManager this_00;
+        UI_MessageBox pUVar3;
+        Vector3 VStack_60;
+
+        this_00 = UPSceneManager.Instance;
+        this_00.EndFade(null, 0.5f);
+        this.LoadResource();
+        this.Hide();
+        this.PFKJHHNKLDD = 0;
+        pUVar3 = this.EDFGNHCDMDO;
+        bVar1 = pUVar3 != null;
+        if (bVar1)
+        {
+            this.EDFGNHCDMDO.SetIcon(OMFLOJFMKNO);
+            this.EDFGNHCDMDO.Show_YesNo(AHFAENKFOJE, NIALLLEJJJA, AACDGMKJPIM, this.MJHCDKEAFDE, this.GJCMKLHPBAD, CLMJEMIFADL);
+            pUVar3 = this.EDFGNHCDMDO;
+            VStack_60 = new(0, 30, 0);
+            AOBHAHKJLNJ.z = VStack_60.z;
+            AOBHAHKJLNJ.x = VStack_60.x;
+            AOBHAHKJLNJ.y = VStack_60.y;
+            pUVar3.SetBodyPos(AOBHAHKJLNJ);
+        }
+        this.DefaultText_YesNo();
+        return this;
     }
 }

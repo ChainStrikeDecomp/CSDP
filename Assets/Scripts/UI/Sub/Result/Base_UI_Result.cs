@@ -478,4 +478,54 @@ public class Base_UI_Result : BaseSubUI
         return;
     }
 
+    public IEnumerator StartSetTicket()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        UserInfo pUVar2;
+        UserGoodsObj this_00;
+        GameInfo this_01;
+        string LNENGBAHBKI;
+        WaitForSeconds pWVar3;
+        UILabel this_02;
+        Base_UI_Result pBVar4;
+        StageStr GStack_140;
+        int iStack_44;
+
+        while (true)
+        {
+            iStack_44 = 0;
+            bVar1 = false;
+            if ((DKPPOLODFOJ) < (2))
+            {
+                DKPPOLODFOJ = -(1);
+                pBVar4 = this;
+                pUVar2 = UserInfo.Instance;
+                this_00 = pUVar2.Goods;
+                this_00.UpdateTickets();
+                this_02 = pBVar4.KCEEOHCFJBA;
+                pUVar2 = UserInfo.Instance;
+                this_01 = GameInfo.Instance;
+                GStack_140 = this_01.CurrentStage;
+                iStack_44 = pUVar2.GetGoodsCount(GStack_140.mTicket_type);
+                LNENGBAHBKI = Inlined.FUN_024e6208(iStack_44, "N0");
+                this_02.text = LNENGBAHBKI;
+                pWVar3 = pBVar4.NMCHHCHCDLJ;
+                bVar1 = true;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar3;
+            }
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            else
+            {
+                yield break;
+            }
+        }
+    }
 }

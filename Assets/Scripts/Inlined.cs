@@ -1645,7 +1645,7 @@ public static class Inlined
         return false;
     }
 
-    public static void FUN_01f91214(int param_1, UI_Result_Sub_Reward.Reward param_2, RewardItemObj.Item param_3)
+    public static void FUN_01f91214(int param_1, UI_Result_Sub_Reward.Reward param_2, RewardItemObj.Item param_3, GoodsStr param_4)
     {
         var pTVar1 = TableManager.Instance;
         var pPVar2 = UserInfo.Instance;
@@ -1663,7 +1663,20 @@ public static class Inlined
         var pSVar3 = UtilityClass.StrFormat("x{0}", param_11);
         this_00.text = pSVar3;
         UtilityClass.SetActiveSafe(param_2.mSpItem.transform.parent.gameObject, true);
-        EventDelegate.Set(param_2.mEtItem.onClick, UI_Result_Sub_Reward_c_DisplayClass15_2__SetReward_b__5);
+        EventDelegate.Set(param_2.mEtItem.onClick, () =>
+        {
+            UIManager this_00;
+            UI_Common_MaterialTooltip this_01;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Common_MaterialTooltip) as UI_Common_MaterialTooltip;
+            var goods = param_4;
+            goods.mDescriptionStr = mDescriptionStr;
+            goods.mNameDesStr = mNameDesStr;
+            goods.mResourceID = mResourceID;
+            this_01.SetData_1(goods);
+            return;
+        });
     }
 
     public static void FUN_01fa4b2c(EGAME_GOODS_TYPE param_1, UI_Result_Sub_Reward.Reward param_2, RewardItemObj.Item param_3)
@@ -1680,7 +1693,16 @@ public static class Inlined
         var pSVar3 = UtilityClass.StrFormat("x{0}", param_11);
         this_00.text = pSVar3;
         UtilityClass.SetActiveSafe(param_2.mSpItem.transform.parent.gameObject, true);
-        EventDelegate.Set(param_2.mEtItem.onPress, UI_Result_Sub_Reward_c_DisplayClass15_3__SetReward_b__6);
+        EventDelegate.Set(param_2.mEtItem.onPress, () =>
+        {
+            UIManager this_00;
+            UI_Common_MaterialTooltip this_01;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Common_MaterialTooltip) as UI_Common_MaterialTooltip;
+            this_01.SetData_1(goodsTable);
+            return;
+        });
     }
 
     internal static string FUN_0120842c(float param_1, string param_2)
@@ -1691,5 +1713,15 @@ public static class Inlined
     internal static void FUN_013a39e8(ref DateTime param_1, int param_2, int param_3, int param_4)
     {
         param_1 = new(param_2, param_3, param_4);
+    }
+
+    internal static int FUN_013a57f8(DateTime param_1)
+    {
+        return param_1.Day;
+    }
+
+    internal static string FUN_01241c68(byte param_1)
+    {
+        return param_1.ToString(string.Empty, NumberFormatInfo.CurrentInfo);
     }
 }

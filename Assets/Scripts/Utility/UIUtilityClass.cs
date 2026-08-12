@@ -2995,4 +2995,341 @@ public class UIUtilityClass
         }
         return 0;
     }
+
+    public static string GetDescription_StatValue(GameDefine.ECHAR_STAT_TYPE EMJMHOGCCFE, int LNENGBAHBKI)
+    {
+        object IPJKHGDPJFJ;
+        string pSVar1;
+        int local_24;
+        local_24 = LNENGBAHBKI;
+        if (EMJMHOGCCFE == ECHAR_STAT_TYPE.ATTACK || EMJMHOGCCFE == ECHAR_STAT_TYPE.DEFENSE || EMJMHOGCCFE == ECHAR_STAT_TYPE.COOP_ATTACK || EMJMHOGCCFE == ECHAR_STAT_TYPE.HP)
+        {
+            pSVar1 = Inlined.FUN_024e6208(local_24, "N0");
+        }
+        else
+        {
+            pSVar1 = "?";
+            if (EMJMHOGCCFE != ECHAR_STAT_TYPE.NONE)
+            {
+                IPJKHGDPJFJ = Inlined.FUN_024e6208(local_24, "N0");
+                pSVar1 = UtilityClass.StrFormat("{0}%", IPJKHGDPJFJ);
+            }
+        }
+        return pSVar1;
+    }
+
+    public static string GetSpriteName_Frame(EPARTY_TYPE MHFOPKHOGND)
+    {
+        string ppSVar1;
+
+        if (MHFOPKHOGND == (GameDefine.EPARTY_TYPE.ENEMY))
+        {
+            ppSVar1 = UIUtilityClass.LOFGNBACJFJ;
+        }
+        else if (MHFOPKHOGND == GameDefine.EPARTY_TYPE.USER)
+        {
+            ppSVar1 = UIUtilityClass.MEFMMIIIECI;
+        }
+        else
+        {
+            ppSVar1 = String.Empty;
+        }
+        return ppSVar1;
+    }
+
+    public static bool IsEnoughSlot(int ICCHFBBAFKP)
+    {
+        int iVar1;
+        UserInfo pUVar2;
+        UserInfoObj GStack_108;
+
+        pUVar2 = UserInfo.Instance;
+        GStack_108 = pUVar2.UserInfoObj;
+        pUVar2 = UserInfo.Instance;
+        iVar1 = pUVar2.GetCharCount();
+        return ((iVar1) + (ICCHFBBAFKP)) <= (GStack_108.mCharSlotNum);
+    }
+
+    public static bool IsEnoughTicket()
+    {
+        bool bVar2;
+        int iVar3;
+        CRONUS_GRADE IHPAGGKEFLD;
+        GameInfo pGVar4;
+        UserInfo pUVar5;
+        UserGoodsObj pGVar6;
+        GuildWarManager pGVar7;
+        TableManager this_02;
+        UIManager this_00;
+        UI_Cronous this_01;
+        int iVar8;
+        CronustowerStr GStack_168;
+        StageStr local_138;
+
+        pGVar4 = GameInfo.Instance;
+        local_138 = pGVar4.CurrentStage;
+        if ((local_138.mTicket_type) < EGAME_GOODS_TYPE.SEAL_OF_MOONLIGHT)
+        {
+            if ((local_138.mTicket_type) < EGAME_GOODS_TYPE.NORMAL_SUMMON_TICKET)
+            {
+                if ((local_138.mTicket_type) == EGAME_GOODS_TYPE.PVP_TICKET)
+                {
+                    pUVar5 = UserInfo.Instance;
+                    pGVar6 = pUVar5.Goods;
+                    iVar8 = pGVar6.mPvpTicket;
+                }
+                else if (local_138.mTicket_type == EGAME_GOODS_TYPE.PVE_TICKET)
+                {
+                    pUVar5 = UserInfo.Instance;
+                    pGVar6 = pUVar5.Goods;
+                    iVar8 = pGVar6.mPveTicket;
+                }
+                else
+                {
+                    iVar8 = 0;
+                    iVar3 = UIUtilityClass.GetNeedTicket();
+                    if ((iVar8) < (iVar3))
+                    {
+                        pGVar4 = GameInfo.Instance;
+                        var local_138_2 = pGVar4.CurrentChapter;
+                        if ((local_138_2.mType) == ChapterType.Cronous)
+                        {
+                            this_02 = TableManager.Instance;
+                            pGVar4 = GameInfo.Instance;
+                            local_138 = pGVar4.CurrentStage;
+                            GStack_168 = this_02.GetCronustowerInfo(local_138.mID);
+                            this_00 = UIManager.Instance;
+                            this_01 = this_00.GetCurrentMainUI() as UI_Cronous;
+                            IHPAGGKEFLD = this_01.CurrentGrade;
+                            if ((GStack_168.mIsHidden) == (0))
+                            {
+                                pGVar4 = GameInfo.Instance;
+                                var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                                if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
+                                {
+                                    return true;
+                                }
+                            }
+                        }
+                        bVar2 = false;
+                    }
+                    else
+                    {
+                        bVar2 = true;
+                    }
+                    return bVar2;
+                }
+            }
+            else if (local_138.mTicket_type == EGAME_GOODS_TYPE.CHALLENGE_TICKET)
+            {
+                pUVar5 = UserInfo.Instance;
+                pGVar6 = pUVar5.Goods;
+                iVar8 = pGVar6.mChallenge;
+            }
+            else
+            {
+                if ((local_138.mTicket_type) != EGAME_GOODS_TYPE.EQUIP_CHALLENGE_TICKET)
+                {
+                    iVar8 = 0;
+                    iVar3 = UIUtilityClass.GetNeedTicket();
+                    if ((iVar8) < (iVar3))
+                    {
+                        pGVar4 = GameInfo.Instance;
+                        var local_138_2 = pGVar4.CurrentChapter;
+                        if ((local_138_2.mType) == ChapterType.Cronous)
+                        {
+                            this_02 = TableManager.Instance;
+                            pGVar4 = GameInfo.Instance;
+                            local_138 = pGVar4.CurrentStage;
+                            GStack_168 = this_02.GetCronustowerInfo(local_138.mID);
+                            this_00 = UIManager.Instance;
+                            this_01 = this_00.GetCurrentMainUI() as UI_Cronous;
+                            IHPAGGKEFLD = this_01.CurrentGrade;
+                            if ((GStack_168.mIsHidden) == (0))
+                            {
+                                pGVar4 = GameInfo.Instance;
+                                var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                                if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
+                                {
+                                    return true;
+                                }
+                            }
+                        }
+                        bVar2 = false;
+                    }
+                    else
+                    {
+                        bVar2 = true;
+                    }
+                    return bVar2;
+                }
+                pUVar5 = UserInfo.Instance;
+                pGVar6 = pUVar5.Goods;
+                iVar8 = pGVar6.mEquipChallenge;
+            }
+        }
+        else if (local_138.mTicket_type < EGAME_GOODS_TYPE.GUILD_WAR_COIN)
+        {
+            if ((local_138.mTicket_type) == EGAME_GOODS_TYPE.GUILD_WAR_STONE_TICKET)
+            {
+                pGVar7 = GuildWarManager.Instance;
+                var local_138_1 = pGVar7.GetGuildBattleCommonInfo();
+                iVar8 = local_138_1.mStoneTicket;
+            }
+            else
+            {
+                if ((local_138.mTicket_type) != EGAME_GOODS_TYPE.GUILD_WAR_GOD_TICKET)
+                {
+                    iVar8 = 0;
+                    iVar3 = UIUtilityClass.GetNeedTicket();
+                    if ((iVar8) < (iVar3))
+                    {
+                        pGVar4 = GameInfo.Instance;
+                        var local_138_2 = pGVar4.CurrentChapter;
+                        if ((local_138_2.mType) == ChapterType.Cronous)
+                        {
+                            this_02 = TableManager.Instance;
+                            pGVar4 = GameInfo.Instance;
+                            local_138 = pGVar4.CurrentStage;
+                            GStack_168 = this_02.GetCronustowerInfo(local_138.mID);
+                            this_00 = UIManager.Instance;
+                            this_01 = this_00.GetCurrentMainUI() as UI_Cronous;
+                            IHPAGGKEFLD = this_01.CurrentGrade;
+                            if ((GStack_168.mIsHidden) == (0))
+                            {
+                                pGVar4 = GameInfo.Instance;
+                                var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                                if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
+                                {
+                                    return true;
+                                }
+                            }
+                        }
+                        bVar2 = false;
+                    }
+                    else
+                    {
+                        bVar2 = true;
+                    }
+                    return bVar2;
+                }
+                pGVar7 = GuildWarManager.Instance;
+                var local_138_1 = pGVar7.GetGuildBattleCommonInfo();
+                iVar8 = local_138_1.mGodTicket;
+            }
+        }
+        else if (local_138.mTicket_type == EGAME_GOODS_TYPE.DIMENSION_ENERGY)
+        {
+            pUVar5 = UserInfo.Instance;
+            pGVar6 = pUVar5.Goods;
+            iVar8 = pGVar6.mEnergyOfDimensionTotal;
+        }
+        else
+        {
+            if ((local_138.mTicket_type) != EGAME_GOODS_TYPE.DIMENSION_ENERGY_ATTACK)
+            {
+                iVar8 = 0;
+                iVar3 = UIUtilityClass.GetNeedTicket();
+                if ((iVar8) < (iVar3))
+                {
+                    pGVar4 = GameInfo.Instance;
+                    var local_138_2 = pGVar4.CurrentChapter;
+                    if ((local_138_2.mType) == ChapterType.Cronous)
+                    {
+                        this_02 = TableManager.Instance;
+                        pGVar4 = GameInfo.Instance;
+                        local_138 = pGVar4.CurrentStage;
+                        GStack_168 = this_02.GetCronustowerInfo(local_138.mID);
+                        this_00 = UIManager.Instance;
+                        this_01 = this_00.GetCurrentMainUI() as UI_Cronous;
+                        IHPAGGKEFLD = this_01.CurrentGrade;
+                        if ((GStack_168.mIsHidden) == (0))
+                        {
+                            pGVar4 = GameInfo.Instance;
+                            var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                            if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
+                            {
+                                return true;
+                            }
+                        }
+                    }
+                    bVar2 = false;
+                }
+                else
+                {
+                    bVar2 = true;
+                }
+                return bVar2;
+            }
+            pUVar5 = UserInfo.Instance;
+            pGVar6 = pUVar5.Goods;
+            iVar8 = pGVar6.mEnergyOfDimensionAttack;
+        }
+        iVar3 = UIUtilityClass.GetNeedTicket();
+        if ((iVar8) < (iVar3))
+        {
+            pGVar4 = GameInfo.Instance;
+            var local_138_2 = pGVar4.CurrentChapter;
+            if ((local_138_2.mType) == ChapterType.Cronous)
+            {
+                this_02 = TableManager.Instance;
+                pGVar4 = GameInfo.Instance;
+                local_138 = pGVar4.CurrentStage;
+                GStack_168 = this_02.GetCronustowerInfo(local_138.mID);
+                this_00 = UIManager.Instance;
+                this_01 = this_00.GetCurrentMainUI() as UI_Cronous;
+                IHPAGGKEFLD = this_01.CurrentGrade;
+                if ((GStack_168.mIsHidden) == (0))
+                {
+                    pGVar4 = GameInfo.Instance;
+                    var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                    if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
+                    {
+                        return true;
+                    }
+                }
+            }
+            bVar2 = false;
+        }
+        else
+        {
+            bVar2 = true;
+        }
+        return bVar2;
+    }
+
+    public static bool IsValidRepeatBattle(EBATTLE_RESULT_TYPE ABGAJNCDLLL, List<CharacterObj> IBJCCAGHOBK)
+    {
+        bool bVar1;
+        int iVar2;
+        GameInfo pGVar3;
+        SaveData_RepeatOption GVar4;
+        ChapterStr GStack_c8;
+
+        pGVar3 = GameInfo.Instance;
+        bVar1 = pGVar3.IsPlayingRepeatBattle();
+        if (bVar1)
+        {
+            pGVar3 = GameInfo.Instance;
+            iVar2 = pGVar3.GetCount_CurRepeatBattle();
+            if ((0) < (iVar2))
+            {
+                pGVar3 = GameInfo.Instance;
+                GVar4 = pGVar3.LoadRepeatOption();
+                if (GVar4.mCharMaxLv)
+                {
+                    bVar1 = UIUtilityClass.IsExistMaxLv(IBJCCAGHOBK);
+                    if (bVar1)
+                    {
+                        return false;
+                    }
+                }
+                pGVar3 = GameInfo.Instance;
+                GStack_c8 = pGVar3.CurrentChapter;
+                return ((ABGAJNCDLLL) != (GameDefine.EBATTLE_RESULT_TYPE.FAIL) || GVar4.mIgnoreDepeat || GStack_c8.mType == ChapterType.Event);
+            }
+        }
+        return false;
+    }
+
 }

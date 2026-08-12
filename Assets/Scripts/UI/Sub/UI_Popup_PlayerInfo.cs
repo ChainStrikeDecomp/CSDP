@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using UnityEngine;
 using static EventDelegate;
@@ -209,7 +211,16 @@ public class UI_Popup_PlayerInfo : BaseSubUI
         pTVar2 = pTVar2.Find("Btn_Exit");
         pUVar3 = pTVar2.GetComponent<UIButton>();
         GKMEFHBPPKM = pUVar3.onClick;
-        EventDelegate.Set(GKMEFHBPPKM, UI_Popup_PlayerInfo__InitCommon_b__6_0);
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            UIManager pUVar1;
+
+            pUVar1 = UIManager.Instance;
+            pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_PlayerInfo);
+            pUVar1 = UIManager.Instance;
+            pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Skill_Tooltip);
+            return;
+        });
         pTVar2 = this.transform;
         this_01 = pTVar2.GetComponent<UIPanel>();
         iVar1 = this_01.depth;
@@ -328,7 +339,42 @@ public class UI_Popup_PlayerInfo : BaseSubUI
             var pOVar9_1 = pTVar2.GetComponent<UIToggle>();
             pGVar3 = pOVar9_1.gameObject;
             pGVar3.SetActive(true);
-            EventDelegate.Set(pOVar9_1.onChange, UI_Popup_PlayerInfo_c_DisplayClass8_1__InitSkill_b__0);
+            EventDelegate.Set(pOVar9_1.onChange, () =>
+            {
+                bool bVar1;
+                UIGrid pUVar2;
+                UI_Popup_PlayerInfo this_00;
+                UI_Char_InfoSkill[] GDOBMJEAJEM;
+
+                var tg = pOVar9_1;
+                var skills = pMVar10;
+                var grid = pOVar9;
+                var charTable = auStack_138;
+                var costume = uStack_160;
+
+                bVar1 = tg.value;
+                this_00 = this;
+                GDOBMJEAJEM = skills;
+                if (bVar1)
+                {
+                    var auStack_f8 = charTable;
+                    var uStack_120 = costume;
+                    var GStack_1d8 = auStack_f8;
+                    var auStack_200 = uStack_120;
+                    this_00.SetChainSkill(GDOBMJEAJEM, GStack_1d8, auStack_200);
+                }
+                else
+                {
+                    var auStack_f8 = charTable;
+                    var uStack_120 = costume;
+                    var GStack_2b8 = auStack_f8;
+                    var auStack_2e0 = uStack_120;
+                    this_00.SetNormalSkill(GDOBMJEAJEM, GStack_2b8, auStack_2e0);
+                }
+                pUVar2 = grid;
+                pUVar2.Reposition();
+                return;
+            });
         }
         return;
     }
@@ -403,5 +449,292 @@ public class UI_Popup_PlayerInfo : BaseSubUI
         pUVar1 = UIManager.Instance;
         pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Skill_Tooltip);
         return;
+    }
+
+    public void SetNormalSkill(UI_Char_InfoSkill[] GDOBMJEAJEM, CharacterTableStr HPFPEOIINDC, EquipmentCostumeStr CDFDNGMFLDD)
+    {
+        CharacterObj pGVar1;
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        TableManager pTVar6;
+        bool uVar9;
+        GameObject pGVar13;
+        int uVar14;
+        int uVar15;
+        int[] pIVar16;
+        UI_Char_InfoSkill pUVar17;
+        SkillInfoInCharacterTableStr GVar18;
+
+        uVar14 = 0;
+        while (true)
+        {
+            if ((GDOBMJEAJEM.Length) <= (uVar14))
+            {
+                break;
+            }
+            pGVar13 = GDOBMJEAJEM[uVar14].gameObject;
+            pGVar13.SetActive(false);
+            uVar14 = (uVar14) + (1);
+        }
+        iVar4 = 0;
+        pGVar1 = this.FHKHNNOKAMK;
+        while (true)
+        {
+            iVar3 = HPFPEOIINDC.mSkillInfoList.Count;
+            if ((iVar3) <= (iVar4))
+            {
+                break;
+            }
+            GVar18 = HPFPEOIINDC.mSkillInfoList[iVar4];
+            if (GVar18.mNaturalTypeEnum == ESKILL_NATURAL_TYPE.LEADER_SKILL)
+            {
+                pTVar6 = TableManager.Instance;
+                iVar3 = Inlined.FUN_01a257f8(HPFPEOIINDC);
+                var auStack_1a0 = pTVar6.GetSkillTable(iVar3);
+                var auStack_c8 = auStack_1a0;
+                var auStack_260 = new CharacterObj();
+                uVar9 = pGVar1.Equals(auStack_260);
+                if (!uVar9)
+                {
+                    iVar3 = this.FHKHNNOKAMK.mSkill_leader_level;
+                }
+                else
+                {
+                    iVar3 = 1;
+                }
+                pUVar17 = GDOBMJEAJEM[0];
+                var auStack_260_1 = auStack_c8;
+                var auStack_1a0_1 = CDFDNGMFLDD;
+                var GStack_2c8 = auStack_260_1;
+                var uStack_2f0 = auStack_1a0_1;
+                pUVar17.SetData(GStack_2c8, iVar3, this.ShowSkillInfo, true, uStack_2f0, false);
+                pGVar13 = GDOBMJEAJEM[0].gameObject;
+                UtilityClass.SetActiveSafe(pGVar13, true);
+            }
+            iVar4 = (iVar4) + (1);
+        }
+        iVar4 = Inlined.FUN_01a258dc(HPFPEOIINDC);
+        if ((0) < (iVar4))
+        {
+            uVar15 = 0;
+            uVar14 = 1;
+            do
+            {
+                pTVar6 = TableManager.Instance;
+                iVar4 = Inlined.FUN_01a259a0(HPFPEOIINDC, uVar15, out var _);
+                var auStack_260 = pTVar6.GetSkillTable(iVar4);
+                bVar2 = auStack_260.mIsHideSkill;
+                var uStack_d8 = auStack_260;
+                if ((bVar2) == (false))
+                {
+                    var auStack_260_1 = new CharacterObj();
+                    uVar9 = pGVar1.Equals(auStack_260_1);
+                    if (!uVar9)
+                    {
+                        pIVar16 = this.FHKHNNOKAMK.mSkillLevels;
+                        iVar3 = pIVar16[uVar15];
+                    }
+                    else
+                    {
+                        iVar3 = 1;
+                    }
+                    pUVar17 = GDOBMJEAJEM[uVar14];
+                    var uStack_300 = uStack_d8;
+                    var auStack_1a0 = CDFDNGMFLDD;
+                    var auStack_368 = uStack_300;
+                    auStack_368.mIsHideSkill = false;
+                    var uStack_390 = auStack_1a0;
+                    pUVar17.SetData(auStack_368, iVar3, this.ShowSkillInfo, true, uStack_390, false);
+                    pUVar17 = GDOBMJEAJEM[uVar14];
+                    pGVar13 = pUVar17.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar13, true);
+                    uVar14 = (uVar14) + (1);
+                }
+                iVar5 = Inlined.FUN_01a258dc(HPFPEOIINDC);
+                iVar4 = (uVar15) + (2);
+                uVar15 = (uVar15) + (1);
+            } while ((iVar4) <= (iVar5));
+        }
+        return;
+    }
+
+    public void SetChainSkill(UI_Char_InfoSkill[] GDOBMJEAJEM, CharacterTableStr HPFPEOIINDC, EquipmentCostumeStr CDFDNGMFLDD)
+    {
+        int uVar1;
+        bool bVar2;
+        int iVar3;
+        TableManager this_00;
+        GameObject pGVar5;
+        int uVar6;
+        UI_Char_InfoSkill pUVar7;
+
+        uVar6 = 0;
+        while (true)
+        {
+            uVar1 = GDOBMJEAJEM.Length;
+            if ((uVar1) <= (uVar6))
+            {
+                break;
+            }
+            pGVar5 = GDOBMJEAJEM[uVar6].gameObject;
+            pGVar5.SetActive(false);
+            uVar6 = (uVar6) + (1);
+        }
+        if ((0) < (uVar1))
+        {
+            uVar6 = 0;
+            do
+            {
+                var auStack_2a8 = HPFPEOIINDC;
+                var GStack_180 = auStack_2a8;
+                iVar3 = UIUtilityClass.GetChainSkillId(GStack_180, uVar6);
+                if ((iVar3) == (0))
+                {
+                    pGVar5 = GDOBMJEAJEM[uVar6].gameObject;
+                    bVar2 = false;
+                }
+                else
+                {
+                    this_00 = TableManager.Instance;
+                    var GStack_1e8 = this_00.GetSkillTable(iVar3);
+                    var auStack_c8 = GStack_1e8;
+                    var auStack_2a8_1 = this.FHKHNNOKAMK;
+                    var GStack_368 = auStack_2a8_1;
+                    iVar3 = UIUtilityClass.GetChainSkillLv(GStack_368, uVar6);
+                    if ((iVar3) == (0))
+                    {
+                        iVar3 = 1;
+                    }
+                    auStack_2a8_1 = this.FHKHNNOKAMK;
+                    var GStack_428 = auStack_2a8_1;
+                    bVar2 = UIUtilityClass.IsOpenedChainSkill(GStack_428, uVar6);
+                    pUVar7 = GDOBMJEAJEM[uVar6];
+                    GStack_1e8 = auStack_c8;
+                    var uStack_450 = CDFDNGMFLDD;
+                    var GStack_4b8 = GStack_1e8;
+                    var auStack_4e0 = uStack_450;
+                    pUVar7.SetData(GStack_4b8, iVar3, this.ShowSkillInfo, true, auStack_4e0, !bVar2);
+                    pUVar7 = GDOBMJEAJEM[uVar6];
+                    pGVar5 = pUVar7.gameObject;
+                    bVar2 = true;
+                }
+                pGVar5.SetActive(bVar2);
+                uVar6 = (uVar6) + (1);
+            } while ((uVar6) < (GDOBMJEAJEM.Length));
+        }
+        return;
+    }
+
+    public void ShowSkillInfo()
+    {
+        bool bVar1;
+        GameObject this_00;
+        IEnumerator routine;
+
+        this_00 = this.gameObject;
+        bVar1 = this_00.activeSelf;
+        if (bVar1)
+        {
+            routine = this.StartShowSKillInfo();
+            this.StartCoroutine(routine);
+            return;
+        }
+        return;
+    }
+
+    public IEnumerator StartShowSKillInfo()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        short sVar2;
+        bool bVar3;
+        int ABHFMFJJJKM;
+        UIManager this_00;
+        UI_Popup_Skill_Tooltip pUVar4;
+        Transform pTVar6;
+        UIPanel this_01;
+        UnityEngine.Component this_02;
+        UI_Char_InfoSkill this_03;
+        UI_Char_InfoSkill y;
+        UI_Popup_PlayerInfo pUVar8;
+        Vector3 value;
+        SkillTableStr GStack_2b0;
+        CharacterTableStr GStack_248;
+        SkillTableStr GStack_190;
+
+        UI_Popup_Skill_Tooltip IOMKFNNJCEB = null;
+        UI_Char_InfoSkill OGABLPCPKMI = null;
+
+        while (true)
+        {
+            pUVar8 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                this_00 = UIManager.Instance;
+                pUVar4 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Skill_Tooltip) as UI_Popup_Skill_Tooltip;
+                if ((pUVar4) == (null))
+                {
+                    IOMKFNNJCEB = null;
+                }
+                IOMKFNNJCEB = pUVar4;
+                pUVar4.Init();
+                pUVar4 = IOMKFNNJCEB;
+                pTVar6 = pUVar4.transform;
+                this_01 = pTVar6.GetComponent<UIPanel>();
+                this_01.depth = (pUVar8.EPBJHNPBKAB) + (1);
+                OGABLPCPKMI = null;
+            }
+            this_02 = Inlined.FUN_0161ee04(UICamera.lastHit);
+            this_03 = this_02.GetComponent<UI_Char_InfoSkill>();
+            bVar3 = this_03 != null;
+            if (bVar3)
+            {
+                y = OGABLPCPKMI;
+                bVar3 = this_03 != y;
+                if (bVar3)
+                {
+                    pUVar4 = IOMKFNNJCEB;
+                    var auStack_128 = pUVar8.NGGAIBLPEGG;
+                    sVar2 = pUVar8.NGGAIBLPEGG.mAttackRangeTableID;
+                    GStack_190 = this_03.mTableSkill;
+                    ABHFMFJJJKM = this_03.mSkillLevel;
+                    GStack_248 = auStack_128;
+                    GStack_2b0 = GStack_190;
+                    pUVar4.SetData_1(GStack_248, sVar2, GStack_2b0, ABHFMFJJJKM);
+                    pTVar6 = IOMKFNNJCEB.transform;
+                    value = pUVar8.CJLBMPLCAEL.position;
+                    pTVar6.position = value;
+                    OGABLPCPKMI = this_03;
+                }
+            }
+            bVar3 = this_03 == null;
+            if (!(bVar3))
+            {
+                bVar3 = UtilityClass.GetMouseButtonUp();
+                if (!(bVar3))
+                {
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            if ((IOMKFNNJCEB) != (null))
+            {
+                IOMKFNNJCEB.FadeOut();
+                yield break;
+            }
+        }
     }
 }

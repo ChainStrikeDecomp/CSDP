@@ -154,7 +154,7 @@ public class UI_Popup_Result_Repeat : BaseSubUI
         }
     }
 
-    private void Refresh(eSTATE DJGCFHHJPLL)
+    public void Refresh(eSTATE DJGCFHHJPLL)
     {
         throw new NotImplementedException();
     }
@@ -224,6 +224,11 @@ public class UI_Popup_Result_Repeat : BaseSubUI
     }
 
     internal void SetData_CronousSeriesBattle(List<GameDefine.RepeatReward> AFHDMBEDCCC, int ADBLFDBCEHE, int MDKNCCLALFM, int OCPOLAHBDAN, int OIEOKCOBHNG, int OLOHLNCODGG)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void SetData(List<RepeatReward> mFCAHDGJIBG, int hAJEOANJKDA, int jIILCIFAGGL, int oNGODLFINME, int lLMJCFCOMAD, int bDADMCMONIA)
     {
         throw new NotImplementedException();
     }

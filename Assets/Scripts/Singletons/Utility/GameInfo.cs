@@ -1639,4 +1639,39 @@ public class GameInfo : SingletonT<GameInfo>
     {
         throw new NotImplementedException();
     }
+
+    public void ShowRepeatBattleReward()
+    {
+        int iVar2;
+        UIManager this_00;
+        UI_Popup_Result_Repeat this_01;
+
+        if ((this.BHDLHGANHID) != (false))
+        {
+            iVar2 = this.MFCAHDGJIBG.Count;
+            if ((0) < (iVar2))
+            {
+                this_00 = UIManager.Instance;
+                this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Result_Repeat) as UI_Popup_Result_Repeat;
+                this_01.SetData(this.MFCAHDGJIBG, this.HAJEOANJKDA, this.JIILCIFAGGL, this.ONGODLFINME, this.LLMJCFCOMAD, this.BDADMCMONIA);
+                return;
+            }
+        }
+        return;
+    }
+
+    public void DiscountRepeatBattle()
+    {
+        this.CJAOMOJNGJO = (this.CJAOMOJNGJO) + (-(1));
+        return;
+    }
+
+    public CronusRecordObj GetCronusRecordData(int IHPAGGKEFLD)
+    {
+        List<CronusRecordObj> this_02;
+
+        this_02 = this.IBLLMDOKMKC;
+        return this_02.Find((LGMPNDOONNL) => LGMPNDOONNL.mGrade == IHPAGGKEFLD);
+    }
+
 }

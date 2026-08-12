@@ -1096,7 +1096,11 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         bVar1 = pUVar3.GetActive_RepeatBattle();
         if (bVar1)
         {
-            this.SendEquipDismantle(UI_Result_Story__FinishSequence_b__36_0);
+            this.SendEquipDismantle(() =>
+            {
+                this.SendEquipSell(UI_Result_Story_c__FinishSequence_b__36_1);
+                return;
+            });
         }
         else
         {
@@ -1121,5 +1125,173 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
             return;
         }
         return;
+    }
+
+    public void CheckDefeatUI()
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        UPTutorialManager this_00;
+        GameInfo pGVar4;
+        UserInfo pUVar5;
+        TableManager pTVar6;
+        UIManager this_01;
+        SaveData_RepeatOption GVar8;
+        GameTableDataStr GVar9;
+        StageStr GStack_158;
+        DateTime DStack_58;
+
+        this_00 = UPTutorialManager.Instance;
+        bVar1 = this_00.IsRunning;
+        if (((!(bVar1)) && ((this.JOEPFJACBNN) == EBATTLE_RESULT_TYPE.FAIL)) && ((this.BECLONGMKLB) == (false)))
+        {
+            iVar2 = LocalPlayerData.GetInt(LocalPlayerData.Type.HIDE_DEFEAT_GUIDE);
+            DStack_58 = DateTime.Now;
+            iVar3 = Inlined.FUN_013a57f8(DStack_58);
+            if ((iVar2) != (iVar3))
+            {
+                pGVar4 = GameInfo.Instance;
+                GStack_158 = pGVar4.CurrentStage;
+                if ((GStack_158.mDifficulty) != (0))
+                {
+                    pGVar4 = GameInfo.Instance;
+                    GStack_158 = pGVar4.CurrentStage;
+                    if ((GStack_158.mStage_type) != ESTAGE_TYPE.WEEK)
+                    {
+                        pUVar5 = UserInfo.Instance;
+                        var GStack_158_1 = pUVar5.UserInfoObj;
+                        iVar3 = GStack_158_1.mLevel;
+                        pTVar6 = TableManager.Instance;
+                        GVar9 = pTVar6.GetGameInfo(0x186a7, 0);
+                        if ((GVar9.mValue01) <= (iVar3))
+                        {
+                            pUVar5 = UserInfo.Instance;
+                            GStack_158_1 = pUVar5.UserInfoObj;
+                            pTVar6 = TableManager.Instance;
+                            GVar9 = pTVar6.GetGameInfo(0x186a7, 0);
+                            if ((GStack_158_1.mLevel) <= (GVar9.mValue02))
+                            {
+                                pGVar4 = GameInfo.Instance;
+                                GVar8 = pGVar4.LoadRepeatOption();
+                                if (!GVar8.mIgnoreDepeat)
+                                {
+                                    this_01 = UIManager.Instance;
+                                    this_01.CreateSubUI(UIManager.eSUB_UI.UI_Result_DefeatGuide);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return;
+    }
+
+    public void CheckQuest()
+    {
+        bool bVar2;
+        uint EPDJNLGKAGN;
+        GameInfo this_00;
+        TableManager this_01;
+        UIManager this_02;
+        UI_QuestAchievement_Popup_Clear_Inform this_03;
+        IEnumerator routine;
+        StageStr GStack_220;
+        StageStr GStack_128;
+
+        this_00 = GameInfo.Instance;
+        GStack_128 = this_00.CurrentStage;
+        GStack_220 = GStack_128;
+        EPDJNLGKAGN = Quest.Manager.FindStageClearQuestID(GStack_220);
+        if ((EPDJNLGKAGN) < (1))
+        {
+            return;
+        }
+        this_01 = TableManager.Instance;
+        bVar2 = this_01.IsBlockedFunctionControl("lobby_MainQuest");
+        if (bVar2)
+        {
+            return;
+        }
+        this_02 = UIManager.Instance;
+        this_03 = this_02.CreateSubUI(UIManager.eSUB_UI.UI_QuestAchievement_Popup_Clear_Inform) as UI_QuestAchievement_Popup_Clear_Inform;
+        bVar2 = this_03 != null;
+        if (bVar2)
+        {
+            this_03.Show(EPDJNLGKAGN);
+            routine = this.DoBlock();
+            this.StartCoroutine(routine);
+        }
+        return;
+    }
+
+    public IEnumerator StartDelayedRepeat()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        int iVar2;
+        UIManager pUVar3;
+        GameInfo pGVar4;
+        UI_Battle this_00;
+        WaitForSeconds pWVar5;
+        UI_Result_Story this_01;
+
+        while (true)
+        {
+            this_01 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_01.CanUseBackFunction = true;
+                pUVar3 = UIManager.Instance;
+                pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                pGVar4 = GameInfo.Instance;
+                bVar1 = pGVar4.IsPlayingRepeatBattle();
+                if (bVar1)
+                {
+                    pGVar4 = GameInfo.Instance;
+                    iVar2 = pGVar4.GetCount_CurRepeatBattle();
+                    if ((0) < (iVar2))
+                    {
+                        this_01.ClickReGame();
+                        this_00 = UI_Battle.Instance;
+                        if ((this_00) != (null))
+                        {
+                            this_00.SetActive_RepeatBattle(false);
+                            pGVar4 = GameInfo.Instance;
+                            if ((pGVar4) != (null))
+                            {
+                                pGVar4.DiscountRepeatBattle();
+                                pUVar3 = UIManager.Instance;
+                                if ((pUVar3) != (null))
+                                {
+                                    pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_User_Levelup);
+                                    yield break;
+                                }
+                            }
+                        }
+                    }
+                }
+                pGVar4 = GameInfo.Instance;
+                pGVar4.ShowRepeatBattleReward();
+                pGVar4 = GameInfo.Instance;
+                pGVar4.InitRepeatBattle();
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                this_01.CanUseBackFunction = false;
+                pUVar3 = UIManager.Instance;
+                pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+                pWVar5 = this_01.PGDPAMPGOIJ;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar5;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
     }
 }
