@@ -157,4 +157,50 @@ public class UI_Popup_Skill_Tooltip : BaseSubUI
         this_00.SetActive(false);
         return;
     }
+
+    public void SetData_1(CharacterTableStr HPFPEOIINDC, int DCPGMDBKOKK, SkillTableStr MJKPKLFIFEJ, int ABHFMFJJJKM)
+    {
+        byte bVar1;
+        TableManager pTVar2;
+        string pSVar3;
+        GameObject BGPFPBHEKJL;
+        UILabel pUVar4;
+        UISprite this_01;
+        SkillTableStr GStack_3a8;
+        int iStack_33c;
+        SkillTableStr GStack_338;
+
+        this.CJFHKOCHLFA.ResetToBeginning();
+        this.CJFHKOCHLFA.enabled = false;
+        pTVar2 = TableManager.Instance;
+        var auStack_e8 = pTVar2.GetSkillTableLevelData(MJKPKLFIFEJ.mTableID, ABHFMFJJJKM);
+        this_01 = this.GBACGFILNNI;
+        var auStack_150 = MJKPKLFIFEJ;
+        var uStack_180 = auStack_e8;
+        var GStack_240 = auStack_150;
+        var auStack_2d0 = uStack_180;
+        pSVar3 = UIUtilityClass.GetSpriteName_GetAttackRange(DCPGMDBKOKK, GStack_240, auStack_2d0);
+        this_01.spriteName = pSVar3;
+        pUVar4 = this.LJGPIBIDCMC;
+        pSVar3 = Inlined.FUN_01b28974(MJKPKLFIFEJ);
+        pUVar4.text = pSVar3;
+        pUVar4 = this.CPJBNAHENGN;
+        bVar1 = HPFPEOIINDC.mGrade;
+        GStack_338 = MJKPKLFIFEJ;
+        pSVar3 = UIUtilityClass.GetSkillDescription(bVar1, GStack_338, ABHFMFJJJKM);
+        pUVar4.text = pSVar3;
+        pUVar4 = this.IEAGDBNLNAA;
+        pTVar2 = TableManager.Instance;
+        pSVar3 = pTVar2.GetDescription("battle0039");
+        iStack_33c = auStack_e8.mCoolTime;
+        pSVar3 = UtilityClass.StrFormat(pSVar3, iStack_33c);
+        pUVar4.text = pSVar3;
+        BGPFPBHEKJL = this.IEAGDBNLNAA.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, (0) < (auStack_e8.mCoolTime));
+        pUVar4 = this.IDGPIDGNFGG;
+        GStack_3a8 = MJKPKLFIFEJ;
+        pSVar3 = this.GetAp(GStack_3a8);
+        pUVar4.text = pSVar3;
+        return;
+    }
 }

@@ -420,7 +420,15 @@ public class UI_Popup_Equip_Result : BaseSubUI
                     this_00.Add(DKEENLDPPDI.mUID);
                     this_01 = NetworkManager.Instance;
                     BMNGCPCMGPJ = new(this_00);
-                    this_01.SendPacket<HttpData_SetEquipmentDisassemble>(BMNGCPCMGPJ, UI_Popup_Equip_Result_c_DisplayClass9_0__ClickDismantle_b__2, true);
+                    this_01.SendPacket<HttpData_SetEquipmentDisassemble>(BMNGCPCMGPJ, (KPKFOPLHEJN) =>
+                    {
+                        UIManager this_00;
+
+                        this_00 = UIManager.Instance;
+                        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Equip_Result);
+                        this.ReceiveDismatle(KPKFOPLHEJN, MGCFOAADLMH);
+                        return;
+                    }, true);
                     return;
                 });
             }
@@ -590,7 +598,88 @@ public class UI_Popup_Equip_Result : BaseSubUI
         this_02 = new();
         this_02.Add(DKEENLDPPDI.mUID);
         BMNGCPCMGPJ = new(this_02);
-        this_01.SendPacket<HttpData_SellEquipment>(BMNGCPCMGPJ, UI_Popup_Equip_Result_c_DisplayClass8_0__Sell_b__0, true);
+        this_01.SendPacket<HttpData_SellEquipment>(BMNGCPCMGPJ, (GDCDAPAAKAG) =>
+        {
+            bool bVar2;
+            UIManager this_00;
+            List<object> MGJDLBKDBCA;
+            UserInfo this_01;
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Equip_Result);
+            bVar2 = GDCDAPAAKAG.ContainsKey("equipment_list");
+            if (bVar2)
+            {
+                MGJDLBKDBCA = GDCDAPAAKAG["equipment_list"] as List<object>;
+                this_01 = UserInfo.Instance;
+                this_01.UpdateEquipmentList(MGJDLBKDBCA);
+            }
+            if ((MGCFOAADLMH) != (null))
+            {
+                MGCFOAADLMH.Invoke();
+                return;
+            }
+            return;
+        }, true);
+        return;
+    }
+
+    public void ReceiveDismatle(Dictionary<string, object> GDCDAPAAKAG, Action MGCFOAADLMH)
+    {
+        bool bVar2;
+        int iVar3;
+        List<ItemObj> this_00;
+        List<ItemObj> this_01;
+        List<object> this_02;
+        Dictionary<string, object> GDCDAPAAKAG_00;
+        ItemObj item;
+        UserInfo pUVar4;
+        ItemObj item_00;
+        UIManager this_03;
+        UI_Refinery_Dismantle_Result this_04;
+        List<object> MGJDLBKDBCA;
+        int index;
+
+        this_00 = new();
+        this_01 = new();
+        bVar2 = GDCDAPAAKAG.ContainsKey("reward_item");
+        if (bVar2)
+        {
+            this_02 = GDCDAPAAKAG["reward_item"] as List<object>;
+            if ((this_02) != (null) && 0 < this_02.Count)
+            {
+                index = 0;
+                do
+                {
+                    GDCDAPAAKAG_00 = this_02[index] as Dictionary<string, object>;
+                    item = ServerObjectParser.ParseItemObj(GDCDAPAAKAG_00);
+                    this_00.Add(item);
+                    pUVar4 = UserInfo.Instance;
+                    item_00 = pUVar4.GetItemObj(item.mId);
+                    this_01.Add(item_00);
+                    pUVar4 = UserInfo.Instance;
+                    pUVar4.UpdateItem(item);
+                    index = (index) + (1);
+                    iVar3 = this_02.Count;
+                } while ((index) < (iVar3));
+            }
+        }
+        this_03 = UIManager.Instance;
+        this_04 = this_03.CreateSubUI(UIManager.eSUB_UI.UI_Refinery_Dismantle_Result) as UI_Refinery_Dismantle_Result;
+        this_04.SetData(this_01, this_00);
+        bVar2 = GDCDAPAAKAG.ContainsKey("equipment_list");
+        if (bVar2)
+        {
+            MGJDLBKDBCA = GDCDAPAAKAG["equipment_list"] as List<object>;
+            if ((MGJDLBKDBCA) != (null))
+            {
+                pUVar4 = UserInfo.Instance;
+                pUVar4.UpdateEquipmentList(MGJDLBKDBCA);
+            }
+        }
+        if ((MGCFOAADLMH) != (null))
+        {
+            MGCFOAADLMH.Invoke();
+        }
         return;
     }
 

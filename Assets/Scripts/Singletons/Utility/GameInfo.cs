@@ -1674,4 +1674,224 @@ public class GameInfo : SingletonT<GameInfo>
         return this_02.Find((LGMPNDOONNL) => LGMPNDOONNL.mGrade == IHPAGGKEFLD);
     }
 
+    public void DismantleRepeatReward_Equip(Action ACNMKHLKKMF)
+    {
+        bool bVar1;
+        int iVar2;
+        List<int> pLVar3;
+        UserInfo this_01;
+        NetworkManager this_02;
+        HttpData_SetEquipmentDisassemble BMNGCPCMGPJ;
+        int OIBALPNOHPD;
+        List<RepeatReward> AFHDMBEDCCC;
+        int index;
+        EquipmentObj GStack_138;
+        EquipmentObj GStack_a8;
+
+        AFHDMBEDCCC = this.MFCAHDGJIBG;
+        pLVar3 = UIUtilityClass.GetUids_RepeatReward(GameDefine.eREPEAT_EQUIP.DISMANTLE, AFHDMBEDCCC);
+        index = 0;
+        OIBALPNOHPD = 0;
+        while (true)
+        {
+            iVar2 = pLVar3.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            this_01 = UserInfo.Instance;
+            iVar2 = pLVar3[index];
+            GStack_a8 = this_01.GetEquip(iVar2);
+            var auStack_f0 = GStack_a8;
+            GStack_138 = auStack_f0;
+            iVar2 = UIUtilityClass.GetEquipDismantlePrice(GStack_138);
+            OIBALPNOHPD = (iVar2) + (OIBALPNOHPD);
+            index = (index) + (1);
+        }
+        bVar1 = UIUtilityClass.IsEnoughGoods(GameDefine.EGAME_GOODS_TYPE.GOLD, OIBALPNOHPD);
+        if (bVar1)
+        {
+            this_02 = NetworkManager.Instance;
+            BMNGCPCMGPJ = new(pLVar3);
+            this_02.SendPacket<HttpData_SetEquipmentDisassemble>(BMNGCPCMGPJ, (KPKFOPLHEJN) =>
+            {
+                bool bVar2;
+                int iVar3;
+                List<object> this_00;
+                Dictionary<string, object> GDCDAPAAKAG;
+                ItemObj EFIHBIMFICB;
+                UserInfo pUVar4;
+                List<object> MGJDLBKDBCA;
+                object this_01;
+                List<int> this_03;
+                List<RepeatReward> pLVar5;
+                int iVar6;
+
+                bVar2 = KPKFOPLHEJN.ContainsKey("reward_item");
+                if (bVar2)
+                {
+                    this_00 = KPKFOPLHEJN["reward_item"] as List<object>;
+                    if ((this_00) != (null) && this_00.Count > 0)
+                    {
+                        iVar6 = 0;
+                        do
+                        {
+                            GDCDAPAAKAG = this_00[iVar6] as Dictionary<string, object>;
+                            EFIHBIMFICB = ServerObjectParser.ParseItemObj(GDCDAPAAKAG);
+                            pUVar4 = UserInfo.Instance;
+                            pUVar4.UpdateItem(EFIHBIMFICB);
+                            iVar6 = (iVar6) + (1);
+                            iVar3 = this_00.Count;
+                        } while ((iVar6) < (iVar3));
+                    }
+                }
+                bVar2 = KPKFOPLHEJN.ContainsKey("equipment_list");
+                if (bVar2)
+                {
+                    MGJDLBKDBCA = KPKFOPLHEJN["equipment_list"] as List<object>;
+                    if ((MGJDLBKDBCA) != (null))
+                    {
+                        pUVar4 = UserInfo.Instance;
+                        pUVar4.UpdateEquipmentList(MGJDLBKDBCA);
+                    }
+                }
+                iVar6 = 0;
+                do
+                {
+                    pLVar5 = this.MFCAHDGJIBG;
+                    iVar3 = pLVar5.Count;
+                    if ((iVar3) <= (iVar6))
+                    {
+                        if ((ACNMKHLKKMF) != (null))
+                        {
+                            ACNMKHLKKMF.Invoke();
+                        }
+                        return;
+                    }
+                    pLVar5 = this.MFCAHDGJIBG;
+                    var auStack_80 = pLVar5[iVar6];
+                    if ((auStack_80.mRewardItemObj.mItemType) == EGAME_GOODS_TYPE.EQUIPMENT)
+                    {
+                        pLVar5 = this.MFCAHDGJIBG;
+                        auStack_80 = pLVar5[iVar6];
+                        if ((auStack_80.mState) == (0))
+                        {
+                            this_03 = pLVar3;
+                            bVar2 = this_03.Exists((LGMPNDOONNL) =>
+                            {
+                                List<RepeatReward> this_00;
+                                RewardItemObj.Item GStack_188;
+                                RepeatReward GStack_50;
+
+                                this_00 = this.MFCAHDGJIBG;
+                                GStack_50 = this_00[iVar6];
+                                GStack_188 = GStack_50.mRewardItemObj.mReward_item_obj_list[0];
+                                return (GStack_188.mEquipObj.mUID) == (LGMPNDOONNL);
+                            });
+                            if (bVar2)
+                            {
+                                pLVar5 = this.MFCAHDGJIBG;
+                                var auStack_c0 = pLVar5[iVar6];
+                                pLVar5 = this.MFCAHDGJIBG;
+                                auStack_80 = auStack_c0;
+                                auStack_80.mState = RepeatReward.eSTATE.DISMANTLED;
+                                pLVar5[iVar6] = auStack_80;
+                            }
+                        }
+                    }
+                    iVar6 = (iVar6) + (1);
+                } while (true);
+            }, true);
+        }
+        else if (ACNMKHLKKMF != null)
+        {
+            ACNMKHLKKMF.Invoke();
+        }
+        return;
+    }
+
+    internal SaveData_RepeatOption_Equip LoadRepeatOption_Equip(eREPEAT_EQUIP DJGCFHHJPLL)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void SellRepeatReward_Equip(Action ACNMKHLKKMF)
+    {
+        List<int> pLVar1;
+        NetworkManager this_01;
+        HttpData_SellEquipment BMNGCPCMGPJ;
+        List<RepeatReward> AFHDMBEDCCC;
+
+        var onFinish = ACNMKHLKKMF;
+        AFHDMBEDCCC = this.MFCAHDGJIBG;
+        pLVar1 = UIUtilityClass.GetUids_RepeatReward(GameDefine.eREPEAT_EQUIP.SELL, AFHDMBEDCCC);
+        var uids = pLVar1;
+        this_01 = NetworkManager.Instance;
+        pLVar1 = uids;
+        BMNGCPCMGPJ = new(pLVar1);
+        this_01.SendPacket<HttpData_SellEquipment>(BMNGCPCMGPJ, (GDCDAPAAKAG) =>
+        {
+            bool bVar2;
+            int iVar3;
+            List<object> MGJDLBKDBCA;
+            UserInfo this_00;
+            List<int> this_03;
+            List<RepeatReward> pLVar4;
+            int iVar5;
+
+            MGJDLBKDBCA = GDCDAPAAKAG["equipment_list"] as List<object>;
+            if ((MGJDLBKDBCA) != (null))
+            {
+                this_00 = UserInfo.Instance;
+                this_00.UpdateEquipmentList(MGJDLBKDBCA);
+            }
+            iVar5 = 0;
+            do
+            {
+                pLVar4 = MFCAHDGJIBG;
+                iVar3 = pLVar4.Count;
+                if ((iVar3) <= (iVar5))
+                {
+                    if ((onFinish) != (null))
+                    {
+                        onFinish.Invoke();
+                    }
+                    return;
+                }
+                pLVar4 = this.MFCAHDGJIBG;
+                var auStack_80 = pLVar4[iVar5];
+                if ((auStack_80.mRewardItemObj.mItemType) == EGAME_GOODS_TYPE.EQUIPMENT)
+                {
+                    pLVar4 = this.MFCAHDGJIBG;
+                    auStack_80 = pLVar4[iVar5];
+                    if ((auStack_80.mState) == (0))
+                    {
+                        this_03 = uids;
+                        bVar2 = this_03.Exists((LGMPNDOONNL) =>
+                        {
+                            List<RepeatReward> this_00;
+                            RewardItemObj.Item GStack_188;
+                            RepeatReward GStack_50;
+
+                            this_00 = this.MFCAHDGJIBG;
+                            GStack_50 = this_00[iVar5];
+                            GStack_188 = GStack_50.mRewardItemObj.mReward_item_obj_list[0];
+                            return (GStack_188.mEquipObj.mUID) == (LGMPNDOONNL);
+                        });
+                        if (bVar2)
+                        {
+                            pLVar4 = this.MFCAHDGJIBG;
+                            var auStack_c0 = pLVar4[iVar5];
+                            pLVar4 = this.MFCAHDGJIBG;
+                            auStack_80 = auStack_c0;
+                            auStack_80.mState = RepeatReward.eSTATE.SOLD;
+                            pLVar4[iVar5] = auStack_80;
+                        }
+                    }
+                }
+                iVar5 = (iVar5) + (1);
+            } while (true);
+        }, true);
+        return;
+    }
 }

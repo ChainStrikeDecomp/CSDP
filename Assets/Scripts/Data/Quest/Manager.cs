@@ -1104,5 +1104,30 @@ namespace Quest
             return true;
         }
 
+        public static int FindStageClearQuestID(StageStr KGLIBNHAPHA)
+        {
+            bool uVar1;
+            List<QuestAchievementObj> this_01;
+
+            var auStack_158 = KGLIBNHAPHA;
+            var stage = auStack_158;
+            this_01 = Manager.GINANJDKLAK;
+            var auStack_180 = this_01.Find((JPEPGIHBKDG) =>
+            {
+                if (((JPEPGIHBKDG.mType) == WorkType.Quest) && ((JPEPGIHBKDG.mCondition_Mode) == (HighCond)102))
+                {
+                    return (JPEPGIHBKDG.mCondition_Type) == (stage.mID);
+                }
+                return false;
+            });
+            var uStack_60 = auStack_180;
+            uVar1 = Inlined.FUN_01b27ae4(uStack_60);
+            if (!uVar1)
+            {
+                uStack_60.mID = 0;
+            }
+            return uStack_60.mID;
+        }
+
     }
 }

@@ -25,6 +25,11 @@ public class UI_Popup_Result_Repeat : BaseSubUI
     private UILabel CACMBLIBJGM;
     private bool FMNNKNMGMLI;
 
+    public eSTATE mState
+    {
+        get => _MFMGLOBMDGH_k__BackingField;
+    }
+
     public enum eSTATE
     {
         ALL = 0,

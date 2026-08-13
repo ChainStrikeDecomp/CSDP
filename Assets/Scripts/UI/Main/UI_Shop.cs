@@ -526,4 +526,9 @@ public class UI_Shop : BaseMainUI
     {
         throw new NotImplementedException();
     }
+
+    internal void SetFocus(float v)
+    {
+        throw new NotImplementedException();
+    }
 }

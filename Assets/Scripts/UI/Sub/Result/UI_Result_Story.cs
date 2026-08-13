@@ -125,7 +125,7 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         pTVar1 = pTVar1.Find("Root/Background");
         pUVar8 = pTVar1.GetComponent<UISprite>();
         this.KHMNBGHIMDF = pUVar8;
-        this.SetHotTime();
+        base.SetHotTime();
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Root/Group_Battle_Repeat");
         pGVar4 = pTVar1.gameObject;
@@ -1081,7 +1081,7 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
                         {
                             if ((this.CIOJFJICHHL._IKDFODBMCFJ_k__BackingField) != (false))
                             {
-                                this.ShowLevelUpEffect(null, null);
+                                CIOJFJICHHL.ShowLevelUpEffect(null, null);
                             }
                             routine = this.StartDelayedRepeat();
                             this.StartCoroutine(routine);
@@ -1096,9 +1096,18 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         bVar1 = pUVar3.GetActive_RepeatBattle();
         if (bVar1)
         {
-            this.SendEquipDismantle(() =>
+            base.SendEquipDismantle(() =>
             {
-                this.SendEquipSell(UI_Result_Story_c__FinishSequence_b__36_1);
+                base.SendEquipSell(() =>
+                {
+                    GameInfo pGVar1;
+
+                    pGVar1 = GameInfo.Instance;
+                    pGVar1.ShowRepeatBattleReward();
+                    pGVar1 = GameInfo.Instance;
+                    pGVar1.InitRepeatBattle();
+                    return;
+                });
                 return;
             });
         }
@@ -1115,7 +1124,7 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         {
             object0 = this.KHPHNMJNDJK;
             pUVar7 = this.CIOJFJICHHL;
-            this.ShowLevelUpEffect(this.ShowDailyReward, null);
+            pUVar7.ShowLevelUpEffect(object0.ShowDailyReward, null);
             return;
         }
         pAVar4 = this.KHPHNMJNDJK.ANKIALENEAE;
@@ -1191,7 +1200,7 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
     public void CheckQuest()
     {
         bool bVar2;
-        uint EPDJNLGKAGN;
+        int EPDJNLGKAGN;
         GameInfo this_00;
         TableManager this_01;
         UIManager this_02;
@@ -1290,6 +1299,44 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
                 DKPPOLODFOJ = 1;
                 HNDLHAEMIJF = pWVar5;
                 yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+    }
+
+    public IEnumerator DoBlock()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        UIManager pUVar1;
+        WaitForSeconds pWVar2;
+        UI_Result_Story pUVar3;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar1 = UIManager.Instance;
+                pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar3 = this;
+                pUVar1 = UIManager.Instance;
+                if ((pUVar1) != (null))
+                {
+                    pUVar1.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+                    if ((pUVar3) != (null))
+                    {
+                        pWVar2 = pUVar3.LHEIJMEHAKN;
+                        DKPPOLODFOJ = 1;
+                        HNDLHAEMIJF = pWVar2;
+                        yield return HNDLHAEMIJF; continue;
+                    }
+                }
             }
             yield break;
         }

@@ -297,7 +297,40 @@ public class UI_Result_Stats_Summary : MonoBehaviour
             this_01.Add(pDVar3);
             iVar5 = (iVar5) + (1);
         }
-        this_01.Sort(UI_Result_Stats_Summary_c_DisplayClass8_0__SetState_b__0);
+        this_01.Sort((LHFMFAOOPCM, NIDCLJJAJMN) =>
+        {
+            int iVar1;
+            int piVar2;
+            int puVar3;
+
+            if ((OJONMFMKKMO) == (eTAB.TAB3))
+            {
+                var uStack_50 = NIDCLJJAJMN._KGCCDPEKGJH_k__BackingField;
+                puVar3 = uStack_50.mJoinCoopCount;
+                piVar2 = LHFMFAOOPCM._KGCCDPEKGJH_k__BackingField.mJoinCoopCount;
+            }
+            else
+            {
+                if ((OJONMFMKKMO) == (eTAB.TAB2))
+                {
+                    var uStack_50 = NIDCLJJAJMN._KGCCDPEKGJH_k__BackingField;
+                    puVar3 = uStack_50.mUseMoveCount;
+                    piVar2 = LHFMFAOOPCM._KGCCDPEKGJH_k__BackingField.mUseMoveCount;
+                }
+                if ((OJONMFMKKMO) != (eTAB.TAB1))
+                {
+                    return 0;
+                }
+                else
+                {
+                    var uStack_50 = NIDCLJJAJMN._KGCCDPEKGJH_k__BackingField;
+                    puVar3 = uStack_50.mUseSkillCount;
+                    piVar2 = LHFMFAOOPCM._KGCCDPEKGJH_k__BackingField.mUseSkillCount;
+                }
+            }
+            iVar1 = Inlined.FUN_024e6118(puVar3, piVar2);
+            return iVar1;
+        });
         iVar5 = 0;
         do
         {

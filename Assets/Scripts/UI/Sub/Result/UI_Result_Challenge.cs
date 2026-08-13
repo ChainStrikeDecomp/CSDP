@@ -98,7 +98,7 @@ public class UI_Result_Challenge : Base_UI_Result
         pTVar1 = pTVar1.Find("Root/Background");
         pUVar7 = pTVar1.GetComponent<UISprite>();
         this.KHMNBGHIMDF = pUVar7;
-        this.SetHotTime();
+        base.SetHotTime();
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Root/Group_Battle_Repeat");
         pGVar5 = pTVar1.gameObject;
@@ -118,11 +118,6 @@ public class UI_Result_Challenge : Base_UI_Result
     }
 
     private void InitButtons()
-    {
-        throw new NotImplementedException();
-    }
-
-    private void SetHotTime()
     {
         throw new NotImplementedException();
     }

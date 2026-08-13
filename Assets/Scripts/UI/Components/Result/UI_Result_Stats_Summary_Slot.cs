@@ -1,3 +1,4 @@
+using Google.Protobuf.WellKnownTypes;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -155,6 +156,156 @@ public class UI_Result_Stats_Summary_Slot : MonoBehaviour
         pUVar2 = BAECHAPIMFI.mLbNormal;
         pSVar1 = Inlined.FUN_024e6208(iStack_34, "N0");
         pUVar2.text = pSVar1;
+        return;
+    }
+
+    public void MovePos(Transform OHJPMCMDAFE, bool DEGGANFGBPI)
+    {
+        List<EventDelegate> GKMEFHBPPKM;
+
+        this.IOFNFBOPFJB.to = OHJPMCMDAFE;
+        this.IOFNFBOPFJB.ResetToBeginning();
+        this.IOFNFBOPFJB.PlayForward();
+        var duration = this.IOFNFBOPFJB.duration;
+        if (DEGGANFGBPI)
+        {
+            this.IOFNFBOPFJB.duration = 0.0f;
+        }
+        GKMEFHBPPKM = this.IOFNFBOPFJB.onFinished;
+        // binds this.IOFNFBOPFJB.duration
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            TweenTransform pTVar1;
+            pTVar1 = this.IOFNFBOPFJB;
+            pTVar1.duration = duration;
+            return;
+        });
+        return;
+    }
+
+    public void SetBackground(UI_Result_Stats_Summary.eTAB OJONMFMKKMO)
+    {
+        int iVar1;
+        int index;
+        List<Column> this_00;
+        Column UStack_68;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.NHNLMOJBDEJ.Count;
+            this_00 = this.NHNLMOJBDEJ;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            if ((iVar1) <= (index))
+            {
+                UStack_68 = this_00[(int)OJONMFMKKMO];
+                UStack_68.mGoBackground.SetActive(true);
+                return;
+            }
+            UStack_68 = this_00[index];
+            UStack_68.mGoBackground.SetActive(false);
+            index = (index) + (1);
+        }
+    }
+
+    public void SetNo1(UI_Result_Stats_Summary.eTAB OJONMFMKKMO, bool CLKPBIDJEKB)
+    {
+        int iVar1;
+        GameObject pGVar2;
+        int index;
+        List<Column> this_00;
+        Column UStack_80;
+        Column UStack_68;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.NHNLMOJBDEJ.Count;
+            this_00 = this.NHNLMOJBDEJ;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            UStack_68 = this_00[index];
+            pGVar2 = UStack_68.mLbNormal.gameObject;
+            pGVar2.SetActive(true);
+            UStack_80 = this.NHNLMOJBDEJ[index];
+            pGVar2 = UStack_80.mLbNo1.gameObject;
+            pGVar2.SetActive(false);
+            index = (index) + (1);
+        }
+        UStack_68 = this_00[(int)OJONMFMKKMO];
+        pGVar2 = UStack_68.mLbNormal.gameObject;
+        pGVar2.SetActive(!CLKPBIDJEKB);
+        UStack_80 = this.NHNLMOJBDEJ[(int)OJONMFMKKMO];
+        pGVar2 = UStack_80.mLbNo1.gameObject;
+        pGVar2.SetActive(CLKPBIDJEKB);
+        return;
+    }
+
+    public void SetBackground_1(UI_Result_Stats_Summary02.eTAB OJONMFMKKMO)
+    {
+        int iVar1;
+        int index;
+        List<Column> this_00;
+        Column UStack_68;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.NHNLMOJBDEJ.Count;
+            this_00 = this.NHNLMOJBDEJ;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            if ((iVar1) <= (index))
+            {
+                UStack_68 = this_00[(int)OJONMFMKKMO];
+                UStack_68.mGoBackground.SetActive(true);
+                return;
+            }
+            UStack_68 = this_00[index];
+            UStack_68.mGoBackground.SetActive(false);
+            index = (index) + (1);
+        }
+    }
+
+    public void SetNo1_1(UI_Result_Stats_Summary02.eTAB OJONMFMKKMO, bool CLKPBIDJEKB)
+    {
+        int iVar1;
+        GameObject pGVar2;
+        int index;
+        List<Column> this_00;
+        Column UStack_80;
+        Column UStack_68;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.NHNLMOJBDEJ.Count;
+            this_00 = this.NHNLMOJBDEJ;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            UStack_68 = this_00[index];
+            pGVar2 = UStack_68.mLbNormal.gameObject;
+            pGVar2.SetActive(true);
+            UStack_80 = this.NHNLMOJBDEJ[index];
+            pGVar2 = UStack_80.mLbNo1.gameObject;
+            pGVar2.SetActive(false);
+            index = (index) + (1);
+        }
+        UStack_68 = this_00[(int)OJONMFMKKMO];
+        pGVar2 = UStack_68.mLbNormal.gameObject;
+        pGVar2.SetActive(!CLKPBIDJEKB);
+        UStack_80 = this.NHNLMOJBDEJ[(int)OJONMFMKKMO];
+        pGVar2 = UStack_80.mLbNo1.gameObject;
+        pGVar2.SetActive(CLKPBIDJEKB);
         return;
     }
 }

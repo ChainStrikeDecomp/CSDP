@@ -3327,4 +3327,73 @@ public class UserInfo : SingletonT<UserInfo>
         GVar2 = this.EKHHMPLDNCC[JCCKOJJLIHL];
         return GVar2;
     }
+
+    public int GetCharCount()
+    {
+        int iVar1;
+
+        iVar1 = this.LEKFEIDPLPI.Count;
+        return iVar1;
+    }
+
+    public bool GetItemBoostActiveState(bool KHDIBAKOOKF, UserBoosterObj.eBOOST_TYPE OMFLOJFMKNO)
+    {
+        bool bVar1;
+        GameInfo pGVar2;
+        UserInfo pUVar3;
+        StageStr GStack_138;
+
+        pGVar2 = GameInfo.Instance;
+        GStack_138 = pGVar2.CurrentStage;
+        if ((GStack_138.mStage_type) != ESTAGE_TYPE.STORY_STAGE)
+        {
+            pGVar2 = GameInfo.Instance;
+            GStack_138 = pGVar2.CurrentStage;
+            if ((GStack_138.mStage_type) != ESTAGE_TYPE.CHALLENGE_STAGE)
+            {
+                return false;
+            }
+        }
+        if (!(KHDIBAKOOKF))
+        {
+            pUVar3 = UserInfo.Instance;
+            bVar1 = pUVar3.isExistBoostType(OMFLOJFMKNO);
+            if ((bVar1) && (!(KHDIBAKOOKF)))
+            {
+                pUVar3 = UserInfo.Instance;
+                bVar1 = pUVar3.isExistBoostType(OMFLOJFMKNO);
+                return bVar1;
+            }
+        }
+        return false;
+    }
+
+    public bool isExistBoostType(UserBoosterObj.eBOOST_TYPE OMFLOJFMKNO)
+    {
+        bool bVar1;
+        List<UserBoosterObj> this_02;
+
+        var type = OMFLOJFMKNO;
+        this_02 = this.mUserBoosterObjList;
+        bVar1 = this_02.Exists((CACHONLFJEH) => CACHONLFJEH.mBoosterType == type);
+        return bVar1;
+    }
+
+    public void UpdateItem(ItemObj EFIHBIMFICB)
+    {
+        int key;
+        bool bVar1;
+        Dictionary<int, ItemObj> this_00;
+
+        key = EFIHBIMFICB.mId;
+        bVar1 = this.EKHHMPLDNCC.ContainsKey(key);
+        this_00 = this.EKHHMPLDNCC;
+        if (!(bVar1))
+        {
+            this_00.Add(key, EFIHBIMFICB);
+            return;
+        }
+        this_00[key] = EFIHBIMFICB;
+        return;
+    }
 }

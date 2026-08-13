@@ -9,7 +9,9 @@ using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
 using static Goto.ToMove;
+using static UIManager;
 using static UIRect;
+using static UPSceneManager;
 
 public class UIUtilityClass
 {
@@ -3104,7 +3106,7 @@ public class UIUtilityClass
                             if ((GStack_168.mIsHidden) == (0))
                             {
                                 pGVar4 = GameInfo.Instance;
-                                var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                                var local_138_3 = pGVar4.GetCronusRecordData((int)IHPAGGKEFLD);
                                 if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
                                 {
                                     return true;
@@ -3148,7 +3150,7 @@ public class UIUtilityClass
                             if ((GStack_168.mIsHidden) == (0))
                             {
                                 pGVar4 = GameInfo.Instance;
-                                var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                                var local_138_3 = pGVar4.GetCronusRecordData((int)IHPAGGKEFLD);
                                 if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
                                 {
                                     return true;
@@ -3198,7 +3200,7 @@ public class UIUtilityClass
                             if ((GStack_168.mIsHidden) == (0))
                             {
                                 pGVar4 = GameInfo.Instance;
-                                var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                                var local_138_3 = pGVar4.GetCronusRecordData((int)IHPAGGKEFLD);
                                 if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
                                 {
                                     return true;
@@ -3246,7 +3248,7 @@ public class UIUtilityClass
                         if ((GStack_168.mIsHidden) == (0))
                         {
                             pGVar4 = GameInfo.Instance;
-                            var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                            var local_138_3 = pGVar4.GetCronusRecordData((int)IHPAGGKEFLD);
                             if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
                             {
                                 return true;
@@ -3282,7 +3284,7 @@ public class UIUtilityClass
                 if ((GStack_168.mIsHidden) == (0))
                 {
                     pGVar4 = GameInfo.Instance;
-                    var local_138_3 = pGVar4.GetCronusRecordData(IHPAGGKEFLD);
+                    var local_138_3 = pGVar4.GetCronusRecordData((int)IHPAGGKEFLD);
                     if ((GStack_168.mFloor) <= (local_138_3.mCurrentFloor))
                     {
                         return true;
@@ -3330,6 +3332,840 @@ public class UIUtilityClass
             }
         }
         return false;
+    }
+
+    public static bool IsEnoughGoods(EGAME_GOODS_TYPE JMPKOIFLIHL, int OIBALPNOHPD)
+    {
+        int iVar1;
+        bool bVar2;
+        int iVar3;
+        UserInfo pUVar4;
+        UserGoodsObj pGVar5;
+        EGAME_GOODS_TYPE EODEHPPLFGM;
+
+        bVar2 = true;
+        switch (JMPKOIFLIHL)
+        {
+            case GameDefine.EGAME_GOODS_TYPE.GOLD:
+                pUVar4 = UserInfo.Instance;
+                EODEHPPLFGM = GameDefine.EGAME_GOODS_TYPE.GOLD;
+                iVar3 = pUVar4.GetGoodsCount(EODEHPPLFGM);
+                iVar1 = (iVar3) - (OIBALPNOHPD);
+                bVar2 = iVar3 >= OIBALPNOHPD;
+                return bVar2;
+            case GameDefine.EGAME_GOODS_TYPE.ELYON:
+                pUVar4 = UserInfo.Instance;
+                EODEHPPLFGM = GameDefine.EGAME_GOODS_TYPE.ELYON;
+                iVar3 = pUVar4.GetGoodsCount(EODEHPPLFGM);
+                iVar1 = (iVar3) - (OIBALPNOHPD);
+                bVar2 = iVar3 >= OIBALPNOHPD;
+                return bVar2;
+            default:
+                return true;
+            case GameDefine.EGAME_GOODS_TYPE.NORMAL_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mNormalSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.HIGH_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mHighSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.FRIENDSHIP_POINT:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mFriendshipPoint;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.LEGEND_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mLegendSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.CHALLENGE_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mChallenge;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.HONOR_POINT:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mHonorPoint;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.ROOK_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mRookSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.BISHOP_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mBishopSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.KING_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mKingSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.KNIGHT_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mKnightSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.QUEEN_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mQueenSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.ANCIENT_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mAncientSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.ANCIENT_RUNE_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mAncientRunePoint;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.FRIENDLY_MATCH_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mFriendlyMatchTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.FOURSTAR_SUMMON_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mFourstarSummonTicket;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.EQUIP_CHALLENGE_TICKET:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mEquipChallenge;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.GUILD_WAR_COIN:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mGuildWarCoin;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.SOUL_STONE:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mSoulStone;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.MOON_PIECE:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mPieceOfStar;
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.EVENT_CASH:
+                pUVar4 = UserInfo.Instance;
+                pGVar5 = pUVar4.Goods;
+                iVar3 = pGVar5.mEventCash;
+                break;
+        }
+        iVar1 = (iVar3) - (OIBALPNOHPD);
+        bVar2 = iVar3 >= OIBALPNOHPD;
+        return bVar2;
+    }
+
+    public static bool IsExistMaxLv(List<CharacterObj> IBJCCAGHOBK)
+    {
+        int iVar1;
+        int KLNBJIGCNCJ;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        UserInfo this_01;
+        TableManager this_00;
+        int index;
+
+        index = 0;
+        while (true)
+        {
+            iVar5 = IBJCCAGHOBK.Count;
+            if ((iVar5) <= (index))
+            {
+                return false;
+            }
+            this_01 = UserInfo.Instance;
+            var GStack_1d0 = IBJCCAGHOBK[index];
+            var auStack_290 = this_01.GetCharObj(GStack_1d0.mUID);
+            iVar3 = auStack_290.mLevel;
+            iVar2 = auStack_290.mGrade;
+            KLNBJIGCNCJ = auStack_290.mID;
+            iVar5 = auStack_290.mUID;
+            this_00 = TableManager.Instance;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            var GStack_350 = this_00.GetCharacterTable(KLNBJIGCNCJ);
+            var GStack_350_1 = IBJCCAGHOBK[index];
+            iVar1 = GStack_350_1.mLevel;
+            var auStack_4c0 = GStack_350;
+            iVar4 = UIUtilityClass.GetCharMaxLv(auStack_290);
+            if ((iVar1) < (iVar4))
+            {
+                var auStack_580 = GStack_350;
+                iVar5 = UIUtilityClass.GetCharMaxLv(auStack_290);
+                if ((iVar5) <= (iVar3))
+                {
+                    return true;
+                }
+            }
+            index = (index) + (1);
+        }
+        return false;
+    }
+
+    public static void ShowNotEnoughGoodsPopup(EGAME_GOODS_TYPE JJCBDGAEEIK, Action IHJNPBMCGIO, Action ANFKMANNJAB)
+    {
+        UIManager this_00;
+        TableManager pTVar1;
+        string pSVar2;
+        UserInfo pPVar3;
+        string pSVar4;
+        CommonMessageBox pCVar5;
+        string ppSVar7;
+
+        var yesAction = IHJNPBMCGIO;
+        var noAction = ANFKMANNJAB;
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Indicator);
+        switch (JJCBDGAEEIK)
+        {
+            case GameDefine.EGAME_GOODS_TYPE.GOLD:
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                pSVar2 = pTVar1.GetDescription("common0006");
+                pSVar4 = String.Empty;
+                pCVar5.ShowYesNo(pSVar2, pSVar4, pSVar4, (IBBPOMENDNK) =>
+                {
+                    eMAIN_UI UVar3;
+                    UIManager pUVar4;
+                    UI_Shop pUVar5;
+                    Action pAVar6;
+                    UPSceneManager this_00;
+
+                    if ((IBBPOMENDNK) == (UI_MessageBox.Action.Yes))
+                    {
+                        pUVar4 = UIManager.Instance;
+                        UVar3 = pUVar4.GetCurrentMainUiType();
+                        if ((UVar3) == (UIManager.eMAIN_UI.UI_Shop))
+                        {
+                            pUVar4 = UIManager.Instance;
+                            pUVar5 = pUVar4.GetCurrentMainUI() as UI_Shop;
+                            pUVar5.Init(UI_Shop.TabType.ChargeGoods, false);
+                            pUVar5.SetFocus(1.0f);
+                        }
+                        else
+                        {
+                            pUVar4 = UIManager.Instance;
+                            UVar3 = pUVar4.GetCurrentMainUiType();
+                            if ((UVar3) == (UIManager.eMAIN_UI.UI_Summon))
+                            {
+                                this_00 = UPSceneManager.Instance;
+                                this_00.BeginFade(() =>
+                                {
+                                    UPSceneManager this_00;
+                                    ToMove.Excute(Goto.Type.Shop_Normal, true, 1, 0);
+                                    this_00 = UPSceneManager.Instance;
+                                    this_00.LoadSceneLobbyOther("Lobby", null);
+                                    return;
+                                }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                                return;
+                            }
+                            pUVar4 = UIManager.Instance;
+                            UVar3 = pUVar4.GetCurrentMainUiType();
+                            if ((UVar3) == (UIManager.eMAIN_UI.UI_Guild_Battle))
+                            {
+                                this_00 = UPSceneManager.Instance;
+                                this_00.BeginFade(() =>
+                                {
+                                    UPSceneManager this_00;
+                                    ToMove.Excute(Goto.Type.Shop_Normal, true, 1, 0);
+                                    this_00 = UPSceneManager.Instance;
+                                    this_00.LoadSceneLobbyOther("Lobby", null);
+                                    return;
+                                }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                                return;
+                            }
+                            pUVar4 = UIManager.Instance;
+                            pUVar5 = pUVar4.CreateMainUI(UIManager.eMAIN_UI.UI_Shop) as UI_Shop;
+                            pUVar5.Init(UI_Shop.TabType.ChargeGoods, false);
+                        }
+                        pAVar6 = yesAction;
+                    }
+                    else
+                    {
+                        pAVar6 = noAction;
+                    }
+                    if ((pAVar6) != (null))
+                    {
+                        pAVar6.Invoke();
+                        return;
+                    }
+                    return;
+                });
+                return;
+            case GameDefine.EGAME_GOODS_TYPE.ELYON:
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                pSVar2 = pTVar1.GetDescription("common0007");
+                pSVar4 = String.Empty;
+                pCVar5.ShowYesNo(pSVar2, pSVar4, pSVar4, (IBBPOMENDNK) =>
+                {
+                    eMAIN_UI UVar3;
+                    SceneType UVar4;
+                    UIManager pUVar5;
+                    UI_Shop this_00;
+                    UPSceneManager pUVar6;
+                    Action pAVar7;
+
+                    if ((IBBPOMENDNK) != (UI_MessageBox.Action.Yes))
+                    {
+                        pAVar7 = noAction;
+                        if ((pAVar7) != (null))
+                        {
+                            pAVar7.Invoke();
+                            return;
+                        }
+                        return;
+                    }
+                    pUVar5 = UIManager.Instance;
+                    UVar3 = pUVar5.GetCurrentMainUiType();
+                    if ((UVar3) != (UIManager.eMAIN_UI.UI_Shop))
+                    {
+                        pUVar5 = UIManager.Instance;
+                        UVar3 = pUVar5.GetCurrentMainUiType();
+                        if ((UVar3) != (UIManager.eMAIN_UI.UI_Summon))
+                        {
+                            pUVar5 = UIManager.Instance;
+                            UVar3 = pUVar5.GetCurrentMainUiType();
+                            if ((UVar3) != (UIManager.eMAIN_UI.UI_Guild_Battle))
+                            {
+                                pUVar6 = UPSceneManager.Instance;
+                                UVar4 = pUVar6.CurrentSceneType;
+                                if ((UVar4) == (UPSceneManager.SceneType.Battle))
+                                {
+                                    pUVar6 = UPSceneManager.Instance;
+                                    pUVar6.BeginFade(() =>
+                                    {
+                                        ActionPack HOEKIKJFBFP;
+                                        ActionPack uStack_30 = new();
+
+                                        Inlined.FUN_01c238e4(ref uStack_30, Goto.Type.Shop_Normal, 1, 0);
+                                        HOEKIKJFBFP = uStack_30;
+                                        UIUtilityClass.GotoScene(HOEKIKJFBFP, false, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                                        return;
+                                    }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                                    return;
+                                }
+                                pUVar5 = UIManager.Instance;
+                                this_00 = pUVar5.CreateMainUI(UIManager.eMAIN_UI.UI_Shop) as UI_Shop;
+                                this_00.Init(UI_Shop.TabType.ChargeGoods, false);
+                                pAVar7 = yesAction;
+                                if ((pAVar7) != (null))
+                                {
+                                    pAVar7.Invoke();
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        pUVar6 = UPSceneManager.Instance;
+                        if ((pUVar6) != (null))
+                        {
+                            pUVar6.BeginFade(() =>
+                            {
+                                UPSceneManager this_00;
+                                ToMove.Excute(Goto.Type.Shop_Normal, true, 1, 0);
+                                this_00 = UPSceneManager.Instance;
+                                this_00.LoadSceneLobbyOther("Lobby", null);
+                                return;
+                            }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                            return;
+                        }
+                    }
+                    pUVar5 = UIManager.Instance;
+                    this_00 = pUVar5.GetCurrentMainUI() as UI_Shop;
+                    this_00.Init(UI_Shop.TabType.ChargeGoods, false);
+                    pAVar7 = yesAction;
+                    if ((pAVar7) != (null))
+                    {
+                        pAVar7.Invoke();
+                        return;
+                    }
+                    return;
+                });
+                return;
+            default:
+                return;
+            case GameDefine.EGAME_GOODS_TYPE.NORMAL_SUMMON_TICKET:
+            case GameDefine.EGAME_GOODS_TYPE.HIGH_SUMMON_TICKET:
+            case GameDefine.EGAME_GOODS_TYPE.LEGEND_SUMMON_TICKET:
+            case GameDefine.EGAME_GOODS_TYPE.ROOK_SUMMON_TICKET:
+            case GameDefine.EGAME_GOODS_TYPE.BISHOP_SUMMON_TICKET:
+            case GameDefine.EGAME_GOODS_TYPE.KING_SUMMON_TICKET:
+            case GameDefine.EGAME_GOODS_TYPE.KNIGHT_SUMMON_TICKET:
+            case GameDefine.EGAME_GOODS_TYPE.QUEEN_SUMMON_TICKET:
+            case GameDefine.EGAME_GOODS_TYPE.ANCIENT_SUMMON_TICKET:
+            case GameDefine.EGAME_GOODS_TYPE.SEAL_OF_MOONLIGHT:
+            case GameDefine.EGAME_GOODS_TYPE.SEAL_OF_FLAME:
+            case GameDefine.EGAME_GOODS_TYPE.SEAL_OF_AQUA:
+            case GameDefine.EGAME_GOODS_TYPE.SEAL_OF_PLANT:
+            case GameDefine.EGAME_GOODS_TYPE.SEAL_OF_SUN:
+            case GameDefine.EGAME_GOODS_TYPE.MORIA_PIECE:
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                ppSVar7 = "summon_0007";
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.FRIENDSHIP_POINT:
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                ppSVar7 = "common0067";
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.HONOR_POINT:
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                ppSVar7 = "shop0028";
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.ANCIENT_RUNE_TICKET:
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                ppSVar7 = "shop0029";
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.GUILD_WAR_COIN:
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                ppSVar7 = "shop0066";
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.SOUL_STONE:
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                ppSVar7 = "shop0078";
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.MOON_PIECE:
+                pCVar5 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                ppSVar7 = "shop0077";
+                break;
+            case GameDefine.EGAME_GOODS_TYPE.EVENT_CASH:
+                pTVar1 = TableManager.Instance;
+                pSVar2 = pTVar1.GetDescription("need_eventcash");
+                pTVar1 = TableManager.Instance;
+                pPVar3 = UserInfo.Instance;
+                var local_34 = pPVar3.mEventGoodsType;
+                pSVar4 = string.Format("event_item_{0:D2}", local_34);
+                pSVar4 = pTVar1.GetDescription(pSVar4);
+                pSVar2 = UtilityClass.StrFormat(pSVar2, pSVar4);
+                pCVar5 = CommonMessageBox.Instance;
+                pSVar4 = String.Empty;
+                pCVar5.ShowOk(pSVar2, pSVar4, pSVar4, null);
+                return;
+        }
+        pSVar2 = pTVar1.GetDescription(ppSVar7);
+        pSVar4 = String.Empty;
+        if ((pCVar5) != (null))
+        {
+            pCVar5.ShowOk(pSVar2, pSVar4, pSVar4, null);
+            return;
+        }
+    }
+
+    public static int GetChainSkillLv(CharacterObj EANLOPNHBIE, int IDMNGAEOCBB)
+    {
+        int iVar1;
+        if (((EANLOPNHBIE.mChain_skill_level_list) != (null)) && IDMNGAEOCBB < EANLOPNHBIE.mChain_skill_level_list.Count)
+        {
+            iVar1 = EANLOPNHBIE.mChain_skill_level_list[IDMNGAEOCBB];
+            return iVar1;
+        }
+        return 0;
+    }
+
+    public static int GetChainSkillId(CharacterTableStr HPFPEOIINDC, int FGNBLEPEEJI)
+    {
+        int iVar1;
+        TableManager this_01;
+        List<int> this_00;
+        Char_Chainskill GVar2;
+
+        this_01 = TableManager.Instance;
+        GVar2 = this_01.GetChainSkillTable(HPFPEOIINDC.mCharacterGroupUID);
+        this_00 = GVar2.mListChainSkill;
+        if ((((FGNBLEPEEJI) != (-(1))) && ((this_00) != (null))) && FGNBLEPEEJI < this_00.Count)
+        {
+            iVar1 = this_00[FGNBLEPEEJI];
+            return iVar1;
+        }
+        return 0;
+    }
+
+    public static bool IsAwaken(string KCDIIDGGDKF)
+    {
+        bool bVar1;
+        bool uVar3;
+        UserInfo this_03;
+        List<int> this_00;
+        int iVar4;
+        int[] pIVar5;
+        StoryRscTableStr GStack_80;
+
+        GStack_80 = Story.Manager.GetRsc(KCDIIDGGDKF);
+        var storyRsc = GStack_80;
+        uVar3 = Inlined.FUN_01b28bbc(storyRsc);
+        if (uVar3)
+        {
+            this_03 = UserInfo.Instance;
+            this_00 = this_03.GetCollectionIdList();
+            if ((this_00) == (null))
+            {
+                return false;
+            }
+            if ((storyRsc.mAwakenIDs) != (null))
+            {
+                iVar4 = 0;
+                while (true)
+                {
+                    var i = iVar4;
+                    pIVar5 = storyRsc.mAwakenIDs;
+                    if ((pIVar5.Length) <= (iVar4))
+                    {
+                        return false;
+                    }
+                    bVar1 = this_00.Exists((IHDIMAPMCNH) =>
+                    {
+                        bool bVar1;
+                        int[] pIVar3;
+                        int iStack_24;
+
+                        iStack_24 = IHDIMAPMCNH;
+                        pIVar3 = storyRsc.mAwakenIDs;
+                        bVar1 = Inlined.FUN_024e61bc(iStack_24, pIVar3[i]);
+                        return (bVar1);
+                    });
+                    if (bVar1)
+                    {
+                        break;
+                    }
+                    iVar4 = (i) + (1);
+                }
+                return true;
+            }
+        }
+        this_00 = null;
+        return false;
+    }
+
+    public static bool IsOpenedChainSkill(CharacterObj EANLOPNHBIE, int IDMNGAEOCBB)
+    {
+        int iVar1;
+        List<int> this_00;
+
+        this_00 = EANLOPNHBIE.mChain_skill_level_list;
+        if ((this_00) != (null))
+        {
+            iVar1 = this_00.Count;
+            if ((IDMNGAEOCBB) < (iVar1))
+            {
+                iVar1 = EANLOPNHBIE.mChain_skill_level_list[IDMNGAEOCBB];
+                return (0) < (iVar1);
+            }
+            else
+            {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public static int GetCharMaxLv(CharacterObj EANLOPNHBIE)
+    {
+        TableManager pTVar2;
+        CharacterTableStr GStack_d8;
+
+        if ((EANLOPNHBIE.mUltimate_transcendence_level) < (1))
+        {
+            pTVar2 = TableManager.Instance;
+            GStack_d8 = pTVar2.GetCharacterTable(EANLOPNHBIE.mID);
+            return GStack_d8.mMaxLevel;
+        }
+        else
+        {
+            pTVar2 = TableManager.Instance;
+            var GStack_d8_1 = pTVar2.GetUltimateTable(EANLOPNHBIE.mUltimate_transcendence_level);
+            return GStack_d8_1.mMax_level;
+        }
+    }
+
+    public static List<int> GetUids_RepeatReward(GameDefine.eREPEAT_EQUIP EODEHPPLFGM, List<RepeatReward> AFHDMBEDCCC)
+    {
+        int iVar1;
+        EEQUIPMENT_SLOT bVar2;
+        int item;
+        int[] pIVar3;
+        bool bVar4;
+        int iVar5;
+        List<int> pLVar6;
+        List<int> this_00;
+        List<int> this_01;
+        List<int> this_02;
+        List<int> this_03;
+        List<int> pLVar7;
+        GameInfo this_04;
+        bool uVar10;
+        TableManager this_05;
+        EEQUIPMENT_STAT_TYPE uVar13;
+        EEQUIPMENT_SET_TYPE uVar14;
+        int iVar18;
+        List<bool> pLVar20;
+
+        pLVar6 = new();
+        this_00 = new();
+        this_01 = new();
+        this_02 = new();
+        this_03 = new();
+        pLVar7 = new();
+        var uids_result = pLVar7;
+        this_04 = GameInfo.Instance;
+        var local_90 = this_04.LoadRepeatOption_Equip(EODEHPPLFGM);
+        uVar10 = local_90.Equals(new SaveData_RepeatOption_Equip());
+
+        if (!uVar10 && local_90.mGrades != null && local_90.mQualities != null && local_90.mSets != null && local_90.mOptions != null)
+        {
+            iVar18 = 0;
+            while (true)
+            {
+                iVar5 = AFHDMBEDCCC.Count;
+                if ((iVar5) <= (iVar18))
+                {
+                    break;
+                }
+                var local_1e8 = AFHDMBEDCCC[iVar18];
+                if ((local_1e8.mState) == (0))
+                {
+                    local_1e8 = AFHDMBEDCCC[iVar18];
+                    if ((local_1e8.mRewardItemObj.mItemType) == EGAME_GOODS_TYPE.EQUIPMENT)
+                    {
+                        var GStack_b0 = AFHDMBEDCCC[iVar18];
+                        var local_1e8_1 = GStack_b0.mRewardItemObj.mReward_item_obj_list[0];
+                        pIVar3 = local_1e8_1.mEquipObj.mSub_opt_value_list;
+                        item = local_1e8_1.mEquipObj.mUID;
+                        iVar5 = local_1e8_1.mEquipObj.mID;
+                        uVar13 = local_1e8_1.mEquipObj.mMain_opt_type;
+                        this_05 = TableManager.Instance;
+                        var local_250 = this_05.GetEquipmentMainTable(iVar5);
+                        iVar1 = local_250.mGrade;
+                        bVar2 = local_250.mSlot;
+                        uVar14 = local_250.mSetType;
+                        uids_result.Add(item);
+                        pLVar20 = local_90.mTypes;
+                        bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+                        if (bVar4)
+                        {
+                            if (bVar2 >= EEQUIPMENT_SLOT.WEAPON)
+                            {
+                                //pLVar6 = (DAT_0356b1fc) + ((DAT_0356b1fc) + (((bVar2) - (2)) * (4)))();
+                                //return pLVar6;
+                                // TODO: possibly wrong!
+                                pLVar6.Add(item);
+                            }
+                        }
+                        else
+                        {
+                            pLVar6.Add(item);
+                        }
+                        pLVar20 = local_90.mGrades;
+                        bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+                        if (bVar4)
+                        {
+                            bVar4 = local_90.mGrades[(iVar1) + (-(1))];
+                            if (bVar4)
+                            {
+                                this_00.Add(item);
+                            }
+                        }
+                        else
+                        {
+                            this_00.Add(item);
+                        }
+                        pLVar20 = local_90.mQualities;
+                        bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+                        if (bVar4)
+                        {
+                            bVar4 = local_90.mQualities[pIVar3.Length];
+                            if (bVar4)
+                            {
+                                this_01.Add(item);
+                            }
+                        }
+                        else
+                        {
+                            this_01.Add(item);
+                        }
+                        pLVar20 = local_90.mSets;
+                        bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+                        if (bVar4)
+                        {
+                            bVar4 = local_90.mSets[((int)uVar14) - (2)];
+                            if (bVar4)
+                            {
+                                this_02.Add(item);
+                            }
+                        }
+                        else
+                        {
+                            this_02.Add(item);
+                        }
+                        pLVar20 = local_90.mOptions;
+                        bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+                        if (bVar4)
+                        {
+                            bVar4 = local_90.mOptions[0];
+                            if (!(bVar4) || (uVar13 != EEQUIPMENT_STAT_TYPE.ATTACK_RATE && uVar13 != EEQUIPMENT_STAT_TYPE.DEFENSE_RATE && uVar13 != EEQUIPMENT_STAT_TYPE.HP_RATE && uVar13 < EEQUIPMENT_STAT_TYPE.COOPATTACK_RATE))
+                            {
+                                bVar4 = local_90.mOptions[1];
+                                if ((bVar4) && (uVar13 == EEQUIPMENT_STAT_TYPE.ATTACK || uVar13 == EEQUIPMENT_STAT_TYPE.DEFENSE || uVar13 == EEQUIPMENT_STAT_TYPE.HP || uVar13 == EEQUIPMENT_STAT_TYPE.COOPATTACK))
+                                {
+                                    this_03.Add(item);
+                                }
+                                iVar18 = (iVar18) + (1);
+                                continue;
+                            }
+                        }
+                        this_03.Add(item);
+                    }
+                }
+                iVar18 = (iVar18) + (1);
+            }
+        }
+        uVar10 = local_90.Equals(new SaveData_RepeatOption_Equip());
+        pLVar20 = local_90.mTypes;
+        if (!uVar10)
+        {
+            bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+            pLVar20 = local_90.mGrades;
+            if (!(bVar4))
+            {
+                bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+                pLVar20 = local_90.mQualities;
+                if (!(bVar4))
+                {
+                    bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+                    pLVar20 = local_90.mSets;
+                    if (!(bVar4))
+                    {
+                        bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+                        pLVar20 = local_90.mOptions;
+                        if (!(bVar4))
+                        {
+                            bVar4 = pLVar20.Exists((LGMPNDOONNL) => LGMPNDOONNL);
+                            if (!(bVar4))
+                            {
+                                uids_result.Clear();
+                                return uids_result;
+                            }
+                        }
+                    }
+                }
+            }
+            pLVar7 = uids_result;
+            iVar5 = pLVar7.Count;
+            iVar18 = (iVar5) + (-(1));
+            var i = iVar18;
+            while ((-(1)) < (iVar18))
+            {
+                bVar4 = pLVar6.Exists((LGMPNDOONNL) =>
+                {
+                    int iVar1;
+                    List<int> this_00;
+                    this_00 = uids_result;
+                    iVar1 = this_00[i];
+                    return (iVar1) == (LGMPNDOONNL);
+                });
+                if (bVar4)
+                {
+                    bVar4 = this_00.Exists((LGMPNDOONNL) =>
+                    {
+                        int iVar1;
+                        List<int> this_00;
+                        this_00 = uids_result;
+                        iVar1 = this_00[i];
+                        return (iVar1) == (LGMPNDOONNL);
+                    });
+                    if (!(bVar4))
+                    {
+                        pLVar7 = uids_result;
+                        pLVar7.RemoveAt(i);
+                        iVar18 = (i) + (-(1));
+                        i = iVar18;
+                        continue;
+                    }
+                    bVar4 = this_01.Exists((LGMPNDOONNL) =>
+                    {
+                        int iVar1;
+                        List<int> this_00;
+                        this_00 = uids_result;
+                        iVar1 = this_00[i];
+                        return (iVar1) == (LGMPNDOONNL);
+                    });
+                    if (!(bVar4))
+                    {
+                        pLVar7 = uids_result;
+                        pLVar7.RemoveAt(i);
+                        iVar18 = (i) + (-(1));
+                        i = iVar18;
+                        continue;
+                    }
+                    bVar4 = this_02.Exists((LGMPNDOONNL) =>
+                    {
+                        int iVar1;
+                        List<int> this_00;
+                        this_00 = uids_result;
+                        iVar1 = this_00[i];
+                        return (iVar1) == (LGMPNDOONNL);
+                    });
+                    if (!(bVar4))
+                    {
+                        pLVar7 = uids_result;
+                        pLVar7.RemoveAt(i);
+                        iVar18 = (i) + (-(1));
+                        i = iVar18;
+                        continue;
+                    }
+                    bVar4 = this_03.Exists((LGMPNDOONNL) =>
+                    {
+                        int iVar1;
+                        List<int> this_00;
+                        this_00 = uids_result;
+                        iVar1 = this_00[i];
+                        return (iVar1) == (LGMPNDOONNL);
+                    });
+                    if (!(bVar4))
+                    {
+                        pLVar7 = uids_result;
+                        pLVar7.RemoveAt(i);
+                        iVar18 = (i) + (-(1));
+                        i = iVar18;
+                        continue;
+                    }
+                }
+                else
+                {
+                    pLVar7 = uids_result;
+                    pLVar7.RemoveAt(i);
+                }
+                iVar18 = (i) + (-(1));
+                i = iVar18;
+            }
+        }
+        else
+        {
+            uids_result.Clear();
+        }
+        return uids_result;
     }
 
 }

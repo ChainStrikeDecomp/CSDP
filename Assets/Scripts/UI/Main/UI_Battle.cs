@@ -4185,7 +4185,7 @@ public class UI_Battle : BaseMainUI
             }
             else
             {
-                this_00 = () => ReceiveResult_Dungeon_b__1(receiveData);
+                this_00 = () => ReceiveResult_Dungeon_b__1(receiveData, GVar4);
                 OMFLOJFMKNO = Story.Enum.MainType.GameLeave_Small;
             }
             Story.Manager.Check(OMFLOJFMKNO, this_00);
@@ -4204,7 +4204,7 @@ public class UI_Battle : BaseMainUI
             }
             else
             {
-                this_00 = () => ReceiveResult_Dungeon_b__1(receiveData);
+                this_00 = () => ReceiveResult_Dungeon_b__1(receiveData, GVar4);
                 OMFLOJFMKNO = Story.Enum.MainType.GameLeave_Small;
             }
             Story.Manager.Check(OMFLOJFMKNO, this_00);
@@ -4223,7 +4223,7 @@ public class UI_Battle : BaseMainUI
             }
             else
             {
-                this_00 = () => ReceiveResult_Dungeon_b__1(receiveData);
+                this_00 = () => ReceiveResult_Dungeon_b__1(receiveData, GVar4);
                 OMFLOJFMKNO = Story.Enum.MainType.GameLeave_Small;
             }
             Story.Manager.Check(OMFLOJFMKNO, this_00);
@@ -4281,7 +4281,7 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    private void ReceiveResult_Dungeon_b__1(Dictionary<string, object> receiveData)
+    private void ReceiveResult_Dungeon_b__1(Dictionary<string, object> receiveData, EBATTLE_RESULT_TYPE eResult)
     {
         GameDefine.ESTAGE_TYPE GVar1;
         GameInfo pGVar2;
@@ -4325,7 +4325,19 @@ public class UI_Battle : BaseMainUI
             GVar1 = pGVar2.GetStageType();
             if (GVar1 == ESTAGE_TYPE.RIVAL)
             {
-                this.DoFade(UI_Battle_c_DisplayClass171_0__ReceiveResult_Dungeon_b__8);
+                this.DoFade(() =>
+                {
+                    UIManager this_00;
+                    UI_Result_Rival this_01;
+
+                    this_00 = UIManager.Instance;
+                    if ((this_00) != (null))
+                    {
+                        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_Rival) as UI_Result_Rival;
+                        this_01.Show(eResult, receiveData);
+                        return;
+                    }
+                });
                 return;
             }
             else

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Text;
 using Tutorial;
 using UnityEngine;
 using static EventDelegate;
@@ -528,4 +529,313 @@ public class Base_UI_Result : BaseSubUI
             }
         }
     }
+
+    public void SetHotTime()
+    {
+        bool bVar1;
+        bool bVar2;
+        Transform pTVar3;
+        UIEventTrigger pUVar5;
+        GameObject pGVar6;
+        UserInfo pUVar7;
+        GameInfo pGVar8;
+        GameObject this_01;
+
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Root/Group_Reward/Base/Group_Event_Hottime/Exp");
+        var pOVar4 = pTVar3.GetComponent<UIEventTrigger>();
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Root/Group_Reward/Base/Group_Event_Hottime/Gold");
+        var pOVar4_1 = pTVar3.GetComponent<UIEventTrigger>();
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Root/Group_Reward/Base/Group_Event_Hottime/Shoes");
+        pUVar5 = pTVar3.GetComponent<UIEventTrigger>();
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Root/Group_Reward/Base/Group_Event_Hottime/Exp_Boost");
+        var pOVar4_3 = pTVar3.GetComponent<UIEventTrigger>();
+        pTVar3 = pOVar4.transform;
+        pTVar3 = pTVar3.Find("Icon_Exp");
+        UIUtilityClass.SetTextImageSprite_1(pTVar3);
+        pTVar3 = pOVar4_1.transform;
+        pTVar3 = pTVar3.Find("Icon_Gold");
+        UIUtilityClass.SetTextImageSprite_1(pTVar3);
+        pTVar3 = pUVar5.transform;
+        pTVar3 = pTVar3.Find("Icon_Shoes");
+        UIUtilityClass.SetTextImageSprite_1(pTVar3);
+        pTVar3 = pOVar4_3.transform;
+        pTVar3 = pTVar3.Find("Icon_Exp");
+        UIUtilityClass.SetTextImageSprite_1(pTVar3);
+        pGVar6 = pOVar4.gameObject;
+        pUVar7 = UserInfo.Instance;
+        pGVar8 = GameInfo.Instance;
+        var GStack_108 = pGVar8.CurrentChapter;
+        var local_128 = pUVar7.GetGmsHotTimeEvent(GStack_108.mType, GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.EXP);
+        var local_80 = local_128;
+        bVar1 = local_80.Equals(new GmsHotTimeEventObj());
+        pGVar6.SetActive(!bVar1);
+        pGVar6 = pOVar4_1.gameObject;
+        pUVar7 = UserInfo.Instance;
+        pGVar8 = GameInfo.Instance;
+        var GStack_1d0 = pGVar8.CurrentChapter;
+        var local_1f0 = pUVar7.GetGmsHotTimeEvent(GStack_1d0.mType, GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.GOLD);
+        local_80 = local_1f0;
+        bVar1 = local_80.Equals(new GmsHotTimeEventObj());
+        pGVar6.SetActive(!bVar1);
+        pGVar6 = pUVar5.gameObject;
+        pUVar7 = UserInfo.Instance;
+        pGVar8 = GameInfo.Instance;
+        var GStack_298 = pGVar8.CurrentChapter;
+        var local_2b8 = pUVar7.GetGmsHotTimeEvent(GStack_298.mType, GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.FREE_STAMINA);
+        local_80 = local_2b8;
+        bVar1 = local_80.Equals(new GmsHotTimeEventObj());
+        pGVar6.SetActive(!bVar1);
+        pGVar6 = pOVar4_3.gameObject;
+        pUVar7 = UserInfo.Instance;
+        this_01 = pOVar4.gameObject;
+        bVar2 = this_01.activeSelf;
+        bVar2 = pUVar7.GetItemBoostActiveState(bVar2, GameDefine.UserBoosterObj.eBOOST_TYPE.EXP);
+        pGVar6.SetActive(bVar2);
+        var pLVar14 = pOVar4.onPress;
+        EventDelegate.Set(pLVar14, () =>
+        {
+            UIManager this_00;
+            UI_Popup_Material_Tooltip this_01;
+            Transform pTVar2;
+            TableManager this_02;
+            string this_03;
+            string MJIIKLLPGPJ;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip) as UI_Popup_Material_Tooltip;
+            pTVar2 = pOVar4.transform;
+            pTVar2 = pTVar2.Find("Tooltip_Position");
+            this_02 = TableManager.Instance;
+            this_03 = this_02.GetDescription("event_hottime_06");
+            MJIIKLLPGPJ = this.MakeHotTimeDescription(GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.EXP);
+            this_01.Set_1(pTVar2, this_03, MJIIKLLPGPJ);
+        });
+        pLVar14 = pOVar4.onRelease;
+        EventDelegate.Set(pLVar14, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip);
+            return;
+        });
+        pLVar14 = pOVar4_1.onPress;
+        EventDelegate.Set(pLVar14, () =>
+        {
+            UIManager this_00;
+            UI_Popup_Material_Tooltip this_01;
+            Transform pTVar2;
+            TableManager this_02;
+            string this_03;
+            string MJIIKLLPGPJ;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip) as UI_Popup_Material_Tooltip;
+            pTVar2 = pOVar4_1.transform;
+            pTVar2 = pTVar2.Find("Tooltip_Position");
+            this_02 = TableManager.Instance;
+            this_03 = this_02.GetDescription("event_hottime_07");
+            MJIIKLLPGPJ = this.MakeHotTimeDescription(GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.EXP);
+            this_01.Set_1(pTVar2, this_03, MJIIKLLPGPJ);
+        });
+        pLVar14 = pOVar4_1.onRelease;
+        EventDelegate.Set(pLVar14, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip);
+            return;
+        });
+        pLVar14 = pUVar5.onPress;
+        EventDelegate.Set(pLVar14, () =>
+        {
+            UIManager this_00;
+            UI_Popup_Material_Tooltip this_01;
+            Transform pTVar2;
+            TableManager this_02;
+            string this_03;
+            string MJIIKLLPGPJ;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip) as UI_Popup_Material_Tooltip;
+            pTVar2 = pUVar5.transform;
+            pTVar2 = pTVar2.Find("Tooltip_Position");
+            this_02 = TableManager.Instance;
+            this_03 = this_02.GetDescription("event_hottime_08");
+            MJIIKLLPGPJ = this.MakeHotTimeDescription(GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.EXP);
+            this_01.Set_1(pTVar2, this_03, MJIIKLLPGPJ);
+        });
+        pLVar14 = pUVar5.onRelease;
+        EventDelegate.Set(pLVar14, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip);
+            return;
+        });
+        pLVar14 = pOVar4_3.onPress;
+        EventDelegate.Set(pLVar14, () =>
+        {
+            UIManager this_00;
+            UI_Popup_Material_Tooltip this_01;
+            Transform pTVar2;
+            TableManager pTVar3;
+            string IBNNNEKJJJF;
+            string MJIIKLLPGPJ;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip) as UI_Popup_Material_Tooltip;
+            pTVar2 = pOVar4_3.transform;
+            pTVar2 = pTVar2.Find("Tooltip_Position");
+            pTVar3 = TableManager.Instance;
+            IBNNNEKJJJF = pTVar3.GetDescription("exp_boost_06");
+            pTVar3 = TableManager.Instance;
+            MJIIKLLPGPJ = pTVar3.GetDescription("exp_boost_04");
+            this_01.Set_1(pTVar2, IBNNNEKJJJF, MJIIKLLPGPJ);
+            return;
+        });
+        pLVar14 = pOVar4_3.onRelease;
+        EventDelegate.Set(pLVar14, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip);
+            return;
+        });
+        return;
+    }
+
+    public void SendEquipDismantle(Action ACNMKHLKKMF)
+    {
+        GameInfo pGVar1;
+        SaveData_RepeatOption GVar2;
+
+        pGVar1 = GameInfo.Instance;
+        GVar2 = pGVar1.LoadRepeatOption();
+        if (GVar2.mEquipDismantle == false)
+        {
+            if ((ACNMKHLKKMF) != (null))
+            {
+                ACNMKHLKKMF.Invoke();
+                return;
+            }
+            return;
+        }
+        pGVar1 = GameInfo.Instance;
+        pGVar1.DismantleRepeatReward_Equip(ACNMKHLKKMF);
+        return;
+    }
+
+    public string MakeHotTimeDescription(GmsHotTimeEventObj.eEVENT_TYPE KDOLOMBDOCN)
+    {
+        int iVar2;
+        UserInfo this_00;
+        List<GmsHotTimeEventObj> this_01;
+        StringBuilder this_02;
+        TableManager pTVar3;
+        string pSVar4;
+        ChapterStr[] pGVar5;
+        string IBCMBJBAJOD;
+        object[] args;
+        StringBuilder this_03;
+        int index;
+        GmsHotTimeEventObj GStack_80;
+
+        this_00 = UserInfo.Instance;
+        this_01 = this_00.GetGmsHotTimeEvents(KDOLOMBDOCN);
+        if ((this_01) == (null))
+        {
+            pSVar4 = String.Empty;
+        }
+        else
+        {
+            this_02 = new();
+            iVar2 = this_01.Count;
+            if ((0) < (iVar2))
+            {
+                index = 0;
+                do
+                {
+                    if ((index) != (0))
+                    {
+                        this_02.Append("  ");
+                    }
+                    GStack_80 = this_01[index];
+                    if ((GStack_80.mDungeon_chapter_type) == (GameDefine.ChapterType.NormalBattle))
+                    {
+                        pTVar3 = TableManager.Instance;
+                        pSVar4 = pTVar3.GetDescription("chapter_name_0110");
+                        this_02.AppendFormat("<{0}>", pSVar4);
+                    }
+                    else
+                    {
+                        pTVar3 = TableManager.Instance;
+                        GStack_80 = this_01[index];
+                        pGVar5 = pTVar3.GetChapters(GStack_80.mDungeon_chapter_type);
+                        if ((pGVar5.Length) != (0))
+                        {
+                            GStack_80 = this_01[index];
+                            pSVar4 = pGVar5[0].mChapter_NameStr;
+                            if ((GStack_80.mDungeon_chapter_type) != (GameDefine.ChapterType.Evolution_Material))
+                            {
+                                this_02.AppendFormat("<{0}>", pSVar4);
+                                index = (index) + (1);
+                                iVar2 = this_01.Count;
+                                continue;
+                            }
+                            pTVar3 = TableManager.Instance;
+                            IBCMBJBAJOD = pTVar3.GetDescription("event_hottime_09_1");
+                            pSVar4 = UtilityClass.StrFormat("<{0}> {1}", pSVar4, IBCMBJBAJOD);
+                            args = Array.Empty<object>();
+                            this_02.AppendFormat(pSVar4, args);
+                        }
+                    }
+                    index = (index) + (1);
+                    iVar2 = this_01.Count;
+                } while ((index) < (iVar2));
+            }
+            if (KDOLOMBDOCN == (GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.EXP) || KDOLOMBDOCN == (GameDefine.GmsHotTimeEventObj.eEVENT_TYPE.GOLD))
+            {
+                iVar2 = this_01.FindIndex((LBMMGPPOFME) => LBMMGPPOFME.mDungeon_chapter_type == ChapterType.NormalBattle || LBMMGPPOFME.mDungeon_chapter_type == ChapterType.Cronous);
+                if ((iVar2) != (-(1)))
+                {
+                    this_03 = this_02.AppendLine();
+                    pTVar3 = TableManager.Instance;
+                    pSVar4 = pTVar3.GetDescription("event_hottime_10");
+                    this_03.Append(pSVar4);
+                }
+            }
+            pSVar4 = this_02.ToString();
+        }
+        return pSVar4;
+    }
+
+    public void SendEquipSell(Action ACNMKHLKKMF)
+    {
+        GameInfo pGVar1;
+        SaveData_RepeatOption GVar2;
+
+        pGVar1 = GameInfo.Instance;
+        GVar2 = pGVar1.LoadRepeatOption();
+        if (!GVar2.mEquipSell)
+        {
+            if ((ACNMKHLKKMF) != (null))
+            {
+                ACNMKHLKKMF.Invoke();
+                return;
+            }
+            return;
+        }
+        pGVar1 = GameInfo.Instance;
+        pGVar1.SellRepeatReward_Equip(ACNMKHLKKMF);
+        return;
+    }
+
 }

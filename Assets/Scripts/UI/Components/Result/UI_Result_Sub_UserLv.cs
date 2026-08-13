@@ -326,4 +326,16 @@ public class UI_Result_Sub_UserLv : MonoBehaviour
         }
         return ((MJILEADMBMK) - (FCHHGHJKABH)) + (iVar1);
     }
+
+    public void ShowLevelUpEffect(Action HCEJIEGCLAG, Action ACNMKHLKKMF)
+    {
+        UIManager this_00;
+        UI_User_Levelup this_01;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_User_Levelup) as UI_User_Levelup;
+        this_01.Init(HCEJIEGCLAG, ACNMKHLKKMF);
+        return;
+    }
+
 }

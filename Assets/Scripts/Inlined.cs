@@ -4,12 +4,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Events;
-using static BattleRule;
+using static EventDelegate;
 using static GameDefine;
-using static UPResourceManager;
 
 /** This class is a misnomer. It's used for anything which is exported out of a source function into an anonymous (FUN_) call.
  *  (By the time I realized the name was a mistake, it was too much effort to fix. Fix once decomp is done). */
@@ -161,6 +158,17 @@ public static class Inlined
         if (param_1 == param_2) return 0;
         else if (param_1 == false) return -1;
         else return 1;
+    }
+
+    public static int FUN_01208248(float param_1, float param_2)
+    {
+        if (param_2 < param_1) return -1;
+        if (param_2 <= param_1)
+        {
+            if (param_2 == param_1) return 0;
+            if (float.IsNaN(param_2) && float.IsNaN(param_1)) return 0;
+        }
+        return 1;
     }
 
     public static int FUN_024e6118(int param_1, int param_2)
@@ -1724,4 +1732,63 @@ public static class Inlined
     {
         return param_1.ToString(string.Empty, NumberFormatInfo.CurrentInfo);
     }
+
+    internal static bool FUN_01b27ce8(QuestMainStr auStack_a0)
+    {
+        return !auStack_a0.Equals(new QuestMainStr());
+    }
+
+    internal static string FUN_01b28974(SkillTableStr param_1)
+    {
+        return param_1.mNameStr;
+    }
+
+    internal static bool FUN_01b28bbc(StoryRscTableStr param_1)
+    {
+        return param_1.mAwakenIDs != null && param_1.mAwakenIDs.Length > 0 && param_1.mAwakenIDs[0] != 0;
+    }
+
+    internal static bool FUN_01b27ae4(QuestAchievementObj param_1)
+    {
+        if (0 < param_1.mID && param_1.mReward_ID == 0)
+        {
+            return param_1.mGoalValue <= param_1.mCondition_Value;
+        }
+        return false;
+    }
+
+    public static void FUN_01c7cbe0(Transform param_1, UI_Refinery_Dismantle_Result param_2)
+    {
+        int NFCBLLCLGHM;
+        UIButton pUVar1;
+        Transform pTVar2;
+        UILabel this_00;
+        TableManager this_01;
+        string LNENGBAHBKI;
+        List<EventDelegate> GKMEFHBPPKM;
+
+        pUVar1 = param_1.GetComponent<UIButton>();
+        GKMEFHBPPKM = pUVar1.onClick;
+        EventDelegate.Set(GKMEFHBPPKM, param_2.ClickOk);
+        pTVar2 = pUVar1.transform;
+        pTVar2 = pTVar2.Find("Label_No");
+        this_00 = pTVar2.GetComponent<UILabel>();
+        this_01 = TableManager.Instance;
+        LNENGBAHBKI = this_01.GetDescription("common0001");
+        this_00.text = LNENGBAHBKI;
+        pTVar2 = param_2.transform;
+        pTVar2 = pTVar2.Find("Base/List/Grid");
+        var pCVar3 = pTVar2.GetComponent<UI_UPGridReuse>();
+        param_2.OKANNJAGFLH = pCVar3;
+        pCVar3.InitSlots<UI_Refinery_Dismantle_Result.Slot>(param_2.InitScrollItem);
+        NFCBLLCLGHM = param_2.EFLDEKKBELL.Count;
+        pCVar3.UpdateSlotDatas(NFCBLLCLGHM);
+        pTVar2 = param_2.transform;
+        pTVar2 = pTVar2.Find("Base");
+        var pUVar1_1 = pTVar2.GetComponent<UIPlayTween>();
+        pUVar1_1.Play(true);
+        SoundHelper.Play("se_ui_pop", 0.0f);
+        return;
+    }
+
 }

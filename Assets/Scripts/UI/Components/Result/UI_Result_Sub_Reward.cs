@@ -1008,4 +1008,14 @@ public class UI_Result_Sub_Reward : MonoBehaviour
         }
         return;
     }
+
+    public void ShowDailyReward()
+    {
+        if ((this.ANKIALENEAE) != (null))
+        {
+            this.ANKIALENEAE.Invoke();
+            return;
+        }
+        return;
+    }
 }
