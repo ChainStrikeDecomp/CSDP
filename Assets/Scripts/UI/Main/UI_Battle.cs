@@ -1,3 +1,4 @@
+using Goto;
 using Quest.Struct;
 using System;
 using System.Collections;
@@ -3910,9 +3911,46 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    private IEnumerator CheckTutorialOpenningBattle()
+    public IEnumerator CheckTutorialOpenningBattle()
     {
-        throw new NotImplementedException();
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        UPSceneManager this_00;
+        WaitForSeconds this_01;
+
+        while (true)
+        {
+            if (((DKPPOLODFOJ) - (1U)) < (2))
+            {
+                DKPPOLODFOJ = -(1);
+                bVar1 = Flag.IsEndedOpenningBattle;
+                if (!(bVar1))
+                {
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 2;
+                    yield return HNDLHAEMIJF; continue;
+                }
+                Flag.IsSkipPrequelBattle = false;
+                this_00 = UPSceneManager.Instance;
+                this_00.BeginFade(() =>
+                {
+                    ToMove.Excute(Goto.Type.StageReady, false, 111, 0);
+                    return;
+                }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                this_01 = new(1.0f);
+                HNDLHAEMIJF = this_01;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+
     }
 
     public void ShowSuddenDeath()
