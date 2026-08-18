@@ -1029,8 +1029,8 @@ public class BattlePawnResource : PawnResource
                                     iVar16_e = local_2e0_skilldata.mRangeTypeEnum;
                                     iVar13 = local_2e0_skilldata.mTargetCount;
                                     pLVar27 = new();
+                                    lVar23[local_338].mDamageDirection.mLandingEffectList = pLVar27;
                                     ppLVar60 = lVar23[local_338].mDamageDirection.mLandingEffectList;
-                                    ppLVar60 = pLVar27;
                                     int pMVar43;
                                     if ((iVar13) == (1))
                                     {
@@ -1053,7 +1053,6 @@ public class BattlePawnResource : PawnResource
                                         pUVar38 = UPResourceManager.Instance;
                                         pOVar47 = pAVar39.mDamageDirectionData.mLandingEffectPrefab;
                                         pSVar25 = pOVar47.name;
-                                        in_x4 = null;
                                         pAVar40_go = pUVar38.LoadResourceLimit<GameObject>(pSVar25, pAVar39.mDamageDirectionData.mLandingEffectPrefab, pMVar43, null);
                                         pUVar29 = pAVar40_go.GetComponent<EffectData>();
                                         pGVar51 = pAVar39.mDamageDirectionData;
@@ -1109,8 +1108,8 @@ public class BattlePawnResource : PawnResource
                                         pMVar43 = (iVar16) + (1);
                                     }
                                     pGVar30 = new EffectResourceInfoStr[pMVar43];
+                                    lVar23[local_338].mEffectDatas = pGVar30;
                                     ppGVar61 = lVar23[local_338].mEffectDatas;
-                                    ppGVar61 = pGVar30;
                                     if ((0) < (pMVar43))
                                     {
                                         lVar44 = 0;
@@ -2443,6 +2442,7 @@ public class BattlePawnResource : PawnResource
                     {
                         this_02 = pEVar2[uVar17].mDamageDirection.mLandingEffectList;
                         lVar14 = pEVar2[uVar17].mEffectDatas;
+                        if (this_02 == null || lVar14 == null) break;
                         if ((this_02) != (null))
                         {
                             iVar4 = this_02.Count;

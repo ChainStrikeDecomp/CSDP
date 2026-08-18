@@ -17979,6 +17979,10 @@ Load_LocalTableData_Binary_Top:
                 }
                 var auStack_1e8 = DStack_2c0.Current;
                 var auStack_378 = auStack_1e8.Value;
+                if ((auStack_378.mSkillInfoList) == (null))
+                {
+                    break;
+                }
                 auStack_378.mSkillInfoList.Clear();
                 if ((auStack_378.mNexusSkillInfoList) == (null))
                 {

@@ -97,7 +97,7 @@ public class UI_Battle : BaseMainUI
             while (true)
             {
                 pUVar3[uVar4] = null;
-                if (pUVar3.Length == uVar4)
+                if (pUVar3.Length - 1 == uVar4)
                 {
                     break;
                 }
