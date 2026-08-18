@@ -1,20 +1,18 @@
-using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
-using static GameDefine.LobbyIconOrder;
-using static GameDefine;
-using Newtonsoft.Json.Linq;
-using System.Linq;
-using Unity.VisualScripting;
 using Quest.Enum;
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
-using static NetworkManager;
+using System.Text;
+using Unity.VisualScripting;
+using UnityEngine;
+using static GameDefine;
 using static GameDefine.EquipmentCostumeSkillRscTableStr;
+using static GameDefine.LobbyIconOrder;
 using static GameDefine.StoryTableStr;
-using static UPResourceManager;
+using static NetworkManager;
 
 public class TableManager : MonoSingletonT<TableManager>
 {
@@ -786,9 +784,113 @@ public class TableManager : MonoSingletonT<TableManager>
     }
 
 
-    private new void OnDestroy()
+    public new void OnDestroy()
     {
-        throw new NotImplementedException();
+        this.InnerOnDestroy_CHAR();
+        this.InnerOnDestroy_CHAR_SKILL();
+        this.InnerOnDestroy_DUNGEON_PLACEMENT();
+        this.InnerOnDestroy_CHAR_SKILL_RSC();
+        this.InnerOnDestroy_ATTACK_RANGE();
+        this.InnerOnDestroy_AI();
+        this.InnerOnDestroy_AI_MOVE();
+        this.InnerOnDestroy_AI_SKILL();
+        this.InnerOnDestroy_DUNGEON_USER_PLACEMENT();
+        this.InnerOnDestroy_NEXUS_LEVEL();
+        this.InnerOnDestroy_OBJECT_BUFF();
+        this.InnerOnDestroy_DUNGEON_CLEAR_MISSION();
+        this.InnerOnDestroy_DUNGEON_RANK_MISSION();
+        this.InnerOnDestroy_DUNGEON_MAP();
+        this.InnerOnDestroy_CHAR_EXP();
+        this.InnerOnDestroy_CHAR_SPELL_RSC();
+        this.InnerOnDestroy_CHAR_SPELL_EVOLUTION();
+        this.InnerOnDestroy_CHAR_SPELL();
+        this.InnerOnDestroy_Description();
+        this.InnerOnDestroy_CHAR_STAT();
+        this.InnerOnDestroy_CHAR_RSC();
+        this.InnerOnDestroy_GAME();
+        this.InnerOnDestroy_ITEM();
+        this.InnerOnDestroy_CAMERA();
+        this.InnerOnDestroy_NEXUS_UPGRADE();
+        this.InnerOnDestroy_SHOP();
+        this.InnerOnDestroy_CHEAT();
+        this.InnerOnDestroy_SUMMON();
+        this.InnerOnDestroy_COMMON_RSC();
+        this.InnerOnDestroy_AI_CUSTOMIZE();
+        this.InnerOnDestroy_REWARD();
+        this.InnerOnDestroy_DUNGEON_ROUND();
+        this.InnerOnDestroy_DUNGEON_WAVE();
+        this.InnerOnDestroy_DUNGEON_CHAPTER();
+        this.InnerOnDestroy_DUNGEON_STAGE();
+        this.InnerOnDestroy_EQUIPMENT_MAIN();
+        this.InnerOnDestroy_EQUIPMENT_OPTION();
+        this.InnerOnDestroy_EQUIPMENT_SET();
+        this.InnerOnDestroy_EQUIPMENT_GRADE();
+        this.InnerOnDestroy_EQUIPMENT_RELIC();
+        this.InnerOnDestroy_MANUFACTURING();
+        this.InnerOnDestroy_USER_LEVEL();
+        this.InnerOnDestroy_DEFEATED_GUIDE();
+        this.InnerOnDestroy_CHAR_GRADE();
+        this.InnerOnDestroy_SUDDEN_DEATH();
+        this.InnerOnDestroy_PVP_GRADE();
+        this.InnerOnDestroy_PVP_REWARD();
+        this.InnerOnDestroy_REGULAR_SCHEDULE();
+        this.InnerOnDestroy_ITEM_LVUP_MATERIAL();
+        this.InnerOnDestroy_CRONUSTOWER();
+        this.InnerOnDestroy_WAVE_REWARD();
+        this.InnerOnDestroy_COMBAT_POWER();
+        this.InnerOnDestroy_SOUND();
+        this.InnerOnDestroy_COLLECTION();
+        this.InnerOnDestroy_GUARDIAN_MISSION();
+        this.InnerOnDestroy_GUARDIAN_MISSION_REWARD();
+        this.InnerOnDestroy_QUEST_MAIN();
+        this.InnerOnDestroy_QUEST_LIMITED();
+        this.InnerOnDestroy_QUEST_ACHIEVEMENT();
+        this.InnerOnDestroy_QUEST_ACHIEVEMENT_SUBJECT();
+        this.InnerOnDestroy_SCENARIO();
+        this.InnerOnDestroy_SCENARIO_RSC();
+        this.InnerOnDestroy_PROHIBITWORD_NAME();
+        this.InnerOnDestroy_PROHIBITWORD_RECEIVE();
+        this.InnerOnDestroy_PROHIBITWORD_SEND();
+        this.InnerOnDestroy_DESCRIPTION_IMAGE();
+        this.InnerOnDestroy_LOGIN_REWARD();
+        this.InnerOnDestroy_HELP();
+        this.InnerOnDestroy_MAGIC_SHOP_UNLOCKPRICE();
+        this.InnerOnDestroy_CAPTION();
+        this.InnerOnDestroy_FRIENDSHIP();
+        this.InnerOnDestroy_SPECIAL_MISSION();
+        this.InnerOnDestroy_TRAINING_MISSION();
+        this.InnerOnDestroy_DISPLAY_PRODUCT();
+        this.InnerOnDestroy_GUILD_ATTENDANCE();
+        this.InnerOnDestroy_FUNCTION_CONTROL();
+        this.InnerOnDestroy_COMBINATION();
+        this.InnerOnDestroy_COMBINATION_GRADE();
+        this.InnerOnDestroy_COLLECTION_EFFECT();
+        this.InnerOnDestroy_VOICE_CONTROL();
+        this.InnerOnDestroy_LEVELUP_PACKAGE();
+        this.InnerOnDestroy_PVP_DAILY_REWARD();
+        this.InnerOnDestroy_ITEM_BOOST();
+        this.InnerOnDestroy_GUILD_BATTLE_SLOT();
+        this.InnerOnDestroy_GUILD_SCORE_BONUS();
+        this.InnerOnDestroy_GUILD_BATTLE();
+        this.InnerOnDestroy_GUILDBATTLE_REWARD();
+        this.InnerOnDestroy_GUILD_BATTLE_PVP();
+        this.InnerOnDestroy_LETTER_COLLECTALL();
+        this.InnerOnDestroy_UPDATE_NOTICE();
+        this.InnerOnDestroy_WORLDBOSS();
+        this.InnerOnDestroy_WORLDBOSS_GRADE();
+        this.InnerOnDestroy_WORLDBOSS_RANK();
+        this.InnerOnDestroy_DIMENSION_SHIFT();
+        this.InnerOnDestroy_COMBINATION_CHAR_LIST();
+        this.InnerOnDestroy_BG_SKIN();
+        this.InnerOnDestroy_EQUIPMENT_COSTUME();
+        this.InnerOnDestroy_EQUIPMENT_COSTUME_SKILL_RSC();
+        this.InnerOnDestroy_SCENARIO_SCLASS_REWARD();
+        this.InnerOnDestroy_ULTIMATE_TRANSCENDENCE();
+        this.InnerOnDestroy_CHAR_CHAINSKILL();
+        this.InnerOnDestroy_WORLDBOSS_ATTACK();
+        this.InnerOnDestroy_RANDOM_BOX();
+        this.InnerOnDestroy_NOTICE_REWARD();
+        return;
     }
 
     private void Awake()
@@ -17574,6 +17676,962 @@ Load_LocalTableData_Binary_Top:
         this_00 = this.NOMNDMGMFNF[300000];
         GVar1 = this_00[CKMJEBNEMEI];
         return GVar1;
+    }
+
+    public void InnerOnDestroy_AI_SKILL()
+    {
+        var DStack_198 = this.GPLNDGOJBJJ.GetEnumerator();
+        var auStack_d0 = DStack_198;
+        var uVar1 = auStack_d0.MoveNext();
+        while (true)
+        {
+            if (!uVar1)
+            {
+                this.GPLNDGOJBJJ.Clear();
+                return;
+            }
+            var auStack_128 = auStack_d0.Current;
+            var auStack_1e8 = auStack_128.Value;
+            auStack_1e8.mMustHaveSpellTypeList.Clear();
+            var auStack_290 = auStack_128.Value;
+            if ((auStack_290.mMustNotHaveSpellTypeList) == (null))
+            {
+                break;
+            }
+            auStack_290.mMustNotHaveSpellTypeList.Clear();
+            var auStack_338 = auStack_128.Value;
+            auStack_338.mTargetPriorityTypeList.Clear();
+            var auStack_3e0 = auStack_128.Value;
+            auStack_3e0.mSourceExceptTypeList.Clear();
+            var auStack_488 = auStack_128.Value;
+            auStack_488.mSourcePriorityTypeList.Clear();
+            uVar1 = auStack_d0.MoveNext();
+        }
+    }
+
+    public void InnerOnDestroy_AI_CUSTOMIZE()
+    {
+        var local_68 = this.AJDGJINIEJE.GetEnumerator();
+        var uVar1 = local_68.MoveNext();
+        while (uVar1)
+        {
+            var local_78 = local_68.Current;
+            var this_00 = local_78.Value;
+            this_00.Clear();
+            uVar1 = local_68.MoveNext();
+        }
+        this.AJDGJINIEJE.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_AI_MOVE()
+    {
+        var local_140 = this.GECDKCFEMDD.GetEnumerator();
+        var auStack_b0 = local_140;
+        var uVar1 = auStack_b0.MoveNext();
+        while (true)
+        {
+            if (!uVar1)
+            {
+                this.GECDKCFEMDD.Clear();
+                return;
+            }
+            var local_f0 = auStack_b0.Current;
+            var auStack_170 = local_f0.Value;
+            auStack_170.mSelectPawnFilteringTypeList.Clear();
+            if ((auStack_170.mSelectPawnPriorityTypeList) == (null))
+            {
+                break;
+            }
+            auStack_170.mSelectPawnPriorityTypeList.Clear();
+            auStack_170.mDestinatonFilteringTypeList.Clear();
+            auStack_170.mDestintionPriorityTypeList.Clear();
+            uVar1 = auStack_b0.MoveNext();
+        }
+    }
+
+    public void InnerOnDestroy_AI()
+    {
+        List<AITable_SituationStr> pLVar3;
+        var local_120 = this.FEHOAPHPJJO.GetEnumerator();
+        var uVar2 = local_120.MoveNext();
+        do
+        {
+            if (!uVar2)
+            {
+                this.FEHOAPHPJJO.Clear();
+                return;
+            }
+            var local_138 = local_120.Current;
+            var this_00 = local_138.Value;
+            var local_c0 = this_00.mSituationInfoDictionary.GetEnumerator();
+            while (true)
+            {
+                uVar2 = local_c0.MoveNext();
+                if (!uVar2)
+                {
+                    break;
+                }
+                var index = 0;
+                while (true)
+                {
+                    var local_f0 = local_c0.Current;
+                    pLVar3 = local_f0.Value;
+                    var iVar1 = pLVar3.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        break;
+                    }
+                    var GVar4 = pLVar3[index];
+                    GVar4.mActionIDList.Clear();
+                    index = (index) + (1);
+                }
+                pLVar3.Clear();
+            }
+            local_138.Value.mSituationInfoDictionary.Clear();
+            uVar2 = local_120.MoveNext();
+        } while (true);
+    }
+
+    public void InnerOnDestroy_ATTACK_RANGE()
+    {
+        if ((this.DAOJHFIBOJE) != (null))
+        {
+            var local_130 = this.DAOJHFIBOJE.GetEnumerator();
+            var auStack_a0 = local_130;
+            var uVar1 = auStack_a0.MoveNext();
+            while (true)
+            {
+                if (!uVar1)
+                {
+                    this.DAOJHFIBOJE.Clear();
+                    return;
+                }
+                var local_e0 = auStack_a0.Current;
+                var auStack_160 = local_e0.Value;
+                auStack_160.mCheckPositionXList.Clear();
+                if ((auStack_160.mCheckPositionYList) == (null))
+                {
+                    break;
+                }
+                auStack_160.mCheckPositionYList.Clear();
+                uVar1 = auStack_a0.MoveNext();
+            }
+        }
+    }
+
+    public void InnerOnDestroy_BG_SKIN()
+    {
+        this.AMKBEPDCFCF.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CAMERA()
+    {
+        this.EBBPNEMOCGM.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CAPTION()
+    {
+        this.BKHBHHECJMB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CHAR_CHAINSKILL()
+    {
+        this.LPOLCJKHLBD.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CHAR_EXP()
+    {
+        this.BJIJLIBGIFC.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CHAR_GRADE()
+    {
+        this.IANNPJPEEIJ.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CHAR_RSC()
+    {
+        this.mCharacterResourceTableDictionary.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CHAR_SKILL_RSC()
+    {
+        if ((this.mSkillResourceTableDictionary) != (null))
+        {
+            var DStack_170 = this.mSkillResourceTableDictionary.GetEnumerator();
+            var auStack_b8 = DStack_170;
+            var uVar1 = auStack_b8.MoveNext();
+            while (true)
+            {
+                if (!uVar1)
+                {
+                    this.mSkillResourceTableDictionary.Clear();
+                    return;
+                }
+                var auStack_108 = auStack_b8.Current;
+                var auStack_1b8 = auStack_108.Value;
+                auStack_1b8.mHitDamageDataNameStrList.Clear();
+                if ((auStack_1b8.mProjectileDataNameStrList) == (null))
+                {
+                    break;
+                }
+                auStack_1b8.mProjectileDataNameStrList.Clear();
+                uVar1 = auStack_b8.MoveNext();
+            }
+        }
+    }
+
+    public void InnerOnDestroy_CHAR_SKILL()
+    {
+        var GStack_1e0 = this.mSkillTableDictionary.GetEnumerator();
+        var auStack_e8 = GStack_1e0;
+        var uVar2 = auStack_e8.MoveNext();
+        do
+        {
+            if (!uVar2)
+            {
+                this.mSkillTableDictionary.Clear();
+                return;
+            }
+            var index = 0;
+            while (true)
+            {
+                var auStack_158 = auStack_e8.Current;
+                var auStack_250 = auStack_158.Value;
+                var iVar1 = auStack_250.mLevelDataList.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                var index_00 = 0;
+                while (true)
+                {
+                    var auStack_2b8 = auStack_158.Value;
+                    var GStack_1e0_1 = auStack_2b8.mLevelDataList[index];
+                    iVar1 = GStack_1e0_1.mHitInfoList.Count;
+                    if ((iVar1) <= (index_00))
+                    {
+                        break;
+                    }
+                    auStack_2b8 = auStack_158.Value;
+                    GStack_1e0_1 = auStack_2b8.mLevelDataList[index];
+                    var this_00 = GStack_1e0_1.mHitInfoList[index_00];
+                    this_00.mSpellTableIDList.Clear();
+                    index_00 = (index_00) + (1);
+                }
+                var auStack_2b8_1 = auStack_158.Value;
+                var GStack_1e0_2 = auStack_2b8_1.mLevelDataList[index];
+                GStack_1e0_2.mHitInfoList.Clear();
+                index = (index) + (1);
+            }
+            var auStack_158_1 = auStack_e8.Current;
+            var auStack_250_1 = auStack_158_1.Value;
+            auStack_250_1.mLevelDataList.Clear();
+            uVar2 = auStack_e8.MoveNext();
+        } while (true);
+    }
+
+    public void InnerOnDestroy_CHAR_SPELL_EVOLUTION()
+    {
+        this.mSpellEvolutionTableDictionary.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CHAR_SPELL_RSC()
+    {
+        this.mSpellResourceTableDictionary.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CHAR_SPELL()
+    {
+        this.mSpellTableDictionary.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CHAR_STAT()
+    {
+        this.HMBFGEPHNBN.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CHAR()
+    {
+        if ((this.mCharacterTableDictionary) != (null))
+        {
+            var DStack_2c0 = this.mCharacterTableDictionary.GetEnumerator();
+            var auStack_128 = DStack_2c0;
+            var uVar1 = auStack_128.MoveNext();
+            while (true)
+            {
+                if (!uVar1)
+                {
+                    this.mCharacterTableDictionary.Clear();
+                    return;
+                }
+                var auStack_1e8 = DStack_2c0.Current;
+                var auStack_378 = auStack_1e8.Value;
+                auStack_378.mSkillInfoList.Clear();
+                if ((auStack_378.mNexusSkillInfoList) == (null))
+                {
+                    break;
+                }
+                auStack_378.mNexusSkillInfoList.Clear();
+                uVar1 = auStack_128.MoveNext();
+            }
+        }
+    }
+
+    public void InnerOnDestroy_CHEAT()
+    {
+        this.LEHMBMJBAKJ.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_COLLECTION_EFFECT()
+    {
+        this.GHBOCJDALDD.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_COLLECTION()
+    {
+        this.CNPMFPOFOOB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_COMBAT_POWER()
+    {
+        this.POLIBIOBAMG.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_COMBINATION_CHAR_LIST()
+    {
+        this.GNGANGNKLDP.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_COMBINATION_GRADE()
+    {
+        this.CNMNDABIOJK.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_COMBINATION()
+    {
+        this.DDDFONBGBMD.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_COMMON_RSC()
+    {
+        this.KNEBPFLHHMC.Clear();
+        this.DKKAOCDEGFJ.Clear();
+        this.IKKNPILJACB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_CRONUSTOWER()
+    {
+        this.KGBJKFBFDKJ.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_DEFEATED_GUIDE()
+    {
+        this.PMOJELIJNPO.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_DESCRIPTION_IMAGE()
+    {
+        this.BBBHOIMIKIO.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_Description()
+    {
+        int length;
+        StringBuilder this_00;
+
+        this.OPGEHBMFCID.Clear();
+        this_00 = this.CJJBMMIHAFD;
+        if ((this_00) != (null))
+        {
+            length = this_00.Length;
+            this_00.Remove(0, length);
+            return;
+        }
+        return;
+    }
+
+    public void InnerOnDestroy_DIMENSION_SHIFT()
+    {
+        int iVar1;
+        bool uVar2;
+        List<DimensionShiftTableDataStr> pLVar3;
+        DimensionShiftTableDataStr GStack_250;
+        DimensionShiftTableDataStr GStack_1f8;
+        DimensionShiftTableDataStr GStack_1a0;
+        DimensionShiftTableDataStr GStack_148;
+        DimensionShiftTableDataStr GStack_f0;
+
+        var local_88 = this.EKCAGOHJHBP.GetEnumerator();
+        uVar2 = local_88.MoveNext();
+        do
+        {
+            if (!uVar2)
+            {
+                this.EKCAGOHJHBP.Clear();
+                return;
+            }
+            var index = 0;
+            while (true)
+            {
+                var local_98 = local_88.Current;
+                pLVar3 = local_98.Value;
+                iVar1 = pLVar3.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                GStack_f0 = pLVar3[index];
+                GStack_f0.mBornGrade.Clear();
+                GStack_148 = pLVar3[index];
+                GStack_148.mRequiredGrade.Clear();
+                GStack_1a0 = pLVar3[index];
+                GStack_1a0.mRequiredAwaken.Clear();
+                GStack_1f8 = pLVar3[index];
+                GStack_1f8.mRequiredTranscendence.Clear();
+                GStack_250 = pLVar3[index];
+                GStack_250.mRequiredLegend.Clear();
+                index = (index) + (1);
+            }
+            pLVar3.Clear();
+            uVar2 = local_88.MoveNext();
+        } while (true);
+    }
+
+    public void InnerOnDestroy_DUNGEON_CHAPTER()
+    {
+        this.EEIMKBHNDOD.Clear();
+        this.FNNGOBCHMHC.Clear();
+        this.KHDAJIKLJGB.Clear();
+        this.BHDNNPJONON.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_DUNGEON_CLEAR_MISSION()
+    {
+        var local_120 = this.GJMDKNLPMBD.GetEnumerator();
+        var uVar1 = local_120.MoveNext();
+        while (uVar1)
+        {
+            var local_138 = local_120.Current;
+            var this_01 = local_138.Value.mClearMissionInfoByRoundDictionary;
+            var local_c0 = this_01.GetEnumerator();
+            while (true)
+            {
+                uVar1 = local_c0.MoveNext();
+                if (!uVar1)
+                {
+                    break;
+                }
+                var local_f0 = local_c0.Current;
+                var this_00 = local_f0.Value;
+                this_00.Clear();
+            }
+            this_01.Clear();
+            uVar1 = local_120.MoveNext();
+        }
+        this.GJMDKNLPMBD.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_DUNGEON_MAP()
+    {
+        var DStack_170 = this.LDCOGEFIAMP.GetEnumerator();
+        var auStack_b8 = DStack_170;
+        var uVar1 = auStack_b8.MoveNext();
+        while (uVar1)
+        {
+            var auStack_108 = auStack_b8.Current;
+            var auStack_1b8 = auStack_108.Value;
+            auStack_1b8.mBlockTileList.Clear();
+            uVar1 = uVar1 = auStack_b8.MoveNext();
+        }
+        this.LDCOGEFIAMP.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_DUNGEON_PLACEMENT()
+    {
+        var local_90 = this.MMJLINNLMFC.GetEnumerator();
+        var uVar2 = local_90.MoveNext();
+        do
+        {
+            if (!uVar2)
+            {
+                this.MMJLINNLMFC.Clear();
+                return;
+            }
+            var index = 0;
+            while (true)
+            {
+                var local_b0 = local_90.Current;
+                var this_01 = local_b0.Value.mCharacterPlacementList;
+                var iVar1 = this_01.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                var local_240 = this_01[index];
+                local_240.mNormalSkillLevelList.Clear();
+                index = (index) + (1);
+            }
+            var local_b0_1 = local_90.Current;
+            var this_02 = local_b0_1.Value.mCharacterPlacementList;
+            this_02.Clear();
+            uVar2 = local_90.MoveNext();
+        } while (true);
+    }
+
+    public void InnerOnDestroy_DUNGEON_RANK_MISSION()
+    {
+        var local_70 = this.COPPFKAIABA.GetEnumerator();
+        var uVar1 = local_70.MoveNext();
+        while (uVar1)
+        {
+            var local_90 = local_70.Current;
+            var this_00 = local_90.Value.mRankMissionInfoList;
+            this_00.Clear();
+            uVar1 = local_70.MoveNext();
+        }
+        this.COPPFKAIABA.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_DUNGEON_ROUND()
+    {
+        this.COIPCJNHPKE.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_DUNGEON_STAGE()
+    {
+        this.CBMFHOBBPGI.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_DUNGEON_USER_PLACEMENT()
+    {
+        var local_70 = this.BFMBPMNEKGL.GetEnumerator();
+        var uVar1 = local_70.MoveNext();
+        while (uVar1)
+        {
+            var local_90 = local_70.Current;
+            var this_00 = local_90.Value.mLocationInfoDictionary;
+            this_00.Clear();
+            uVar1 = local_70.MoveNext();
+        }
+        this.BFMBPMNEKGL.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_DUNGEON_WAVE()
+    {
+        this.BNEDMFDMGGB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_EQUIPMENT_COSTUME_SKILL_RSC()
+    {
+        var local_60 = this.EEKFADCGCBI.GetEnumerator();
+        var uVar1 = local_60.MoveNext();
+        while (uVar1)
+        {
+            var local_80 = local_60.Current;
+            var local_90 = local_80.Value;
+            Inlined.FUN_01a26abc(ref local_90);
+            uVar1 = local_60.MoveNext();
+        }
+        this.EEKFADCGCBI.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_EQUIPMENT_COSTUME()
+    {
+        this.mEquipmentCostumeDictionary.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_EQUIPMENT_GRADE()
+    {
+        this.OLPEENHGFBN.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_EQUIPMENT_MAIN()
+    {
+        this.EGNLNNPMLDC.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_EQUIPMENT_OPTION()
+    {
+        this.NMNOLKNOFBF.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_EQUIPMENT_RELIC()
+    {
+        this.IHNJDKJNOCG.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_EQUIPMENT_SET()
+    {
+        this.OLNONPEIJPM.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_FRIENDSHIP()
+    {
+        this.FKODEKGDLCI.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_FUNCTION_CONTROL()
+    {
+        this.CBODMJPCIHG.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_GAME()
+    {
+        this.HJLJJLKDBJJ.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_GUARDIAN_MISSION_REWARD()
+    {
+        this.JGIJNPHKJIO.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_GUARDIAN_MISSION()
+    {
+        this.CLLPIFMECPA.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_GUILD_ATTENDANCE()
+    {
+        this.CCMBIGLDABF.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_GUILD_BATTLE_PVP()
+    {
+        this.FNPFHEPHCPD.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_GUILD_BATTLE_SLOT()
+    {
+        this.PDNEIMGGDMA.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_GUILD_BATTLE()
+    {
+        this.MMMJFGKFPPI.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_GUILD_SCORE_BONUS()
+    {
+        this.DAKFFLCFKBK.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_GUILDBATTLE_REWARD()
+    {
+        this.MALLCLJOCOJ.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_HELP()
+    {
+        this.GJMFBGLICOL.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_ITEM_BOOST()
+    {
+        this.JKCJABBBNIF.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_ITEM_LVUP_MATERIAL()
+    {
+        this.GEFMBGFIFIN.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_ITEM()
+    {
+        this.FBMBIEOKOKO.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_LETTER_COLLECTALL()
+    {
+        this.OGFCGMPAPEJ.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_LEVELUP_PACKAGE()
+    {
+        this.ICAGIOFFKCC.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_LOGIN_REWARD()
+    {
+        this.DDNPKOLJKFD.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_MAGIC_SHOP_UNLOCKPRICE()
+    {
+        this.OKPNOCHPELI.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_MANUFACTURING()
+    {
+        this.AEHDOCPLKEJ.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_NEXUS_LEVEL()
+    {
+        this.HHFJOCMJEJB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_NEXUS_UPGRADE()
+    {
+        this.JLLKOHFLHIG.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_NOTICE_REWARD()
+    {
+        this.IPMACLJNBNB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_OBJECT_BUFF()
+    {
+        this.DMOMBCAOLGL.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_PROHIBITWORD_NAME()
+    {
+        this.KGLBJBHMIOM.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_PROHIBITWORD_RECEIVE()
+    {
+        this.PHJPKLKDENG.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_PROHIBITWORD_SEND()
+    {
+        this.IMIPCCINAJB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_PVP_DAILY_REWARD()
+    {
+        this.PCODEKCCBEB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_PVP_GRADE()
+    {
+        this.GKPFLDDMJJF.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_PVP_REWARD()
+    {
+        this.DBOJPIDIMNA.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_QUEST_ACHIEVEMENT_SUBJECT()
+    {
+        this.EAFGMIFIJJP.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_QUEST_ACHIEVEMENT()
+    {
+        this.AANJGHPPAAL.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_QUEST_LIMITED()
+    {
+        this.DHEGLHPLGOB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_QUEST_MAIN()
+    {
+        this.EGPEJLJDLCI.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_RANDOM_BOX()
+    {
+        this.mBoxInfoDic.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_REGULAR_SCHEDULE()
+    {
+        this.AHENGMNBLIG.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_REWARD()
+    {
+        this.KHIAINPBEEP.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_SCENARIO_RSC()
+    {
+        this.HACDJCIBMGB.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_SCENARIO_SCLASS_REWARD()
+    {
+        this.JPHGGCOPMFN.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_SCENARIO()
+    {
+        this.DDNPKOLJKFD.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_SHOP()
+    {
+        this.BNOHKHBEBEI.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_SOUND()
+    {
+        this.JOCPLLLPCBI.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_SPECIAL_MISSION()
+    {
+        this.CGAODGNIEKF.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_SUDDEN_DEATH()
+    {
+        this.KKBKBGFEMOL.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_SUMMON()
+    {
+        this.DFGAGHCLFJP.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_TRAINING_MISSION()
+    {
+        this.PODCKFOCBDD.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_ULTIMATE_TRANSCENDENCE()
+    {
+        this.AJMNGHANAEC.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_UPDATE_NOTICE()
+    {
+        this.MMEONMLHGCG.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_USER_LEVEL()
+    {
+        this.LMCOJOGDICK.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_VOICE_CONTROL()
+    {
+        this.POACPKFHKEI.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_WAVE_REWARD()
+    {
+        this.NIIDIDPPHGP.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_WORLDBOSS_ATTACK()
+    {
+        this.HCPPFOKCELC.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_WORLDBOSS_GRADE()
+    {
+        this.AIIJKALEINJ.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_WORLDBOSS_RANK()
+    {
+        this.AKHDGCCEAHF.Clear();
+        return;
+    }
+
+    public void InnerOnDestroy_WORLDBOSS()
+    {
+        this.MCOKIKMBDEA.Clear();
+        return;
     }
 
 }

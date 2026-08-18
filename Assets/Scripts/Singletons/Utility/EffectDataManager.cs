@@ -79,10 +79,36 @@ public class EffectDataManager : SingletonT<EffectDataManager>
         }
     }
 
-    internal void DeleteMapData(MapData mapData)
+    public void DeleteMapData(MapData EKCKIOODABH)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        MapData pDVar2;
+        bool uVar3;
+        int index;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.CNFJKFALCAL.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            pDVar2 = this.CNFJKFALCAL[index];
+            if ((pDVar2) == (null))
+            {
+                break;
+            }
+            uVar3 = pDVar2.Equals(EKCKIOODABH);
+            if (uVar3)
+            {
+                this.CNFJKFALCAL.RemoveAt(index);
+                return;
+            }
+            index = (index) + (1);
+        }
     }
+
 
     public void SetActiveBackGround(bool POCNBNHDDBG)
     {

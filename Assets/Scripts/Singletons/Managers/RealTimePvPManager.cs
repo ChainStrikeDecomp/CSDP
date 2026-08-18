@@ -53,6 +53,8 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     private GameDefine.RealTimePvpRank _BFDFKLELOME_k__BackingField;
     private int _AMAPHILEEOC_k__BackingField;
 
+    public FriendShipBattleInfo FriendShipBattleInfo { get => HMLMDAFHHGA; }
+
     public enum ArenaConnectType
     {
         PUBLIC_SERVER = 0,
@@ -219,8 +221,44 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
 
     public void CancelMatching()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        UI_Arena_Matching.eSTATE UVar3;
+        UIManager pUVar4;
+        BaseSubUI pBVar5;
+        UI_Goodwill_Battle_Request_Popup this_00;
+        UI_Arena_Matching this_01;
+        ChatManager this_02;
+
+        pUVar4 = UIManager.Instance;
+        this_00 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Goodwill_Battle_Request_Popup) as UI_Goodwill_Battle_Request_Popup;
+        bVar2 = this_00 != null;
+        if (bVar2)
+        {
+            this_00.ClickCancel();
+        }
+        pUVar4 = UIManager.Instance;
+        pBVar5 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Arena_Matching);
+        bVar2 = pBVar5 != null;
+        if (!(bVar2))
+        {
+            return;
+        }
+        pUVar4 = UIManager.Instance;
+        this_01 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Arena_Matching) as UI_Arena_Matching;
+        UVar3 = this_01.GetState();
+        if ((UVar3) == (UI_Arena_Matching.eSTATE.FRIENDSHIP_WAITING))
+        {
+            this_02 = ChatManager.Instance;
+            this_02.SendFriendShipRealtimePvp(TCPRealTimePVPDefine.EFRIEND_SHIP_REALTIME_PVP_TYPE.BATTLE_REQUEST_CANCEL, GameDefine.FRIENDLY_PVP_TYPE.NONE);
+        }
+        pUVar4 = UIManager.Instance;
+        if ((pUVar4) != (null))
+        {
+            pUVar4.DeleteSubUI(UIManager.eSUB_UI.UI_Arena_Matching);
+            return;
+        }
     }
+
 
     public void MatchingUserDisConnected()
     {

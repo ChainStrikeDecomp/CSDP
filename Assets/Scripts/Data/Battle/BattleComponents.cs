@@ -1,6 +1,4 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public static class BattleComponents
@@ -10,8 +8,20 @@ public static class BattleComponents
 
     public static void Release()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        UnityEngine.Object pOVar2;
+
+        pOVar2 = BattleComponents.KLMKENNMIAE;
+        bVar1 = pOVar2 != null;
+        if (bVar1)
+        {
+            pOVar2 = BattleComponents.KLMKENNMIAE;
+            UnityEngine.Object.Destroy(pOVar2);
+            BattleComponents.KLMKENNMIAE = null;
+        }
+        return;
     }
+
 
     public static bool IsExist<T>()
     {

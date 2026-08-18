@@ -1791,4 +1791,9 @@ public static class Inlined
         return;
     }
 
+    internal static void FUN_01a26abc(ref EquipmentCostumeSkillRscTableStr param_1)
+    {
+        param_1.mDataList.Clear();
+        param_1.mDataList = null;
+    }
 }

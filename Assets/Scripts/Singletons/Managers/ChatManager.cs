@@ -771,4 +771,55 @@ public class ChatManager : MonoSingletonT<ChatManager>
         return false;
     }
 
+    public void SendFriendShipRealtimePvp(TCPRealTimePVPDefine.EFRIEND_SHIP_REALTIME_PVP_TYPE BKEGFIFDIOL, GameDefine.FRIENDLY_PVP_TYPE OMFLOJFMKNO)
+    {
+        Dictionary<string, object> this_00;
+        UserInfo pUVar2;
+        RealTimePvPManager pRVar3;
+        string ANHFBLBMMPK;
+        GameDefine.FriendShipBattleInfo GVar4;
+        long local_2d0;
+        UserInfoObj GStack_2c8;
+        long local_200;
+        UserInfoObj local_1f8;
+        GameDefine.FRIENDLY_PVP_TYPE local_130;
+        TCPRealTimePVPDefine.EFRIEND_SHIP_REALTIME_PVP_TYPE local_68;
+
+        this_00 = new();
+        this_00["chat_type"] = 10;
+        local_68 = BKEGFIFDIOL;
+        this_00["SendFriendShipRealtimePvp"] = local_68;
+        pUVar2 = UserInfo.Instance;
+        var local_130_1 = pUVar2.UserInfoObj;
+        this_00["nickname"] = local_130_1.mGameNickName;
+        pUVar2 = UserInfo.Instance;
+        local_1f8 = pUVar2.UserInfoObj;
+        local_200 = local_1f8.mUserId;
+        this_00["userId"] = local_200;
+        pUVar2 = UserInfo.Instance;
+        GStack_2c8 = pUVar2.UserInfoObj;
+        this_00["user_global_Id"] = GStack_2c8.mUserGlobalId;
+        pRVar3 = RealTimePvPManager.Instance;
+        GVar4 = pRVar3.FriendShipBattleInfo;
+        local_2d0 = GVar4.mUserID;
+        this_00["battle_user_id"] = local_2d0;
+        pRVar3 = RealTimePvPManager.Instance;
+        GVar4 = pRVar3.FriendShipBattleInfo;
+        this_00["battle_user_global_id"] = GVar4.mUserGlobalID;
+        if ((BKEGFIFDIOL) < TCPRealTimePVPDefine.EFRIEND_SHIP_REALTIME_PVP_TYPE.BATTLE_RESPONSE_OK)
+        {
+            local_130 = OMFLOJFMKNO;
+            this_00["friendly_pvp_type"] = local_130;
+        }
+        ANHFBLBMMPK = Json.Serialize(this_00);
+        pRVar3 = RealTimePvPManager.Instance;
+        GVar4 = pRVar3.FriendShipBattleInfo;
+        this.SendFriendPvpRequest(ANHFBLBMMPK, GVar4.mUserID);
+        return;
+    }
+
+    private void SendFriendPvpRequest(string aNHFBLBMMPK, long mUserID)
+    {
+        throw new NotImplementedException();
+    }
 }
