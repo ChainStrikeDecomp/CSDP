@@ -88,6 +88,12 @@ public class GameInfo : SingletonT<GameInfo>
     private bool KLJONAEBOIA;
     private bool NLBALNPDNEG;
 
+    public int InvitedUserCount
+    {
+        get => _HMCLHDJAPNL_k__BackingField;
+        set => _HMCLHDJAPNL_k__BackingField = value;
+    }
+
     public int ContentsSceneChangedCount
     {
         get => _LMMHCOAJIAK_k__BackingField;

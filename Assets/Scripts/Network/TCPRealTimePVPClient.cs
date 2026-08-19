@@ -381,4 +381,13 @@ public class TCPRealTimePVPClient
         return;
     }
 
+    internal void SetReplayData(byte[] dJAGLOHJFKI)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void SetCryptoKey(string pOHLJIFLMCP)
+    {
+        throw new NotImplementedException();
+    }
 }

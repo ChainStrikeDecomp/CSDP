@@ -1007,4 +1007,65 @@ public class UI_Char : BaseMainUI
     {
         throw new NotImplementedException();
     }
+
+    public void GotoContent(int GJFGDJHLAGM, int PLLDLJHECJA)
+    {
+        UIToggle pUVar2;
+        UIManager pUVar3;
+        UI_Char_Equip pUVar4;
+        Dictionary<eTAB, UIToggle> this_00;
+        eTAB key;
+
+        pUVar2 = this.IAEDJENNPEH[eTAB.INFO];
+        pUVar2.Set(false, true);
+        pUVar2 = this.IAEDJENNPEH[eTAB.GROW];
+        pUVar2.Set(false, true);
+        pUVar2 = this.IAEDJENNPEH[eTAB.EQUIP];
+        pUVar2.Set(false, true);
+        this.ShowArea((eTAB)GJFGDJHLAGM);
+        if ((GJFGDJHLAGM) == (2))
+        {
+            pUVar2 = this.IAEDJENNPEH[eTAB.EQUIP];
+            pUVar2.value = true;
+            if ((PLLDLJHECJA) == (2))
+            {
+                pUVar3 = UIManager.Instance;
+                pUVar4 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Char_Equip) as UI_Char_Equip;
+                pUVar4.ShowCostumeList();
+            }
+            else if (PLLDLJHECJA == 1)
+            {
+                pUVar3 = UIManager.Instance;
+                pUVar4 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Char_Equip) as UI_Char_Equip;
+                pUVar4.ShowRelicList(true);
+            }
+            else if (PLLDLJHECJA == 0)
+            {
+                pUVar3 = UIManager.Instance;
+                pUVar4 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Char_Equip) as UI_Char_Equip;
+                pUVar4.ShowEquipList(true);
+            }
+            return;
+        }
+        if ((GJFGDJHLAGM) == (1))
+        {
+            this_00 = this.IAEDJENNPEH;
+            key = eTAB.GROW;
+        }
+        else
+        {
+            if ((GJFGDJHLAGM) != (0))
+            {
+                return;
+            }
+            this_00 = this.IAEDJENNPEH;
+            key = eTAB.INFO;
+        }
+        pUVar2 = this_00[key];
+        if ((pUVar2) != (null))
+        {
+            pUVar2.value = true;
+            return;
+        }
+    }
 }

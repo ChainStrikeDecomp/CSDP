@@ -80,6 +80,11 @@ public class UserInfo : SingletonT<UserInfo>
     private bool _EIDEIJACPPD_k__BackingField;
     public string _INJAOHBDPNM_k__BackingField;
 
+    public RealTimePvpBattleInfo RealTimePvpBattleInfo
+    {
+        get => AEKCMBMGJEF;
+    }
+
     public GameDefine.UserInfoObj UserInfoObj
     {
         get => this.ALLJPPADCJC;
@@ -3394,6 +3399,12 @@ public class UserInfo : SingletonT<UserInfo>
             return;
         }
         this_00[key] = EFIHBIMFICB;
+        return;
+    }
+
+    public void InitRealTimePvpBattleState()
+    {
+        this.AEKCMBMGJEF.mBattleState = REAL_TIME_BATTLE_STATE.END;
         return;
     }
 }

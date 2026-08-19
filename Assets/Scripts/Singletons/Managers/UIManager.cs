@@ -1729,4 +1729,9 @@ public class UIManager : MonoSingletonT<UIManager>
         return;
     }
 
+    public void PushMainUIStack(eMAIN_UI JJLNFJCBJMO)
+    {
+        this.AMOOAOLDOJM.Push(JJLNFJCBJMO);
+        return;
+    }
 }

@@ -111,4 +111,34 @@ public class UI_Lobby_BackGroundCameraScroll : MonoBehaviour
         return;
     }
 
+    public static void ResetCachedScrollPos()
+    {
+        Vector3 VVar2;
+        VVar2 = Vector3.zero;
+        HGPMCBFANHG.x = VVar2.x;
+        HGPMCBFANHG.y = VVar2.y;
+        HGPMCBFANHG.z = VVar2.z;
+        return;
+    }
+
+    public void SetPositionTopAndBottom(float LNENGBAHBKI)
+    {
+        Transform pTVar1;
+        float fVar3;
+        Vector3 VVar4;
+
+        fVar3 = Mathf.Clamp(LNENGBAHBKI, 0.0f, 1.0f);
+        pTVar1 = this.transform;
+        VVar4 = pTVar1.localPosition;
+        fVar3 = Mathf.Clamp((VVar4.y) + ((fVar3) * (this.maxPosY)), 0.0f, this.maxPosY);
+        pTVar1 = this.transform;
+        VVar4.y = fVar3;
+        pTVar1.localPosition = VVar4;
+        HGPMCBFANHG.x = VVar4.x;
+        HGPMCBFANHG.y = fVar3;
+        HGPMCBFANHG.z = VVar4.z;
+        this.UpdateGroupContents();
+        return;
+    }
+
 }

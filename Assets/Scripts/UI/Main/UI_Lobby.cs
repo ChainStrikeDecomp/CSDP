@@ -2929,4 +2929,251 @@ public class UI_Lobby : BaseMainUI
         }
         return;
     }
+
+    public void ClickCollection()
+    {
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        NetworkManager this_01;
+        HttpData_CollectionInfo BMNGCPCMGPJ;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_collection");
+        if (bVar1)
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+            return;
+        }
+        this.SetCameraStateMain();
+        this_01 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new();
+        this_01.SendPacket<HttpData_CollectionInfo>(BMNGCPCMGPJ, (IHDIMAPMCNH) =>
+        {
+            UserInfo this_00;
+            NetworkManager this_01;
+            HttpData_CollectionStoryInfo BMNGCPCMGPJ;
+
+            this_00 = UserInfo.Instance;
+            this_00.SetCollectionIdList(IHDIMAPMCNH);
+            this_01 = NetworkManager.Instance;
+            BMNGCPCMGPJ = new();
+            this_01.SendPacket<HttpData_CollectionStoryInfo>(BMNGCPCMGPJ, UI_Lobby_c__ClickCollection_b__130_1, false);
+            return;
+        }, true);
+        return;
+    }
+
+    public void ClickCommunity()
+    {
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UIManager pUVar3;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_community");
+        if (!(bVar1))
+        {
+            this.SetCameraStateMain();
+            pUVar3 = UIManager.Instance;
+            pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+            pUVar3 = UIManager.Instance;
+            pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Community);
+            return;
+        }
+        this_00 = CommonMessageBox.Instance;
+        pTVar2 = TableManager.Instance;
+        NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+        this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        return;
+    }
+
+    public void ClickEventShop()
+    {
+        int iVar1;
+        string pSVar2;
+        IEnumerator routine;
+        TableManager pTVar3;
+        List<ShopStr> pLVar4;
+        object[] args;
+        GameObject pGVar7;
+        DateTime local_48;
+
+        local_48 = ServerTimeInfo.GetServerCurrentTime(true);
+        var local_4c = Inlined.FUN_013a5854(local_48);
+        pSVar2 = Inlined.FUN_024e61d4(local_4c);
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.EVENT_SHOP_BADGE, pSVar2);
+        pGVar7 = this.PLCFNBKIIJN;
+        UtilityClass.SetActiveSafe(pGVar7, false);
+        routine = this.ClickButtomDelay(() =>
+        {
+            UIManager this_00;
+            UPSceneManager this_01;
+
+            this_00 = UIManager.Instance;
+            this_00.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+            this_01 = UPSceneManager.Instance;
+            this_01.BeginFade(UI_Lobby_c__ClickEventShop_b__202_1, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+            return;
+        });
+        this.StartCoroutine(routine);
+        pTVar3 = TableManager.Instance;
+        pLVar4 = pTVar3.GetShopTable_1(GameDefine.Shop_Type.Event);
+        iVar1 = pLVar4.Count;
+        if ((iVar1) == (0))
+        {
+            pTVar3 = TableManager.Instance;
+            pLVar4 = pTVar3.GetShopTable_1(GameDefine.Shop_Type.EventPermanent);
+            iVar1 = pLVar4.Count;
+            if ((iVar1) == (0))
+            {
+                args = Array.Empty<object>();
+                pSVar2 = string.Format("no product in shop table", args);
+                LogClass.DebugLog(pSVar2, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                pGVar7 = this.JJDIPEAOGPL.gameObject;
+                UtilityClass.SetActiveSafe(pGVar7, false);
+                this.RepositionLeftButton();
+            }
+        }
+        return;
+    }
+
+    public void ClickRefinery()
+    {
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UPSceneManager this_01;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_refinery");
+        if (!(bVar1))
+        {
+            this.SetCameraStateMain();
+            this_01 = UPSceneManager.Instance;
+            this_01.BeginFade(() =>
+            {
+                UPSceneManager this_00;
+
+                this.CreateMainUI(UIManager.eMAIN_UI.UI_Refinery);
+                this_00 = UPSceneManager.Instance;
+                this_00.EndFade(null, 0.5f);
+                return;
+            }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+            return;
+        }
+        this_00 = CommonMessageBox.Instance;
+        pTVar2 = TableManager.Instance;
+        NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+        this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        return;
+    }
+
+    public void SetCameraStateMain()
+    {
+        JNHHAHGGEHA = 0;
+        UI_Lobby_BackGroundCameraScroll.ResetCachedScrollPos();
+        return;
+    }
+
+    public void SetPositionTopAndBottom(float LNENGBAHBKI)
+    {
+        bool bVar1;
+        UI_Lobby_BackGroundCameraScroll x;
+
+        x = this.GBFBPPKBNHO;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.GBFBPPKBNHO.SetPositionTopAndBottom(LNENGBAHBKI);
+            return;
+        }
+        return;
+    }
+
+    public void RepositionLeftButton()
+    {
+        bool bVar1;
+        UIGrid pUVar2;
+
+        pUVar2 = this.GDMNEIDDGOF;
+        bVar1 = pUVar2 != null;
+        if (bVar1)
+        {
+            pUVar2 = this.GDMNEIDDGOF;
+            pUVar2.Reposition();
+            return;
+        }
+        return;
+    }
+
+    public IEnumerator ClickButtomDelay(Action callback)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar2;
+        UIManager pUVar3;
+        BaseSubUI x;
+        UI_Fading this_00;
+        Action this_01;
+        WaitForSeconds pWVar4;
+        UI_Lobby pUVar5;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar3 = UIManager.Instance;
+                pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                this_01 = callback;
+                if ((this_01) == (null))
+                {
+                    yield break;
+                }
+                this_01.Invoke();
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar5 = this;
+                pUVar3 = UIManager.Instance;
+                x = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Fading);
+                bVar2 = x != null;
+                if (bVar2)
+                {
+                    pUVar3 = UIManager.Instance;
+                    this_00 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Fading) as UI_Fading;
+                    bVar2 = this_00.IsRunning;
+                    if (bVar2)
+                    {
+                        this_01 = callback;
+                        if ((this_01) == (null))
+                        {
+                            yield break;
+                        }
+                        this_01.Invoke();
+                        yield break;
+                    }
+                }
+                pUVar3 = UIManager.Instance;
+                pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+                pWVar4 = pUVar5.DGKACMPJOCH;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar4;
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            yield break;
+        }
+
+    }
 }

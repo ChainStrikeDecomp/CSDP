@@ -18638,4 +18638,22 @@ Load_LocalTableData_Binary_Top:
         return;
     }
 
+    public List<ShopStr> GetShopTable_1(GameDefine.Shop_Type OMFLOJFMKNO)
+    {
+        List<ShopStr> pLVar2;
+
+        var type = OMFLOJFMKNO;
+        if ((OMFLOJFMKNO) != (GameDefine.Shop_Type.Event))
+        {
+            if ((OMFLOJFMKNO) != (GameDefine.Shop_Type.EventPermanent))
+            {
+                pLVar2 = this.BNOHKHBEBEI;
+                pLVar2 = pLVar2.FindAll(TableManager_c_DisplayClass617_0__GetShopTable_b__1);
+                return pLVar2;
+            }
+        }
+        pLVar2 = this.BNOHKHBEBEI;
+        pLVar2 = pLVar2.FindAll(TableManager_c_DisplayClass617_0__GetShopTable_b__0);
+        return pLVar2;
+    }
 }

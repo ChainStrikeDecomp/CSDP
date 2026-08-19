@@ -1796,4 +1796,24 @@ public static class Inlined
         param_1.mDataList.Clear();
         param_1.mDataList = null;
     }
+
+    internal static string FUN_013a6648(DateTime param_1, string param_2)
+    {
+        return param_1.ToString(param_2, DateTimeFormatInfo.CurrentInfo);
+    }
+
+    internal static bool FUN_01a25100(ChapterStr param_1)
+    {
+        return !param_1.Equals(new ChapterStr());
+    }
+
+    internal static bool FUN_01b28bac(StageStr param_1)
+    {
+        return 0 < param_1.mID;
+    }
+
+    internal static int FUN_013a5854(DateTime param_1)
+    {
+        return param_1.DayOfYear;
+    }
 }

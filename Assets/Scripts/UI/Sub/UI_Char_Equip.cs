@@ -590,4 +590,18 @@ public class UI_Char_Equip : BaseSubUI
         return;
     }
 
+    internal void ShowCostumeList()
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ShowRelicList(bool v)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal void ShowEquipList(bool v)
+    {
+        throw new NotImplementedException();
+    }
 }

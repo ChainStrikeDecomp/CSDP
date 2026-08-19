@@ -20,6 +20,7 @@ public static class HiveV4Info
     public static AuthV4.ProviderType LastAttemptedProviderType { get; set; }
 
     private static NetworkManager.ServerType ServerType { get; set; }
+    public static HIVE_SERVER HiveServerType { get; set; } = HIVE_SERVER.DEV;
 
     public enum CONTENTS_KEY
     {

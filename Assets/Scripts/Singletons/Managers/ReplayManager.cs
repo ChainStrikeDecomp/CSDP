@@ -1,6 +1,8 @@
 using static GameDefine;
 using System.Collections.Generic;
 using System;
+using UnityEngine;
+using System.IO;
 
 public class ReplayManager : SingletonT<ReplayManager>
 {
@@ -56,7 +58,7 @@ public class ReplayManager : SingletonT<ReplayManager>
         RandomClass pPVar5;
         TCPRealTimePVPData pTVar6;
         RealTimePvPManager pAVar7;
-        Random plVar8;
+        System.Random plVar8;
         RandomClass this_02;
         bool uVar9;
         Dictionary<int, List<JoinBattleCharacterStr>> pDVar11;
@@ -176,6 +178,30 @@ public class ReplayManager : SingletonT<ReplayManager>
     public void ResetBattleContinue()
     {
         this.CPGCGFDPFIL = false;
+        return;
+    }
+
+    public void StartReplayMode()
+    {
+        bool bVar1;
+        string pSVar2;
+        UnityEngine.Object this_00;
+        string message;
+        RealTimePvPManager this_01;
+        byte[] DJAGLOHJFKI;
+
+        pSVar2 = Application.dataPath;
+        this_00 = EditorGameOption.ReplayFile;
+        pSVar2 = UtilityClass.StrFormat("{0}/Replay/{1}.txt", pSVar2, this_00.name);
+        bVar1 = File.Exists(pSVar2);
+        if (!(bVar1))
+        {
+            message = UtilityClass.StrFormat("í?´ë?¹ ê²½ë¡?ì?? ë¦¬í??ë ?ì?´ í??ì?¼ì?´ ì??ì?µë??ë?¤.({0})", pSVar2);
+            LogClass.DebugLogError(message, null);
+        }
+        this_01 = RealTimePvPManager.Instance;
+        DJAGLOHJFKI = File.ReadAllBytes(pSVar2);
+        this_01.DebugReplayRealTimePvP(DJAGLOHJFKI);
         return;
     }
 }

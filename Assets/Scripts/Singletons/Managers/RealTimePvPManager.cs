@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.TerrainUtils;
 using static GameDefine;
+using static UIManager;
 using static UPSceneManager;
 
 public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
@@ -666,4 +667,48 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     {
         throw new NotImplementedException();
     }
+
+    public void ResetFriendShipBattle()
+    {
+        this.DBFNOLAGDNC = false;
+        return;
+    }
+
+    public void ResetThreeGradeBattle()
+    {
+        this.FDLIJPEIECP = false;
+        return;
+    }
+
+    public void DebugReplayRealTimePvP(byte[] DJAGLOHJFKI)
+    {
+        TCPRealTimePVPClient this_00;
+
+        this.Init();
+        this.CMAHGBLPKCE = EREALTIMEPVP_STATE.DEBUG_REPLAY;
+        this_00 = this.PCFNFIBLOLH[1];
+        this_00.SetReplayData(DJAGLOHJFKI);
+        return;
+    }
+
+    public void ReplayRealTimePvP(string BHCHLJOKDLC, byte[] DJAGLOHJFKI, string POHLJIFLMCP)
+    {
+        TCPRealTimePVPClient pTVar1;
+
+        this.Init();
+        this.CMAHGBLPKCE = EREALTIMEPVP_STATE.REPLAY;
+        this.OPBBDHNLDMM.mUserId = BHCHLJOKDLC;
+        this.KBILDKMEKDO = POHLJIFLMCP;
+        pTVar1 = this.PCFNFIBLOLH[1];
+        pTVar1.SetReplayData(DJAGLOHJFKI);
+        pTVar1 = this.PCFNFIBLOLH[1];
+        pTVar1.SetCryptoKey(POHLJIFLMCP);
+        return;
+    }
+
+    public void ReStartRealTimePvP()
+    {
+        throw new NotImplementedException();
+    }
+
 }

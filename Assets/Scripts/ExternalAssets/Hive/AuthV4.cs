@@ -84,6 +84,11 @@ namespace hive
             callback(dummy, getPlayerInfo());
         }
 
+        internal static void checkBlacklist(bool v, Action<ResultAPI, List<AuthV4MaintenanceInfo>> value)
+        {
+            value.Invoke(new(), new());
+        }
+
         public enum ProviderType
         {
             GUEST = 0,
