@@ -454,65 +454,84 @@ public class ImportDePrefab : EditorWindow
                         propertyType = propertyType.Split('_')[0];
                     }
 
-                    var assetTarget = assetMap[$"{propertyTarget}:{propertyType}"][0..assetMap[$"{propertyTarget}:{propertyType}"].LastIndexOf('.')].Replace("\\", "/");
+                    if (assetMap[$"{propertyTarget}:{propertyType}"] == "unity default resources/Default-Material")
+                    {
+                        Material defaultStandard = new Material(Shader.Find("Standard"));
+                        RecursiveSetProperty(property.Key, sourceComponent, defaultStandard);
+                    }
+                    else if (assetMap[$"{propertyTarget}:{propertyType}"].StartsWith("unity default resources/"))
+                    {
+                        var assetTarget = assetMap[$"{propertyTarget}:{propertyType}"];
+                        var defaultResourceAssets = AssetDatabase.LoadAllAssetsAtPath("Library/unity default resources");
+                        var defaultResource = defaultResourceAssets.First(x => x.name == assetTarget.Split('/')[1]);
+                        if (defaultResource != null)
+                        {
+                            RecursiveSetProperty(property.Key, sourceComponent, defaultResource);
+                        }
+                        else
+                        {
+                            Debug.LogError($"Couldn't set default resource on {asset.assetName} to {assetTarget.Split('/')[1]}");
+                        }
+                    }
+                    else
+                    {
+                        var assetTarget = assetMap[$"{propertyTarget}:{propertyType}"][0..assetMap[$"{propertyTarget}:{propertyType}"].LastIndexOf('.')].Replace("\\", "/");
 
-                    if (assetTarget.StartsWith("Assets/Resources/")) assetTarget = assetTarget[17..];
+                        if (assetTarget.StartsWith("Assets/Resources/")) assetTarget = assetTarget[17..];
 
-                    // if a specific asset type was provided, we need to handle the type explicitly.
-                    // this is for cases where e.g. 2 assets with the same name but different extensions exist (e.g. font.otf and font.prefab)
-                    var explicitType = "";
-                    if (property.Value[6..^1].Split(',').Length > 1)
-                    {
-                        explicitType = property.Value[6..^1].Split(',')[3].Trim();
-                    }
-                    switch (explicitType)
-                    {
-                        case "prefab":
-                            {
-                                var assetLoaded = Resources.Load<GameObject>(assetTarget);
-                                RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
-                            }
-                            break;
-                        case "controller":
-                            {
-                                var assetLoaded = Resources.Load<RuntimeAnimatorController>(assetTarget);
-                                RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
-                            }
-                            break;
-                        case "":
-                            {
-                                var assetLoaded = Resources.Load(assetTarget);
-                                if (assetLoaded == null)
+                        // if a specific asset type was provided, we need to handle the type explicitly.
+                        // this is for cases where e.g. 2 assets with the same name but different extensions exist (e.g. font.otf and font.prefab)
+                        var explicitType = "";
+                        if (property.Value[6..^1].Split(',').Length > 1)
+                        {
+                            explicitType = property.Value[6..^1].Split(',')[3].Trim();
+                        }
+                        switch (explicitType)
+                        {
+                            case "prefab":
                                 {
-                                    var allExtraAssets = AssetDatabase.LoadAllAssetsAtPath("Library/unity default resources");
-                                    if (allExtraAssets.Any(x => x.name == assetTarget))
-                                    {
-                                        assetLoaded = allExtraAssets.First(x => x.name == assetTarget);
-                                    }
+                                    var assetLoaded = Resources.Load<GameObject>(assetTarget);
+                                    RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
                                 }
-                                RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
-                            }
-                            break;
-                        default:
-                            {
-                                Debug.LogWarning($"Using default path to load asset with explicit type {explicitType}");
-                                var assetLoaded = Resources.Load(assetTarget);
-                                if (assetLoaded == null)
+                                break;
+                            case "controller":
                                 {
-                                    var allExtraAssets = AssetDatabase.LoadAllAssetsAtPath("Library/unity default resources");
-                                    if (allExtraAssets.Any(x => x.name == assetTarget))
-                                    {
-                                        assetLoaded = allExtraAssets.First(x => x.name == assetTarget);
-                                    }
+                                    var assetLoaded = Resources.Load<RuntimeAnimatorController>(assetTarget);
+                                    RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
                                 }
-                                RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
-                            }
-                            break;
+                                break;
+                            case "":
+                                {
+                                    var assetLoaded = Resources.Load(assetTarget);
+                                    if (assetLoaded == null)
+                                    {
+                                        var allExtraAssets = AssetDatabase.LoadAllAssetsAtPath("Library/unity default resources");
+                                        if (allExtraAssets.Any(x => x.name == assetTarget))
+                                        {
+                                            assetLoaded = allExtraAssets.First(x => x.name == assetTarget);
+                                        }
+                                    }
+                                    RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
+                                }
+                                break;
+                            default:
+                                {
+                                    Debug.LogWarning($"Using default path to load asset with explicit type {explicitType}");
+                                    var assetLoaded = Resources.Load(assetTarget);
+                                    if (assetLoaded == null)
+                                    {
+                                        var allExtraAssets = AssetDatabase.LoadAllAssetsAtPath("Library/unity default resources");
+                                        if (allExtraAssets.Any(x => x.name == assetTarget))
+                                        {
+                                            assetLoaded = allExtraAssets.First(x => x.name == assetTarget);
+                                        }
+                                    }
+                                    RecursiveSetProperty(property.Key, sourceComponent, assetLoaded);
+                                }
+                                break;
+                        }
                     }
-                    if (property.Key == "m_Materials[0]")
-                    {
-                        Console.Write("abababa");
-                    }
+
                     Debug.Log($"Successfully set property {property.Key} for target Component {sourceComponent?.GetType().FullName ?? "null?"} on GameObject {asset.assetName}.");
                 }
                 else if (property.Value.StartsWith("int("))
@@ -1078,6 +1097,23 @@ public class ImportDePrefab : EditorWindow
     {
         // TODO: this MUST consider the type of the asset.
         if (assetMap.ContainsKey($"{filename}:{assetType}")) return true;
+
+        if (filename == "unity default resources/Default-Material")
+        {
+            assetMap[$"{filename}:{assetType}"] = "unity default resources/Default-Material";
+            return true;
+        }
+
+        if (filename.StartsWith("unity default resources/"))
+        {
+            var defaultResourceAssets = AssetDatabase.LoadAllAssetsAtPath("Library/unity default resources");
+            var defaultResource = defaultResourceAssets.First(x => x.name == filename.Split('/')[1]);
+            if (defaultResource != null)
+            {
+                assetMap[$"{filename}:{assetType}"] = filename;
+                return true;
+            }
+        }
 
         if (extension == ".mat" && resourceMap.ContainsKey($"Material {filename}") && resourceMap[$"Material {filename}"] == "Create New") return true;
         if (extension == ".shader" && resourceMap.ContainsKey($"Shader {filename}") && resourceMap[$"Shader {filename}"] == "Create New") return true;

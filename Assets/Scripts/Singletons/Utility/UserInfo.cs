@@ -3407,4 +3407,145 @@ public class UserInfo : SingletonT<UserInfo>
         this.AEKCMBMGJEF.mBattleState = REAL_TIME_BATTLE_STATE.END;
         return;
     }
+
+    public void SetCollectionIdList(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar3;
+        int iVar4;
+        List<object> this_00;
+        object value;
+        TableManager this_01;
+        int index;
+        List<CharacterTableStr> this_02;
+        CharacterTableStr GStack_118;
+
+        this.DFINMEBOOEG.Clear();
+        this.NDGPINMENPF.Clear();
+        bVar3 = GDCDAPAAKAG.ContainsKey("character_id_list");
+        if (!(bVar3))
+        {
+            return;
+        }
+        this_00 = GDCDAPAAKAG["character_id_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar4 = this_00.Count;
+            if ((iVar4) <= (index))
+            {
+                return;
+            }
+            value = this_00[index];
+            iVar4 = Convert.ToInt32(value);
+            this_01 = TableManager.Instance;
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            GStack_118 = this_01.GetCharacterTable(iVar4);
+            var uVar2 = GStack_118.mCollection;
+            var uStack_128 = GStack_118;
+            if ((uVar2) != (0))
+            {
+                this.DFINMEBOOEG.Add(iVar4);
+                this_02 = this.NDGPINMENPF;
+                var uStack_1e0 = uStack_128;
+                GStack_118 = uStack_1e0;
+                GStack_118.mCollection = uVar2;
+                this_02.Add(GStack_118);
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public void SetCollectionGroupList(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_00;
+        object value;
+        int index;
+        List<int> this_01;
+
+        this.CCMJGNACLFE.Clear();
+        bVar2 = GDCDAPAAKAG.ContainsKey("character_group_list");
+        if (bVar2)
+        {
+            this_00 = GDCDAPAAKAG["character_group_list"] as List<object>;
+            index = 0;
+            while (true)
+            {
+                iVar3 = this_00.Count;
+                if ((iVar3) <= (index))
+                {
+                    break;
+                }
+                this_01 = this.CCMJGNACLFE;
+                value = this_00[index];
+                iVar3 = Convert.ToInt32(value);
+                this_01.Add(iVar3);
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
+    public void SetCollectionStoryList(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_00;
+        Dictionary<string, object> GNBGAECDLEP;
+        CharCollectionStoryObj item;
+        int index;
+        List<CharCollectionStoryObj> this_01;
+
+        this.BBBHDIBLPGH.Clear();
+        bVar2 = GDCDAPAAKAG.ContainsKey("char_collection_story_list");
+        if (bVar2)
+        {
+            this_00 = GDCDAPAAKAG["char_collection_story_list"] as List<object>;
+            index = 0;
+            while (true)
+            {
+                iVar3 = this_00.Count;
+                if ((iVar3) <= (index))
+                {
+                    break;
+                }
+                this_01 = this.BBBHDIBLPGH;
+                GNBGAECDLEP = this_00[index] as Dictionary<string, object>;
+                item = ServerObjectParser.ParseCharCollectionStoryObj(GNBGAECDLEP);
+                this_01.Add(item);
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
+    public List<LevelupPackageObj> GetLevelupPackageList(int EJKBEAJPKCJ)
+    {
+        List<LevelupPackageObj> pLVar1;
+
+        var shopId = EJKBEAJPKCJ;
+        pLVar1 = this.HIFCJMMPCJB;
+        pLVar1 = pLVar1.FindAll((LGMPNDOONNL) => LGMPNDOONNL.mShopId == shopId);
+        return pLVar1;
+    }
+
+    public void SetGoodsMonthType(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar1;
+        int iVar2;
+        object value;
+
+        bVar1 = LKOBEGMOCCD.ContainsKey("event_goods_type");
+        if (bVar1)
+        {
+            value = LKOBEGMOCCD["event_goods_type"];
+            iVar2 = Convert.ToInt32(value);
+            this.mEventGoodsType = iVar2;
+        }
+        return;
+    }
 }

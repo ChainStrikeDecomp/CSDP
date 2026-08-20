@@ -7,6 +7,7 @@ using Tutorial;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
+using static UIManager;
 
 public class UI_Lobby : BaseMainUI
 {
@@ -611,7 +612,7 @@ public class UI_Lobby : BaseMainUI
             pUVar11 = UPResourceManager.Instance;
             pUVar11.ClearMemoryAndResource();
         }
-        this.Awake();
+        base.Awake();
         pRVar12 = RealTimePvPManager.Instance;
         this_00 = pRVar12.GetListOpenTimeInfo();
         iVar8 = this_00.Count;
@@ -2962,7 +2963,26 @@ public class UI_Lobby : BaseMainUI
             this_00.SetCollectionIdList(IHDIMAPMCNH);
             this_01 = NetworkManager.Instance;
             BMNGCPCMGPJ = new();
-            this_01.SendPacket<HttpData_CollectionStoryInfo>(BMNGCPCMGPJ, UI_Lobby_c__ClickCollection_b__130_1, false);
+            this_01.SendPacket<HttpData_CollectionStoryInfo>(BMNGCPCMGPJ, (HNLGIEBJLLO) =>
+            {
+                UserInfo pUVar1;
+                UPSceneManager this_00;
+
+                pUVar1 = UserInfo.Instance;
+                pUVar1.SetCollectionGroupList(HNLGIEBJLLO);
+                pUVar1 = UserInfo.Instance;
+                pUVar1.SetCollectionStoryList(HNLGIEBJLLO);
+                this_00 = UPSceneManager.Instance;
+                this_00.BeginFade(() =>
+                {
+                    UIManager this_00;
+
+                    this_00 = UIManager.Instance;
+                    this_00.CreateMainUI(UIManager.eMAIN_UI.UI_Collection);
+                    return;
+                }, 0.1f, true, GameDefine.ELOADING_DESCRIPTION_TYPE.COLLECTION);
+                return;
+            }, false);
             return;
         }, true);
         return;
@@ -3019,7 +3039,18 @@ public class UI_Lobby : BaseMainUI
             this_00 = UIManager.Instance;
             this_00.CreateSubUI(UIManager.eSUB_UI.UI_Block);
             this_01 = UPSceneManager.Instance;
-            this_01.BeginFade(UI_Lobby_c__ClickEventShop_b__202_1, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+            this_01.BeginFade(() =>
+            {
+                UIManager pUVar2;
+                UI_Shop_Event this_00;
+
+                pUVar2 = UIManager.Instance;
+                pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                pUVar2 = UIManager.Instance;
+                this_00 = pUVar2.CreateMainUI(UIManager.eMAIN_UI.UI_Shop_Event) as UI_Shop_Event;
+                this_00.Set();
+                return;
+            }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
             return;
         });
         this.StartCoroutine(routine);
@@ -3174,6 +3205,14 @@ public class UI_Lobby : BaseMainUI
             }
             yield break;
         }
+    }
 
+    public BaseMainUI CreateMainUI(eMAIN_UI EAPJIFECIJN)
+    {
+        UIManager this_00;
+        BaseMainUI pBVar1;
+        this_00 = UIManager.Instance;
+        pBVar1 = this_00.CreateMainUI(EAPJIFECIJN);
+        return pBVar1;
     }
 }
