@@ -98,4 +98,16 @@ public class ViewPawn : Pawn
     {
         throw new NotImplementedException();
     }
+
+    public void DisableCanUseCloth()
+    {
+        this.ENKNAGMOFHO = false;
+        return;
+    }
+
+    public void SetUID(int FCPIJADDPDE)
+    {
+        this.CNAIDFPLCIP = FCPIJADDPDE;
+        return;
+    }
 }

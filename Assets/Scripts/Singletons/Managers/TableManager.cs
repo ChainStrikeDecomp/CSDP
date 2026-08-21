@@ -18855,4 +18855,25 @@ Load_LocalTableData_Binary_Top:
         return bVar1;
     }
 
+    public bool IsBlockedFunctionControlIntString(string NBFKAKBLABM, string JKNNAABKNEJ)
+    {
+        bool bVar1;
+        FunctionControlStr GStack_58;
+
+        bVar1 = this.IsBlockedFunctionControl(NBFKAKBLABM);
+        if (bVar1)
+        {
+            GStack_58 = this.CBODMJPCIHG[NBFKAKBLABM];
+            if ((GStack_58.mListControlString) != (null))
+            {
+                GStack_58 = this.CBODMJPCIHG[NBFKAKBLABM];
+                bVar1 = GStack_58.mListControlString.Contains(JKNNAABKNEJ);
+                if (bVar1)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

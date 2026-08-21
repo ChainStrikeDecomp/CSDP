@@ -317,9 +317,13 @@ public class UserInfo : SingletonT<UserInfo>
         throw new NotImplementedException();
     }
 
-    internal bool IsAbleToAttack()
+    public bool IsAbleToAttack()
     {
-        throw new NotImplementedException();
+        if ((0) < (this.HCEIEJJFACO))
+        {
+            return true;
+        }
+        return (0) < (this.NGIKHDCNKGB);
     }
 
     internal bool IsAbleToJoinUltimateEvolution()
@@ -327,9 +331,15 @@ public class UserInfo : SingletonT<UserInfo>
         throw new NotImplementedException();
     }
 
-    internal bool IsDoingVisit()
+    public bool IsDoingVisit()
     {
-        throw new NotImplementedException();
+        long lVar1;
+        lVar1 = this.BBAJDKOKOEO.mUserId;
+        if ((0) < (lVar1))
+        {
+            return (this.ALLJPPADCJC.mUserId) != (lVar1);
+        }
+        return false;
     }
 
     public List<GameDefine.GmsHotTimeEventObj> GetGmsHotTimeEvents(GameDefine.GmsHotTimeEventObj.eEVENT_TYPE ALHMLDMIHHA)
@@ -3548,4 +3558,32 @@ public class UserInfo : SingletonT<UserInfo>
         }
         return;
     }
+
+    public int GetLobbyCharNumGID(int PKDMEJBCGEI)
+    {
+        bool uVar1;
+        CharacterObj local_388;
+        Dictionary<int, CharacterObj>.Enumerator DStack_2c8;
+
+        if ((this.LEKFEIDPLPI) != (null))
+        {
+            DStack_2c8 = this.LEKFEIDPLPI.GetEnumerator();
+            var auStack_120 = DStack_2c8;
+            do
+            {
+                uVar1 = auStack_120.MoveNext();
+                if (!uVar1)
+                {
+                    return 0;
+                }
+                var auStack_1e8_1 = auStack_120.Current;
+                local_388 = auStack_1e8_1.Value;
+            } while ((local_388.mLobbyCharNum) != (PKDMEJBCGEI));
+            var auStack_1e8 = auStack_120.Current;
+            local_388 = auStack_1e8.Value;
+            return local_388.mUID;
+        }
+        return 0;
+    }
+
 }

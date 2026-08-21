@@ -1061,7 +1061,7 @@ namespace Quest
             } while (true);
         }
 
-        private static QuestAchievementObj Get(int DACPJPKFMAG)
+        public static QuestAchievementObj Get(int DACPJPKFMAG)
         {
             return GINANJDKLAK.Find((JPEPGIHBKDG) => JPEPGIHBKDG.mID == DACPJPKFMAG);
         }

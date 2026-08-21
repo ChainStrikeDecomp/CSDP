@@ -35,4 +35,40 @@ public class UI_Lobby_QuestBar : MonoBehaviour
     {
         throw new NotImplementedException();
     }
+
+    public void SetAlpha(bool DBGHPIJENHO)
+    {
+        TweenAlpha this_00;
+        if ((UI_Lobby_QuestBar.QuestBarState) == (0))
+        {
+            return;
+        }
+        this_00 = this.JAMDGKALGEG;
+        if (DBGHPIJENHO)
+        {
+            this_00.PlayForward();
+            return;
+        }
+        this_00.PlayReverse();
+        return;
+    }
+
+    public void UpdateContents()
+    {
+        bool uVar1;
+        eSTATE IINBFAGPPKF;
+
+        uVar1 = Inlined.FUN_01b27ce8(this.ODFCLDCFCHL);
+        if (!uVar1)
+        {
+            IINBFAGPPKF = UI_Lobby_QuestBar.eSTATE.DISABLE;
+        }
+        else
+        {
+            IINBFAGPPKF = UI_Lobby_QuestBar.QuestBarState;
+        }
+        this.SetState(IINBFAGPPKF);
+        return;
+    }
+
 }

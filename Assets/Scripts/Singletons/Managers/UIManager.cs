@@ -20,7 +20,7 @@ public class UIManager : MonoSingletonT<UIManager>
     public UISprite mSpDeviceScreen;
     private BaseMainUI AFHKBFHOKHK;
     private Stack<eMAIN_UI> AMOOAOLDOJM;
-    private Dictionary<eSUB_UI, BaseSubUI> DOHCFJEIABM;
+    public Dictionary<eSUB_UI, BaseSubUI> DOHCFJEIABM;
     private Transform LOOBBJGDEEF;
     private SystemLanguage BECNDJKBDEK;
     public readonly string mFontName_japan_bold;

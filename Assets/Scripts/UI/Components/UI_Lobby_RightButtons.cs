@@ -45,7 +45,7 @@ public class UI_Lobby_RightButtons : MonoBehaviour
 
     public class Hot_Exp : MonoBehaviour
     {
-        private bool _MPDDKINAHAG_k__BackingField;
+        public bool _MPDDKINAHAG_k__BackingField;
         private UIButton AFLAPIBNIEB;
         private UILabel DFFBJPFIEDJ;
         private List<GameDefine.GmsHotTimeEventObj> EEJCCNIPFBJ;
@@ -61,7 +61,7 @@ public class UI_Lobby_RightButtons : MonoBehaviour
 
     public class Hot_Gold : MonoBehaviour
     {
-        private bool _MPDDKINAHAG_k__BackingField;
+        public bool _MPDDKINAHAG_k__BackingField;
         private UIButton AFLAPIBNIEB;
         private UILabel DFFBJPFIEDJ;
         private List<GameDefine.GmsHotTimeEventObj> EEJCCNIPFBJ;
@@ -77,7 +77,7 @@ public class UI_Lobby_RightButtons : MonoBehaviour
 
     public class Hot_Shoe : MonoBehaviour
     {
-        private bool _MPDDKINAHAG_k__BackingField;
+        public bool _MPDDKINAHAG_k__BackingField;
         private UIButton AFLAPIBNIEB;
         private UILabel DFFBJPFIEDJ;
         private List<GameDefine.GmsHotTimeEventObj> EEJCCNIPFBJ;
@@ -93,7 +93,7 @@ public class UI_Lobby_RightButtons : MonoBehaviour
 
     public class Hot_Equip : MonoBehaviour
     {
-        private bool _MPDDKINAHAG_k__BackingField;
+        public bool _MPDDKINAHAG_k__BackingField;
         private UIButton AFLAPIBNIEB;
         private UILabel DFFBJPFIEDJ;
         private UILabel OKECODHKCIO;
@@ -108,12 +108,12 @@ public class UI_Lobby_RightButtons : MonoBehaviour
     public class Gpgs : MonoBehaviour
     {
         private GameObject LFBCJKKPJGL;
-        private bool _JBNIPBKPCLM_k__BackingField;
+        public bool _JBNIPBKPCLM_k__BackingField;
     }
 
     public class Boost_Exp : MonoBehaviour
     {
-        private bool _MPDDKINAHAG_k__BackingField;
+        public bool _MPDDKINAHAG_k__BackingField;
         private UIButton AFLAPIBNIEB;
         private UILabel DFFBJPFIEDJ;
         private UISprite KHMNBGHIMDF;
@@ -191,54 +191,59 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         throw new NotImplementedException();
     }
 
-    internal void ClickBoost_Exp()
+    public void ClickBoost_Exp()
     {
-        throw new NotImplementedException();
+        this.EADCLNLACOJ.ClickButton();
+        return;
     }
 
-    internal bool IsOpenedHot_Equip()
+    public bool IsOpenedHot_Equip()
     {
-        throw new NotImplementedException();
+        return this.HDDKOGPNNOJ._MPDDKINAHAG_k__BackingField;
     }
 
-    internal void ClickHot_Equip()
+    public void ClickHot_Equip()
     {
-        throw new NotImplementedException();
+        this.HDDKOGPNNOJ.ClickButton();
+        return;
     }
 
     internal bool IsOpenBoost_Exp()
     {
-        throw new NotImplementedException();
+        return this.EADCLNLACOJ._MPDDKINAHAG_k__BackingField;
     }
 
-    internal void ClickHot_Shoe()
+    public void ClickHot_Shoe()
     {
-        throw new NotImplementedException();
+        this.GAEECLNIAMC.ClickButton();
+        return;
     }
 
-    internal bool IsOpenedHot_Shoe()
+    public bool IsOpenedHot_Shoe()
     {
-        throw new NotImplementedException();
+        return this.GAEECLNIAMC._MPDDKINAHAG_k__BackingField;
     }
 
-    internal void ClickHot_Gold()
+    public void ClickHot_Gold()
     {
-        throw new NotImplementedException();
+        this.NGFGHGDEHAJ.ClickButton();
+        return;
     }
 
-    internal bool IsOpenedHot_Gold()
+    public bool IsOpenedHot_Gold()
     {
-        throw new NotImplementedException();
+        return this.NGFGHGDEHAJ._MPDDKINAHAG_k__BackingField;
     }
 
-    internal void ClickHot_Exp()
+    public void ClickHot_Exp()
     {
-        throw new NotImplementedException();
+        this.KKGEPOLCFKJ.ClickButton();
+        return;
     }
 
-    internal bool IsOpenedHot_Exp()
+    public bool IsOpenedHot_Exp()
     {
-        throw new NotImplementedException();
+        return this.KKGEPOLCFKJ._MPDDKINAHAG_k__BackingField;
     }
 
     public void Init(Action OHCCBEDEIME)
@@ -307,5 +312,45 @@ public class UI_Lobby_RightButtons : MonoBehaviour
     internal void Refresh()
     {
         throw new NotImplementedException();
+    }
+
+    public void ClickGpgs()
+    {
+        bool bVar1;
+
+        bVar1 = this.IsValidGPGS;
+        if (bVar1)
+        {
+            if ((this.KIGADEMIMCO._JBNIPBKPCLM_k__BackingField) != (false))
+            {
+                this.KIGADEMIMCO.ClickGPGS();
+                return;
+            }
+        }
+        return;
+    }
+
+    public void RePositionProgressBar()
+    {
+        bool bVar1;
+        GameObject pGVar2;
+        Transform pTVar3;
+
+        pGVar2 = this.gameObject;
+        bVar1 = pGVar2.activeSelf;
+        if (bVar1)
+        {
+            pGVar2 = this.gameObject;
+            pTVar3 = pGVar2.transform;
+            pTVar3 = pTVar3.parent;
+            pGVar2 = pTVar3.gameObject;
+            bVar1 = pGVar2.activeSelf;
+            if (bVar1)
+            {
+                this.StartCoroutine("UpdateProgressBar");
+                return;
+            }
+        }
+        return;
     }
 }

@@ -141,4 +141,82 @@ public class UI_Lobby_BackGroundCameraScroll : MonoBehaviour
         return;
     }
 
+    public void OnPlayCameraAnimation(UI_Lobby.ECAMERA_STATE DJGCFHHJPLL)
+    {
+        float fVar1;
+        Transform pTVar2;
+        TweenPosition pTVar4;
+        float fVar8;
+        Vector3 VVar9;
+        Vector3 VVar10;
+
+        switch (DJGCFHHJPLL)
+        {
+            case UI_Lobby.ECAMERA_STATE.MAIN:
+                pTVar2 = this.transform;
+                if ((pTVar2) != (null))
+                {
+                    pTVar2.localPosition = Vector3.zero;
+                    return;
+                }
+                break;
+            case UI_Lobby.ECAMERA_STATE.MAIN_TO_CONTENTS:
+                pTVar4 = this.IFLJDLBEDIM;
+                VVar10 = Vector3.zero;
+                pTVar4.from.x = VVar10.x;
+                pTVar4.from.y = VVar10.y;
+                pTVar4.from.z = VVar10.z;
+                pTVar4 = this.IFLJDLBEDIM;
+                fVar8 = HGPMCBFANHG.y;
+                fVar1 = HGPMCBFANHG.z;
+                pTVar4.to.x = HGPMCBFANHG.x;
+                pTVar4.to.y = fVar8;
+                pTVar4.to.z = fVar1;
+                this.IFLJDLBEDIM.ResetToBeginning();
+                this.IFLJDLBEDIM.PlayForward();
+                break;
+            case UI_Lobby.ECAMERA_STATE.CONTENTS:
+                pTVar2 = this.transform;
+                pTVar2.localPosition = HGPMCBFANHG;
+                break;
+            case UI_Lobby.ECAMERA_STATE.CONTENTS_TO_MAIN:
+                pTVar4 = this.IFLJDLBEDIM;
+                fVar8 = HGPMCBFANHG.y;
+                fVar1 = HGPMCBFANHG.z;
+                pTVar4.from.x = HGPMCBFANHG.x;
+                pTVar4.from.y = fVar8;
+                pTVar4.from.z = fVar1;
+                pTVar4 = this.IFLJDLBEDIM;
+                VVar10 = Vector3.zero;
+                if ((pTVar4) != (null))
+                {
+                    pTVar4.to.x = VVar10.x;
+                    pTVar4.to.y = VVar10.y;
+                    pTVar4.to.z = VVar10.z;
+                    this.IFLJDLBEDIM.ResetToBeginning();
+                    pTVar4 = this.IFLJDLBEDIM;
+                    if ((pTVar4) != (null))
+                    {
+                        pTVar4.Play(true);
+                        return;
+                    }
+                }
+                return;
+            default:
+                return;
+        }
+        VVar10 = this.JPFDKGINIJN.localPosition;
+        pTVar2 = this.transform;
+        VVar9 = pTVar2.localPosition;
+        fVar8 = this.mContentScrollRate;
+        pTVar2 = this.JPFDKGINIJN.transform;
+        if ((pTVar2) != (null))
+        {
+            VVar9.z = (VVar9.y) * (fVar8);
+            VVar9.x = VVar10.x;
+            VVar9.y = VVar10.y;
+            pTVar2.localPosition = VVar9;
+            return;
+        }
+    }
 }

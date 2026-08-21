@@ -311,4 +311,12 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         this.DefaultText_YesNo();
         return this;
     }
+
+    public CommonMessageBox TempShowYesNo(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, string KFMOFADCKDD, string LCNLOPPLHPI, Action<UI_MessageBox.Action> CLMJEMIFADL)
+    {
+        CommonMessageBox pCVar1;
+        this.SetText_YesNo(KFMOFADCKDD, LCNLOPPLHPI);
+        pCVar1 = this.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, CLMJEMIFADL);
+        return pCVar1;
+    }
 }

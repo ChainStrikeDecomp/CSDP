@@ -187,4 +187,10 @@ public class PvPManager : MonoSingletonT<PvPManager>
         }
         return 0;
     }
+
+    public List<BattleDeckObj> GetBattleDeckObjs()
+    {
+        return this.NKENIOAGGJJ;
+    }
+
 }

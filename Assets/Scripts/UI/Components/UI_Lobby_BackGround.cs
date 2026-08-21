@@ -93,9 +93,10 @@ public class UI_Lobby_BackGround : MonoBehaviour
         return;
     }
 
-    internal void Init(Transform HBPPIHCOOHD)
+    public void Init(Transform HBPPIHCOOHD)
     {
-        throw new NotImplementedException();
+        this.JENGFPHGACE = HBPPIHCOOHD;
+        return;
     }
 
     public UI_Lobby_BackGround()
