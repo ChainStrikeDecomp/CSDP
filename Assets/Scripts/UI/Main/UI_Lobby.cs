@@ -292,24 +292,179 @@ public class UI_Lobby : BaseMainUI
         return;
     }
 
-    private void UpdateProfileImage(int PLMGPGEFEIJ)
+    public void UpdateProfileImage(int PLMGPGEFEIJ)
     {
-        throw new NotImplementedException();
+        TableManager this_00;
+        Transform pTVar1;
+        UISprite AFGHGGHIJIN;
+        CharRscTableStr GStack_b8;
+
+        if ((0) < (PLMGPGEFEIJ))
+        {
+            this_00 = TableManager.Instance;
+            GStack_b8 = this_00.GetCharResourceTable(PLMGPGEFEIJ);
+            pTVar1 = this.transform;
+            pTVar1 = pTVar1.Find("Group_Main/UI_Top/UI_Profile/Frame/Portrait");
+            AFGHGGHIJIN = pTVar1.GetComponent<UISprite>();
+            UIUtilityClass.SetSprite(GStack_b8.mPortraitSprite, AFGHGGHIJIN);
+        }
+        return;
     }
 
-    private void RequestOneShotItems()
+    public void RequestOneShotItems()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        UPTutorialManager this_00;
+        TableManager this_01;
+        GameInfo pGVar3;
+        UIManager this_02;
+        BaseSubUI x;
+        RealTimePvPManager this_03;
+        UserInfo this_04;
+        GameObject this_05;
+        GameTableDataStr GVar4;
+
+        this_00 = UPTutorialManager.Instance;
+        bVar1 = this_00.IsRunning;
+        if (!(bVar1))
+        {
+            bVar1 = ToMove.HasGotoInfo;
+            if ((!(bVar1)) && PageIndex == 1)
+            {
+                this_01 = TableManager.Instance;
+                GVar4 = this_01.GetGameInfo(0x186a5, 0);
+                bVar1 = EditorGameOption.IsValidTutorial;
+                if (bVar1)
+                {
+                    pGVar3 = GameInfo.Instance;
+                    bVar1 = pGVar3.IsClearedStage(GVar4.mValue01, true);
+                    if (!(bVar1))
+                    {
+                        return;
+                    }
+                }
+                this_05 = this.FEGDKBDAPII;
+                pGVar3 = GameInfo.Instance;
+                bVar1 = pGVar3.IsClearedStage(this.NPCIEIPAICK, true);
+                this_05.SetActive(!bVar1);
+                this_02 = UIManager.Instance;
+                x = this_02.GetSubUI(UIManager.eSUB_UI.UI_Goodwill_Battle_Request_Popup);
+                bVar1 = x != null;
+                if (!(bVar1))
+                {
+                    this_03 = RealTimePvPManager.Instance;
+                    bVar1 = this_03.GetFriendShipBattle();
+                    if (!(bVar1))
+                    {
+                        this_04 = UserInfo.Instance;
+                        bVar1 = this_04.IsDoingVisit();
+                        if (!(bVar1))
+                        {
+                            NetworkManager.Instance.SendPacket<HttpData_AttendanceReward>(new(), UI_Lobby__RequestOneShotItems_b__164_0, false);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        return;
     }
 
-    private void RefreshArenaInfo()
+    public void RefreshArenaInfo()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        GameObject pGVar3;
+        TableManager pTVar4;
+        RealTimePvPManager this_00;
+        Transform pTVar5;
+        UILabel pUVar6;
+        string pSVar7;
+        string ppSVar8;
+        UI_Lobby_Chapter this_02;
+        List<EventDelegate> GKMEFHBPPKM;
+        ChapterStr GStack_1e8;
+        ChapterStr GStack_d8;
+
+        if ((this.NGNHHMKFMBI) != (false))
+        {
+            pGVar3 = this.EFDMIDFMKML.gameObject;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+            return;
+        }
+        pTVar4 = TableManager.Instance;
+        GStack_d8 = pTVar4.GetChapter(GameDefine.ChapterType.RealTime_PVP, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+        this_02 = this.MOHEOPJHGLC;
+        var auStack_160 = GStack_d8;
+        GStack_1e8 = auStack_160;
+        bVar2 = this_02.IsOpen_Contents(GStack_1e8);
+        if (bVar2)
+        {
+            this_00 = RealTimePvPManager.Instance;
+            bVar2 = this_00.IsArenaOpen();
+            pGVar3 = this.EFDMIDFMKML.gameObject;
+            if (bVar2)
+            {
+                UtilityClass.SetActiveSafe(pGVar3, true);
+                GKMEFHBPPKM = this.EFDMIDFMKML.onClick;
+                EventDelegate.Set(GKMEFHBPPKM, UI_Lobby__RefreshArenaInfo_b__151_0);
+                pTVar5 = this.EFDMIDFMKML.transform;
+                pTVar5 = pTVar5.Find("Label");
+                pUVar6 = pTVar5.GetComponent<UILabel>();
+                pTVar4 = TableManager.Instance;
+                pSVar7 = pTVar4.GetDescription_Chapter(GameDefine.ChapterType.RealTime_PVP, GameDefine.ChapterIndex.None, GameDefine.ComplexType.NONE);
+                pUVar6.text = pSVar7;
+                pTVar5 = this.HGGJCNDIKMC.transform;
+                pTVar5 = pTVar5.Find("Remain/Label_Text");
+                pUVar6 = pTVar5.GetComponent<UILabel>();
+                pTVar4 = TableManager.Instance;
+                ppSVar8 = "common2022";
+            }
+            else
+            {
+                UtilityClass.SetActiveSafe(pGVar3, false);
+                pTVar5 = this.HGGJCNDIKMC.transform;
+                pTVar5 = pTVar5.Find("Remain/Label_Text");
+                pUVar6 = pTVar5.GetComponent<UILabel>();
+                pTVar4 = TableManager.Instance;
+                ppSVar8 = "common2021";
+            }
+            pSVar7 = pTVar4.GetDescription(ppSVar8);
+            pUVar6.text = pSVar7;
+        }
+        else
+        {
+            pGVar3 = this.EFDMIDFMKML.gameObject;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+        }
+        return;
     }
 
-    private void RefreshLobbyInfo()
+    public void RefreshLobbyInfo()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        UserInfo this_00;
+        UIManager this_01;
+        UI_TopInfo this_02;
+        NetworkManager pNVar4;
+        HttpData pHVar5;
+
+        this_00 = UserInfo.Instance;
+        bVar2 = this_00.IsDoingVisit();
+        if (!(bVar2))
+        {
+            this_01 = UIManager.Instance;
+            this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_TopInfo) as UI_TopInfo;
+            this.HEFEKHLDEBK = this_02;
+            this_02.ShowLobbyType();
+            pNVar4 = NetworkManager.Instance;
+            pHVar5 = new HttpData_SetRefreshLobbyInfo();
+            pNVar4.SendPacket<HttpData_SetRefreshLobbyInfo>(pHVar5, UI_Lobby__RefreshLobbyInfo_b__117_0, false);
+            pNVar4 = NetworkManager.Instance;
+            pHVar5 = new HttpData_SetRefreshSpecialMissionInfo();
+            pNVar4.SendPacket<HttpData_SetRefreshSpecialMissionInfo>(pHVar5, UI_Lobby_c__RefreshLobbyInfo_b__117_1, false);
+            this.RefreshRightButtons();
+        }
+        return;
     }
 
     public void PlayCameraAnimation(UI_Lobby.ECAMERA_STATE DJGCFHHJPLL)
@@ -589,14 +744,89 @@ public class UI_Lobby : BaseMainUI
         return;
     }
 
-    private void UpdateCameraAnimation()
+    public void UpdateCameraAnimation()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        int iVar2;
+        UITweener this_00;
+        Dictionary<ECAMERA_STATE, int> this_01;
+        float fVar3;
+        AnimatorStateInfo AStack_98;
+        AnimatorStateInfo AStack_70;
+
+        if ((this.CHPNBBJJFCF) != (false))
+        {
+            AStack_98 = this.JILFADICGGE.GetCurrentAnimatorStateInfo(0);
+            AStack_70 = AStack_98;
+            iVar1 = Inlined.FUN_0160dca8(AStack_70);
+            this_01 = this.EHDOPGELKAO;
+            iVar2 = this_01[UI_Lobby.JNHHAHGGEHA];
+            if ((iVar1) == (iVar2))
+            {
+                AStack_98 = this.JILFADICGGE.GetCurrentAnimatorStateInfo(0);
+                AStack_70 = AStack_98;
+                fVar3 = Inlined.FUN_0160dcb0(AStack_70);
+                if ((1.0f) <= (fVar3))
+                {
+                    var iVar1_1 = UI_Lobby.JNHHAHGGEHA;
+                    if ((iVar1_1) == ECAMERA_STATE.MAIN_TO_CONTENTS)
+                    {
+                        this.PlayCameraAnimation(UI_Lobby.ECAMERA_STATE.CONTENTS);
+                    }
+                    else
+                    {
+                        if ((iVar1_1) == ECAMERA_STATE.CONTENTS_TO_MAIN)
+                        {
+                            this.PlayCameraAnimation(UI_Lobby.ECAMERA_STATE.MAIN);
+                            iVar1 = 0;
+                            while (true)
+                            {
+                                iVar2 = this.JBADLGFEKCK.Count;
+                                if ((iVar2) <= (iVar1))
+                                {
+                                    break;
+                                }
+                                this_00 = this.JBADLGFEKCK[iVar1];
+                                this_00.PlayReverse();
+                                iVar1 = (iVar1) + (1);
+                            }
+                        }
+                    }
+                    this.CHPNBBJJFCF = false;
+                }
+            }
+        }
+        return;
     }
 
-    private void UpdateFlick()
+    public void UpdateFlick()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        float fVar2;
+        Vector3 VVar3;
+        Vector3 AOBHAHKJLNJ;
+
+        bVar1 = UtilityClass.GetMouseButtonDown();
+        if ((bVar1) && this.CheckFlick())
+        {
+            VVar3 = UtilityClass.GetMousePosition();
+            this.KEIAEFOPMNP.x = VVar3.x;
+            this.KEIAEFOPMNP.y = VVar3.y;
+            this.KEIAEFOPMNP.z = 0.0f;
+            fVar2 = Time.realtimeSinceStartup;
+            this.GPPDCAOMAPI = fVar2;
+        }
+        bVar1 = UtilityClass.GetMouseButton();
+        if ((bVar1) && this.CheckFlick())
+        {
+            VVar3 = UtilityClass.GetMousePosition();
+            AOBHAHKJLNJ.z = 0.0f;
+            AOBHAHKJLNJ.x = VVar3.x;
+            AOBHAHKJLNJ.y = (VVar3.y);
+            this.OnLeftMouse(AOBHAHKJLNJ);
+            return;
+        }
+        return;
     }
 
     public void LateUpdate()
@@ -2898,9 +3128,99 @@ public class UI_Lobby : BaseMainUI
         throw new NotImplementedException();
     }
 
-    private IEnumerator PlayCharacterAnimation_1()
+    public IEnumerator PlayCharacterAnimation_1()
     {
-        throw new NotImplementedException();
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        int iVar2;
+        EPAWN_ANIMATION_TYPE GVar3;
+        RandomClass this_00;
+        Pawn pPVar4;
+        WaitForSeconds pWVar5;
+        UI_Lobby this_01;
+        float fVar6;
+
+        int BPDMCCFGNLM = 0;
+
+        while (true)
+        {
+            iVar1 = DKPPOLODFOJ;
+            this_01 = this;
+            if ((iVar1) == (2))
+            {
+                DKPPOLODFOJ = -(1);
+                pPVar4 = this_01.GIGPELOBEEF[BPDMCCFGNLM];
+                GVar3 = pPVar4.GetCurrentPlayAnimationTypeEnum();
+                if (GVar3 == EPAWN_ANIMATION_TYPE.STAND)
+                {
+                    pPVar4 = this_01.GIGPELOBEEF[BPDMCCFGNLM];
+                    fVar6 = pPVar4.GetCurrentPlayAnimationNormalizedTime(GameDefine.EPAWN_ANIMATION_TYPE.STAND);
+                    if ((fVar6) <= (0.99f))
+                    {
+                        pWVar5 = null;
+                        iVar2 = 2;
+                        HNDLHAEMIJF = pWVar5;
+                        DKPPOLODFOJ = iVar2;
+                        yield return HNDLHAEMIJF; continue;
+                    }
+                }
+                pPVar4 = this_01.GIGPELOBEEF[BPDMCCFGNLM];
+                GVar3 = pPVar4.GetCurrentPlayAnimationTypeEnum();
+                if (GVar3 == EPAWN_ANIMATION_TYPE.STAND)
+                {
+                    this_01.PlayCharacterAnimation(BPDMCCFGNLM);
+                }
+            }
+            else if (iVar1 == 1)
+            {
+                DKPPOLODFOJ = -(1);
+                iVar2 = this_01.GIGPELOBEEF.Count;
+                if ((0) < (iVar2))
+                {
+                    this_00 = RandomClass.Instance;
+                    iVar2 = this_01.GIGPELOBEEF.Count;
+                    iVar2 = this_00.Random_BaseInt(0, iVar2, false);
+                    BPDMCCFGNLM = iVar2;
+                    pPVar4 = this_01.GIGPELOBEEF[BPDMCCFGNLM];
+                    GVar3 = pPVar4.GetCurrentPlayAnimationTypeEnum();
+                    if (GVar3 == EPAWN_ANIMATION_TYPE.STAND)
+                    {
+                        pPVar4 = this_01.GIGPELOBEEF[BPDMCCFGNLM];
+                        fVar6 = pPVar4.GetCurrentPlayAnimationNormalizedTime(GameDefine.EPAWN_ANIMATION_TYPE.STAND);
+                        if ((fVar6) <= (0.99f))
+                        {
+                            pWVar5 = null;
+                            iVar2 = 2;
+                            HNDLHAEMIJF = pWVar5;
+                            DKPPOLODFOJ = iVar2;
+                            yield return HNDLHAEMIJF; continue;
+                        }
+                    }
+                    pPVar4 = this_01.GIGPELOBEEF[BPDMCCFGNLM];
+                    GVar3 = pPVar4.GetCurrentPlayAnimationTypeEnum();
+                    if (GVar3 == EPAWN_ANIMATION_TYPE.STAND)
+                    {
+                        this_01.PlayCharacterAnimation(BPDMCCFGNLM);
+                    }
+                }
+            }
+            else
+            {
+                if ((iVar1) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+            }
+            pWVar5 = this_01.FGNOIKNKPHH;
+            iVar2 = 1;
+            HNDLHAEMIJF = pWVar5;
+            DKPPOLODFOJ = iVar2;
+            yield return HNDLHAEMIJF; continue;
+        }
+
     }
 
     public void InitLeftButton()

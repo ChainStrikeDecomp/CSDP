@@ -1816,4 +1816,34 @@ public static class Inlined
     {
         return param_1.DayOfYear;
     }
+
+    internal static long FUN_00fafb44(TimeSpan param_1)
+    {
+        return param_1.Ticks;
+    }
+
+    internal static double FUN_00fafc6c(TimeSpan param_1)
+    {
+        return param_1.TotalHours;
+    }
+
+    internal static int FUN_00fafb4c(TimeSpan param_1)
+    {
+        return param_1.Days;
+    }
+
+    internal static int FUN_00fafb78(TimeSpan param_1)
+    {
+        return param_1.Hours;
+    }
+
+    internal static int FUN_00fafbc0(TimeSpan param_1)
+    {
+        return param_1.Minutes;
+    }
+
+    internal static int FUN_00fafc08(TimeSpan param_1)
+    {
+        return param_1.Seconds;
+    }
 }

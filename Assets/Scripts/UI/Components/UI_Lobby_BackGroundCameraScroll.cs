@@ -51,19 +51,129 @@ public class UI_Lobby_BackGroundCameraScroll : MonoBehaviour
         return;
     }
 
-    private void UpdateScroll()
+    public void UpdateScroll()
     {
-        throw new NotImplementedException();
+        bool bVar3;
+        int iVar4;
+        Vector3 VVar5;
+
+        bVar3 = UtilityClass.GetMouseButtonDown();
+        if (bVar3)
+        {
+            bVar3 = this.IsAbleScroll();
+            if (bVar3)
+            {
+                VVar5 = UtilityClass.GetMousePosition();
+                this.EKJHABHFJLN.x = 0.0f;
+                this.EKJHABHFJLN.y = VVar5.y;
+                this.EKJHABHFJLN.z = -(999.0f);
+            }
+            if (this.mDragEffect == DragEffect.Momentum || this.mDragEffect == DragEffect.MomentumAndOffset)
+            {
+                this.MKDIDEDABEH.Reset();
+            }
+        }
+        iVar4 = Input.touchCount;
+        if ((iVar4) < (1))
+        {
+            this.EKJHABHFJLN.z = 0.0f;
+            bVar3 = this.IsAbleScroll();
+            if ((bVar3) && (this.mDragEffect == DragEffect.Momentum || this.mDragEffect == DragEffect.MomentumAndOffset))
+            {
+                this.TickMomentum_Off();
+                return;
+            }
+        }
+        else
+        {
+            bVar3 = this.IsAbleScroll();
+            if (bVar3)
+            {
+                VVar5 = UtilityClass.GetMousePosition();
+                if ((this.mDragEffect) == DragEffect.Offset)
+                {
+                    var auVar1 = new Vector3(0, VVar5.y, -999);
+                    this.OnLeftMouse(auVar1);
+                    return;
+                }
+                var auVar2 = new Vector3(0, VVar5.y, -999);
+                this.TickMomentum_On(auVar2);
+                return;
+            }
+        }
+        return;
     }
 
-    private void UpdateGroupContents()
+    public void UpdateGroupContents()
     {
-        throw new NotImplementedException();
+        Transform pTVar1;
+        float fVar5;
+        Vector3 VVar6;
+        Vector3 VVar7;
+
+        VVar6 = this.JPFDKGINIJN.localPosition;
+        pTVar1 = this.transform;
+        VVar7 = pTVar1.localPosition;
+        fVar5 = this.mContentScrollRate;
+        pTVar1 = this.JPFDKGINIJN.transform;
+        VVar7.z = (VVar7.y) * (fVar5);
+        VVar7.x = VVar6.x;
+        VVar7.y = (VVar6.y);
+        pTVar1.localPosition = VVar7;
+        return;
     }
 
-    internal void Init(UI_Lobby DKELMICGHPC)
+
+    public void Init(UI_Lobby DKELMICGHPC)
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        int iVar3;
+        UI_Lobby_BackGroundCamera pUVar4;
+        GameObject pGVar5;
+        Transform pTVar6;
+        UIManager this_00;
+        TweenPosition pTVar7;
+        Camera pCVar8;
+        float fVar9;
+        float fVar10;
+
+        this.JJHHHBGJMKH = DKELMICGHPC;
+        pUVar4 = this.GetComponent<UI_Lobby_BackGroundCamera>();
+        this.FFPPNIJMMIB = pUVar4;
+        if ((pUVar4.mCameraDragEffect) != (0))
+        {
+            this.mDragEffect = this.FFPPNIJMMIB.mCameraDragEffect;
+        }
+        if ((this.FFPPNIJMMIB.mCameraScrollRate) != (0.0))
+        {
+            this.mScrollRate = this.FFPPNIJMMIB.mCameraScrollRate;
+        }
+        if ((this.FFPPNIJMMIB.mCameraMomentumRate) != (0.0))
+        {
+            this.mMomentumRate = this.FFPPNIJMMIB.mCameraMomentumRate;
+        }
+        pTVar7 = this.IFLJDLBEDIM;
+        bVar2 = pTVar7 == null;
+        if (bVar2)
+        {
+            pGVar5 = this.gameObject;
+            pTVar7 = pGVar5.GetComponent<TweenPosition>();
+            this.IFLJDLBEDIM = pTVar7;
+        }
+        iVar3 = Screen.height;
+        this.FGKLLPAKHIJ = (1280.0f) / (iVar3);
+        pGVar5 = this.JJHHHBGJMKH.Get3DResObj();
+        pTVar6 = pGVar5.transform;
+        pTVar6 = pTVar6.Find("lobby_3d_contents/group_3d_contents");
+        this.JPFDKGINIJN = pTVar6;
+        this_00 = UIManager.Instance;
+        this_00.SetFovForMoreRatio(this.FFPPNIJMMIB.camera_3d);
+        pCVar8 = this.FFPPNIJMMIB.copy_camera;
+        fVar9 = pCVar8.fieldOfView;
+        pCVar8 = this.FFPPNIJMMIB.camera_3d;
+        fVar10 = pCVar8.fieldOfView;
+        this.maxPosY = ((fVar9) / (fVar10)) * ((this.maxPosY) * ((fVar9) / (fVar10)));
+        return;
     }
 
     public UI_Lobby_BackGroundCameraScroll()
