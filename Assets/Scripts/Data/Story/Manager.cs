@@ -420,5 +420,58 @@ namespace Story
             }
             return;
         }
+
+        public static void ShowDirect(int ONFEJCNFMCD, MainType OMFLOJFMKNO, Action CLMJEMIFADL)
+        {
+            bool bVar2;
+            UIManager this_02;
+            UI_Story this_00;
+            ChatManager this_01;
+            string pSVar6;
+            List<StoryTableStr> NPCGMCIPLPE;
+            Dictionary<int, Dictionary<MainType, List<StoryTableStr>>> pDVar11;
+            Action a;
+
+            var IStack_54 = OMFLOJFMKNO;
+            Manager.BDCDACHIIOE = CLMJEMIFADL;
+            pDVar11 = FLLIHNPKMPI;
+            bVar2 = pDVar11.ContainsKey(ONFEJCNFMCD);
+            if (bVar2)
+            {
+                pDVar11 = Manager.FLLIHNPKMPI;
+                var pDVar3 = pDVar11[ONFEJCNFMCD];
+                bVar2 = pDVar3.ContainsKey(OMFLOJFMKNO);
+                if (bVar2)
+                {
+                    this_02 = UIManager.Instance;
+                    this_00 = this_02.CreateSubUI(UIManager.eSUB_UI.UI_Story) as UI_Story;
+                    bVar2 = this_00 != null;
+                    if (bVar2)
+                    {
+                        this_01 = ChatManager.Instance;
+                        this_01.CloseMainUI();
+                        pSVar6 = IStack_54.ToString();
+                        pSVar6 = string.Concat("Run StoryEvent : ", pSVar6);
+                        LogClass.DebugLog(pSVar6, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                        a = this_00.DoCloser;
+                        var pAVar8 = Delegate.Combine(a, (Action) Close);
+                        var OMFLOJFMKNO_00 = IStack_54;
+                        this_00.DoCloser = (Action) pAVar8;
+                        pDVar11 = Manager.FLLIHNPKMPI;
+                        pDVar3 = pDVar11[ONFEJCNFMCD];
+                        NPCGMCIPLPE = pDVar3[IStack_54];
+                        this_00.Run(OMFLOJFMKNO_00, NPCGMCIPLPE);
+                        Manager.IsPlay = true;
+                    }
+                    else
+                    {
+                        LogClass.DebugLogError("Failed create UI_Story", null);
+                        Manager.Close();
+                    }
+                }
+            }
+            return;
+        }
+
     }
 }

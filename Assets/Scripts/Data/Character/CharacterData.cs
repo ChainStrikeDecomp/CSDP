@@ -790,4 +790,24 @@ public class CharacterData : MonoBehaviour
     {
         return this.OffsetUISpell;
     }
+
+    public Vector3 GetCloseEyePosition()
+    {
+        return CloseEyePosition;
+    }
+
+    public float GetKeepTime_CloseEye()
+    {
+        return this.KeepTime_CloseEye;
+    }
+
+    public float GetKeepTime_OpenEye()
+    {
+        return this.KeepTime_OpenEye;
+    }
+
+    public bool IsIdleBlend_Lobby()
+    {
+        return this.mIsIdleBlend_Lobby;
+    }
 }

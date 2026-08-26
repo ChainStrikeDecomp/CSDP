@@ -711,4 +711,55 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         return;
     }
 
+    public void CheckRefill()
+    {
+        int iVar1;
+        bool bVar2;
+        bool bVar3;
+        UserInfo pPVar4;
+        TableManager this_00;
+        GameInfo pGVar5;
+        NetworkManager this_01;
+        HttpData_SetTutorialPveTicket BMNGCPCMGPJ;
+        UserExpStr GStack_58;
+
+        bVar2 = this.IsReady;
+        if (bVar2)
+        {
+            pPVar4 = UserInfo.Instance;
+            iVar1 = pPVar4._JDNDEJEMJON_k__BackingField.mPveTicket;
+            this_00 = TableManager.Instance;
+            pPVar4 = UserInfo.Instance;
+            GStack_58 = this_00.GetUserLevel(pPVar4.ALLJPPADCJC.mLevel);
+            if ((iVar1) < (GStack_58.mPVE_Ticket_Max))
+            {
+                pGVar5 = GameInfo.Instance;
+                bVar2 = pGVar5.IsClearedStage(0x6f, true);
+                if (bVar2)
+                {
+                    bVar2 = false;
+                }
+                else
+                {
+                    bVar2 = this.IsCleared(0x78);
+                    bVar2 = !(bVar2);
+                }
+                pGVar5 = GameInfo.Instance;
+                bVar3 = pGVar5.IsClearedStage(0x70, true);
+                if (!(bVar3))
+                {
+                    bVar3 = this.IsCleared(0xa9);
+                    bVar2 = (bVar2) || !bVar3;
+                }
+                if ((bVar2) != (false))
+                {
+                    UtilityClass.DeviceTestLogger("ì? ë°? ì¶©ì ? í?¨í?· ì ?ì?¡", "1-2 ì?¤í??ì?´ì§?ë¥¼ í?´ë¦¬ì?´í??ë??ë?° ì?´ í?¨í?·ì?? ë³´ë?´ë©´ ì ?ë?? ì??ë?¨");
+                    this_01 = NetworkManager.Instance;
+                    BMNGCPCMGPJ = new();
+                    this_01.SendPacket<HttpData_SetTutorialPveTicket>(BMNGCPCMGPJ, null, false);
+                }
+            }
+        }
+        return;
+    }
 }

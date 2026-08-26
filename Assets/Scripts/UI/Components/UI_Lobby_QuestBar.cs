@@ -1,3 +1,4 @@
+using Goto;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -257,4 +258,36 @@ public class UI_Lobby_QuestBar : MonoBehaviour
         return;
     }
 
+    public void OnGoto()
+    {
+        UPSceneManager.Instance.BeginFade(() =>
+        {
+            ToMove.Excute((Goto.Type)this.ODFCLDCFCHL.mGoto_Type, true, this.ODFCLDCFCHL.mGoto_Value, 0);
+        }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+        return;
+    }
+
+    public void OnSwitch()
+    {
+        string pSVar3;
+        eSTATE iVar6;
+        eSTATE iVar7;
+
+        iVar6 = QuestBarState;
+        if ((iVar6) == (0))
+        {
+            return;
+        }
+        iVar7 = eSTATE.OPEN;
+        if ((iVar6) == eSTATE.OPEN)
+        {
+            iVar7 = eSTATE.CLOSE;
+        }
+        QuestBarState = iVar7;
+        pSVar3 = QuestBarState.ToString();
+        pSVar3 = pSVar3.ToLower();
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.QUEST_BAR_STATE, pSVar3);
+        this.SetState(UI_Lobby_QuestBar.QuestBarState);
+        return;
+    }
 }

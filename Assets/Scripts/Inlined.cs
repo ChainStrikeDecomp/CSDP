@@ -1846,4 +1846,100 @@ public static class Inlined
     {
         return param_1.Seconds;
     }
+
+    internal static bool SBORROW4(int param_1, int param_2)
+    {
+        long result = (long)param_1 - (long)param_2;
+        return result < int.MinValue || result > int.MaxValue;
+    }
+
+    internal static void FUN_01b272ec(out LobbyIconOrder result, bool param_1, int param_2, int param_3, bool param_4)
+    {
+        result = new()
+        {
+            mRemainTime = param_2,
+            mIconType = param_3,
+            mUseTime = param_1,
+            mUsePurchase = param_4
+        };
+    }
+
+    public static void FUN_01695794(UI_WorldMap.RewardStep param_1)
+    {
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = param_1.mGo_Clear;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        UtilityClass.SetActiveSafe(param_1.mGo_ClearFx, false);
+        Inlined.FUN_01695820(param_1, false);
+        return;
+    }
+
+    public static void FUN_01695820(UI_WorldMap.RewardStep param_1, bool param_2)
+    {
+        UtilityClass.SetActiveSafe(param_1.mGoRoot, param_2);
+    }
+
+    internal static string FUN_01c358cc(HiveV4Info.BandBanner param_1)
+    {
+        return FUN_024e61d4(param_1.pid);
+    }
+
+    internal static void FUN_0169589c(UI_WorldMap.RewardStep param_1, int param_2)
+    {
+        param_1.mLb_Count.text = FUN_024e61d4(param_2);
+    }
+
+    internal static void FUN_01695a70(UI_WorldMap.RewardStep param_1, ChapterStr param_2, int param_3)
+    {
+        var pTVar1 = TableManager.Instance;
+        var pIVar3 = param_2.mStepRewardIDs;
+        var GVar4 = pTVar1.GetPackageTable(pIVar3[param_3]);
+        var GStack_88 = GVar4.mRewards[0];
+        var uStack_70 = GStack_88;
+        var LNENGBAHBKI = FUN_024e61d4(uStack_70.mQuantity);
+        param_1.mLb_RewardCount.text = LNENGBAHBKI;
+        var GStack_140 = pTVar1.GetPackageRscTable(pIVar3[param_3]);
+        var GStack_160 = pTVar1.GetCommonRscInfo(GStack_140.mRscID);
+        param_1.mSp_Reward.atlas = UIUtilityClass.LoadAtlas(GStack_160.mRsc1);
+        param_1.mSp_Reward.spriteName = GStack_160.mRsc1_Sprite;
+    }
+
+    internal static void FUN_016958f0(UI_WorldMap.RewardStep param_1)
+    {
+        UtilityClass.SetActiveSafe(param_1.mGo_Clear, true);
+        UtilityClass.SetActiveSafe(param_1.mGo_ClearFx, true);
+    }
+
+    internal static void FUN_016959f0(UI_WorldMap.RewardStep param_1)
+    {
+        UtilityClass.SetActiveSafe(param_1.mGo_Clear, false);
+        UtilityClass.SetActiveSafe(param_1.mGo_ClearFx, false);
+    }
+
+    internal static void FUN_01695970(UI_WorldMap.RewardStep param_1)
+    {
+        UtilityClass.SetActiveSafe(param_1.mGo_Clear, false);
+        UtilityClass.SetActiveSafe(param_1.mGo_ClearFx, true);
+    }
+
+    internal static float FUN_00c009d0(float param_1, int param_2)
+    {
+        return Mathf.Pow(param_1, param_2);
+    }
+
+    internal static float FUN_00c01a90(float param_1)
+    {
+        return Mathf.Log(param_1);
+    }
+
+    internal static DateTime FUN_01c33d30(HiveV4Info.BandBanner param_1)
+    {
+        return DateTime.Parse(param_1.start_date);
+    }
+
+    internal static DateTime FUN_01c33d9c(HiveV4Info.BandBanner param_1)
+    {
+        return DateTime.Parse(param_1.end_date);
+    }
 }

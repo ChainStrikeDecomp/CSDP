@@ -67,7 +67,7 @@ public class UserInfo : SingletonT<UserInfo>
     public int mEventGoodsType;
     public GameDefine.LegendCombinationInfoObj mLegendCombinationInfoObj;
     private static AndroidJavaObject AODHIAJEIAP;
-    private GameDefine.UserGoodsObj _JDNDEJEMJON_k__BackingField;
+    public GameDefine.UserGoodsObj _JDNDEJEMJON_k__BackingField;
     private GameDefine.NexusObj _GEJLMHPBGFE_k__BackingField;
     private List<GameDefine.ObjectBuffObj> _OCIDOJCOLDE_k__BackingField;
     private GameDefine.FriendRepresentativeObj _JCMNDPAGFHA_k__BackingField;
@@ -3586,4 +3586,133 @@ public class UserInfo : SingletonT<UserInfo>
         return 0;
     }
 
+    public void SetGuildWarSword(int KNDMHBPLDOO, int HJCIPBFJJEP)
+    {
+        this.HCEIEJJFACO = KNDMHBPLDOO;
+        this.NGIKHDCNKGB = HJCIPBFJJEP;
+        return;
+    }
+
+    public void SetLevelupPackageList(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        LevelupPackageObj item;
+        int index;
+
+        this.HIFCJMMPCJB.Clear();
+        bVar2 = LKOBEGMOCCD.ContainsKey("level_up_package_list");
+        if (!(bVar2))
+        {
+            return;
+        }
+        this_00 = LKOBEGMOCCD["level_up_package_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            LKOBEGMOCCD_00 = this_00[index] as Dictionary<string, object>;
+            item = ServerObjectParser.ParseLevelupPackageObj(LKOBEGMOCCD_00);
+            if ((this.HIFCJMMPCJB) == (null))
+            {
+                break;
+            }
+            this.HIFCJMMPCJB.Add(item);
+            index = (index) + (1);
+        }
+    }
+
+    public void SetMagicShopObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        MagicShopObj GVar3;
+
+        if ((LKOBEGMOCCD) != (null))
+        {
+            bVar2 = LKOBEGMOCCD.ContainsKey("magic_shop");
+            if (bVar2)
+            {
+                LKOBEGMOCCD_00 = LKOBEGMOCCD["magic_shop"] as Dictionary<string, object>;
+                GVar3 = ServerObjectParser.ParseMagicShopObj(LKOBEGMOCCD_00);
+                this.KLCMFFKHDKD = GVar3;
+            }
+            return;
+        }
+    }
+
+    public void SetNewMail(int IKNPJEDDCOB)
+    {
+        this._ICMNGEJBDDB_k__BackingField = IKNPJEDDCOB;
+        return;
+    }
+
+    public void SetSpecialAttandanceObj(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        int iVar2;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        int index;
+
+        this.mSpecialAttendanceObjList.Clear();
+        this_00 = LKOBEGMOCCD["special_attendance_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            LKOBEGMOCCD_00 = this_00[index] as Dictionary<string, object>;
+            var auStack_90 = ServerObjectParser.ParseSpecialAttendanceObj(LKOBEGMOCCD_00);
+            if ((this.mSpecialAttendanceObjList) == (null))
+            {
+                break;
+            }
+            var auStack_70 = auStack_90;
+            this.mSpecialAttendanceObjList.Add(auStack_70);
+            index = (index) + (1);
+        }
+    }
+
+    public bool IsAbleToGetSpecialLoginReward()
+    {
+        bool bVar1;
+        int iVar2;
+        string message;
+        List<SpecialAttendanceRewardObj> pLVar4;
+        int iStack_34;
+
+        iVar2 = this.mSpecialAttendanceObjList.Count;
+        if ((iVar2) < (7))
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            iVar2 = this.mSpecialAttendanceObjList.Count;
+            pLVar4 = this.mSpecialAttendanceObjList;
+            if ((iVar2) == (7))
+            {
+                pLVar4 = pLVar4.FindAll(UserInfo_c__IsAbleToGetSpecialLoginReward_b__264_0);
+                iVar2 = pLVar4.Count;
+                bVar1 = (iVar2) != (0);
+            }
+            else
+            {
+                iStack_34 = pLVar4.Count;
+                message = string.Concat(" check this! mSpecialAttendanceObjList.Count ", iStack_34);
+                LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                bVar1 = false;
+            }
+        }
+        return bVar1;
+    }
 }

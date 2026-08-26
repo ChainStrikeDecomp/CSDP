@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -57,12 +58,442 @@ public class UI_Lobby_RightButtons : MonoBehaviour
             return true;
         }
 
+        public bool CanGetReward_Boss()
+        {
+            bool bVar1;
+            int iVar2;
+            TableManager this_01;
+            List<SpecialMissionStr> pLVar3;
+            UserInfo pPVar4;
+            GameInfo this_04;
+            int iVar6;
+            SpecialMissionLogObj GVar7;
+            SpecialMissionStr GStack_a8;
+
+            this_01 = TableManager.Instance;
+            pLVar3 = this_01.GetSpecialMissionTable(0x3e9);
+            var table = pLVar3;
+            iVar6 = 0;
+            while (true)
+            {
+                var i = iVar6;
+                pLVar3 = table;
+                iVar2 = pLVar3.Count;
+                if ((iVar2) <= (iVar6))
+                {
+                    return false;
+                }
+                pPVar4 = UserInfo.Instance;
+                if ((pPVar4) == (null))
+                {
+                    break;
+                }
+                var this_05 = pPVar4.mSpecialMissionObjList;
+                GVar7 = this_05.Find(UI_Lobby_RightButtons_Special_c_DisplayClass13_1__CanGetReward_Boss_b__0);
+                if ((GVar7.mRewardId) < (1))
+                {
+                    this_04 = GameInfo.Instance;
+                    pLVar3 = table;
+                    GStack_a8 = pLVar3[i];
+                    bVar1 = this_04.IsClearedStage(GStack_a8.mClearValue, false);
+                    if (bVar1)
+                    {
+                        return true;
+                    }
+                }
+                iVar6 = (i) + (1);
+            }
+            return false;
+        }
+
+        public bool CanGetReward_Chapter()
+        {
+            SpecialMissionStr pGVar1;
+            int iVar2;
+            int iVar3;
+            TableManager pTVar4;
+            List<SpecialMissionStr> pLVar5;
+            UserInfo pPVar6;
+            bool bVar8;
+            SpecialMissionLogObj GVar10;
+            SpecialMissionStr GStack_1c8;
+            SpecialMissionStr GStack_180;
+            SpecialMissionStr GStack_138;
+            SpecialMissionStr GStack_f0;
+            SpecialMissionStr GStack_a8;
+
+            pTVar4 = TableManager.Instance;
+            pLVar5 = pTVar4.GetSpecialMissionTable(0x3eb);
+            GStack_a8 = pLVar5[0];
+            pGVar1 = GStack_a8;
+            var table = pGVar1;
+            pPVar6 = UserInfo.Instance;
+            var pPVar9 = pPVar6.mSpecialMissionObjList;
+            GVar10 = pPVar9.Find(UI_Lobby_RightButtons_Special_c_DisplayClass15_0__CanGetReward_Chapter_b__0);
+            if ((GVar10.mRewardId) < (1))
+            {
+                iVar2 = table.mClearValue;
+                GStack_a8 = pGVar1;
+                GStack_f0 = GStack_a8;
+                iVar3 = UIUtilityClass.GetCurSRanks(GameDefine.ComplexType.NORMAL, GStack_f0);
+                if ((iVar2) <= (iVar3))
+                {
+                    return true;
+                }
+            }
+            pTVar4 = TableManager.Instance;
+            pLVar5 = pTVar4.GetSpecialMissionTable(0x3ec);
+            GStack_a8 = pLVar5[0];
+            pGVar1 = GStack_a8;
+            pPVar6 = UserInfo.Instance;
+            pPVar9 = pPVar6.mSpecialMissionObjList;
+            GVar10 = pPVar9.Find(UI_Lobby_RightButtons_Special_c_DisplayClass15_0__CanGetReward_Chapter_b__1);
+            if ((GVar10.mRewardId) < (1))
+            {
+                iVar2 = table.mClearValue;
+                GStack_a8 = pGVar1;
+                GStack_138 = GStack_a8;
+                iVar3 = UIUtilityClass.GetCurSRanks(GameDefine.ComplexType.HARD, GStack_138);
+                if ((iVar3) < (iVar2))
+                {
+                    pTVar4 = TableManager.Instance;
+                    pLVar5 = pTVar4.GetSpecialMissionTable(0x3ed);
+                    GStack_a8 = pLVar5[0];
+                    pGVar1 = GStack_a8;
+                    pPVar6 = UserInfo.Instance;
+                    pPVar9 = pPVar6.mSpecialMissionObjList;
+                    GVar10 = pPVar9.Find(UI_Lobby_RightButtons_Special_c_DisplayClass15_0__CanGetReward_Chapter_b__2);
+                    if ((GVar10.mRewardId) < (1))
+                    {
+                        iVar2 = table.mClearValue;
+                        GStack_a8 = pGVar1;
+                        GStack_180 = GStack_a8;
+                        iVar3 = UIUtilityClass.GetCurSRanks(GameDefine.ComplexType.HELL, GStack_180);
+                        if ((iVar2) <= (iVar3))
+                        {
+                            return true;
+                        }
+                    }
+                    pTVar4 = TableManager.Instance;
+                    pLVar5 = pTVar4.GetSpecialMissionTable(0x3ee);
+                    GStack_a8 = pLVar5[0];
+                    pGVar1 = GStack_a8;
+                    pPVar6 = UserInfo.Instance;
+                    pPVar9 = pPVar6.mSpecialMissionObjList;
+                    GVar10 = pPVar9.Find(UI_Lobby_RightButtons_Special_c_DisplayClass15_0__CanGetReward_Chapter_b__3);
+                    if ((GVar10.mRewardId) < (1))
+                    {
+                        iVar2 = table.mClearValue;
+                        GStack_a8 = pGVar1;
+                        GStack_1c8 = GStack_a8;
+                        iVar3 = UIUtilityClass.GetCurSRanks(GameDefine.ComplexType.MAX, GStack_1c8);
+                        if ((iVar2) <= (iVar3))
+                        {
+                            return true;
+                        }
+                    }
+                    bVar8 = false;
+                }
+                bVar8 = true;
+            }
+            else
+            {
+                pTVar4 = TableManager.Instance;
+                pLVar5 = pTVar4.GetSpecialMissionTable(0x3ed);
+                GStack_a8 = pLVar5[0];
+                pGVar1 = GStack_a8;
+                pPVar6 = UserInfo.Instance;
+                pPVar9 = pPVar6.mSpecialMissionObjList;
+                GVar10 = pPVar9.Find(UI_Lobby_RightButtons_Special_c_DisplayClass15_0__CanGetReward_Chapter_b__2);
+                if ((GVar10.mRewardId) < (1))
+                {
+                    iVar2 = table.mClearValue;
+                    GStack_a8 = pGVar1;
+                    GStack_180 = GStack_a8;
+                    iVar3 = UIUtilityClass.GetCurSRanks(GameDefine.ComplexType.HELL, GStack_180);
+                    if ((iVar2) <= (iVar3))
+                    {
+                        return true;
+                    }
+                }
+                pTVar4 = TableManager.Instance;
+                pLVar5 = pTVar4.GetSpecialMissionTable(0x3ee);
+                GStack_a8 = pLVar5[0];
+                pGVar1 = GStack_a8;
+                pPVar6 = UserInfo.Instance;
+                pPVar9 = pPVar6.mSpecialMissionObjList;
+                GVar10 = pPVar9.Find(UI_Lobby_RightButtons_Special_c_DisplayClass15_0__CanGetReward_Chapter_b__3);
+                if ((GVar10.mRewardId) < (1))
+                {
+                    iVar2 = table.mClearValue;
+                    GStack_a8 = pGVar1;
+                    GStack_1c8 = GStack_a8;
+                    iVar3 = UIUtilityClass.GetCurSRanks(GameDefine.ComplexType.MAX, GStack_1c8);
+                    if ((iVar2) <= (iVar3))
+                    {
+                        return true;
+                    }
+                }
+                bVar8 = false;
+            }
+            return bVar8;
+        }
+
+        public bool CanGetReward_Level()
+        {
+            int iVar1;
+            TableManager this_01;
+            List<SpecialMissionStr> pLVar2;
+            UserInfo pPVar3;
+            UserInfo this_04;
+            int iVar4;
+            SpecialMissionLogObj GVar6;
+            UserInfoObj GStack_170;
+            SpecialMissionStr GStack_a8;
+
+            this_01 = TableManager.Instance;
+            pLVar2 = this_01.GetSpecialMissionTable(0x3ea);
+            var specialMissions = pLVar2;
+            iVar4 = 0;
+            while (true)
+            {
+                var i = iVar4;
+                pLVar2 = specialMissions;
+                iVar1 = pLVar2.Count;
+                if ((iVar1) <= (iVar4))
+                {
+                    return false;
+                }
+                pPVar3 = UserInfo.Instance;
+                if ((pPVar3) == (null))
+                {
+                    break;
+                }
+                var this_05 = pPVar3.mSpecialMissionObjList;
+                GVar6 = this_05.Find(UI_Lobby_RightButtons_Special_c_DisplayClass14_1__CanGetReward_Level_b__0);
+                if ((GVar6.mRewardId) < (1))
+                {
+                    pLVar2 = specialMissions;
+                    GStack_a8 = pLVar2[i];
+                    iVar4 = GStack_a8.mClearValue;
+                    this_04 = UserInfo.Instance;
+                    GStack_170 = this_04.UserInfoObj;
+                    if ((iVar4) <= (GStack_170.mLevel))
+                    {
+                        return true;
+                    }
+                }
+                iVar4 = (i) + (1);
+            }
+            return false;
+        }
+
+        public bool CanGetReward_Pvp()
+        {
+            bool bVar1;
+            int[] array;
+            TableManager this_01;
+            List<SpecialMissionStr> this_02;
+            UserInfo pPVar3;
+            int uVar7;
+            SpecialMissionStr GStack_b8;
+            SpecialMissionLogObj local_70;
+
+            array = new int[5] { 1007, 1008, 1009, 1010, 1011 };
+            uVar7 = 0;
+            while (true)
+            {
+                if ((array.Length) <= (uVar7))
+                {
+                    return false;
+                }
+                this_01 = TableManager.Instance;
+                this_02 = this_01.GetSpecialMissionTable(array[uVar7]);
+                GStack_b8 = this_02[0];
+                var table = GStack_b8;
+                pPVar3 = UserInfo.Instance;
+                var this_04 = pPVar3.mSpecialMissionObjList;
+                local_70 = this_04.Find(UI_Lobby_RightButtons_Special_c_DisplayClass16_0__CanGetReward_Pvp_b__0);
+                bVar1 = local_70.Equals(new SpecialMissionLogObj());
+                uVar7 = (uVar7) + (1);
+                if ((bVar1 || (0) < local_70.mRewardId) == false)
+                {
+                    return true;
+                }
+            }
+        }
+
+        public bool CanGetReward_Training()
+        {
+            int iVar1;
+            TableManager this_00;
+
+            this_00 = TableManager.Instance;
+            iVar1 = this_00.GetTrainingMissionRewardCount();
+            return (0) < (iVar1);
+        }
+
+        public void CheckAllClear()
+        {
+            bool bVar1;
+            UserInfo this_00;
+            GameObject pGVar2;
+
+            bVar1 = this.IsAllClear();
+            if (!(bVar1))
+            {
+                this_00 = UserInfo.Instance;
+                bVar1 = this_00.IsDoingVisit();
+                if (!(bVar1))
+                {
+                    pGVar2 = this.AFLAPIBNIEB.gameObject;
+                    pGVar2.SetActive(true);
+                    return;
+                }
+            }
+            pGVar2 = this.AFLAPIBNIEB.gameObject;
+            UtilityClass.SetActiveSafe(pGVar2, false);
+            return;
+        }
+
+        public void Init(Action OHCCBEDEIME)
+        {
+            bool bVar1;
+            UserInfo this_01;
+            GameObject pGVar2;
+            Transform pTVar3;
+            UIButton pUVar4;
+            UILabel this_03;
+            TableManager this_04;
+            string LNENGBAHBKI;
+            List<EventDelegate> GKMEFHBPPKM;
+            
+            var onCloseMenus = OHCCBEDEIME;
+            this_01 = UserInfo.Instance;
+            bVar1 = this_01.IsDoingVisit();
+            if (bVar1)
+            {
+                pGVar2 = this.gameObject;
+                pGVar2.SetActive(false);
+            }
+            pTVar3 = this.transform;
+            pTVar3 = pTVar3.Find("Panel");
+            bVar1 = pTVar3 != null;
+            if (bVar1)
+            {
+                pGVar2 = pTVar3.gameObject;
+                pGVar2.SetActive(false);
+            }
+            pUVar4 = this.GetComponent<UIButton>();
+            this.AFLAPIBNIEB = pUVar4;
+            GKMEFHBPPKM = pUVar4.onClick;
+            EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_Special_c_DisplayClass2_0__Init_b__0);
+            pTVar3 = this.AFLAPIBNIEB.transform;
+            pTVar3 = pTVar3.Find("Label");
+            this_03 = pTVar3.GetComponent<UILabel>();
+            this_04 = TableManager.Instance;
+            LNENGBAHBKI = this_04.GetDescription("special_mission_001");
+            this_03.text = LNENGBAHBKI;
+            pTVar3 = this.AFLAPIBNIEB.transform;
+            pTVar3 = pTVar3.Find("Badge");
+            pGVar2 = pTVar3.gameObject;
+            this.PEHAIJOKMCH = pGVar2;
+            pGVar2.SetActive(false);
+            this.RefreshBadge();
+            pGVar2 = this.gameObject;
+            bVar1 = this.IsAllClear();
+            pGVar2.SetActive(!bVar1);
+            return;
+        }
+
+        public void RefreshBadge()
+        {
+            bool bVar1;
+            GameInfo this_00;
+            GameObject this_01;
+
+            this_01 = this.PEHAIJOKMCH;
+            bVar1 = this.HasReward();
+            this_01.SetActive(bVar1);
+            this_00 = GameInfo.Instance;
+            bVar1 = this_00.IsClearedStage(0x79, false);
+            if (bVar1)
+            {
+                bVar1 = LocalPlayerData.GetBool(LocalPlayerData.Type.SPECIAL_MISSION_PVP_OPENED);
+                if (!(bVar1))
+                {
+                    this.PEHAIJOKMCH.SetActive(true);
+                    return;
+                }
+            }
+            return;
+        }
     }
 
     public class SpecialLogin : MonoBehaviour
     {
         private GameObject ENEKFMAFFDB;
         private UIButton AFLAPIBNIEB;
+
+        public void Init(Action OHCCBEDEIME)
+        {
+            bool bVar1;
+            UserInfo this_01;
+            GameObject pGVar2;
+            UIButton pUVar3;
+            Transform pTVar4;
+            UILabel this_03;
+            TableManager this_04;
+            string LNENGBAHBKI;
+            List<EventDelegate> GKMEFHBPPKM;
+            
+            var onCloseMenus = OHCCBEDEIME;
+            this_01 = UserInfo.Instance;
+            bVar1 = this_01.IsDoingVisit();
+            if (bVar1)
+            {
+                pGVar2 = this.gameObject;
+                pGVar2.SetActive(false);
+            }
+            pUVar3 = this.GetComponent<UIButton>();
+            this.AFLAPIBNIEB = pUVar3;
+            GKMEFHBPPKM = pUVar3.onClick;
+            EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_SpecialLogin_c_DisplayClass2_0__Init_b__0);
+            pTVar4 = this.AFLAPIBNIEB.transform;
+            pTVar4 = pTVar4.Find("Label");
+            this_03 = pTVar4.GetComponent<UILabel>();
+            this_04 = TableManager.Instance;
+            LNENGBAHBKI = this_04.GetDescription("lobby_0032");
+            this_03.text = LNENGBAHBKI;
+            pTVar4 = this.AFLAPIBNIEB.transform;
+            pTVar4 = pTVar4.Find("Badge");
+            pGVar2 = pTVar4.gameObject;
+            this.ENEKFMAFFDB = pGVar2;
+            pGVar2.SetActive(false);
+            return;
+        }
+
+        public void RefreshBadge()
+        {
+            int iVar1;
+            UserInfo pPVar2;
+            GameObject BGPFPBHEKJL;
+            List<SpecialAttendanceRewardObj> pLVar4;
+
+            pPVar2 = UserInfo.Instance;
+            iVar1 = pPVar2.mSpecialAttendanceObjList.Count;
+            if ((iVar1) < (1))
+            {
+                return;
+            }
+            BGPFPBHEKJL = this.ENEKFMAFFDB;
+            pPVar2 = UserInfo.Instance;
+            pLVar4 = pPVar2.mSpecialAttendanceObjList;
+            pLVar4 = pLVar4.FindAll(UI_Lobby_RightButtons_SpecialLogin_c__RefreshBadge_b__3_0);
+            iVar1 = pLVar4.Count;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, (0) < (iVar1));
+            return;
+        }
     }
 
     public class Hot_Exp : MonoBehaviour
@@ -74,6 +505,53 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         private UILabel OKECODHKCIO;
         private UISprite KHMNBGHIMDF;
         private IconOrder PJJLJMCNPNN;
+
+        public void Init(UI_Lobby_RightButtons LKBLDNIFNCF, Action OHCCBEDEIME)
+        {
+            UIButton pUVar1;
+            Transform pTVar2;
+            TweenScale pUVar3;
+            UILabel pUVar4;
+            TableManager this_02;
+            string LNENGBAHBKI;
+            UISprite pUVar5;
+            List<EventDelegate> GKMEFHBPPKM;
+
+            var onCloseMenus = OHCCBEDEIME;
+            var uiParent = LKBLDNIFNCF;
+            pUVar1 = this.GetComponent<UIButton>();
+            this.AFLAPIBNIEB = pUVar1;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event");
+            pUVar3 = pTVar2.GetComponent<TweenScale>();
+            var ts = pUVar3;
+            GKMEFHBPPKM = this.AFLAPIBNIEB.onClick;
+            EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_Hot_Exp_c_DisplayClass10_0__Init_b__0);
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event/Label_Title");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this_02 = TableManager.Instance;
+            LNENGBAHBKI = this_02.GetDescription("event_hottime_06");
+            pUVar4.text = LNENGBAHBKI;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event/Label_Description");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this.OKECODHKCIO = pUVar4;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Label");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this.DFFBJPFIEDJ = pUVar4;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event");
+            pUVar5 = pTVar2.GetComponent<UISprite>();
+            this.KHMNBGHIMDF = pUVar5;
+            pUVar5 = this.GetComponent<UISprite>();
+            UIUtilityClass.SetTextImageSprite(pUVar5);
+            pTVar2 = this.transform;
+            var pUVar3_1 = pTVar2.GetComponent<IconOrder>();
+            this.PJJLJMCNPNN = pUVar3_1;
+            return;
+        }
 
         public void SetData(List<GmsHotTimeEventObj> HDOCPFKHJJF)
         {
@@ -177,6 +655,53 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         private UISprite KHMNBGHIMDF;
         private IconOrder PJJLJMCNPNN;
 
+        public void Init(UI_Lobby_RightButtons LKBLDNIFNCF, Action OHCCBEDEIME)
+        {
+            UIButton pUVar1;
+            Transform pTVar2;
+            TweenScale pUVar3;
+            UILabel pUVar4;
+            TableManager this_02;
+            string LNENGBAHBKI;
+            UISprite pUVar5;
+            List<EventDelegate> GKMEFHBPPKM;
+
+            var onCloseMenus = OHCCBEDEIME;
+            var uiParent = LKBLDNIFNCF;
+            pUVar1 = this.GetComponent<UIButton>();
+            this.AFLAPIBNIEB = pUVar1;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event");
+            pUVar3 = pTVar2.GetComponent<TweenScale>();
+            var ts = pUVar3;
+            GKMEFHBPPKM = this.AFLAPIBNIEB.onClick;
+            EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_Hot_Gold_c_DisplayClass10_0__Init_b__0);
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event/Label_Title");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this_02 = TableManager.Instance;
+            LNENGBAHBKI = this_02.GetDescription("event_hottime_07");
+            pUVar4.text = LNENGBAHBKI;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event/Label_Description");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this.OKECODHKCIO = pUVar4;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Label");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this.DFFBJPFIEDJ = pUVar4;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event");
+            pUVar5 = pTVar2.GetComponent<UISprite>();
+            this.KHMNBGHIMDF = pUVar5;
+            pUVar5 = this.GetComponent<UISprite>();
+            UIUtilityClass.SetTextImageSprite(pUVar5);
+            pTVar2 = this.transform;
+            var pUVar3_1 = pTVar2.GetComponent<IconOrder>();
+            this.PJJLJMCNPNN = pUVar3_1;
+            return;
+        }
+
         public void SetData(List<GmsHotTimeEventObj> HDOCPFKHJJF)
         {
             DateTime t2;
@@ -279,6 +804,53 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         private UISprite KHMNBGHIMDF;
         private IconOrder PJJLJMCNPNN;
 
+        public void Init(UI_Lobby_RightButtons LKBLDNIFNCF, Action OHCCBEDEIME)
+        {
+            UIButton pUVar1;
+            Transform pTVar2;
+            TweenScale pUVar3;
+            UILabel pUVar4;
+            TableManager this_02;
+            string LNENGBAHBKI;
+            UISprite pUVar5;
+            List<EventDelegate> GKMEFHBPPKM;
+
+            var onCloseMenus = OHCCBEDEIME;
+            var uiParent = LKBLDNIFNCF;
+            pUVar1 = this.GetComponent<UIButton>();
+            this.AFLAPIBNIEB = pUVar1;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event");
+            pUVar3 = pTVar2.GetComponent<TweenScale>();
+            var ts = pUVar3;
+            GKMEFHBPPKM = this.AFLAPIBNIEB.onClick;
+            EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_Hot_Shoe_c_DisplayClass10_0__Init_b__0);
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event/Label_Title");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this_02 = TableManager.Instance;
+            LNENGBAHBKI = this_02.GetDescription("event_hottime_08");
+            pUVar4.text = LNENGBAHBKI;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event/Label_Description");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this.OKECODHKCIO = pUVar4;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Label");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this.DFFBJPFIEDJ = pUVar4;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event");
+            pUVar5 = pTVar2.GetComponent<UISprite>();
+            this.KHMNBGHIMDF = pUVar5;
+            pUVar5 = this.GetComponent<UISprite>();
+            UIUtilityClass.SetTextImageSprite(pUVar5);
+            pTVar2 = this.transform;
+            var pUVar3_1 = pTVar2.GetComponent<IconOrder>();
+            this.PJJLJMCNPNN = pUVar3_1;
+            return;
+        }
+
         public void SetData(List<GmsHotTimeEventObj> HDOCPFKHJJF)
         {
             DateTime t2;
@@ -379,6 +951,47 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         private UILabel OKECODHKCIO;
         private IconOrder PJJLJMCNPNN;
 
+        public void Init(UI_Lobby_RightButtons LKBLDNIFNCF, Action OHCCBEDEIME)
+        {
+            UIButton pUVar1;
+            Transform pTVar2;
+            UILabel pUVar4;
+            TableManager this_02;
+            string LNENGBAHBKI;
+            UISprite AFGHGGHIJIN;
+            List<EventDelegate> GKMEFHBPPKM;
+
+            var onCloseMenus = OHCCBEDEIME;
+            pUVar1 = this.GetComponent<UIButton>();
+            this.AFLAPIBNIEB = pUVar1;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event");
+            var pUVar3_ts = pTVar2.GetComponent<TweenScale>();
+            var ts = pUVar3_ts;
+            GKMEFHBPPKM = this.AFLAPIBNIEB.onClick;
+            EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_Hot_Equip_c_DisplayClass8_0__Init_b__0);
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event/Label_Title");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this_02 = TableManager.Instance;
+            LNENGBAHBKI = this_02.GetDescription("event_hottime_11");
+            pUVar4.text = LNENGBAHBKI;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box_Event/Label_Description");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this.OKECODHKCIO = pUVar4;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Label");
+            pUVar4 = pTVar2.GetComponent<UILabel>();
+            this.DFFBJPFIEDJ = pUVar4;
+            AFGHGGHIJIN = this.GetComponent<UISprite>();
+            UIUtilityClass.SetTextImageSprite(AFGHGGHIJIN);
+            pTVar2 = this.transform;
+            var pUVar3_1 = pTVar2.GetComponent<IconOrder>();
+            this.PJJLJMCNPNN = pUVar3_1;
+            return;
+        }
+
         public void SetData(List<GmsHotTimeEventObj> HDOCPFKHJJF)
         {
             DateTime t2;
@@ -475,6 +1088,55 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         private GameObject LFBCJKKPJGL;
         public bool _JBNIPBKPCLM_k__BackingField;
 
+        public bool IsValidGPGS
+        {
+            get
+            {
+                if (Application.platform == RuntimePlatform.Android)
+                {
+                    return !UserInfo.Instance.IsDoingVisit();
+                }
+                return false;
+            }
+        }
+
+        public void Init()
+        {
+            bool bVar1;
+            Transform pTVar2;
+            UIButton pUVar3;
+            GameObject BGPFPBHEKJL;
+            List<EventDelegate> pLVar6;
+
+            pTVar2 = this.transform;
+            pUVar3 = pTVar2.GetComponent<UIButton>();
+            bVar1 = this.IsValidGPGS;
+            UtilityClass.SetActiveSafe(pUVar3.gameObject, bVar1);
+            bVar1 = this.IsValidGPGS;
+            if (!(bVar1))
+            {
+                return;
+            }
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box");
+            BGPFPBHEKJL = pTVar2.gameObject;
+            this.LFBCJKKPJGL = BGPFPBHEKJL;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            pLVar6 = pUVar3.onClick;
+            EventDelegate.Set(pLVar6, this.ClickGPGS);
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box/Btn_1");
+            pUVar3 = pTVar2.GetComponent<UIButton>();
+            pLVar6 = pUVar3.onClick;
+            EventDelegate.Set(pLVar6, this.ClickGPGS_LearderBoard);
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.Find("Box/Btn_2");
+            pUVar3 = pTVar2.GetComponent<UIButton>();
+            pLVar6 = pUVar3.onClick;
+            EventDelegate.Set(pLVar6, this.ClickGPGS_Achievement);
+            return;
+        }
+
         public void ClickGPGS()
         {
             bool bVar1;
@@ -520,6 +1182,64 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         private UISprite KHMNBGHIMDF;
         private IconOrder PJJLJMCNPNN;
         private UILabel OKECODHKCIO;
+
+        public void Init(Action OHCCBEDEIME)
+        {
+            bool bVar1;
+            UserInfo this_01;
+            GameObject BGPFPBHEKJL;
+            UIButton pUVar2;
+            Transform pTVar3;
+            TweenScale pUVar4;
+            TableManager pTVar5;
+            UILabel pUVar6;
+            string LNENGBAHBKI;
+            UISprite pUVar7;
+            List<EventDelegate> GKMEFHBPPKM;
+
+            var onCloseMenus = OHCCBEDEIME;
+            this_01 = UserInfo.Instance;
+            bVar1 = this_01.IsDoingVisit();
+            if (bVar1)
+            {
+                BGPFPBHEKJL = this.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            }
+            pUVar2 = this.GetComponent<UIButton>();
+            this.AFLAPIBNIEB = pUVar2;
+            pTVar3 = this.transform;
+            pTVar3 = pTVar3.Find("Box_Event");
+            pUVar4 = pTVar3.GetComponent<TweenScale>();
+            var ts = pUVar4;
+            GKMEFHBPPKM = this.AFLAPIBNIEB.onClick;
+            EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_Boost_Exp_c_DisplayClass9_0__Init_b__0);
+            pTVar5 = TableManager.Instance;
+            pTVar5.GetDescription("exp_boost_04");
+            pTVar3 = this.transform;
+            pTVar3 = pTVar3.Find("Box_Event/Label_Description");
+            pUVar6 = pTVar3.GetComponent<UILabel>();
+            this.OKECODHKCIO = pUVar6;
+            pTVar5 = TableManager.Instance;
+            LNENGBAHBKI = pTVar5.GetDescription("exp_boost_04");
+            pUVar6.text = LNENGBAHBKI;
+            pTVar3 = this.transform;
+            pTVar3 = pTVar3.Find("Label");
+            pUVar6 = pTVar3.GetComponent<UILabel>();
+            this.DFFBJPFIEDJ = pUVar6;
+            pTVar3 = this.transform;
+            pTVar3 = pTVar3.Find("Box_Event");
+            pUVar7 = pTVar3.GetComponent<UISprite>();
+            this.KHMNBGHIMDF = pUVar7;
+            pUVar7 = this.GetComponent<UISprite>();
+            UIUtilityClass.SetTextImageSprite(pUVar7);
+            pUVar7 = this.KHMNBGHIMDF;
+            var VVar9 = this.OKECODHKCIO.printedSize;
+            pUVar7.height = ((int)VVar9.y) + (0x32);
+            pTVar3 = this.transform;
+            var pUVar4_1 = pTVar3.GetComponent<UI_Lobby_RightButtons.IconOrder>();
+            this.PJJLJMCNPNN = pUVar4_1;
+            return;
+        }
 
         public void SetData(List<UserBoosterObj> KNKPPNNFKLB)
         {
@@ -615,7 +1335,190 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         private GameObject EIHBECNPLHF;
         private IconOrder PJJLJMCNPNN;
         private WaitForSeconds MGKEPHIOJBG;
+
+        public void Init(UI_Lobby_RightButtons LKBLDNIFNCF, Action OHCCBEDEIME)
+        {
+            bool bVar1;
+            UserInfo pUVar2;
+            GameInfo this_01;
+            TableManager pTVar3;
+            GameObject pGVar4;
+            Transform pTVar5;
+            UISprite this_02;
+            UILabel pUVar6;
+            string LNENGBAHBKI;
+            UIButton pUVar7;
+            NetworkManager this_04;
+            HttpData_GetGuardianMissionInfo BMNGCPCMGPJ;
+            List<EventDelegate> GKMEFHBPPKM;
+            GameTableDataStr GVar9;
+
+            var onCloseMenus = OHCCBEDEIME;
+            pUVar2 = UserInfo.Instance;
+            bVar1 = pUVar2.IsDoingVisit();
+            if (!(bVar1))
+            {
+                this_01 = GameInfo.Instance;
+                pTVar3 = TableManager.Instance;
+                GVar9 = pTVar3.GetGameInfo(0xc3690, 0);
+                bVar1 = this_01.IsClearedStage(GVar9.mValue01, true);
+                if (!bVar1)
+                {
+                    pGVar4 = this.gameObject;
+                    pGVar4.SetActive(false);
+                }
+            } 
+            else
+            {
+                pGVar4 = this.gameObject;
+                pGVar4.SetActive(false);
+            }
+            pTVar5 = this.transform;
+            pTVar5 = pTVar5.Find("Background");
+            this_02 = pTVar5.GetComponent<UISprite>();
+            this.ADPGKHJFOIO = this_02;
+            this_02.spriteName = String.Empty;
+            pTVar5 = this.transform;
+            pTVar5 = pTVar5.Find("Label");
+            pUVar6 = pTVar5.GetComponent<UILabel>();
+            pTVar3 = TableManager.Instance;
+            LNENGBAHBKI = pTVar3.GetDescription("lobby_0034");
+            pUVar6.text = LNENGBAHBKI;
+            pTVar5 = this.transform;
+            pTVar5 = pTVar5.Find("Remain");
+            pGVar4 = pTVar5.gameObject;
+            this.PNCCOKDMHEJ = pGVar4;
+            pGVar4.SetActive(false);
+            pTVar5 = this.transform;
+            pTVar5 = pTVar5.Find("Remain/Label_Time");
+            pUVar6 = pTVar5.GetComponent<UILabel>();
+            this.INEJCLDLMMF = pUVar6;
+            pTVar5 = this.transform;
+            pTVar5 = pTVar5.Find("Badge");
+            pGVar4 = pTVar5.gameObject;
+            this.EIHBECNPLHF = pGVar4;
+            pGVar4.SetActive(false);
+            pUVar2 = UserInfo.Instance;
+            bVar1 = pUVar2.IsDoingVisit();
+            if (!(bVar1))
+            {
+                pUVar7 = this.GetComponent<UIButton>();
+                GKMEFHBPPKM = pUVar7.onClick;
+                EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_GuardianMission_c_DisplayClass9_0__Init_b__0);
+                this_04 = NetworkManager.Instance;
+                BMNGCPCMGPJ = new();
+                this_04.SendPacket<HttpData_GetGuardianMissionInfo>(BMNGCPCMGPJ, UI_Lobby_RightButtons_GuardianMission_c_DisplayClass9_0__Init_b__1, false);
+            }
+            pTVar5 = this.transform;
+            var pUVar7_1 = pTVar5.GetComponent<IconOrder>();
+            this.PJJLJMCNPNN = pUVar7_1;
+            return;
+        }
+
+        public void RefreshBadge()
+        {
+            bool bVar1;
+            int iVar2;
+            UserInfo pUVar3;
+            GameInfo this_00;
+            TableManager pTVar4;
+            GameObject BGPFPBHEKJL;
+            UserInfo pPVar5;
+            UISprite pUVar7;
+            GameObject x;
+            GameTableDataStr GVar8;
+            GuardianMissionRewardStr GStack_78;
+
+            pUVar3 = UserInfo.Instance;
+            bVar1 = pUVar3.IsDoingVisit();
+            if (!(bVar1))
+            {
+                this_00 = GameInfo.Instance;
+                pTVar4 = TableManager.Instance;
+                GVar8 = pTVar4.GetGameInfo(0xc3690, 0);
+                bVar1 = this_00.IsClearedStage(GVar8.mValue01, true);
+                if (!bVar1)
+                {
+                    BGPFPBHEKJL = this.gameObject;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                }
+            }
+            else
+            {
+                BGPFPBHEKJL = this.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            }
+            pUVar7 = this.ADPGKHJFOIO;
+            bVar1 = pUVar7 != null;
+            if (bVar1)
+            {
+                pUVar7 = this.ADPGKHJFOIO;
+                pTVar4 = TableManager.Instance;
+                pPVar5 = UserInfo.Instance;
+                GStack_78 = pTVar4.GetGuardianMissionReward(pPVar5.mGuardianMissionInfo.mRewardID);
+                pUVar7.spriteName = GStack_78.mIconRes;
+            }
+            pUVar3 = UserInfo.Instance;
+            iVar2 = pUVar3.GetCountGuardianMissionReward();
+            x = this.EIHBECNPLHF;
+            bVar1 = x != null;
+            if (bVar1)
+            {
+                this.EIHBECNPLHF.SetActive((0) < (iVar2));
+                iVar2 = LocalPlayerData.GetInt(LocalPlayerData.Type.GUARDIAN_MISSION_SET_ID);
+                pPVar5 = UserInfo.Instance;
+                if (((iVar2) != (0)) && ((iVar2) != (pPVar5.mGuardianMissionInfo.mSetID)))
+                {
+                    pPVar5 = UserInfo.Instance;
+                    if ((pPVar5.mGuardianMissionInfo.mMissions) != (null))
+                    {
+                        this.EIHBECNPLHF.SetActive(true);
+                        pPVar5 = UserInfo.Instance;
+                        iVar2 = pPVar5.mGuardianMissionInfo.mSetID;
+                        LocalPlayerData.SetData_3(LocalPlayerData.Type.GUARDIAN_MISSION_SET_ID, iVar2);
+                    }
+                }
+            }
+            return;
+        }
+
+        public void RefreshRemainTime()
+        {
+            bool bVar1;
+            GameObject this_00;
+            GameObject x;
+
+            this_00 = this.gameObject;
+            bVar1 = this_00.activeSelf;
+            if (bVar1)
+            {
+                x = this.PNCCOKDMHEJ;
+                bVar1 = x == null;
+                if (!(bVar1))
+                {
+                    var pPVar2 = UserInfo.Instance;
+                    var POLJIIDCPPP = (pPVar2.mGuardianMissionInfo).mRemainTime;
+                    var d1 = ServerTimeInfo.GetTimeStamp(POLJIIDCPPP, true);
+                    var d2 = ServerTimeInfo.GetServerCurrentTime(true);
+                    var stack08 = d1 - d2;
+                    var iVar1 = Inlined.FUN_00fafb4c(stack08);
+                    if (iVar1 != 0 || stack08.Ticks <= 0)
+                    {
+                        PNCCOKDMHEJ.SetActive(false);
+                        StopCoroutine(this.UpdateRemainTime());
+                    }
+                    else
+                    {
+                        PNCCOKDMHEJ.SetActive(true);
+                        StartCoroutine(this.UpdateRemainTime());
+                    }
+                    return;
+                }
+            }
+            return;
+        }
     }
+
 
     public class WorldBossAttack : MonoBehaviour
     {
@@ -625,6 +1528,147 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         private IconOrder PJJLJMCNPNN;
         private WaitForSeconds MGKEPHIOJBG;
         private List<GameObject> DMMFELOBPHN;
+
+        public void Init(UI_Lobby_RightButtons LKBLDNIFNCF, Action OHCCBEDEIME)
+        {
+            bool bVar1;
+            UserInfo pUVar2;
+            GameObject pGVar3;
+            Transform pTVar4;
+            UISprite pUVar5;
+            string pSVar6;
+            UILabel pUVar7;
+            TableManager this_01;
+            GameObject pDVar8;
+            UIButton pUVar9;
+            List<EventDelegate> GKMEFHBPPKM;
+            List<GameObject> pLVar10;
+            int local_44;
+            
+            var onCloseMenus = OHCCBEDEIME;
+            pUVar2 = UserInfo.Instance;
+            bVar1 = pUVar2.IsDoingVisit();
+            if (bVar1)
+            {
+                pGVar3 = this.gameObject;
+                pGVar3.SetActive(false);
+            }
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("Background");
+            pUVar5 = pTVar4.GetComponent<UISprite>();
+            this.ADPGKHJFOIO = pUVar5;
+            pUVar5.spriteName = String.Empty;
+            local_44 = UnityEngine.Random.Range(1, 4);
+            pUVar5 = this.ADPGKHJFOIO;
+            pSVar6 = UtilityClass.StrFormat("ui_icon_lobby_boss0{0}", local_44);
+            pUVar5.spriteName = pSVar6;
+            pUVar5 = this.ADPGKHJFOIO;
+            pUVar5.MakePixelPerfect();
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("Label");
+            pUVar7 = pTVar4.GetComponent<UILabel>();
+            this_01 = TableManager.Instance;
+            pSVar6 = this_01.GetDescription("worldboss_attack_0002_1");
+            pUVar7.text = pSVar6;
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("Label_Time");
+            pUVar7 = pTVar4.GetComponent<UILabel>();
+            this.INEJCLDLMMF = pUVar7;
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("Badge");
+            pGVar3 = pTVar4.gameObject;
+            this.EIHBECNPLHF = pGVar3;
+            pGVar3.SetActive(false);
+            pLVar10 = this.DMMFELOBPHN;
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("fx");
+            pDVar8 = pTVar4.gameObject;
+            pLVar10.Add(pDVar8);
+            pLVar10 = this.DMMFELOBPHN;
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("fx2");
+            pDVar8 = pTVar4.gameObject;
+            pLVar10.Add(pDVar8);
+            pLVar10 = this.DMMFELOBPHN;
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("Fx3");
+            pDVar8 = pTVar4.gameObject;
+            pLVar10.Add(pDVar8);
+            pLVar10 = this.DMMFELOBPHN;
+            pTVar4 = this.transform;
+            pTVar4 = pTVar4.Find("Fx3 (1)");
+            pDVar8 = pTVar4.gameObject;
+            pLVar10.Add(pDVar8);
+            pUVar2 = UserInfo.Instance;
+            bVar1 = pUVar2.IsDoingVisit();
+            if (!(bVar1))
+            {
+                pUVar9 = this.GetComponent<UIButton>();
+                GKMEFHBPPKM = pUVar9.onClick;
+                EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_WorldBossAttack_c_DisplayClass9_0__Init_b__0);
+            }
+            return;
+        }
+
+        public void OpenWorldBossAttack()
+        {
+            int iVar1;
+            WorldBossAttackManager this_00;
+            GameObject pDVar2;
+            GameObject pGVar3;
+            int iVar4;
+            WorldBossAttackManager.WorldBossAttackSeasonObj WStack_90;
+
+            this_00 = WorldBossAttackManager.Instance;
+            WStack_90 = this_00.mWorldBossAttackSeasonObj;
+            if ((WStack_90.mCurrentStep) == WorldBossAttackManager.eSTATE.SEASON)
+            {
+                iVar4 = 0;
+                while (true)
+                {
+                    iVar1 = this.DMMFELOBPHN.Count;
+                    if ((iVar1) <= (iVar4))
+                    {
+                        break;
+                    }
+                    pDVar2 = this.DMMFELOBPHN[iVar4];
+                    pGVar3 = pDVar2.gameObject;
+                    pGVar3.SetActive(true);
+                    iVar4 = (iVar4) + (1);
+                }
+                pGVar3 = this.gameObject;
+                UtilityClass.SetActiveSafe(pGVar3, true);
+                this.RefreshRemainTime();
+            }
+            else
+            {
+                if (WStack_90.mCurrentStep == WorldBossAttackManager.eSTATE.BOSS_DIE || WStack_90.mCurrentStep == WorldBossAttackManager.eSTATE.SEASON_POST)
+                {
+                    iVar4 = 0;
+                    while (true)
+                    {
+                        iVar1 = this.DMMFELOBPHN.Count;
+                        if ((iVar1) <= (iVar4))
+                        {
+                            break;
+                        }
+                        pDVar2 = this.DMMFELOBPHN[iVar4];
+                        pGVar3 = pDVar2.gameObject;
+                        pGVar3.SetActive(false);
+                        iVar4 = (iVar4) + (1);
+                    }
+                    pGVar3 = this.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar3, true);
+                }
+                else
+                {
+                    pGVar3 = this.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar3, false);
+                }
+            }
+            this.RefreshBadge();
+            return;
+        }
     }
 
     public void Update()
@@ -792,7 +1836,22 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         pUVar7 = this.AIMFLHEKDOC;
         pUVar7.onCustomSort = this.CustumSort;
         pUVar3 = this.IHNKHGMGELB;
-        pUVar3.onMomentumMove = UI_Lobby_RightButtons__Init_b__22_0;
+        pUVar3.onMomentumMove = () =>
+        {
+            GameObject pGVar1;
+            UIProgressBar pUVar2;
+            float fVar3;
+
+            pGVar1 = this.NJMAPOCMEAD.gameObject;
+            pUVar2 = this.IHNKHGMGELB.verticalScrollBar;
+            fVar3 = pUVar2.value;
+            UtilityClass.SetActiveSafe(pGVar1, (0.01f) <= (fVar3));
+            pGVar1 = this.NJMAPOCMEAD.gameObject;
+            pUVar2 = this.IHNKHGMGELB.verticalScrollBar;
+            fVar3 = pUVar2.value;
+            UtilityClass.SetActiveSafe(pGVar1, (fVar3) < (0.95f));
+            return;
+        };
         this.MPJIMOAOEAM.value = 0.0f;
         this.IHNKHGMGELB.UpdatePosition();
         pTVar2 = this.transform;
@@ -854,7 +1913,34 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         pTVar2 = pTVar2.Find("Scrollview/Grid/Btn_Eventdungeon");
         var pUVar4_2 = pTVar2.GetComponent<UIButton>();
         GKMEFHBPPKM = pUVar4_2.onClick;
-        EventDelegate.Set(GKMEFHBPPKM, UI_Lobby_RightButtons_c__Init_b__22_1);
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            bool bVar1;
+            TableManager pTVar2;
+            CommonMessageBox this_00;
+            string NIALLLEJJJA;
+            UIManager this_01;
+
+            pTVar2 = TableManager.Instance;
+            bVar1 = pTVar2.IsBlockedFunctionControl("Event_Dungeon_Hide");
+            if (bVar1)
+            {
+                return;
+            }
+            pTVar2 = TableManager.Instance;
+            bVar1 = pTVar2.IsBlockedFunctionControl("Event_Dungeon");
+            if (bVar1)
+            {
+                this_00 = CommonMessageBox.Instance;
+                pTVar2 = TableManager.Instance;
+                NIALLLEJJJA = pTVar2.GetDescription("server_msg0029");
+                this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+                return;
+            }
+            this_01 = UIManager.Instance;
+            this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Event);
+            return;
+        });
         pTVar2 = this.transform;
         pTVar2 = pTVar2.Find("Scrollview/Grid/Btn_Eventdungeon/Label");
         this_11 = pTVar2.GetComponent<UILabel>();
@@ -977,7 +2063,7 @@ public class UI_Lobby_RightButtons : MonoBehaviour
     {
         bool bVar1;
 
-        bVar1 = this.IsValidGPGS;
+        bVar1 = this.KIGADEMIMCO.IsValidGPGS;
         if (bVar1)
         {
             if ((this.KIGADEMIMCO._JBNIPBKPCLM_k__BackingField) != (false))
@@ -1010,6 +2096,322 @@ public class UI_Lobby_RightButtons : MonoBehaviour
                 return;
             }
         }
+        return;
+    }
+
+    public int CustumSort(Transform ALCGNKCIFDK, Transform CIKACIDGOHK)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        bool bVar4;
+        bool bVar5;
+        int uVar6;
+        IconOrder pUVar7;
+        IconOrder pUVar8;
+        long lVar9;
+        long lVar10;
+
+        pUVar7 = ALCGNKCIFDK.GetComponent<IconOrder>();
+        pUVar8 = CIKACIDGOHK.GetComponent<IconOrder>();
+        if ((pUVar7.mIconValue.mUsePurchase) == false)
+        {
+            if (pUVar8.mIconValue.mUsePurchase == false)
+            {
+                return 1;
+            }
+        }
+        if ((pUVar8.mIconValue.mUsePurchase) == false)
+        {
+            return -(1);
+        }
+        if ((pUVar7.mIconValue.mUsePurchase) == false)
+        {
+            if (pUVar8.mIconValue.mUsePurchase == false)
+                return 1;
+        }
+        if ((pUVar7.mIconValue.mUseTime) == (false))
+        {
+            if ((pUVar8.mIconValue.mUseTime) != (false))
+            {
+                return 1;
+            }
+            iVar1 = pUVar7.mIconValue.mIconType;
+            iVar2 = pUVar8.mIconValue.mIconType;
+            if ((iVar1) < (iVar2))
+            {
+                return -(1);
+            }
+            iVar3 = pUVar7.mIconValue.mIconType;
+            bVar4 = Inlined.SBORROW4(iVar3, iVar2);
+            iVar1 = (iVar3) - (iVar2);
+            bVar5 = (iVar3) == (iVar2);
+        }
+        else
+        {
+            if ((pUVar8.mIconValue.mUseTime) == (false))
+            {
+                return -(1);
+            }
+            if ((pUVar7.mIconValue.mUseTime) == (false))
+            {
+                if ((pUVar8.mIconValue.mUseTime) != (false))
+                {
+                    return 1;
+                }
+                iVar1 = pUVar7.mIconValue.mIconType;
+                iVar2 = pUVar8.mIconValue.mIconType;
+                if ((iVar1) < (iVar2))
+                {
+                    return -(1);
+                }
+                iVar3 = pUVar7.mIconValue.mIconType;
+                bVar4 = Inlined.SBORROW4(iVar3, iVar2);
+                iVar1 = (iVar3) - (iVar2);
+                bVar5 = (iVar3) == (iVar2);
+                uVar6 = (!(bVar5)) && (((iVar1) < (0)) == (bVar4)) ? 1 : 0;
+                return uVar6;
+            }
+            lVar9 = pUVar7.mIconValue.mRemainTime;
+            lVar10 = pUVar8.mIconValue.mRemainTime;
+            if ((lVar9) < (lVar10))
+            {
+                return -(1);
+            }
+            if ((lVar10) < (lVar9))
+            {
+                return 1;
+            }
+            iVar2 = pUVar7.mIconValue.mIconType;
+            iVar3 = pUVar8.mIconValue.mIconType;
+            bVar4 = Inlined.SBORROW4(iVar2, iVar3);
+            iVar1 = (iVar2) - (iVar3);
+            bVar5 = (iVar2) == (iVar3);
+            if ((iVar2) < (iVar3))
+            {
+                return -(1);
+            }
+        }
+        uVar6 = (!(bVar5)) && (((iVar1) < (0)) == (bVar4)) ? 1 : 0;
+        return uVar6;
+    }
+
+    public List<GameObject> GetChildren()
+    {
+        bool bVar1;
+        int iVar2;
+        List<GameObject> this_00;
+        Transform this_01;
+        Transform pTVar3;
+        GameObject item;
+        IconOrder item_00;
+        GameObject this_02;
+        TableManager this_03;
+        string NBABEGECFDE;
+        int index;
+
+        this_00 = new();
+        this_01 = this.AIMFLHEKDOC.transform;
+        this.MDGBAMHGHIL.Clear();
+        index = 0;
+        while (true)
+        {
+            iVar2 = this_01.childCount;
+            if ((iVar2) <= (index))
+            {
+                return this_00;
+            }
+            pTVar3 = this_01.GetChild(index);
+            item = pTVar3.gameObject;
+            this_00.Add(item);
+            pTVar3 = this_01.GetChild(index);
+            item_00 = pTVar3.GetComponent<IconOrder>();
+            bVar1 = item_00 == null;
+            if (bVar1)
+            {
+                pTVar3 = this_01.GetChild(index);
+                this_02 = pTVar3.gameObject;
+                item_00 = this_02.AddComponent<IconOrder>();
+            }
+            this_03 = TableManager.Instance;
+            pTVar3 = this_01.GetChild(index);
+            NBABEGECFDE = pTVar3.name;
+            if ((this_03) == (null))
+            {
+                break;
+            }
+            var local_78 = this_03.GetIconValues(NBABEGECFDE);
+            item_00.mIconValue = local_78;
+            this.MDGBAMHGHIL.Add(item_00);
+            index = (index) + (1);
+        }
+        return this_00;
+    }
+
+    public void RepositionIcon()
+    {
+        bool bVar1;
+        int iVar2;
+        GameObject this_00;
+        GameObject pGVar3;
+        int index;
+        UIGrid pUVar4;
+        bool uVar5;
+        UIProgressBar this_01;
+        int iVar6;
+        float fVar7;
+
+        index = 0;
+        iVar6 = 0;
+        while (true)
+        {
+            iVar2 = this.ODBFHJPMAAP.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            this_00 = this.ODBFHJPMAAP[index];
+            bVar1 = this_00.activeSelf;
+            iVar6 = (iVar6) + (bVar1 ? 1 : 0);
+            index = (index) + (1);
+        }
+        pUVar4 = this.AIMFLHEKDOC;
+        pUVar4.Reposition();
+        this.GMBCEGOAKKP = iVar6;
+        pGVar3 = this.NJMAPOCMEAD.gameObject;
+        this_01 = this.IHNKHGMGELB.verticalScrollBar;
+        fVar7 = this_01.value;
+        if ((0.95f) <= (fVar7))
+        {
+            uVar5 = false;
+        }
+        else
+        {
+            uVar5 = (this.FOOADKAPMHP) < (iVar6);
+        }
+        UtilityClass.SetActiveSafe(pGVar3, uVar5);
+        if ((this.FOOADKAPMHP) < (iVar6))
+        {
+            this.IHNKHGMGELB.disableDragIfFits = false;
+        }
+        else
+        {
+            this.MPJIMOAOEAM.value = 0.0f;
+            this.IHNKHGMGELB.UpdatePosition();
+            this.IHNKHGMGELB.disableDragIfFits = true;
+            pGVar3 = this.NJMAPOCMEAD.gameObject;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+        }
+        if ((this.HGOCAEAFDLF) != (this.GMBCEGOAKKP))
+        {
+            this.HGOCAEAFDLF = this.GMBCEGOAKKP;
+            this.RePositionProgressBar();
+        }
+        this.SetGpgsPos();
+        return;
+    }
+
+    public void SetGpgsPos()
+    {
+        bool bVar1;
+        int iVar2;
+        GameObject this_00;
+        Transform this_01;
+        Transform pTVar3;
+        int index;
+        int iVar4;
+        float fVar7;
+        Vector3 VVar9;
+        Vector3 VVar10;
+        Vector3 local_60;
+
+        bVar1 = KIGADEMIMCO.IsValidGPGS;
+        if (bVar1)
+        {
+            index = 0;
+            iVar4 = 0;
+            while (true)
+            {
+                iVar2 = this.ODBFHJPMAAP.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                this_00 = this.ODBFHJPMAAP[index];
+                bVar1 = this_00.activeSelf;
+                iVar4 = (iVar4) + (bVar1 ? 1 : 0);
+                index = (index) + (1);
+            }
+            if ((iVar4) < (this.FOOADKAPMHP))
+            {
+                fVar7 = -((this.AIMFLHEKDOC.cellHeight) * (iVar4));
+            }
+            else
+            {
+                fVar7 = -(585.0f);
+            }
+            this_01 = this.KIGADEMIMCO.transform;
+            pTVar3 = this.KIGADEMIMCO.transform;
+            VVar9 = pTVar3.localPosition;
+            pTVar3 = this.KIGADEMIMCO.transform;
+            VVar10 = pTVar3.localPosition;
+            VVar9.z = VVar10.z;
+            VVar9.y = fVar7;
+            local_60 = new(VVar9.x, VVar9.y, VVar9.z);
+            VVar10.z = local_60.z;
+            VVar10.x = local_60.x;
+            VVar10.y = local_60.y;
+            this_01.localPosition = VVar10;
+        }
+        return;
+    }
+
+    public void CheckSpecialLoginReward()
+    {
+        SpecialLogin x;
+        bool bVar2;
+        TableManager this_00;
+        GameObject BGPFPBHEKJL;
+        UserInfo this_01;
+
+        this_00 = TableManager.Instance;
+        bVar2 = this_00.IsBlockedFunctionControl("9003");
+        x = this.AABPGEECJJG;
+        if (bVar2)
+        {
+            bVar2 = x != null;
+            if (!(bVar2))
+            {
+                return;
+            }
+            BGPFPBHEKJL = this.AABPGEECJJG.gameObject;
+            bVar2 = false;
+        }
+        else
+        {
+            bVar2 = x != null;
+            if (!(bVar2))
+            {
+                return;
+            }
+            BGPFPBHEKJL = this.AABPGEECJJG.gameObject;
+            this_01 = UserInfo.Instance;
+            bVar2 = this_01.IsAbleToGetSpecialLoginReward();
+        }
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, bVar2);
+        return;
+    }
+
+    public bool IsDragingScrollView()
+    {
+        bool bVar1;
+        bVar1 = this.IHNKHGMGELB.isDragging;
+        return bVar1;
+    }
+
+    public void OpenWorldBossAttack()
+    {
+        this.HCPPFOKCELC.OpenWorldBossAttack();
         return;
     }
 }

@@ -127,4 +127,19 @@ public static class HiveV4Info
     {
         get => new();
     }
+
+    public static void UpdateBandBanners(List<object> CLGKDKHODFH)
+    {
+        return;
+    }
+
+    public static List<BandBanner> GetLobbyBandBanners()
+    {
+        return new();
+    }
+
+    public static void TryInappRestore(Action<bool> CLMJEMIFADL, bool DCHEFICIOBB)
+    {
+        CLMJEMIFADL.Invoke(false);
+    }
 }

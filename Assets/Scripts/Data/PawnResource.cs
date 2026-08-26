@@ -407,5 +407,75 @@ public class PawnResource
         return String.Empty;
     }
 
+    public void UnLoad()
+    {
+        AnimationEffectInfoStr x;
+        List<EffectResourceInfoStr> this_00;
+        Dictionary<int, List<EffectData>> this_01;
+        int iVar1;
+        bool uVar2;
+        List<EffectData> this_02;
+        int iVar3;
 
+        if ((this.GICCBCDCELH) != (null))
+        {
+            var auStack_98 = this.GICCBCDCELH.GetEnumerator();
+            uVar2 = auStack_98.MoveNext();
+            while (uVar2)
+            {
+                var auStack_140 = auStack_98.Current;
+                var pEStack_c0 = auStack_140;
+                var pOStack_118 = pEStack_c0.Value;
+                this_01 = pOStack_118.mDictAddEffectData;
+                this_00 = pOStack_118.mEffectData;
+                x = pOStack_118;
+                if ((this_00) != (null))
+                {
+                    iVar1 = this_00.Count;
+                    if ((0) < (iVar1))
+                    {
+                        iVar3 = 0;
+                        do
+                        {
+                            // ??
+                            //auStack_140 = this_00[iVar3];
+                            iVar3 = (iVar3) + (1);
+                        } while ((iVar1) != (iVar3));
+                    }
+                    this_00.Clear();
+                }
+                if ((this_01) != (null))
+                {
+                    var auStack_140_1 = this_01.GetEnumerator();
+                    var pEStack_f0 = auStack_140_1;
+                    while (true)
+                    {
+                        uVar2 = pEStack_f0.MoveNext();
+                        if (!uVar2)
+                        {
+                            break;
+                        }
+                        var auStack_100 = pEStack_f0.Current;
+                        this_02 = auStack_100.Value;
+                        iVar1 = this_02.Count;
+                        iVar3 = 0;
+                        while (true)
+                        {
+                            if ((iVar1) <= (iVar3))
+                            {
+                                break;
+                            }
+                            this_02[iVar3] = null;
+                            iVar3 = (iVar3) + (1);
+                        }
+                        this_02.Clear();
+                    }
+                }
+                uVar2 = auStack_98.MoveNext();
+            }
+            this.GICCBCDCELH.Clear();
+        }
+        this.PODKGCPKEGF = null;
+        return;
+    }
 }

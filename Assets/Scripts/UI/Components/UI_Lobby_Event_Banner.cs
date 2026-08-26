@@ -1,9 +1,12 @@
+using hive;
 using MiniJSON;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using UnityEngine;
+using static EventDelegate;
 using static HiveV4Info;
 using static UPResourceManager;
 
@@ -267,5 +270,156 @@ public class UI_Lobby_Event_Banner : MonoBehaviour
             JHIOLEAGGEG = null;
             yield break;
         }
+    }
+
+    public void BadgeCheck(List<BandBanner> GKGMEONIFJP)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        string pSVar4;
+        char[] separator;
+        string[] pSVar6;
+        List<string> this_00;
+        string pDVar7;
+        StringBuilder this_01;
+        int index;
+        uint uVar8;
+        BandBanner HStack_98;
+
+        pSVar4 = LocalPlayerData.GetString(LocalPlayerData.Type.LOBBY_EVENT_BANNER_BADGE);
+        separator = new char[1];
+        separator[0] = '|';
+        pSVar6 = pSVar4.Split(separator);
+        this_00 = new();
+        uVar8 = 0;
+        while (true)
+        {
+            if ((pSVar6.Length) <= (uVar8))
+            {
+                break;
+            }
+            this_00.Add(pSVar6[uVar8]);
+            uVar8 = (uVar8) + (1);
+        }
+        iVar2 = this_00.Count;
+        do
+        {
+            iVar2 = (iVar2) + (-(1));
+            if ((iVar2) < (0))
+            {
+                iVar3 = this_00.Count;
+                if ((0) < (iVar3))
+                {
+                    this_01 = new();
+                    iVar2 = 0;
+                    while (true)
+                    {
+                        iVar3 = this_00.Count;
+                        if ((iVar3) <= (iVar2))
+                        {
+                            break;
+                        }
+                        pDVar7 = this_00[iVar2];
+                        this_01.Append(pDVar7);
+                        iVar3 = this_00.Count;
+                        if ((iVar2) != ((iVar3) + (-(1))))
+                        {
+                            this_01.Append("|");
+                        }
+                        iVar2 = (iVar2) + (1);
+                    }
+                    pSVar4 = this_01.ToString();
+                    LocalPlayerData.SetData_2(LocalPlayerData.Type.LOBBY_EVENT_BANNER_BADGE, pSVar4);
+                }
+                return;
+            }
+            index = 0;
+            do
+            {
+                iVar3 = GKGMEONIFJP.Count;
+                if ((iVar3) <= (index))
+                {
+                    this_00.RemoveAt(iVar2);
+                    break;
+                }
+                pDVar7 = this_00[iVar2];
+                HStack_98 = GKGMEONIFJP[index];
+                bVar1 = pDVar7.Equals(HStack_98.link);
+                index = (index) + (1);
+            } while (!(bVar1));
+        } while (true);
+    }
+
+    public void SetBanner(GameObject KPABBBGBLAP, BandBanner DFAAMFBNMDF)
+    {
+        bool bVar1;
+        UIButton pUVar2;
+        UI_Lobby_Event_Banner_GridItem this_02;
+
+        var banner = DFAAMFBNMDF;
+        pUVar2 = KPABBBGBLAP.GetComponent<UIButton>();
+        var GKMEFHBPPKM = pUVar2.onClick;
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            BandBanner HStack_a0;
+
+            HStack_a0 = banner;
+            this.ClickBanner(KPABBBGBLAP, HStack_a0);
+            return;
+        });
+        var pUVar2_1 = KPABBBGBLAP.GetComponent<UI_Lobby_Event_Banner_GridItem>();
+        var pOStack_c0 = banner;
+        pUVar2_1.LJDKHLPGINF = pOStack_c0;
+        this_02 = KPABBBGBLAP.GetComponent<UI_Lobby_Event_Banner_GridItem>();
+        bVar1 = this_02.FindBannerLink(pOStack_c0);
+        this_02.ShowBadge(!bVar1);
+        return;
+    }
+
+    public void ClickBanner(GameObject KPABBBGBLAP, BandBanner DFAAMFBNMDF)
+    {
+        bool bVar1;
+        int iVar2;
+        DateTime t2;
+        DateTime DVar3;
+        List<BandBanner> pLVar4;
+        UI_Lobby_Event_Banner_GridItem pUVar5;
+        string LPBKKHLHGLP;
+        GameObject this_00;
+        BandBanner HStack_80;
+
+        bVar1 = EditorGameOption.IsValid_HiveModule;
+        if (!(bVar1))
+        {
+            return;
+        }
+        t2 = ServerTimeInfo.TempGetServerTime();
+        DVar3 = Inlined.FUN_01c33d30(DFAAMFBNMDF);
+        iVar2 = DateTime.Compare(DVar3, t2);
+        if ((iVar2) < (1))
+        {
+            DVar3 = Inlined.FUN_01c33d9c(DFAAMFBNMDF);
+            iVar2 = DateTime.Compare(DVar3, t2);
+            if ((-(1)) < (iVar2))
+            {
+                pUVar5 = KPABBBGBLAP.GetComponent<UI_Lobby_Event_Banner_GridItem>();
+                this_00 = pUVar5.ENEKFMAFFDB;
+                bVar1 = this_00.activeSelf;
+                if (bVar1)
+                {
+                    HStack_80 = DFAAMFBNMDF;
+                    this.AddBannerLink(HStack_80);
+                    this_00.SetActive(false);
+                }
+                LPBKKHLHGLP = Inlined.FUN_01c358cc(DFAAMFBNMDF);
+                HiveV4Info.CustomWebView_1(LPBKKHLHGLP, PromotionCustomType.DIRECT);
+                return;
+            }
+        }
+        pLVar4 = HiveV4Info.GetLobbyBandBanners();
+        this.IOMABNNEMMN = pLVar4;
+        this.CreateBannerList();
+        return;
     }
 }

@@ -4168,4 +4168,91 @@ public class UIUtilityClass
         return uids_result;
     }
 
+    public static bool CheckSubUI_For_InputTouch()
+    {
+        bool bVar2;
+        eSUB_UI iVar3;
+        UIManager pUVar4;
+        BaseSubUI x;
+        UI_Fading this_03;
+        Dictionary<eSUB_UI, BaseSubUI> this_00;
+        bool uVar5;
+        string this_01;
+        BaseSubUI pOVar8;
+        BaseSubUI pCVar9;
+        GameObject this_02;
+
+        pUVar4 = UIManager.Instance;
+        x = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Fading);
+        bVar2 = x != null;
+        if (bVar2)
+        {
+            pUVar4 = UIManager.Instance;
+            this_03 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Fading) as UI_Fading;
+            bVar2 = this_03.IsRunning;
+            if (bVar2)
+            {
+                return true;
+            }
+        }
+        pUVar4 = UIManager.Instance;
+        this_00 = pUVar4.GetSubUIDictionary();
+        var local_c8 = this_00.GetEnumerator();
+        var local_90 = local_c8;
+        uVar5 = local_90.MoveNext();
+        do
+        {
+            if (!uVar5)
+            {
+                return false;
+            }
+            var local_a0 = local_90.Current;
+            iVar3 = local_a0.Key;
+            if ((iVar3) != (0))
+            {
+                if ((iVar3) != eSUB_UI.UI_ChatBar)
+                {
+                    if ((iVar3) != eSUB_UI.UI_Tutorial)
+                    {
+                        if ((iVar3) != eSUB_UI.UI_Fade)
+                        {
+                            if ((iVar3) != eSUB_UI.UI_Fading)
+                            {
+                                if ((iVar3) != eSUB_UI.UI_GMSNotice)
+                                {
+                                    if ((iVar3) != eSUB_UI.UI_Popup_Reward_Simple)
+                                    {
+                                        var local_54 = local_a0.Key;
+                                        this_01 = local_54.ToString();
+                                        bVar2 = this_01.Contains("UI_Profiler_");
+                                        if (!(bVar2))
+                                        {
+                                            pOVar8 = local_a0.Value;
+                                            bVar2 = pOVar8 != null;
+                                            if (bVar2)
+                                            {
+                                                pCVar9 = local_a0.Value;
+                                                var pOVar8_1 = pCVar9.gameObject;
+                                                bVar2 = pOVar8_1 != null;
+                                                if (bVar2)
+                                                {
+                                                    this_02 = pCVar9.gameObject;
+                                                    bVar2 = this_02.activeSelf;
+                                                    if (bVar2)
+                                                    {
+                                                        return true;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            uVar5 = local_90.MoveNext();
+        } while (true);
+    }
 }

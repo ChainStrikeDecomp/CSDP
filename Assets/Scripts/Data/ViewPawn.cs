@@ -644,4 +644,17 @@ public class ViewPawn : Pawn
             yield return HNDLHAEMIJF; continue;
         }
     }
+
+    public ViewPawn GetViewPawnReference()
+    {
+        ViewPawn pVVar2 = null;
+        WeakReference pWVar3;
+
+        pWVar3 = this.GAIJGKHCPLG;
+        if ((pWVar3) != (null))
+        {
+            pVVar2 = pWVar3.Target as ViewPawn;
+        }
+        return pVVar2;
+    }
 }

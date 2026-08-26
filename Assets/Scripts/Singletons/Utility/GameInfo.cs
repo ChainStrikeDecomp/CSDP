@@ -208,6 +208,7 @@ public class GameInfo : SingletonT<GameInfo>
     public bool IsRepeatStory
     {
         get => _GJEJIJGEPEO_k__BackingField;
+        set => _GJEJIJGEPEO_k__BackingField = value;
     }
 
     public int TotalRoundCount
@@ -238,6 +239,17 @@ public class GameInfo : SingletonT<GameInfo>
 
     public GameDefine.ChapterGroup CurrentChapterGroup { get => _HKEMDKMPFJG_k__BackingField; set => _HKEMDKMPFJG_k__BackingField = value; }
     public GameDefine.ComplexType CurrentComplex { get => _KMEFIDBPIJO_k__BackingField; set => _KMEFIDBPIJO_k__BackingField = value; }
+
+    public int MaxChapterCount { get => _PDMNLHDPPEN_k__BackingField; }
+
+    public bool IsUseHiveInApp
+    {
+        get
+        {
+            if (!EditorGameOption.IsValid_HiveModule || Application.isEditor) return false;
+            return UPVersionInfo.GameIndexByAppID != 2828;
+        }
+    }
 
     public void RollbackScreenSleepTime()
     {
@@ -1899,5 +1911,116 @@ public class GameInfo : SingletonT<GameInfo>
             } while (true);
         }, true);
         return;
+    }
+
+    public void CheckLobbyShopPopup(Action BODIMOANDDD)
+    {
+        int IFCJKGHCNEB;
+        int HMJOONAPIGI;
+        bool bVar2;
+        TableManager pTVar3;
+        UserInfo this_01;
+        bool uVar6;
+        UIManager this_02;
+        UI_Limitedgoods this_03;
+        GameTableDataStr GVar9;
+
+        var afterAction = BODIMOANDDD;
+        pTVar3 = TableManager.Instance;
+        GVar9 = pTVar3.GetGameInfo(0xc35ca, 0);
+        this_01 = UserInfo.Instance;
+        var auStack_138 = this_01.UserInfoObj;
+        if ((GVar9.mValue01) <= (auStack_138.mLevel))
+        {
+            pTVar3 = TableManager.Instance;
+            bVar2 = pTVar3.IsBlockedFunctionControl("Disable_Lobbygoods_Popup");
+            if ((!(bVar2)) && ((this._PDMKPNLNOPO_k__BackingField) == (false)))
+            {
+                this._PDMKPNLNOPO_k__BackingField = true;
+                pTVar3 = TableManager.Instance;
+                var auStack_138_1 = pTVar3.GetLobbygoods();
+                var lStack_70 = auStack_138_1;
+                uVar6 = lStack_70.Equals(new DisplayProductStr());
+                if (!uVar6)
+                {
+                    this_02 = UIManager.Instance;
+                    this_03 = this_02.CreateSubUI(UIManager.eSUB_UI.UI_Limitedgoods) as UI_Limitedgoods;
+                    HMJOONAPIGI = lStack_70.mType;
+                    IFCJKGHCNEB = lStack_70.mId;
+                    this_03.Set(HMJOONAPIGI, IFCJKGHCNEB, true, () =>
+                    {
+                        if ((afterAction) != (null))
+                        {
+                            afterAction.Invoke();
+                            return;
+                        }
+                        return;
+                    });
+                    return;
+                }
+            }
+            if ((afterAction) != (null))
+            {
+                afterAction.Invoke();
+            }
+        }
+        return;
+    }
+
+    public bool IsValidChapter(ChapterIndex GKMBPABFCML, ComplexType LNIJFEPBLEF)
+    {
+        bool bVar1;
+        TableManager pTVar2;
+        bool uVar3;
+        StageStr GStack_1d0;
+
+        pTVar2 = TableManager.Instance;
+        if ((pTVar2) != (null))
+        {
+            var GStack_1d0_1 = pTVar2.GetChapter(GameDefine.ChapterType.NormalBattle, GKMBPABFCML, LNIJFEPBLEF);
+            var GStack_d8_1 = GStack_1d0_1;
+            uVar3 = Inlined.FUN_01a25100(GStack_d8_1);
+            if (uVar3)
+            {
+                pTVar2 = TableManager.Instance;
+                GStack_1d0 = pTVar2.GetStage(GStack_d8_1.mID, GameDefine.StageIndex.Stage1);
+                if ((0) < (GStack_1d0.mID))
+                {
+                    bVar1 = this.IsClearedStage(GStack_1d0.mOpen_condition, false);
+                    return bVar1;
+                }
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public bool IsAllClear(ChapterIndex GKMBPABFCML, ComplexType LNIJFEPBLEF)
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager pTVar3;
+        List<StageStr> this_00;
+        int index;
+        StageStr GStack_138;
+
+        pTVar3 = TableManager.Instance;
+        var GStack_138_1 = pTVar3.GetChapter(GameDefine.ChapterType.NormalBattle, GKMBPABFCML, LNIJFEPBLEF);
+        iVar2 = GStack_138_1.mID;
+        pTVar3 = TableManager.Instance;
+        this_00 = pTVar3.GetStageList(iVar2);
+        index = 0;
+        do
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                return true;
+            }
+            GStack_138 = this_00[index];
+            bVar1 = this.IsClearedStage(GStack_138.mID, false);
+            index = (index) + (1);
+        } while (bVar1);
+        return false;
     }
 }

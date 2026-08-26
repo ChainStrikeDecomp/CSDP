@@ -329,4 +329,163 @@ public class UI_Lobby_BackGroundCameraScroll : MonoBehaviour
             return;
         }
     }
+
+    public bool IsAbleScroll()
+    {
+        bool bVar1;
+        int iVar2;
+        UserInfo this_00;
+        UPTutorialManager this_01;
+
+        this_00 = UserInfo.Instance;
+        bVar1 = this_00.IsDoingVisit();
+        if (!(bVar1))
+        {
+            this_01 = UPTutorialManager.Instance;
+            bVar1 = this_01.IsRunning;
+            if (!(bVar1))
+            {
+                bVar1 = UIUtilityClass.CheckSubUI_For_InputTouch();
+                if (!(bVar1))
+                {
+                    if ((this.JJHHHBGJMKH) != (null))
+                    {
+                        iVar2 = this.JJHHHBGJMKH.PageIndex;
+                        return (iVar2) == (2);
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public void OnLeftMouse(Vector3 AOBHAHKJLNJ)
+    {
+        Transform pTVar3;
+        float fVar5;
+        float fVar6;
+        float max;
+        Vector3 VVar7;
+        Vector3 VVar8;
+
+        if ((this.EKJHABHFJLN.z) != (-(999.0)))
+        {
+            return;
+        }
+        VVar7.y = this.EKJHABHFJLN.y;
+        VVar7.x = this.EKJHABHFJLN.x;
+        VVar7.z = -(999.0f);
+        VVar7 = AOBHAHKJLNJ - VVar7;
+        this.EKJHABHFJLN.x = AOBHAHKJLNJ.x;
+        this.EKJHABHFJLN.y = AOBHAHKJLNJ.y;
+        this.EKJHABHFJLN.z = AOBHAHKJLNJ.z;
+        pTVar3 = this.transform;
+        VVar8 = pTVar3.localPosition;
+        fVar5 = this.mScrollRate;
+        fVar6 = this.FGKLLPAKHIJ;
+        max = this.maxPosY;
+        fVar5 = Mathf.Clamp((VVar8.y) + ((VVar7.y) * ((fVar5) * (fVar6))), 0.0f, max);
+        pTVar3 = this.transform;
+        VVar8.y = fVar5;
+        pTVar3.localPosition = VVar8;
+        HGPMCBFANHG.x = VVar8.x;
+        HGPMCBFANHG.y = fVar5;
+        HGPMCBFANHG.z = VVar8.z;
+        this.UpdateGroupContents();
+        return;
+    }
+
+    public void TickMomentum_Off()
+    {
+        bool bVar1;
+        float AKCJKKAIMDF;
+
+        AKCJKKAIMDF = Time.smoothDeltaTime;
+        bVar1 = this.MKDIDEDABEH.Tick_Off(AKCJKKAIMDF);
+        if (bVar1)
+        {
+            this.UpdatePosByMomentum(AKCJKKAIMDF);
+            return;
+        }
+        return;
+    }
+
+    public void TickMomentum_On(Vector3 AOBHAHKJLNJ)
+    {
+        XMomentumVector3 this_00;
+        float AKCJKKAIMDF;
+        Vector3 VVar2;
+        if ((this.EKJHABHFJLN.z) == (-(999.0f)))
+        {
+            AKCJKKAIMDF = Time.smoothDeltaTime;
+            if ((this.mDragEffect) == DragEffect.MomentumAndOffset)
+            {
+                VVar2 = this.EKJHABHFJLN;
+                VVar2 = AOBHAHKJLNJ - VVar2;
+                VVar2 = VVar2 * this.FGKLLPAKHIJ;
+                this.MKDIDEDABEH.Tick_On(AKCJKKAIMDF, VVar2);
+                this.OnLeftMouse(AOBHAHKJLNJ);
+                return;
+            }
+            if ((this.mDragEffect) == DragEffect.Momentum)
+            {
+                VVar2 = this.EKJHABHFJLN;
+                VVar2 = AOBHAHKJLNJ - VVar2;
+                VVar2 = VVar2 * this.FGKLLPAKHIJ;
+                this_00 = this.MKDIDEDABEH;
+                this.EKJHABHFJLN.x = AOBHAHKJLNJ.x;
+                this.EKJHABHFJLN.y = AOBHAHKJLNJ.y;
+                this.EKJHABHFJLN.z = AOBHAHKJLNJ.z;
+                this_00.Tick_On(AKCJKKAIMDF, VVar2);
+                this.UpdatePosByMomentum(AKCJKKAIMDF);
+                return;
+            }
+        }
+        return;
+    }
+
+    public bool IsAbleFlick()
+    {
+        bool bVar1;
+        Transform this_00;
+        Vector3 VVar2;
+
+        bVar1 = this.IsAbleScroll();
+        if (bVar1)
+        {
+            this_00 = this.transform;
+            VVar2 = this_00.localPosition;
+            bVar1 = (VVar2.y) <= (0.1f);
+        }
+        else
+        {
+            bVar1 = true;
+        }
+        return bVar1;
+    }
+
+    public void UpdatePosByMomentum(float CKFEIBPGKEP)
+    {
+        Transform pTVar1;
+        float fVar3;
+        float max;
+        Vector3 VVar4;
+        Vector3 VVar5;
+
+        VVar4 = this.MKDIDEDABEH.velocity;
+        VVar4 = VVar4 * CKFEIBPGKEP;
+        pTVar1 = this.transform;
+        VVar5 = pTVar1.localPosition;
+        fVar3 = this.mMomentumRate;
+        max = this.maxPosY;
+        fVar3 = Mathf.Clamp((VVar5.y) + ((VVar4.y) * (fVar3)), 0.0f, max);
+        pTVar1 = this.transform;
+        VVar5.y = fVar3;
+        pTVar1.localPosition = VVar5;
+        HGPMCBFANHG.x = VVar5.x;
+        HGPMCBFANHG.y = fVar3;
+        HGPMCBFANHG.z = VVar5.z;
+        this.UpdateGroupContents();
+        return;
+    }
 }

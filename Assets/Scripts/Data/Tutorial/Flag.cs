@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static GameDefine;
 
 namespace Tutorial
 {
@@ -47,6 +48,7 @@ namespace Tutorial
         public static bool IsValidAutoState { get => _PMHDFJMAKCL_k__BackingField; set => _PMHDFJMAKCL_k__BackingField = value; }
         public static bool IsReturnEnemyTurnInBattle { get => _KJEEILMGLGL_k__BackingField; set => _KJEEILMGLGL_k__BackingField = value; }
         public static bool IsSkipPrequelBattle { get => _KFGMFFKJAPJ_k__BackingField; set => _KFGMFFKJAPJ_k__BackingField = value; }
+        public static ChapterType CurrentChapterType { get => _JHIMBBJNAKN_k__BackingField; set => _JHIMBBJNAKN_k__BackingField = value; }
 
         public static void Init()
         {

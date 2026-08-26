@@ -209,11 +209,14 @@ public class UI_Lobby_Chapter
                     {
                         this_03 = UPSceneManager.Instance;
                         // binds CAAEMJPJKCJ, UI_Lobby_Chapter_c__Goto_Awaken_Material_b__11_0
-                        this_03.BeginFade(UI_Lobby_Chapter_c_DisplayClass11_0__Goto_Awaken_Material_b__1, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                        this_03.BeginFade(() =>
+                        {
+                            UI_Lobby_Chapter_c__Goto_Awaken_Material_b__11_0(CAAEMJPJKCJ);
+                        }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
                     }
                     else
                     {
-                        UI_Lobby_Chapter_c__Goto_Awaken_Material_b__11_0.Invoke(CAAEMJPJKCJ);
+                        UI_Lobby_Chapter_c__Goto_Awaken_Material_b__11_0(CAAEMJPJKCJ);
                     }
                 }
             }
@@ -229,6 +232,15 @@ public class UI_Lobby_Chapter
             this_02 = CommonMessageBox.Instance;
             this_02.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
         }
+        return;
+    }
+
+    private void UI_Lobby_Chapter_c__Goto_Awaken_Material_b__11_0(bool MOAOLPHMFKG)
+    {
+        UIManager this_00;
+        this_00 = UIManager.Instance;
+        this_00.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Awaken);
+        SoundHelper.Play("bg_adventure", 0.0f);
         return;
     }
 
@@ -349,4 +361,29 @@ public class UI_Lobby_Chapter
         SoundHelper.Play("bg_adventure", 0.0f);
         return;
     }
+
+    public void ShowNotEnoughLevel(ChapterStr PGMCCKBHNJN)
+    {
+        TableManager pTVar2;
+        List<StageStr> this_00;
+        CommonMessageBox this_01;
+        string pSVar3;
+        int local_13c;
+        StageStr GStack_138;
+
+        pTVar2 = TableManager.Instance;
+        this_00 = pTVar2.GetStageList(PGMCCKBHNJN.mID);
+        if (((this_00) != (null)) && 0 < this_00.Count)
+        {
+            GStack_138 = this_00[0];
+            this_01 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            pSVar3 = pTVar2.GetDescription("lack_level_dungeon_enter");
+            local_13c = GStack_138.mOpen_condition_level;
+            pSVar3 = UtilityClass.StrFormat(pSVar3, local_13c);
+            this_01.ShowOk(pSVar3, string.Empty, string.Empty, null);
+        }
+        return;
+    }
+
 }

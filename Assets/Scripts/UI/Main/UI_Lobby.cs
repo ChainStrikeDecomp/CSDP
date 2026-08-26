@@ -11,6 +11,7 @@ using static EventDelegate;
 using static GameDefine;
 using static hive.ResultAPI;
 using static UIManager;
+using static UPResourceManager;
 
 public class UI_Lobby : BaseMainUI
 {
@@ -360,7 +361,149 @@ public class UI_Lobby : BaseMainUI
                         bVar1 = this_04.IsDoingVisit();
                         if (!(bVar1))
                         {
-                            NetworkManager.Instance.SendPacket<HttpData_AttendanceReward>(new(), UI_Lobby__RequestOneShotItems_b__164_0, false);
+                            NetworkManager.Instance.SendPacket<HttpData_AttendanceReward>(new(), (IHDIMAPMCNH) =>
+                            {
+                                bool bVar2;
+                                int KMJIGEAELGD;
+                                UPTutorialManager this_00;
+                                object pUVar3;
+                                UIManager pUVar4;
+                                UI_Login_Reward_Popup this_01;
+                                TableManager pTVar5;
+                                UI_Popup_Update this_02;
+                                GameInfo this_03;
+                                string pSVar6;
+                                int iStack_34;
+
+                                this_00 = UPTutorialManager.Instance;
+                                bVar2 = this_00.IsRunning;
+                                if (bVar2)
+                                {
+                                    return;
+                                }
+                                bVar2 = EditorGameOption.IsValid_HiveModule;
+                                if (bVar2)
+                                {
+                                    HiveV4Info.TryInappRestore((PGCBADOMOKE) =>
+                                    {
+                                        CommonMessageBox this_00;
+                                        TableManager pTVar1;
+                                        string NIALLLEJJJA;
+                                        string AHFAENKFOJE;
+                                        string AACDGMKJPIM;
+
+                                        if (!(PGCBADOMOKE))
+                                        {
+                                            return;
+                                        }
+                                        this_00 = CommonMessageBox.Instance;
+                                        pTVar1 = TableManager.Instance;
+                                        NIALLLEJJJA = pTVar1.GetDescription("server_msg0036");
+                                        AACDGMKJPIM = String.Empty;
+                                        pTVar1 = TableManager.Instance;
+                                        AHFAENKFOJE = pTVar1.GetDescription("common0003");
+                                        this_00.ShowOk(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, null);
+                                        return;
+                                    }, false);
+                                }
+                                pUVar3 = IHDIMAPMCNH["popup"];
+                                bVar2 = Convert.ToBoolean(pUVar3);
+                                if (!(bVar2))
+                                {
+                                    pTVar5 = TableManager.Instance;
+                                    bVar2 = pTVar5.IsNewApp();
+                                    if (!(bVar2))
+                                    {
+                                        this.FEEMAHMHBHB = true;
+                                        if ((this.PEBLNNGJNIM) == (false))
+                                        {
+                                            return;
+                                        }
+                                        this.FEEMAHMHBHB = false;
+                                        this_03 = GameInfo.Instance;
+                                        this_03.CheckLobbyShopPopup(() =>
+                                        {
+                                            bool bVar1;
+                                            int iVar2;
+                                            UPTutorialManager this_00;
+                                            GameInfo this_01;
+                                            bVar1 = EditorGameOption.IsValid_HiveModule;
+                                            if (bVar1)
+                                            {
+                                                bVar1 = LocalPlayerData.GetBool(LocalPlayerData.Type.ENABLED_REVIEW);
+                                                if (bVar1)
+                                                {
+                                                    this_00 = UPTutorialManager.Instance;
+                                                    bVar1 = this_00.IsCleared(0x3fc);
+                                                    if (bVar1)
+                                                    {
+                                                        this_01 = GameInfo.Instance;
+                                                        iVar2 = this_01.ContentsSceneChangedCount;
+                                                        if ((0) < (iVar2))
+                                                        {
+                                                            Promotion.showNativeReview();
+                                                            LocalPlayerData.SetData_1(LocalPlayerData.Type.ENABLED_REVIEW, false);
+                                                            return;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            return;
+                                        });
+                                        return;
+                                    }
+                                    pUVar4 = UIManager.Instance;
+                                    this_02 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Update) as UI_Popup_Update;
+                                    pTVar5 = TableManager.Instance;
+                                    pSVar6 = pTVar5.GetFindNewPatchDesId();
+                                    this_02.Init(pSVar6, () =>
+                                    {
+                                        bool bVar1;
+                                        int iVar2;
+                                        UPTutorialManager this_00;
+                                        GameInfo this_01;
+                                        bVar1 = EditorGameOption.IsValid_HiveModule;
+                                        if (bVar1)
+                                        {
+                                            bVar1 = LocalPlayerData.GetBool(LocalPlayerData.Type.ENABLED_REVIEW);
+                                            if (bVar1)
+                                            {
+                                                this_00 = UPTutorialManager.Instance;
+                                                bVar1 = this_00.IsCleared(0x3fc);
+                                                if (bVar1)
+                                                {
+                                                    this_01 = GameInfo.Instance;
+                                                    iVar2 = this_01.ContentsSceneChangedCount;
+                                                    if ((0) < (iVar2))
+                                                    {
+                                                        Promotion.showNativeReview();
+                                                        LocalPlayerData.SetData_1(LocalPlayerData.Type.ENABLED_REVIEW, false);
+                                                        return;
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        return;
+                                    });
+                                }
+                                pUVar3 = IHDIMAPMCNH["day"];
+                                KMJIGEAELGD = Convert.ToInt32(pUVar3);
+                                pUVar4 = UIManager.Instance;
+                                this_01 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Login_Reward_Popup) as UI_Login_Reward_Popup;
+                                bVar2 = this_01 != null;
+                                if (bVar2)
+                                {
+                                    if (((KMJIGEAELGD) - (1U)) < (0x1c))
+                                    {
+                                        this_01.Show(KMJIGEAELGD, true);
+                                        return;
+                                    }
+                                    iStack_34 = KMJIGEAELGD;
+                                    pSVar6 = UtilityClass.StrFormat("ì??ë²?ì??ì?? ì£¼ë?? ì?¼ì?¼ ë³´ì?? ì ?ë³´ê°? ì??ëª»ë??ì??ì?µë??ë?¤. acquired_id:{0}", iStack_34);
+                                    UtilityClass.DeviceTestLogger(pSVar6, string.Empty);
+                                }
+                                return;
+                            }, false);
                             return;
                         }
                     }
@@ -406,7 +549,11 @@ public class UI_Lobby : BaseMainUI
             {
                 UtilityClass.SetActiveSafe(pGVar3, true);
                 GKMEFHBPPKM = this.EFDMIDFMKML.onClick;
-                EventDelegate.Set(GKMEFHBPPKM, UI_Lobby__RefreshArenaInfo_b__151_0);
+                EventDelegate.Set(GKMEFHBPPKM, () =>
+                {
+                    this.ClickChapter(GameDefine.ChapterType.RealTime_PVP, false, true);
+                    return;
+                });
                 pTVar5 = this.EFDMIDFMKML.transform;
                 pTVar5 = pTVar5.Find("Label");
                 pUVar6 = pTVar5.GetComponent<UILabel>();
@@ -458,10 +605,221 @@ public class UI_Lobby : BaseMainUI
             this_02.ShowLobbyType();
             pNVar4 = NetworkManager.Instance;
             pHVar5 = new HttpData_SetRefreshLobbyInfo();
-            pNVar4.SendPacket<HttpData_SetRefreshLobbyInfo>(pHVar5, UI_Lobby__RefreshLobbyInfo_b__117_0, false);
+            pNVar4.SendPacket(pHVar5, (KPKFOPLHEJN) =>
+            {
+                bool bVar3;
+                int iVar4;
+                int HJCIPBFJJEP;
+                eMAIN_UI UVar5;
+                UserInfo pUVar6;
+                object pUVar7;
+                UserInfo pPVar8;
+                GameInfo this_00;
+                PvPManager this_01;
+                List<BattleDeckObj> this_02;
+                GameObject this_03;
+                GameObject this_04;
+                bool uVar10;
+                WorldBossAttackManager this_05;
+                Dictionary<string, object> KPKFOPLHEJN_00;
+                UIManager pUVar11;
+                UI_Lobby x;
+                DateTime DStack_58;
+
+                bVar3 = KPKFOPLHEJN.ContainsKey("mail_count");
+                if (bVar3)
+                {
+                    pUVar6 = UserInfo.Instance;
+                    pUVar7 = KPKFOPLHEJN["mail_count"];
+                    iVar4 = Convert.ToInt32(pUVar7);
+                    pUVar6.SetNewMail(iVar4);
+                }
+                bVar3 = KPKFOPLHEJN.ContainsKey("friend_request_receive_count");
+                if (bVar3)
+                {
+                    pPVar8 = UserInfo.Instance;
+                    pUVar7 = KPKFOPLHEJN["friend_request_receive_count"];
+                    iVar4 = Convert.ToInt32(pUVar7);
+                    pPVar8.FriendReceiveCount = iVar4;
+                }
+                bVar3 = KPKFOPLHEJN.ContainsKey("guild_request_receive_count");
+                if (bVar3)
+                {
+                    pPVar8 = UserInfo.Instance;
+                    pUVar7 = KPKFOPLHEJN["guild_request_receive_count"];
+                    iVar4 = Convert.ToInt32(pUVar7);
+                    pPVar8.GuildRequestCount = iVar4;
+                }
+                bVar3 = KPKFOPLHEJN.ContainsKey("guild_user");
+                if (bVar3)
+                {
+                    pUVar7 = KPKFOPLHEJN["guild_user"];
+                    if ((pUVar7) != (null))
+                    {
+                        pUVar6 = UserInfo.Instance;
+                        pUVar6.SetGuildInfo(KPKFOPLHEJN);
+                    }
+                }
+                bVar3 = KPKFOPLHEJN.ContainsKey("guild_attendance");
+                if (bVar3)
+                {
+                    pPVar8 = UserInfo.Instance;
+                    pUVar7 = KPKFOPLHEJN["guild_attendance"];
+                    iVar4 = Convert.ToInt32(pUVar7);
+                    pPVar8.GuildAttend = iVar4;
+                }
+                bVar3 = KPKFOPLHEJN.ContainsKey("special_attendance_list");
+                if (bVar3)
+                {
+                    pUVar6 = UserInfo.Instance;
+                    pUVar6.SetSpecialAttandanceObj(KPKFOPLHEJN);
+                }
+                bVar3 = KPKFOPLHEJN.ContainsKey("blue_sword");
+                if (bVar3)
+                {
+                    bVar3 = KPKFOPLHEJN.ContainsKey("red_sword");
+                    if (bVar3)
+                    {
+                        pUVar6 = UserInfo.Instance;
+                        pUVar7 = KPKFOPLHEJN["blue_sword"];
+                        iVar4 = Convert.ToInt32(pUVar7);
+                        pUVar7 = KPKFOPLHEJN["red_sword"];
+                        HJCIPBFJJEP = Convert.ToInt32(pUVar7);
+                        pUVar6.SetGuildWarSword(iVar4, HJCIPBFJJEP);
+                    }
+                }
+                bVar3 = KPKFOPLHEJN.ContainsKey("expedition_reward_cnt");
+                if (bVar3)
+                {
+                    pPVar8 = UserInfo.Instance;
+                    pUVar7 = KPKFOPLHEJN["expedition_reward_cnt"];
+                    iVar4 = Convert.ToInt32(pUVar7);
+                    pPVar8.mExpeditionRewardCount = iVar4;
+                }
+                this.GMEIIKOGMFO.CheckSpecialLoginReward();
+                pUVar6 = UserInfo.Instance;
+                pUVar6.SetLevelupPackageList(KPKFOPLHEJN);
+                pUVar6 = UserInfo.Instance;
+                pUVar6.SetMagicShopObj(KPKFOPLHEJN);
+                pUVar6 = UserInfo.Instance;
+                pUVar6.SetShopObjList(KPKFOPLHEJN);
+                pUVar6 = UserInfo.Instance;
+                pUVar6.SetGmsHotTimeEvent(KPKFOPLHEJN);
+                this.PEBLNNGJNIM = true;
+                this.LimitedgoodsSetting();
+                if ((this.FEEMAHMHBHB) != (false))
+                {
+                    this.FEEMAHMHBHB = false;
+                    this_00 = GameInfo.Instance;
+                    this_00.CheckLobbyShopPopup(null);
+                }
+                this.SetShopBadge();
+                if ((this.MNKHPMGADML) != (null))
+                {
+                    this_01 = PvPManager.Instance;
+                    this_02 = this_01.GetBattleDeckObjs();
+                    iVar4 = this_02.Count;
+                    this_03 = this.MNKHPMGADML[9];
+                    this_04 = this_03.gameObject;
+                    this_04.SetActive((iVar4) == (0));
+                    this.GuildLockSetting();
+                }
+                pUVar6 = UserInfo.Instance;
+                pUVar6.SetUserBoosterObj(KPKFOPLHEJN);
+                bVar3 = KPKFOPLHEJN.ContainsKey("world_boss_attack_info");
+                if (!(bVar3))
+                {
+                    bVar3 = KPKFOPLHEJN.ContainsKey("event_goods_type");
+                    if (bVar3)
+                    {
+                        pPVar8 = UserInfo.Instance;
+                        pUVar7 = KPKFOPLHEJN["event_goods_type"];
+                        iVar4 = Convert.ToInt32(pUVar7);
+                    }
+                    else
+                    {
+                        pPVar8 = UserInfo.Instance;
+                        DStack_58 = ServerTimeInfo.GetServerCurrentTime(true);
+                        iVar4 = DStack_58.Month;
+                    }
+                    pPVar8.mEventGoodsType = iVar4;
+                    return;
+                }
+                pUVar7 = KPKFOPLHEJN["world_boss_attack_info"];
+                uVar10 = pUVar7.Equals(null);
+                if (uVar10)
+                {
+                    bVar3 = KPKFOPLHEJN.ContainsKey("event_goods_type");
+                    if (bVar3)
+                    {
+                        pPVar8 = UserInfo.Instance;
+                        pUVar7 = KPKFOPLHEJN["event_goods_type"];
+                        iVar4 = Convert.ToInt32(pUVar7);
+                    }
+                    else
+                    {
+                        pPVar8 = UserInfo.Instance;
+                        DStack_58 = ServerTimeInfo.GetServerCurrentTime(true);
+                        iVar4 = DStack_58.Month;
+                    }
+                    pPVar8.mEventGoodsType = iVar4;
+                    return;
+                }
+                this_05 = WorldBossAttackManager.Instance;
+                KPKFOPLHEJN_00 = KPKFOPLHEJN["world_boss_attack_info"] as Dictionary<string, object>;
+                var uStack_a8 = this_05.ParseWorldBossAttackSeasonObj(KPKFOPLHEJN_00);
+                pUVar11 = UIManager.Instance;
+                UVar5 = pUVar11.GetCurrentMainUiType();
+                if ((UVar5) != (UIManager.eMAIN_UI.UI_Lobby))
+                {
+                    bVar3 = KPKFOPLHEJN.ContainsKey("event_goods_type");
+                    if (bVar3)
+                    {
+                        pPVar8 = UserInfo.Instance;
+                        pUVar7 = KPKFOPLHEJN["event_goods_type"];
+                        iVar4 = Convert.ToInt32(pUVar7);
+                    }
+                    else
+                    {
+                        pPVar8 = UserInfo.Instance;
+                        DStack_58 = ServerTimeInfo.GetServerCurrentTime(true);
+                        iVar4 = DStack_58.Month;
+                    }
+                    pPVar8.mEventGoodsType = iVar4;
+                    return;
+                }
+                pUVar11 = UIManager.Instance;
+                x = pUVar11.GetCurrentMainUI() as UI_Lobby;
+                bVar3 = x != null;
+                if (bVar3)
+                {
+                    x.GMEIIKOGMFO.OpenWorldBossAttack();
+                }
+                bVar3 = KPKFOPLHEJN.ContainsKey("event_goods_type");
+                if (bVar3)
+                {
+                    pPVar8 = UserInfo.Instance;
+                    pUVar7 = KPKFOPLHEJN["event_goods_type"];
+                    iVar4 = Convert.ToInt32(pUVar7);
+                }
+                else
+                {
+                    pPVar8 = UserInfo.Instance;
+                    DStack_58 = ServerTimeInfo.GetServerCurrentTime(true);
+                    iVar4 = DStack_58.Month;
+                }
+                pPVar8.mEventGoodsType = iVar4;
+                return;
+            }, false);
             pNVar4 = NetworkManager.Instance;
             pHVar5 = new HttpData_SetRefreshSpecialMissionInfo();
-            pNVar4.SendPacket<HttpData_SetRefreshSpecialMissionInfo>(pHVar5, UI_Lobby_c__RefreshLobbyInfo_b__117_1, false);
+            pNVar4.SendPacket(pHVar5, (KPKFOPLHEJN) =>
+            {
+                UserInfo this_00;
+                this_00 = UserInfo.Instance;
+                this_00.SetSpecialMissionObj(KPKFOPLHEJN);
+                return;
+            }, false);
             this.RefreshRightButtons();
         }
         return;
@@ -3548,7 +3906,18 @@ public class UI_Lobby : BaseMainUI
                     this_00 = UIManager.Instance;
                     this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
                     this_01 = UPSceneManager.Instance;
-                    this_01.LoadSceneLobbyOther("Summon", UI_Lobby__ClickSummon_b__128_2);
+                    this_01.LoadSceneLobbyOther("Summon", () =>
+                    {
+                        LoadingTimeProfiler this_00;
+                        LoadingTimeProfiler this_01;
+
+                        this_00 = LoadingTimeProfiler.Instance;
+                        this_00.ProfilingLoad("UI_Summon Create");
+                        this.CreateMainUI(UIManager.eMAIN_UI.UI_Summon);
+                        this_01 = LoadingTimeProfiler.Instance;
+                        this_01.ProfilingLoad("UI_Summon Create");
+                        return;
+                    });
                     return;
                 }, 0.1f, true, GameDefine.ELOADING_DESCRIPTION_TYPE.SUMMON);
                 return;
@@ -4866,7 +5235,50 @@ public class UI_Lobby : BaseMainUI
                 this_00 = UIManager.Instance;
                 this_00.CreateSubUI(UIManager.eSUB_UI.UI_Block);
                 this_01 = UPSceneManager.Instance;
-                this_01.BeginFade(UI_Lobby_c_DisplayClass126_0__GotoCharacter_b__1, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                this_01.BeginFade(() =>
+                {
+                    bool bVar2;
+                    UIManager this_00;
+                    UserInfo this_01;
+                    LoadingTimeProfiler pLVar3;
+                    UI_Char this_02;
+                    TableManager this_03;
+                    UPSceneManager this_04;
+
+                    this_00 = UIManager.Instance;
+                    this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                    this_01 = UserInfo.Instance;
+                    bVar2 = this_01.IsDoingVisit();
+                    if (bVar2)
+                    {
+                        this.CreateMainUI(UIManager.eMAIN_UI.UI_Goodwill_Char);
+                        this_04 = UPSceneManager.Instance;
+                        if ((this_04) != (null))
+                        {
+                            this_04.EndFade(null, 0.5f);
+                            return;
+                        }
+                        return;
+                    }
+                    pLVar3 = LoadingTimeProfiler.Instance;
+                    pLVar3.ProfilingLoad("UI_Char Create");
+                    this_02 = this.CreateMainUI(UIManager.eMAIN_UI.UI_Char) as UI_Char;
+                    this_03 = TableManager.Instance;
+                    bVar2 = this_03.IsBlockedFunctionControl("135_7_3");
+                    if (!(bVar2))
+                    {
+                        this_02.GotoContent(nValue, nValue2);
+                    }
+                    pLVar3 = LoadingTimeProfiler.Instance;
+                    pLVar3.ProfilingLoad("UI_Char Create");
+                    this_04 = UPSceneManager.Instance;
+                    if ((this_04) != (null))
+                    {
+                        this_04.EndFade(null, 0.5f);
+                        return;
+                    }
+                    return;
+                }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
                 return;
             });
             this.StartCoroutine(routine);
@@ -5000,7 +5412,62 @@ public class UI_Lobby : BaseMainUI
         if (!(bVar1))
         {
             this.ClickBackground();
-            HiveV4Info.LoadIapV4ShopInfoInHive(UI_Lobby_c_DisplayClass198_0__ClickGoods_b__0, UI_Lobby_c__ClickGoods_b__198_1);
+            HiveV4Info.LoadIapV4ShopInfoInHive(() =>
+            {
+                GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE GVar2;
+                UI_Limitedgoods pOVar3;
+                UIManager pUVar4;
+                UI_Limitedgoods_Levelup object_00;
+
+                switch (nIndex)
+                {
+                    case 0:
+                        pUVar4 = UIManager.Instance;
+                        pOVar3 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Limitedgoods) as UI_Limitedgoods;
+                        GVar2 = this.GetLobbyRecommendDisplayType();
+                        break;
+                    case 1:
+                        pUVar4 = UIManager.Instance;
+                        pOVar3 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Limitedgoods) as UI_Limitedgoods;
+                        GVar2 = GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE.LobbyLimited;
+                        break;
+                    case 2:
+                        pUVar4 = UIManager.Instance;
+                        pOVar3 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Limitedgoods) as UI_Limitedgoods;
+                        GVar2 = GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE.LobbyMonth;
+                        break;
+                    case 3:
+                        pUVar4 = UIManager.Instance;
+                        pOVar3 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Limitedgoods) as UI_Limitedgoods;
+                        GVar2 = GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE.LoobbyWeek;
+                        break;
+                    case 4:
+                        pUVar4 = UIManager.Instance;
+                        object_00 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Limitedgoods_Levelup) as UI_Limitedgoods_Levelup;
+                        object_00.Set();
+                        return;
+                    default:
+                        return;
+                }
+                pOVar3.Set((int)GVar2, 0, false, null);
+                return;
+            }, () =>
+            {
+                CommonMessageBox this_00;
+                TableManager pTVar1;
+                string NIALLLEJJJA;
+                string AHFAENKFOJE;
+                string AACDGMKJPIM;
+
+                this_00 = CommonMessageBox.Instance;
+                pTVar1 = TableManager.Instance;
+                NIALLLEJJJA = pTVar1.GetDescription("shop0052");
+                AACDGMKJPIM = String.Empty;
+                pTVar1 = TableManager.Instance;
+                AHFAENKFOJE = pTVar1.GetDescription("common0003");
+                this_00.ShowOk(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, null);
+                return;
+            });
             return;
         }
         this_01 = CommonMessageBox.Instance;
@@ -5070,6 +5537,283 @@ public class UI_Lobby : BaseMainUI
                 UtilityClass.SetActiveSafe(pGVar3, false);
             }
         }
+        return;
+    }
+
+    public bool CheckFlick()
+    {
+        bool bVar2;
+        eSUB_UI iVar3;
+        UserInfo this_00;
+        UPTutorialManager this_01;
+        UIManager pUVar4;
+        BaseSubUI x;
+        UI_Fading this_02;
+        Dictionary<eSUB_UI, BaseSubUI> this_03;
+        bool uVar5;
+        string this_04;
+        UnityEngine.Object pOVar8;
+        Component pCVar9;
+        GameObject this_05;
+        UI_Lobby_BackGroundCameraScroll x_00;
+
+        x_00 = this.GBFBPPKBNHO;
+        bVar2 = x_00 != null;
+        if (bVar2)
+        {
+            bVar2 = this.GBFBPPKBNHO.IsAbleFlick();
+            if (!(bVar2))
+            {
+                return false;
+            }
+        }
+        this_00 = UserInfo.Instance;
+        bVar2 = this_00.IsDoingVisit();
+        if (!(bVar2))
+        {
+            this_01 = UPTutorialManager.Instance;
+            bVar2 = this_01.IsRunning;
+            if (!(bVar2))
+            {
+                pUVar4 = UIManager.Instance;
+                x = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Fading);
+                bVar2 = x != null;
+                if (bVar2)
+                {
+                    pUVar4 = UIManager.Instance;
+                    this_02 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Fading) as UI_Fading;
+                    bVar2 = this_02.IsRunning;
+                    if (bVar2)
+                    {
+                        return false;
+                    }
+                }
+                pUVar4 = UIManager.Instance;
+                this_03 = pUVar4.GetSubUIDictionary();
+                var auStack_d0 = this_03.GetEnumerator();
+                var pDStack_90 = auStack_d0;
+                uVar5 = pDStack_90.MoveNext();
+                do
+                {
+                    if (!uVar5)
+                    {
+                        bVar2 = this.GMEIIKOGMFO.IsDragingScrollView();
+                        return !(bVar2);
+                    }
+                    var auStack_a0 = pDStack_90.Current;
+                    iVar3 = auStack_a0.Key;
+                    if ((iVar3) != (0))
+                    {
+                        if ((iVar3) != eSUB_UI.UI_ChatBar)
+                        {
+                            if ((iVar3) != eSUB_UI.UI_Tutorial)
+                            {
+                                if ((iVar3) != eSUB_UI.UI_Fade)
+                                {
+                                    if ((iVar3) != eSUB_UI.UI_Fading)
+                                    {
+                                        if ((iVar3) != eSUB_UI.UI_GMSNotice)
+                                        {
+                                            if ((iVar3) != eSUB_UI.UI_Popup_Reward_Simple)
+                                            {
+                                                var uStack_a4 = auStack_a0.Key;
+                                                this_04 = uStack_a4.ToString();
+                                                bVar2 = this_04.Contains("UI_Profiler_");
+                                                if (!(bVar2))
+                                                {
+                                                    pOVar8 = auStack_a0.Value;
+                                                    bVar2 = pOVar8 != null;
+                                                    if (bVar2)
+                                                    {
+                                                        pCVar9 = auStack_a0.Value;
+                                                        pOVar8 = pCVar9.gameObject;
+                                                        bVar2 = pOVar8 != null;
+                                                        if (bVar2)
+                                                        {
+                                                            this_05 = pCVar9.gameObject;
+                                                            bVar2 = this_05.activeSelf;
+                                                            if (bVar2)
+                                                            {
+                                                                return false;
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    uVar5 = pDStack_90.MoveNext();
+                } while (true);
+            }
+        }
+        return false;
+    }
+
+    public GameObject Get3DResObj()
+    {
+        return this.KBDNFGHPPHO;
+    }
+
+    public void OnLeftMouse(Vector3 AOBHAHKJLNJ)
+    {
+        bool bVar1;
+        int iVar2;
+        UserInfo this_00;
+        float fVar3;
+        float fVar4;
+        float fVar5;
+        float fStack_44;
+
+        fStack_44 = AOBHAHKJLNJ.magnitude;
+        bVar1 = Inlined.CompareFloat(fStack_44, 0.0f);
+        if (!(bVar1))
+        {
+            iVar2 = Screen.height;
+            fVar4 = this.KEIAEFOPMNP.y;
+            this_00 = UserInfo.Instance;
+            fVar3 = this_00.Drag_Check_Gap;
+            if ((fVar3) < ((iVar2) - (fVar4)))
+            {
+                fVar4 = (AOBHAHKJLNJ.y) - (this.KEIAEFOPMNP.y);
+                var v = fVar4;
+                fVar3 = Time.realtimeSinceStartup;
+                fVar5 = this.GPPDCAOMAPI;
+                UIUtilityClass.CheckFlickMotion((fVar3) - (fVar5), Mathf.Abs(fVar4), () => this.TransformView(v < 0.0f));
+            }
+        }
+        return;
+    }
+
+    public void LimitedgoodsSetting()
+    {
+        bool bVar1;
+        GameDefine.EDISPLAY_PRODUCT_DISPLAY_TYPE GVar2;
+        int iVar3;
+        TableManager pTVar4;
+        List<DisplayProductStr> pLVar5;
+        UserInfo pUVar7;
+        GameObject pGVar8;
+        List<ShopStr> pLVar9;
+        string pSVar10;
+        string value;
+        object[] args;
+        UIButton[] pUVar12;
+        UIButton pUVar13;
+        DateTime DStack_48;
+
+        pTVar4 = TableManager.Instance;
+        pLVar5 = pTVar4.GetUnSortedDisplayProductList();
+        pUVar12 = this.GMFAJJAPHBJ;
+        pUVar13 = pUVar12[0];
+        bVar1 = pUVar13 != null;
+        if (bVar1)
+        {
+            pUVar7 = UserInfo.Instance;
+            bVar1 = pUVar7.IsDoingVisit();
+            if (!(bVar1))
+            {
+                GVar2 = this.GetLobbyRecommendDisplayType();
+                // GVar2
+                pLVar5 = pLVar5.FindAll((LGMPNDOONNL) => (EDISPLAY_PRODUCT_DISPLAY_TYPE) LGMPNDOONNL.mType == GVar2);
+                iVar3 = pLVar5.Count;
+                pUVar12 = this.GMFAJJAPHBJ;
+                pGVar8 = pUVar12[0].gameObject;
+                UtilityClass.SetActiveSafe(pGVar8, (0) < (iVar3));
+            }
+        }
+        pUVar12 = this.GMFAJJAPHBJ;
+        pUVar13 = pUVar12[1];
+        bVar1 = pUVar13 != null;
+        if (bVar1)
+        {
+            pUVar7 = UserInfo.Instance;
+            bVar1 = pUVar7.IsDoingVisit();
+            if (!(bVar1))
+            {
+                pUVar12 = this.GMFAJJAPHBJ;
+                pGVar8 = pUVar12[1].gameObject;
+                UtilityClass.SetActiveSafe(pGVar8, false);
+            }
+        }
+        pUVar12 = this.GMFAJJAPHBJ;
+        pUVar13 = pUVar12[2];
+        bVar1 = pUVar13 != null;
+        if (bVar1)
+        {
+            pUVar7 = UserInfo.Instance;
+            bVar1 = pUVar7.IsDoingVisit();
+            if (!(bVar1))
+            {
+                pUVar12 = this.GMFAJJAPHBJ;
+                pGVar8 = pUVar12[2].gameObject;
+                UtilityClass.SetActiveSafe(pGVar8, false);
+            }
+        }
+        pUVar12 = this.GMFAJJAPHBJ;
+        pUVar13 = pUVar12[3];
+        bVar1 = pUVar13 != null;
+        if (bVar1)
+        {
+            pUVar7 = UserInfo.Instance;
+            bVar1 = pUVar7.IsDoingVisit();
+            if (!(bVar1))
+            {
+                pUVar12 = this.GMFAJJAPHBJ;
+                pGVar8 = pUVar12[3].gameObject;
+                UtilityClass.SetActiveSafe(pGVar8, false);
+            }
+        }
+        pUVar12 = this.GMFAJJAPHBJ;
+        pUVar13 = pUVar12[4];
+        bVar1 = pUVar13 != null;
+        if (bVar1)
+        {
+            pUVar7 = UserInfo.Instance;
+            bVar1 = pUVar7.IsDoingVisit();
+            if (!(bVar1))
+            {
+                pTVar4 = TableManager.Instance;
+                pLVar9 = pTVar4.GetShopDisplayTable(GameDefine.Shop_Type.Levelup, GameDefine.Shop_Tab_Tmp.None);
+                iVar3 = pLVar9.Count;
+                pUVar12 = this.GMFAJJAPHBJ;
+                pGVar8 = pUVar12[4].gameObject;
+                UtilityClass.SetActiveSafe(pGVar8, (0) < (iVar3));
+            }
+        }
+        pGVar8 = this.JJDIPEAOGPL.gameObject;
+        UtilityClass.SetActiveSafe(pGVar8, true);
+        pSVar10 = LocalPlayerData.GetString(LocalPlayerData.Type.EVENT_SHOP_BADGE);
+        bVar1 = pSVar10.Equals(String.Empty);
+        if (bVar1)
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            DStack_48 = ServerTimeInfo.GetServerCurrentTime(true);
+            var uStack_54 = Inlined.FUN_013a5854(DStack_48);
+            value = Inlined.FUN_024e61d4(uStack_54);
+            bVar1 = pSVar10.Equals(value);
+            bVar1 = !(bVar1);
+        }
+        pGVar8 = this.PLCFNBKIIJN;
+        UtilityClass.SetActiveSafe(pGVar8, bVar1);
+        pTVar4 = TableManager.Instance;
+        pLVar9 = pTVar4.GetShopTable_1(GameDefine.Shop_Type.Event);
+        iVar3 = pLVar9.Count;
+        if ((iVar3) == (0))
+        {
+            args = Array.Empty<object>();
+            pSVar10 = string.Format("no product in shop table", args);
+            LogClass.DebugLog(pSVar10, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+            pGVar8 = this.JJDIPEAOGPL.gameObject;
+            UtilityClass.SetActiveSafe(pGVar8, false);
+        }
+        this.RepositionLeftButton();
         return;
     }
 }
