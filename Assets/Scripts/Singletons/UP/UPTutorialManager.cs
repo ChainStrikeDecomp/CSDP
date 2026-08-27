@@ -21,6 +21,14 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
     private int _PLLHELAKEAM_k__BackingField;
 
     public static int SystemDelayValue { get => _DMJJDNOFCDN_k__BackingField; set => _DMJJDNOFCDN_k__BackingField = value; }
+    public bool HasTarget
+    {
+        get
+        {
+            if (!IsRunning) return false;
+            return AAJDGFMBEOC.HasTarget;
+        }
+    }
 
     public bool IsRunning
     {

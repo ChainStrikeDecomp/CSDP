@@ -25,6 +25,11 @@ namespace Quest
             PFCELJJIAIJ = new();
         }
 
+        public static int AllClearID
+        {
+            get => JCNLENIGIDB;
+        }
+
         public static void Update(Dictionary<string, object> GDCDAPAAKAG)
         {
             List<object> pUVar2;
@@ -1127,6 +1132,764 @@ namespace Quest
                 uStack_60.mID = 0;
             }
             return uStack_60.mID;
+        }
+
+        public static void CaptureProgressingMainQuest()
+        {
+            QuestMainStr GStack_70;
+
+            GStack_70 = Manager.GetFocusedQuest(false);
+            KDOPJHHICBB = GStack_70;
+            return;
+        }
+
+        public static QuestMainStr GetCapturedMainQuest()
+        {
+            return KDOPJHHICBB;
+        }
+
+        public static QuestMainStr GetFocusedQuest(bool PBNNNGJCKJI)
+        {
+            bool bVar1;
+            int iVar2;
+            List<QuestMainStr> pLVar3;
+            ChapterIndex GKMBPABFCML;
+            int index;
+            QuestMainStr local_b0;
+
+            GKMBPABFCML = GameDefine.ChapterIndex.Chapter1;
+            do
+            {
+                pLVar3 = Main.Gets(GKMBPABFCML);
+                pLVar3 = pLVar3.FindAll((JPEPGIHBKDG) =>
+                {
+                    bool bVar1;
+
+                    bVar1 = JPEPGIHBKDG.mType.Equals(MainQuestType.Main);
+                    return bVar1;
+                });
+                index = 0;
+                while (true)
+                {
+                    iVar2 = pLVar3.Count;
+                    if ((iVar2) <= (index))
+                    {
+                        break;
+                    }
+                    local_b0 = pLVar3[index];
+                    iVar2 = local_b0.mID;
+                    bVar1 = Manager.IsIng(iVar2);
+                    if (bVar1)
+                    {
+                        return pLVar3[index];
+                    }
+                    index = (index) + (1);
+                }
+                GKMBPABFCML = (GKMBPABFCML) + 1;
+            } while ((GKMBPABFCML) != (GameDefine.ChapterIndex.MAX));
+            if (PBNNNGJCKJI)
+            {
+                pLVar3 = Main.Gets(GameDefine.ChapterIndex.Chapter8);
+                pLVar3 = pLVar3.FindAll((JPEPGIHBKDG) =>
+                {
+                    bool bVar1;
+
+                    bVar1 = JPEPGIHBKDG.mType.Equals(MainQuestType.Main);
+                    return bVar1;
+                });
+                if (((pLVar3) != (null)) && pLVar3.Count != 0)
+                {
+                    index = 0;
+                    return pLVar3[index];
+                }
+            }
+            return new();
+        }
+
+        public static bool IsComplete(int DACPJPKFMAG)
+        {
+            bool bVar1;
+
+            if ((DACPJPKFMAG) == (0))
+            {
+                bVar1 = true;
+            }
+            else
+            {
+                var local_78 = Get(DACPJPKFMAG);
+                var local_50 = local_78;
+                bVar1 = Inlined.FUN_01b27b14(local_50);
+            }
+            return bVar1;
+        }
+
+        public static bool IsIng(int DACPJPKFMAG)
+        {
+            bool bVar1;
+
+            if ((DACPJPKFMAG) == (0))
+            {
+                bVar1 = true;
+            }
+            else
+            {
+                var local_78 = Manager.Get(DACPJPKFMAG);
+                var local_50 = local_78;
+                bVar1 = Inlined.FUN_01b27aa8(local_50);
+            }
+            return bVar1;
+        }
+
+        public static List<QuestAchievementObj> GetsForTemp(WorkType ANCPINIMGLI, long IAMCPHFLFLO)
+        {
+            List<QuestAchievementObj> pLVar1;
+            
+            var wType = ANCPINIMGLI;
+            var ValidDateTick = IAMCPHFLFLO;
+            pLVar1 = GINANJDKLAK;
+            pLVar1 = pLVar1.FindAll((JPEPGIHBKDG) =>
+            {
+                bool bVar1;
+                bool uVar4;
+                long lVar6;
+                long POLJIIDCPPP;
+                long lVar7;
+                DateTime DStack_38;
+
+                var iStack_44 = wType;
+                uVar4 = JPEPGIHBKDG.mType.Equals(iStack_44);
+                if (!uVar4)
+                {
+                    bVar1 = false;
+                }
+                else
+                {
+                    lVar7 = ValidDateTick;
+                    if ((lVar7) == (0))
+                    {
+                        bVar1 = true;
+                    }
+                    else
+                    {
+                        POLJIIDCPPP = JPEPGIHBKDG.mInsert_time;
+                        DStack_38 = ServerTimeInfo.GetTimeStamp(POLJIIDCPPP, true);
+                        lVar6 = Inlined.FUN_013a57a8(DStack_38);
+                        bVar1 = (0) < ((lVar7) - (lVar6));
+                    }
+                }
+                return bVar1;
+            });
+            return pLVar1;
+        }
+
+        public static void ReqRewardLimited(int DACPJPKFMAG, string GKPINPJNDFO)
+        {
+            NetworkManager this_00;
+            HttpData_GetDailyQuestReward this_01;
+            
+            var goal_desc = GKPINPJNDFO;
+            this_00 = NetworkManager.Instance;
+            this_01 = new(DACPJPKFMAG);
+            this_00.SendPacket<HttpData_GetDailyQuestReward>(this_01, (GDCDAPAAKAG) =>
+            {
+                bool bVar4;
+                int iVar5;
+                Dictionary<string, object> GDCDAPAAKAG_00;
+                UIManager pUVar6;
+                UI_Popup_Reward this_00;
+                UI_Popup_Reward_Simple this_01;
+                TableManager pTVar7;
+                string GAFAKDPMIEG;
+                string JOPFAMBEBEI;
+                UserInfo pUVar8;
+                CommonMessageBox pCVar9;
+                List<RewardItemObj.Item> this_02;
+                int index;
+                RewardItemObj LDINNJBBFJJ;
+
+                if (((GDCDAPAAKAG) == (null)) || !GDCDAPAAKAG.ContainsKey("reward_obj"))
+                {
+                    pCVar9 = CommonMessageBox.Instance;
+                    if ((pCVar9) != (null))
+                    {
+                        pCVar9.ShowDebug("HttpData_GetDailyQuestReward ì??ë?µ ì?¤ë¥?", "dictionary ê°? null ì?´ê±°ë?? reward_obj í?¤ê°?ì?? ì??ë²?ì??ì?? ì??ì¤¬ë?¤.");
+                        return;
+                    }
+                }
+                GDCDAPAAKAG_00 = GDCDAPAAKAG["reward_obj"] as Dictionary<string, object>;
+                LDINNJBBFJJ = ServerObjectParser.ParseRewardItemObj(GDCDAPAAKAG_00, false);
+                this_02 = LDINNJBBFJJ.mReward_item_obj_list;
+                var uVar1 = (LDINNJBBFJJ.mItemType);
+                if ((uVar1) == EGAME_GOODS_TYPE.CHAR)
+                {
+                    pTVar7 = TableManager.Instance;
+                    var auStack_198 = this_02[0];
+                    var GStack_258 = pTVar7.GetCharacterTable(auStack_198.mCharObj.mUID);
+                    if ((GStack_258.mMaterial_type) != (0))
+                    {
+                        pUVar6 = UIManager.Instance;
+                        this_01 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Simple) as UI_Popup_Reward_Simple;
+                        this_01.Init(LDINNJBBFJJ, false, 0, null);
+                        if (((this_02) == (null)) || this_02.Count == 0)
+                        {
+                            pCVar9 = CommonMessageBox.Instance;
+                            pCVar9.ShowDebug("HttpData_GetDailyQuestReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                        }
+                        else
+                        {
+                            iVar5 = this_02.Count;
+                            if ((0) < (iVar5))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    uVar1 = LDINNJBBFJJ.mItemType;
+                                    if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_2 = this_02[index];
+                                        var GStack_360 = auStack_198_2.mEquipObj;
+                                        pUVar8.AddNewEquip(GStack_360);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_2 = this_02[index];
+                                        pUVar8.AddItemObj(auStack_198_2.mItemObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_2 = this_02[index];
+                                        var GStack_258_2 = auStack_198_2;
+                                        var GStack_318 = GStack_258_2;
+                                        pUVar8.AddNewChar(GStack_318.mCharObj);
+                                    }
+                                    index = (index) + (1);
+                                    iVar5 = this_02.Count;
+                                } while ((index) < (iVar5));
+                            }
+                        }
+                        return;
+                    }
+                    pUVar6 = UIManager.Instance;
+                    this_00 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+                    bVar4 = this_00 != null;
+                    if (!(bVar4))
+                    {
+                        if (((this_02) == (null)) || this_02.Count == 0)
+                        {
+                            pCVar9 = CommonMessageBox.Instance;
+                            pCVar9.ShowDebug("HttpData_GetDailyQuestReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                        }
+                        else
+                        {
+                            iVar5 = this_02.Count;
+                            if ((0) < (iVar5))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    uVar1 = LDINNJBBFJJ.mItemType;
+                                    if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_1 = this_02[index];
+                                        var GStack_360 = auStack_198_1.mEquipObj;
+                                        pUVar8.AddNewEquip(GStack_360);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_1 = this_02[index];
+                                        pUVar8.AddItemObj(auStack_198_1.mItemObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_1 = this_02[index];
+                                        var GStack_258_1 = auStack_198_1;
+                                        var GStack_318 = GStack_258_1;
+                                        pUVar8.AddNewChar(GStack_318.mCharObj);
+                                    }
+                                    index = (index) + (1);
+                                    iVar5 = this_02.Count;
+                                } while ((index) < (iVar5));
+                            }
+                        }
+                        return;
+                    }
+                }
+                else
+                {
+                    if ((uVar1) != EGAME_GOODS_TYPE.EQUIPMENT)
+                    {
+                        pUVar6 = UIManager.Instance;
+                        this_01 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Simple) as UI_Popup_Reward_Simple;
+                        this_01.Init(LDINNJBBFJJ, false, 0, null);
+                        if (((this_02) == (null)) || this_02.Count == 0)
+                        {
+                            pCVar9 = CommonMessageBox.Instance;
+                            pCVar9.ShowDebug("HttpData_GetDailyQuestReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                        }
+                        else
+                        {
+                            iVar5 = this_02.Count;
+                            if ((0) < (iVar5))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    uVar1 = LDINNJBBFJJ.mItemType;
+                                    if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        var GStack_360 = auStack_198.mEquipObj;
+                                        pUVar8.AddNewEquip(GStack_360);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        pUVar8.AddItemObj(auStack_198.mItemObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        var GStack_258 = auStack_198;
+                                        var GStack_318 = GStack_258;
+                                        pUVar8.AddNewChar(GStack_318.mCharObj);
+                                    }
+                                    index = (index) + (1);
+                                    iVar5 = this_02.Count;
+                                } while ((index) < (iVar5));
+                            }
+                        }
+                        return;
+                    }
+                    pUVar6 = UIManager.Instance;
+                    this_00 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+                    bVar4 = this_00 != null;
+                    if (!(bVar4))
+                    {
+                        if (((this_02) == (null)) || this_02.Count == 0)
+                        {
+                            pCVar9 = CommonMessageBox.Instance;
+                            pCVar9.ShowDebug("HttpData_GetDailyQuestReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                        }
+                        else
+                        {
+                            iVar5 = this_02.Count;
+                            if ((0) < (iVar5))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    uVar1 = LDINNJBBFJJ.mItemType;
+                                    if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        var GStack_360 = auStack_198.mEquipObj;
+                                        pUVar8.AddNewEquip(GStack_360);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        pUVar8.AddItemObj(auStack_198.mItemObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        var GStack_258 = auStack_198;
+                                        var GStack_318 = GStack_258;
+                                        pUVar8.AddNewChar(GStack_318.mCharObj);
+                                    }
+                                    index = (index) + (1);
+                                    iVar5 = this_02.Count;
+                                } while ((index) < (iVar5));
+                            }
+                        }
+                        return;
+                    }
+                }
+                pTVar7 = TableManager.Instance;
+                GAFAKDPMIEG = pTVar7.GetDescription("quest_btn_0003");
+                pTVar7 = TableManager.Instance;
+                JOPFAMBEBEI = pTVar7.GetDescription("quest_txt_0007");
+                this_00.Init(GAFAKDPMIEG, JOPFAMBEBEI, LDINNJBBFJJ, null, 0, goal_desc);
+            LAB_017e0a2c:
+                if (((this_02) == (null)) || this_02.Count == 0)
+                {
+                    pCVar9 = CommonMessageBox.Instance;
+                    pCVar9.ShowDebug("HttpData_GetDailyQuestReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                }
+                else
+                {
+                    iVar5 = this_02.Count;
+                    if ((0) < (iVar5))
+                    {
+                        index = 0;
+                        do
+                        {
+                            uVar1 = LDINNJBBFJJ.mItemType;
+                            if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                            {
+                                pUVar8 = UserInfo.Instance;
+                                var auStack_198 = this_02[index];
+                                var GStack_360 = auStack_198.mEquipObj;
+                                pUVar8.AddNewEquip(GStack_360);
+                            }
+                            else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                            {
+                                pUVar8 = UserInfo.Instance;
+                                var auStack_198 = this_02[index];
+                                pUVar8.AddItemObj(auStack_198.mItemObj);
+                            }
+                            else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                            {
+                                pUVar8 = UserInfo.Instance;
+                                var auStack_198 = this_02[index];
+                                var GStack_258 = auStack_198;
+                                var GStack_318 = GStack_258;
+                                pUVar8.AddNewChar(GStack_318.mCharObj);
+                            }
+                            index = (index) + (1);
+                            iVar5 = this_02.Count;
+                        } while ((index) < (iVar5));
+                    }
+                }
+                return;
+            }, true);
+            return;
+        }
+
+        public static bool IsClear(int DACPJPKFMAG)
+        {
+            bool bVar1;
+
+            if ((DACPJPKFMAG) == (0))
+            {
+                bVar1 = true;
+            }
+            else
+            {
+                var local_78 = Manager.Get(DACPJPKFMAG);
+                var local_50 = local_78;
+                bVar1 = Inlined.FUN_01b27ae4(local_50);
+            }
+            return bVar1;
+        }
+
+        public static int ProcessRate(int DACPJPKFMAG)
+        {
+            int iVar1;
+            int iVar2;
+            int iVar3;
+            bool uVar4;
+
+            var auStack_78 = Manager.Get(DACPJPKFMAG);
+            var uStack_50 = auStack_78;
+            uVar4 = Inlined.FUN_01b27a98(uStack_50);
+            if (!uVar4)
+            {
+                iVar3 = 0;
+            }
+            else
+            {
+                iVar1 = uStack_50.mCondition_Value;
+                iVar2 = uStack_50.mGoalValue;
+                iVar3 = Mathf.RoundToInt(((iVar1) / ((float)iVar2)) * (100.0f));
+            }
+            return iVar3;
+        }
+
+        public static void ReqReward(int DACPJPKFMAG, string GKPINPJNDFO)
+        {
+            NetworkManager this_00;
+            HttpData_GetQuestAchievementReward this_01;
+            
+            var goal_desc = GKPINPJNDFO;
+            if ((DACPJPKFMAG) < (1))
+            {
+                return;
+            }
+            this_00 = NetworkManager.Instance;
+            this_01 = new(DACPJPKFMAG);
+            this_00.SendPacket<HttpData_GetQuestAchievementReward>(this_01, (GDCDAPAAKAG) =>
+            {
+                bool bVar4;
+                int iVar5;
+                Dictionary<string, object> GDCDAPAAKAG_00;
+                UIManager pUVar6;
+                UI_Popup_Reward this_00;
+                UI_Popup_Reward_Simple this_01;
+                TableManager pTVar7;
+                string GAFAKDPMIEG;
+                string JOPFAMBEBEI;
+                UserInfo pUVar8;
+                CommonMessageBox pCVar9;
+                List<RewardItemObj.Item> this_02;
+                int index;
+                RewardItemObj LDINNJBBFJJ;
+
+                if (((GDCDAPAAKAG) == (null)) || !GDCDAPAAKAG.ContainsKey("reward_obj"))
+                {
+                    pCVar9 = CommonMessageBox.Instance;
+                    if ((pCVar9) != (null))
+                    {
+                        pCVar9.ShowDebug("HttpData_GetQuestAchievementReward ì??ë?µ ì?¤ë¥?", "dictionary ê°? null ì?´ê±°ë?? reward_obj í?¤ê°?ì?? ì??ë²?ì??ì?? ì??ì¤¬ë?¤.");
+                        return;
+                    }
+                }
+                GDCDAPAAKAG_00 = GDCDAPAAKAG["reward_obj"] as Dictionary<string, object>;
+                LDINNJBBFJJ = ServerObjectParser.ParseRewardItemObj(GDCDAPAAKAG_00, false);
+                this_02 = LDINNJBBFJJ.mReward_item_obj_list;
+                var uVar1 = (LDINNJBBFJJ.mItemType);
+                if ((uVar1) == EGAME_GOODS_TYPE.CHAR)
+                {
+                    pTVar7 = TableManager.Instance;
+                    var auStack_198 = this_02[0];
+                    var GStack_258 = pTVar7.GetCharacterTable(auStack_198.mCharObj.mUID);
+                    if ((GStack_258.mMaterial_type) != (0))
+                    {
+                        pUVar6 = UIManager.Instance;
+                        this_01 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Simple) as UI_Popup_Reward_Simple;
+                        this_01.Init(LDINNJBBFJJ, false, 0, null);
+                        if (((this_02) == (null)) || this_02.Count == 0)
+                        {
+                            pCVar9 = CommonMessageBox.Instance;
+                            pCVar9.ShowDebug("HttpData_GetQuestAchievementReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                        }
+                        else
+                        {
+                            iVar5 = this_02.Count;
+                            if ((0) < (iVar5))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    uVar1 = (LDINNJBBFJJ.mItemType);
+                                    if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_2 = this_02[index];
+                                        pUVar8.AddNewEquip(auStack_198_2.mEquipObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_2 = this_02[index];
+                                        pUVar8.AddItemObj(auStack_198_2.mItemObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_2 = this_02[index];
+                                        var GStack_258_2 = auStack_198_2;
+                                        var GStack_318 = GStack_258_2;
+                                        pUVar8.AddNewChar(GStack_318.mCharObj);
+                                    }
+                                    index = (index) + (1);
+                                    iVar5 = this_02.Count;
+                                } while ((index) < (iVar5));
+                            }
+                        }
+                        return;
+                    }
+                    pUVar6 = UIManager.Instance;
+                    this_00 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+                    bVar4 = this_00 != null;
+                    if (!(bVar4))
+                    {
+                        if (((this_02) == (null)) || this_02.Count == 0)
+                        {
+                            pCVar9 = CommonMessageBox.Instance;
+                            pCVar9.ShowDebug("HttpData_GetQuestAchievementReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                        }
+                        else
+                        {
+                            iVar5 = this_02.Count;
+                            if ((0) < (iVar5))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    uVar1 = (LDINNJBBFJJ.mItemType);
+                                    if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_1 = this_02[index];
+                                        pUVar8.AddNewEquip(auStack_198_1.mEquipObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_1 = this_02[index];
+                                        pUVar8.AddItemObj(auStack_198_1.mItemObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198_1 = this_02[index];
+                                        var GStack_258_1 = auStack_198_1;
+                                        var GStack_318 = GStack_258_1;
+                                        pUVar8.AddNewChar(GStack_318.mCharObj);
+                                    }
+                                    index = (index) + (1);
+                                    iVar5 = this_02.Count;
+                                } while ((index) < (iVar5));
+                            }
+                        }
+                        return;
+                    }
+                }
+                else
+                {
+                    if ((uVar1) != EGAME_GOODS_TYPE.EQUIPMENT)
+                    {
+                        pUVar6 = UIManager.Instance;
+                        this_01 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Simple) as UI_Popup_Reward_Simple;
+                        this_01.Init(LDINNJBBFJJ, false, 0, null);
+                        if (((this_02) == (null)) || this_02.Count == 0)
+                        {
+                            pCVar9 = CommonMessageBox.Instance;
+                            pCVar9.ShowDebug("HttpData_GetQuestAchievementReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                        }
+                        else
+                        {
+                            iVar5 = this_02.Count;
+                            if ((0) < (iVar5))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    uVar1 = (LDINNJBBFJJ.mItemType);
+                                    if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        pUVar8.AddNewEquip(auStack_198.mEquipObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        pUVar8.AddItemObj(auStack_198.mItemObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        var GStack_258 = auStack_198;
+                                        var GStack_318 = GStack_258;
+                                        pUVar8.AddNewChar(GStack_318.mCharObj);
+                                    }
+                                    index = (index) + (1);
+                                    iVar5 = this_02.Count;
+                                } while ((index) < (iVar5));
+                            }
+                        }
+                        return;
+                    }
+                    pUVar6 = UIManager.Instance;
+                    this_00 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+                    bVar4 = this_00 != null;
+                    if (!(bVar4))
+                    {
+                        if (((this_02) == (null)) || this_02.Count == 0)
+                        {
+                            pCVar9 = CommonMessageBox.Instance;
+                            pCVar9.ShowDebug("HttpData_GetQuestAchievementReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                        }
+                        else
+                        {
+                            iVar5 = this_02.Count;
+                            if ((0) < (iVar5))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    uVar1 = (LDINNJBBFJJ.mItemType);
+                                    if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        pUVar8.AddNewEquip(auStack_198.mEquipObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        pUVar8.AddItemObj(auStack_198.mItemObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                                    {
+                                        pUVar8 = UserInfo.Instance;
+                                        var auStack_198 = this_02[index];
+                                        var GStack_258 = auStack_198;
+                                        var GStack_318 = GStack_258;
+                                        pUVar8.AddNewChar(GStack_318.mCharObj);
+                                    }
+                                    index = (index) + (1);
+                                    iVar5 = this_02.Count;
+                                } while ((index) < (iVar5));
+                            }
+                        }
+                        return;
+                    }
+                }
+                pTVar7 = TableManager.Instance;
+                GAFAKDPMIEG = pTVar7.GetDescription("quest_btn_0003");
+                pTVar7 = TableManager.Instance;
+                JOPFAMBEBEI = pTVar7.GetDescription("quest_txt_0007");
+                this_00.Init(GAFAKDPMIEG, JOPFAMBEBEI, LDINNJBBFJJ, null, 0, goal_desc);
+                if (((this_02) == (null)) || this_02.Count == 0)
+                {
+                    pCVar9 = CommonMessageBox.Instance;
+                    pCVar9.ShowDebug("HttpData_GetQuestAchievementReward ì??ë?µ ì?¤ë¥?", "ë³´ì?? ì??ì?´í?? ì ?ë³´ê°? ì??ë?¤");
+                }
+                else
+                {
+                    iVar5 = this_02.Count;
+                    if ((0) < (iVar5))
+                    {
+                        index = 0;
+                        do
+                        {
+                            uVar1 = (LDINNJBBFJJ.mItemType);
+                            if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                            {
+                                pUVar8 = UserInfo.Instance;
+                                var auStack_198 = this_02[index];
+                                pUVar8.AddNewEquip(auStack_198.mEquipObj);
+                            }
+                            else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                            {
+                                pUVar8 = UserInfo.Instance;
+                                var auStack_198 = this_02[index];
+                                pUVar8.AddItemObj(auStack_198.mItemObj);
+                            }
+                            else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                            {
+                                pUVar8 = UserInfo.Instance;
+                                var auStack_198 = this_02[index];
+                                var GStack_258 = auStack_198;
+                                var GStack_318 = GStack_258;
+                                pUVar8.AddNewChar(GStack_318.mCharObj);
+                            }
+                            index = (index) + (1);
+                            iVar5 = this_02.Count;
+                        } while ((index) < (iVar5));
+                    }
+                }
+                return;
+            }, true);
+            return;
         }
 
     }

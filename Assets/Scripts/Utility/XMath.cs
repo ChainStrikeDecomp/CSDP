@@ -34,4 +34,26 @@ public class XMath
         VVar1 = Vector3.Lerp(DPBAFJHLIDI, ELLGKJNGLGF, t);
         return VVar1;
     }
+
+    public static float SpringLerp(float BBIKEJDNDIL, float CKFEIBPGKEP)
+    {
+        int iVar1;
+        float fVar2;
+        fVar2 = Mathf.Min(CKFEIBPGKEP, 1.0f);
+        iVar1 = Mathf.RoundToInt((fVar2) * (1000.0f));
+        if ((iVar1) < (1))
+        {
+            fVar2 = 0.0f;
+        }
+        else
+        {
+            fVar2 = 0.0f;
+            do
+            {
+                fVar2 = Mathf.Lerp(fVar2, 1.0f, (BBIKEJDNDIL) * (0.001f));
+                iVar1 = (iVar1) + (-(1));
+            } while ((iVar1) != (0));
+        }
+        return fVar2;
+    }
 }

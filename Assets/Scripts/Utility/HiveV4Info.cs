@@ -142,4 +142,14 @@ public static class HiveV4Info
     {
         CLMJEMIFADL.Invoke(false);
     }
+
+    public static void CustomWebView_1(string LPBKKHLHGLP, PromotionCustomType LBAFOPDJGID)
+    {
+
+    }
+
+    public static string GetShopDisplayPrice(string CDPNFNIPFAL, string DHMGBMLFDAK)
+    {
+        return "-";
+    }
 }

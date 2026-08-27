@@ -43,4 +43,17 @@ public class UI_Popup_Reward : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    public void Show(bool EHBAEIFKANF, Action JJLPJHIJHKJ)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EHBAEIFKANF);
+        if ((JJLPJHIJHKJ) != (null))
+        {
+            JJLPJHIJHKJ.Invoke();
+            return;
+        }
+        return;
+    }
 }

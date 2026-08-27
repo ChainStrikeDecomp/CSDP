@@ -62,5 +62,16 @@ namespace Quest.Table
             this_00.Clear();
             return;
         }
+
+        public static List<QuestMainStr> Gets(ChapterIndex GKMBPABFCML)
+        {
+            List<QuestMainStr> pLVar1;
+            
+            var cIndex = GKMBPABFCML;
+            pLVar1 = Main.NPCGMCIPLPE;
+            pLVar1 = pLVar1.FindAll((JPEPGIHBKDG) => Inlined.FUN_024e61bc(JPEPGIHBKDG.mChapter, (int)cIndex));
+            return pLVar1;
+        }
+
     }
 }

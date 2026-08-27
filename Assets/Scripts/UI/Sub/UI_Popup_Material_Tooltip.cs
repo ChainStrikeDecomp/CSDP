@@ -67,4 +67,17 @@ public class UI_Popup_Material_Tooltip : BaseSubUI
         this.OKECODHKCIO.text = MJIIKLLPGPJ;
         return;
     }
+
+    public void Set_2(Transform CMHFMCLGHLB, Transform DMPCKJLPPBC, string IBNNNEKJJJF, string MJIIKLLPGPJ)
+    {
+        Transform this_00;
+        Vector3 value;
+
+        this.Set_1(CMHFMCLGHLB, IBNNNEKJJJF, MJIIKLLPGPJ);
+        this.JJMOAMBLDHO.parent = DMPCKJLPPBC;
+        this_00 = this.JJMOAMBLDHO;
+        value = Vector3.one;
+        this_00.localScale = value;
+        return;
+    }
 }

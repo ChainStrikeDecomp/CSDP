@@ -3701,7 +3701,7 @@ public class UserInfo : SingletonT<UserInfo>
             pLVar4 = this.mSpecialAttendanceObjList;
             if ((iVar2) == (7))
             {
-                pLVar4 = pLVar4.FindAll(UserInfo_c__IsAbleToGetSpecialLoginReward_b__264_0);
+                pLVar4 = pLVar4.FindAll((LGMPNDOONNL) => LGMPNDOONNL.mRewardId == 0);
                 iVar2 = pLVar4.Count;
                 bVar1 = (iVar2) != (0);
             }
@@ -3714,5 +3714,204 @@ public class UserInfo : SingletonT<UserInfo>
             }
         }
         return bVar1;
+    }
+
+    public int GetCountGuardianMissionReward()
+    {
+        int iVar1;
+        int uVar3;
+        List<GuardianMissionObj> pLVar4;
+
+        if ((this.mGuardianMissionInfo.mCanReward) == (false))
+        {
+            uVar3 = 0;
+        }
+        else
+        {
+            uVar3 = (this.mGuardianMissionInfo.mRewardPoint) <= (this.mGuardianMissionInfo.mCurrentPoint) ? 1 : 0;
+        }
+        pLVar4 = this.mGuardianMissionInfo.mMissions;
+        if ((pLVar4) != (null))
+        {
+            pLVar4 = pLVar4.FindAll((LBMMGPPOFME) =>
+            {
+                var this_00 = TableManager.Instance;
+                var GStack_78 = this_00.GetGuardianMission(LBMMGPPOFME.mID);
+                if (LBMMGPPOFME.mRewardID == 0)
+                {
+                    return GStack_78.mConditionValue <= LBMMGPPOFME.mConditionValue;
+                }
+                return false;
+            });
+            iVar1 = pLVar4.Count;
+            uVar3 = (iVar1) + (uVar3);
+        }
+        return uVar3;
+    }
+
+    public void ParseGuardianMissionInfo(Dictionary<string, object> KPKFOPLHEJN)
+    {
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        object pUVar7;
+        long iVar8;
+        List<GuardianMissionObj> pLVar9;
+        List<object> this_00;
+        Dictionary<string, object> this_01;
+        int index;
+        int iStack_80;
+        int iStack_7c;
+        GuardianMissionObj GStack_78;
+
+        Inlined.FUN_01a26d38(ref this.mGuardianMissionInfo);
+        if ((KPKFOPLHEJN) != (null))
+        {
+            bVar2 = KPKFOPLHEJN.ContainsKey("guardian_mission_set_id");
+            if (bVar2)
+            {
+                pUVar7 = KPKFOPLHEJN["guardian_mission_set_id"];
+                iVar3 = Convert.ToInt32(pUVar7);
+                this.mGuardianMissionInfo.mSetID = iVar3;
+            }
+            bVar2 = KPKFOPLHEJN.ContainsKey("current_day");
+            if (bVar2)
+            {
+                pUVar7 = KPKFOPLHEJN["current_day"];
+                iVar3 = Convert.ToInt32(pUVar7);
+                this.mGuardianMissionInfo.mCurrentDay = iVar3;
+            }
+            bVar2 = KPKFOPLHEJN.ContainsKey("remain_time");
+            if (bVar2)
+            {
+                pUVar7 = KPKFOPLHEJN["remain_time"];
+                iVar8 = Convert.ToInt64(pUVar7);
+                this.mGuardianMissionInfo.mRemainTime = iVar8;
+            }
+            bVar2 = KPKFOPLHEJN.ContainsKey("guardian_mission_reward_id");
+            if (bVar2)
+            {
+                pUVar7 = KPKFOPLHEJN["guardian_mission_reward_id"];
+                iVar3 = Convert.ToInt32(pUVar7);
+                this.mGuardianMissionInfo.mRewardID = iVar3;
+            }
+            bVar2 = KPKFOPLHEJN.ContainsKey("is_guardian_reward");
+            if (bVar2)
+            {
+                pUVar7 = KPKFOPLHEJN["is_guardian_reward"];
+                bVar2 = Convert.ToBoolean(pUVar7);
+                this.mGuardianMissionInfo.mCanReward = bVar2;
+            }
+            bVar2 = KPKFOPLHEJN.ContainsKey("point");
+            if (bVar2)
+            {
+                pUVar7 = KPKFOPLHEJN["point"];
+                iVar3 = Convert.ToInt32(pUVar7);
+                this.mGuardianMissionInfo.mCurrentPoint = iVar3;
+            }
+            bVar2 = KPKFOPLHEJN.ContainsKey("reward_point");
+            if (bVar2)
+            {
+                pUVar7 = KPKFOPLHEJN["reward_point"];
+                iVar3 = Convert.ToInt32(pUVar7);
+                this.mGuardianMissionInfo.mRewardPoint = iVar3;
+            }
+            bVar2 = KPKFOPLHEJN.ContainsKey("max_point");
+            if (bVar2)
+            {
+                pUVar7 = KPKFOPLHEJN["max_point"];
+                iVar3 = Convert.ToInt32(pUVar7);
+                this.mGuardianMissionInfo.mMaxPoint = iVar3;
+            }
+            bVar2 = KPKFOPLHEJN.ContainsKey("mission_list");
+            if (bVar2)
+            {
+                pLVar9 = new();
+                this.mGuardianMissionInfo.mMissions = pLVar9;
+                this_00 = KPKFOPLHEJN["mission_list"] as List<object>;
+                index = 0;
+                while (true)
+                {
+                    iVar3 = this_00.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        break;
+                    }
+                    this_01 = this_00[index] as Dictionary<string, object>;
+                    bVar2 = this_01.ContainsKey("id");
+                    if (bVar2)
+                    {
+                        pUVar7 = this_01["id"];
+                        iStack_80 = Convert.ToInt32(pUVar7);
+                    }
+                    else
+                    {
+                        iStack_80 = 0;
+                    }
+                    bVar2 = this_01.ContainsKey("set_id");
+                    if (bVar2)
+                    {
+                        pUVar7 = this_01["set_id"];
+                        iStack_7c = Convert.ToInt32(pUVar7);
+                    }
+                    else
+                    {
+                        iStack_7c = 0;
+                    }
+                    bVar2 = this_01.ContainsKey("group_id");
+                    if (bVar2)
+                    {
+                        pUVar7 = this_01["group_id"];
+                        iVar3 = Convert.ToInt32(pUVar7);
+                    }
+                    else
+                    {
+                        iVar3 = 0;
+                    }
+                    bVar2 = this_01.ContainsKey("condition_value");
+                    if (bVar2)
+                    {
+                        pUVar7 = this_01["condition_value"];
+                        iVar4 = Convert.ToInt32(pUVar7);
+                    }
+                    else
+                    {
+                        iVar4 = 0;
+                    }
+                    bVar2 = this_01.ContainsKey("reward_id");
+                    if (bVar2)
+                    {
+                        pUVar7 = this_01["reward_id"];
+                        iVar5 = Convert.ToInt32(pUVar7);
+                    }
+                    else
+                    {
+                        iVar5 = 0;
+                    }
+                    bVar2 = this_01.ContainsKey("point");
+                    if (bVar2)
+                    {
+                        pUVar7 = this_01["point"];
+                        iVar6 = Convert.ToInt32(pUVar7);
+                    }
+                    else
+                    {
+                        iVar6 = 0;
+                    }
+                    pLVar9 = this.mGuardianMissionInfo.mMissions;
+                    GStack_78.mID = iStack_80;
+                    GStack_78.mSetID = iStack_7c;
+                    GStack_78.mGroupID = iVar3;
+                    GStack_78.mConditionValue = iVar4;
+                    GStack_78.mRewardID = iVar5;
+                    GStack_78.mPoint = iVar6;
+                    pLVar9.Add(GStack_78);
+                    index = (index) + (1);
+                }
+            }
+        }
+        return;
     }
 }

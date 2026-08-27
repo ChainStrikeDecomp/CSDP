@@ -372,7 +372,7 @@ public class UI_Lobby_Event_Banner : MonoBehaviour
         var pOStack_c0 = banner;
         pUVar2_1.LJDKHLPGINF = pOStack_c0;
         this_02 = KPABBBGBLAP.GetComponent<UI_Lobby_Event_Banner_GridItem>();
-        bVar1 = this_02.FindBannerLink(pOStack_c0);
+        bVar1 = this.FindBannerLink(pOStack_c0);
         this_02.ShowBadge(!bVar1);
         return;
     }
@@ -421,5 +421,72 @@ public class UI_Lobby_Event_Banner : MonoBehaviour
         this.IOMABNNEMMN = pLVar4;
         this.CreateBannerList();
         return;
+    }
+
+    public void AddBannerLink(BandBanner DFAAMFBNMDF)
+    {
+        string pSVar1;
+        char[] separator;
+        string[] pSVar3;
+        string IBCMBJBAJOD;
+
+        pSVar1 = LocalPlayerData.GetString(LocalPlayerData.Type.LOBBY_EVENT_BANNER_BADGE);
+        separator = new char[1];
+        separator[0] = '|';
+        if ((pSVar1) != (null))
+        {
+            pSVar3 = pSVar1.Split(separator);
+            if ((pSVar3) != (null))
+            {
+                if ((pSVar3.Length) == (0))
+                {
+                    pSVar1 = DFAAMFBNMDF.link;
+                }
+                else
+                {
+                    pSVar1 = LocalPlayerData.GetString(LocalPlayerData.Type.LOBBY_EVENT_BANNER_BADGE);
+                    IBCMBJBAJOD = DFAAMFBNMDF.link;
+                    pSVar1 = UtilityClass.StrFormat("{0}|{1}", pSVar1, IBCMBJBAJOD);
+                }
+                LocalPlayerData.SetData_2(LocalPlayerData.Type.LOBBY_EVENT_BANNER_BADGE, pSVar1);
+                return;
+            }
+        }
+    }
+
+    public bool FindBannerLink(BandBanner DFAAMFBNMDF)
+    {
+        bool bVar1;
+        string this_00;
+        char[] separator;
+        string[] pSVar3;
+        uint uVar4;
+
+        this_00 = LocalPlayerData.GetString(LocalPlayerData.Type.LOBBY_EVENT_BANNER_BADGE);
+        separator = new char[1];
+        separator[0] = ',';
+        if ((this_00) != (null))
+        {
+            pSVar3 = this_00.Split(separator);
+            uVar4 = 0;
+            while (true)
+            {
+                if ((pSVar3.Length) <= (uVar4))
+                {
+                    return false;
+                }
+                if ((pSVar3[uVar4]) == (null))
+                {
+                    break;
+                }
+                bVar1 = pSVar3[uVar4].Equals(DFAAMFBNMDF.link);
+                uVar4 = (uVar4) + (1);
+                if (bVar1)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

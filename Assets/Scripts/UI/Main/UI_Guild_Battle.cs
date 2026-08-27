@@ -206,4 +206,9 @@ public class UI_Guild_Battle : BaseMainUI
     {
         throw new NotImplementedException();
     }
+
+    public void SetActive_BackgroundCamera(bool HMJKFJGNEOP)
+    {
+        throw new NotImplementedException();
+    }
 }

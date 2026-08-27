@@ -171,7 +171,43 @@ public class UI_Limitedgoods_Levelup : BaseSubUI
             this.ClickBack();
         }
         pLVar5 = this.CIMGDBMINHF;
-        pLVar5.Sort(UI_Limitedgoods_Levelup_c__Init_b__12_3);
+        pLVar5.Sort((ShopStr LGMPNDOONNL, ShopStr OAFDACCHLCL) =>
+        {
+            bool bVar1;
+            UserInfo pUVar2;
+            ShopObj GStack_80;
+            ShopObj GStack_60;
+
+            pUVar2 = UserInfo.Instance;
+            GStack_60 = pUVar2.GetShopObj(LGMPNDOONNL.mId);
+            pUVar2 = UserInfo.Instance;
+            GStack_80 = pUVar2.GetShopObj(OAFDACCHLCL.mId);
+            if ((LGMPNDOONNL.mRepeatPurchaseLimit) == (0))
+            {
+                bVar1 = true;
+            }
+            else
+            {
+                bVar1 = (GStack_60.mPurchaseCount) < (LGMPNDOONNL.mRepeatPurchaseCount);
+            }
+            if ((OAFDACCHLCL.mRepeatPurchaseLimit) != (0))
+            {
+                if (((OAFDACCHLCL.mRepeatPurchaseCount) <= (GStack_80.mPurchaseCount)) && (bVar1))
+                {
+                    return 1;
+                }
+                bVar1 = (bVar1) | ((OAFDACCHLCL.mRepeatPurchaseCount) <= (GStack_80.mPurchaseCount));
+            }
+            if (!(bVar1))
+            {
+                return -(1);
+            }
+            if ((OAFDACCHLCL.mId) < (LGMPNDOONNL.mId))
+            {
+                return 1;
+            }
+            return -((LGMPNDOONNL.mId) < (OAFDACCHLCL.mId) ? 1 : 0);
+        });
         this_04 = LJDKHLPGINF;
         pLVar5 = CIMGDBMINHF;
         NJMMJHDKHIF = CCCHPMHEDAO;
@@ -185,16 +221,52 @@ public class UI_Limitedgoods_Levelup : BaseSubUI
         else
         {
             this_08 = this.CIMGDBMINHF;
-            iVar3 = this_08.FindIndex(UI_Limitedgoods_Levelup_c_DisplayClass12_0__Init_b__5);
+            iVar3 = this_08.FindIndex((LGMPNDOONNL) => LGMPNDOONNL.mId == shopStrId);
         }
-        this_04.Init(pLVar5, this.SetBanner, NJMMJHDKHIF, DIBKGHDNFEI, FIDOMIANJPJ, CEKFDJPGKGD, false, UI_Limitedgoods_Levelup_c_DisplayClass12_0__Init_b__4, iVar3);
+        this_04.Init(pLVar5, this.SetBanner, NJMMJHDKHIF, DIBKGHDNFEI, FIDOMIANJPJ, CEKFDJPGKGD, false, () =>
+        {
+            GameObject BGPFPBHEKJL;
+
+            BGPFPBHEKJL = this.JNBBENINIGL;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            return;
+        }, iVar3);
         return;
     }
 
     public void Set()
     {
-        this.SendShopInfo(UI_Limitedgoods_Levelup__Set_b__11_0);
+        this.SendShopInfo(() => this.Init(0));
         return;
     }
 
+    public void SendShopInfo(Action FAAJKIOMDPE)
+    {
+        NetworkManager this_01;
+        HttpData_ShopInfo BMNGCPCMGPJ;
+        
+        var endCallback = FAAJKIOMDPE;
+        this_01 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new();
+        this_01.SendPacket<HttpData_ShopInfo>(BMNGCPCMGPJ, (IELJKKBGMEI) =>
+        {
+            UserInfo pUVar1;
+            pUVar1 = UserInfo.Instance;
+            pUVar1.SetShopObjList(IELJKKBGMEI);
+            pUVar1 = UserInfo.Instance;
+            pUVar1.SetMagicShopObj(IELJKKBGMEI);
+            if ((endCallback) != (null))
+            {
+                endCallback.Invoke();
+                return;
+            }
+            return;
+        }, false);
+        return;
+    }
+
+    public void SetBanner(UI_Shop_Banner BIFDAKIOPEM, GameObject KPABBBGBLAP, ShopStr FFMDEOBDBOE)
+    {
+        throw new NotImplementedException();
+    }
 }

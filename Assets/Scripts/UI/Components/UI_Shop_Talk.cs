@@ -78,4 +78,22 @@ public class UI_Shop_Talk : MonoBehaviour
     {
         throw new NotImplementedException();
     }
+
+    public void SetUniqueShop()
+    {
+        int uVar1;
+        TableManager this_00;
+        string LNENGBAHBKI;
+        UILabel this_01;
+        string[] pSVar3;
+
+        this.IJJNPDEFMJL = Type.UNIQUE_SHOP;
+        uVar1 = UnityEngine.Random.Range(0, this.EMLKLNKBCJA.Length);
+        this_01 = this.GMLPBOOPNCE;
+        this_00 = TableManager.Instance;
+        pSVar3 = this.EMLKLNKBCJA;
+        LNENGBAHBKI = this_00.GetDescription(pSVar3[uVar1]);
+        this_01.text = LNENGBAHBKI;
+        return;
+    }
 }

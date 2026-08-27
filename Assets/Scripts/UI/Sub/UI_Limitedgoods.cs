@@ -248,10 +248,10 @@ public class UI_Limitedgoods : BaseSubUI
         {
             pTVar6 = TableManager.Instance;
             pLVar7 = pTVar6.GetSortedDisplayProductList();
-            pLVar7 = pLVar7.FindAll(UI_Limitedgoods_c_DisplayClass16_0__Init_b__3);
+            pLVar7 = pLVar7.FindAll((LGMPNDOONNL) => LGMPNDOONNL.mType == display_type);
             CIMGDBMINHF = pLVar7;
             pLVar7 = this.CIMGDBMINHF;
-            JOGGNNCALBL = pLVar7.FindIndex(UI_Limitedgoods_c_DisplayClass16_1__Init_b__4);
+            JOGGNNCALBL = pLVar7.FindIndex((LGMPNDOONNL) => LGMPNDOONNL.mId == displayID);
         }
         pLVar7 = this.CIMGDBMINHF;
         iVar4 = pLVar7.Count;
@@ -298,11 +298,105 @@ public class UI_Limitedgoods : BaseSubUI
         pLVar7 = CIMGDBMINHF;
         pUVar11.Init_1(pLVar7, this.SetBanner, CCCHPMHEDAO, BPAJAJNLJDB, OKFLACNNHGD, MJMCGGEJFMF, false, null, JOGGNNCALBL);
         pUVar11 = this.LJDKHLPGINF;
-        pUVar11.SetPageMoveAction(UI_Limitedgoods_c_DisplayClass16_0__Init_b__5);
+        pUVar11.SetPageMoveAction((IOBNKBIHHAE) =>
+        {
+            bool bVar1;
+            int iVar2;
+            List<GameObject> this_00;
+            GameObject pDVar3;
+            Transform pTVar4;
+            GameObject BGPFPBHEKJL;
+            GameInfo this_01;
+            UI_Shop_Banner this_02;
+            int index;
+            List<DisplayProductStr> pLVar5;
+            DisplayProductStr GStack_a0;
+            DisplayProductStr GStack_80;
+
+            this_02 = this.LJDKHLPGINF;
+            this_00 = this_02.GetScrollList(IOBNKBIHHAE);
+            if ((this_00) != (null))
+            {
+                iVar2 = this_00.Count;
+                if ((0) < (iVar2))
+                {
+                    index = 0;
+                    do
+                    {
+                        pDVar3 = this_00[index];
+                        pTVar4 = pDVar3.transform;
+                        pTVar4 = pTVar4.Find("Group_New");
+                        bVar1 = pTVar4 != null;
+                        if (bVar1)
+                        {
+                            pDVar3 = this_00[index];
+                            pTVar4 = pDVar3.transform;
+                            pTVar4 = pTVar4.Find("Group_New");
+                            BGPFPBHEKJL = pTVar4.gameObject;
+                            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                            if ((this.CIMGDBMINHF) != (null))
+                            {
+                                pLVar5 = this.CIMGDBMINHF;
+                                iVar2 = pLVar5.Count;
+                                if ((IOBNKBIHHAE) < (iVar2))
+                                {
+                                    this_01 = GameInfo.Instance;
+                                    pLVar5 = this.CIMGDBMINHF;
+                                    GStack_80 = pLVar5[index];
+                                    GStack_a0 = GStack_80;
+                                    this_01.SaveLobbygoodsNewInfo(GStack_a0);
+                                }
+                            }
+                        }
+                        index = (index) + (1);
+                        iVar2 = this_00.Count;
+                    } while ((index) < (iVar2));
+                }
+            }
+            return;
+        });
         pUVar11 = this.LJDKHLPGINF;
         if ((pUVar11) != (null))
         {
-            pUVar11.InitCbDisableNewTag(UI_Limitedgoods_c_DisplayClass16_0__Init_b__6);
+            pUVar11.InitCbDisableNewTag(() =>
+            {
+                int iVar1;
+                int iVar2;
+                GameInfo this_00;
+                int index;
+                List<DisplayProductStr> pLVar3;
+                UI_Shop_Banner pUVar4;
+                DisplayProductStr GStack_90;
+                DisplayProductStr GStack_70;
+
+                if ((this.CIMGDBMINHF) != (null))
+                {
+                    pLVar3 = this.CIMGDBMINHF;
+                    iVar1 = pLVar3.Count;
+                    pUVar4 = this.LJDKHLPGINF;
+                    iVar2 = pUVar4.GetCurrentPageIndex();
+                    if ((iVar2) < (iVar1))
+                    {
+                        index = 0;
+                        while (true)
+                        {
+                            pUVar4 = this.LJDKHLPGINF;
+                            iVar1 = pUVar4.GetCurrentPageIndex();
+                            if ((iVar1) <= (index))
+                            {
+                                break;
+                            }
+                            this_00 = GameInfo.Instance;
+                            pLVar3 = this.CIMGDBMINHF;
+                            GStack_70 = pLVar3[index];
+                            GStack_90 = GStack_70;
+                            this_00.SaveLobbygoodsNewInfo(GStack_90);
+                            index = (index) + (1);
+                        }
+                    }
+                }
+                return;
+            });
             pUVar11 = this.LJDKHLPGINF;
             if ((pUVar11) != (null))
             {
@@ -328,7 +422,52 @@ public class UI_Limitedgoods : BaseSubUI
         var firstDisplayID = IFCJKGHCNEB;
         var isLobbyPopup = JOFBHDFOLFB;
         this.CNAMJNBMBAC = HAJDHAGNGOK;
-        this.SendShopInfo(UI_Limitedgoods_c_DisplayClass14_0__Set_b__0);
+        this.SendShopInfo(() => this.Init(display_type, firstDisplayID, (isLobbyPopup) != (false)));
         return;
+    }
+
+    public void CloseSubPopups()
+    {
+        UIManager pUVar1;
+
+        pUVar1 = UIManager.Instance;
+        pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_Limitedgoods_Equip_Popup);
+        pUVar1 = UIManager.Instance;
+        pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_Limitedgoods_Relic_Popup);
+        pUVar1 = UIManager.Instance;
+        pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_Limitedgoods_Direction_Popup);
+        return;
+    }
+
+    public void SendShopInfo(Action FAAJKIOMDPE)
+    {
+        NetworkManager this_01;
+        HttpData_ShopInfo BMNGCPCMGPJ;
+
+        var endCallback = FAAJKIOMDPE;
+        this_01 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new();
+        this_01.SendPacket<HttpData_ShopInfo>(BMNGCPCMGPJ, (IELJKKBGMEI) =>
+        {
+            UserInfo pUVar1;
+            pUVar1 = UserInfo.Instance;
+            pUVar1.SetShopObjList(IELJKKBGMEI);
+            pUVar1 = UserInfo.Instance;
+            pUVar1.SetMagicShopObj(IELJKKBGMEI);
+            pUVar1 = UserInfo.Instance;
+            pUVar1.SetGoodsMonthType(IELJKKBGMEI);
+            if ((endCallback) != (null))
+            {
+                endCallback.Invoke();
+                return;
+            }
+            return;
+        }, false);
+        return;
+    }
+
+    public void SetBanner(UI_Shop_Banner BIFDAKIOPEM, GameObject KPABBBGBLAP, DisplayProductStr PHFCJHJPNFN, int IDMNGAEOCBB)
+    {
+        throw new NotImplementedException();
     }
 }

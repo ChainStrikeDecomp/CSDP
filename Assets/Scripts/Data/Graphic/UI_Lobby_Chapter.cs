@@ -201,7 +201,7 @@ public class UI_Lobby_Chapter
                 this_01 = GameInfo.Instance;
                 if ((this_01.mIsOpenAwakenDungeon) == (false))
                 {
-                    this_01.ShowNotValidGrade();
+                    this.ShowNotValidGrade();
                 }
                 else
                 {
@@ -386,4 +386,16 @@ public class UI_Lobby_Chapter
         return;
     }
 
+    public void ShowNotValidGrade()
+    {
+        CommonMessageBox this_00;
+        TableManager this_01;
+        string NIALLLEJJJA;
+
+        this_00 = CommonMessageBox.Instance;
+        this_01 = TableManager.Instance;
+        NIALLLEJJJA = this_01.GetDescription("lack_grade_dungeon_enter");
+        this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        return;
+    }
 }

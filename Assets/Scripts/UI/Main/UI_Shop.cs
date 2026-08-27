@@ -113,6 +113,117 @@ public class UI_Shop : BaseMainUI
         public UIGrid mGridChGrade;
         public GameObject mGoItem;
         public UISprite mSpItemIcon;
+
+        public void Awake()
+        {
+            bool bVar1;
+            Transform pTVar2;
+            Transform pTVar3;
+            GameObject pGVar4;
+            UISprite[] pUVar5;
+            UISprite pUVar6;
+            UIGrid pUVar9;
+            UILabel pUVar10;
+
+            pTVar2 = this.transform;
+            pTVar3 = pTVar2.Find("Equip");
+            pGVar4 = pTVar3.gameObject;
+            this.mGoEquip = pGVar4;
+            pUVar5 = new UISprite[6];
+            pTVar3 = pTVar2.Find("Equip/GradeGroup/Grade0");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[0] = pUVar6;
+            pTVar3 = pTVar2.Find("Equip/GradeGroup/Grade1");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[1] = pUVar6;
+            pTVar3 = pTVar2.Find("Equip/GradeGroup/Grade2");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[2] = pUVar6;
+            pTVar3 = pTVar2.Find("Equip/GradeGroup/Grade3");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[3] = pUVar6;
+            pTVar3 = pTVar2.Find("Equip/GradeGroup/Grade4");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[4] = pUVar6;
+            pTVar3 = pTVar2.Find("Equip/GradeGroup/Grade5");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[5] = pUVar6;
+            this.mSpEqGrades = pUVar5;
+            pTVar3 = pTVar2.Find("Equip/GradeGroup");
+            pUVar9 = pTVar3.GetComponent<UIGrid>();
+            this.mGridEqGrade = pUVar9;
+            pTVar3 = pTVar2.Find("Equip/SetIcon");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            this.mSpEqSetIcon = pUVar6;
+            pTVar3 = pTVar2.Find("Equip/Portrait");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            this.mSpEqIcon = pUVar6;
+            pTVar3 = pTVar2.Find("Equip/Portrait/Back");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            this.mSpEqBack = pUVar6;
+            pTVar3 = pTVar2.Find("Equip/Portrait/Item_Option");
+            bVar1 = pTVar3 != null;
+            if (bVar1)
+            {
+                pTVar3 = pTVar2.Find("Equip/Portrait/Item_Option");
+                pGVar4 = pTVar3.gameObject;
+                this.mGoEqOption = pGVar4;
+            }
+            pTVar3 = pTVar2.Find("Char");
+            pGVar4 = pTVar3.gameObject;
+            this.mGoChar = pGVar4;
+            pTVar3 = pTVar2.Find("Char/Moverange");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            this.mSpChMove = pUVar6;
+            pTVar3 = pTVar2.Find("Char/Level");
+            pUVar10 = pTVar3.GetComponent<UILabel>();
+            this.mLbChLevel = pUVar10;
+            pTVar3 = pTVar2.Find("Char/Portrait");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            this.mSpChPort = pUVar6;
+            pUVar5 = new UISprite[6];
+            pTVar3 = pTVar2.Find("Char/GradeGroup/Grade0");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[0] = pUVar6;
+            pTVar3 = pTVar2.Find("Char/GradeGroup/Grade1");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[1] = pUVar6;
+            pTVar3 = pTVar2.Find("Char/GradeGroup/Grade2");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[2] = pUVar6;
+            pTVar3 = pTVar2.Find("Char/GradeGroup/Grade3");
+            pUVar6 = pTVar3.GetComponent<UISprite>();
+            pUVar5[3] = pUVar6;
+            if ((pTVar2) != (null))
+            {
+                pTVar3 = pTVar2.Find("Char/GradeGroup/Grade4");
+                pUVar6 = pTVar3.GetComponent<UISprite>();
+                pUVar5[4] = pUVar6;
+                pTVar3 = pTVar2.Find("Char/GradeGroup/Grade5");
+                pUVar6 = pTVar3.GetComponent<UISprite>();
+                pUVar5[5] = pUVar6;
+                this.mSpChGrades = pUVar5;
+                if ((pTVar2) != (null))
+                {
+                    pTVar3 = pTVar2.Find("Char/GradeGroup");
+                    pUVar9 = pTVar3.GetComponent<UIGrid>();
+                    this.mGridChGrade = pUVar9;
+                    pTVar3 = pTVar2.Find("Item");
+                    pGVar4 = pTVar3.gameObject;
+                    this.mGoItem = pGVar4;
+                    if ((pTVar2) != (null))
+                    {
+                        pTVar2 = pTVar2.Find("Item/Icon");
+                        if ((pTVar2) != (null))
+                        {
+                            pUVar6 = pTVar2.GetComponent<UISprite>();
+                            this.mSpItemIcon = pUVar6;
+                            return;
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private class MagicalSlot : MonoBehaviour

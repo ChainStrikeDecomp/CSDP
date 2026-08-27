@@ -1,3 +1,5 @@
+using System;
+
 namespace hive
 {
     public class Promotion
@@ -10,6 +12,10 @@ namespace hive
             dummy.code = ResultAPI.Code.Success;
             dummy.errorCode = ResultAPI.ErrorCode.SUCCESS;
             EDOCOAAIJMP(dummy, PromotionEventType.EXIT);
+        }
+
+        public static void showNativeReview()
+        {
         }
     }
 }

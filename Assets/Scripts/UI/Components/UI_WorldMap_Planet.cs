@@ -1,6 +1,8 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using System;
+using UnityEngine.TerrainUtils;
 using static GameDefine;
 
 public class UI_WorldMap_Planet : MonoBehaviour
@@ -179,7 +181,19 @@ public class UI_WorldMap_Planet : MonoBehaviour
                         var uiReady = this_03;
                         this_03.Init();
                         uiReady.EnableBlock(false);
-                        Story.Manager.Check(Story.Enum.MainType.Prologue, UI_WorldMap_Planet_c_DisplayClass16_0__HitResult_b__0);
+                        Story.Manager.Check(Story.Enum.MainType.Prologue, () =>
+                        {
+                            Story.Manager.Check(Story.Enum.MainType.Dialogue, () =>
+                            {
+                                UPTutorialManager this_00;
+
+                                uiReady.DisableBlock();
+                                this_00 = UPTutorialManager.Instance;
+                                this_00.Check();
+                                return;
+                            });
+                            return;
+                        });
                         pUVar6 = UPTutorialManager.Instance;
                         bVar2 = pUVar6.IsRunning;
                         if (!(bVar2))
@@ -239,7 +253,7 @@ public class UI_WorldMap_Planet : MonoBehaviour
         {
             if ((OMFLOJFMKNO) == (UI_WorldMap.EventType.Update))
             {
-                this.UpdateStages(LNENGBAHBKI);
+                this.UpdateStages((ChapterIndex)LNENGBAHBKI);
                 this.StopCoroutine("StartDimMotion");
                 pGVar6 = GameInfo.Instance;
                 GVar1 = this.LEBLAOKLPNN;
@@ -460,5 +474,385 @@ public class UI_WorldMap_Planet : MonoBehaviour
             }
             uVar17 = (uVar17) + (1);
         } while (true);
+    }
+
+    public void ChangeFx(bool IKEGBPOKMDH, int OMFLOJFMKNO, Action EGKMHCDECKE)
+    {
+        ChapterIndex GKMBPABFCML;
+        bool bVar1;
+        ComplexType GVar2;
+        int iVar3;
+        MeshRenderer pTVar4;
+        GameObject BGPFPBHEKJL;
+        GameInfo pGVar5;
+        IEnumerator pIVar6;
+        GameInfo this_00;
+        string ppSVar7;
+        string ppSVar8;
+        float fVar9;
+        float LHIFPOKMMIM;
+
+        if (IKEGBPOKMDH)
+        {
+            iVar3 = 1;
+            do
+            {
+                pTVar4 = this.LGFCCOFMCME[iVar3];
+                bVar1 = pTVar4 != null;
+                if (bVar1)
+                {
+                    pTVar4 = this.LGFCCOFMCME[iVar3];
+                    BGPFPBHEKJL = pTVar4.gameObject;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                }
+                iVar3 = (iVar3) + (1);
+            } while ((iVar3) != (10));
+        }
+        if ((OMFLOJFMKNO) == (3))
+        {
+            pGVar5 = GameInfo.Instance;
+            GVar2 = pGVar5.CurrentComplex;
+            if ((GVar2) == (GameDefine.ComplexType.NORMAL))
+            {
+                ppSVar8 = "easy_to_hard";
+                goto LAB_0169f51c;
+            }
+            pGVar5 = GameInfo.Instance;
+            GVar2 = pGVar5.CurrentComplex;
+            ppSVar7 = "hard_stand";
+            ppSVar8 = "hard_start";
+            bVar1 = (GVar2) == (GameDefine.ComplexType.HARD);
+        }
+        else
+        {
+            if ((OMFLOJFMKNO) != (2))
+            {
+                if ((OMFLOJFMKNO) != (1))
+                {
+                    ppSVar8 = String.Empty;
+                    goto LAB_0169f51c;
+                }
+                pGVar5 = GameInfo.Instance;
+                GVar2 = pGVar5.CurrentComplex;
+                if ((GVar2) == (GameDefine.ComplexType.HELL))
+                {
+                    ppSVar8 = "hard_to_easy";
+                    goto LAB_0169f51c;
+                }
+                pGVar5 = GameInfo.Instance;
+                GVar2 = pGVar5.CurrentComplex;
+                ppSVar7 = "easy_stand";
+                ppSVar8 = "normal_reverse";
+                bVar1 = (GVar2) == (GameDefine.ComplexType.HARD);
+                if (!(bVar1))
+                {
+                    ppSVar8 = ppSVar7;
+                }
+                goto LAB_0169f51c;
+            }
+            pGVar5 = GameInfo.Instance;
+            GVar2 = pGVar5.CurrentComplex;
+            if ((GVar2) == (GameDefine.ComplexType.HELL))
+            {
+                ppSVar8 = "hard_reverse";
+                goto LAB_0169f51c;
+            }
+            pGVar5 = GameInfo.Instance;
+            GVar2 = pGVar5.CurrentComplex;
+            ppSVar7 = "normal_stand";
+            ppSVar8 = "normal_start";
+            bVar1 = (GVar2) == (GameDefine.ComplexType.NORMAL);
+        }
+        if (!(bVar1))
+        {
+            ppSVar8 = ppSVar7;
+        }
+    LAB_0169f51c:
+        LHIFPOKMMIM = 1.0f;
+        fVar9 = 0.0f;
+        if (!(IKEGBPOKMDH))
+        {
+            fVar9 = LHIFPOKMMIM;
+        }
+        this.FPJOMGKPJAG.Play(ppSVar8, -(1), fVar9);
+        if (IKEGBPOKMDH)
+        {
+            pIVar6 = this.WaitFx(EGKMHCDECKE);
+            this.StartCoroutine(pIVar6);
+            pGVar5 = GameInfo.Instance;
+            GKMBPABFCML = this.LEBLAOKLPNN;
+            this_00 = GameInfo.Instance;
+            GVar2 = this_00.CurrentComplex;
+            var auStack_54 = pGVar5.IsValidChapter(GKMBPABFCML, GVar2);
+            pGVar5 = GameInfo.Instance;
+            bVar1 = pGVar5.IsValidChapter(this.LEBLAOKLPNN, (ComplexType)OMFLOJFMKNO);
+            iVar3 = Inlined.FUN_012403e4(auStack_54, bVar1);
+            if ((iVar3) < (1))
+            {
+                if ((iVar3) == (0))
+                {
+                    return;
+                }
+                LHIFPOKMMIM = 0.3f;
+                fVar9 = 1.0f;
+            }
+            else
+            {
+                fVar9 = 0.3f;
+            }
+            pIVar6 = this.StartDimMotion(LHIFPOKMMIM, fVar9);
+            this.StartCoroutine(pIVar6);
+        }
+        return;
+    }
+
+    public void SetDimmed(float LNENGBAHBKI)
+    {
+        Transform pTVar1;
+        MeshRenderer[] pSVar2;
+        Material[] pMVar4;
+        Renderer pRVar6;
+        uint uVar7;
+        uint uVar8;
+
+        pTVar1 = this.transform;
+        pSVar2 = pTVar1.GetComponentsInChildren<MeshRenderer>(true);
+        uVar7 = 0;
+        while (true)
+        {
+            var iVar5 = pSVar2.Length;
+            if ((iVar5) <= (uVar7))
+            {
+                break;
+            }
+            uVar8 = 0;
+            while (true)
+            {
+                pRVar6 = pSVar2[uVar7];
+                pMVar4 = pRVar6.materials;
+                if ((pMVar4.Length) <= (uVar8))
+                {
+                    break;
+                }
+                pRVar6 = pSVar2[uVar7];
+                pMVar4 = pRVar6.materials;
+                pMVar4[uVar8].SetFloat("_Dimmed", LNENGBAHBKI);
+                iVar5 = pSVar2.Length;
+                uVar8 = (uVar8) + (1);
+            }
+            uVar7 = (uVar7) + (1);
+        }
+        pTVar1 = this.transform;
+        var pSVar2_1 = pTVar1.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+        uVar7 = 0;
+        do
+        {
+            var iVar5 = pSVar2_1.Length;
+            if ((iVar5) <= (uVar7))
+            {
+                return;
+            }
+            uVar8 = 0;
+            while (true)
+            {
+                pRVar6 = pSVar2_1[uVar7];
+                pMVar4 = pRVar6.materials;
+                if ((pMVar4.Length) <= (uVar8))
+                {
+                    break;
+                }
+                pRVar6 = pSVar2_1[uVar7];
+                pMVar4 = pRVar6.materials;
+                pMVar4[uVar8].SetFloat("_Dimmed", LNENGBAHBKI);
+                iVar5 = pSVar2_1.Length;
+                uVar8 = (uVar8) + (1);
+            }
+            uVar7 = (uVar7) + (1);
+        } while (true);
+    }
+
+    public void UpdateStages(ChapterIndex AHFBAFAKGAG)
+    {
+        int iVar1;
+        ComplexType OMFLOJFMKNO;
+        GameObject BGPFPBHEKJL;
+        GameInfo this_00;
+        StageIndex AGIPMJPHLMJ;
+
+        iVar1 = (int) this.LEBLAOKLPNN;
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, ((iVar1) <= ((int)AHFBAFAKGAG) + 1) && ((int)AHFBAFAKGAG - 1) <= (iVar1));
+        if ((((int)AHFBAFAKGAG) + 1) < (iVar1) || ((iVar1) < ((int)AHFBAFAKGAG - 1)))
+        {
+            return;
+        }
+        AGIPMJPHLMJ = GameDefine.StageIndex.Stage1;
+        do
+        {
+            this.UpdateStage(AGIPMJPHLMJ);
+            AGIPMJPHLMJ = (AGIPMJPHLMJ) + 1;
+        } while ((AGIPMJPHLMJ) != (GameDefine.StageIndex.MAX));
+        this_00 = GameInfo.Instance;
+        OMFLOJFMKNO = this_00.CurrentComplex;
+        this.ChangeFx(false, (int)OMFLOJFMKNO, null);
+        return;
+    }
+
+    public IEnumerator StartDimMotion(float start_value, float end_value)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        UI_WorldMap_Planet this_00;
+        float fVar1;
+        float fVar2;
+        float b;
+        float a;
+
+        float MCNNLLAFLNI = 0;
+        float GFHDBENMJJL = 0;
+
+        while (true)
+        {
+            this_00 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                if ((1.0) <= (MCNNLLAFLNI))
+                {
+                    yield break;
+                }
+                if ((MCNNLLAFLNI) <= (0.3))
+                {
+                    yield break;
+                }
+                fVar2 = GFHDBENMJJL;
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                fVar2 = 0.0f;
+                GFHDBENMJJL = 0.0f;
+                DKPPOLODFOJ = -(1);
+            }
+            fVar1 = Time.deltaTime;
+            GFHDBENMJJL = (fVar2) + (fVar1);
+            a = start_value;
+            b = end_value;
+            fVar2 = Mathf.Lerp(a, b, (fVar2) + (fVar1));
+            MCNNLLAFLNI = fVar2;
+            fVar2 = Mathf.Min(1.0f, fVar2);
+            MCNNLLAFLNI = fVar2;
+            fVar2 = Mathf.Max(0.3f, fVar2);
+            MCNNLLAFLNI = fVar2;
+            if ((this_00) != (null))
+            {
+                this_00.SetDimmed(fVar2);
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+        }
+    }
+
+    public void UpdateStage(StageIndex AGIPMJPHLMJ)
+    {
+        int BIAOMOGDAED;
+        bool bVar1;
+        ComplexType GVar2;
+        GameInfo pGVar3;
+        TableManager this_00;
+        bool uVar5;
+        MeshRenderer x;
+        Material this_01;
+        GameObject BGPFPBHEKJL;
+        Texture[] pTVar6;
+        ChapterStr[] pGVar7;
+
+        pGVar7 = this.FGDEHJDFLPB;
+        pGVar3 = GameInfo.Instance;
+        GVar2 = pGVar3.CurrentComplex;
+        BIAOMOGDAED = pGVar7[(int)GVar2].mID;
+        this_00 = TableManager.Instance;
+        var GStack_278 = this_00.GetStage(BIAOMOGDAED, AGIPMJPHLMJ);
+        var GStack_148 = GStack_278;
+        uVar5 = Inlined.FUN_01b28bac(GStack_148);
+        if (uVar5 && ((this.LGFCCOFMCME) != (null)) && LGFCCOFMCME.ContainsKey((int)AGIPMJPHLMJ))
+        {
+            x = this.LGFCCOFMCME[(int)AGIPMJPHLMJ];
+            bVar1 = x == null;
+            if (!(bVar1))
+            {
+                pGVar3 = GameInfo.Instance;
+                var GStack_278_1 = pGVar3.GetStageInProgress(GStack_148.mID);
+                var pSStack_180 = GStack_278_1;
+                uVar5 = Inlined.FUN_01a269d0(pSStack_180);
+                if (!uVar5 || pSStack_180.mRank == BattleRank.None)
+                {
+                    bVar1 = false;
+                }
+                else
+                {
+                    this_01 = x.material;
+                    pTVar6 = this.CFMPGJDHJFO;
+                    this_01.mainTexture = pTVar6[(int)pSStack_180.mRank];
+                    bVar1 = true;
+                }
+                BGPFPBHEKJL = x.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, bVar1);
+            }
+        }
+        return;
+    }
+
+    public IEnumerator WaitFx(Action action)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        Action this_00;
+        UI_WorldMap_Planet pUVar3;
+
+        while (true)
+        {
+            iVar1 = DKPPOLODFOJ;
+            if ((iVar1) == (2))
+            {
+                this_00 = action;
+                DKPPOLODFOJ = -(1);
+                if ((this_00) == (null))
+                {
+                    yield break;
+                }
+                this_00.Invoke();
+                yield break;
+            }
+            else
+            {
+                pUVar3 = this;
+                if ((iVar1) == (1))
+                {
+                    DKPPOLODFOJ = -(1);
+                    HNDLHAEMIJF = pUVar3.KDMFJOENAKA;
+                    DKPPOLODFOJ = 2;
+                }
+                else
+                {
+                    if ((iVar1) != (0))
+                    {
+                        yield break;
+                    }
+                    DKPPOLODFOJ = -(1);
+                    HNDLHAEMIJF = pUVar3.JPOMJDABIJM;
+                    DKPPOLODFOJ = 1;
+                }
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+        }
     }
 }

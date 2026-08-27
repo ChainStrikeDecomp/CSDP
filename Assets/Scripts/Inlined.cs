@@ -1942,4 +1942,248 @@ public static class Inlined
     {
         return DateTime.Parse(param_1.end_date);
     }
+
+    internal static void FUN_01a46434(UI_Lobby_RightButtons.GuardianMission param_1, Dictionary<string, object> param_2)
+    {
+        var this_00 = UserInfo.Instance;
+        this_00.ParseGuardianMissionInfo(param_2);
+        param_1.RefreshBadge();
+        param_1.RefreshRemainTime();
+    }
+
+    internal static bool FUN_01a269d0(DungeonStageObj param_1)
+    {
+        return !param_1.Equals(new DungeonStageObj());
+    }
+
+    internal static void FUN_01a26d38(ref GuardianMissionInfo param_1)
+    {
+        if (param_1.mMissions != null)
+        {
+            param_1.mMissions.Clear();
+            param_1.mMissions = null;
+        }
+        param_1.mCanReward = false;
+        param_1.mRewardPoint = 0;
+        param_1.mMaxPoint = 0;
+        param_1.mMissions = null;
+        param_1.mRemainTime = 0;
+        param_1.mRewardID = 0;
+        param_1.mCurrentPoint = 0;
+        param_1.mSetID = 0;
+        param_1.mCurrentDay = 0;
+    }
+
+    internal static void FUN_01d55b14(UI_QuestAchievement_TimeLimited param_1)
+    {
+        var stack18 = ServerTimeInfo.GetDateTimeMidNightInToday();
+        var IAMCPHFLFLO = FUN_013a57a8(stack18);
+        var this_00 = Quest.Manager.GetsForTemp(Quest.Enum.WorkType.TimeLimited, IAMCPHFLFLO);
+        param_1.IENANJHPMPM = this_00;
+
+        this_00.Sort((QuestAchievementObj FJEDBJAPJOF, QuestAchievementObj OIHJFBFCPOI) =>
+        {
+            bool uVar1;
+            int iVar2;
+            bool uVar3;
+
+            var abStack_24 = FUN_01b27ae4(FJEDBJAPJOF);
+            uVar1 = FUN_01b27ae4(OIHJFBFCPOI);
+            uVar3 = Inlined.FUN_012402dc(abStack_24, uVar1);
+            if (uVar3 == false)
+            {
+                abStack_24 = FUN_01b27ae4(FJEDBJAPJOF);
+                uVar1 = FUN_01b27ae4(OIHJFBFCPOI);
+                iVar2 = Inlined.FUN_012403e4(abStack_24, uVar1);
+                iVar2 = -(iVar2);
+            }
+            else
+            {
+                abStack_24 = Inlined.FUN_01b27b14(FJEDBJAPJOF);
+                uVar1 = Inlined.FUN_01b27b14(OIHJFBFCPOI);
+                uVar3 = Inlined.FUN_012402dc(abStack_24, uVar1);
+                if (uVar3 == false)
+                {
+                    abStack_24 = Inlined.FUN_01b27b14(FJEDBJAPJOF);
+                    uVar1 = Inlined.FUN_01b27b14(OIHJFBFCPOI);
+                    iVar2 = Inlined.FUN_012403e4(abStack_24, uVar1);
+                }
+                else
+                {
+                    uVar3 = Inlined.FUN_024e61bc(FJEDBJAPJOF.mID, OIHJFBFCPOI.mID);
+                    if (uVar3 == false)
+                    {
+                        iVar2 = Inlined.FUN_024e6118(FJEDBJAPJOF.mID, OIHJFBFCPOI.mID);
+                    }
+                    else
+                    {
+                        iVar2 = 0;
+                    }
+                }
+            }
+            return iVar2;
+        });
+        var this_01 = param_1.OKANNJAGFLH;
+        var NFCBLLCLGHM = param_1.IENANJHPMPM.Count;
+        this_01.UpdateSlotDatas(NFCBLLCLGHM);
+        var KPABBBGBLAP = param_1.DIPAEFNKOJG.gameObject;
+        var stack00 = Vector3.zero;
+        SpringPanel.Begin(KPABBBGBLAP, stack00, 13.0f);
+        param_1.UpdateRemainText();
+    }
+
+    public static long FUN_013a57a8(DateTime param_1)
+    {
+        return param_1.Ticks;
+    }
+
+    internal static void FUN_013a3cc0(out long uStack_48, int year, int month, int day, int v1, int v2, int v3)
+    {
+        var iVar1 = new DateTime(year, month, day).Ticks;
+        var iVar2 = new TimeSpan(v1, v2, v3).Ticks;
+        uStack_48 = iVar1 + iVar2;
+    }
+
+    internal static DateTime FUN_013a4758(long param_1, long param_2)
+    {
+        throw new NotImplementedException();
+    }
+
+    internal static bool FUN_01b27a98(QuestAchievementObj param_1)
+    {
+        return 0 < param_1.mID;
+    }
+
+    internal static bool FUN_01b27b38(QuestArchievementStr param_1)
+    {
+        return !param_1.Equals(new QuestArchievementStr());
+    }
+
+    internal static string FUN_01b280a4(ShopStr param_1)
+    {
+        return param_1.mPidAnd;
+    }
+
+    public static int FUN_01b27354(PackageRscStr param_1)
+    {
+        bool bVar1;
+        GameInfo pPVar2;
+        string pSVar4;
+        string pSVar7;
+        int puVar6;
+
+        pPVar2 = GameInfo.Instance;
+        pSVar7 = pPVar2.AHENHAPBAPI;
+        pSVar4 = ELANGUAGE_TYPE.Korean.ToString();
+        bVar1 = pSVar7 == pSVar4;
+        if (bVar1)
+        {
+            puVar6 = param_1.mRscID_Kor;
+        }
+        else
+        {
+            pPVar2 = GameInfo.Instance;
+            pSVar4 = ELANGUAGE_TYPE.ChineseSimplified.ToString();
+            bVar1 = pSVar7 == pSVar4;
+            if (bVar1)
+            {
+                puVar6 = param_1.mRscID_Zhcn;
+            }
+            else
+            {
+                pPVar2 = GameInfo.Instance;
+                pSVar4 = ELANGUAGE_TYPE.ChineseTraditional.ToString();
+                bVar1 = pSVar7 == pSVar4;
+                if (bVar1)
+                {
+                    puVar6 = param_1.mRscID_Zhtw;
+                }
+                else
+                {
+                    pPVar2 = GameInfo.Instance;
+                    pSVar4 = ELANGUAGE_TYPE.English.ToString();
+                    bVar1 = pSVar7 == pSVar4;
+                    if (bVar1)
+                    {
+                        puVar6 = param_1.mRscID_Eng;
+                    }
+                    else
+                    {
+                        pPVar2 = GameInfo.Instance;
+                        pSVar4 = ELANGUAGE_TYPE.Japanese.ToString();
+                        bVar1 = pSVar7 == pSVar4;
+                        if (bVar1)
+                        {
+                            puVar6 = param_1.mRscID_Jpn;
+                        }
+                        else
+                        {
+                            pPVar2 = GameInfo.Instance;
+                            pSVar4 = ELANGUAGE_TYPE.French.ToString();
+                            bVar1 = pSVar7 == pSVar4;
+                            if (bVar1)
+                            {
+                                puVar6 = param_1.mRscID_Frn;
+                            }
+                            else
+                            {
+                                pPVar2 = GameInfo.Instance;
+                                pSVar4 = ELANGUAGE_TYPE.German.ToString();
+                                bVar1 = pSVar7 == pSVar4;
+                                if (bVar1)
+                                {
+                                    puVar6 = param_1.mRscID_Ger;
+                                }
+                                else
+                                {
+                                    pPVar2 = GameInfo.Instance;
+                                    pSVar4 = ELANGUAGE_TYPE.Thai.ToString();
+                                    bVar1 = pSVar7 == pSVar4;
+                                    if (bVar1)
+                                    {
+                                        puVar6 = param_1.mRscID_Tha;
+                                    }
+                                    else
+                                    {
+                                        pPVar2 = GameInfo.Instance;
+                                        pSVar4 = ELANGUAGE_TYPE.Spanish.ToString();
+                                        bVar1 = pSVar7 == pSVar4;
+                                        if (bVar1)
+                                        {
+                                            puVar6 = param_1.mRscID_Esp;
+                                        }
+                                        else
+                                        {
+                                            pPVar2 = GameInfo.Instance;
+                                            pSVar4 = ELANGUAGE_TYPE.Portuguese.ToString();
+                                            bVar1 = pSVar7 == pSVar4;
+                                            if (bVar1)
+                                            {
+                                                puVar6 = param_1.mRscID_Prt;
+                                            }
+                                            else
+                                            {
+                                                pPVar2 = GameInfo.Instance;
+                                                pSVar4 = ELANGUAGE_TYPE.Russian.ToString();
+                                                bVar1 = pSVar7 == pSVar4;
+                                                if (bVar1)
+                                                {
+                                                    puVar6 = param_1.mRscID_Rus;
+                                                }
+                                                else
+                                                {
+                                                    puVar6 = param_1.mRscID;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return puVar6;
+    }
 }

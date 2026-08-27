@@ -236,4 +236,80 @@ public class UI_Login_Reward_Popup : BaseSubUI
             return;
         }
     }
+
+    public void ShowAcquire(int KMJIGEAELGD, LoginRewardStr HAJHMJOKJJH, bool BIGHNHFECOJ)
+    {
+        bool bVar1;
+        UI_Login_Reward_Popup_Slot pUVar2;
+
+        var login_reward_info = HAJHMJOKJJH;
+        bVar1 = this.EJBAGHNMAJE.ContainsKey(KMJIGEAELGD);
+        if (!(bVar1))
+        {
+            LogClass.DebugLogError("[UI_Login_Reward_Popup] invalid key!!", null);
+            return;
+        }
+        pUVar2 = this.EJBAGHNMAJE[KMJIGEAELGD];
+        if (!(BIGHNHFECOJ))
+        {
+            pUVar2.ShowAcquire(() =>
+            {
+                this.SetText(login_reward_info);
+                return;
+            });
+            return;
+        }
+        pUVar2.Acquired(true);
+        pUVar2 = this.EJBAGHNMAJE[KMJIGEAELGD];
+        pUVar2.Focusing();
+        this.SetText(login_reward_info);
+        return;
+    }
+
+    public void SetText(LoginRewardStr HAJHMJOKJJH)
+    {
+        TableManager pTVar2;
+        List<RewardTableStr> this_00;
+        string plVar3;
+        CommonMessageBox this_01;
+        string pSVar4;
+        string IBCMBJBAJOD;
+        object FJIFEIABLFE;
+        UILabel pUVar6;
+
+        pTVar2 = TableManager.Instance;
+        this_00 = pTVar2.GetRewardTable(HAJHMJOKJJH.mRewardID);
+        if (((this_00) == (null)) || this_00.Count < 1)
+        {
+            this_01 = CommonMessageBox.Instance;
+            pSVar4 = UtilityClass.StrFormat("ë³´ì?? ID : {0}", HAJHMJOKJJH.mRewardID);
+            this_01.ShowDebug("ì?¼ì?¼ ë³´ì?? ì??ì?´í?? ì ?ë³´ë¥¼ ì°¾ì?? ì?? ì??ì?µë??ë?¤.", pSVar4);
+        }
+        else
+        {
+            var auStack_a8 = this_00[0];
+            var uStack_80 = auStack_a8;
+            if ((auStack_a8.mType) == EGAME_GOODS_TYPE.GOLD)
+            {
+                plVar3 = Inlined.FUN_024e6208(uStack_80.mReward_value, "N0");
+            }
+            else
+            {
+                plVar3 = Inlined.FUN_024e61d4(uStack_80.mReward_value);
+            }
+            pUVar6 = this.PNECDFJGFPH;
+            pTVar2 = TableManager.Instance;
+            pSVar4 = pTVar2.GetDescription("login_reward_002");
+            pTVar2 = TableManager.Instance;
+            IBCMBJBAJOD = pTVar2.GetDescription(HAJHMJOKJJH.mGoodsNameDescID);
+            FJIFEIABLFE = plVar3.ToString();
+            pSVar4 = UtilityClass.StrFormat(pSVar4, HAJHMJOKJJH.mID, IBCMBJBAJOD, FJIFEIABLFE);
+            pUVar6.text = pSVar4;
+            pUVar6 = this.GFPEABLIJKD;
+            pTVar2 = TableManager.Instance;
+            pSVar4 = pTVar2.GetDescription("login_reward_003");
+            pUVar6.text = pSVar4;
+        }
+        return;
+    }
 }

@@ -1568,7 +1568,20 @@ public class UI_WorldMap : BaseMainUI
                     this_04 = this.mEvents;
                     iVar3 = (int)this.NGANLKDILAF;
                     GLENGJKOJPD = (int)type;
-                    this_04.Invoke(UI_WorldMap.EventType.MapFx_Change_Complex, iVar3, GLENGJKOJPD, UI_WorldMap_c_DisplayClass51_0__ChangeComplex_b__0);
+                    this_04.Invoke(UI_WorldMap.EventType.MapFx_Change_Complex, iVar3, GLENGJKOJPD, () =>
+                    {
+                        GameInfo this_00;
+                        UIToggle this_01;
+                        Dictionary<ComplexType, UIToggle> this_02;
+
+                        this_00 = GameInfo.Instance;
+                        this_00.CurrentComplex = type;
+                        this.UpdateContents();
+                        this_02 = this.BABBEKLOLHF;
+                        this_01 = this_02[type];
+                        this_01.value = true;
+                        return;
+                    });
                     SoundHelper.Play("se_ui_dungeon 02_standby_01", 0.0f);
                     return;
                 }
@@ -1605,7 +1618,20 @@ public class UI_WorldMap : BaseMainUI
             this_04 = this.mEvents;
             iVar3 = (int)this.NGANLKDILAF;
             GLENGJKOJPD = (int)type;
-            this_04.Invoke(UI_WorldMap.EventType.MapFx_Change_Complex, iVar3, GLENGJKOJPD, UI_WorldMap_c_DisplayClass51_0__ChangeComplex_b__0);
+            this_04.Invoke(UI_WorldMap.EventType.MapFx_Change_Complex, iVar3, GLENGJKOJPD, () =>
+            {
+                GameInfo this_00;
+                UIToggle this_01;
+                Dictionary<ComplexType, UIToggle> this_02;
+
+                this_00 = GameInfo.Instance;
+                this_00.CurrentComplex = type;
+                this.UpdateContents();
+                this_02 = this.BABBEKLOLHF;
+                this_01 = this_02[type];
+                this_01.value = true;
+                return;
+            });
             SoundHelper.Play("se_ui_dungeon 02_standby_01", 0.0f);
             return;
         }
@@ -1631,7 +1657,6 @@ public class UI_WorldMap : BaseMainUI
         UI_WorldMap_Parameter pUVar15;
         int iVar16;
         Quaternion QVar17;
-        float fStack_88;
 
         pLVar13 = this.IKPNOOJOFLG;
         bVar3 = pLVar13 == null;
@@ -1846,7 +1871,32 @@ public class UI_WorldMap : BaseMainUI
                         pOVar15.Init();
                         if ((pOVar15) != (null))
                         {
-                            pOVar15.DoFadeOut(UI_WorldMap_c_DisplayClass53_1__MoveChapter_b__0);
+                            pOVar15.DoFadeOut(() =>
+                            {
+                                Vector3 b;
+                                IEnumerator routine;
+                                Transform this_00;
+                                Transform this_02;
+                                Vector3 VVar3;
+                                Vector3 other;
+                                Vector3 VStack_50;
+
+                                this_00 = _NCJMJBGDLNF_k__BackingField;
+                                this_02 = _NCJMJBGDLNF_k__BackingField;
+                                VVar3 = this_02.localPosition;
+                                other.x = ((int)amount) * (-(10000.0f));
+                                VStack_50 = new(other.x, 0, 0);
+                                b.z = VStack_50.z;
+                                b.x = VStack_50.x;
+                                b.y = VStack_50.y;
+                                VVar3 = VVar3 + b;
+                                this_00.localPosition = VVar3;
+                                this.ChangeLightValues(false);
+                                this.OnCompleteFX();
+                                routine = this.StartFadeIn(f);
+                                this.StartCoroutine(routine);
+                                return;
+                            });
                             return;
                         }
                     }
@@ -1963,7 +2013,83 @@ public class UI_WorldMap : BaseMainUI
                     pMVar10 = chapter.mStepGoalCounts;
                     AMINIGLMCIB = pMVar10[(int)step];
                     this_04 = new(GStack_220_2.mUserId, iVar1, AMINIGLMCIB);
-                    this_02.SendPacket<HttpData_GetDungeonChapterStarReward>(this_04, UI_WorldMap_c_DisplayClass62_0__OnRewardStep_b__0, true);
+                    this_02.SendPacket<HttpData_GetDungeonChapterStarReward>(this_04, (LNENGBAHBKI) =>
+                    {
+                        EGAME_GOODS_TYPE uVar1;
+                        int iVar2;
+                        int iVar5;
+                        GameInfo this_00;
+                        List<object> this_01;
+                        Dictionary<string, object> GDCDAPAAKAG;
+                        UserInfo pUVar7;
+                        CommonMessageBox this_02;
+                        List<RewardItemObj.Item> this_03;
+                        int index;
+                        int[] pIVar8;
+                        RewardItemObj item;
+                        DungeonChapterStarRewardObj FBACEKGDGIF;
+                        EquipmentObj GStack_360;
+                        CharacterObj GStack_318;
+
+                        iVar5 = chapter.mID;
+                        pIVar8 = chapter.mStepGoalCounts;
+                        iVar2 = pIVar8[(int)step];
+                        this_00 = GameInfo.Instance;
+                        FBACEKGDGIF.mRankCount = iVar2;
+                        FBACEKGDGIF.mChapterID = iVar5;
+                        FBACEKGDGIF.mRewardPackageID = 0;
+                        this_00.AddChapterReward(FBACEKGDGIF);
+                        if (((LNENGBAHBKI) != (null)) && LNENGBAHBKI.ContainsKey("reward_item_list"))
+                        {
+                            this_01 = LNENGBAHBKI["reward_item_list"] as List<object>;
+                            var method_00 = new List<RewardItemObj>();
+                            iVar5 = this_01.Count;
+                            if ((0) < (iVar5))
+                            {
+                                index = 0;
+                                do
+                                {
+                                    GDCDAPAAKAG = this_01[index] as Dictionary<string, object>;
+                                    item = ServerObjectParser.ParseRewardItemObj(GDCDAPAAKAG, false);
+                                    this_03 = item.mReward_item_obj_list;
+                                    method_00.Add(item);
+                                    uVar1 = item.mItemType;
+                                    if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                                    {
+                                        pUVar7 = UserInfo.Instance;
+                                        var auStack_198 = this_03[0];
+                                        GStack_360 = auStack_198.mEquipObj;
+                                        pUVar7.AddNewEquip(GStack_360);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+                                    {
+                                        pUVar7 = UserInfo.Instance;
+                                        var auStack_198 = this_03[0];
+                                        pUVar7.AddItemObj(auStack_198.mItemObj);
+                                    }
+                                    else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+                                    {
+                                        pUVar7 = UserInfo.Instance;
+                                        var auStack_198 = this_03[0];
+                                        var auStack_258 = auStack_198;
+                                        GStack_318 = auStack_258.mCharObj;
+                                        pUVar7.AddNewChar(GStack_318);
+                                    }
+                                    index = (index) + (1);
+                                    iVar5 = this_01.Count;
+                                } while ((index) < (iVar5));
+                            }
+                            this.ShowRewardPopup(method_00, 0);
+                            this.UpdateContents();
+                            return;
+                        }
+                        this_02 = CommonMessageBox.Instance;
+                        if ((this_02) != (null))
+                        {
+                            this_02.ShowDebug("HttpData_GetDungeonChapterStarReward ì??ë?µ ì?¤ë¥?", "ê°?ì?´ nullì?´ê±°ë?? reward_item_list í?¤ê°?ì?´ ì??ë?¤.");
+                            return;
+                        }
+                    }, true);
                 }
             }
         }
@@ -2164,5 +2290,184 @@ public class UI_WorldMap : BaseMainUI
                 return;
             }
         }
+    }
+
+    public void OnCompleteFX()
+    {
+        UIManager this_00;
+
+        this.FCPIPJBNIFG = false;
+        this.UpdateContents();
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+        return;
+    }
+
+    public IEnumerator TweenningMapEnvironmentValues(UI_WorldMap_Parameter parameter, ComplexType cType)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        ComplexType JFJENMNBEAN;
+        UI_WorldMap_Parameter.ComplexValue pUVar2;
+        UI_WorldMap_Parameter this_00;
+        UI_WorldMap pUVar3;
+        float fVar4;
+        Color CVar5;
+
+        float OIGOPEGEPPP = 0;
+        float DGKADFNNLAI = 0;
+        Color MGFGNLKICFA = Color.white;
+        UI_WorldMap_Parameter.ComplexValue JHKLCGLDJKF = null;
+        float EEBJFMKOHFD = 0;
+        bool BFCGIPOAJHI = false;
+        bool FCDDJJPAELA = false;
+
+        while (true)
+        {
+            pUVar3 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                OIGOPEGEPPP = 1.4f;
+                fVar4 = pUVar3.IKPNOOJOFLG.intensity;
+                DGKADFNNLAI = fVar4;
+                CVar5 = pUVar3.IKPNOOJOFLG.color;
+                this_00 = parameter;
+                JFJENMNBEAN = cType;
+                MGFGNLKICFA = CVar5;
+                pUVar2 = this_00.GetValue(JFJENMNBEAN);
+                JHKLCGLDJKF = pUVar2;
+                EEBJFMKOHFD = 0.0f;
+                BFCGIPOAJHI = false;
+                FCDDJJPAELA = false;
+            }
+            var unaff_s8 = pUVar3.IKPNOOJOFLG.intensity;
+            var unaff_s9 = JHKLCGLDJKF.intensity;
+
+            // FUN_01f07008
+            if (Mathf.Approximately(unaff_s8, unaff_s9))
+            {
+                BFCGIPOAJHI = true;
+            }
+            var CVar12 = IKPNOOJOFLG.color;
+            if (CVar12 == JHKLCGLDJKF.color)
+            {
+                FCDDJJPAELA = true;
+            }
+            var uVar2 = false;
+            if (BFCGIPOAJHI == false || FCDDJJPAELA == false)
+            {
+                var pLVar3 = IKPNOOJOFLG;
+                var fVar8 = DGKADFNNLAI;
+                var fVar9 = JHKLCGLDJKF.intensity;
+                var fVar10 = EEBJFMKOHFD;
+                var fVar11 = OIGOPEGEPPP;
+                fVar8 = Mathf.Lerp(fVar8, fVar9, fVar10 * fVar11);
+                pLVar3.intensity = fVar8;
+                CVar12 = Color.Lerp(MGFGNLKICFA, JHKLCGLDJKF.color, EEBJFMKOHFD * OIGOPEGEPPP);
+                pLVar3.color = CVar12;
+                fVar9 = EEBJFMKOHFD;
+                fVar8 = Time.deltaTime;
+                HNDLHAEMIJF = null;
+                EEBJFMKOHFD = fVar9 + fVar8;
+                DKPPOLODFOJ = 1;
+                uVar2 = true;
+            }
+            else
+            {
+                IKPNOOJOFLG.intensity = JHKLCGLDJKF.intensity;
+                IKPNOOJOFLG.color = JHKLCGLDJKF.color;
+                uVar2 = false;
+                BFAOPFMLCBC = false;
+            }
+
+            if (uVar2)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public void ShowRewardPopup(List<RewardItemObj> DOKENLMDLFF, int FGNBLEPEEJI)
+    {
+        int iVar2;
+        UIManager this_01;
+        UI_Popup_Reward this_02;
+        TableManager pTVar3;
+        string GAFAKDPMIEG;
+        string JOPFAMBEBEI;
+        List<RewardItemObj> this_04;
+        RewardItemObj LDINNJBBFJJ;
+
+        var nIndex = FGNBLEPEEJI;
+        var rewardItemObjs = DOKENLMDLFF;
+        iVar2 = DOKENLMDLFF.Count;
+        if ((iVar2) <= (FGNBLEPEEJI))
+        {
+            return;
+        }
+        this_01 = UIManager.Instance;
+        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+        pTVar3 = TableManager.Instance;
+        GAFAKDPMIEG = pTVar3.GetDescription("selectstage_0011");
+        pTVar3 = TableManager.Instance;
+        JOPFAMBEBEI = pTVar3.GetDescription("battleresult_0047");
+        this_04 = rewardItemObjs;
+        LDINNJBBFJJ = this_04[nIndex];
+        this_02.Init(GAFAKDPMIEG, JOPFAMBEBEI, LDINNJBBFJJ, () => this.ShowRewardPopup(rewardItemObjs, (nIndex) + (1)), 0, string.Empty);
+        this_02.Show(true, null);
+        return;
+    }
+
+    public IEnumerator StartFadeIn(UI_Fade uiFade)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                uiFade.DoFadeIn(null);
+                bVar1 = false;
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                bVar1 = true;
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+            }
+            else
+            {
+                bVar1 = false;
+            }
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            else
+            {
+                yield break;
+            }
+        }
+
     }
 }

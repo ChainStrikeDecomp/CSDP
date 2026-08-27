@@ -23,6 +23,24 @@ namespace Goto
         }
 
         public static bool IsRunning { get => _KJGFPCJKOAM_k__BackingField; }
+        public static bool HasGotoInfo { 
+            get
+            {
+                bool bVar2;
+                ToMove pPVar4;
+
+                pPVar4 = ToMove.Instance;
+                if ((pPVar4.HAJFLIPGIGM.mType) < Type.StageReady)
+                {
+                    bVar2 = false;
+                }
+                else
+                {
+                    bVar2 = (pPVar4.HAJFLIPGIGM.mType) < Type.MAX;
+                }
+                return bVar2;
+            } 
+        }
 
         public static void Clear()
         {

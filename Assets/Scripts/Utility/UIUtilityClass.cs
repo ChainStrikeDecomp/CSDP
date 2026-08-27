@@ -4255,4 +4255,148 @@ public class UIUtilityClass
             uVar5 = local_90.MoveNext();
         } while (true);
     }
+
+    public static int GetCurSRanks(ComplexType GEEGHNBBNDO, SpecialMissionStr LDMCABCFPEJ)
+    {
+        int iVar1;
+        int[] array;
+        List<StageStr> this_02;
+        TableManager this_00;
+        List<StageStr> collection;
+        GameInfo this_01;
+        int iVar4;
+        int index;
+       int uVar5;
+        DungeonStageObj GStack_190;
+        StageStr local_158;
+        if ((GEEGHNBBNDO) == (GameDefine.ComplexType.HARD))
+        {
+            array = new int[8] { 21, 22, 23, 24, 25, 26, 27, 28 };
+        }
+        else if (GEEGHNBBNDO == GameDefine.ComplexType.HELL)
+        {
+            array = new int[8] { 31, 32, 33, 34, 35, 36, 37, 38 };
+        }
+        else if (GEEGHNBBNDO == GameDefine.ComplexType.MAX)
+        {
+            array = new int[24] { 
+                11, 12, 13, 14, 15, 16, 17, 18,
+                21, 22, 23, 24, 25, 26, 27, 28,
+                31, 32, 33, 34, 35, 36, 37, 38
+            };
+        }
+        else
+        {
+            array = new int[8] { 11, 12, 13, 14, 15, 16, 17, 18 };
+        }
+        this_02 = new();
+        uVar5 = 0;
+        while (true)
+        {
+            if ((array.Length) <= (uVar5))
+            {
+                index = 0;
+                iVar4 = 0;
+                while (true)
+                {
+                    iVar1 = this_02.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        break;
+                    }
+                    this_01 = GameInfo.Instance;
+                    local_158 = this_02[index];
+                    GStack_190 = this_01.GetStageInProgress(local_158.mID);
+                    index = (index) + (1);
+                    if ((GStack_190.mRank) == BattleRank.S)
+                    {
+                        iVar4 = (iVar4) + (1);
+                    }
+                }
+                return iVar4;
+            }
+            this_00 = TableManager.Instance;
+            collection = this_00.GetStageList(array[uVar5]);
+            if ((this_02) == (null))
+            {
+                break;
+            }
+            this_02.AddRange(collection);
+            uVar5 = (uVar5) + (1);
+        }
+        return 0;
+    }
+
+    public static void LoadUISpriteInfomationToReward(EGAME_GOODS_TYPE OMFLOJFMKNO, int OPKIMJLJJJD, UISprite AFGHGGHIJIN)
+    {
+        EGAME_GOODS_TYPE uVar1;
+        int BNIBFABJFMI;
+        TableManager pTVar2;
+        UIAtlas LNENGBAHBKI;
+        UISprite pUVar4;
+        CharRscTableStr GStack_238;
+        CharacterTableStr GStack_1b0;
+        CharacterTableStr GStack_f8;
+
+        int rsc;
+
+        GStack_f8 = new();
+        uVar1 = OMFLOJFMKNO;
+        if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+        {
+            pTVar2 = TableManager.Instance;
+            var GStack_1b0_1 = pTVar2.GetEquipmentMainTable(OPKIMJLJJJD);
+            pUVar4 = AFGHGGHIJIN;
+            UIUtilityClass.SetCommonRsc(pUVar4, GStack_1b0_1.mResource);
+        }
+        else
+        {
+            if ((uVar1) == EGAME_GOODS_TYPE.ITEM)
+            {
+                pTVar2 = TableManager.Instance;
+                var GStack_1b0_2 = pTVar2.GetItemInfo(OPKIMJLJJJD);
+                rsc = GStack_1b0_2.mCommonRscTableId;
+            }
+            else
+            {
+                if ((uVar1) == EGAME_GOODS_TYPE.CHAR)
+                {
+                    pTVar2 = TableManager.Instance;
+                    if ((pTVar2) != (null))
+                    {
+                        GStack_1b0 = pTVar2.GetCharacterTable(OPKIMJLJJJD);
+                        GStack_f8 = GStack_1b0;
+                        pTVar2 = TableManager.Instance;
+                        BNIBFABJFMI = Inlined.FUN_01a25718(GStack_f8);
+                        if ((pTVar2) != (null))
+                        {
+                            GStack_238 = pTVar2.GetCharResourceTable(BNIBFABJFMI);
+                            pUVar4 = AFGHGGHIJIN;
+                            UIUtilityClass.SetSprite(GStack_238.mPortraitSprite, pUVar4);
+                            return;
+                        }
+                    }
+                }
+                pTVar2 = TableManager.Instance;
+                var GStack_1b0_3 = pTVar2.GetGoodsTable(OMFLOJFMKNO);
+                rsc = GStack_1b0_3.mResourceID;
+            }
+            pTVar2 = TableManager.Instance;
+            var GStack_238_4 = pTVar2.GetCommonRscInfo(rsc);
+            pUVar4 = AFGHGGHIJIN;
+            LNENGBAHBKI = UIUtilityClass.LoadAtlas(GStack_238_4.mRsc1);
+            pUVar4.atlas = LNENGBAHBKI;
+            AFGHGGHIJIN.spriteName = GStack_238_4.mRsc1_Sprite;
+        }
+        return;
+    }
+
+    public static void UnlockScreen()
+    {
+        UIManager this_00;
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Indicator);
+        return;
+    }
+
 }

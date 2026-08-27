@@ -19013,16 +19013,32 @@ Load_LocalTableData_Binary_Top:
 
         var desId = OEFKFMBJIHA;
         pLVar4 = this.MMEONMLHGCG;
-        pLVar4 = pLVar4.FindAll(TableManager_c_DisplayClass683_0__GetUpdateIdxByDesId_b__0);
+        pLVar4 = pLVar4.FindAll((LGMPNDOONNL) => LGMPNDOONNL.mDescriptionID == desId);
         iVar1 = pLVar4.Count;
         if ((iVar1) < (2))
         {
             pLVar4 = this.MMEONMLHGCG;
-            GStack_60 = pLVar4.Find(TableManager_c_DisplayClass683_0__GetUpdateIdxByDesId_b__1);
+            GStack_60 = pLVar4.Find((LGMPNDOONNL) => LGMPNDOONNL.mDescriptionID == desId);
         }
         else
         {
-            pLVar4.Sort(TableManager_c__GetUpdateIdxByDesId_b__683_2);
+            pLVar4.Sort((UpdateNoticeObj AMOPNDFJNNK, UpdateNoticeObj IAPKMNEACKA) =>
+            {
+                int iVar1;
+                bool uVar2;
+
+                uVar2 = Inlined.FUN_024e61bc(AMOPNDFJNNK.mId, IAPKMNEACKA.mId);
+                if (!uVar2)
+                {
+                    iVar1 = Inlined.FUN_024e6118(IAPKMNEACKA.mId, AMOPNDFJNNK.mId);
+                    iVar1 = -(iVar1);
+                }
+                else
+                {
+                    iVar1 = 0;
+                }
+                return iVar1;
+            });
             iVar1 = pLVar4.Count;
             GStack_60 = pLVar4[(iVar1) + (-(1))];
         }
@@ -19039,9 +19055,16 @@ Load_LocalTableData_Binary_Top:
         iVar1 = LocalPlayerData.GetInt(LocalPlayerData.Type.LOBBY_SHOP_POPUP_ORDER);
         var showOrder = iVar1;
         pLVar3 = this.GetUnSortedDisplayProductList();
-        pLVar3 = pLVar3.FindAll(TableManager_c__GetLobbygoods_b__230_0);
-        pLVar3.Sort(TableManager_c__GetLobbygoods_b__230_1);
-        iVar1 = pLVar3.FindIndex(TableManager_c_DisplayClass230_0__GetLobbygoods_b__2);
+        pLVar3 = pLVar3.FindAll((LGMPNDOONNL) => 0 < LGMPNDOONNL.mLobbyOrder);
+        pLVar3.Sort((DisplayProductStr OAOFHECPFFP, DisplayProductStr MMPNOKBLHED) => Inlined.FUN_024e6118(OAOFHECPFFP.mLobbyOrder, MMPNOKBLHED.mLobbyOrder));
+        iVar1 = pLVar3.FindIndex((LGMPNDOONNL) =>
+        {
+            if (((0) < (LGMPNDOONNL.mLobbyOrder)) && ((showOrder) <= (LGMPNDOONNL.mLobbyOrder)))
+            {
+                return (LGMPNDOONNL.mType) == (1);
+            }
+            return false;
+        });
         if ((iVar1) < (0))
         {
             LocalPlayerData.SetData_3(LocalPlayerData.Type.LOBBY_SHOP_POPUP_ORDER, 0);
@@ -19051,7 +19074,7 @@ Load_LocalTableData_Binary_Top:
         {
             GStack_80 = pLVar3[iVar1];
             var nextOrder = (GStack_80.mLobbyOrder) + (1);
-            iVar2 = pLVar3.FindIndex(TableManager_c_DisplayClass230_0__GetLobbygoods_b__3);
+            iVar2 = pLVar3.FindIndex((LGMPNDOONNL) => nextOrder <= LGMPNDOONNL.mLobbyOrder);
             if ((iVar2) < (0))
             {
                 iVar2 = 0;
@@ -19080,19 +19103,229 @@ Load_LocalTableData_Binary_Top:
                 if ((iVar1) != (Shop_Tab_Tmp.Cat_Hot))
                 {
                     pLVar3 = this.BNOHKHBEBEI;
-                    pLVar3 = pLVar3.FindAll(TableManager_c_DisplayClass619_0__GetShopDisplayTable_b__1);
+                    pLVar3 = pLVar3.FindAll((LGMPNDOONNL) =>
+                    {
+                        bool bVar1;
+                        ShopStr GStack_220;
+
+                        if (((LGMPNDOONNL.mShopType) == (type)) && ((LGMPNDOONNL.mShopTabTmp) == ((int)tab)))
+                        {
+                            var auStack_120 = LGMPNDOONNL;
+                            GStack_220 = auStack_120;
+                            bVar1 = this.IsDisplay(GStack_220);
+                        }
+                        else
+                        {
+                            bVar1 = false;
+                        }
+                        return bVar1;
+                    });
                     return pLVar3;
                 }
             }
             pLVar3 = this.BNOHKHBEBEI;
-            pLVar3 = pLVar3.FindAll(TableManager_c_DisplayClass619_0__GetShopDisplayTable_b__0);
+            pLVar3 = pLVar3.FindAll((LGMPNDOONNL) =>
+            {
+                bool bVar1;
+                ShopStr GStack_220;
+
+                if (((LGMPNDOONNL.mShopType) == (type)) && ((0) < (LGMPNDOONNL.mHotItemOrder)))
+                {
+                    var auStack_120 = LGMPNDOONNL;
+                    GStack_220 = auStack_120;
+                    bVar1 = this.IsDisplay(GStack_220);
+                }
+                else
+                {
+                    bVar1 = false;
+                }
+                return bVar1;
+            });
             return pLVar3;
         }
         else
         {
             pLVar3 = this.BNOHKHBEBEI;
-            pLVar3 = pLVar3.FindAll(TableManager_c_DisplayClass619_0__GetShopDisplayTable_b__1);
+            pLVar3 = pLVar3.FindAll((LGMPNDOONNL) =>
+            {
+                bool bVar1;
+                ShopStr GStack_220;
+
+                if (((LGMPNDOONNL.mShopType) == (type)) && ((LGMPNDOONNL.mShopTabTmp) == ((int)tab)))
+                {
+                    var auStack_120 = LGMPNDOONNL;
+                    GStack_220 = auStack_120;
+                    bVar1 = this.IsDisplay(GStack_220);
+                }
+                else
+                {
+                    bVar1 = false;
+                }
+                return bVar1;
+            });
             return pLVar3;
         }
+    }
+
+    public GuardianMissionRewardStr GetGuardianMissionReward(int DACPJPKFMAG)
+    {
+        List<GuardianMissionRewardStr> this_02;
+
+        var id = DACPJPKFMAG;
+        this_02 = this.JGIJNPHKJIO;
+        return this_02.Find((LGMPNDOONNL) => LGMPNDOONNL.mID == id);
+    }
+
+    public PackageStr GetPackageTable(int JCCKOJJLIHL)
+    {
+        bool bVar1;
+        PackageStr GVar2;
+
+        bVar1 = this.PGFIPGFNBEE.ContainsKey(JCCKOJJLIHL);
+        if (bVar1)
+        {
+            return this.PGFIPGFNBEE[JCCKOJJLIHL];
+        }
+        else
+        {
+            return new();
+        }
+    }
+
+    public List<DisplayProductStr> GetSortedDisplayProductList_2(int IFCJKGHCNEB, int OMFLOJFMKNO)
+    {
+        int index;
+        List<DisplayProductStr> pLVar1;
+        DisplayProductStr GStack_a0;
+        DisplayProductStr GStack_60;
+
+        var type = OMFLOJFMKNO;
+        var firstDisplayID = IFCJKGHCNEB;
+        pLVar1 = this.GetSortedDisplayProductList();
+        pLVar1 = pLVar1.FindAll((LGMPNDOONNL) => LGMPNDOONNL.mType == type);
+        if ((0) < (firstDisplayID))
+        {
+            index = pLVar1.FindIndex((LGMPNDOONNL) => LGMPNDOONNL.mId == firstDisplayID);
+            if ((0) < (index))
+            {
+                GStack_a0 = pLVar1[index];
+                var uStack_80 = GStack_a0;
+                pLVar1.RemoveAt(index);
+                GStack_60 = uStack_80;
+                pLVar1.Insert(0, GStack_60);
+            }
+        }
+        return pLVar1;
+    }
+
+    public PackageRscStr GetPackageRscTable(int JCCKOJJLIHL)
+    {
+        this.DODNAAFEBJL.ContainsKey(JCCKOJJLIHL);
+        return this.DODNAAFEBJL[JCCKOJJLIHL];
+    }
+
+    public List<DisplayProductStr> GetSortedDisplayProductList()
+    {
+        List<DisplayProductStr> this_00;
+
+        this_00 = this.GetUnSortedDisplayProductList();
+        this_00.Sort((DisplayProductStr PNMFAPOKHCN, DisplayProductStr PEODPIBBAEK) =>
+        {
+            if ((PEODPIBBAEK.mOrder) <= (PNMFAPOKHCN.mOrder))
+            {
+                if ((PEODPIBBAEK.mOrder) < (PNMFAPOKHCN.mOrder))
+                {
+                    return 1;
+                }
+                if ((PEODPIBBAEK.mId) <= (PNMFAPOKHCN.mId))
+                {
+                    return (PEODPIBBAEK.mId) < (PNMFAPOKHCN.mId) ? 1 : 0;
+                }
+            }
+            return -(1);
+        });
+        return this_00;
+    }
+
+    public List<SpecialMissionStr> GetSpecialMissionTable(int DACPJPKFMAG)
+    {
+        List<SpecialMissionStr> pLVar1;
+       
+        var id = DACPJPKFMAG;
+        pLVar1 = this.CGAODGNIEKF;
+        pLVar1 = pLVar1.FindAll((LGMPNDOONNL) => LGMPNDOONNL.mId == id);
+        return pLVar1;
+    }
+
+    public int GetTrainingMissionRewardCount()
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int index;
+        QuestAchievementObj GStack_c0;
+        TrainingMissionStr local_98;
+
+        index = 0;
+        iVar3 = 0;
+        while (true)
+        {
+            iVar2 = this.PODCKFOCBDD.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            local_98 = this.PODCKFOCBDD[index];
+            iVar2 = local_98.mId;
+            GStack_c0 = Quest.Manager.Get_1(WorkType.TrainingMission, iVar2);
+            iVar1 = GStack_c0.mCondition_Value;
+            if ((GStack_c0.mReward_ID) == (0))
+            {
+                local_98 = this.PODCKFOCBDD[index];
+                if ((local_98.mConditionValue) <= (iVar1))
+                {
+                    iVar3 = (iVar3) + (1);
+                }
+            }
+            index = (index) + (1);
+        }
+        return iVar3;
+    }
+
+    public Scenario_SClass_Reward GetScenarioSClassReward(ComplexType LNIJFEPBLEF)
+    {
+        List<Scenario_SClass_Reward> this_02;
+        
+        var complex = LNIJFEPBLEF;
+        this_02 = this.JPHGGCOPMFN;
+        return this_02.Find((LGMPNDOONNL) => (ComplexType)LGMPNDOONNL.mDifficulty == complex);
+    }
+
+    public QuestAchievementSubjectStr GetQuestArchievementSubject(int DACPJPKFMAG)
+    {
+        int iVar1;
+        int index;
+        QuestAchievementSubjectStr GStack_68;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.EAFGMIFIJJP.Count;
+            if ((iVar1) <= (index))
+            {
+                return new();
+            }
+            GStack_68 = this.EAFGMIFIJJP[index];
+            if ((GStack_68.mID) == (DACPJPKFMAG))
+            {
+                break;
+            }
+            index = (index) + (1);
+        }
+        if ((this.EAFGMIFIJJP) != (null))
+        {
+            return this.EAFGMIFIJJP[index];
+        }
+        return new();
     }
 }

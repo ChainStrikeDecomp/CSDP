@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using static EventDelegate;
 using static GameDefine;
 
 public class UI_WorldMap_Element : BaseSubUI
@@ -982,5 +983,307 @@ public class UI_WorldMap_Element : BaseSubUI
             this_01.text = pSVar1;
             return;
         }
+    }
+
+    public IEnumerator TransBossFx(bool isForward)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        string name;
+        Dictionary<ComplexType, ChapterElement> pDVar3;
+        GameInfo this_00;
+        WaitForSecondsRealtime this_01;
+        Dictionary<ChapterIndex, Dictionary<ComplexType, ChapterElement>> this_02;
+        Material this_03;
+        Material[] pMVar5;
+        UI_WorldMap_Element pUVar6;
+        uint uVar7;
+        Dictionary<ChapterIndex, Dictionary<ComplexType, ChapterElement>> ppDVar8;
+        float fVar9;
+        float a;
+        float fVar10;
+        ChapterElement UStack_158;
+        ChapterStr GStack_138;
+        ChapterElement UStack_b0;
+        ChapterElement UStack_90;
+
+        float FLMHEDDIKDE = 0;
+        Material[] HHJALJNPJNJ = null;
+        float POJJKHOHLKI = 0;
+        float CNIGMMOMIAC = 0;
+
+        while (true) 
+        { 
+            iVar1 = DKPPOLODFOJ;
+            if ((iVar1) == (2))
+            {
+                fVar10 = FLMHEDDIKDE;
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((iVar1) != (1))
+                {
+                    if ((iVar1) != (0))
+                    {
+                        yield break;
+                    }
+                    pUVar6 = this;
+                    DKPPOLODFOJ = -(1);
+                    ppDVar8 = pUVar6.HOHMANIMGEB;
+                    pDVar3 = ppDVar8[pUVar6.GCPCNILHNIM];
+                    UStack_90 = pDVar3[pUVar6.NLMKBIHJNNB];
+                    HHJALJNPJNJ = UStack_90.mBossMaterials;
+                    pDVar3 = ppDVar8[pUVar6.GCPCNILHNIM];
+                    UStack_b0 = pDVar3[pUVar6.NLMKBIHJNNB];
+                    this_02 = ppDVar8;
+                    this_00 = GameInfo.Instance;
+                    GStack_138 = this_00.CurrentChapter;
+                    pDVar3 = this_02[(ChapterIndex)GStack_138.mChapter_button];
+                    if ((pDVar3) != (null))
+                    {
+                        UStack_158 = pDVar3[pUVar6.NLMKBIHJNNB];
+                        POJJKHOHLKI = UStack_158.mBossFxDuration;
+                        this_01 = new(UStack_b0.mBossFxDelay);
+                        pMVar5 = HHJALJNPJNJ;
+                        if ((pMVar5) == (null))
+                        {
+                            yield break;
+                        }
+                        uVar7 = 0;
+                        while (true)
+                        {
+                            if ((pMVar5.Length) <= (uVar7))
+                            {
+                                HNDLHAEMIJF = this_01;
+                                DKPPOLODFOJ = 1;
+                                yield return HNDLHAEMIJF; continue;
+                            }
+                            pMVar5 = HHJALJNPJNJ;
+                            if ((pMVar5.Length) <= (uVar7))
+                            {
+                                break;
+                            }
+                            fVar10 = 0.0f;
+                            if ((isForward) == (false))
+                            {
+                                fVar10 = 1.0f;
+                            }
+                            pMVar5[uVar7].SetFloat("_AplhaBlend", fVar10);
+                            pMVar5 = HHJALJNPJNJ;
+                            uVar7 = (uVar7) + (1);
+                        }
+                    }
+                }
+                FLMHEDDIKDE = 0.0f;
+                fVar10 = 0.0f;
+                DKPPOLODFOJ = -(1);
+                CNIGMMOMIAC = (1.0f) / (POJJKHOHLKI);
+            }
+            fVar9 = Time.deltaTime;
+            uVar7 = 0;
+            FLMHEDDIKDE = (fVar10) + ((fVar9) * (CNIGMMOMIAC));
+            while (true)
+            {
+                name = "_AplhaBlend";
+                if ((HHJALJNPJNJ.Length) <= (uVar7))
+                {
+                    if ((1.0f) <= (FLMHEDDIKDE))
+                    {
+                        yield break;
+                    }
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 2;
+                    yield return HNDLHAEMIJF; continue;
+                }
+                pMVar5 = HHJALJNPJNJ;
+                if ((pMVar5.Length) <= (uVar7))
+                {
+                    break;
+                }
+                this_03 = pMVar5[uVar7];
+                fVar10 = FLMHEDDIKDE;
+                if ((isForward) == (false))
+                {
+                    fVar9 = 0.0f;
+                    a = 1.0f;
+                }
+                else
+                {
+                    a = 0.0f;
+                    fVar9 = 1.0f;
+                }
+                fVar10 = Mathf.Lerp(a, fVar9, fVar10);
+                this_03.SetFloat(name, fVar10);
+                uVar7 = (uVar7) + (1);
+            }
+        }
+    }
+
+    public IEnumerator BossIdle()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar2;
+        int uVar3;
+        GameInfo pGVar4;
+        Dictionary<ComplexType, ChapterElement> this_00;
+        RandomClass this_01;
+        WaitForSeconds pWVar6;
+        Dictionary<ChapterIndex, Dictionary<ComplexType, ChapterElement>> this_02;
+        WaitForSeconds[] pWVar7;
+        UI_WorldMap_Element pUVar8;
+        ChapterElement UStack_e8;
+        ChapterStr GStack_c8;
+
+        Animator LBLNIIHGENG = null;
+
+        while (true)
+        {
+            pUVar8 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                LBLNIIHGENG.Play("idle", -(1), 0.0f);
+                pWVar7 = pUVar8.BFIBNKOEHGA;
+                this_01 = RandomClass.Instance;
+                uVar3 = this_01.Random_BaseInt(0, 5, false);
+                pWVar6 = pWVar7[uVar3];
+                bVar2 = true;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar6;
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) == (0))
+                {
+                    DKPPOLODFOJ = -(1);
+                    this_02 = pUVar8.HOHMANIMGEB;
+                    pGVar4 = GameInfo.Instance;
+                    GStack_c8 = pGVar4.CurrentChapter;
+                    this_00 = this_02[(ChapterIndex)GStack_c8.mChapter_button];
+                    pGVar4 = GameInfo.Instance;
+                    var key = pGVar4.CurrentComplex;
+                    UStack_e8 = this_00[key];
+                    LBLNIIHGENG = UStack_e8.mBossAnimator;
+                    bVar2 = UStack_e8.mBossAnimator == null;
+                    if (!(bVar2))
+                    {
+                        pWVar7 = pUVar8.BFIBNKOEHGA;
+                        this_01 = RandomClass.Instance;
+                        uVar3 = this_01.Random_BaseInt(0, 5, false);
+                        pWVar6 = pWVar7[uVar3];
+                        bVar2 = true;
+                        DKPPOLODFOJ = 1;
+                        HNDLHAEMIJF = pWVar6;
+                        yield return HNDLHAEMIJF;
+                        continue;
+                    }
+                }
+                bVar2 = false;
+            }
+            if (bVar2)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public IEnumerator StartRollingStageMark()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        WaitForSeconds pWVar1;
+        UI_WorldMap_Element this_00;
+        this_00 = this;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_00.Forward();
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_00) != (null))
+                {
+                    pWVar1 = this_00.DDPMICDDFGM;
+                    DKPPOLODFOJ = 1;
+                    HNDLHAEMIJF = pWVar1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+    }
+
+    public void Forward()
+    {
+        int uVar1;
+        bool bVar2;
+        TweenRotation[] pTVar4;
+        TweenRotation pTVar5;
+        List<EventDelegate> GKMEFHBPPKM;
+        int lVar6;
+        Vector3 VStack_90;
+        Vector3 VStack_80;
+
+        this.EJFOMAIPCKO = 0;
+        this.LECAOCEBIEL = !this.LECAOCEBIEL;
+        lVar6 = 0;
+        do
+        {
+            pTVar4 = this.GGLEDIOGALJ;
+            uVar1 = (lVar6) + (1);
+            pTVar5 = pTVar4[(lVar6) + (1)];
+            bVar2 = pTVar5 != null;
+            if (bVar2)
+            {
+                pTVar4 = this.GGLEDIOGALJ;
+                pTVar5 = pTVar4[(lVar6) + (1)];
+                VStack_80 = Vector3.zero;
+                pTVar5.from.x = VStack_80.x;
+                pTVar5.from.y = VStack_80.y;
+                pTVar5.from.z = VStack_80.z;
+                pTVar4 = this.GGLEDIOGALJ;
+                pTVar5 = pTVar4[(lVar6) + (1)];
+                VStack_90 = new(0, 90, 0);
+                pTVar5.to.x = VStack_90.x;
+                pTVar5.to.y = VStack_90.y;
+                pTVar5.to.z = VStack_90.z;
+                pTVar4 = this.GGLEDIOGALJ;
+                pTVar4[(lVar6) + (1)].delay = (lVar6) * (0.05f);
+                var index = (lVar6) + (1);
+                pTVar4 = this.GGLEDIOGALJ;
+                GKMEFHBPPKM = pTVar4[(lVar6) + (1)].onFinished;
+                EventDelegate.Set(GKMEFHBPPKM, () =>
+                {
+                    var this_00 = gameObject;
+                    var iStack24 = index;
+                    this_00.SendMessage("TweenReverse", iStack24, SendMessageOptions.DontRequireReceiver);
+                });
+                pTVar4 = this.GGLEDIOGALJ;
+                pTVar4[(lVar6) + (1)].ResetToBeginning();
+                pTVar4 = this.GGLEDIOGALJ;
+                pTVar4[(lVar6) + (1)].PlayForward();
+                this.EJFOMAIPCKO = (this.EJFOMAIPCKO) + (1);
+            }
+            lVar6 = (lVar6) + (1);
+            if ((lVar6) == (9))
+            {
+                return;
+            }
+        } while (true);
     }
 }

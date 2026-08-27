@@ -242,6 +242,8 @@ public class GameInfo : SingletonT<GameInfo>
 
     public int MaxChapterCount { get => _PDMNLHDPPEN_k__BackingField; }
 
+    public bool NeedOpenReady { get => _CPNNIIHEEDC_k__BackingField; set => _CPNNIIHEEDC_k__BackingField = value; }
+
     public bool IsUseHiveInApp
     {
         get
@@ -288,6 +290,110 @@ public class GameInfo : SingletonT<GameInfo>
     {
         get => ENAGKEIJEAF;
         set => ENAGKEIJEAF = value;
+    }
+
+    public int EnterStageIDForWorldMap
+    {
+        get
+        {
+            int BIAOMOGDAED;
+            bool bVar2;
+            ChapterIndex LEOPLJIKEPI;
+            TableManager pTVar3;
+            GameInfo pPVar4;
+            bool uVar5;
+            int iVar6;
+            ChapterStr auStack_208;
+
+            if ((LocalPlayerData.mSeason2) == (false))
+            {
+                pTVar3 = TableManager.Instance;
+                auStack_208 = pTVar3.GetChapter(GameDefine.ChapterType.NormalBattle, GameDefine.ChapterIndex.Chapter1, GameDefine.ComplexType.NORMAL);
+            }
+            else
+            {
+                pTVar3 = TableManager.Instance;
+                pPVar4 = GameInfo.Instance;
+                LEOPLJIKEPI = pTVar3.GetStartChapterIndex(pPVar4._HKEMDKMPFJG_k__BackingField);
+                pTVar3 = TableManager.Instance;
+                auStack_208 = pTVar3.GetChapter(GameDefine.ChapterType.NormalBattle, LEOPLJIKEPI, GameDefine.ComplexType.NORMAL);
+            }
+            BIAOMOGDAED = auStack_208.mID;
+            pTVar3 = TableManager.Instance;
+            var auStack_300 = pTVar3.GetStage(BIAOMOGDAED, GameDefine.StageIndex.Stage1);
+            iVar6 = auStack_300.mID;
+            var auStack_300_1 = this.EEPHANMAIAA.GetEnumerator();
+            var auStack_b8 = auStack_300_1;
+            uVar5 = auStack_b8.MoveNext();
+            do
+            {
+                if (!uVar5)
+                {
+                    return iVar6;
+                }
+                pTVar3 = TableManager.Instance;
+                var auStack_208_1 = auStack_b8.Current;
+                var uStack_180 = auStack_208_1;
+                var auStack_338 = uStack_180.Value;
+                var auStack_300_2 = pTVar3.GetChapter_1(auStack_338.mChapterID);
+                var GStack_140 = auStack_300_2;
+                uVar5 = Inlined.FUN_01a25100(GStack_140);
+                if (uVar5 && ((GStack_140.mType) == ChapterType.NormalBattle))
+                {
+                    bVar2 = this.IsClearedStage(0x121, false);
+                    if (bVar2)
+                    {
+                        if ((GStack_140.mGrade) == ComplexType.HELL)
+                        {
+                            var auStack_300_3 = auStack_b8.Current;
+                            uStack_180 = auStack_300_3;
+                            var auStack_208_2 = uStack_180.Value;
+                            if ((iVar6) < (auStack_208_2.mStageId))
+                            {
+                                auStack_300_3 = auStack_b8.Current;
+                                uStack_180 = auStack_300_3;
+                                auStack_208_2 = uStack_180.Value;
+                                iVar6 = auStack_208_2.mStageId;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        bVar2 = this.IsClearedStage(0xbd, false);
+                        if (bVar2)
+                        {
+                            if ((GStack_140.mGrade) == ComplexType.HARD)
+                            {
+                                var auStack_300_3 = auStack_b8.Current;
+                                uStack_180 = auStack_300_3;
+                                var auStack_208_2 = uStack_180.Value;
+                                if ((iVar6) < (auStack_208_2.mStageId))
+                                {
+                                    auStack_300_3 = auStack_b8.Current;
+                                    uStack_180 = auStack_300_3;
+                                    auStack_208_2 = uStack_180.Value;
+                                    iVar6 = auStack_208_2.mStageId;
+                                }
+                            }
+                        }
+                        else if (GStack_140.mGrade == ComplexType.NORMAL)
+                        {
+                            var auStack_300_3 = auStack_b8.Current;
+                            uStack_180 = auStack_300_3;
+                            var auStack_208_2 = uStack_180.Value;
+                            if ((iVar6) < (auStack_208_2.mStageId))
+                            {
+                                auStack_300_3 = auStack_b8.Current;
+                                uStack_180 = auStack_300_3;
+                                auStack_208_2 = uStack_180.Value;
+                                iVar6 = auStack_208_2.mStageId;
+                            }
+                        }
+                    }
+                }
+                uVar5 = auStack_b8.MoveNext();
+            } while (true);
+        }
     }
 
     public GameDefine.ESTAGE_TYPE GetStageType()
@@ -2022,5 +2128,160 @@ public class GameInfo : SingletonT<GameInfo>
             index = (index) + (1);
         } while (bVar1);
         return false;
+    }
+
+    public String GetDungeonOpenConditionString(ChapterIndex GKMBPABFCML, ComplexType LNIJFEPBLEF)
+    {
+        TableManager pTVar1;
+        bool uVar2;
+        string pSVar3;
+        string ppSVar4;
+        ChapterStr GStack_248;
+        ChapterStr GStack_150;
+        ChapterStr GStack_c8;
+
+        pTVar1 = TableManager.Instance;
+        GStack_248 = pTVar1.GetChapter(GameDefine.ChapterType.NormalBattle, GKMBPABFCML, LNIJFEPBLEF);
+        GStack_c8 = GStack_248;
+        uVar2 = Inlined.FUN_01a25100(GStack_c8);
+        if (!uVar2)
+        {
+            return string.Empty;
+        }
+        pTVar1 = TableManager.Instance;
+        var GStack_248_1 = pTVar1.GetStage(GStack_c8.mID, GameDefine.StageIndex.Stage1);
+        if ((GStack_248_1.mID) < (1))
+        {
+            return string.Empty;
+        }
+        pTVar1 = TableManager.Instance;
+        GStack_248_1 = pTVar1.GetStage_1(GStack_248_1.mOpen_condition);
+        if ((GStack_248_1.mID) < (1))
+        {
+            return string.Empty;
+        }
+        pTVar1 = TableManager.Instance;
+        GStack_248 = pTVar1.GetChapter_1(GStack_248_1.mChapter_id);
+        GStack_150 = GStack_248;
+        uVar2 = Inlined.FUN_01a25100(GStack_150);
+        if (!uVar2)
+        {
+            return string.Empty;
+        }
+        if ((GStack_150.mGrade) == ComplexType.HELL)
+        {
+            pTVar1 = TableManager.Instance;
+            ppSVar4 = "selectstage_0003";
+        }
+        else if (GStack_150.mGrade == ComplexType.HARD)
+        {
+            pTVar1 = TableManager.Instance;
+            ppSVar4 = "selectstage_0002";
+        }
+        else
+        {
+            pSVar3 = string.Empty;
+            if ((GStack_150.mGrade) != ComplexType.NORMAL)
+            {
+                pSVar3 = UtilityClass.StrFormat("{0} {1}", pSVar3, GStack_248_1.mStage_NameStr);
+                return pSVar3;
+            }
+            pTVar1 = TableManager.Instance;
+            ppSVar4 = "selectstage_0001";
+        }
+        pSVar3 = pTVar1.GetDescription(ppSVar4);
+        pSVar3 = UtilityClass.StrFormat("{0} {1}", pSVar3, GStack_248_1.mStage_NameStr);
+        return pSVar3;
+    }
+
+    public bool IsAcquire_ChapterReward(int AHIJGPBNMEM, int PHNHGONHABC)
+    {
+        int iVar1;
+        List<DungeonChapterStarRewardObj> this_02;
+
+        var chapter_id = AHIJGPBNMEM;
+        var rank_count = PHNHGONHABC;
+        this_02 = this.JBJJOFCIJDD;
+        iVar1 = this_02.FindIndex((LBMMGPPOFME) =>
+        {
+            bool bVar1;
+            bool uVar2;
+
+            var iStack_28 = LBMMGPPOFME;
+            uVar2 = Inlined.FUN_024e61bc(iStack_28.mChapterID, chapter_id);
+            if (!uVar2)
+            {
+                bVar1 = false;
+            }
+            else
+            {
+                bVar1 = Inlined.FUN_024e61bc(iStack_28.mRankCount, rank_count);
+            }
+            return bVar1;
+        });
+        return (iVar1) != (-(1));
+    }
+
+    public void AddChapterReward(DungeonChapterStarRewardObj FBACEKGDGIF)
+    {
+        bool bVar1;
+        bVar1 = this.JBJJOFCIJDD.Contains(FBACEKGDGIF);
+        if (bVar1)
+        {
+            return;
+        }
+        this.JBJJOFCIJDD.Add(FBACEKGDGIF);
+        return;
+    }
+
+    public bool IsAcquire_ChapterSRank(ComplexType LNIJFEPBLEF)
+    {
+        bool bVar1;
+        bVar1 = this.PPDJLPHGPFD.Contains(LNIJFEPBLEF);
+        return bVar1;
+    }
+
+    public void SaveLobbygoodsNewInfo(DisplayProductStr DLKOOCMHEEP)
+    {
+        int iVar1;
+        bool bVar2;
+        int iVar3;
+        string pSVar4;
+        char[] separator;
+        string[] array;
+        string value;
+        int iStack_3c;
+        int iStack_38;
+        int iStack_34;
+
+        iVar1 = DLKOOCMHEEP.mNewIconId;
+        if (((0) < (DLKOOCMHEEP.mId)) && ((0) < (iVar1)))
+        {
+            iStack_34 = iVar1;
+            pSVar4 = LocalPlayerData.GetString(LocalPlayerData.Type.EXPIRED_SHOP_NEW_ID);
+            bVar2 = pSVar4.Equals(String.Empty);
+            if (bVar2)
+            {
+                iStack_3c = iVar1;
+                pSVar4 = UtilityClass.StrFormat("{0}", iStack_3c);
+            }
+            else
+            {
+                separator = new char[1];
+                separator[0] = ',';
+                array = pSVar4.Split(separator);
+                value = Inlined.FUN_024e61d4(iStack_34);
+                iVar3 = Array.IndexOf(array, value);
+                // as far as i can tell the more complicated math here was checking for -1, probably?
+                if (iVar3 == -1)
+                {
+                    return;
+                }
+                iStack_38 = iStack_34;
+                pSVar4 = UtilityClass.StrFormat("{0},{1}", pSVar4, iStack_38);
+            }
+            LocalPlayerData.SetData_2(LocalPlayerData.Type.EXPIRED_SHOP_NEW_ID, pSVar4);
+        }
+        return;
     }
 }

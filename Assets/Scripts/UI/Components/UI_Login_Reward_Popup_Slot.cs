@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static EventDelegate;
 using static GameDefine;
 
 public class UI_Login_Reward_Popup_Slot : MonoBehaviour
@@ -223,6 +224,56 @@ public class UI_Login_Reward_Popup_Slot : MonoBehaviour
                 }
             }
             this_02.Reposition();
+        }
+        return;
+    }
+
+    public void Acquired(bool CAPAENMKHNI)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.OJFPNBAGCOA;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, CAPAENMKHNI);
+        return;
+    }
+
+    public void Focusing()
+    {
+        var BGPFPBHEKJL = this.PNPEILMBDCD;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        return;
+    }
+
+    public void ShowAcquire(Action EGKMHCDECKE)
+    {
+        bool bVar1;
+        UITweener this_01;
+        GameObject BGPFPBHEKJL;
+        List<EventDelegate> GKMEFHBPPKM;
+        
+        BGPFPBHEKJL = this.LLAKNFLMDGF;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this_01 = this.LLAKNFLMDGF.GetComponent<TweenScale>();
+        bVar1 = this_01 != null;
+        if (bVar1)
+        {
+            GKMEFHBPPKM = this_01.onFinished;
+            // EGKMHCDECKE
+            EventDelegate.Set(GKMEFHBPPKM, () =>
+            {
+                GameObject BGPFPBHEKJL;
+
+                BGPFPBHEKJL = this.PNPEILMBDCD;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                if (EGKMHCDECKE != (null))
+                {
+                    EGKMHCDECKE.Invoke();
+                    return;
+                }
+                return;
+            });
+            this_01.ResetToBeginning();
+            this_01.PlayForward();
+            return;
         }
         return;
     }

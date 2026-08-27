@@ -101,4 +101,43 @@ public class UI_Popup_Update : BaseSubUI
         }
         return;
     }
+
+    public IEnumerator SetScrollViewPos()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        UIScrollView this_00;
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_00 = this.MGKGMGMHJGP;
+                this_00.ResetPosition();
+                bVar1 = false;
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                bVar1 = true;
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+            }
+            else
+            {
+                bVar1 = false;
+            }
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            else
+            {
+                yield break;
+            }
+        }
+
+    }
 }

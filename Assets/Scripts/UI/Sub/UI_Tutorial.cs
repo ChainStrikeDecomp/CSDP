@@ -32,6 +32,14 @@ public class UI_Tutorial : BaseSubUI
         set => this._GDMFIOLKKOL_k__BackingField = value;
     }
 
+    public bool HasTarget
+    {
+        get
+        {
+            return AMHMOLPLJAG != null && !string.IsNullOrEmpty(AMHMOLPLJAG.mTargetObjectName);
+        }
+    }
+
     public override void Awake()
     {
         Transform pTVar1;

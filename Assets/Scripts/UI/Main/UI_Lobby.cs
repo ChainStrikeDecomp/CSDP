@@ -1,4 +1,5 @@
 using Goto;
+using hive;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,6 +8,7 @@ using System.Text;
 using Tutorial;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SocialPlatforms;
 using static EventDelegate;
 using static GameDefine;
 using static hive.ResultAPI;
@@ -4136,19 +4138,19 @@ public class UI_Lobby : BaseMainUI
                 this.ClickSpecialMission();
                 break;
             case MENU_TYPE.CHALLENGE:
-                this_00.ClickChallenge();
+                this.ClickChallenge();
                 break;
             case MENU_TYPE.COMMUNITY:
-                this_00.ClickCommunity();
+                this.ClickCommunity();
                 break;
             case MENU_TYPE.EQUIPMENT:
                 ToMove.Excute(Goto.Type.Char, true, 2, 0);
                 break;
             case MENU_TYPE.COLLECTION:
-                this_00.ClickCollection();
+                this.ClickCollection();
                 break;
             case MENU_TYPE.QUEST:
-                this_00.ClickMainQuest();
+                this.ClickMainQuest();
                 break;
             case MENU_TYPE.NEXUS:
                 this.ClickNexusClick();
@@ -4157,14 +4159,14 @@ public class UI_Lobby : BaseMainUI
                 this.ClickGuildWar();
                 break;
             case MENU_TYPE.DIMENSION_SHIFT:
-                bVar1 = this_00.GetDimensionShiftLock(true);
+                bVar1 = this.GetDimensionShiftLock(true);
                 if (!(bVar1))
                 {
                     this.DimensionShift();
                 }
                 break;
             case MENU_TYPE.UNIQUE_SHOP:
-                this_00.ClickUniqueShop();
+                this.ClickUniqueShop();
                 break;
             case MENU_TYPE.COSTUME_SHOP:
                 this.ClickCostumeShop();
@@ -5816,4 +5818,121 @@ public class UI_Lobby : BaseMainUI
         this.RepositionLeftButton();
         return;
     }
+
+    public void ClickChallenge()
+    {
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UPSceneManager this_01;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_challenge");
+        if (bVar1)
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+            return;
+        }
+        this_01 = UPSceneManager.Instance;
+        this_01.BeginFade(() =>
+        {
+            bool bVar2;
+            UIManager this_00;
+            UI_Achievement this_01;
+            UPSceneManager this_02;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Achievement) as UI_Achievement;
+            bVar2 = this_01 != null;
+            if (bVar2)
+            {
+                this_01.Open(Quest.Enum.WorkType.TimeLimited);
+            }
+            this_02 = UPSceneManager.Instance;
+            if ((this_02) != (null))
+            {
+                this_02.EndFade(null, 0.5f);
+                return;
+            }
+        }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+        return;
+    }
+
+    public void ClickMainQuest()
+    {
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UPSceneManager this_01;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_MainQuest");
+        if (bVar1)
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+            return;
+        }
+        this_01 = UPSceneManager.Instance;
+        this_01.BeginFade(() =>
+        {
+            UIManager this_00;
+            UPSceneManager this_01;
+
+            this_00 = UIManager.Instance;
+            this_00.CreateSubUI(UIManager.eSUB_UI.UI_MainQuest);
+            this_01 = UPSceneManager.Instance;
+            this_01.EndFade(null, 0.5f);
+            return;
+        }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+        return;
+    }
+
+    public void ClickUniqueShop()
+    {
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UPSceneManager this_01;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControlIntString("PVPDetail", "Shop");
+        if (bVar1)
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+            return;
+        }
+        this_01 = UPSceneManager.Instance;
+        this_01.BeginFade(() =>
+        {
+            UIManager this_00;
+            UI_Shop_Honor this_01;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Shop_Honor) as UI_Shop_Honor;
+            this_01.Set(UI_Shop_Honor.eTYPE.SOUL_STONE, null);
+            return;
+        }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+        return;
+    }
+
+    public void SetLobbyBackGroundActive(bool POCNBNHDDBG)
+    {
+        GameObject this_00;
+        this_00 = this.FANEEJGAMAC.gameObject;
+        this_00.SetActive(POCNBNHDDBG);
+        return;
+    }
+
 }

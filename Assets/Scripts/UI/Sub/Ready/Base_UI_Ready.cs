@@ -903,4 +903,26 @@ public class Base_UI_Ready : BaseSubUI
         this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Ready_Overlap) as UI_Ready_Overlap;
         this_01.Init(OMFLOJFMKNO, string.Empty);
     }
+
+    public void EnableBlock(bool HCNNAGOMHNB)
+    {
+        float uVar1;
+        Transform pTVar2;
+        GameObject this_00;
+        UISprite pUVar3;
+
+        pUVar3 = this.ELOEDJOJBCH;
+        uVar1 = 1;
+        if (!(HCNNAGOMHNB))
+        {
+            uVar1 = 0.003f;
+        }
+        pUVar3.alpha = uVar1;
+        pTVar2 = this.ELOEDJOJBCH.transform;
+        pTVar2 = pTVar2.parent;
+        this_00 = pTVar2.gameObject;
+        this_00.SetActive(true);
+        return;
+    }
+
 }

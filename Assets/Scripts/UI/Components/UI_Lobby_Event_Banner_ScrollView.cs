@@ -417,7 +417,7 @@ public class UI_Lobby_Event_Banner_ScrollView : MonoBehaviour
             AOBHAHKJLNJ.z = VStack_60.z;
             AOBHAHKJLNJ.x = VStack_60.x;
             AOBHAHKJLNJ.y = VStack_60.y;
-            this.SetSpring(AOBHAHKJLNJ, 8.0f, UI_Lobby_Event_Banner_ScrollView_c__Next_b__22_1);
+            this.SetSpring(AOBHAHKJLNJ, 8.0f, () => { });
             iVar2 = 1;
         }
         else
@@ -426,7 +426,7 @@ public class UI_Lobby_Event_Banner_ScrollView : MonoBehaviour
             AOBHAHKJLNJ_00.z = VStack_60.z;
             AOBHAHKJLNJ_00.x = VStack_60.x;
             AOBHAHKJLNJ_00.y = VStack_60.y;
-            this.SetSpring(AOBHAHKJLNJ_00, 8.0f, UI_Lobby_Event_Banner_ScrollView_c__Next_b__22_0);
+            this.SetSpring(AOBHAHKJLNJ_00, 8.0f, () => { });
             iVar2 = 0;
         }
         this.JJLLPPBMAKL = iVar2;
@@ -456,5 +456,40 @@ public class UI_Lobby_Event_Banner_ScrollView : MonoBehaviour
         }
         this.JJLLPPBMAKL = LIEGPKOJABD;
         return;
+    }
+
+    public IEnumerator MovePage(int initScrollIndex, bool isAutoscroll)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        WaitForEndOfFrame this_00;
+        int iVar2;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                if ((0) < (initScrollIndex))
+                {
+                    iVar2 = 0;
+                    do
+                    {
+                        this.Next((isAutoscroll) != (false));
+                        iVar2 = (iVar2) + (1);
+                    } while ((iVar2) < (initScrollIndex));
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                this_00 = new();
+                HNDLHAEMIJF = this_00;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
     }
 }
