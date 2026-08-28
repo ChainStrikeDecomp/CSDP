@@ -1,33 +1,83 @@
-
 Shader "UP/01_Bg_Collection_alphablend"
 {
-    Properties
-    {
-		_MainTex("_MainTex", 2D) = "" {}
-		_Color("_Color", Color) = (1, 1, 1, 1)
-		_Dimmed("_Dimmed", Range(0, 1)) = 0
-    }
-    SubShader
-    {
-        Pass
+        Properties
         {
-            CGPROGRAM
-
-            #pragma vertex vert 
-            #pragma fragment frag
-
-            float4 vert(float4 vertexPos : POSITION) : SV_POSITION 
-            {
-                return UnityObjectToClipPos(vertexPos);
-            }
-
-            float4 frag(void) : COLOR
-            {
-                return float4(1.0, 0.0, 0.0, 1.0); 
-            }
-
-            ENDCG
+                _MainTex ("Base (RGB)", 2D) = "white" {}
+                _Color ("Main Color", Color) = (1,1,1,1)
+                _Dimmed ("Dimmed, Don't Touch", Range(0, 1)) = 1
         }
-    }
+        SubShader
+        {
+                LOD 200
+                Tags { "IGNOREPROJECTOR" = "true" "QUEUE" = "Geometry" "RenderType" = "Transparent" }
+                Pass
+                {
+                        LOD 200
+                        Tags { "IGNOREPROJECTOR" = "true" "QUEUE" = "Geometry" "RenderType" = "Transparent" }
+                        ZWrite Off
+
+                        CGPROGRAM
+                        #pragma vertex vert
+                        #pragma fragment frag
+
+                        #include "UnityCG.cginc"
+
+                        struct appdata
+                        {
+                                float4 in_POSITION0 : POSITION;
+                                float4 in_TEXCOORD0 : TEXCOORD0;
+                                float4 in_COLOR0 : COLOR0;
+                        };
+
+                        struct v2f
+                        {
+                                float4 vs_COLOR0 : COLOR0;
+                                float2 vs_TEXCOORD0 : TEXCOORD0;
+                                float4 vs_POSITION : SV_POSITION;
+                        };
+
+                        float4 _Color;
+                        float _Dimmed;
+                        float4 _MainTex_ST;
+                        float4 u_xlat0;
+                        float4 u_xlat16_0;
+                        float4 u_xlat1;
+                        float4 u_xlat16_2;
+                        sampler2D _MainTex;
+                        float4 u_xlat10_0;
+
+                        v2f vert(appdata i)
+                        {
+                                v2f o;
+                                float4x4 unity_ObjectToWorld_t = transpose(unity_ObjectToWorld);
+                                float4x4 unity_MatrixVP_t = transpose(unity_MatrixVP);
+                                u_xlat0 = i.in_POSITION0.yyyy * unity_ObjectToWorld_t[1];
+                                u_xlat0 = unity_ObjectToWorld_t[0] * i.in_POSITION0.xxxx + u_xlat0;
+                                u_xlat0 = unity_ObjectToWorld_t[2] * i.in_POSITION0.zzzz + u_xlat0;
+                                u_xlat0 = u_xlat0 + unity_ObjectToWorld_t[3];
+                                u_xlat1 = u_xlat0.yyyy * unity_MatrixVP_t[1];
+                                u_xlat1 = unity_MatrixVP_t[0] * u_xlat0.xxxx + u_xlat1;
+                                u_xlat1 = unity_MatrixVP_t[2] * u_xlat0.zzzz + u_xlat1;
+                                o.vs_POSITION = unity_MatrixVP_t[3] * u_xlat0.wwww + u_xlat1;
+                                u_xlat16_0 = i.in_COLOR0 * _Color;
+                                u_xlat16_2.x = _Dimmed;
+                                u_xlat16_2.w = 1.0;
+                                o.vs_COLOR0 = u_xlat16_0 * u_xlat16_2.xxxw;
+                                u_xlat1.xy = i.in_TEXCOORD0.xy * _MainTex_ST.xy + _MainTex_ST.zw;
+                                o.vs_TEXCOORD0.xy = u_xlat1.xy;
+                                return o;
+                        }
+
+                        fixed4 frag(v2f i) : SV_Target
+                        {
+                                fixed4 result;
+                                u_xlat10_0 = tex2D(_MainTex, i.vs_TEXCOORD0.xy);
+                                u_xlat0 = u_xlat10_0 * i.vs_COLOR0;
+                                result = u_xlat0;
+                                return result;
+                        }
+
+                        ENDCG
+                }
+        }
 }
-    
