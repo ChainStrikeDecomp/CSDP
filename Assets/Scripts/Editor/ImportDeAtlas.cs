@@ -69,14 +69,17 @@ public class ImportDeAtlas : EditorWindow
         EditorGUI.EndDisabledGroup();
     }
 
-    private void DoAtlasRebuild()
+    private void DoAtlasRebuild(bool skipConfirm = false)
     {
         var inputAsset = JsonConvert.DeserializeObject<SerializedAtlasAsset>(File.ReadAllText(inputFile));
 
         if (resourceMap[$"Shader {inputAsset.shader.shaderName}"] == "Create New")
         {
             // create shader
-            string shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", $"Assets/Resources/{inputAsset.shader.shaderPath}", $"{inputAsset.shader.shaderFileName}.shader", "shader");
+            string shaderPath = $"Assets/Resources/{inputAsset.shader.shaderPath}/{inputAsset.shader.shaderFileName}.shader";
+            if (!skipConfirm)
+                shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", $"Assets/Resources/{inputAsset.shader.shaderPath}", $"{inputAsset.shader.shaderFileName}.shader", "shader");
+
             if (shaderPath == "")
             {
                 Debug.LogWarning("You must provide a path for the shader output.");
@@ -130,7 +133,9 @@ public class ImportDeAtlas : EditorWindow
         if (resourceMap[$"Material {inputAsset.material.materialName}"] == "Create New")
         {
             // create material
-            string materialPath = EditorUtility.SaveFilePanel("Select Material Output", $"Assets/Resources/{inputAsset.material.materialPath}", $"{inputAsset.material.materialName}.mat", "mat");
+            string materialPath = $"Assets/Resources/{inputAsset.material.materialPath}/{inputAsset.material.materialName}.mat";
+            if (!skipConfirm)
+                materialPath = EditorUtility.SaveFilePanel("Select Material Output", $"Assets/Resources/{inputAsset.material.materialPath}", $"{inputAsset.material.materialName}.mat", "mat");
             if (materialPath == "")
             {
                 Debug.LogWarning("You must provide a path for the material output.");
@@ -174,7 +179,9 @@ public class ImportDeAtlas : EditorWindow
         var materialResource = Resources.Load<Material>(astMaterialPath);
 
         // create atlas
-        string atlasPath = EditorUtility.SaveFilePanel("Select Atlas Output", "", $"{inputAsset.assetName}.prefab", "prefab");
+        string atlasPath = $"Assets/Resources/{inputAsset.material.materialPath}/{inputAsset.assetName}.prefab";
+        if (!skipConfirm)
+            atlasPath = EditorUtility.SaveFilePanel("Select Atlas Output", $"Assets/Resources/{inputAsset.material.materialPath}", $"{inputAsset.assetName}.prefab", "prefab");
         if (atlasPath == "")
         {
             Debug.LogWarning("You must provide a path for the atlas output.");
@@ -337,7 +344,7 @@ public class ImportDeAtlas : EditorWindow
             throw new Exception("Atlas has unmet dependencies, unguided deatlas cannot proceed.");
         }
 
-        DoAtlasRebuild();
+        DoAtlasRebuild(true);
     }
 
     [Serializable]

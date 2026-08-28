@@ -1,0 +1,229 @@
+{
+    "assetName": "UI_Fade",
+    "collection": "a456f359dbd331a43a7ed4f325706687",
+    "pathId": "2",
+    "enabled": true,
+    "layer": 5,
+    "children": [
+        {
+            "assetName": "Piece",
+            "collection": "a456f359dbd331a43a7ed4f325706687",
+            "pathId": "1",
+            "enabled": true,
+            "layer": 5,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "a456f359dbd331a43a7ed4f325706687",
+                    "pathId": "3",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "float(0.38268346)",
+                        "m_LocalRotation.y": "float(0.9238795)",
+                        "m_LocalRotation.z": "float(-1.6727626E-08)",
+                        "m_LocalRotation.w": "float(-4.0384055E-08)",
+                        "m_LocalPosition.x": "float(355.32)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(-180)",
+                        "m_LocalEulerAnglesHint.y": "float(3.5418666E-06)",
+                        "m_LocalEulerAnglesHint.z": "int(-135)"
+                    }
+                },
+                {
+                    "className": "MeshFilter",
+                    "collection": "a456f359dbd331a43a7ed4f325706687",
+                    "pathId": "6",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Mesh": "asset(e_mh_plan_a_1, fx/mesh/e_mh_plan_a_1, Mesh_2018_3, asset)"
+                    }
+                },
+                {
+                    "className": "MeshRenderer",
+                    "collection": "a456f359dbd331a43a7ed4f325706687",
+                    "pathId": "5",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "bool(true)",
+                        "m_CastShadows": "int(0)",
+                        "m_ReceiveShadows": "int(0)",
+                        "m_DynamicOccludee": "int(1)",
+                        "m_MotionVectors": "int(0)",
+                        "m_LightProbeUsage": "int(1)",
+                        "m_ReflectionProbeUsage": "int(1)",
+                        "m_RenderingLayerMask": "int(1)",
+                        "m_RendererPriority": "int(0)",
+                        "m_Materials[0]": "asset(e_m_fade, ui/fx_material/e_m_fade, Material_2018_3, mat)",
+                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                        "m_ScaleInLightmap": "int(1)",
+                        "m_PreserveUVs": "bool(false)",
+                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                        "m_ImportantGI": "bool(false)",
+                        "m_StitchLightmapSeams": "bool(false)",
+                        "m_SelectedEditorRenderState": "int(3)",
+                        "m_MinimumChartSize": "int(4)",
+                        "m_AutoUVMaxDistance": "float(0.5)",
+                        "m_AutoUVMaxAngle": "int(89)",
+                        "m_SortingLayerID": "int(0)",
+                        "m_SortingLayer": "int(0)",
+                        "m_SortingOrder": "int(0)"
+                    }
+                },
+                {
+                    "className": "TweenScale",
+                    "collection": "a456f359dbd331a43a7ed4f325706687",
+                    "pathId": "7",
+                    "builtin": false,
+                    "propertyReprs": {
+                        "method": "int(0)",
+                        "style": "int(0)",
+                        "animationCurve.keys[0].m_Time": "float(0)",
+                        "animationCurve.keys[0].m_Value": "float(0)",
+                        "animationCurve.keys[0].m_InTangent": "float(0)",
+                        "animationCurve.keys[0].m_OutTangent": "float(1)",
+                        "animationCurve.keys[0].m_TangentMode": "int(0)",
+                        "animationCurve.keys[0].m_WeightedMode": "int(0)",
+                        "animationCurve.keys[0].m_InWeight": "float(0.33333334)",
+                        "animationCurve.keys[0].m_OutWeight": "float(0.33333334)",
+                        "animationCurve.keys[1].m_Time": "float(1)",
+                        "animationCurve.keys[1].m_Value": "float(1)",
+                        "animationCurve.keys[1].m_InTangent": "float(1)",
+                        "animationCurve.keys[1].m_OutTangent": "float(0)",
+                        "animationCurve.keys[1].m_TangentMode": "int(0)",
+                        "animationCurve.keys[1].m_WeightedMode": "int(0)",
+                        "animationCurve.keys[1].m_InWeight": "float(0.33333334)",
+                        "animationCurve.keys[1].m_OutWeight": "float(0.33333334)",
+                        "animationCurve.m_PreInfinity": "int(2)",
+                        "animationCurve.m_PostInfinity": "int(2)",
+                        "animationCurve.m_RotationOrder": "int(4)",
+                        "ignoreTimeScale": "bool(false)",
+                        "delay": "float(0)",
+                        "duration": "float(1)",
+                        "steeperCurves": "bool(false)",
+                        "tweenGroup": "int(0)",
+                        "useFixedUpdate": "bool(false)",
+                        "eventReceiver": "ref(invalid)",
+                        "callWhenFinished": "string()",
+                        "from": "vec3(0, 0, 1)",
+                        "to": "vec3(120, 120, 1)",
+                        "updateTable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": [
+                {
+                    "material": {
+                        "materialName": "e_m_fade",
+                        "materialPath": "ui/fx_material",
+                        "materialOverrides": {
+                            "_Color": "color(1, 1, 1, 1)",
+                            "_EmissionColor": "color(0, 0, 0, 1)",
+                            "_TintColor": "color(0, 0, 0, 1)",
+                            "_BumpScale": "float(1)",
+                            "_Cutoff": "float(0.5)",
+                            "_DetailNormalMapScale": "float(1)",
+                            "_Dimmed": "float(1)",
+                            "_DstBlend": "float(0)",
+                            "_GlossMapScale": "float(1)",
+                            "_Glossiness": "float(0.5)",
+                            "_GlossyReflections": "float(1)",
+                            "_Metallic": "float(0)",
+                            "_Mode": "float(0)",
+                            "_OcclusionStrength": "float(1)",
+                            "_Parallax": "float(0.02)",
+                            "_SmoothnessTextureChannel": "float(0)",
+                            "_SpecularHighlights": "float(1)",
+                            "_SrcBlend": "float(1)",
+                            "_UVSec": "float(0)",
+                            "_ZWrite": "float(1)",
+                            "_MainTex": "texture(, 1, 1, 0, 0)"
+                        }
+                    },
+                    "shader": {
+                        "shaderName": "UP/01_Bg_nolight",
+                        "shaderFileName": "bg_nolight",
+                        "shaderPath": "shader/bg",
+                        "shaderProperties": {
+                            "_MainTex": "2D",
+                            "_TintColor": "Color",
+                            "_Dimmed": "Range(0, 1)"
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "a456f359dbd331a43a7ed4f325706687",
+            "pathId": "4",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(-0)",
+                "m_LocalRotation.y": "int(-0)",
+                "m_LocalRotation.z": "int(-0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(0)",
+                "m_LocalEulerAnglesHint.z": "int(0)"
+            }
+        },
+        {
+            "className": "UIPanel",
+            "collection": "a456f359dbd331a43a7ed4f325706687",
+            "pathId": "8",
+            "builtin": false,
+            "propertyReprs": {
+                "leftAnchor.target": "ref(invalid)",
+                "leftAnchor.relative": "float(0)",
+                "leftAnchor.absolute": "int(0)",
+                "rightAnchor.target": "ref(invalid)",
+                "rightAnchor.relative": "float(1)",
+                "rightAnchor.absolute": "int(0)",
+                "bottomAnchor.target": "ref(invalid)",
+                "bottomAnchor.relative": "float(0)",
+                "bottomAnchor.absolute": "int(0)",
+                "topAnchor.target": "ref(invalid)",
+                "topAnchor.relative": "float(1)",
+                "topAnchor.absolute": "int(0)",
+                "updateAnchors": "int(1)",
+                "showInPanelTool": "bool(true)",
+                "generateNormals": "bool(false)",
+                "generateUV2": "bool(false)",
+                "shadowMode": "int(0)",
+                "widgetsAreStatic": "bool(false)",
+                "cullWhileDragging": "bool(true)",
+                "alwaysOnScreen": "bool(false)",
+                "anchorOffset": "bool(false)",
+                "softBorderPadding": "bool(true)",
+                "renderQueue": "int(0)",
+                "startingRenderQueue": "int(3000)",
+                "mClipTexture": "asset(invalid)",
+                "mAlpha": "float(1)",
+                "mClipping": "int(0)",
+                "mClipRange": "vec4(0, 0, 300, 200)",
+                "mClipSoftness": "vec2(4, 4)",
+                "mDepth": "int(310)",
+                "mSortingOrder": "int(0)",
+                "mSortingLayerName": "string()",
+                "mClipOffset": "vec2(0, 0)",
+                "useSortingOrder": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}
