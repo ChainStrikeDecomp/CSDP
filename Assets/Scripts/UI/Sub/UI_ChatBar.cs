@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using static EventDelegate;
+using static UI_Community_Chat;
 
 public class UI_ChatBar : BaseSubUI
 {
@@ -14,9 +15,56 @@ public class UI_ChatBar : BaseSubUI
     private UISprite MHGONPEKLOG;
     private List<UI_Community_Chat.ChatLabel> JNBHFCANBHK;
 
-    internal void Init_1(Transform DMPCKJLPPBC, eCHAT_TYPE MIKGDGFOFFE)
+    public void Init_1(Transform DMPCKJLPPBC, UI_ChatBar.eCHAT_TYPE MIKGDGFOFFE)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        ChatLabel pDVar2;
+        GameObject pGVar3;
+        ChatLabel pUVar4;
+        UISprite pUVar5;
+        int index;
+        Transform pTVar6;
+        List<ChatLabel> this_00;
+        Vector3 VVar7;
+
+        this.JJMOAMBLDHO.parent = DMPCKJLPPBC;
+        pTVar6 = this.JJMOAMBLDHO;
+        VVar7 = Vector3.one;
+        pTVar6.localScale = VVar7;
+        pTVar6 = this.JJMOAMBLDHO;
+        VVar7 = Vector3.one;
+        pTVar6.localPosition = VVar7;
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.JNBHFCANBHK.Count;
+            this_00 = this.JNBHFCANBHK;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            pDVar2 = this_00[index];
+            pTVar6 = pDVar2.transform;
+            pTVar6 = pTVar6.parent;
+            pGVar3 = pTVar6.gameObject;
+            pGVar3.SetActive(false);
+            index = (index) + (1);
+        }
+        pDVar2 = this_00[(int)MIKGDGFOFFE];
+        pTVar6 = pDVar2.transform;
+        pTVar6 = pTVar6.parent;
+        pGVar3 = pTVar6.gameObject;
+        pGVar3.SetActive(true);
+        pUVar4 = this.JNBHFCANBHK[(int)MIKGDGFOFFE];
+        this.AFDAEOEMOCO = pUVar4;
+        pDVar2 = this.JNBHFCANBHK[(int)MIKGDGFOFFE];
+        pTVar6 = pDVar2.transform;
+        pTVar6 = pTVar6.parent;
+        pTVar6 = pTVar6.Find("Bg");
+        pUVar5 = pTVar6.GetComponent<UISprite>();
+        this.MHGONPEKLOG = pUVar5;
+        this.JNBBENINIGL.SetActive(false);
+        return;
     }
 
     public override void Awake()
@@ -148,8 +196,49 @@ public class UI_ChatBar : BaseSubUI
         return;
     }
 
-    internal void SetLeftAnchor(Transform MAEPMFDOBHG, eCHAT_TYPE OMFLOJFMKNO, int MJHECMLALEI = 1)
+    public void SetLeftAnchor(Transform MAEPMFDOBHG, UI_ChatBar.eCHAT_TYPE OMFLOJFMKNO, int MJHECMLALEI)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        Transform x;
+        UIRect this_00;
+
+        x = this.GetAnchorTransform(OMFLOJFMKNO);
+        bVar1 = x != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_00 = x.GetComponent<UIWidget>();
+        this_00.leftAnchor.Set(MAEPMFDOBHG, MJHECMLALEI, 5.0f);
+        this_00.ResetAnchors();
+        return;
+    }
+
+    public Transform GetAnchorTransform(UI_ChatBar.eCHAT_TYPE OMFLOJFMKNO)
+    {
+        Transform pTVar1;
+        string ppSVar2;
+
+        if ((OMFLOJFMKNO) == (eCHAT_TYPE.TYPE_C))
+        {
+            pTVar1 = this.JJMOAMBLDHO;
+            ppSVar2 = "Ctype/Bg";
+        }
+        else if (OMFLOJFMKNO == eCHAT_TYPE.TYPE_B)
+        {
+            pTVar1 = this.JJMOAMBLDHO;
+            ppSVar2 = "Btype/Bg";
+        }
+        else
+        {
+            if ((OMFLOJFMKNO) != (eCHAT_TYPE.TYPE_A))
+            {
+                return null;
+            }
+            pTVar1 = this.JJMOAMBLDHO;
+            ppSVar2 = "Atype/Bg";
+        }
+        pTVar1 = pTVar1.Find(ppSVar2);
+        return pTVar1;
     }
 }

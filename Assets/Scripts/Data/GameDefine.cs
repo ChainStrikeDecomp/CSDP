@@ -4309,7 +4309,7 @@ public class GameDefine
         public int mSeason;
         public SEASON_SCHEDULE_TYPE mSeason_schedule_type;
         public int mSeason_weeks;
-        public DayOfWeek mSeason_start_day;
+        public System.DayOfWeek mSeason_start_day;
         public string mSeason_start_time;
         public string mSeason_start_date;
         public long mDuringtime_sec;

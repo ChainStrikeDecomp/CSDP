@@ -2186,4 +2186,9 @@ public static class Inlined
         }
         return puVar6;
     }
+
+    internal static System.DayOfWeek FUN_013a5800(DateTime param_1)
+    {
+        return param_1.DayOfWeek;
+    }
 }

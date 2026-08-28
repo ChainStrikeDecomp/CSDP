@@ -2080,11 +2080,19 @@ public class UserInfo : SingletonT<UserInfo>
     {
         throw new NotImplementedException();
     }
-
-    internal DungeonEnterLimitLogObj GetDungeonEnterLimitObj(int DACPJPKFMAG)
+    
+    public DungeonEnterLimitLogObj GetDungeonEnterLimitObj(int DACPJPKFMAG)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+
+        bVar1 = this.DJFMOIHOJAA.ContainsKey(DACPJPKFMAG);
+        if (!(bVar1))
+        {
+            return new();
+        }
+        return this.DJFMOIHOJAA[DACPJPKFMAG];
     }
+
 
     internal GmsHotTimeEventObj GetGmsHotTimeEvent(GameDefine.ChapterType JDCJBJBCGMH, GameDefine.GmsHotTimeEventObj.eEVENT_TYPE ALHMLDMIHHA)
     {

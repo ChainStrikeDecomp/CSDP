@@ -12224,7 +12224,7 @@ Load_LocalTableData_Binary_Top:
                 iStack_90.mSeason = key_00;
                 iStack_90.mSeason_schedule_type = (SEASON_SCHEDULE_TYPE)iVar3;
                 iStack_90.mSeason_weeks = iVar4;
-                iStack_90.mSeason_start_day = (GameDefine.DayOfWeek)iVar5;
+                iStack_90.mSeason_start_day = (System.DayOfWeek)iVar5;
                 iStack_90.mSeason_start_time = pSVar7;
                 iStack_90.mSeason_start_date = pSVar8;
                 iStack_90.mDuringtime_sec = iVar9;
@@ -14414,9 +14414,11 @@ Load_LocalTableData_Binary_Top:
         throw new NotImplementedException();
     }
 
-    internal DungeonLimitTalbeStr GetDungeonLimitTable(int NBFKAKBLABM)
+    public DungeonLimitTalbeStr GetDungeonLimitTable(int NBFKAKBLABM)
     {
-        throw new NotImplementedException();
+        DungeonLimitTalbeStr GVar1;
+        GVar1 = this.MMCLCMOOMMC[NBFKAKBLABM];
+        return GVar1;
     }
 
     internal SpellTableStr GetSpellTable(int CKNCLBKBLOG)
@@ -19325,6 +19327,41 @@ Load_LocalTableData_Binary_Top:
         if ((this.EAFGMIFIJJP) != (null))
         {
             return this.EAFGMIFIJJP[index];
+        }
+        return new();
+    }
+
+    public SeasonalScheduleTable GetSeasonalScheduleByStartDay(int JCCKOJJLIHL, System.DayOfWeek NDHDPAFBIAI)
+    {
+        bool bVar1;
+        Dictionary<int, SeasonalScheduleTable> this_00;
+        bool uVar2;
+        Dictionary<int, Dictionary<int, SeasonalScheduleTable>> LKOBEGMOCCD;
+
+        bVar1 = this.CFCCDMKONPB.ContainsKey(JCCKOJJLIHL);
+        if (bVar1)
+        {
+            LKOBEGMOCCD = this.CFCCDMKONPB;
+            this_00 = LKOBEGMOCCD[JCCKOJJLIHL];
+            var local_170 = this_00.GetEnumerator();
+            var auStack_b0 = local_170;
+            do
+            {
+                uVar2 = auStack_b0.MoveNext();
+                if (!uVar2)
+                {
+                    return new();
+                }
+                var local_170_1 = auStack_b0.Current;
+                var local_120_1 = local_170_1;
+                var local_1a0 = local_120_1.Value;
+                var local_e0 = local_1a0;
+                var local_1a4 = NDHDPAFBIAI;
+                uVar2 = local_e0.mSeason_start_day.Equals(local_1a4);
+            } while (!uVar2);
+            var local_170_2 = auStack_b0.Current;
+            var local_120 = local_170_2;
+            return local_120.Value;
         }
         return new();
     }

@@ -272,10 +272,61 @@ public static class UtilityClass
         return VVar5;
     }
 
-    internal static int GetCountAbleToEnterLimitedDungeon(GameDefine.ChapterType DFJLOANLGCJ)
+    public static int GetCountAbleToEnterLimitedDungeon(ChapterType DFJLOANLGCJ)
     {
-        throw new NotImplementedException();
+        int JCCKOJJLIHL;
+        System.DayOfWeek GVar2;
+        int uVar3;
+        TableManager pTVar4;
+        ChapterStr[] pGVar5;
+        UserInfo this_00;
+        DungeonLimitTalbeStr GVar10;
+        SeasonalScheduleTable local_b0;
+        DateTime local_48;
+
+        local_48 = ServerTimeInfo.GetServerCurrentTime(true);
+        pTVar4 = TableManager.Instance;
+        pGVar5 = pTVar4.GetChapters(DFJLOANLGCJ);
+        if ((DFJLOANLGCJ) == (GameDefine.ChapterType.Week))
+        {
+            pTVar4 = TableManager.Instance;
+            GVar2 = Inlined.FUN_013a5800(local_48);
+            local_b0 = pTVar4.GetSeasonalScheduleByStartDay(4, GVar2);
+            var local_80 = local_b0;
+            uVar3 = (local_80.mSeason) - (1);
+        }
+        else if (DFJLOANLGCJ == GameDefine.ChapterType.Event)
+        {
+            pTVar4 = TableManager.Instance;
+            JCCKOJJLIHL = pGVar5[0].mSeasonal_schedule;
+            GVar2 = Inlined.FUN_013a5800(local_48);
+            local_b0 = pTVar4.GetSeasonalScheduleByStartDay(JCCKOJJLIHL, GVar2);
+            var local_80 = local_b0;
+            if ((local_80.mId) == (pGVar5[0].mSeasonal_schedule))
+            {
+                uVar3 = local_80.Equals(new SeasonalScheduleTable()) ? 1 : 0;
+            }
+            else
+            {
+                uVar3 = 1;
+            }
+        }
+        else
+        {
+            uVar3 = 0;
+        }
+        pTVar4 = TableManager.Instance;
+        GVar10 = pTVar4.GetDungeonLimitTable(pGVar5[uVar3].mDungeonLimitId);
+        this_00 = UserInfo.Instance;
+        var local_b0_1 = this_00.GetDungeonEnterLimitObj(GVar10.id);
+        var result = local_b0_1.mLimitCount;
+        if ((local_b0_1.mId) == (0))
+        {
+            result = GVar10.list[0].enterLimit;
+        }
+        return result;
     }
+
 
     public static string StrFormatErrorCode(string BCLIJBDDECA, int IPJKHGDPJFJ)
     {
