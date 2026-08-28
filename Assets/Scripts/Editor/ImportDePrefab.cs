@@ -161,6 +161,28 @@ public class ImportDePrefab : EditorWindow
         GetWindow(typeof(ImportDePrefab));
     }
 
+    public void StartUnguided(string input, GameObject root)
+    {
+        inputFile = Path.GetFullPath(input);
+        Debug.Log($"Start unguided asset deprefab with input path {inputFile}");
+
+        if (!File.Exists(inputFile))
+            throw new Exception("Input file for deprefab does not exist.");
+
+        CheckDependencies();
+
+        if (dependencyText.Count != 1 || dependencyText[0] != "No import errors!")
+        {
+            foreach(var line in dependencyText)
+            {
+                Debug.LogWarning(line);
+            }
+            throw new Exception("Prefab has unmet dependencies, unguided deprefab cannot proceed.");
+        }
+
+        DoPrefabRebuild(root);
+    }
+
     private void OnGUI()
     {
         GUILayout.Label("Import DePrefab Script", EditorStyles.boldLabel);

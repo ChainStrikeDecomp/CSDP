@@ -1,0 +1,177 @@
+using System;
+using System.IO;
+using System.Net;
+using UnityEditor;
+using UnityEditor.Callbacks;
+using UnityEngine;
+
+public class DePrefabApi
+{
+    private static HttpListener _listener;
+    private static volatile bool _processing = false;
+    private static volatile bool _error = false;
+
+    [DidReloadScripts]
+    private static void OnScriptsReloaded()
+    {
+        StartBackgroundService();
+    }
+
+    [MenuItem("Assets / DePrefab / Start Service")]
+    public static void StartBackgroundService()
+    {
+        if (_listener == null || !_listener.IsListening)
+        {
+            _processing = false;
+            _error = false;
+
+            _listener = new HttpListener();
+            _listener.Prefixes.Add("http://localhost:8181/DePrefabUI/");
+            _listener.Prefixes.Add("http://localhost:8181/DeAtlas/");
+            _listener.Prefixes.Add("http://localhost:8181/Waiting/");
+            _listener.Start();
+
+            _listener.BeginGetContext(ReceiveRequest, _listener);
+            Debug.Log("Listener is launched on port 8181");
+        }
+    }
+
+    [MenuItem("Assets / DePrefab / Stop Service")]
+    public static void StopBackgroundService()
+    {
+        if (_listener != null && _listener.IsListening)
+        {
+            _listener.Stop();
+            _listener = null;
+            Debug.Log("Listener is stopped");
+        }
+    }
+
+    private static void ReceiveRequest(IAsyncResult result)
+    {
+        HttpListenerResponse response;
+        byte[] buffer;
+
+        var listener = (HttpListener)result.AsyncState;
+        if (listener == null || !listener.IsListening) return;
+
+        try
+        {
+            HttpListenerContext context = listener.EndGetContext(result);
+            listener.BeginGetContext(ReceiveRequest, listener);
+
+            HttpListenerRequest request = context.Request;
+            string absolutePath = request.Url.AbsolutePath;
+
+            // Split the path by '/' and clean up empty segments
+            string[] segments = absolutePath.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
+
+            string endpoint = string.Empty;
+            string textParam = string.Empty;
+
+            if (segments.Length >= 2)
+            {
+                endpoint = segments[0];
+                textParam = Uri.UnescapeDataString(segments[1]);
+            }
+
+            string capturedEndpoint = endpoint;
+            string capturedParam = textParam;
+
+            if (endpoint == "Waiting")
+            {
+                if (_error)
+                {
+                    // clear the error (to make it easier to handle) but also report it.
+                    _error = false;
+                    response = context.Response;
+                    buffer = System.Text.Encoding.UTF8.GetBytes("error");
+                    response.ContentLength64 = buffer.Length;
+                    response.OutputStream.Write(buffer, 0, buffer.Length);
+                    response.OutputStream.Close();
+                    return;
+                } 
+                else
+                {
+                    response = context.Response;
+                    buffer = System.Text.Encoding.UTF8.GetBytes(_processing.ToString().ToLower());
+                    response.ContentLength64 = buffer.Length;
+                    response.OutputStream.Write(buffer, 0, buffer.Length);
+                    response.OutputStream.Close();
+                    return;
+                }
+            }
+
+            Debug.Log($"Listener request at {capturedEndpoint} {capturedParam}");
+
+            if (_processing)
+            {
+                response = context.Response;
+                buffer = System.Text.Encoding.UTF8.GetBytes("Processing");
+                response.ContentLength64 = buffer.Length;
+                response.OutputStream.Write(buffer, 0, buffer.Length);
+                response.OutputStream.Close();
+                return;
+            }
+
+            // send to main thread
+            _processing = true; // set this here instead of in handler since main thread only runs while focused
+            EditorApplication.delayCall += () =>
+            {
+                HandleReceivedData(capturedEndpoint, capturedParam);
+            };
+
+            response = context.Response;
+            buffer = System.Text.Encoding.UTF8.GetBytes("OK");
+            response.ContentLength64 = buffer.Length;
+            response.OutputStream.Write(buffer, 0, buffer.Length);
+            response.OutputStream.Close();
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"Error in HttpListener callback: {ex.Message}");
+        }
+    }
+
+    private static void HandleReceivedData(string capturedEndpoint, string capturedParam)
+    {
+        switch(capturedEndpoint)
+        {
+            case "DePrefabUI":
+                var manager = GameObject.Find("UIManager");
+                if (manager == null)
+                {
+                    Debug.LogError("No UIManager exists in scene!");
+                    break;
+                }
+                try
+                {
+                    var pf = new ImportDePrefab();
+                    pf.StartUnguided($"Assets/ExportedPrefab/ui/prefab/{capturedParam}.json", manager);
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "DeAtlas":
+                try
+                {
+                    var pf = new ImportDeAtlas();
+                    pf.StartUnguided($"Assets/ExportedPrefab/ui/atlas/{capturedParam}.json");
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            default:
+                Debug.LogError($"Unknown listener request type {capturedEndpoint}");
+                break;
+        }
+        Debug.Log($"Finished processing {capturedEndpoint} {capturedParam}.");
+        _processing = false;
+    }
+}

@@ -318,6 +318,28 @@ public class ImportDeAtlas : EditorWindow
         return false;
     }
 
+    public void StartUnguided(string input)
+    {
+        inputFile = Path.GetFullPath(input);
+        Debug.Log($"Start unguided deatlas with input path {inputFile}");
+
+        if (!File.Exists(inputFile))
+            throw new Exception("Input file for deatlas does not exist.");
+
+        CheckDependencies();
+
+        if (dependencyText.Count != 1 || dependencyText[0] != "No import errors!")
+        {
+            foreach (var line in dependencyText)
+            {
+                Debug.LogWarning(line);
+            }
+            throw new Exception("Atlas has unmet dependencies, unguided deatlas cannot proceed.");
+        }
+
+        DoAtlasRebuild();
+    }
+
     [Serializable]
     public class SerializedAtlasSprite
     {
