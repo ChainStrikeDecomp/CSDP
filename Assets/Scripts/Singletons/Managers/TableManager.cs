@@ -19365,4 +19365,49 @@ Load_LocalTableData_Binary_Top:
         }
         return new();
     }
+
+    public List<DimensionShiftTableDataStr> GetDimensionShiftTableInfo_1(int ALDBJDMLJFN)
+    {
+        bool bVar1;
+        List<DimensionShiftTableDataStr> pLVar2;
+
+        bVar1 = this.EKCAGOHJHBP.ContainsKey(ALDBJDMLJFN);
+        if (bVar1)
+        {
+            pLVar2 = this.EKCAGOHJHBP[ALDBJDMLJFN];
+        }
+        else
+        {
+            pLVar2 = null;
+        }
+        return pLVar2;
+    }
+
+    public List<CombinationCharListTableDataStr> GetCombinationCharListTableInfo_1(int ALDBJDMLJFN)
+    {
+        bool bVar1;
+        List<CombinationCharListTableDataStr> pLVar2;
+
+        bVar1 = this.GNGANGNKLDP.ContainsKey(ALDBJDMLJFN);
+        if (bVar1)
+        {
+            pLVar2 = this.GNGANGNKLDP[ALDBJDMLJFN];
+        }
+        else
+        {
+            pLVar2 = null;
+        }
+        return pLVar2;
+    }
+
+    public Dictionary<int, List<GameDefine.DimensionShiftTableDataStr>> GetDimensionShiftTableInfo()
+    {
+        return this.EKCAGOHJHBP;
+    }
+
+    public List<DefaultLegendaryListStr> GetDefaultLegendaryListEventStrList()
+    {
+        return this.OGBIANOPNHJ;
+    }
+
 }

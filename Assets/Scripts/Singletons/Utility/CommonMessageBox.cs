@@ -319,4 +319,27 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         pCVar1 = this.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, CLMJEMIFADL);
         return pCVar1;
     }
+
+    public void ShowYesNo_Move(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, string KFMOFADCKDD, string LCNLOPPLHPI, Action<UI_MessageBox_Move.Action> CLMJEMIFADL)
+    {
+        Vector3 AOBHAHKJLNJ;
+        bool bVar2;
+        UIManager this_00;
+        UI_MessageBox_Move this_01;
+        Vector3 VStack_60;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_MessageBox_Move) as UI_MessageBox_Move;
+        bVar2 = this_01 != null;
+        if (bVar2)
+        {
+            this_01.Show_YesNo(AHFAENKFOJE, NIALLLEJJJA, AACDGMKJPIM, this.MJHCDKEAFDE, this.GJCMKLHPBAD, CLMJEMIFADL);
+            VStack_60 = new(0, 30, 0);
+            AOBHAHKJLNJ.z = VStack_60.z;
+            AOBHAHKJLNJ.x = VStack_60.x;
+            AOBHAHKJLNJ.y = VStack_60.y;
+            this_01.SetBodyPos(AOBHAHKJLNJ);
+        }
+        return;
+    }
 }

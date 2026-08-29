@@ -1734,4 +1734,31 @@ public class UIManager : MonoSingletonT<UIManager>
         this.AMOOAOLDOJM.Push(JJLNFJCBJMO);
         return;
     }
+
+    public void SetDimensionFovForMoreRatio(Camera ABNFLBGGMOM)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        float fVar4;
+
+        bVar1 = ABNFLBGGMOM != null;
+        if (bVar1)
+        {
+            iVar2 = Screen.height;
+            iVar3 = Screen.width;
+            if ((1.8) < ((iVar2) / ((float)iVar3)))
+            {
+                iVar2 = Screen.height;
+                iVar3 = Screen.width;
+                if ((ABNFLBGGMOM) != (null))
+                {
+                    fVar4 = ABNFLBGGMOM.fieldOfView;
+                    ABNFLBGGMOM.fieldOfView = (((iVar2) / ((float)iVar3)) * (fVar4)) / (1.856f);
+                    return;
+                }
+            }
+        }
+        return;
+    }
 }

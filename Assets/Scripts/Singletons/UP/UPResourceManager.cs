@@ -1007,10 +1007,25 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         return;
     }
 
-    internal void ResetRebuildFont(UILabel CAEALONCJBN)
+    public void ResetRebuildFont(UILabel CAEALONCJBN)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager this_00;
+        Font CJJNMJHGPGH;
+        IEnumerator routine;
+
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("FontTest2");
+        if (bVar1)
+        {
+            return;
+        }
+        CJJNMJHGPGH = CAEALONCJBN.trueTypeFont;
+        routine = this.CoroutineResetRebuildFont(CJJNMJHGPGH, 0.5f);
+        this.StartCoroutine(routine);
+        return;
     }
+
 
     public bool PreloadResource(string HCHAAJELBLG)
     {

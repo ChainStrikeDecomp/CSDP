@@ -74,4 +74,55 @@ public class UI_Dimension_Shift_SelectListSlot_Born : UI_Dimension_Shift_SelectL
         return;
     }
 
+    public void SetData(int EOFAECOMDFL)
+    {
+        this.AEFFFFDHIHL = EOFAECOMDFL;
+        base.ShowCharacter(EOFAECOMDFL);
+        return;
+    }
+
+    public void ShowPercentAndEvent(UI_Dimension_Shift_SelectListSlot_Born.ePERCENT_TYPE HHIOFJNMCLM, string CJKIHDINGAE, bool NEDCNNPLANM)
+    {
+        bool bVar1;
+        GameObject pGVar2;
+        UILabel pUVar3;
+
+        pUVar3 = this.IFCBDBKLINH;
+        bVar1 = pUVar3 != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        pGVar2 = this.IFCBDBKLINH.gameObject;
+        pGVar2.SetActive((HHIOFJNMCLM) == (ePERCENT_TYPE.UP));
+        pGVar2 = this.FGKNEHFLMKO.gameObject;
+        pGVar2.SetActive((HHIOFJNMCLM) == (ePERCENT_TYPE.DEFAULT));
+        pGVar2 = this.HMPDLBJOGFA.gameObject;
+        pGVar2.SetActive((HHIOFJNMCLM) == (ePERCENT_TYPE.EVENT));
+        pGVar2 = this.KGANBEOFAFC.gameObject;
+        pGVar2.SetActive((HHIOFJNMCLM) == (ePERCENT_TYPE.DOWN));
+        switch (HHIOFJNMCLM)
+        {
+            case ePERCENT_TYPE.UP:
+                pUVar3 = this.IFCBDBKLINH;
+                break;
+            case ePERCENT_TYPE.DEFAULT:
+                pUVar3 = this.FGKNEHFLMKO;
+                break;
+            case ePERCENT_TYPE.DOWN:
+                pUVar3 = this.KGANBEOFAFC;
+                break;
+            case ePERCENT_TYPE.EVENT:
+                pUVar3 = this.HMPDLBJOGFA;
+                break;
+            default:
+                pGVar2 = this.HEBCMCALNFI.gameObject;
+                pGVar2.SetActive(NEDCNNPLANM);
+                return;
+        }
+        pUVar3.text = CJKIHDINGAE;
+        pGVar2 = this.HEBCMCALNFI.gameObject;
+        pGVar2.SetActive(NEDCNNPLANM);
+        return;
+    }
 }

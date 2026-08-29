@@ -4,4 +4,6 @@ using UnityEngine;
 
 public interface ICheckUITabType
 {
+    void SetTabType(int OMFLOJFMKNO);
+    int GetTabType();
 }

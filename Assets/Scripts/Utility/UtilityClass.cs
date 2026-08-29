@@ -1404,4 +1404,124 @@ public static class UtilityClass
         return JGFEFMGJIAI;
     }
 
+    public static string ChangeNumber(int GJFGDJHLAGM)
+    {
+        object IPJKHGDPJFJ;
+        string ppSVar1;
+        int uVar2;
+        int iVar3;
+        int uVar4;
+        string pSVar5;
+        int iStack_24;
+
+        iStack_24 = GJFGDJHLAGM;
+        if ((0x1e847e) < ((GJFGDJHLAGM) + (999999U)))
+        {
+            uVar2 = 0;
+            iVar3 = GJFGDJHLAGM;
+            do
+            {
+                uVar4 = uVar2;
+                iVar3 = (iVar3) / (1000000);
+                uVar2 = (uVar4) + (1);
+            } while ((0x1e847e) < ((iVar3) + (999999U)));
+            if ((0) < ((uVar4) + (1)))
+            {
+                uVar2 = -1;
+                do
+                {
+                    uVar2 = (uVar2) + (1);
+                    GJFGDJHLAGM = (GJFGDJHLAGM) / (1000000);
+                    iStack_24 = GJFGDJHLAGM;
+                } while ((uVar4) != (uVar2));
+            }
+            if ((uVar4) < (4))
+            {
+                ppSVar1 = new string[] { "k", "m", "b", "t" }[uVar4];
+                pSVar5 = ppSVar1;
+                IPJKHGDPJFJ = Inlined.FUN_024e6208(iStack_24, "N0");
+                pSVar5 = UtilityClass.StrFormat("{0}{1}", IPJKHGDPJFJ, pSVar5);
+                return pSVar5;
+            }
+        }
+        ppSVar1 = string.Empty;
+        pSVar5 = ppSVar1;
+        IPJKHGDPJFJ = Inlined.FUN_024e6208(iStack_24, "N0");
+        pSVar5 = UtilityClass.StrFormat("{0}{1}", IPJKHGDPJFJ, pSVar5);
+        return pSVar5;
+    }
+
+    public static void AddStringLocalData(LocalPlayerData.Type EODEHPPLFGM, int JHAMIPOKBNJ)
+    {
+        bool bVar1;
+        string pSVar2;
+        object IBCMBJBAJOD;
+        int local_34;
+
+        local_34 = JHAMIPOKBNJ;
+        pSVar2 = LocalPlayerData.GetString(EODEHPPLFGM);
+        if ((pSVar2) != (null))
+        {
+            bVar1 = pSVar2.Equals(String.Empty);
+            if (bVar1)
+            {
+                pSVar2 = Inlined.FUN_024e61d4(local_34);
+            }
+            else
+            {
+                pSVar2 = LocalPlayerData.GetString(EODEHPPLFGM);
+                IBCMBJBAJOD = Inlined.FUN_024e61d4(local_34);
+                pSVar2 = UtilityClass.StrFormat("{0},{1}", pSVar2, IBCMBJBAJOD);
+            }
+            LocalPlayerData.SetData_2(EODEHPPLFGM, pSVar2);
+            return;
+        }
+    }
+
+    public static CharacterObj ChangeToInitCharObj(int ALDBJDMLJFN, int AIPDHOIMGJJ)
+    {
+        throw new NotImplementedException();
+    }
+
+    public static DateTime GetDateTime(int FKBGDKBAFOL)
+    {
+        int iVar1;
+        int iVar2;
+        DateTime uStack_18 = new();
+
+        iVar1 = Mathf.FloorToInt((FKBGDKBAFOL) + (((FKBGDKBAFOL) * (0.0001f)) * (-(10000))));
+        iVar2 = Mathf.FloorToInt((iVar1) * (0.01f));
+        Inlined.FUN_013a39e8(ref uStack_18, Mathf.FloorToInt((FKBGDKBAFOL) * (0.0001f)), iVar2, (iVar1) + ((iVar2) * (-(100))));
+        return uStack_18;
+    }
+
+    public static List<int> GetStringSplitIntList(string CJKIHDINGAE, char MBGIDGNHHAA)
+    {
+        int item;
+        List<int> this_00;
+        char[] separator;
+        string[] pSVar2;
+        uint uVar3;
+
+        this_00 = new();
+        separator = new char[1];
+        separator[0] = MBGIDGNHHAA;
+        pSVar2 = CJKIHDINGAE.Split(separator);
+        uVar3 = 0;
+        while (true)
+        {
+            if ((pSVar2.Length) <= (uVar3))
+            {
+                return this_00;
+            }
+            item = int.Parse(pSVar2[uVar3]);
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.Add(item);
+            uVar3 = (uVar3) + (1);
+        }
+        return new();
+    }
 }

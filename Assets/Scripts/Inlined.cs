@@ -2191,4 +2191,9 @@ public static class Inlined
     {
         return param_1.DayOfWeek;
     }
+
+    internal static void FUN_00faf9bc(out TimeSpan param_1, int param_2, int param_3, long param_4)
+    {
+        param_1 = new TimeSpan(param_2, param_3, (int)param_4);
+    }
 }

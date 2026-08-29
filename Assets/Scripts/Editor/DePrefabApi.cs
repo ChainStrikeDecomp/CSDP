@@ -27,6 +27,7 @@ public class DePrefabApi
 
             _listener = new HttpListener();
             _listener.Prefixes.Add("http://localhost:8181/DePrefabUI/");
+            _listener.Prefixes.Add("http://localhost:8181/DePrefab/");
             _listener.Prefixes.Add("http://localhost:8181/DeAtlas/");
             _listener.Prefixes.Add("http://localhost:8181/Waiting/");
             _listener.Start();
@@ -72,7 +73,7 @@ public class DePrefabApi
             if (segments.Length >= 2)
             {
                 endpoint = segments[0];
-                textParam = Uri.UnescapeDataString(segments[1]);
+                textParam = Uri.UnescapeDataString(string.Join('/', segments[1..]));
             }
 
             string capturedEndpoint = endpoint;
@@ -148,6 +149,18 @@ public class DePrefabApi
                 {
                     var pf = new ImportDePrefab();
                     pf.StartUnguided($"Assets/ExportedPrefab/ui/prefab/{capturedParam}.json", manager);
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "DePrefab":
+                try
+                {
+                    var pf = new ImportDePrefab();
+                    pf.StartUnguided($"Assets/ExportedPrefab/{capturedParam}.json", null);
                 }
                 catch (Exception ex)
                 {

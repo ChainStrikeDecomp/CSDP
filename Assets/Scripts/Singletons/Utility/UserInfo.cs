@@ -2076,11 +2076,145 @@ public class UserInfo : SingletonT<UserInfo>
         return;
     }
 
-    internal int GetGoodsCount(EGAME_GOODS_TYPE EODEHPPLFGM)
+    public int GetGoodsCount(EGAME_GOODS_TYPE EODEHPPLFGM)
     {
-        throw new NotImplementedException();
+        GuildWarManager pGVar1;
+        string message;
+        int local_64;
+
+        switch (EODEHPPLFGM)
+        {
+            case EGAME_GOODS_TYPE.GOLD:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mGoldTotal;
+                break;
+            case EGAME_GOODS_TYPE.ELYON:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mElyonTotal;
+                break;
+            case EGAME_GOODS_TYPE.PVP_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mPvpTicket;
+                break;
+            case EGAME_GOODS_TYPE.PVE_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mPveTicket;
+                break;
+            case EGAME_GOODS_TYPE.NORMAL_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mNormalSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.HIGH_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mHighSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.FRIENDSHIP_POINT:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mFriendshipPoint;
+                break;
+            case EGAME_GOODS_TYPE.LEGEND_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mLegendSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.CHALLENGE_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mChallenge;
+                break;
+            case EGAME_GOODS_TYPE.HONOR_POINT:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mHonorPoint;
+                break;
+            case EGAME_GOODS_TYPE.ROOK_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mRookSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.BISHOP_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mBishopSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.KING_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mKingSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.KNIGHT_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mKnightSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.QUEEN_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mQueenSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.ANCIENT_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mAncientSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.ANCIENT_RUNE_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mAncientRunePoint;
+                break;
+            case EGAME_GOODS_TYPE.FRIENDLY_MATCH_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mFriendlyMatchTicket;
+                break;
+            case EGAME_GOODS_TYPE.FOURSTAR_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mFourstarSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.EQUIP_CHALLENGE_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mEquipChallenge;
+                break;
+            case EGAME_GOODS_TYPE.SEAL_OF_MOONLIGHT:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mSealOfMoonlightTicket;
+                break;
+            case EGAME_GOODS_TYPE.SEAL_OF_FLAME:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mSealOfFlameTicket;
+                break;
+            case EGAME_GOODS_TYPE.SEAL_OF_AQUA:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mSealOfAquaTicket;
+                break;
+            case EGAME_GOODS_TYPE.SEAL_OF_PLANT:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mSealOfPlantTicket;
+                break;
+            case EGAME_GOODS_TYPE.SEAL_OF_SUN:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mSealOfSunTicket;
+                break;
+            case EGAME_GOODS_TYPE.GUILD_WAR_STONE_TICKET:
+                pGVar1 = GuildWarManager.Instance;
+                var local_a0 = pGVar1.GetGuildBattleCommonInfo();
+                local_64 = local_a0.mStoneTicket;
+                break;
+            case EGAME_GOODS_TYPE.GUILD_WAR_GOD_TICKET:
+                pGVar1 = GuildWarManager.Instance;
+                local_a0 = pGVar1.GetGuildBattleCommonInfo();
+                local_64 = local_a0.mGodTicket;
+                break;
+            case EGAME_GOODS_TYPE.GUILD_WAR_COIN:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mGuildWarCoin;
+                break;
+            case EGAME_GOODS_TYPE.MORIA_PIECE:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mMoriaPiece;
+                break;
+            default:
+                var local_a0_1 = EODEHPPLFGM;
+                message = UtilityClass.StrFormat("{0} í??ì??ì?´ ì??ì??", local_a0_1);
+                LogClass.DebugLogError(message, null);
+                local_64 = 0;
+                break;
+            case EGAME_GOODS_TYPE.FIVESTAR_SELECT_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mFiveStarSelectSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.SOUL_STONE:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mSoulStone;
+                break;
+            case EGAME_GOODS_TYPE.DIMENSION_ENERGY:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mEnergyOfDimensionTotal;
+                break;
+            case EGAME_GOODS_TYPE.MOON_PIECE:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mPieceOfStar;
+                break;
+            case EGAME_GOODS_TYPE.FOURSTAR_SELECT_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mFourStarSelectSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.LEGEND_SELECT_SUMMON_TICKET:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mLegendarySelectSummonTicket;
+                break;
+            case EGAME_GOODS_TYPE.EVENT_CASH:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mEventCash;
+                break;
+            case EGAME_GOODS_TYPE.LEGEND_MORIA_PIECE:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mLegendMoriaPiece;
+                break;
+            case EGAME_GOODS_TYPE.KIRKE_PIECE:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mKirkePiece;
+                break;
+            case EGAME_GOODS_TYPE.DIMENSION_ENERGY_ATTACK:
+                local_64 = this._JDNDEJEMJON_k__BackingField.mEnergyOfDimensionAttack;
+                break;
+        }
+        return local_64;
     }
-    
+
     public DungeonEnterLimitLogObj GetDungeonEnterLimitObj(int DACPJPKFMAG)
     {
         bool bVar1;

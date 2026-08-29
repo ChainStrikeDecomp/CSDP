@@ -2135,6 +2135,12 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         private WaitForSeconds MGKEPHIOJBG;
         private List<GameObject> DMMFELOBPHN;
 
+        public WorldBossAttack()
+        {
+            this.MGKEPHIOJBG = new(1.0f);
+            this.DMMFELOBPHN = new();
+        }
+
         public void Init(UI_Lobby_RightButtons LKBLDNIFNCF, Action OHCCBEDEIME)
         {
             bool bVar1;
@@ -2478,9 +2484,66 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         return;
     }
 
-    private void CheckPosition()
+    public void CheckPosition()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        GameObject this_00;
+        GameObject pGVar3;
+        int index;
+        UIGrid pUVar4;
+        bool uVar5;
+        UIProgressBar this_01;
+        int iVar6;
+        float fVar7;
+
+        index = 0;
+        iVar6 = 0;
+        while (true)
+        {
+            iVar2 = this.ODBFHJPMAAP.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            this_00 = this.ODBFHJPMAAP[index];
+            bVar1 = this_00.activeSelf;
+            iVar6 = (iVar6) + (bVar1 ? 1 : 0);
+            index = (index) + (1);
+        }
+        if ((this.GMBCEGOAKKP) == (iVar6))
+        {
+            return;
+        }
+        pUVar4 = this.AIMFLHEKDOC;
+        pUVar4.Reposition();
+        this.GMBCEGOAKKP = iVar6;
+        pGVar3 = this.NJMAPOCMEAD.gameObject;
+        this_01 = this.IHNKHGMGELB.verticalScrollBar;
+        fVar7 = this_01.value;
+        if ((0.95f) <= (fVar7))
+        {
+            uVar5 = false;
+        }
+        else
+        {
+            uVar5 = (this.FOOADKAPMHP) < (iVar6);
+        }
+        UtilityClass.SetActiveSafe(pGVar3, uVar5);
+        if ((this.FOOADKAPMHP) < (iVar6))
+        {
+            this.IHNKHGMGELB.disableDragIfFits = false;
+        }
+        else
+        {
+            this.MPJIMOAOEAM.value = 0.0f;
+            this.IHNKHGMGELB.UpdatePosition();
+            this.IHNKHGMGELB.disableDragIfFits = true;
+            pGVar3 = this.NJMAPOCMEAD.gameObject;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+        }
+        this.SetGpgsPos();
+        return;
     }
 
     public void ClickBoost_Exp()
@@ -2732,6 +2795,7 @@ public class UI_Lobby_RightButtons : MonoBehaviour
             if (ODBFHJPMAAP.Count <= index) break;
             var BGPFPBHEKJL = ODBFHJPMAAP[index];
             UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            index = index + 1;
         }
         this.SetEventDungeon();
 
@@ -3312,5 +3376,11 @@ public class UI_Lobby_RightButtons : MonoBehaviour
             return;
         }
         return;
+    }
+
+    public UI_Lobby_RightButtons()
+    {
+        this.MDGBAMHGHIL = new();
+        this.FOOADKAPMHP = 5;
     }
 }

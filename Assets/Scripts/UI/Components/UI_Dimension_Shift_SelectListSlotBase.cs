@@ -76,4 +76,80 @@ public class UI_Dimension_Shift_SelectListSlotBase : MonoBehaviour
     {
         throw new NotImplementedException();
     }
+
+    public void ShowNew(bool POCNBNHDDBG)
+    {
+        bool bVar1;
+        GameObject x;
+
+        x = this.mGobjNew;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.mGobjNew.SetActive(POCNBNHDDBG);
+            return;
+        }
+        return;
+    }
+
+    public void ShowCharacter(int EOFAECOMDFL)
+    {
+        bool bVar1;
+        GameObject pGVar2;
+        TableManager pTVar3;
+        string LNENGBAHBKI;
+        UISprite[] pUVar5;
+        GameObject x;
+        UISprite pUVar6;
+        uint uVar7;
+
+        pUVar6 = this.CFKLGCLNNGO;
+        bVar1 = pUVar6 != null;
+        if (bVar1)
+        {
+            pGVar2 = this.CFKLGCLNNGO.gameObject;
+            if ((EOFAECOMDFL) < (1))
+            {
+                pGVar2.SetActive(false);
+            }
+            else
+            {
+                pGVar2.SetActive(true);
+                pTVar3 = TableManager.Instance;
+                var auStack_118_1 = pTVar3.GetCharRscTable(EOFAECOMDFL);
+                pUVar6 = this.CFKLGCLNNGO;
+                UIUtilityClass.SetSprite(auStack_118_1.mPortraitSprite, pUVar6);
+            }
+        }
+        pTVar3 = TableManager.Instance;
+        var auStack_118 = pTVar3.GetCharacterTable(EOFAECOMDFL);
+        pUVar5 = this.mSpGrades;
+        if ((pUVar5) != (null))
+        {
+            uVar7 = 0;
+            while (true)
+            {
+                if ((pUVar5.Length) <= (uVar7))
+                {
+                    break;
+                }
+                pUVar5 = this.mSpGrades;
+                pUVar6 = pUVar5[uVar7];
+                LNENGBAHBKI = UIUtilityClass.GetSpriteName_GradeLegend((auStack_118.mIsAwaken) != (false));
+                pUVar6.spriteName = LNENGBAHBKI;
+                pUVar5 = this.mSpGrades;
+                pGVar2 = pUVar5[uVar7].gameObject;
+                UtilityClass.SetActiveSafe(pGVar2, (uVar7) < (auStack_118.mGrade));
+                pUVar5 = this.mSpGrades;
+                uVar7 = (uVar7) + (1);
+            }
+        }
+        x = this.MEALKGLPBFJ;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.MEALKGLPBFJ.SetActive((auStack_118.mLegendType) != (0));
+        }
+        return;
+    }
 }

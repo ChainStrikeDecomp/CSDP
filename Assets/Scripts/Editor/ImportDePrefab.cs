@@ -416,12 +416,12 @@ public class ImportDePrefab : EditorWindow
             var sourceComponent = createdComponentMap[$"{component.collection}:{component.pathId}"];
 
             if (component.className != "Transform" || sourceComponent is not Transform transformComponent) continue;
-            var rotX = float.Parse(component.propertyReprs["m_LocalEulerAnglesHint.x"].Split('(')[1].Split(')')[0]);
-            var rotY = float.Parse(component.propertyReprs["m_LocalEulerAnglesHint.y"].Split('(')[1].Split(')')[0]);
-            var rotZ = float.Parse(component.propertyReprs["m_LocalEulerAnglesHint.z"].Split('(')[1].Split(')')[0]);
+            var rotX = float.Parse(component.propertyReprs["m_LocalRotation.x"].Split('(')[1].Split(')')[0]);
+            var rotY = float.Parse(component.propertyReprs["m_LocalRotation.y"].Split('(')[1].Split(')')[0]);
+            var rotZ = float.Parse(component.propertyReprs["m_LocalRotation.z"].Split('(')[1].Split(')')[0]);
+            var rotW = float.Parse(component.propertyReprs["m_LocalRotation.w"].Split('(')[1].Split(')')[0]);
 
-            var quat = Quaternion.Euler(rotX, rotY, rotZ);
-            SetViaSerializedObject("m_LocalRotation", sourceComponent, quat);
+            transformComponent.localRotation = new Quaternion(rotX, rotY, rotZ, rotW);
         }
 
         foreach (var child in asset.children)

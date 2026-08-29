@@ -4159,9 +4159,40 @@ public class GameDefine
         private int OKHDADGGOPN;
         private int KEJKMBOGEKP;
 
-        internal void UpdateTickets()
+        public void UpdateTickets()
         {
-            throw new NotImplementedException();
+            TableManager this_00;
+            UserInfo this_01;
+            UserExpStr GStack_110;
+            UserInfoObj GStack_f8;
+
+            this_00 = TableManager.Instance;
+            this_01 = UserInfo.Instance;
+            GStack_f8 = this_01.UserInfoObj;
+            GStack_110 = this_00.GetUserLevel(GStack_f8.mLevel);
+            this.CalculateTicket(ref this.mPveTicket, GStack_110.mPVE_Ticket_Max, this.DMPEEPJMJFE, ref this.mPveCalculationTime);
+            this.CalculateTicket(ref this.mPvpTicket, GStack_110.mPVP_Ticket_Max, this.CIEPKGICKCE, ref this.mPvpCalculationTime);
+            return;
+        }
+
+        public void CalculateTicket(ref int MKCCCBNHAGO, int DOPOKILGGOF, int OCBJHNFNHGL, ref long DBIKIEFDAMP)
+        {
+            long iVar1;
+            double dVar2;
+            TimeSpan local_38;
+
+            if ((MKCCCBNHAGO) < (DOPOKILGGOF))
+            {
+                iVar1 = ServerTimeInfo.TempGetUnixTimeStamp();
+                Inlined.FUN_00faf9bc(out local_38, 0, 0, ((OCBJHNFNHGL) - (iVar1)) + (DBIKIEFDAMP));
+                dVar2 = local_38.Ticks;
+                if ((dVar2) <= (0))
+                {
+                    MKCCCBNHAGO = (MKCCCBNHAGO) + (1);
+                    DBIKIEFDAMP = (DBIKIEFDAMP) + (OCBJHNFNHGL);
+                }
+            }
+            return;
         }
     }
 

@@ -3483,9 +3483,41 @@ public class UI_Lobby : BaseMainUI
         return;
     }
 
-    private IEnumerator RefreshNexus(GameObject LFLEGOAPJNH)
+    public IEnumerator RefreshNexus(GameObject goNexus)
     {
-        throw new NotImplementedException();
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        Transform pTVar1;
+        GameObject pGVar2;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                pTVar1 = goNexus.transform;
+                pTVar1 = pTVar1.Find("deco");
+                pGVar2 = pTVar1.gameObject;
+                pGVar2.SetActive(true);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                pTVar1 = goNexus.transform;
+                pTVar1 = pTVar1.Find("deco");
+                pGVar2 = pTVar1.gameObject;
+                if ((pGVar2) != (null))
+                {
+                    pGVar2.SetActive(false);
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+
     }
 
     public IEnumerator PlayCharacterAnimation_1()
@@ -5185,7 +5217,295 @@ public class UI_Lobby : BaseMainUI
 
     public bool GetNewBadgeDimensionShiftDataSettingAndNewFlag()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        bool bVar2;
+        int iVar4;
+        TableManager pTVar5;
+        Dictionary<int, List<DimensionShiftTableDataStr>> this_00;
+        Dictionary<UI_Dimension_Shift.eTAB, List<int>> this_01;
+        Dictionary<UI_Dimension_Shift.eTAB, List<int>> this_02;
+        bool uVar6;
+        List<DimensionShiftTableDataStr> pLVar7;
+        List<int> pLVar8;
+        TableManager this_03;
+        List<CombinationCharListTableDataStr> this_04;
+        CombinationCharListTableDataStr GVar9;
+        List<int> pLVar10;
+        UPTutorialManager this_05;
+        string pSVar11;
+        char[] pCVar12;
+        string[] pSVar14;
+        int iVar15;
+        int item;
+        int local_19c;
+
+        pTVar5 = TableManager.Instance;
+        this_00 = pTVar5.GetDimensionShiftTableInfo();
+        var local_198 = this_00.GetEnumerator();
+        var local_90 = local_198;
+        this_01 = new();
+        this_02 = new();
+        uVar6 = local_90.MoveNext();
+        while (uVar6)
+        {
+            var local_d0 = local_90.Current;
+            pLVar7 = local_d0.Value;
+            var local_198_1 = pLVar7[0];
+            var IVar3 = (UI_Dimension_Shift.eTAB)((local_198_1.mType) - 1);
+            bVar1 = this_01.ContainsKey(IVar3);
+            if (bVar1)
+            {
+                pLVar8 = this_01[IVar3];
+                local_d0 = local_90.Current;
+                pLVar7 = local_d0.Value;
+                local_198_1 = pLVar7[0];
+                pLVar8.Add(local_198_1.mID);
+            }
+            else
+            {
+                pLVar8 = new();
+                local_d0 = local_90.Current;
+                pLVar7 = local_d0.Value;
+                local_198_1 = pLVar7[0];
+                pLVar8.Add(local_198_1.mID);
+                this_01.Add(IVar3, pLVar8);
+            }
+            uVar6 = local_90.MoveNext();
+        }
+        var local_198_4 = this_01.GetEnumerator();
+        var local_c0 = local_198_4;
+        uVar6 = local_c0.MoveNext();
+        while (uVar6)
+        {
+            var local_e0 = local_c0.Current;
+            var IVar3 = (UI_Dimension_Shift.eTAB)local_e0.Key;
+            local_19c = 0;
+            while (true)
+            {
+                var pLVar8_1 = local_e0.Value;
+                iVar4 = pLVar8_1.Count;
+                if ((iVar4) <= (local_19c))
+                {
+                    break;
+                }
+                pTVar5 = TableManager.Instance;
+                this_03 = TableManager.Instance;
+                local_e0 = local_c0.Current;
+                pLVar8_1 = local_e0.Value;
+                iVar4 = pLVar8_1[local_19c];
+                pLVar7 = this_03.GetDimensionShiftTableInfo_1(iVar4);
+                var local_198_2 = pLVar7[0];
+                this_04 = pTVar5.GetCombinationCharListTableInfo_1(local_198_2.mRewardCharListID);
+                pLVar8 = new();
+                iVar15 = 0;
+                while (true)
+                {
+                    iVar4 = this_04.Count;
+                    if ((iVar4) <= (iVar15))
+                    {
+                        break;
+                    }
+                    pTVar5 = TableManager.Instance;
+                    GVar9 = this_04[iVar15];
+                    var local_198_3 = pTVar5.GetCharacterTable(GVar9.mCharID);
+                    item = local_198_3.mCharacterGroupUID;
+                    bVar1 = pLVar8.Contains(item);
+                    if (!(bVar1))
+                    {
+                        pLVar8.Add(item);
+                        bVar1 = this_02.ContainsKey(IVar3);
+                        if (bVar1)
+                        {
+                            pLVar10 = this_02[IVar3];
+                            GVar9 = this_04[iVar15];
+                            pLVar10.Add(GVar9.mCharID);
+                        }
+                        else
+                        {
+                            pLVar10 = new();
+                            GVar9 = this_04[iVar15];
+                            pLVar10.Add(GVar9.mCharID);
+                            this_02.Add(IVar3, pLVar10);
+                        }
+                    }
+                    iVar15 = (iVar15) + (1);
+                }
+                local_19c = (local_19c) + (1);
+            }
+            uVar6 = local_c0.MoveNext();
+        }
+        this_05 = UPTutorialManager.Instance;
+        bVar1 = this_05.IsCleared(0x708);
+        if (bVar1)
+        {
+            pLVar8 = new();
+            pLVar8 = this_02[0];
+            pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.DIMENSION_SHIFT_BORN_NEW_LIST);
+            bVar1 = pSVar11.Equals(string.Empty);
+            if (bVar1)
+            {
+                iVar15 = 0;
+                while (true)
+                {
+                    iVar4 = pLVar8.Count;
+                    if ((iVar4) <= (iVar15))
+                    {
+                        break;
+                    }
+                    iVar4 = pLVar8[iVar15];
+                    UtilityClass.AddStringLocalData(LocalPlayerData.Type.DIMENSION_SHIFT_BORN_NEW_LIST, iVar4);
+                    iVar15 = (iVar15) + (1);
+                }
+                bVar1 = false;
+            }
+            else
+            {
+                pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.DIMENSION_SHIFT_BORN_NEW_LIST);
+                pCVar12 = new char[1];
+                pCVar12[0] = ',';
+                pSVar14 = pSVar11.Split(pCVar12);
+                iVar4 = pLVar8.Count;
+                bVar1 = (pSVar14.Length) < (iVar4);
+            }
+            pLVar8 = this_02[UI_Dimension_Shift.eTAB.NORMAL_LEGEND];
+            pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.DIMENSION_SHIFT_NORMAL_NEW_LIST);
+            bVar2 = pSVar11.Equals(String.Empty);
+            if (bVar2)
+            {
+                iVar4 = pLVar8.Count;
+                if ((iVar4) == (3))
+                {
+                    iVar4 = pLVar8[0];
+                    UtilityClass.AddStringLocalData(LocalPlayerData.Type.DIMENSION_SHIFT_NORMAL_NEW_LIST, iVar4);
+                    bVar1 = true;
+                }
+                else
+                {
+                    iVar15 = 0;
+                    while (true)
+                    {
+                        iVar4 = pLVar8.Count;
+                        if ((iVar4) <= (iVar15))
+                        {
+                            break;
+                        }
+                        iVar4 = pLVar8[iVar15];
+                        UtilityClass.AddStringLocalData(LocalPlayerData.Type.DIMENSION_SHIFT_NORMAL_NEW_LIST, iVar4);
+                        iVar15 = (iVar15) + (1);
+                    }
+                }
+            }
+            else
+            {
+                pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.DIMENSION_SHIFT_NORMAL_NEW_LIST);
+                pCVar12 = new char[1];
+                pCVar12[0] = ',';
+                pSVar14 = pSVar11.Split(pCVar12);
+                iVar4 = pLVar8.Count;
+                if ((pSVar14.Length) < (iVar4))
+                {
+                    bVar1 = true;
+                }
+            }
+            pLVar8 = this_02[UI_Dimension_Shift.eTAB.MATERIAL_LEGEND];
+            pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.DIMENSION_SHIFT_MATERIAL_NEW_LIST);
+            bVar2 = pSVar11.Equals(String.Empty);
+            if (bVar2)
+            {
+                iVar4 = pLVar8.Count;
+                if ((iVar4) == (2))
+                {
+                    iVar4 = pLVar8[0];
+                    UtilityClass.AddStringLocalData(LocalPlayerData.Type.DIMENSION_SHIFT_MATERIAL_NEW_LIST, iVar4);
+                    bVar1 = true;
+                }
+                else
+                {
+                    iVar15 = 0;
+                    while (true)
+                    {
+                        iVar4 = pLVar8.Count;
+                        if ((iVar4) <= (iVar15))
+                        {
+                            break;
+                        }
+                        iVar4 = pLVar8[iVar15];
+                        UtilityClass.AddStringLocalData(LocalPlayerData.Type.DIMENSION_SHIFT_MATERIAL_NEW_LIST, iVar4);
+                        iVar15 = (iVar15) + (1);
+                    }
+                }
+            }
+            else
+            {
+                pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.DIMENSION_SHIFT_MATERIAL_NEW_LIST);
+                pCVar12 = new char[1];
+                pCVar12[0] = ',';
+                pSVar14 = pSVar11.Split(pCVar12);
+                iVar4 = pLVar8.Count;
+                bVar1 = (bVar1) || ((pSVar14.Length) < (iVar4));
+            }
+        }
+        else
+        {
+            pLVar8 = this_02[0];
+            pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.DIMENSION_SHIFT_BORN_NEW_LIST);
+            bVar1 = pSVar11.Equals(String.Empty);
+            if (bVar1)
+            {
+                iVar15 = 0;
+                while (true)
+                {
+                    iVar4 = pLVar8.Count;
+                    if ((iVar4) <= (iVar15))
+                    {
+                        break;
+                    }
+                    iVar4 = pLVar8[iVar15];
+                    UtilityClass.AddStringLocalData(LocalPlayerData.Type.DIMENSION_SHIFT_BORN_NEW_LIST, iVar4);
+                    iVar15 = (iVar15) + (1);
+                }
+            }
+            pLVar8 = this_02[UI_Dimension_Shift.eTAB.NORMAL_LEGEND];
+            pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.DIMENSION_SHIFT_NORMAL_NEW_LIST);
+            bVar1 = pSVar11.Equals(String.Empty);
+            if (bVar1)
+            {
+                iVar15 = 0;
+                while (true)
+                {
+                    iVar4 = pLVar8.Count;
+                    if ((iVar4) <= (iVar15))
+                    {
+                        break;
+                    }
+                    iVar4 = pLVar8[iVar15];
+                    UtilityClass.AddStringLocalData(LocalPlayerData.Type.DIMENSION_SHIFT_NORMAL_NEW_LIST, iVar4);
+                    iVar15 = (iVar15) + (1);
+                }
+            }
+            pLVar8 = this_02[UI_Dimension_Shift.eTAB.MATERIAL_LEGEND];
+            pSVar11 = LocalPlayerData.GetString(LocalPlayerData.Type.DIMENSION_SHIFT_MATERIAL_NEW_LIST);
+            bVar1 = pSVar11.Equals(String.Empty);
+            if (bVar1)
+            {
+                iVar15 = 0;
+                while (true)
+                {
+                    iVar4 = pLVar8.Count;
+                    if ((iVar4) <= (iVar15))
+                    {
+                        break;
+                    }
+                    iVar4 = pLVar8[iVar15];
+                    UtilityClass.AddStringLocalData(LocalPlayerData.Type.DIMENSION_SHIFT_MATERIAL_NEW_LIST, iVar4);
+                    iVar15 = (iVar15) + (1);
+                }
+            }
+            LocalPlayerData.SetData_3(LocalPlayerData.Type.DIMENSION_SHIFT_NORMAL_INDEX, 0);
+            LocalPlayerData.SetData_3(LocalPlayerData.Type.DIMENSION_SHIFT_MATERIAL_INDEX, 0);
+            bVar1 = false;
+        }
+        return bVar1;
     }
 
     public IEnumerator EndCharacterAnimation(ViewPawn pawn)
