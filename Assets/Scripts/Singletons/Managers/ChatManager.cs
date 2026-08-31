@@ -691,6 +691,18 @@ public class ChatManager : MonoSingletonT<ChatManager>
         return;
     }
 
+    public void UnSubscribeWhisper(GameObject DFHNONAEDNG)
+    {
+        bool bVar1;
+        bVar1 = this.BFLMAANJMBN.Contains(DFHNONAEDNG);
+        if (!(bVar1))
+        {
+            return;
+        }
+        this.BFLMAANJMBN.Remove(DFHNONAEDNG);
+        return;
+    }
+
     public IEnumerator GMSNoticeCheckCoroutine()
     {
         int DKPPOLODFOJ = 0;

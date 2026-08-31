@@ -1524,4 +1524,19 @@ public static class UtilityClass
         }
         return new();
     }
+
+    public static string StrFormatThreadSafe(string BCLIJBDDECA, object IPJKHGDPJFJ)
+    {
+        StringBuilder this_00;
+        string pSVar1;
+
+        this_00 = new();
+        if ((this_00) != (null))
+        {
+            this_00.AppendFormat(BCLIJBDDECA, IPJKHGDPJFJ);
+            pSVar1 = this_00.ToString();
+            return pSVar1;
+        }
+        return string.Empty;
+    }
 }

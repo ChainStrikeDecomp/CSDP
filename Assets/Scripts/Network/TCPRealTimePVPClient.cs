@@ -137,7 +137,77 @@ public class TCPRealTimePVPClient
 
     public virtual void Disconnect()
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+        RealTimePvPManager this_01;
+        LockedQueue<object> this_02;
+        string pSVar1;
+
+        this_02 = this.ANBJIOCIJAH;
+        if ((this_02) != (null))
+        {
+            pSVar1 = this.PHEAINKOBAG;
+            pSVar1 = UtilityClass.StrFormatThreadSafe("PvpClient.guid:{0} Base TCP Disconnect", pSVar1);
+            this_02.Add(pSVar1);
+        }
+        this.OIGALFCLMBK.Clear();
+        this.IKPLLHNOJBP = 0;
+        this.NABJJFKINBE.Clear();
+        this.AKCLDFAEJNP.Clear();
+        this.CKHAGBNGNCP.Clear();
+        this.EHOGLKFPPAC.Clear();
+        this.GNCCCIDPCOM = 0;
+        this.OMDGGKGCKKI.Clear();
+        this.SocketEnd();
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Arena_Matching);
+        this_01 = RealTimePvPManager.Instance;
+        this_01.HideArenaBlock();
+        return;
+    }
+
+    public void SocketEnd()
+    {
+        LockedQueue<object> this_00;
+        string IPJKHGDPJFJ;
+        if (((this.KLBNPONGHFM) != (null)) && KLBNPONGHFM.Connected)
+        {
+            this.KLBNPONGHFM.Shutdown(SocketShutdown.Both);
+        }
+        this_00 = this.ANBJIOCIJAH;
+        this.KLBNPONGHFM = null;
+        if ((this_00) != (null))
+        {
+            IPJKHGDPJFJ = this.PHEAINKOBAG;
+            this_00.Add(UtilityClass.StrFormatThreadSafe("PvpClient.guid:{0} Base TCP Socket Shutdown", IPJKHGDPJFJ));
+            this.OnUpdateLogQueue();
+            this.ANBJIOCIJAH.Clear();
+        }
+        Interlocked.Exchange(ref this.KHGLHAHCALJ, 3);
+        return;
+    }
+
+    public void OnUpdateLogQueue()
+    {
+        object[] pOVar1;
+        object message;
+        int uVar3;
+
+        if ((this.ANBJIOCIJAH) != (null))
+        {
+            pOVar1 = this.ANBJIOCIJAH.Splice();
+            uVar3 = 0;
+            while (true)
+            {
+                if ((pOVar1.Length) <= (uVar3))
+                {
+                    break;
+                }
+                message = pOVar1[uVar3];
+                LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_TCP, 0, null);
+                uVar3 = (uVar3) + (1);
+            }
+        }
+        return;
     }
 
     public virtual void OnUpdateHeartBeat()

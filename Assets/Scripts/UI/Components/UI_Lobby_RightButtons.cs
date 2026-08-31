@@ -3383,4 +3383,32 @@ public class UI_Lobby_RightButtons : MonoBehaviour
         this.MDGBAMHGHIL = new();
         this.FOOADKAPMHP = 5;
     }
+
+    public IEnumerator UpdateProgressBar()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        WaitForSeconds this_00;
+        UIProgressBar this_01;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_01 = this.MPJIMOAOEAM;
+                this_01.value = 0.0f;
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                this_00 = new(0.1f);
+                HNDLHAEMIJF = this_00;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+    }
 }

@@ -73,5 +73,9 @@ namespace Quest.Table
             return pLVar1;
         }
 
+        public static List<QuestMainStr> GetList()
+        {
+            return NPCGMCIPLPE;
+        }
     }
 }

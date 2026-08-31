@@ -1252,7 +1252,7 @@ public class UI_Lobby : BaseMainUI
             }
             VVar12 = this_00.ViewportToWorldPoint(VVar12);
             UStack_b0 = this.AKNMGFOLEBK[iVar5];
-            value = VVar12;
+            value = new(VVar12.x, VVar12.y, 0);
             UStack_b0.mTfButton.position = value;
             UStack_c8 = this.AKNMGFOLEBK[iVar5];
             pBVar1 = UStack_c8.mBoxCollider;
@@ -1555,7 +1555,7 @@ public class UI_Lobby : BaseMainUI
         pUVar23 = pTVar13.GetComponent<UILabel>();
         pTVar24 = TableManager.Instance;
         auStack_5a0_UserExp = pTVar24.GetUserLevel(iVar8);
-        iVar5 = auStack_5a0_UserExp.mMax_level;
+        iVar5 = auStack_5a0_UserExp.mLevel;
         pTVar24 = TableManager.Instance;
         pSVar18 = pTVar24.GetDescription("common0027");
         pOVar25 = iVar5.ToString();
@@ -1569,7 +1569,7 @@ public class UI_Lobby : BaseMainUI
         pTVar13 = this.transform;
         pTVar13 = pTVar13.Find("Group_Main/UI_Top/UI_Profile/Levelbar/Label_Exp");
         pUVar23 = pTVar13.GetComponent<UILabel>();
-        if ((iVar8) < (iVar5))
+        if ((iVar8) < (auStack_5a0_UserExp.mMax_level))
         {
             fVar66 = pUVar26.value;
             fVar66 = Mathf.Max(((fVar66) * (100.0f)) + (-(0.05f)), 0.0f);
@@ -2610,7 +2610,7 @@ public class UI_Lobby : BaseMainUI
                 break;
             }
             auStack_738 = this.AKNMGFOLEBK[iVar65];
-            pGVar20 = auStack_738.mBoxCollider.gameObject;
+            pGVar20 = auStack_738.mTfPostion.gameObject;
             UtilityClass.SetActiveSafe(pGVar20, false);
             iVar65 = (iVar65) + (1);
         }
@@ -4356,10 +4356,26 @@ public class UI_Lobby : BaseMainUI
         return;
     }
 
-    internal void GuildLockSetting()
+    public void GuildLockSetting()
     {
-        throw new NotImplementedException();
+        GameObject this_00;
+        GameObject pGVar1;
+        UserInfo pUVar2;
+        GuildUserObj GStack_130;
+        GuildUserObj GStack_b8;
+
+        this_00 = this.MNKHPMGADML[10];
+        pGVar1 = this_00.gameObject;
+        pUVar2 = UserInfo.Instance;
+        GStack_b8 = pUVar2.mGuildUserInfo;
+        pGVar1.SetActive((GStack_b8.mGuildUID) == (0));
+        pGVar1 = this.IKPJPBIMPLO;
+        pUVar2 = UserInfo.Instance;
+        GStack_130 = pUVar2.mGuildUserInfo;
+        pGVar1.SetActive((GStack_130.mGuildUID) == (0));
+        return;
     }
+
 
     public override void OnRefreshMidNight()
     {

@@ -129,7 +129,7 @@ public class UI_WorldMap : BaseMainUI
         pTVar21 = this.transform;
         pTVar21 = pTVar21.Find("UIRoot/Group_Reward/Icon");
         UIUtilityClass.SetTextImageSprite_1(pTVar21);
-        this.Awake();
+        base.Awake();
         pUVar22 = UIManager.Instance;
         this_00 = pUVar22.CreateSubUI(UIManager.eSUB_UI.UI_TopInfo) as UI_TopInfo;
         MKIHBKGJBNC = new UI_TopInfo.eGOODS[1];

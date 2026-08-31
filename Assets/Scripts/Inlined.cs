@@ -2196,4 +2196,20 @@ public static class Inlined
     {
         param_1 = new TimeSpan(param_2, param_3, (int)param_4);
     }
+
+    public static int FUN_01a253a0(CharacterObj param_1)
+    {
+        TableManager this_00;
+        EquipmentCostumeStr local_1d0;
+        CharacterTableStr GStack_1a0;
+        CharacterTableStr GStack_e8;
+
+        GStack_e8 = new();
+        this_00 = TableManager.Instance;
+        GStack_1a0 = this_00.GetCharacterTable(param_1.mID);
+        GStack_e8 = GStack_1a0;
+        local_1d0 = param_1.mEquipmentCostume;
+        return FUN_01a25488(GStack_e8, local_1d0);
+    }
+
 }

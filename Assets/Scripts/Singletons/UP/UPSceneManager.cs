@@ -47,6 +47,11 @@ public class UPSceneManager : MonoSingletonT<UPSceneManager>
         Max = 7
     }
 
+    public DateTime RefreshTime
+    {
+        get => _HNINDLMLJOL_k__BackingField;
+    }
+
     public static bool IsExclusive
     {
         get

@@ -312,10 +312,24 @@ public class UserInfo : SingletonT<UserInfo>
         return this_00.mPreLoadCharDatas;
     }
 
-    internal int GetRepresentativeCharResourceTableID_ByCharUID(int IBLKAODCBPD)
+    public int GetRepresentativeCharResourceTableID_ByCharUID(int IBLKAODCBPD)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        CharacterObj GStack_1b0;
+
+        if ((IBLKAODCBPD) < (1))
+        {
+            iVar1 = 0;
+        }
+        else
+        {
+            GStack_1b0 = this.GetCharObj(IBLKAODCBPD);
+            var auStack_f0 = GStack_1b0;
+            iVar1 = Inlined.FUN_01a253a0(auStack_f0);
+        }
+        return iVar1;
     }
+
 
     public bool IsAbleToAttack()
     {

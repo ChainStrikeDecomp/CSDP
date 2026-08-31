@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Net;
 using UnityEditor;
+using UnityEditor.Animations;
 using UnityEditor.Callbacks;
 using UnityEngine;
 
@@ -29,6 +30,10 @@ public class DePrefabApi
             _listener.Prefixes.Add("http://localhost:8181/DePrefabUI/");
             _listener.Prefixes.Add("http://localhost:8181/DePrefab/");
             _listener.Prefixes.Add("http://localhost:8181/DeAtlas/");
+            _listener.Prefixes.Add("http://localhost:8181/CharAnimation/");
+            _listener.Prefixes.Add("http://localhost:8181/ImportScriptAnimEffect/");
+            _listener.Prefixes.Add("http://localhost:8181/ImportScriptSkillAttackEffect/");
+            _listener.Prefixes.Add("http://localhost:8181/ImportScriptSkillDamageEffect/");
             _listener.Prefixes.Add("http://localhost:8181/Waiting/");
             _listener.Start();
 
@@ -136,7 +141,9 @@ public class DePrefabApi
 
     private static void HandleReceivedData(string capturedEndpoint, string capturedParam)
     {
-        switch(capturedEndpoint)
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        switch (capturedEndpoint)
         {
             case "DePrefabUI":
                 var manager = GameObject.Find("UIManager");
@@ -173,6 +180,51 @@ public class DePrefabApi
                 {
                     var pf = new ImportDeAtlas();
                     pf.StartUnguided($"Assets/ExportedPrefab/ui/atlas/{capturedParam}.json");
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "CharAnimation":
+                try
+                {
+                    var controller = Resources.Load<AnimatorController>($"char/animation/controller/{capturedParam}");
+                    RelinkCharacterAnimation.LinkAnimationsForCharacterAsset_Internal(controller);
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "ImportScriptAnimEffect":
+                try
+                {
+                    ScriptableObjectImporter.Create_AnimationEffectScriptableObjectData_Internal($"{Application.dataPath}/ExportedPrefab/{capturedParam}.json");
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "ImportScriptSkillAttackEffect":
+                try
+                {
+                    ScriptableObjectImporter.Create_SkillAttackEffectScriptableObjectData_Internal($"{Application.dataPath}/ExportedPrefab/{capturedParam}.json");
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "ImportScriptSkillDamageEffect":
+                try
+                {
+                    ScriptableObjectImporter.Create_SkillDamageEffectScriptableObjectData_Internal($"{Application.dataPath}/ExportedPrefab/{capturedParam}.json");
                 }
                 catch (Exception ex)
                 {

@@ -8,6 +8,54 @@ using UnityEngine;
 
 public class RelinkCharacterAnimation
 {
+    public static void LinkAnimationsForCharacterAsset_Internal(AnimatorController controller)
+    {
+        Debug.Log($"Will relink animations on controller {controller.name}");
+
+        var characterName = controller.name.Split("_")[0];
+        if (characterName == "emperor10") characterName = "emperor00";
+
+        if (controller.name.EndsWith("_lobby_controller"))
+        {
+            foreach (var state in controller.layers[0].stateMachine.states)
+            {
+                SetCharacterStateAnimation(state.state, characterName, "lobby", "");
+            }
+        }
+        else if (controller.name.EndsWith("_camera_controller"))
+        {
+            foreach (var state in controller.layers[0].stateMachine.states)
+            {
+                SetCharacterStateAnimation(state.state, characterName, "", "_camera");
+            }
+        }
+        else if (controller.name.EndsWith("_controller"))
+        {
+            foreach (var state in controller.layers[0].stateMachine.states)
+            {
+                if (!SetCharacterStateAnimation(state.state, characterName, "", ""))
+                {
+                    if (state.state.name == "cooperation_move" && SetCharacterStateAnimation(state.state, characterName, "", "", "cooperation"))
+                    {
+                        Debug.Log($"Character {characterName} used cooperation clip instead of cooperation_move");
+                    }
+                    else if (state.state.name == "cooperation_move" && SetCharacterStateAnimation(state.state, characterName, "", "", "jump"))
+                    {
+                        Debug.Log($"Character {characterName} used jump clip instead of cooperation_move");
+                    }
+                    else if (state.state.name == "cooperation_attack" && SetCharacterStateAnimation(state.state, characterName, "", "", "jumpattack"))
+                    {
+                        Debug.Log($"Character {characterName} used jumpattack clip instead of cooperation_move");
+                    }
+                }
+            }
+        }
+        else
+        {
+            Debug.LogWarning("Current selection is not a character controller!!");
+        }
+    }
+
     [MenuItem("CSDP/Animation/Relink Character")]
 
     public static void LinkAnimationsForCharacterAsset()
@@ -15,50 +63,7 @@ public class RelinkCharacterAnimation
         var selection = Selection.activeObject;
         if (selection is AnimatorController controller)
         {
-            Debug.Log($"Will relink animations on controller {controller.name}");
-
-            var characterName = controller.name.Split("_")[0];
-            if (characterName == "emperor10") characterName = "emperor00";
-
-            if (controller.name.EndsWith("_lobby_controller"))
-            {
-                foreach(var state in controller.layers[0].stateMachine.states)
-                {
-                    SetCharacterStateAnimation(state.state, characterName, "lobby", "");
-                }
-            }
-            else if (controller.name.EndsWith("_camera_controller"))
-            {
-                foreach (var state in controller.layers[0].stateMachine.states)
-                {
-                    SetCharacterStateAnimation(state.state, characterName, "", "_camera");
-                }
-            }
-            else if (controller.name.EndsWith("_controller"))
-            {
-                foreach (var state in controller.layers[0].stateMachine.states)
-                {
-                    if (!SetCharacterStateAnimation(state.state, characterName, "", ""))
-                    {
-                        if (state.state.name == "cooperation_move" && SetCharacterStateAnimation(state.state, characterName, "", "", "cooperation"))
-                        {
-                            Debug.Log($"Character {characterName} used cooperation clip instead of cooperation_move");
-                        }
-                        else if (state.state.name == "cooperation_move" && SetCharacterStateAnimation(state.state, characterName, "", "", "jump"))
-                        {
-                            Debug.Log($"Character {characterName} used jump clip instead of cooperation_move");
-                        }
-                        else if (state.state.name == "cooperation_attack" && SetCharacterStateAnimation(state.state, characterName, "", "", "jumpattack"))
-                        {
-                            Debug.Log($"Character {characterName} used jumpattack clip instead of cooperation_move");
-                        }
-                    }
-                }
-            }
-            else
-            {
-                Debug.LogWarning("Current selection is not a character controller!!");
-            }
+            LinkAnimationsForCharacterAsset_Internal(controller);
         }
         else
         {

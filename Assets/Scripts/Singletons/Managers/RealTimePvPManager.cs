@@ -711,4 +711,13 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         throw new NotImplementedException();
     }
 
+    public void HideArenaBlock()
+    {
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Arena_Block);
+        this.PGLLEGNGCDC = 0.0f;
+        return;
+    }
 }

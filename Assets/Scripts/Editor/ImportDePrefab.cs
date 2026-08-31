@@ -437,6 +437,10 @@ public class ImportDePrefab : EditorWindow
             var sourceComponent = createdComponentMap[$"{component.collection}:{component.pathId}"];
             foreach (var property in component.propertyReprs)
             {
+                if (property.Key == "AnimationEffectData[0].Object")
+                {
+                    Debug.Log("AAA");
+                }
                 if (property.Key == "m_Mesh" && string.IsNullOrEmpty(property.Value[6..^1].Split(',')[0].Trim()) && string.IsNullOrEmpty(property.Value[6..^1].Split(',')[1].Trim()) && property.Value[6..^1].Split(',')[2].Trim() == "Mesh_2018_3")
                 {
                     continue;
@@ -507,6 +511,11 @@ public class ImportDePrefab : EditorWindow
                         if (property.Value[6..^1].Split(',').Length > 1)
                         {
                             explicitType = property.Value[6..^1].Split(',')[3].Trim();
+                        }
+                        if (explicitType == "prefab" && assetMap[$"{propertyTarget}:{propertyType}"].EndsWith(".asset"))
+                        {
+                            // ScriptableObject prefab/asset confusion
+                            explicitType = "";
                         }
                         switch (explicitType)
                         {
@@ -748,9 +757,16 @@ public class ImportDePrefab : EditorWindow
                     var genericType = fieldInfo.GetMemberType().GenericTypeArguments[0];
                     while (listValue.Count < (subPropertyIndex + 1))
                     {
-                        dynamic newItem = Activator.CreateInstance(genericType);
-                        listValue.Add(newItem);
-                        if (newItem is GameObject newItemGo) DestroyImmediate(newItemGo);
+                        if (genericType == typeof(Transform))
+                        {
+                            listValue.Add(null);
+                        }
+                        else
+                        {
+                            dynamic newItem = Activator.CreateInstance(genericType);
+                            listValue.Add(newItem);
+                            if (newItem is GameObject newItemGo) DestroyImmediate(newItemGo);
+                        }
                     }
 
                     if (!string.IsNullOrEmpty(nextPropertyName))
@@ -1146,6 +1162,12 @@ public class ImportDePrefab : EditorWindow
             {
                 Debug.Log($"Found asset {filename} by direct reference {path}.");
                 assetMap[$"{filename}:{assetType}"] = $"Assets/Resources/{path}{extension}";
+                return true;
+            }
+            else if (assetType == "MonoBehaviour_2018_3" && Path.GetFileNameWithoutExtension($"Assets/Resources/{path}") == filename && File.Exists($"Assets/Resources/{path}.asset"))
+            {
+                Debug.Log($"Found asset {filename} by direct reference {path}.");
+                assetMap[$"{filename}:{assetType}"] = $"Assets/Resources/{path}.asset";
                 return true;
             }
             else

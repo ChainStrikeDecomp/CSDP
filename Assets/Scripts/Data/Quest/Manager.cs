@@ -978,7 +978,70 @@ namespace Quest
 
         public static int[] GetArrayCountByWorkType()
         {
-            throw new NotImplementedException();
+            int iVar2;
+            int[] pIVar3;
+            List<QuestArchievementStr> pLVar4;
+            UPSceneManager this_06;
+            long IAMCPHFLFLO;
+            List<QuestAchievementObj> this_00;
+            List<QuestMainStr> this_01;
+            int index;
+            List<QuestAchievementObj> pLVar7;
+            List<QuestArchievementStr> pLStack_68;
+
+            pIVar3 = new int[5];
+            pLVar4 = new();
+            pLStack_68 = pLVar4;
+            Achievenment.GetValidAchievementsInTable(pLStack_68);
+            this_06 = UPSceneManager.Instance;
+            var DStack_70 = this_06.RefreshTime;
+            IAMCPHFLFLO = Inlined.FUN_013a57a8(DStack_70);
+            this_00 = Manager.GetsForTemp(WorkType.TimeLimited, IAMCPHFLFLO);
+            this_01 = Main.GetList();
+            index = 0;
+            do
+            {
+                pLVar7 = GINANJDKLAK;
+                iVar2 = pLVar7.Count;
+                if ((iVar2) <= (index))
+                {
+                    return pIVar3;
+                }
+                pLVar7 = GINANJDKLAK;
+                var auStack_98 = pLVar7[index];
+                var quest_item = auStack_98;
+                if ((quest_item.mType) != (WorkType.TrainingMission))
+                {
+                    iVar2 = this_00.FindIndex((LBMMGPPOFME) => Inlined.FUN_024e61bc(LBMMGPPOFME.mID, quest_item.mID));
+                    if ((iVar2) == (-(1)))
+                    {
+                        iVar2 = this_01.FindIndex((LBMMGPPOFME) => Inlined.FUN_024e61bc(LBMMGPPOFME.mID, quest_item.mID));
+                        pLVar4 = pLStack_68;
+                        if ((iVar2) == (-(1)))
+                        {
+                            iVar2 = pLVar4.FindIndex((LBMMGPPOFME) => Inlined.FUN_024e61bc(LBMMGPPOFME.mID, quest_item.mID));
+                            if ((iVar2) == (-(1)))
+                            {
+                                index = (index) + (1);
+                                continue;
+                            }
+                        }
+                    }
+                    if (((quest_item.mGoalValue) != (0)) && Inlined.FUN_01b27ae4(quest_item))
+                    {
+                        var uVar1 = quest_item.mType;
+                        if (uVar1 != WorkType.None && uVar1 != WorkType.MAX)
+                        {
+                            pIVar3[(int)uVar1] = (pIVar3[(int)uVar1]) + (1);
+                        }
+                        else
+                        {
+                            LogClass.DebugLogWarning("New ì¹´ì?´í?? í?  ë?? ì??ì?¸ì??í?­ ë°?ì??! ì?¬ê¸°í??ë©´ ì??ë?¨! ì²´í?¬ì??ë§?", null);
+                        }
+                    }
+                }
+                index = (index) + (1);
+            } while (true);
         }
 
         public static List<CountSet> GetCountedList()

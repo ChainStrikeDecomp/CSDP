@@ -4,74 +4,13 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 using static ImportDePrefab;
 
 public class ScriptableObjectImporter
 {
-    [MenuItem("CSDP/Objects/SkillAttackEffectScriptableObjectData")]
-
-    public static void Create_SkillAttackEffectScriptableObjectData()
+    public static void Create_AnimationEffectScriptableObjectData_Internal(string inputFile)
     {
-        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
-
-        var targetFile = inputFile.Split("ExportedPrefab/")[1].Replace(".json", "");
-        var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabComponent>(File.ReadAllText(inputFile));
-
-        var obj = Resources.Load<SkillAttackEffectScriptableObjectData>(targetFile);
-        if (obj == null)
-        {
-            obj = ScriptableObject.CreateInstance<SkillAttackEffectScriptableObjectData>();
-            obj.mAttackEffectDataList = new();
-            AssetDatabase.CreateAsset(obj, $"Assets/Resources/{targetFile}.asset");
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-            obj = Resources.Load<SkillAttackEffectScriptableObjectData>(targetFile);
-        }
-        foreach(var (key, value) in inputAsset.propertyReprs)
-        {
-            if (!key.StartsWith("mAttackEffectDataList["))
-            {
-                Debug.LogWarning($"Unrecognized data key {key}");
-                continue;
-            }
-
-            var index = int.Parse(key.Split('[')[1].Split(']')[0]);
-            while (obj.mAttackEffectDataList.Count <= index)
-            {
-                obj.mAttackEffectDataList.Add(new());
-            }
-
-            switch (key.Split('.')[1])
-            {
-                case "mEventName":
-                    obj.mAttackEffectDataList[index].mEventName = GetString(value);
-                    break;
-                case "mPrefabObject":
-                    obj.mAttackEffectDataList[index].mPrefabObject = GetAsset(value);
-                    break;
-                case "mBaseTransformPath":
-                    obj.mAttackEffectDataList[index].mBaseTransformPath = GetString(value);
-                    break;
-                case "mOffsetPosition":
-                    obj.mAttackEffectDataList[index].mOffsetPosition = GetVector(value);
-                    break;
-                case "mBasePositionTypeEnum":
-                    obj.mAttackEffectDataList[index].mBasePositionTypeEnum = GetEnum<GameDefine.ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE>(value);
-                    break;
-            }
-        }
-
-        EditorUtility.SetDirty(obj);
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-    }
-
-    [MenuItem("CSDP/Objects/AnimationEffectScriptableObjectData")]
-
-    public static void Create_AnimationEffectScriptableObjectData()
-    {
-        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
-
         var targetFile = inputFile.Split("ExportedPrefab/")[1].Replace(".json", "");
         var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabComponent>(File.ReadAllText(inputFile));
 
@@ -121,6 +60,118 @@ public class ScriptableObjectImporter
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
     }
 
+    public static void Create_SkillAttackEffectScriptableObjectData_Internal(string inputFile)
+    {
+        var targetFile = inputFile.Split("ExportedPrefab/")[1].Replace(".json", "");
+        var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabComponent>(File.ReadAllText(inputFile));
+
+        var obj = Resources.Load<SkillAttackEffectScriptableObjectData>(targetFile);
+        if (obj == null)
+        {
+            obj = ScriptableObject.CreateInstance<SkillAttackEffectScriptableObjectData>();
+            obj.mAttackEffectDataList = new();
+            AssetDatabase.CreateAsset(obj, $"Assets/Resources/{targetFile}.asset");
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            obj = Resources.Load<SkillAttackEffectScriptableObjectData>(targetFile);
+        }
+        foreach (var (key, value) in inputAsset.propertyReprs)
+        {
+            if (!key.StartsWith("mAttackEffectDataList["))
+            {
+                Debug.LogWarning($"Unrecognized data key {key}");
+                continue;
+            }
+
+            var index = int.Parse(key.Split('[')[1].Split(']')[0]);
+            while (obj.mAttackEffectDataList.Count <= index)
+            {
+                obj.mAttackEffectDataList.Add(new());
+            }
+
+            switch (key.Split('.')[1])
+            {
+                case "mEventName":
+                    obj.mAttackEffectDataList[index].mEventName = GetString(value);
+                    break;
+                case "mPrefabObject":
+                    obj.mAttackEffectDataList[index].mPrefabObject = GetAsset(value);
+                    break;
+                case "mBaseTransformPath":
+                    obj.mAttackEffectDataList[index].mBaseTransformPath = GetString(value);
+                    break;
+                case "mOffsetPosition":
+                    obj.mAttackEffectDataList[index].mOffsetPosition = GetVector(value);
+                    break;
+                case "mBasePositionTypeEnum":
+                    obj.mAttackEffectDataList[index].mBasePositionTypeEnum = GetEnum<GameDefine.ESKILL_ATTACK_EFFECT_BASE_POSITION_TYPE>(value);
+                    break;
+            }
+        }
+
+        EditorUtility.SetDirty(obj);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+    }
+
+    public static void Create_SkillDamageEffectScriptableObjectData_Internal(string inputFile)
+    {
+        var targetFile = inputFile.Split("ExportedPrefab/")[1].Replace(".json", "");
+        var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabComponent>(File.ReadAllText(inputFile));
+
+        var obj = Resources.Load<SkillDamageEffectScriptableObjectData>(targetFile);
+        if (obj == null)
+        {
+            obj = ScriptableObject.CreateInstance<SkillDamageEffectScriptableObjectData>();
+            obj.mDamageEffectData = new();
+            obj.mDamageDirectionData = new();
+            obj.mDamageDirectionData.mMoveCurve = new();
+            obj.mSkillDamageScreenFlash = new();
+            AssetDatabase.CreateAsset(obj, $"Assets/Resources/{targetFile}.asset");
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            obj = Resources.Load<SkillDamageEffectScriptableObjectData>(targetFile);
+        }
+        foreach (var (key, value) in inputAsset.propertyReprs)
+        {
+            switch (key.Split('.')[0])
+            {
+                case "mDamageEffectData":
+                    SetSDEEffectData(key.Split('.')[1], value, obj);
+                    break;
+                case "mDamageDirectionData":
+                    SetSDEDirectionData(string.Join('.', key.Split('.')[1..]), value, obj);
+                    break;
+                case "mSkillDamageScreenFlash":
+                    SetSDEFlashData(key.Split('.')[1], value, obj);
+                    break;
+                case "mHitCameraAnimEventName":
+                    obj.mHitCameraAnimEventName = GetString(value);
+                    break;
+            }
+        }
+
+        EditorUtility.SetDirty(obj);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+    }
+
+    [MenuItem("CSDP/Objects/SkillAttackEffectScriptableObjectData")]
+
+    public static void Create_SkillAttackEffectScriptableObjectData()
+    {
+        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
+        Create_SkillAttackEffectScriptableObjectData_Internal(inputFile);
+    }
+
+    [MenuItem("CSDP/Objects/AnimationEffectScriptableObjectData")]
+
+    public static void Create_AnimationEffectScriptableObjectData()
+    {
+        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
+        Create_AnimationEffectScriptableObjectData_Internal(inputFile);
+    }
+
     [MenuItem("CSDP/Objects/ScreenFlashEffectScriptableObjectData")]
 
     public static void Create_ScreenFlashEffectScriptableObjectData()
@@ -160,45 +211,8 @@ public class ScriptableObjectImporter
     public static void Create_SkillDamageEffectScriptableObjectData()
     {
         var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
+        Create_SkillDamageEffectScriptableObjectData_Internal(inputFile); 
 
-        var targetFile = inputFile.Split("ExportedPrefab/")[1].Replace(".json", "");
-        var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabComponent>(File.ReadAllText(inputFile));
-
-        var obj = Resources.Load<SkillDamageEffectScriptableObjectData>(targetFile);
-        if (obj == null)
-        {
-            obj = ScriptableObject.CreateInstance<SkillDamageEffectScriptableObjectData>();
-            obj.mDamageEffectData = new();
-            obj.mDamageDirectionData = new();
-            obj.mDamageDirectionData.mMoveCurve = new();
-            obj.mSkillDamageScreenFlash = new();
-            AssetDatabase.CreateAsset(obj, $"Assets/Resources/{targetFile}.asset");
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-            obj = Resources.Load<SkillDamageEffectScriptableObjectData>(targetFile);
-        }
-        foreach (var (key, value) in inputAsset.propertyReprs)
-        {
-            switch (key.Split('.')[0])
-            {
-                case "mDamageEffectData":
-                    SetSDEEffectData(key.Split('.')[1], value, obj);
-                    break;
-                case "mDamageDirectionData":
-                    SetSDEDirectionData(string.Join('.', key.Split('.')[1..]), value, obj);
-                    break;
-                case "mSkillDamageScreenFlash":
-                    SetSDEFlashData(key.Split('.')[1], value, obj);
-                    break;
-                case "mHitCameraAnimEventName":
-                    obj.mHitCameraAnimEventName = GetString(value);
-                    break;
-            }
-        }
-
-        EditorUtility.SetDirty(obj);
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
     }
 
     [MenuItem("CSDP/Objects/CameraShakeAssetSettingData")]
