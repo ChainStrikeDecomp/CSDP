@@ -225,14 +225,79 @@ public class UI_Ready_Arrangement_Slot_Enemy : MonoBehaviour
         return;
     }
 
-    private void SetChainDisable(bool HMJKFJGNEOP)
+    public void SetChainDisable(bool HMJKFJGNEOP)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameObject pOVar2;
+
+        if (HMJKFJGNEOP)
+        {
+            pOVar2 = this.DACMHDIKLMA;
+            bVar1 = pOVar2 != null;
+            if (bVar1)
+            {
+                this.DACMHDIKLMA.SetActive(false);
+            }
+        }
+        pOVar2 = this.NBCHCEKHCNA;
+        bVar1 = pOVar2 != null;
+        if (bVar1)
+        {
+            this.NBCHCEKHCNA.SetActive(HMJKFJGNEOP);
+            return;
+        }
+        return;
     }
 
-    private void SetChainEnable(bool HMJKFJGNEOP)
+    public void SetChainEnable(bool HMJKFJGNEOP)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameObject pOVar3;
+        TweenAlpha[] pTVar4;
+        TweenColor x;
+        uint uVar5;
+        if (HMJKFJGNEOP)
+        {
+            pOVar3 = this.NBCHCEKHCNA;
+            bVar1 = pOVar3 != null;
+            if (bVar1)
+            {
+                this.NBCHCEKHCNA.SetActive(false);
+            }
+        }
+        pOVar3 = this.DACMHDIKLMA;
+        bVar1 = pOVar3 != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        bVar1 = this.DACMHDIKLMA.activeSelf;
+        if ((!(bVar1)) && JDNFNKALGKL != null)
+        {
+            pTVar4 = JDNFNKALGKL;
+            uVar5 = 0;
+            while (true)
+            {
+                if ((pTVar4.Length) <= (uVar5))
+                {
+                    break;
+                }
+                pTVar4 = this.JDNFNKALGKL;
+                pTVar4[uVar5].ResetToBeginning();
+                pTVar4 = this.JDNFNKALGKL;
+                pTVar4[uVar5].PlayForward();
+                pTVar4 = this.JDNFNKALGKL;
+                uVar5 = (uVar5) + (1);
+            }
+        }
+        x = this.JJMIGCDLDIC;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.JJMIGCDLDIC.ResetToBeginning();
+        }
+        this.DACMHDIKLMA.SetActive(HMJKFJGNEOP);
+        return;
     }
 
     public void SetInAttackRange(bool EFAKPPHOECD)
@@ -310,6 +375,117 @@ public class UI_Ready_Arrangement_Slot_Enemy : MonoBehaviour
             }
             yield break;
         }
+    }
 
+    public void SetData(CharacterPlacementTableStr PMNDNFFJJIM, Action<int, Vector2, EDIRECTION> OLILNLMFBCB, bool OAEBEAEAGNJ)
+    {
+        bool bVar3;
+        bool bVar4;
+        ECHAR_ATTACK_RANGE_TYPE OMFLOJFMKNO;
+        int iVar5;
+        TableManager pTVar6;
+        string pSVar7;
+        UISprite this_00;
+        int iVar8;
+        UISprite pUVar9;
+        UILabel pUVar10;
+        GameObject pGVar11;
+        CharacterTableStr GStack_400;
+        CharacterTableStr GStack_1d0;
+
+        pGVar11 = this.FMIGHDHKNDB;
+        UtilityClass.SetActiveSafe(pGVar11, true);
+        this.EnemyTable = PMNDNFFJJIM;
+        this.GGDKKKEJLNG = OLILNLMFBCB;
+        this.PEPKIBHAJFO = OAEBEAEAGNJ;
+        pTVar6 = TableManager.Instance;
+        GStack_1d0 = pTVar6.GetCharacterTable(PMNDNFFJJIM.mCharacterTableID);
+        var auStack_118 = GStack_1d0;
+        GStack_400 = GStack_1d0;
+        var local_348 = PMNDNFFJJIM;
+        EquipmentCostumeStr local_430 = new();
+        pSVar7 = Helper.GetCharPortraitSprite_1(GStack_400, local_430);
+        pUVar9 = this.CFKLGCLNNGO;
+        UIUtilityClass.SetSprite(pSVar7, pUVar9);
+        pTVar6 = TableManager.Instance;
+        OMFLOJFMKNO = pTVar6.GetAttackRangeType(auStack_118.mAttackRangeTableID);
+        pUVar9 = this.JBEBMNLOEAA;
+        pSVar7 = UIUtilityClass.GetSpriteName_Pattern_2(OMFLOJFMKNO, GameDefine.EPARTY_TYPE.ENEMY, false);
+        pUVar9.spriteName = pSVar7;
+        pUVar9 = this.JBEBMNLOEAA;
+        if ((pUVar9) != (null))
+        {
+            pSVar7 = pUVar9.spriteName;
+            bVar3 = string.IsNullOrEmpty(pSVar7);
+            pUVar9.enabled = !bVar3;
+            pUVar10 = this.JNOCGLGJCKH;
+            pSVar7 = Inlined.FUN_024e61d4(PMNDNFFJJIM.mLevel);
+            pUVar10.text = pSVar7;
+            bVar3 = this.EnemyTable.mIsNexus;
+            pGVar11 = this.JNOCGLGJCKH.gameObject;
+            if (bVar3)
+            {
+                OAEBEAEAGNJ = false;
+            }
+            UtilityClass.SetActiveSafe(pGVar11, OAEBEAEAGNJ);
+            iVar8 = 0;
+            while (true)
+            {
+                iVar5 = this.MCAHEPGLOOO.Count;
+                if ((iVar5) <= (iVar8))
+                {
+                    pUVar10 = this.PDEIGAGHPCD;
+                    bVar3 = pUVar10 != null;
+                    if (bVar3)
+                    {
+                        iVar8 = PMNDNFFJJIM.mEnchantLevel;
+                        pGVar11 = this.PDEIGAGHPCD.gameObject;
+                        if ((iVar8) == (0))
+                        {
+                            UtilityClass.SetActiveSafe(pGVar11, false);
+                        }
+                        else
+                        {
+                            UtilityClass.SetActiveSafe(pGVar11, true);
+                            pUVar10 = this.PDEIGAGHPCD;
+                            pSVar7 = UtilityClass.StrFormat("+{0}", PMNDNFFJJIM.mEnchantLevel);
+                            pUVar10.text = pSVar7;
+                        }
+                    }
+                    pGVar11 = this.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar11, true);
+                    var x = this.KLILFDIPAHP;
+                    bVar3 = x != null;
+                    if (bVar3)
+                    {
+                        pGVar11 = this.KLILFDIPAHP;
+                        bVar4 = Inlined.FUN_01a25b84(auStack_118);
+                        UtilityClass.SetActiveSafe(pGVar11, bVar4);
+                    }
+                    this.SetChainEnable(false);
+                    this.SetChainDisable(false);
+                    return;
+                }
+                pUVar9 = this.MCAHEPGLOOO[iVar8];
+                var cVar2 = auStack_118.mIsAwaken;
+                if (((auStack_118.mLegendType) == (0)) || ((auStack_118.mIsAwaken) == false))
+                {
+                    pSVar7 = UIUtilityClass.GetSpriteName_Grade((cVar2) != false);
+                }
+                else
+                {
+                    pSVar7 = UIUtilityClass.GetSpriteName_GradeLegend(true);
+                }
+                if ((pUVar9) == (null))
+                {
+                    break;
+                }
+                pUVar9.spriteName = pSVar7;
+                this_00 = this.MCAHEPGLOOO[iVar8];
+                pGVar11 = this_00.gameObject;
+                UtilityClass.SetActiveSafe(pGVar11, (iVar8) < (auStack_118.mGrade));
+                iVar8 = (iVar8) + (1);
+            }
+        }
     }
 }

@@ -295,4 +295,9 @@ public class WaveManager : SingletonT<WaveManager>
     {
         return this.GDGMOGGEAOJ;
     }
+
+    public int GetAppearBattlePawnCount()
+    {
+        return this.HANOJGKIIBD;
+    }
 }

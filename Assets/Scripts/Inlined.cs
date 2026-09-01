@@ -2303,4 +2303,13 @@ public static class Inlined
         return;
     }
 
+    public static bool FUN_01a25b94(CharacterTableStr param_1)
+    {
+        return (param_1.mCharacterTypeEnum) == ECHARACTER_TYPE.GIMMICK_TOWER;
+    }
+
+    public static bool FUN_01a25b84(CharacterTableStr param_1)
+    {
+        return (param_1.mCharacterTypeEnum) == ECHARACTER_TYPE.BOSS;
+    }
 }

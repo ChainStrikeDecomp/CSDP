@@ -2764,14 +2764,22 @@ public class UICamera : MonoBehaviour
 					ShowTooltip(null);
 					float time = RealTime.time;
 
-					if (onClick != null) onClick(currentTouch.pressed);
-					Notify(currentTouch.pressed, "OnClick", null);
-
-					if (currentTouch.clickTime + 0.35f > time)
+					if (currentTouch.clickTime + 0.8f > time)
 					{
-						if (onDoubleClick != null) onDoubleClick(currentTouch.pressed);
-						Notify(currentTouch.pressed, "OnDoubleClick", null);
-					}
+                        Notify(currentTouch.pressed, "OnLongTouch", null);
+                    }
+					else
+					{
+                        if (onClick != null) onClick(currentTouch.pressed);
+                        Notify(currentTouch.pressed, "OnClick", null);
+
+                        if (currentTouch.clickTime + 0.35f > time)
+                        {
+                            if (onDoubleClick != null) onDoubleClick(currentTouch.pressed);
+                            Notify(currentTouch.pressed, "OnDoubleClick", null);
+                        }
+                    }
+
 					currentTouch.clickTime = time;
 				}
 			}

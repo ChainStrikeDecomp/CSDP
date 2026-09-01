@@ -161,8 +161,7 @@ public class UI_Ready_Arrangement_Slot_MyCharacter : MonoBehaviour
         EventDelegate.Set(pUVar4.onPress, DoPress);
         EventDelegate.Set(pUVar4.onRelease, DoRelease);
         EventDelegate.Set(pUVar4.onDragOut, DoDragOut);
-        // TODO: longTouch?
-        //EventDelegate.Set(pUVar4.onLongTouch, UI_Ready_Arrangement_Slot_MyCharacter_DoLongTouch);
+        EventDelegate.Set(pUVar4.onLongTouch, this.DoLongTouch);
         pTVar3 = this.transform;
         pTVar3 = pTVar3.Find("EmptySlot");
         pGVar2 = pTVar3.gameObject;

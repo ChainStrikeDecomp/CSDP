@@ -889,7 +889,7 @@ public class UI_Ready : Base_UI_Ready
                 {
                     break;
                 }
-                UPVector2 auStack_198_uv = new(0, 0);
+                UPVector2 auStack_198_uv = new(uVar13, uVar12);
                 bVar1 = GVar14.mLocationInfoDictionary.ContainsKey(auStack_198_uv);
                 if (bVar1)
                 {
@@ -1305,7 +1305,7 @@ public class UI_Ready : Base_UI_Ready
             }
             this.CheckAttackRange();
             this.TurnOffRange();
-            this.SetChainSkillState(this.MHDLOBAJGLM, this.JMNKMOMEJIJ);
+            base.SetChainSkillState(this.MHDLOBAJGLM, this.JMNKMOMEJIJ);
         }
         return;
     }
@@ -1672,6 +1672,7 @@ public class UI_Ready : Base_UI_Ready
             pTVar4 = this.transform;
             pTVar4 = pTVar4.Find(n);
             var pOVar6 = pTVar4.GetComponent<UIToggle>();
+            var round = iVar7;
             EventDelegate.Add(pOVar6.onChange, () =>
             {
                 bool bVar1;
@@ -1679,7 +1680,7 @@ public class UI_Ready : Base_UI_Ready
                 bVar1 = pOVar6.value;
                 if (bVar1)
                 {
-                    this.SetRound(iVar7);
+                    this.SetRound(round);
                     return;
                 }
                 return;
@@ -2504,9 +2505,100 @@ public class UI_Ready : Base_UI_Ready
         return pLVar1;
     }
 
-    private List<Vector2> GetEnemyPos(EDIRECTION NJCBOPDJKFA)
+    public List<Vector2> GetEnemyPos(GameDefine.EDIRECTION NJCBOPDJKFA)
     {
-        throw new NotImplementedException();
+        float fVar1;
+        bool bVar2;
+        int iVar3;
+        List<Vector2> this_00;
+        bool uVar7;
+        TableManager this_01;
+        GameInfo this_02;
+        List<CharacterPlacementTableStr> this_03;
+        int index;
+        UI_Ready_Arrangement_Slot_MyCharacter[,] pUVar9;
+        UI_Ready_Arrangement_Slot_MyCharacter x;
+        long lVar10;
+        int uVar11;
+        int uVar12;
+        int lVar13;
+        PlacementTableStr GVar16;
+        Vector2 VVar17;
+        CharacterPlacementTableStr GStack_518;
+        CharacterPlacementTableStr GStack_3a0;
+
+        if ((NJCBOPDJKFA) == (GameDefine.EDIRECTION.DIRECTION_UP))
+        {
+            this_00 = new();
+            this_01 = TableManager.Instance;
+            this_02 = GameInfo.Instance;
+            var GStack_3a0_1 = this_02.CurrentStage;
+            iVar3 = this.PNEMAOGMCHC;
+            var GStack_228_1 = GStack_3a0_1;
+            GVar16 = this_01.GetPlacementTable(GStack_228_1, iVar3);
+            this_03 = GVar16.mCharacterPlacementList;
+            index = 0;
+            while (true)
+            {
+                iVar3 = this_03.Count;
+                if ((iVar3) <= (index))
+                {
+                    break;
+                }
+                GStack_3a0 = this_03[index];
+                fVar1 = GStack_3a0.mStartPositionX;
+                GStack_518 = this_03[index];
+                VVar17.y = GStack_518.mStartPositionY;
+                VVar17.x = fVar1;
+                this_00.Add(VVar17);
+                index = (index) + (1);
+            }
+        }
+        else
+        {
+            this_00 = new();
+            uVar11 = 0;
+            while (true)
+            {
+                iVar3 = this.MHDLOBAJGLM.GetLength(0);
+                if ((iVar3) <= (uVar11))
+                {
+                    break;
+                }
+                uVar12 = 0;
+                lVar13 = uVar11;
+                while (true)
+                {
+                    iVar3 = this.MHDLOBAJGLM.GetLength(1);
+                    if ((iVar3) <= (uVar12))
+                    {
+                        break;
+                    }
+                    pUVar9 = this.MHDLOBAJGLM;
+                    lVar10 = pUVar9.GetLength(1);
+                    x = pUVar9[lVar13, uVar12];
+                    bVar2 = x != null;
+                    if (bVar2)
+                    {
+                        pUVar9 = this.MHDLOBAJGLM;
+                        lVar10 = pUVar9.GetLength(1);
+                        var GStack_3a0_1 = pUVar9[lVar13, uVar12].mCharObj;
+                        var auStack_130 = GStack_3a0_1;
+                        uVar7 = auStack_130.Equals(new CharacterObj());
+                        if (!uVar7)
+                        {
+                            pUVar9 = this.MHDLOBAJGLM;
+                            lVar10 = pUVar9.GetLength(1);
+                            VVar17 = pUVar9[lVar13, uVar12].V2Position;
+                            this_00.Add(VVar17);
+                        }
+                    }
+                    uVar12 = (uVar12) + (1);
+                }
+                uVar11 = (uVar11) + (1);
+            }
+        }
+        return this_00;
     }
 
     public List<UI_Ready_Arrangement_Slot_MyCharacter> GetClearedSlot()

@@ -27,13 +27,15 @@ public class UIEventTrigger : MonoBehaviour
 	public List<EventDelegate> onDragEnd = new List<EventDelegate>();
 	public List<EventDelegate> onDragOver = new List<EventDelegate>();
 	public List<EventDelegate> onDragOut = new List<EventDelegate>();
-	public List<EventDelegate> onDrag = new List<EventDelegate>();
+    public List<EventDelegate> onDrag = new List<EventDelegate>();
+    // CS-specific extension
+    public List<EventDelegate> onLongTouch = new List<EventDelegate>();
 
-	/// <summary>
-	/// Whether the collider is enabled and the widget can be interacted with.
-	/// </summary>
+    /// <summary>
+    /// Whether the collider is enabled and the widget can be interacted with.
+    /// </summary>
 
-	public bool isColliderEnabled
+    public bool isColliderEnabled
 	{
 		get
 		{
@@ -53,16 +55,25 @@ public class UIEventTrigger : MonoBehaviour
 		current = null;
 	}
 
-	void OnPress (bool pressed)
-	{
-		if (current != null || !isColliderEnabled) return;
-		current = this;
-		if (pressed) EventDelegate.Execute(onPress);
-		else EventDelegate.Execute(onRelease);
-		current = null;
-	}
+    void OnPress(bool pressed)
+    {
+        if (current != null || !isColliderEnabled) return;
+        current = this;
+        if (pressed) EventDelegate.Execute(onPress);
+        else EventDelegate.Execute(onRelease);
+        current = null;
+    }
 
-	void OnSelect (bool selected)
+    void OnLongTouch()
+    {
+        if (current != null || !isColliderEnabled) return;
+        current = this;
+        EventDelegate.Execute(onLongTouch);
+		Debug.Log("LONGTOUCH?!");
+        current = null;
+    }
+
+    void OnSelect (bool selected)
 	{
 		if (current != null || !isColliderEnabled) return;
 		current = this;

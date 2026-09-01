@@ -216,7 +216,7 @@ public class UI_CharSlot : MonoBehaviour
             }
             return;
         });
-        //EventDelegate.Set(pUVar4_ev.onLongTouch, UI_CharSlot_DoLongTouch);
+        EventDelegate.Set(pUVar4_ev.onLongTouch, this.DoLongTouch);
         EventDelegate.Set(pUVar4_ev.onRelease, () =>
         {
             this.StopAllCoroutines();

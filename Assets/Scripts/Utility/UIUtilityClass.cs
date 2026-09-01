@@ -4399,4 +4399,279 @@ public class UIUtilityClass
         return;
     }
 
+    public static List<ChainSkillDetail> GetChainSkillDetail(ChainSkillCheckData FAGNJPACHJC, int GKGJFHNICHJ, List<int> INHKDHCDKFK, List<ChainSkillCheckData> DCPCEFDPKPP, List<ChainSkillCheckData> CEAAJDNGEMG, List<ChainSkillCheckData> MNGAHALLHNK)
+    {
+        List<SkillHitInfoStr> this_04;
+        int iVar4;
+        TableManager pTVar5;
+        List<ChainSkillDetail> this_00;
+        List<SkillTableLevelDataStr> this_01;
+        SkillHitInfoStr this_02;
+        List<int> this_03;
+        int iVar6;
+
+        pTVar5 = TableManager.Instance;
+        var auStack_2b0 = pTVar5.GetCharacterTable(FAGNJPACHJC.mCharId);
+        iVar6 = auStack_2b0.mCharacterGroupUID;
+        this_00 = new();
+        this_01 = UIUtilityClass.GetChainSkillLevelDataList(iVar6, GKGJFHNICHJ, INHKDHCDKFK);
+        int local_2b4 = 0;
+        EFRIEND_FOE_TYPE local_2b8 = 0;
+        iVar4 = this_01.Count;
+        if ((iVar4) < (1))
+        {
+            this_00 = null;
+        }
+        else
+        {
+            var local_748 = 0;
+            while (true)
+            {
+                iVar4 = this_01.Count;
+                if ((iVar4) <= (local_748))
+                {
+                    break;
+                }
+                var auStack_2b0_1 = this_01[local_748];
+                this_04 = auStack_2b0_1.mHitInfoList;
+                this_02 = this_04[0];
+                iVar6 = 0;
+                while (true)
+                {
+                    iVar4 = this_02.mSpellTableIDList.Count;
+                    if ((iVar4) <= (iVar6))
+                    {
+                        break;
+                    }
+                    pTVar5 = TableManager.Instance;
+                    iVar4 = this_02.mSpellTableIDList[iVar6];
+                    var auStack_2b0_2 = pTVar5.GetSpellTable(iVar4);
+                    iVar4 = auStack_2b0_2.mTermsTypeValue;
+                    BattleUtility.GetChainSkillTersmCharGroup(iVar4, out local_2b8, out local_2b4);
+                    iVar6 = (iVar6) + (1);
+                }
+                var auStack_4f8 = FAGNJPACHJC;
+                this_03 = new();
+                this_03.AddRange(this_02.mSpellTableIDList);
+                iVar4 = local_2b4;
+                ChainSkillDetail local_2b0 = new()
+                {
+                    mCharGroupId = iVar4,
+                    mFoeType = local_2b8,
+                    mListChainSkill = this_03,
+                    mCasterCharObj = FAGNJPACHJC
+                };
+                this_00.Add(local_2b0);
+                local_748 = (local_748) + (1);
+            }
+        }
+        return this_00;
+    }
+
+    public static List<SkillTableLevelDataStr> GetChainSkillLevelDataList(int NGPNPLKMJHJ, int GKGJFHNICHJ, List<int> MAIFJOEGLMM)
+    {
+        int iVar2;
+        int iVar3;
+        TableManager pTVar4;
+        List<SkillTableLevelDataStr> this_01;
+        List<int> this_00;
+        Char_Chainskill GVar5;
+        SkillTableLevelDataStr GStack_170;
+
+        pTVar4 = TableManager.Instance;
+        GVar5 = pTVar4.GetChainSkillTable(NGPNPLKMJHJ);
+        this_00 = GVar5.mListChainSkill;
+        this_01 = new();
+        if ((0) < (GKGJFHNICHJ))
+        {
+            pTVar4 = TableManager.Instance;
+            var auStack_e8 = pTVar4.GetUltimateTable(GKGJFHNICHJ);
+            if (((this_00) != (null)) && ((0) < (auStack_e8.mChain_skill)))
+            {
+                iVar2 = this_00.Count;
+                if ((0) < (iVar2))
+                {
+                    pTVar4 = TableManager.Instance;
+                    iVar2 = this_00[0];
+                    iVar3 = MAIFJOEGLMM[0];
+                    GStack_170 = pTVar4.GetSkillTableLevelData(iVar2, iVar3);
+                    var auStack_e8_1 = GStack_170;
+                    this_01.Add(auStack_e8_1);
+                }
+                if ((1) < (auStack_e8.mChain_skill))
+                {
+                    iVar2 = this_00.Count;
+                    if ((1) < (iVar2))
+                    {
+                        pTVar4 = TableManager.Instance;
+                        iVar2 = this_00[1];
+                        iVar3 = MAIFJOEGLMM[1];
+                        GStack_170 = pTVar4.GetSkillTableLevelData(iVar2, iVar3);
+                        var auStack_e8_1 = GStack_170;
+                        this_01.Add(auStack_e8_1);
+                    }
+                    if ((2) < (auStack_e8.mChain_skill))
+                    {
+                        iVar2 = this_00.Count;
+                        if ((2) < (iVar2))
+                        {
+                            pTVar4 = TableManager.Instance;
+                            iVar2 = this_00[2];
+                            iVar3 = MAIFJOEGLMM[2];
+                            GStack_170 = pTVar4.GetSkillTableLevelData(iVar2, iVar3);
+                            var auStack_e8_1 = GStack_170;
+                            this_01.Add(auStack_e8_1);
+                        }
+                        if ((3) < (auStack_e8.mChain_skill))
+                        {
+                            iVar2 = this_00.Count;
+                            if ((3) < (iVar2))
+                            {
+                                pTVar4 = TableManager.Instance;
+                                iVar2 = this_00[3];
+                                iVar3 = MAIFJOEGLMM[3];
+                                GStack_170 = pTVar4.GetSkillTableLevelData(iVar2, iVar3);
+                                var auStack_e8_1 = GStack_170;
+                                this_01.Add(auStack_e8_1);
+                            }
+                            if (((4) < (auStack_e8.mChain_skill)) && 4 < this_00.Count)
+                            {
+                                pTVar4 = TableManager.Instance;
+                                iVar2 = this_00[4];
+                                iVar3 = MAIFJOEGLMM[4];
+                                GStack_170 = pTVar4.GetSkillTableLevelData(iVar2, iVar3);
+                                var auStack_e8_1 = GStack_170;
+                                this_01.Add(auStack_e8_1);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return this_01;
+    }
+
+    public static bool IsIgnoreChainSkill(int DJDJIIIGHLF, int GKGJFHNICHJ, List<int> INHKDHCDKFK, List<ChainSkillCheckData> KNGAFILMFOC, List<ChainSkillCheckData> JNIOIHKOCCN)
+    {
+        List<SkillHitInfoStr> pLVar1;
+        List<int> pLVar2;
+        bool bVar3;
+        int iVar4;
+        List<int> this_00;
+        TableManager pTVar5;
+        List<SkillTableLevelDataStr> pLVar6;
+        SkillHitInfoStr GVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+
+        this_00 = new();
+        if ((KNGAFILMFOC) == (null))
+        {
+            iVar8 = 0;
+            while (true)
+            {
+                iVar4 = JNIOIHKOCCN.Count;
+                if ((iVar4) <= (iVar8))
+                {
+                    break;
+                }
+                var auStack_2a8 = JNIOIHKOCCN[iVar8];
+                pLVar2 = auStack_2a8.mCharObj.mChain_skill_level_list;
+                iVar9 = auStack_2a8.mCharObj.mUltimate_transcendence_level;
+                iVar4 = auStack_2a8.mCharObj.mID;
+                if ((GKGJFHNICHJ) < (auStack_2a8.mCharObj.mUltimate_transcendence_level))
+                {
+                    pTVar5 = TableManager.Instance;
+                    var auStack_2a8_1 = pTVar5.GetCharacterTable(iVar4);
+                    iVar10 = auStack_2a8_1.mCharacterGroupUID;
+                    pLVar6 = UIUtilityClass.GetChainSkillLevelDataList(iVar10, iVar9, pLVar2);
+                    iVar4 = pLVar6.Count;
+                    if ((0) < (iVar4))
+                    {
+                        iVar9 = 0;
+                        while (true)
+                        {
+                            iVar4 = pLVar6.Count;
+                            if ((iVar4) <= (iVar9))
+                            {
+                                break;
+                            }
+                            var auStack_2a8_2 = pLVar6[iVar9];
+                            pLVar1 = auStack_2a8_2.mHitInfoList;
+                            GVar7 = pLVar1[0];
+                            this_00.AddRange(GVar7.mSpellTableIDList);
+                            iVar9 = (iVar9) + (1);
+                        }
+                    }
+                }
+                iVar8 = (iVar8) + (1);
+            }
+        }
+        else
+        {
+            iVar4 = KNGAFILMFOC.Count;
+            if ((0) < (iVar4))
+            {
+                iVar8 = 0;
+                do
+                {
+                    var auStack_2a8 = KNGAFILMFOC[iVar8];
+                    pLVar2 = auStack_2a8.mPlacementTable.mChainSkillLevelList;
+                    iVar9 = auStack_2a8.mPlacementTable.mUltimate_Transcendence_Level;
+                    iVar4 = auStack_2a8.mPlacementTable.mCharacterTableID;
+                    if ((GKGJFHNICHJ) < (auStack_2a8.mPlacementTable.mUltimate_Transcendence_Level))
+                    {
+                        pTVar5 = TableManager.Instance;
+                        var auStack_2a8_1 = pTVar5.GetCharacterTable(iVar4);
+                        iVar10 = auStack_2a8_1.mCharacterGroupUID;
+                        pLVar6 = UIUtilityClass.GetChainSkillLevelDataList(iVar10, iVar9, pLVar2);
+                        iVar4 = pLVar6.Count;
+                        if ((0) < (iVar4))
+                        {
+                            iVar9 = 0;
+                            while (true)
+                            {
+                                iVar4 = pLVar6.Count;
+                                if ((iVar4) <= (iVar9))
+                                {
+                                    break;
+                                }
+                                var auStack_2a8_2 = pLVar6[iVar9];
+                                pLVar1 = auStack_2a8_2.mHitInfoList;
+                                GVar7 = pLVar1[0];
+                                this_00.AddRange(GVar7.mSpellTableIDList);
+                                iVar9 = (iVar9) + (1);
+                            }
+                        }
+                    }
+                    iVar8 = (iVar8) + (1);
+                    iVar4 = KNGAFILMFOC.Count;
+                } while ((iVar8) < (iVar4));
+            }
+        }
+        iVar8 = 0;
+        while (true)
+        {
+            iVar4 = this_00.Count;
+            if ((iVar4) <= (iVar8))
+            {
+                break;
+            }
+            pTVar5 = TableManager.Instance;
+            iVar4 = this_00[iVar8];
+            var auStack_2a8 = pTVar5.GetSpellTable(iVar4);
+            iVar4 = auStack_2a8.mTermsTypeValue;
+            if ((auStack_2a8.mTypeEnum) == ESPELL_TYPE.IGNORE_CHAIN_SKILL)
+            {
+                bVar3 = BattleUtility.GetChainSkillTersmCharGroup(iVar4, out var local_64, out var local_68);
+                if ((bVar3) && ((local_68) == (DJDJIIIGHLF)))
+                {
+                    return true;
+                }
+            }
+            iVar8 = (iVar8) + (1);
+        }
+        return false;
+    }
 }

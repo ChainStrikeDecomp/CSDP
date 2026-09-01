@@ -64,4 +64,13 @@ public class Helper
         return DACPJPKFMAG;
     }
 
+    public static string GetCharPortraitSprite_1(CharacterTableStr HPFPEOIINDC, EquipmentCostumeStr CDFDNGMFLDD)
+    {
+        EquipmentCostumeStr local_c0;
+        CharRscTableStr auStack_98 = new();
+
+        local_c0 = CDFDNGMFLDD;
+        Inlined.FUN_01a25648(ref auStack_98, HPFPEOIINDC, local_c0);
+        return auStack_98.mPortraitSprite;
+    }
 }

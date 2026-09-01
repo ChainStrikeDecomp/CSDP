@@ -1056,4 +1056,355 @@ public class Base_UI_Ready : BaseSubUI
         return pvStack_40;
     }
 
+    public void SetChainSkillState(UI_Ready_Arrangement_Slot_MyCharacter[,] OGGLFALAAMO, UI_Ready_Arrangement_Slot_Enemy[,] IMOGAOCKBHD)
+    {
+        CharacterPlacementTableStr pGVar1;
+        List<int> pLVar4;
+        bool bVar5;
+        bool bVar6;
+        int iVar7;
+        int uVar8;
+        List<ChainSkillCheckData> this_01;
+        List<UI_Ready_Arrangement_Slot_MyCharacter> this_02;
+        bool uVar12;
+        List<ChainSkillCheckData> this_03;
+        List<UI_Ready_Arrangement_Slot_Enemy> this_04;
+        List<ChainSkillDetail> this_05;
+        List<ChainSkillDetail> pLVar14;
+        List<ChainSkillCheckData> pLVar15;
+        List<ChainSkillCheckData> pLVar16;
+        List<ChainSkillDetail> this_06;
+        Dictionary<ChainSkillDetail, bool> pDVar17;
+        bool this_07;
+        int uVar19;
+        long lVar20;
+        int iVar22;
+        UI_Ready_Arrangement_Slot_MyCharacter pUVar23;
+        UI_Ready_Arrangement_Slot_Enemy pUVar24;
+        ChainSkillCheckData GStack_1510;
+        ChainSkillCheckData GStack_12b8;
+        ChainSkillCheckData GStack_df8;
+        ChainSkillCheckData GStack_bb8;
+        CharacterObj GStack_978;
+        CharacterObj GStack_8b8;
+
+        this_01 = new();
+        this_02 = new();
+        if (((OGGLFALAAMO) != (null)) && 0 < OGGLFALAAMO.GetLength(0))
+        {
+            uVar8 = 0;
+            do
+            {
+                iVar7 = OGGLFALAAMO.GetLength(1);
+                if ((0) < (iVar7))
+                {
+                    uVar19 = 0;
+                    do
+                    {
+                        lVar20 = OGGLFALAAMO.GetLength(1);
+                        pUVar23 = OGGLFALAAMO[uVar8, uVar19];
+                        bVar5 = pUVar23 != null;
+                        if (bVar5)
+                        {
+                            var local_1068 = pUVar23.mCharObj;
+                            var auStack_120 = local_1068;
+                            uVar12 = auStack_120.Equals(new CharacterObj());
+                            if (!uVar12)
+                            {
+                                GStack_8b8 = pUVar23.mCharObj;
+                                iVar7 = GStack_8b8.mID;
+                                GStack_978 = pUVar23.mCharObj;
+                                var auStack_1e0 = GStack_978;
+                                var local_1068_1 = new ChainSkillCheckData();
+                                local_1068_1.mCharId = iVar7;
+                                local_1068_1.mCharObj = auStack_1e0;
+                                local_1068_1.mPlacementTable = new();
+                                this_01.Add(local_1068_1);
+                                this_02.Add(pUVar23);
+                                pUVar23.SetChainEnable(false);
+                                pUVar23.SetChainDisable(false);
+                            }
+                        }
+                        uVar19 = (uVar19) + (1);
+                        iVar7 = OGGLFALAAMO.GetLength(1);
+                    } while ((uVar19) < (iVar7));
+                }
+                uVar8 = (uVar8) + (1);
+                iVar7 = OGGLFALAAMO.GetLength(0);
+            } while ((uVar8) < (iVar7));
+        }
+        this_03 = new();
+        this_04 = new();
+        if (((IMOGAOCKBHD) != (null)) && 0 < IMOGAOCKBHD.GetLength(0))
+        {
+            uVar8 = 0;
+            do
+            {
+                iVar7 = IMOGAOCKBHD.GetLength(1);
+                if ((0) < (iVar7))
+                {
+                    uVar19 = 0;
+                    do
+                    {
+                        lVar20 = IMOGAOCKBHD.GetLength(1);
+                        pUVar24 = IMOGAOCKBHD[uVar8, uVar19];
+                        bVar5 = pUVar24 != null;
+                        if (bVar5)
+                        {
+                            pGVar1 = pUVar24.EnemyTable;
+                            uVar12 = pGVar1.Equals(new CharacterPlacementTableStr());
+                            if (!uVar12)
+                            {
+                                iVar7 = pUVar24.EnemyTable.mCharacterTableID;
+                                var local_1068_1 = new ChainSkillCheckData();
+                                local_1068_1.mCharId = iVar7;
+                                local_1068_1.mCharObj = new();
+                                local_1068_1.mPlacementTable = pUVar24.EnemyTable;
+                                this_03.Add(local_1068_1);
+                                this_04.Add(pUVar24);
+                                pUVar24.SetChainEnable(false);
+                                pUVar24.SetChainDisable(false);
+                            }
+                        }
+                        uVar19 = (uVar19) + (1);
+                        iVar7 = IMOGAOCKBHD.GetLength(1);
+                    } while ((uVar19) < (iVar7));
+                }
+                uVar8 = (uVar8) + (1);
+                iVar7 = IMOGAOCKBHD.GetLength(0);
+            } while ((uVar8) < (iVar7));
+        }
+        this_05 = new();
+        iVar22 = 0;
+        while (true)
+        {
+            iVar7 = this_03.Count;
+            if ((iVar7) <= (iVar22))
+            {
+                break;
+            }
+            var local_1068 = this_03[iVar22];
+            if ((0) < (local_1068.mPlacementTable.mUltimate_Transcendence_Level))
+            {
+                local_1068 = this_03[iVar22];
+                GStack_1510 = this_03[iVar22];
+                iVar7 = GStack_1510.mPlacementTable.mUltimate_Transcendence_Level;
+                GStack_12b8 = this_03[iVar22];
+                pLVar4 = GStack_12b8.mPlacementTable.mChainSkillLevelList;
+                pLVar15 = new();
+                pLVar15.AddRange(this_03);
+                pLVar15.RemoveAt(iVar22);
+                var in_x4 = new List<ChainSkillCheckData>();
+                in_x4.AddRange(this_01);
+                pLVar16 = new();
+                pLVar16.AddRange(this_03);
+                GStack_bb8 = local_1068;
+                pLVar14 = UIUtilityClass.GetChainSkillDetail(GStack_bb8, iVar7, pLVar4, pLVar15, in_x4, pLVar16);
+                if (((pLVar14) != (null)) && 0 < pLVar14.Count)
+                {
+                    this_05.AddRange(pLVar14);
+                }
+            }
+            iVar22 = (iVar22) + (1);
+        }
+        pLVar14 = new();
+        iVar22 = 0;
+        while (true)
+        {
+            uVar8 = this_01.Count;
+            if ((uVar8) <= (iVar22))
+            {
+                break;
+            }
+            var local_1068 = this_01[iVar22];
+            if ((0) < (local_1068.mCharObj.mUltimate_transcendence_level))
+            {
+                local_1068 = this_01[iVar22];
+                GStack_1510 = this_01[iVar22];
+                iVar7 = GStack_1510.mCharObj.mUltimate_transcendence_level;
+                GStack_12b8 = this_01[iVar22];
+                pLVar4 = GStack_12b8.mCharObj.mChain_skill_level_list;
+                pLVar15 = new();
+                pLVar15.AddRange(this_01);
+                pLVar15.RemoveAt(iVar22);
+                var in_x4 = new List<ChainSkillCheckData>();
+                in_x4.AddRange(this_03);
+                pLVar16 = new();
+                pLVar16.AddRange(this_01);
+                GStack_df8 = local_1068;
+                this_06 = UIUtilityClass.GetChainSkillDetail(GStack_df8, iVar7, pLVar4, pLVar15, in_x4, pLVar16);
+                if (((this_06) != (null)) && 0 < this_06.Count)
+                {
+                    pLVar14.AddRange(this_06);
+                }
+            }
+            iVar22 = (iVar22) + (1);
+        }
+        pDVar17 = this.GetChainSkillState(pLVar14, this_03, true);
+        var local_1068_2 = pDVar17.GetEnumerator();
+        var pOVar2 = local_1068_2;
+        var e_my = pOVar2;
+        while (true)
+        {
+            this_07 = pOVar2.MoveNext();
+            if (!this_07)
+            {
+                break;
+            }
+            pUVar23 = this_02.Find((LGMPNDOONNL) =>
+            {
+                bool bVar1;
+                CharacterObj GStack_408;
+
+                GStack_408 = LGMPNDOONNL.mCharObj;
+                var auStack_f0 = GStack_408;
+                var auStack_660 = e_my.Current;
+                var auStack_348 = auStack_660;
+                var auStack_8b0 = auStack_348.Key;
+                var auStack_af0 = auStack_8b0;
+                var auStack_bb0 = auStack_af0.mCasterCharObj.mCharObj;
+                bVar1 = auStack_f0.Equals(auStack_bb0);
+                return bVar1;
+            });
+            bVar5 = pUVar23 != null;
+            if (bVar5)
+            {
+
+                var local_1068_3 = pOVar2.Current;
+                var auStack_7f8 = local_1068_3;
+                var GStack_12b8_1 = auStack_7f8.Key;
+                var charGroupId = GStack_12b8_1.mCharGroupId;
+                bVar5 = this_02.Exists((LGMPNDOONNL) =>
+                {
+                    TableManager this_00;
+                    CharacterTableStr GStack_1a8;
+                    CharacterObj GStack_f0;
+
+                    this_00 = TableManager.Instance;
+                    GStack_f0 = LGMPNDOONNL.mCharObj;
+                    GStack_1a8 = this_00.GetCharacterTable(GStack_f0.mID);
+                    return (charGroupId) == (GStack_1a8.mCharacterGroupUID);
+                });
+                var GStack_1510_1 = pOVar2.Current;
+                auStack_7f8 = GStack_1510_1;
+                bVar6 = auStack_7f8.Value;
+                pUVar23.SetChainEnable((bVar5) && (bVar6));
+                local_1068_3 = pOVar2.Current;
+                auStack_7f8 = local_1068_3;
+                bVar6 = auStack_7f8.Value;
+                pUVar23.SetChainDisable(!bVar6);
+            }
+        }
+        pDVar17 = this.GetChainSkillState(this_05, this_01, false);
+        local_1068_2 = pDVar17.GetEnumerator();
+        pOVar2 = local_1068_2;
+        var e_enemy = pOVar2;
+        while (true)
+        {
+            do
+            {
+                uVar12 = pOVar2.MoveNext();
+                if (!uVar12)
+                {
+                    return;
+                }
+                pUVar24 = this_04.Find((LGMPNDOONNL) =>
+                {
+                    bool bVar1;
+
+                    var GStack_408 = LGMPNDOONNL.EnemyTable;
+                    var auStack_f0 = GStack_408;
+                    var auStack_660 = e_enemy.Current;
+                    var auStack_348 = auStack_660;
+                    var auStack_8b0 = auStack_348.Key;
+                    var auStack_af0 = auStack_8b0;
+                    var auStack_bb0 = auStack_af0.mCasterCharObj.mPlacementTable;
+                    bVar1 = auStack_f0.Equals(auStack_bb0);
+                    return bVar1;
+                });
+                bVar5 = pUVar24 != null;
+            } while (!(bVar5));
+            var local_1068_4 = pOVar2.Current;
+            var auStack_7f8 = local_1068_4;
+            var GStack_12b8_2 = auStack_7f8.Key;
+            var charGroupId = GStack_12b8_2.mCharGroupId;
+            bVar5 = this_04.Exists((LGMPNDOONNL) =>
+            {
+                TableManager this_00;
+                CharacterTableStr GStack_e8;
+
+                this_00 = TableManager.Instance;
+                GStack_e8 = this_00.GetCharacterTable(LGMPNDOONNL.EnemyTable.mCharacterTableID);
+                return (charGroupId) == (GStack_e8.mCharacterGroupUID);
+            });
+            var GStack_1510_2 = pOVar2.Current;
+            auStack_7f8 = GStack_1510_2;
+            bVar6 = auStack_7f8.Value;
+            pUVar24.SetChainEnable((bVar5) && (bVar6));
+            local_1068_4 = pOVar2.Current;
+            auStack_7f8 = local_1068_4;
+            bVar6 = auStack_7f8.Value;
+            pUVar24.SetChainDisable(!bVar6);
+        }
+    }
+
+    public Dictionary<ChainSkillDetail, bool> GetChainSkillState(List<ChainSkillDetail> EEOFFOBMNHM, List<ChainSkillCheckData> KJAPFKOGDJK, bool IMEFLDHKHPN)
+    {
+        short sVar1;
+        int iVar2;
+        bool bVar3;
+        int iVar4;
+        Dictionary<ChainSkillDetail, bool> this_00;
+        TableManager pTVar5;
+        List<int> INHKDHCDKFK;
+        List<ChainSkillCheckData> KNGAFILMFOC;
+        List<ChainSkillCheckData> JNIOIHKOCCN;
+        int index;
+        ChainSkillDetail GStack_2b0;
+
+        this_00 = new();
+        index = 0;
+        while (true)
+        {
+            iVar4 = EEOFFOBMNHM.Count;
+            if ((iVar4) <= (index))
+            {
+                return this_00;
+            }
+            if (IMEFLDHKHPN)
+            {
+                GStack_2b0 = EEOFFOBMNHM[index];
+                INHKDHCDKFK = GStack_2b0.mCasterCharObj.mCharObj.mChain_skill_level_list;
+                iVar4 = GStack_2b0.mCasterCharObj.mCharObj.mUltimate_transcendence_level;
+                iVar2 = GStack_2b0.mCasterCharObj.mCharObj.mID;
+                pTVar5 = TableManager.Instance;
+                var auStack_500 = pTVar5.GetCharacterTable(iVar2);
+                sVar1 = auStack_500.mCharacterGroupUID;
+                KNGAFILMFOC = KJAPFKOGDJK;
+                JNIOIHKOCCN = null;
+            }
+            else
+            {
+                GStack_2b0 = EEOFFOBMNHM[index];
+                INHKDHCDKFK = GStack_2b0.mCasterCharObj.mPlacementTable.mChainSkillLevelList;
+                iVar4 = GStack_2b0.mCasterCharObj.mPlacementTable.mUltimate_Transcendence_Level;
+                iVar2 = GStack_2b0.mCasterCharObj.mPlacementTable.mCharacterTableID;
+                pTVar5 = TableManager.Instance;
+                var auStack_500 = pTVar5.GetCharacterTable(iVar2);
+                sVar1 = auStack_500.mCharacterGroupUID;
+                KNGAFILMFOC = null;
+                JNIOIHKOCCN = KJAPFKOGDJK;
+            }
+            bVar3 = UIUtilityClass.IsIgnoreChainSkill(sVar1, iVar4, INHKDHCDKFK, KNGAFILMFOC, JNIOIHKOCCN);
+            var auStack_500_1 = EEOFFOBMNHM[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            GStack_2b0 = auStack_500_1;
+            this_00.Add(GStack_2b0, !(bVar3));
+            index = (index) + (1);
+        }
+        return new();
+    }
 }

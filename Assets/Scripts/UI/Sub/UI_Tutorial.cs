@@ -1081,9 +1081,9 @@ public class UI_Tutorial : BaseSubUI
                     pSVar3 = pMVar2.name;
                     pSVar3 = string.Concat("[UIEventTrigger] Add post-processing for the input event : ", pSVar3);
                     LogClass.DebugLog(pSVar3, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
-                    //GKMEFHBPPKM = pMVar2.onLongTouch;
-                    //EventDelegate.Add(GKMEFHBPPKM, OMONMPKPNFA);
-                    //return true;
+                    GKMEFHBPPKM = pMVar2.onLongTouch;
+                    EventDelegate.Add(GKMEFHBPPKM, OMONMPKPNFA);
+                    return true;
                 }
             }
             bVar1 = false;

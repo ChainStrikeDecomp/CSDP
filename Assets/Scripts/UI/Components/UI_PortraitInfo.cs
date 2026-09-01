@@ -216,7 +216,7 @@ public class UI_PortraitInfo : MonoBehaviour
             pGVar3 = this.BOJEDACNLGE.gameObject;
             UtilityClass.SetActiveSafe(pGVar3, false);
         }
-        if ((EANLOPNHBIE.mChar_type) == EPvPCharacterType.NONE)
+        if ((EANLOPNHBIE.mChar_type) == EPvPCharacterType.CHARACTER)
         {
             this_00 = TableManager.Instance;
             GStack_200.mId = EANLOPNHBIE.mID;
