@@ -22,8 +22,11 @@ Shader "UP/01_BG_StageCutout_noshadow"
                         CGPROGRAM
                         #pragma vertex vert
                         #pragma fragment frag
+                        #pragma multi_compile_fwdbase
 
                         #include "UnityCG.cginc"
+                        #include "Lighting.cginc"
+                        #include "AutoLight.cginc"
 
                         struct appdata
                         {
@@ -55,7 +58,6 @@ Shader "UP/01_BG_StageCutout_noshadow"
                         float u_xlatb20;
                         float u_xlat21;
                         float4 _OverlayColor;
-                        float4 _LightColor0;
                         float _Dimmed;
                         sampler2D _MainTex;
                         sampler2D _AlphaTex;
@@ -116,14 +118,14 @@ Shader "UP/01_BG_StageCutout_noshadow"
                                 u_xlat0.z = float(0.0);
                                 for(int u_xlati_loop_1 = int(0) ; u_xlati_loop_1<4 ; u_xlati_loop_1++)
                                 {
-                                    u_xlat3.x = dot(unity_4LightPosX0, ImmCB_0_0_0DynamicIndex(u_xlati_loop_1));
-                                    u_xlat3.y = dot(unity_4LightPosY0, ImmCB_0_0_0DynamicIndex(u_xlati_loop_1));
-                                    u_xlat3.z = dot(unity_4LightPosZ0, ImmCB_0_0_0DynamicIndex(u_xlati_loop_1));
+                                    u_xlat3.x = dot(unity_4LightPosX0, ImmCB_0_0_0[u_xlati_loop_1]);
+                                    u_xlat3.y = dot(unity_4LightPosY0, ImmCB_0_0_0[u_xlati_loop_1]);
+                                    u_xlat3.z = dot(unity_4LightPosZ0, ImmCB_0_0_0[u_xlati_loop_1]);
                                     u_xlat3.xyz = (-u_xlat1.xyz) + u_xlat3.xyz;
                                     u_xlat20 = dot(u_xlat3.xyz, u_xlat3.xyz);
                                     u_xlat21 = rsqrt(u_xlat20);
                                     u_xlat3.xyz = float3(u_xlat21.xxx) * u_xlat3.xyz;
-                                    u_xlat16_4 = dot(unity_4LightAtten0, ImmCB_0_0_0DynamicIndex(u_xlati_loop_1));
+                                    u_xlat16_4 = dot(unity_4LightAtten0, ImmCB_0_0_0[u_xlati_loop_1]);
                                     u_xlat20 = u_xlat16_4 * u_xlat20 + 1.0;
                                     u_xlat20 = float(1.0) / u_xlat20;
                                     u_xlat5.xyz = float3(u_xlat20.xxx) * unity_LightColor[u_xlati_loop_1].xyz;

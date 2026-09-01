@@ -2212,4 +2212,95 @@ public static class Inlined
         return FUN_01a25488(GStack_e8, local_1d0);
     }
 
+    public static Vector3 FUN_01526a48(Bounds param_1)
+    {
+        Vector3 b;
+        Vector3 VVar1;
+
+        VVar1 = param_1.center;
+        b = param_1.extents;
+        VVar1 = VVar1 - b;
+        return VVar1;
+    }
+
+    public static Vector3 FUN_01526b40(Bounds param_1)
+    {
+        Vector3 b;
+        Vector3 VVar1;
+
+        VVar1 = param_1.center;
+        b = param_1.extents;
+        VVar1 = VVar1 + b;
+        return VVar1;
+    }
+
+    internal static double FUN_00c00df0(float param_1, out int param_2)
+    {
+        // param_2 receives the integer part
+        param_2 = Mathf.FloorToInt(param_1);
+        // param_1 gets the fractional part
+        return param_1 - param_2;
+    }
+
+    internal static void FUN_031e8a3c(int v1, int v2, ref Vector2 param)
+    {
+        param.x = v1;
+        param.y = v2;
+    }
+
+    public static void FUN_01526e80(float param_1, float param_2, float param_3, ref Bounds param_4)
+    {
+        Vector3 VVar1;
+        Vector3 VVar2;
+        Vector3 rhs;
+        VVar1 = Inlined.FUN_01526a48(param_4);
+        VVar2.y = param_2;
+        VVar2.x = param_1;
+        VVar2.z = param_3;
+        VVar1 = Vector3.Min(VVar1, VVar2);
+        VVar2 = Inlined.FUN_01526b40(param_4);
+        rhs.y = param_2;
+        rhs.x = param_1;
+        rhs.z = param_3;
+        VVar2 = Vector3.Max(VVar2, rhs);
+        Inlined.FUN_01526be0(VVar1.x, VVar1.y, VVar1.z, VVar2.x, VVar2.y, VVar2.z, ref param_4);
+        return;
+    }
+
+    public static void FUN_015266ac(float param_1, float param_2, float param_3, float param_4, float param_5, float param_6, ref Bounds param_7)
+    {
+        Vector3 VVar1;
+
+        param_7.center = new(param_1, param_2, param_3);
+        VVar1.y = param_5;
+        VVar1.x = param_4;
+        VVar1.z = param_6;
+        VVar1 = VVar1 * 0.5f;
+        param_7.extents = VVar1;
+        return;
+    }
+
+    public static void FUN_01526be0(float param_1, float param_2, float param_3, float param_4, float param_5, float param_6, ref Bounds param_7)
+    {
+        Vector3 VVar1;
+        Vector3 a;
+        Vector3 b;
+
+        VVar1.y = param_5;
+        VVar1.x = param_4;
+        VVar1.z = param_6;
+        b.y = param_2;
+        b.x = param_1;
+        b.z = param_3;
+        VVar1 = VVar1 - b;
+        VVar1 = VVar1 * 0.5f;
+        param_7.extents = VVar1;
+        a.y = param_2;
+        a.x = param_1;
+        a.z = param_3;
+        VVar1 = a + VVar1;
+        param_7.center = VVar1;
+        return;
+    }
+
 }

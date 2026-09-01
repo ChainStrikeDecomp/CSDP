@@ -12,11 +12,19 @@ public class SubscribeWhisperBadge : IWhisperBadge
 
     public void Subscribe()
     {
-        throw new System.NotImplementedException();
+        ChatManager this_00;
+
+        this_00 = ChatManager.Instance;
+        this_00.SubscribeWhisper(this.ENEKFMAFFDB);
+        return;
     }
 
     public void Unsubscribe()
     {
-        throw new System.NotImplementedException();
+        ChatManager this_00;
+
+        this_00 = ChatManager.Instance;
+        this_00.UnSubscribeWhisper(this.ENEKFMAFFDB);
+        return;
     }
 }

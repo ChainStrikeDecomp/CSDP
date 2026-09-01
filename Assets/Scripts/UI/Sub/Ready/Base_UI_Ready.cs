@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Tutorial;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -87,9 +88,61 @@ public class Base_UI_Ready : BaseSubUI
         throw new NotImplementedException();
     }
 
-    protected virtual void SetCharList(GameDefine.ESORT_ORDER LGEMNOIOBAB, GameDefine.ESORT_DIRECTION NJCBOPDJKFA)
+    public virtual void SetCharList(GameDefine.ESORT_ORDER LGEMNOIOBAB, GameDefine.ESORT_DIRECTION NJCBOPDJKFA)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        UserInfo pUVar2;
+        CharacterObj[] pGVar3;
+        UI_UPGridReuse x;
+
+        x = this.OKANNJAGFLH;
+        bVar1 = x != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        pUVar2 = UserInfo.Instance;
+        pUVar2.SaveSortOrder(LGEMNOIOBAB, GameDefine.ECHARACTER_MATERIAL_TYPE.NONE);
+        pUVar2 = UserInfo.Instance;
+        pGVar3 = pUVar2.GetSortedChars(LGEMNOIOBAB, NJCBOPDJKFA, true, false, null, GameDefine.ELEGEND_CHAR_TYPE.NORMAL);
+        pGVar3 = this.GetVaildCharObjs(pGVar3);
+        this.FKMGCHPHCGI = pGVar3;
+        if ((pGVar3) != (null))
+        {
+            if ((this.OKANNJAGFLH) != (null))
+            {
+                this.OKANNJAGFLH.UpdateSlotDatas(pGVar3.Length);
+                return;
+            }
+        }
+    }
+
+    public CharacterObj[] GetVaildCharObjs(CharacterObj[] NIIMJDNEMFN)
+    {
+        List<CharacterObj> this_00;
+        TableManager this_01;
+        CharacterObj[] pGVar2;
+        int uVar3;
+
+        this_00 = new();
+        uVar3 = 0;
+        do
+        {
+            if ((NIIMJDNEMFN.Length) <= (uVar3))
+            {
+                pGVar2 = this_00.ToArray();
+                return pGVar2;
+            }
+            this_01 = TableManager.Instance;
+            var auStack_120 = this_01.GetCharacterTable(NIIMJDNEMFN[uVar3].mID);
+            if ((auStack_120.mMaterial_type) == (0))
+            {
+                var auStack_1e0 = NIIMJDNEMFN[uVar3];
+                var auStack_120_1 = auStack_1e0;
+                this_00.Add(auStack_120_1);
+            }
+            uVar3 = (uVar3) + (1);
+        } while (true);
     }
 
     protected virtual void ShowPlayerInfo(GameDefine.CharacterObj EANLOPNHBIE)
@@ -889,9 +942,61 @@ public class Base_UI_Ready : BaseSubUI
         throw new NotImplementedException();
     }
 
-    internal void SetLeaderSlot(UI_Ready_LeaderSlot GHPNMNPENMN, UILabel JJDACFGKCKA, GameDefine.CharacterObj EANLOPNHBIE)
+    public void SetLeaderSlot(UI_Ready_LeaderSlot GHPNMNPENMN, UILabel JJDACFGKCKA, CharacterObj EANLOPNHBIE)
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        TableManager pTVar4;
+        string LNENGBAHBKI;
+        UI_Ready_LeaderSlot y;
+        Color CVar6;
+        CharacterObj GStack_318;
+        SkillTableStr GStack_258;
+        CharacterObj GStack_1f0;
+        CharacterTableStr GStack_130;
+
+        this.CEJDHGKAMBK = false;
+        GHPNMNPENMN.SetEffect(false);
+        y = this.HAJCHLCHPKB;
+        bVar2 = GHPNMNPENMN == y;
+        if (bVar2)
+        {
+            this._HNBGDMOLAPN_k__BackingField = EANLOPNHBIE;
+        }
+        else
+        {
+            this._JLMABHJKALN_k__BackingField = EANLOPNHBIE;
+        }
+        var GStack_130_1 = EANLOPNHBIE;
+        GStack_1f0 = GStack_130_1;
+        GHPNMNPENMN.SetLeader(GStack_1f0, GameDefine.EPARTY_TYPE.USER);
+        if ((EANLOPNHBIE.mSkill_leader) == (0))
+        {
+            pTVar4 = TableManager.Instance;
+            LNENGBAHBKI = pTVar4.GetDescription("battleready0036");
+            JJDACFGKCKA.text = LNENGBAHBKI;
+        }
+        else
+        {
+            pTVar4 = TableManager.Instance;
+            GStack_258 = pTVar4.GetSkillTable(EANLOPNHBIE.mSkill_leader);
+            pTVar4 = TableManager.Instance;
+            GStack_130 = pTVar4.GetCharacterTable(EANLOPNHBIE.mID);
+            var descStr = string.Empty;
+            if (((GStack_258.mCharNeedGrade) == (1)) || ((GStack_130.mGrade) < (GStack_258.mCharNeedGrade)))
+            {
+                descStr = GStack_258.mLevelDataList[(EANLOPNHBIE.mSkill_leader_level) + (-(1))].mDescriptionStr;
+            }
+            else
+            {
+                descStr = GStack_258.mLevelDataList[(EANLOPNHBIE.mSkill_leader_level) + (-(1))].mEvoDescriptionStr;
+            }
+            JJDACFGKCKA.text = descStr;
+            Flag.IsActiveLeaderskill = true;
+        }
+        GStack_318 = EANLOPNHBIE;
+        CVar6 = this.GetLeaderSkillColor(GStack_318);
+        JJDACFGKCKA.color = CVar6;
+        return;
     }
 
     public void ShowOverlapPopup_1(UI_Ready_Overlap.eMessageType OMFLOJFMKNO)
@@ -923,6 +1028,32 @@ public class Base_UI_Ready : BaseSubUI
         this_00 = pTVar2.gameObject;
         this_00.SetActive(true);
         return;
+    }
+
+    public Color GetLeaderSkillColor(CharacterObj EANLOPNHBIE)
+    {
+        TableManager this_00;
+        GameInfo this_01;
+        Color CVar2;
+        ChapterStr GStack_140;
+        SkillTableStr GStack_b8;
+
+        var pvStack_40 = new Color(0.9137255f, 0.6862745f, 0.2901961f);
+        var local_50 = new Color(0.3764706f, 0.3764706f, 0.3764706f);
+        if ((EANLOPNHBIE.mSkill_leader) != (0))
+        {
+            this_00 = TableManager.Instance;
+            GStack_b8 = this_00.GetSkillTable(EANLOPNHBIE.mSkill_leader);
+            this_01 = GameInfo.Instance;
+            GStack_140 = this_01.CurrentChapter;
+            var local_c4 = GStack_140.mLeaderSkillChapterTypeEnum;
+            var local_w20 = GStack_b8.mLeaderSkillActiveChapterTypeEnum;
+            if (local_w20 != local_c4 && local_c4 != ESKILL_CHATER_TYPE.NONE)
+            {
+                pvStack_40 = local_50;
+            }
+        }
+        return pvStack_40;
     }
 
 }

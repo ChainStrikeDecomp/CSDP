@@ -799,6 +799,7 @@ public class UI_WorldMap_Element : BaseSubUI
             uVar9 = 0;
             do
             {
+                pfVar10 = ALDEEDKDKOK[uVar9];
                 uVar1 = (uVar9) + (1);
                 var key = (StageIndex)uVar1;
                 bVar5 = this.BJLGIFCHPNK.ContainsKey(key);
@@ -827,7 +828,6 @@ public class UI_WorldMap_Element : BaseSubUI
                     value = VStack_b0;
                     pTVar7.localPosition = value;
                 }
-                pfVar10 = ALDEEDKDKOK[uVar1];
                 uVar9 = uVar1;
             } while ((uVar1) != (9));
             this.StopAllCoroutines();
@@ -1059,7 +1059,7 @@ public class UI_WorldMap_Element : BaseSubUI
                             {
                                 HNDLHAEMIJF = this_01;
                                 DKPPOLODFOJ = 1;
-                                yield return HNDLHAEMIJF; continue;
+                                goto _continue;
                             }
                             pMVar5 = HHJALJNPJNJ;
                             if ((pMVar5.Length) <= (uVar7))
@@ -1096,7 +1096,7 @@ public class UI_WorldMap_Element : BaseSubUI
                     }
                     HNDLHAEMIJF = null;
                     DKPPOLODFOJ = 2;
-                    yield return HNDLHAEMIJF; continue;
+                    goto _continue;
                 }
                 pMVar5 = HHJALJNPJNJ;
                 if ((pMVar5.Length) <= (uVar7))
@@ -1119,6 +1119,8 @@ public class UI_WorldMap_Element : BaseSubUI
                 this_03.SetFloat(name, fVar10);
                 uVar7 = (uVar7) + (1);
             }
+        _continue:
+            yield return HNDLHAEMIJF; continue;
         }
     }
 

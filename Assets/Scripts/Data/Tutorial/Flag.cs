@@ -49,6 +49,7 @@ namespace Tutorial
         public static bool IsReturnEnemyTurnInBattle { get => _KJEEILMGLGL_k__BackingField; set => _KJEEILMGLGL_k__BackingField = value; }
         public static bool IsSkipPrequelBattle { get => _KFGMFFKJAPJ_k__BackingField; set => _KFGMFFKJAPJ_k__BackingField = value; }
         public static ChapterType CurrentChapterType { get => _JHIMBBJNAKN_k__BackingField; set => _JHIMBBJNAKN_k__BackingField = value; }
+        public static bool IsActiveLeaderskill { get => _AENGGCBGEOD_k__BackingField; set => _AENGGCBGEOD_k__BackingField = value; }
 
         public static void Init()
         {

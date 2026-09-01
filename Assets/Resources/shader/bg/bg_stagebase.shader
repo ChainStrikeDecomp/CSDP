@@ -16,8 +16,11 @@ Shader "UP/01_BG_StageBase"
                         CGPROGRAM
                         #pragma vertex vert
                         #pragma fragment frag
+                        #pragma multi_compile_fwdbase
 
                         #include "UnityCG.cginc"
+                        #include "Lighting.cginc"
+                        #include "AutoLight.cginc"
 
                         struct appdata
                         {
@@ -32,6 +35,9 @@ Shader "UP/01_BG_StageBase"
                                 float3 vs_TEXCOORD1 : TEXCOORD1;
                                 float3 vs_TEXCOORD2 : TEXCOORD2;
                                 float2 vs_TEXCOORD3 : TEXCOORD3;
+                                #if defined(SHADOWS_SCREEN)
+                                    float4 vs_TEXCOORD5 : TEXCOORD5;
+                                #endif
                                 float4 vs_POSITION : SV_POSITION;
                         };
 
@@ -50,7 +56,6 @@ Shader "UP/01_BG_StageBase"
                         float u_xlat20;
                         float u_xlatb20;
                         float u_xlat21;
-                        float4 _LightColor0;
                         float4 _OverlayColor;
                         float _Dimmed;
                         sampler2D _MainTex;
@@ -61,6 +66,7 @@ Shader "UP/01_BG_StageBase"
                         float4 u_xlat16_3;
                         float u_xlatb4;
                         float3 u_xlat16_6;
+                        float u_xlat4;
 
                         float4 ImmCB_0_0_0DynamicIndex(int i){
 					        #if UNITY_DYNAMIC_INDEX_ES2
@@ -80,7 +86,11 @@ Shader "UP/01_BG_StageBase"
                         {
                                 v2f o;
                                 float4x4 unity_ObjectToWorld_t = transpose(unity_ObjectToWorld);
+                                float4x4 unity_WorldToObject_t = transpose(unity_WorldToObject);
                                 float4x4 unity_MatrixVP_t = transpose(unity_MatrixVP);
+                                #if defined(SHADOWS_SCREEN)
+                                    float4x4 unity_WorldToShadow_t = transpose(unity_WorldToShadow[0]);
+                                #endif
                                 ImmCB_0_0_0[0] = float4(1.0, 0.0, 0.0, 0.0);
                                 ImmCB_0_0_0[1] = float4(0.0, 1.0, 0.0, 0.0);
                                 ImmCB_0_0_0[2] = float4(0.0, 0.0, 1.0, 0.0);
@@ -95,9 +105,9 @@ Shader "UP/01_BG_StageBase"
                                 o.vs_POSITION = unity_MatrixVP_t[3] * u_xlat1.wwww + u_xlat2;
                                 o.vs_TEXCOORD3.xy = i.in_TEXCOORD0.xy * _MainTex_ST.xy + _MainTex_ST.zw;
                                 u_xlat0 = unity_ObjectToWorld_t[3] * i.in_POSITION0.wwww + u_xlat0;
-                                u_xlat1.x = dot(i.in_NORMAL0.xyz, unity_WorldToObject[0].xyz);
-                                u_xlat1.y = dot(i.in_NORMAL0.xyz, unity_WorldToObject[1].xyz);
-                                u_xlat1.z = dot(i.in_NORMAL0.xyz, unity_WorldToObject[2].xyz);
+                                u_xlat1.x = dot(i.in_NORMAL0.xyz, unity_WorldToObject_t[0].xyz);
+                                u_xlat1.y = dot(i.in_NORMAL0.xyz, unity_WorldToObject_t[1].xyz);
+                                u_xlat1.z = dot(i.in_NORMAL0.xyz, unity_WorldToObject_t[2].xyz);
                                 u_xlat19 = dot(u_xlat1.xyz, u_xlat1.xyz);
                                 u_xlat19 = rsqrt(u_xlat19);
                                 u_xlat1.xyz = float3(u_xlat19.xxx) * u_xlat1.xyz;
@@ -106,14 +116,14 @@ Shader "UP/01_BG_StageBase"
                                 u_xlat2.z = float(0.0);
                                 for(int u_xlati_loop_1 = 0 ; u_xlati_loop_1<4 ; u_xlati_loop_1++)
                                 {
-                                    u_xlat3.x = dot(unity_4LightPosX0, ImmCB_0_0_0DynamicIndex(u_xlati_loop_1));
-                                    u_xlat3.y = dot(unity_4LightPosY0, ImmCB_0_0_0DynamicIndex(u_xlati_loop_1));
-                                    u_xlat3.z = dot(unity_4LightPosZ0, ImmCB_0_0_0DynamicIndex(u_xlati_loop_1));
+                                    u_xlat3.x = dot(unity_4LightPosX0, ImmCB_0_0_0[u_xlati_loop_1]);
+                                    u_xlat3.y = dot(unity_4LightPosY0, ImmCB_0_0_0[u_xlati_loop_1]);
+                                    u_xlat3.z = dot(unity_4LightPosZ0, ImmCB_0_0_0[u_xlati_loop_1]);
                                     u_xlat3.xyz = (-u_xlat0.xyz) + u_xlat3.xyz;
                                     u_xlat20 = dot(u_xlat3.xyz, u_xlat3.xyz);
                                     u_xlat21 = rsqrt(u_xlat20);
                                     u_xlat3.xyz = float3(u_xlat21.xxx) * u_xlat3.xyz;
-                                    u_xlat16_4 = dot(unity_4LightAtten0, ImmCB_0_0_0DynamicIndex(u_xlati_loop_1));
+                                    u_xlat16_4 = dot(unity_4LightAtten0, ImmCB_0_0_0[u_xlati_loop_1]);
                                     u_xlat20 = u_xlat16_4 * u_xlat20 + 1.0;
                                     u_xlat20 = float(1.0) / u_xlat20;
                                     u_xlat5.xyz = float3(u_xlat20.xxx) * unity_LightColor[u_xlati_loop_1].xyz;
@@ -123,6 +133,12 @@ Shader "UP/01_BG_StageBase"
                                     u_xlat2.xyz = u_xlat5.xyz * float3(u_xlat20.xxx) + u_xlat2.xyz;
                                 }
                                 o.vs_TEXCOORD2.xyz = u_xlat2.xyz;
+                                #if defined(SHADOWS_SCREEN)
+                                    u_xlat2 = u_xlat0.yyyy * unity_WorldToShadow_t[1];
+					                u_xlat2 = unity_WorldToShadow_t[0] * u_xlat0.xxxx + u_xlat2;
+					                u_xlat2 = unity_WorldToShadow_t[2] * u_xlat0.zzzz + u_xlat2;
+					                o.vs_TEXCOORD5 = unity_WorldToShadow_t[3] * u_xlat0.wwww + u_xlat2;
+                                #endif
                                 o.vs_TEXCOORD0 = u_xlat0;
                                 o.vs_TEXCOORD1.xyz = u_xlat1.xyz;
                                 return o;
@@ -155,6 +171,13 @@ Shader "UP/01_BG_StageBase"
                                 u_xlat16_1 = (bool(u_xlatb4)) ? u_xlat2 : u_xlat1;
                                 u_xlat0.w = 1.0;
                                 u_xlat16_0 = u_xlat0 * u_xlat16_1;
+                                #if defined(SHADOWS_SCREEN)
+                                    u_xlat4 = tex2D(_ShadowMapTexture, i.vs_TEXCOORD5.xyz).x;
+					                u_xlatb4 = i.vs_TEXCOORD5.z<u_xlat4;
+					                u_xlat4 = u_xlatb4 ? 1.0 : float(0.0);
+					                u_xlat4 = max(u_xlat4, _LightShadowData.x);
+					                u_xlat16_0 = u_xlat16_0 * float4(u_xlat4, u_xlat4, u_xlat4, u_xlat4);
+                                #endif
                                 result = u_xlat16_0 * float4(_Dimmed.xxxx);
                                 return result;
                         }

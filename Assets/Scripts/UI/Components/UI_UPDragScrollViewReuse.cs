@@ -35,9 +35,34 @@ public class UI_UPDragScrollViewReuse : MonoBehaviour
         return;
     }
 
-    private void FindScrollView()
+    public void FindScrollView()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        UI_UPScrollViewReuse y;
+        Transform AFLMBLNFPKE;
+        UI_UPScrollViewReuse pUVar2;
+
+        AFLMBLNFPKE = this.LCCDGAHOAKI;
+        y = NGUITools.FindInParents<UI_UPScrollViewReuse>(AFLMBLNFPKE);
+        pUVar2 = this.scrollView;
+        bVar1 = pUVar2 == null;
+        if (bVar1)
+        {
+            this.scrollView = y;
+        }
+        else
+        {
+            pUVar2 = this.scrollView;
+            bVar1 = pUVar2 == y;
+            if (!(bVar1))
+            {
+                this.LAGJNKBEMFJ = this.scrollView;
+                return;
+            }
+        }
+        this.KDJPGHAGJDC = true;
+        this.LAGJNKBEMFJ = this.scrollView;
+        return;
     }
 
     public void Start()

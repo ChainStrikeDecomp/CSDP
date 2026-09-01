@@ -2242,10 +2242,73 @@ public class UserInfo : SingletonT<UserInfo>
     }
 
 
-    internal GmsHotTimeEventObj GetGmsHotTimeEvent(GameDefine.ChapterType JDCJBJBCGMH, GameDefine.GmsHotTimeEventObj.eEVENT_TYPE ALHMLDMIHHA)
+    public GmsHotTimeEventObj GetGmsHotTimeEvent(ChapterType JDCJBJBCGMH, GmsHotTimeEventObj.eEVENT_TYPE ALHMLDMIHHA)
     {
-        throw new NotImplementedException();
+        TableManager this_01;
+        GameInfo pGVar1;
+        List<GmsHotTimeEventObj> this_03;
+        GmsHotTimeEventObj.eEVENT_TYPE piVar2;
+        CronustowerStr GStack_178;
+        StageStr local_148;
+
+        piVar2 = ALHMLDMIHHA;
+        var eEventType = piVar2;
+        var eChapterType = JDCJBJBCGMH;
+        if ((JDCJBJBCGMH) == (GameDefine.ChapterType.Cronous))
+        {
+            if ((piVar2) != GmsHotTimeEventObj.eEVENT_TYPE.EXP)
+            {
+                if ((piVar2) != GmsHotTimeEventObj.eEVENT_TYPE.GOLD)
+                {
+                    if ((piVar2) == GmsHotTimeEventObj.eEVENT_TYPE.FREE_STAMINA)
+                    {
+                        pGVar1 = GameInfo.Instance;
+                        local_148 = pGVar1.CurrentStage;
+                        if ((local_148.mTicket_type) != EGAME_GOODS_TYPE.PVE_TICKET)
+                        {
+                            return new();
+                        }
+                    }
+                    this_03 = this.IAHLOHJOPAJ;
+                    return this_03.Find((CACHONLFJEH) => CACHONLFJEH.mDungeon_chapter_type == eChapterType && CACHONLFJEH.mEvent_type == eEventType);
+                }
+            }
+            this_01 = TableManager.Instance;
+            pGVar1 = GameInfo.Instance;
+            local_148 = pGVar1.CurrentStage;
+            GStack_178 = this_01.GetCronustowerInfo(local_148.mID);
+            if ((GStack_178.mIsHidden) != (1))
+            {
+                if ((piVar2) == GmsHotTimeEventObj.eEVENT_TYPE.FREE_STAMINA)
+                {
+                    pGVar1 = GameInfo.Instance;
+                    local_148 = pGVar1.CurrentStage;
+                    if ((local_148.mTicket_type) != EGAME_GOODS_TYPE.PVE_TICKET)
+                    {
+                        return new();
+                    }
+                }
+                this_03 = this.IAHLOHJOPAJ;
+                return this_03.Find((CACHONLFJEH) => CACHONLFJEH.mDungeon_chapter_type == eChapterType && CACHONLFJEH.mEvent_type == eEventType);
+            }
+            return new();
+        }
+        else
+        {
+            if ((piVar2) == GmsHotTimeEventObj.eEVENT_TYPE.FREE_STAMINA)
+            {
+                pGVar1 = GameInfo.Instance;
+                local_148 = pGVar1.CurrentStage;
+                if ((local_148.mTicket_type) != EGAME_GOODS_TYPE.PVE_TICKET)
+                {
+                    return new();
+                }
+            }
+            this_03 = this.IAHLOHJOPAJ;
+            return this_03.Find((CACHONLFJEH) => CACHONLFJEH.mDungeon_chapter_type == eChapterType && CACHONLFJEH.mEvent_type == eEventType);
+        }
     }
+
 
     internal int GetMaxEquipCount()
     {
@@ -4068,6 +4131,29 @@ public class UserInfo : SingletonT<UserInfo>
                 }
             }
         }
+        return;
+    }
+
+    public void SaveSortOrder(GameDefine.ESORT_ORDER HJPNBNKHEJO, GameDefine.ECHARACTER_MATERIAL_TYPE EODEHPPLFGM)
+    {
+        LocalPlayerData.Type OMFLOJFMKNO;
+
+        if (EODEHPPLFGM == (GameDefine.ECHARACTER_MATERIAL_TYPE.NONE))
+        {
+            OMFLOJFMKNO = LocalPlayerData.Type.SORT_ORDER_CHAR;
+        }
+        else
+        {
+            if (EODEHPPLFGM == (GameDefine.ECHARACTER_MATERIAL_TYPE.MATERIAL))
+            {
+                OMFLOJFMKNO = LocalPlayerData.Type.SORT_ORDER_MAT;
+            }
+            else
+            {
+                OMFLOJFMKNO = LocalPlayerData.Type.SORT_ORDER_EXPEDITION_ONLY;
+            }
+        }
+        LocalPlayerData.SetData_3(OMFLOJFMKNO, (int)HJPNBNKHEJO);
         return;
     }
 }

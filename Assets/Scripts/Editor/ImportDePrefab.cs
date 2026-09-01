@@ -437,10 +437,6 @@ public class ImportDePrefab : EditorWindow
             var sourceComponent = createdComponentMap[$"{component.collection}:{component.pathId}"];
             foreach (var property in component.propertyReprs)
             {
-                if (property.Key == "AnimationEffectData[0].Object")
-                {
-                    Debug.Log("AAA");
-                }
                 if (property.Key == "m_Mesh" && string.IsNullOrEmpty(property.Value[6..^1].Split(',')[0].Trim()) && string.IsNullOrEmpty(property.Value[6..^1].Split(',')[1].Trim()) && property.Value[6..^1].Split(',')[2].Trim() == "Mesh_2018_3")
                 {
                     continue;

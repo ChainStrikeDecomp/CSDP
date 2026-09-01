@@ -2247,7 +2247,7 @@ public class UI_WorldMap : BaseMainUI
         pIVar10 = PGMCCKBHNJN.mStepGoalCounts;
         this.BIFIAJFKGKG.value = (iVar14) / ((float)pIVar10[3]);
         lVar11 = 9;
-        lVar15 = 0;
+        lVar15 = 1;
         while (true)
         {
             pIVar10 = PGMCCKBHNJN.mStepGoalCounts;

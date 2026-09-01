@@ -297,12 +297,12 @@ public class SystemOption : MonoSingletonT<SystemOption>
     {
         if (EODEHPPLFGM == EGRAPHIC_QUALITY_TYPE.LOW)
         {
-            QualitySettings.masterTextureLimit = 1;
+            QualitySettings.globalTextureMipmapLimit = 1;
             return;
         }
         if (EODEHPPLFGM == EGRAPHIC_QUALITY_TYPE.HIGH)
         {
-            QualitySettings.masterTextureLimit = 0;
+            QualitySettings.globalTextureMipmapLimit = 0;
             return;
         }
         return;

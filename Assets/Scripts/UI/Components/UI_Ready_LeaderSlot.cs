@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
+using static GameDefine;
 
 public class UI_Ready_LeaderSlot : MonoBehaviour
 {
@@ -58,4 +59,31 @@ public class UI_Ready_LeaderSlot : MonoBehaviour
         return;
     }
 
+    public void SetLeader(CharacterObj EANLOPNHBIE, EPARTY_TYPE KEKGGPKAPND)
+    {
+        bool uVar3;
+        GameObject BGPFPBHEKJL;
+        bool LNENGBAHBKI;
+        UI_PortraitInfo this_00;
+        CharacterObj GStack_1c0;
+
+        this._HJFDJPOFPHH_k__BackingField = EANLOPNHBIE;
+        uVar3 = EANLOPNHBIE.Equals(new CharacterObj());
+        this_00 = this.PGEGLPOPJAN;
+        if (!uVar3)
+        {
+            var auStack_100 = EANLOPNHBIE;
+            GStack_1c0 = auStack_100;
+            this_00.SetData(GStack_1c0, KEKGGPKAPND, null);
+            BGPFPBHEKJL = this.PGEGLPOPJAN.gameObject;
+            LNENGBAHBKI = true;
+        }
+        else
+        {
+            BGPFPBHEKJL = this_00.gameObject;
+            LNENGBAHBKI = false;
+        }
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, LNENGBAHBKI);
+        return;
+    }
 }

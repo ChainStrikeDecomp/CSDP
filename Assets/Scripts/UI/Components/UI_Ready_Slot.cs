@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
+using static GameDefine;
 
 public class UI_Ready_Slot : MonoBehaviour
 {
@@ -20,6 +21,8 @@ public class UI_Ready_Slot : MonoBehaviour
     private bool CJOODFKECHI;
     private bool BBNHMPDKGLJ;
     private WaitForSeconds HHCNOOGABGG;
+
+    public CharacterObj mCharObj { get => _HJFDJPOFPHH_k__BackingField; }
 
     public UI_Ready_Slot()
     {
@@ -106,4 +109,66 @@ public class UI_Ready_Slot : MonoBehaviour
     {
         throw new NotImplementedException();
     }
+
+    public void SetData(CharacterObj AOAMHCAMHJI, Action<CharacterObj> NNKJNLIBJIB, Action<CharacterObj> PPPNKMCJEEL)
+    {
+        bool uVar4;
+        GameObject pGVar6;
+        UI_PortraitInfo this_01;
+        CharacterObj GStack_1c0;
+
+        this._HJFDJPOFPHH_k__BackingField = AOAMHCAMHJI;
+        this.OOEDPDKLLFK = NNKJNLIBJIB;
+        this.LFGIIBGILDI = PPPNKMCJEEL;
+        pGVar6 = this.BOJEDACNLGE;
+        UtilityClass.SetActiveSafe(pGVar6, false);
+        uVar4 = AOAMHCAMHJI.Equals(new CharacterObj());
+        pGVar6 = this.gameObject;
+        if (!uVar4)
+        {
+            UtilityClass.SetActiveSafe(pGVar6, true);
+            this_01 = this.LHALJGKIHAE;
+            var auStack_100 = AOAMHCAMHJI;
+            GStack_1c0 = auStack_100;
+            this_01.SetData(GStack_1c0, GameDefine.EPARTY_TYPE.USER, () =>
+            {
+                GameObject BGPFPBHEKJL;
+
+                BGPFPBHEKJL = this.BOJEDACNLGE;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                return;
+            });
+            UtilityClass.SetActiveSafe(this.LHJJKAPOCFC, false);
+            UtilityClass.SetActiveSafe(this.FGONILJPICI, false);
+            UtilityClass.SetActiveSafe(this.LPMAADBCPKP, false);
+            pGVar6 = this.CLGEOICJKAM;
+        }
+        UtilityClass.SetActiveSafe(pGVar6, false);
+        return;
+    }
+
+    public void SetDimmed(bool EFAKPPHOECD)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.LPMAADBCPKP;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+        return;
+    }
+
+    public void SetSelecting(bool EFAKPPHOECD)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.FGONILJPICI;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+        return;
+    }
+
+    public void SetSelection(bool EFAKPPHOECD)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.LHJJKAPOCFC;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+        return;
+    }
+
 }

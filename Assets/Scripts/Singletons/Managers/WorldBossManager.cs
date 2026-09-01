@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using static GameDefine;
 
 public class WorldBossManager : MonoSingletonT<WorldBossManager>
 {
@@ -98,10 +99,16 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         return;
     }
 
-    internal bool IsWorldBossChapter()
+    public bool IsWorldBossChapter()
     {
-        throw new NotImplementedException();
+        GameInfo this_00;
+        ChapterStr GStack_a8;
+
+        this_00 = GameInfo.Instance;
+        GStack_a8 = this_00.CurrentChapter;
+        return (GStack_a8.mType) == ChapterType.World_Boss;
     }
+
 
     internal void SetSlotImage(Vector2 AOBHAHKJLNJ, UISprite DPFHDENNANA, UISprite LANCPEDDNNO, UISprite LHJCGIFPEEC)
     {
