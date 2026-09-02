@@ -494,4 +494,17 @@ public class UI_CharSlot : MonoBehaviour
         return;
     }
 
+    public void DoLongTouch()
+    {
+        Action<CharacterObj> this_00;
+        CharacterObj GStack_f0;
+
+        this_00 = this.BDMIMLODFIC;
+        if ((this_00) != (null))
+        {
+            GStack_f0 = this._HJFDJPOFPHH_k__BackingField;
+            this_00.Invoke(GStack_f0);
+        }
+        return;
+    }
 }

@@ -2188,15 +2188,12 @@ public class UIUtilityClass
 
     public static List<Vector2> CalculateMoveRange(int LICNBJEPMHB, Vector2 BGKHMODOFIN, GameDefine.EDIRECTION GFOIJOCPIHG, int OKONKKACMDM, List<Vector2> DAMBMMOOFIC)
     {
-        int uVar1;
         List<Vector2> pLVar2;
         float fVar15;
         float fVar16;
-
-        uVar1 = LICNBJEPMHB;
+        Vector2 unaff_x29_98;
 
         pLVar2 = new();
-
         var pTVar5 = TableManager.Instance;
         var fStack90 = pTVar5.GetCharacterTable(LICNBJEPMHB);
         var stack60 = pTVar5.GetAttackRangeTable(fStack90.mAttackRangeTableID);
@@ -2207,14 +2204,13 @@ public class UIUtilityClass
         var uStack14 = stack60.mIsRotThrough;
 
         var stack18 = pTVar5.GetMapTable(OKONKKACMDM);
-        if ((int)uVar2 < 7)
+        if (uVar2 == ECHAR_ATTACK_RANGE_TYPE.NONE)
         {
-            if (uVar2 == ECHAR_ATTACK_RANGE_TYPE.NONE)
-            {
-                pLVar2.Clear();
-                return pLVar2;
-            }
-
+            pLVar2.Clear();
+            return pLVar2;
+        }
+        if (uVar2 == ECHAR_ATTACK_RANGE_TYPE.KNIGHT)
+        {
             fVar16 = stack18.mHeight;
             var iVar8 = 0;
             fVar15 = stack18.mWidth;
@@ -2229,36 +2225,33 @@ public class UIUtilityClass
                 var VVar19 = BattleUtility.ConvertVector2ToInt(fStack90_v);
                 fVar10 = VVar19.y;
                 fVar11 = VVar19.x;
-                // NOTE: this is a GUESS at the purpose of `unaff_x29 + -0x98`
-                BGKHMODOFIN.x = fVar11;
-                BGKHMODOFIN.y = fVar10;
+                unaff_x29_98 = new(fVar11, fVar10);
                 if ((fVar11 < 100.0f) && (fVar10 < 100.0f))
                 {
                     if (uVar2 == ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED)
                     {
-                        if (GFOIJOCPIHG == EDIRECTION.DIRECTION_FREE || GFOIJOCPIHG == EDIRECTION.DIRECTION_UP)
+                        if (GFOIJOCPIHG == EDIRECTION.DIRECTION_RIGHT)
                         {
                             fVar10 = -fVar10;
-                            BGKHMODOFIN = new(fVar10, fVar11);
+                            unaff_x29_98 = new(fVar11, fVar10);
                         }
                         else if (GFOIJOCPIHG == EDIRECTION.DIRECTION_LEFT)
                         {
                             fVar11 = -fVar11;
-                            BGKHMODOFIN = new(fVar10, fVar11);
-                        } else
+                            unaff_x29_98 = new(fVar11, fVar10);
+                        }
+                        else if(GFOIJOCPIHG == EDIRECTION.DIRECTION_DOWN)
                         {
-                            if (GFOIJOCPIHG == EDIRECTION.DIRECTION_DOWN)
-                            {
-                                var fVar12 = -fVar11;
-                                fVar11 = -fVar10;
-                                fVar10 = fVar12;
-                                BGKHMODOFIN = new(fVar10, fVar11);
-                            }
+                            var fVar12 = -fVar11;
+                            fVar11 = -fVar10;
+                            fVar10 = fVar12;
+                            unaff_x29_98 = new(fVar11, fVar10);
                         }
                     }
-                    VVar19 = BGKHMODOFIN;
+                    VVar19 = unaff_x29_98;
                     // there is a Vector2_op_Addition here that I do not understand.
-                    VVar19 = BattleUtility.ConvertVector2ToInt(VVar19);
+                    // maybe +BGKHMODOFIN? this is the monster placement pos.
+                    VVar19 = BattleUtility.ConvertVector2ToInt(BGKHMODOFIN + VVar19);
                     if (0.0f <= VVar19.x && VVar19.y < fVar16 && 0.0f <= VVar19.y && VVar19.x < fVar15)
                     {
                         pLVar2.Add(VVar19);
@@ -2266,7 +2259,8 @@ public class UIUtilityClass
                 }
                 iVar8 += 1;
             } while (true);
-        } else if (uVar2 != ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_DIAGONAL && uVar2 != ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_JUMP)
+        }
+        else if (uVar2 == ECHAR_ATTACK_RANGE_TYPE.REDUCTION || uVar2 == ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED || uVar2 == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_STRAIGHTLINE || uVar2 == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_DIAGONAL || uVar2 == ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_JUMP)
         {
             if (uVar2 != ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED && uVar2 != ECHAR_ATTACK_RANGE_TYPE.BOSS_MOVE_STRAIGHTLINE)
             {
@@ -2286,37 +2280,33 @@ public class UIUtilityClass
                 var VVar19 = BattleUtility.ConvertVector2ToInt(fStack90_v);
                 fVar10 = VVar19.y;
                 fVar11 = VVar19.x;
-                // NOTE: this is a GUESS at the purpose of `unaff_x29 + -0x98`
-                BGKHMODOFIN.x = fVar11;
-                BGKHMODOFIN.y = fVar10;
+                unaff_x29_98 = new(fVar11, fVar10);
                 if ((fVar11 < 100.0f) && (fVar10 < 100.0f))
                 {
                     if (uVar2 == ECHAR_ATTACK_RANGE_TYPE.BOSS_FIXED)
                     {
-                        if (GFOIJOCPIHG == EDIRECTION.DIRECTION_FREE || GFOIJOCPIHG == EDIRECTION.DIRECTION_UP)
+                        if (GFOIJOCPIHG == EDIRECTION.DIRECTION_RIGHT)
                         {
                             fVar10 = -fVar10;
-                            BGKHMODOFIN = new(fVar10, fVar11);
+                            unaff_x29_98 = new(fVar11, fVar10);
                         }
                         else if (GFOIJOCPIHG == EDIRECTION.DIRECTION_LEFT)
                         {
                             fVar11 = -fVar11;
-                            BGKHMODOFIN = new(fVar10, fVar11);
+                            unaff_x29_98 = new(fVar11, fVar10);
                         }
-                        else
+                        else if (GFOIJOCPIHG == EDIRECTION.DIRECTION_DOWN)
                         {
-                            if (GFOIJOCPIHG == EDIRECTION.DIRECTION_DOWN)
-                            {
-                                var fVar12 = -fVar11;
-                                fVar11 = -fVar10;
-                                fVar10 = fVar12;
-                                BGKHMODOFIN = new(fVar10, fVar11);
-                            }
+                            var fVar12 = -fVar11;
+                            fVar11 = -fVar10;
+                            fVar10 = fVar12;
+                            unaff_x29_98 = new(fVar11, fVar10);
                         }
                     }
-                    VVar19 = BGKHMODOFIN;
+                    VVar19 = unaff_x29_98;
                     // there is a Vector2_op_Addition here that I do not understand.
-                    VVar19 = BattleUtility.ConvertVector2ToInt(VVar19);
+                    // maybe +BGKHMODOFIN? this is the monster placement pos.
+                    VVar19 = BattleUtility.ConvertVector2ToInt(BGKHMODOFIN + VVar19);
                     if (0.0f <= VVar19.x && VVar19.y < fVar16 && 0.0f <= VVar19.y && VVar19.x < fVar15)
                     {
                         pLVar2.Add(VVar19);
@@ -2329,7 +2319,6 @@ public class UIUtilityClass
         var uVar9 = 0;
         fVar15 = stack18.mWidth;
         fVar16 = stack18.mHeight;
-
         do
         {
             if (pIVar1.Length <= uVar9) return pLVar2;
@@ -2340,7 +2329,7 @@ public class UIUtilityClass
             {
                 if (pIVar1[uVar9] <= iVar8) break;
                 // another vector addition I don't understand.
-                var IMPDMNPAFLN = VVar19;
+                var IMPDMNPAFLN = (VVar19 * (iVar8 + 1)) + BGKHMODOFIN;
                 var VVar18 = BattleUtility.ConvertVector2ToInt(IMPDMNPAFLN);
                 var fVar10 = VVar18.y;
                 if ((((VVar18.x < 0.0f) || (fVar16 <= fVar10)) || (fVar10 < 0.0f)) || (fVar15 <= VVar18.x)) break;
@@ -4673,5 +4662,136 @@ public class UIUtilityClass
             iVar8 = (iVar8) + (1);
         }
         return false;
+    }
+
+    public static void ShowNotEnoughTicket(Action ACNMKHLKKMF)
+    {
+        GameInfo this_00;
+        StageStr GStack_220;
+        StageStr GStack_128;
+
+        this_00 = GameInfo.Instance;
+        GStack_128 = this_00.CurrentStage;
+        GStack_220 = GStack_128;
+        UIUtilityClass.ShowNotEnoughTicket_1(GStack_220, ACNMKHLKKMF);
+        return;
+    }
+
+    public static void ShowNotEnoughTicket_1(StageStr MEHEJGAEDNF, Action ACNMKHLKKMF)
+    {
+        TableManager pTVar2;
+        string pSVar3;
+        CommonMessageBox pCVar4;
+        string pSVar7;
+
+        var onFinish = ACNMKHLKKMF;
+        pSVar3 = string.Empty;
+        var bVar1 = MEHEJGAEDNF.mTicket_type;
+        if ((bVar1) < EGAME_GOODS_TYPE.NORMAL_SUMMON_TICKET)
+        {
+            if ((bVar1) == EGAME_GOODS_TYPE.PVP_TICKET)
+            {
+                pTVar2 = TableManager.Instance;
+                pSVar3 = pTVar2.GetDescription("common_msg0011");
+                pCVar4 = CommonMessageBox.Instance;
+                pSVar7 = String.Empty;
+                pCVar4.ShowSelectTwoAndClose(pSVar3, pSVar7, pSVar7, "battleready0066", "lobby_0004", (HAIGDEJKPGC) =>
+                {
+                    UIManager pUVar2;
+                    UI_Shop_EaseShop_Popup this_00;
+                    if ((HAIGDEJKPGC) != (UI_MessageBox.Action.Select_2))
+                    {
+                        if ((HAIGDEJKPGC) != (UI_MessageBox.Action.Select_1))
+                        {
+                            return;
+                        }
+                        pUVar2 = UIManager.Instance;
+                        if ((pUVar2) != (null))
+                        {
+                            pUVar2.CreateSubUI(UIManager.eSUB_UI.UI_Mailbox);
+                            return;
+                        }
+                    }
+                    pUVar2 = UIManager.Instance;
+                    this_00 = pUVar2.CreateSubUI(UIManager.eSUB_UI.UI_Shop_EaseShop_Popup) as UI_Shop_EaseShop_Popup;
+                    this_00.Set(GameDefine.Shop_Tab_Tmp.Item, onFinish);
+                    return;
+                });
+                return;
+            }
+            else
+            {
+                if ((bVar1) != EGAME_GOODS_TYPE.PVE_TICKET)
+                {
+                    pCVar4 = CommonMessageBox.Instance;
+                    pSVar7 = String.Empty;
+                    pCVar4.ShowYesNo(pSVar3, pSVar7, pSVar7, (HAIGDEJKPGC) =>
+                    {
+                        UIManager this_00;
+                        UI_Shop_EaseShop_Popup this_01;
+                        if ((HAIGDEJKPGC) != (UI_MessageBox.Action.Yes))
+                        {
+                            return;
+                        }
+                        this_00 = UIManager.Instance;
+                        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Shop_EaseShop_Popup) as UI_Shop_EaseShop_Popup;
+                        this_01.Set(GameDefine.Shop_Tab_Tmp.Item, onFinish);
+                        return;
+                    });
+                    return;
+                }
+                pTVar2 = TableManager.Instance;
+                pSVar3 = pTVar2.GetDescription("common_msg0012");
+                pCVar4 = CommonMessageBox.Instance;
+                pSVar7 = String.Empty;
+                pCVar4.ShowSelectTwoAndClose(pSVar3, pSVar7, pSVar7, "battleready0066", "lobby_0004", (HAIGDEJKPGC) =>
+                {
+                    UIManager pUVar2;
+                    UI_Shop_EaseShop_Popup this_00;
+                    if ((HAIGDEJKPGC) != (UI_MessageBox.Action.Select_2))
+                    {
+                        if ((HAIGDEJKPGC) != (UI_MessageBox.Action.Select_1))
+                        {
+                            return;
+                        }
+                        pUVar2 = UIManager.Instance;
+                        if ((pUVar2) != (null))
+                        {
+                            pUVar2.CreateSubUI(UIManager.eSUB_UI.UI_Mailbox);
+                            return;
+                        }
+                    }
+                    pUVar2 = UIManager.Instance;
+                    this_00 = pUVar2.CreateSubUI(UIManager.eSUB_UI.UI_Shop_EaseShop_Popup) as UI_Shop_EaseShop_Popup;
+                    this_00.Set(GameDefine.Shop_Tab_Tmp.Item, onFinish);
+                    return;
+                });
+                return;
+            }
+        }
+        if ((bVar1) == EGAME_GOODS_TYPE.EQUIP_CHALLENGE_TICKET)
+        {
+            pTVar2 = TableManager.Instance;
+            pSVar3 = pTVar2.GetDescription("advanced_dunegeon_02");
+            pCVar4 = CommonMessageBox.Instance;
+            pCVar4.ShowOk(pSVar3, string.Empty, string.Empty, null);
+            return;
+        }
+        pCVar4 = CommonMessageBox.Instance;
+        pSVar7 = String.Empty;
+        pCVar4.ShowYesNo(pSVar3, pSVar7, pSVar7, (HAIGDEJKPGC) =>
+        {
+            UIManager this_00;
+            UI_Shop_EaseShop_Popup this_01;
+            if ((HAIGDEJKPGC) != (UI_MessageBox.Action.Yes))
+            {
+                return;
+            }
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Shop_EaseShop_Popup) as UI_Shop_EaseShop_Popup;
+            this_01.Set(GameDefine.Shop_Tab_Tmp.Item, onFinish);
+            return;
+        });
+        return;
     }
 }

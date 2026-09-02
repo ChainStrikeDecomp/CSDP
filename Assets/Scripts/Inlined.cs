@@ -2312,4 +2312,9 @@ public static class Inlined
     {
         return (param_1.mCharacterTypeEnum) == ECHARACTER_TYPE.BOSS;
     }
+
+    internal static int FUN_012418a4(byte param_1, byte param_2)
+    {
+        return param_1 - param_2;
+    }
 }

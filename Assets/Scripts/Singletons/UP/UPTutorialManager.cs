@@ -305,8 +305,7 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         pGVar8 = GameInfo.Instance;
         var auStack_168_stg = pGVar8.CurrentStage;
         auStack_320 = auStack_168_stg;
-        aiStack_458 = new();
-        uVar7 = auStack_320.Equals(aiStack_458);
+        uVar7 = auStack_320.Equals(new StageStr());
         if (!uVar7)
         {
             pUVar4 = UserInfo.Instance;

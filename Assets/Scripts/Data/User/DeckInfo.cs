@@ -252,6 +252,7 @@ public class DeckInfo
                 }
             }
             local_3c0_1 = this_00[iVar19];
+            iVar9 = local_3c0_1.mCharUid;
             if ((local_3c0_1.mIsFriend) == (false))
             {
                 if ((local_3c0_1.mIsNexus) != (false))
@@ -279,8 +280,7 @@ public class DeckInfo
                         iVar19 = (iVar19) + (1);
                         continue;
                     }
-                    local_3c0_1.mCharObj.mUID = iVar2;
-                    local_3c0_1.mCharObj.mID = iVar4;
+                    local_3c0_1.mCharObj = local_3c0_2;
                     local_3c0_1.mNexusObj = new();
                     local_3c0_1.mIsNexus = false;
                     local_3c0_1.mIsFriend = false;
@@ -304,8 +304,7 @@ public class DeckInfo
                 local_3c0_3 = pUVar12.mFriendRepObj;
                 var iVar17 = local_3c0_3.mCharObj.mID;
                 var iVar14 = local_3c0_3.mCharObj.mUID;
-                local_3c0_1.mCharObj.mUID = iVar14;
-                local_3c0_1.mCharObj.mID = iVar17;
+                local_3c0_1.mCharObj = local_3c0_3.mCharObj;
                 local_3c0_1.mNexusObj = new();
                 local_3c0_1.mIsNexus = false;
                 local_3c0_1.mIsFriend = true;
@@ -500,7 +499,7 @@ public class DeckInfo
         }
         MDDAJLPGJNB = GetMySaveData(this_00.mUserDatas);
         AddToSaveData(MDDAJLPGJNB, AOKBDPHONBO);
-        pSVar2 = JsonUtility.ToJson(this_00.mUserDatas);
+        pSVar2 = JsonUtility.ToJson(this_00);
         LocalPlayerData.SetData_2(LocalPlayerData.Type.SLOT_BATCH_NORMAL, pSVar2);
         return;
     }

@@ -108,4 +108,23 @@ public class UI_Ready_Mouse : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    public void PickCharObj(CharacterObj EANLOPNHBIE)
+    {
+        GameObject BGPFPBHEKJL;
+        UI_PortraitInfo this_00;
+        CharacterObj GStack_1b0;
+
+        if (((this.KOFFKDBDGND) != (false)) || ((EANLOPNHBIE.mChar_type) == (0)))
+        {
+            this.FNFGNLGLPEC = EANLOPNHBIE;
+            this_00 = this.LHALJGKIHAE;
+            var auStack_f0 = EANLOPNHBIE;
+            GStack_1b0 = auStack_f0;
+            this_00.SetData(GStack_1b0, GameDefine.EPARTY_TYPE.USER, null);
+            BGPFPBHEKJL = this.LHALJGKIHAE.gameObject;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        }
+        return;
+    }
 }

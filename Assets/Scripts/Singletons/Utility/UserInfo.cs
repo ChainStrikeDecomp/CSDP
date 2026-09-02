@@ -80,6 +80,12 @@ public class UserInfo : SingletonT<UserInfo>
     private bool _EIDEIJACPPD_k__BackingField;
     public string _INJAOHBDPNM_k__BackingField;
 
+    public struct SortEquipInfo
+    {
+        public bool mIsNew;
+        public byte mSetType;
+    }
+
     public RealTimePvpBattleInfo RealTimePvpBattleInfo
     {
         get => AEKCMBMGJEF;
@@ -568,9 +574,275 @@ public class UserInfo : SingletonT<UserInfo>
         }
     }
 
-    private void ResetBattleDeck(List<BattleDeckObj> JFGEPFDJCMH, GameDefine.DECK_TYPE AKODCOMFCCM)
+    public EquipmentObj[] GetSortedEquips(EEQUIPMENT_SET_TYPE EODEHPPLFGM)
     {
-        throw new NotImplementedException();
+        SortEquipInfo value;
+        bool bVar2;
+        int iVar3;
+        List<int> this_01;
+        List<EquipmentObj> pLVar4;
+        Dictionary<int, SortEquipInfo> pDVar5;
+        TableManager this_03;
+        EquipmentObj[] pGVar6;
+        int iVar7;
+        List<EquipmentObj> pLVar8;
+        EquipmentMainStr GStack_110;
+        EquipmentObj local_a8;
+
+        this_01 = this.NMKJEBAPNAP.GetNewEquips();
+        pLVar4 = new();
+        var equipsAll = pLVar4;
+        var collection = this.NCKKMKJBGBI.Values;
+        equipsAll.AddRange(collection);
+        pLVar4 = new();
+        pDVar5 = new();
+        var dicSortEquipInfo = pDVar5;
+        iVar7 = 0;
+        do
+        {
+            var i = iVar7;
+            pLVar8 = equipsAll;
+            iVar3 = pLVar8.Count;
+            if ((iVar3) <= (iVar7))
+            {
+                if ((pLVar4) != (null))
+                {
+                    pLVar4.Sort((EquipmentObj NPDAACGMPPP, EquipmentObj LGLEDMMHFPE) =>
+                    {
+                        bool bVar2;
+                        SortEquipInfo UVar3;
+                        int iVar4;
+                        int iVar5;
+                        bool uVar6;
+                        TableManager this_00;
+                        int piVar10;
+                        int iStack_58;
+
+                        var aUStack_54 = dicSortEquipInfo[NPDAACGMPPP.mUID];
+                        UVar3 = dicSortEquipInfo[LGLEDMMHFPE.mUID];
+                        uVar6 = Inlined.FUN_012402dc(aUStack_54.mIsNew, UVar3.mIsNew);
+                        if (!uVar6)
+                        {
+                            aUStack_54 = dicSortEquipInfo[NPDAACGMPPP.mUID];
+                            UVar3 = dicSortEquipInfo[LGLEDMMHFPE.mUID];
+                            iVar4 = Inlined.FUN_012403e4(aUStack_54.mIsNew, UVar3.mIsNew);
+                            return -(iVar4);
+                        }
+                        this_00 = TableManager.Instance;
+                        bVar2 = this_00.IsBlockedFunctionControl("309006");
+                        if (bVar2)
+                        {
+                            piVar10 = NPDAACGMPPP.mGrade;
+                            uVar6 = Inlined.FUN_024e61bc(piVar10, LGLEDMMHFPE.mGrade);
+                            if (!uVar6)
+                            {
+                                iVar5 = LGLEDMMHFPE.mGrade;
+                            }
+                            else
+                            {
+                                iStack_58 = NPDAACGMPPP.mSub_opt_type_list.Length;
+                                uVar6 = Inlined.FUN_024e61bc(iStack_58, LGLEDMMHFPE.mSub_opt_type_list.Length);
+                                if (!uVar6)
+                                {
+                                    iStack_58 = NPDAACGMPPP.mSub_opt_type_list.Length;
+                                    iVar5 = LGLEDMMHFPE.mSub_opt_type_list.Length;
+                                    piVar10 = iStack_58;
+                                }
+                                else
+                                {
+                                    piVar10 = NPDAACGMPPP.mEnchantLevel;
+                                    uVar6 = Inlined.FUN_024e61bc(piVar10, LGLEDMMHFPE.mEnchantLevel);
+                                    if (uVar6)
+                                    {
+                                        var auStack_5c = LGLEDMMHFPE.mSlot;
+                                        var puVar1 = NPDAACGMPPP.mSlot;
+                                        uVar6 = puVar1.Equals(auStack_5c);
+                                        if (!uVar6)
+                                        {
+                                            var auStack_60 = LGLEDMMHFPE.mSlot;
+                                            iVar5 = puVar1.CompareTo(auStack_60);
+                                            return iVar5;
+                                        }
+                                        aUStack_54 = dicSortEquipInfo[NPDAACGMPPP.mUID];
+                                        UVar3 = dicSortEquipInfo[LGLEDMMHFPE.mUID];
+                                        uVar6 = Inlined.FUN_01241938(aUStack_54.mSetType, UVar3.mSetType);
+                                        if (uVar6)
+                                        {
+                                            return 0;
+                                        }
+                                        aUStack_54 = dicSortEquipInfo[NPDAACGMPPP.mUID];
+                                        if ((dicSortEquipInfo) != (null))
+                                        {
+                                            UVar3 = dicSortEquipInfo[LGLEDMMHFPE.mUID];
+                                            iVar5 = Inlined.FUN_012418a4(aUStack_54.mSetType, UVar3.mSetType);
+                                            return iVar5;
+                                        }
+                                    }
+                                    iVar5 = LGLEDMMHFPE.mEnchantLevel;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            piVar10 = NPDAACGMPPP.mIsLock;
+                            uVar6 = Inlined.FUN_024e61bc(piVar10, LGLEDMMHFPE.mIsLock);
+                            if (!uVar6)
+                            {
+                                piVar10 = NPDAACGMPPP.mGrade;
+                                uVar6 = Inlined.FUN_024e61bc(piVar10, LGLEDMMHFPE.mGrade);
+                                if (!uVar6)
+                                {
+                                    iVar5 = LGLEDMMHFPE.mGrade;
+                                }
+                                else
+                                {
+                                    iStack_58 = NPDAACGMPPP.mSub_opt_type_list.Length;
+                                    uVar6 = Inlined.FUN_024e61bc(iStack_58, LGLEDMMHFPE.mSub_opt_type_list.Length);
+                                    if (!uVar6)
+                                    {
+                                        iStack_58 = NPDAACGMPPP.mSub_opt_type_list.Length;
+                                        iVar5 = LGLEDMMHFPE.mSub_opt_type_list.Length;
+                                        piVar10 = iStack_58;
+                                    }
+                                    else
+                                    {
+                                        piVar10 = NPDAACGMPPP.mEnchantLevel;
+                                        uVar6 = Inlined.FUN_024e61bc(piVar10, LGLEDMMHFPE.mEnchantLevel);
+                                        if (uVar6)
+                                        {
+                                            var auStack_5c = LGLEDMMHFPE.mSlot;
+                                            var puVar1 = NPDAACGMPPP.mSlot;
+                                            uVar6 = puVar1.Equals(auStack_5c);
+                                            if (!uVar6)
+                                            {
+                                                var auStack_60 = LGLEDMMHFPE.mSlot;
+                                                iVar5 = puVar1.CompareTo(auStack_60);
+                                                return iVar5;
+                                            }
+                                            aUStack_54 = dicSortEquipInfo[NPDAACGMPPP.mUID];
+                                            UVar3 = dicSortEquipInfo[LGLEDMMHFPE.mUID];
+                                            uVar6 = Inlined.FUN_01241938(aUStack_54.mSetType, UVar3.mSetType);
+                                            if (uVar6)
+                                            {
+                                                return 0;
+                                            }
+                                            aUStack_54 = dicSortEquipInfo[NPDAACGMPPP.mUID];
+                                            if ((dicSortEquipInfo) != (null))
+                                            {
+                                                UVar3 = dicSortEquipInfo[LGLEDMMHFPE.mUID];
+                                                iVar5 = Inlined.FUN_012418a4(aUStack_54.mSetType, UVar3.mSetType);
+                                                return iVar5;
+                                            }
+                                        }
+                                        iVar5 = LGLEDMMHFPE.mEnchantLevel;
+                                    }
+                                }
+                            } 
+                            else
+                            {
+                                iVar5 = LGLEDMMHFPE.mIsLock;
+                            }
+                        }
+                        iVar4 = Inlined.FUN_024e6118(piVar10, iVar5);
+                        return -(iVar4);
+                    });
+                    pGVar6 = pLVar4.ToArray();
+                    return pGVar6;
+                }
+            }
+            this_03 = TableManager.Instance;
+            pLVar8 = equipsAll;
+            local_a8 = pLVar8[i];
+            GStack_110 = this_03.GetEquipmentMainTable(local_a8.mID);
+            var uVar1 = GStack_110.mSetType;
+            if ((EODEHPPLFGM == EEQUIPMENT_SET_TYPE.NONE) || ((GStack_110.mSetType) == (EODEHPPLFGM)))
+            {
+                pLVar8 = equipsAll;
+                local_a8 = pLVar8[i];
+                var GStack_110_1 = local_a8;
+                pLVar4.Add(GStack_110_1);
+                bVar2 = this_01.Exists((LGMPNDOONNL) => equipsAll[i].mUID == LGMPNDOONNL);
+                pDVar5 = dicSortEquipInfo;
+                GStack_110_1 = equipsAll[i];
+                value.mSetType = (byte)uVar1;
+                value.mIsNew = bVar2;
+                pDVar5.Add(GStack_110_1.mUID, value);
+            }
+            iVar7 = (i) + (1);
+        } while (true);
+    }
+
+    public void ResetBattleDeck(List<BattleDeckObj> JFGEPFDJCMH, GameDefine.DECK_TYPE AKODCOMFCCM)
+    {
+        int iVar7;
+        Dictionary<int, CharacterObj> pDVar8;
+        bool uVar9;
+        int index;
+        
+        var local_470 = this.LEKFEIDPLPI.GetEnumerator();
+        var auStack_140 = local_470;
+        pDVar8 = new();
+        uVar9 = auStack_140.MoveNext();
+        if (uVar9)
+        {
+            do
+            {
+                var local_470_1 = auStack_140.Current;
+                var auStack_2c8 = local_470_1;
+                var local_530 = auStack_2c8.Value;
+                var uVar13 = local_530.mGuild_battle_deck;
+                var uVar10 = local_530.mBattle_deck;
+                iVar7 = local_530.mUID;
+                if ((AKODCOMFCCM) == (GameDefine.DECK_TYPE.GUILD_BATTLE))
+                {
+                    uVar13 = false;
+                }
+                else if (AKODCOMFCCM == GameDefine.DECK_TYPE.PVP)
+                {
+                    uVar10 = false;
+                }
+                var local_470_2 = local_530;
+                local_470_2.mUID = iVar7;
+                local_470_2.mGuild_battle_deck = uVar13;
+                local_470_2.mBattle_deck = uVar10;
+                pDVar8.Add(iVar7, local_470_2);
+                uVar9 = auStack_140.MoveNext();
+            } while (uVar9);
+        }
+        this.LEKFEIDPLPI = pDVar8;
+        index = 0;
+        do
+        {
+            iVar7 = JFGEPFDJCMH.Count;
+            if ((iVar7) <= (index))
+            {
+                return;
+            }
+            var local_470_1 = JFGEPFDJCMH[index];
+            if ((local_470_1.mType) == (0))
+            {
+                pDVar8 = this.LEKFEIDPLPI;
+                var local_530 = JFGEPFDJCMH[index];
+                var local_470_2 = pDVar8[local_530.mCharUID];
+                var uVar13 = local_470_2.mGuild_battle_deck;
+                var uVar10 = local_470_2.mBattle_deck;
+                iVar7 = local_470_2.mUID;
+                if ((AKODCOMFCCM) == (GameDefine.DECK_TYPE.GUILD_BATTLE))
+                {
+                    uVar13 = true;
+                }
+                else if (AKODCOMFCCM == GameDefine.DECK_TYPE.PVP)
+                {
+                    uVar10 = true;
+                }
+                pDVar8 = this.LEKFEIDPLPI;
+                local_470_2.mGuild_battle_deck = uVar13;
+                local_470_2.mBattle_deck = uVar10;
+                local_470_2.mUID = iVar7;
+                pDVar8[iVar7] = local_470_2;
+            }
+            index = (index) + (1);
+        } while (true);
     }
 
     public void ParseAccountInfo(Dictionary<string, object> GDCDAPAAKAG)
@@ -2310,19 +2582,47 @@ public class UserInfo : SingletonT<UserInfo>
     }
 
 
-    internal int GetMaxEquipCount()
+    public int GetMaxEquipCount()
     {
-        throw new NotImplementedException();
+        return this.ALLJPPADCJC.mEquipmentSlotNum;
     }
 
-    internal int GetMaxRelicCount()
+    public int GetMaxRelicCount()
     {
-        throw new NotImplementedException();
+        return this.ALLJPPADCJC.mRelicSlotNum;
     }
 
-    internal EquipmentObj[] GetUnInstalledEquips_1(EQUIPMENT_TYPE OGFDFNAAFMB)
+    public EquipmentObj[] GetUnInstalledEquips_1(GameDefine.EQUIPMENT_TYPE OGFDFNAAFMB)
     {
-        throw new NotImplementedException();
+        EquipmentObj[] pGVar1;
+        List<EquipmentObj> this_00;
+        TableManager this_01;
+        int uVar3;
+        EquipmentMainStr GStack_c8;
+
+        pGVar1 = this.GetSortedEquips(GameDefine.EEQUIPMENT_SET_TYPE.NONE);
+        this_00 = new();
+        uVar3 = 0;
+        do
+        {
+            if ((pGVar1.Length) <= (uVar3))
+            {
+                pGVar1 = this_00.ToArray();
+                return pGVar1;
+            }
+            if ((pGVar1[uVar3].mUse_char_uid) == (0))
+            {
+                this_01 = TableManager.Instance;
+                GStack_c8 = this_01.GetEquipmentMainTable(pGVar1[uVar3].mID);
+                if ((GStack_c8.mEquipmentType) == (OGFDFNAAFMB))
+                {
+                    var auStack_110 = pGVar1[uVar3];
+                    var GStack_c8_1 = auStack_110;
+                    this_00.Add(GStack_c8_1);
+                }
+            }
+            uVar3 = (uVar3) + (1);
+        } while (true);
     }
 
     public List<int> GetCollectionIdList()

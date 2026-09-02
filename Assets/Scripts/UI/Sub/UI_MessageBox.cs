@@ -485,4 +485,42 @@ public class UI_MessageBox : BaseSubUI
         return;
     }
 
+    public void Show_SelectTwoAndClose(string AHFAENKFOJE, string NIALLLEJJJA, string AACDGMKJPIM, string NAKDACFCHAO, string PCIPPBPNEPM, Action<Action> CLMJEMIFADL)
+    {
+        bool bVar1;
+        Transform pTVar2;
+        GameObject pGVar3;
+        UI_MessageBox this_00;
+        UILabel pUVar5;
+
+        this.SetVisible(true);
+        this.SetTitle(AHFAENKFOJE);
+        pUVar5 = this.PIEJLFHAJMK;
+        bVar1 = pUVar5 != null;
+        if (bVar1)
+        {
+            this.PIEJLFHAJMK.text = NIALLLEJJJA;
+        }
+        pUVar5 = this.LAMFCBEGODJ;
+        bVar1 = pUVar5 != null;
+        if (bVar1)
+        {
+            this.LAMFCBEGODJ.text = AACDGMKJPIM;
+        }
+        pTVar2 = this.MOKNJOMKKFL.transform;
+        pTVar2 = pTVar2.parent;
+        pGVar3 = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, false);
+        this_00 = this;
+        this.HideAllButtons();
+        this_00.EnableButton(this.PICCANJGPAH, NAKDACFCHAO);
+        this_00.EnableButton(this.JAGOKGPNHIJ, PCIPPBPNEPM);
+        pGVar3 = this.CFKPLPLJFEH.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, true);
+        this._callback = CLMJEMIFADL;
+        this.ENOKKJGCEJJ = EType.TWO_SELECT_AND_CLOSE;
+        this.LKLKNNMFJCM.Play(true);
+        this.ActiveSubMonstone(false);
+        return;
+    }
 }

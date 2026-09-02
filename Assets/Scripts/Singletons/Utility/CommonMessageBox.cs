@@ -342,4 +342,41 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         }
         return;
     }
+
+    public CommonMessageBox ShowSelectTwoAndClose(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, string CNBCFCIFIHL, string LKJNAFBMDCA, Action<UI_MessageBox.Action> CLMJEMIFADL)
+    {
+        Vector3 AOBHAHKJLNJ;
+        bool bVar1;
+        UPSceneManager this_00;
+        TableManager pTVar2;
+        string NAKDACFCHAO;
+        string PCIPPBPNEPM;
+        UI_MessageBox pUVar3;
+        Vector3 local_70;
+
+        this_00 = UPSceneManager.Instance;
+        this_00.EndFade(null, 0.5f);
+        this.LoadResource();
+        this.Hide();
+        this.PFKJHHNKLDD = 0;
+        pUVar3 = this.EDFGNHCDMDO;
+        bVar1 = pUVar3 != null;
+        if (bVar1)
+        {
+            this.EDFGNHCDMDO.SetIcon(GameDefine.EGAME_GOODS_TYPE.NONE);
+            pUVar3 = this.EDFGNHCDMDO;
+            pTVar2 = TableManager.Instance;
+            NAKDACFCHAO = pTVar2.GetDescription(CNBCFCIFIHL);
+            pTVar2 = TableManager.Instance;
+            PCIPPBPNEPM = pTVar2.GetDescription(LKJNAFBMDCA);
+            pUVar3.Show_SelectTwoAndClose(AHFAENKFOJE, NIALLLEJJJA, AACDGMKJPIM, NAKDACFCHAO, PCIPPBPNEPM, CLMJEMIFADL);
+            pUVar3 = this.EDFGNHCDMDO;
+            local_70 = new(0, 30, 0);
+            AOBHAHKJLNJ.z = local_70.z;
+            AOBHAHKJLNJ.x = local_70.x;
+            AOBHAHKJLNJ.y = local_70.y;
+            pUVar3.SetBodyPos(AOBHAHKJLNJ);
+        }
+        return this;
+    }
 }

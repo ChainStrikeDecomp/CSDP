@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
@@ -95,19 +96,39 @@ public class UI_Ready_Slot : MonoBehaviour
         return;
     }
 
-    internal void DoPress()
+    public void DoPress()
     {
-        throw new NotImplementedException();
+        IEnumerator routine;
+        routine = this.StartPress();
+        this.StartCoroutine(routine);
+        return;
     }
 
-    internal void DoDragOut()
+    public void DoDragOut()
     {
-        throw new NotImplementedException();
+        this.BBNHMPDKGLJ = true;
+        return;
     }
 
-    internal void DoRelease()
+    public void DoRelease()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        UPTutorialManager pUVar2;
+
+        this.StopAllCoroutines();
+        if (((this.CJOODFKECHI) == (false)) && ((this.BBNHMPDKGLJ) == (false)))
+        {
+            pUVar2 = UPTutorialManager.Instance;
+            bVar1 = pUVar2.IsInputType(Tutorial.Enum.InputType.LongTouch, string.Empty);
+            if (bVar1)
+            {
+                pUVar2 = UPTutorialManager.Instance;
+                pUVar2.PressCancel();
+            }
+            this.ClickAction();
+            return;
+        }
+        return;
     }
 
     public void SetData(CharacterObj AOAMHCAMHJI, Action<CharacterObj> NNKJNLIBJIB, Action<CharacterObj> PPPNKMCJEEL)
@@ -171,4 +192,93 @@ public class UI_Ready_Slot : MonoBehaviour
         return;
     }
 
+    public void ClickAction()
+    {
+        bool bVar1;
+        UPTutorialManager this_00;
+        Action<CharacterObj> this_01;
+        CharacterObj GStack_f0;
+
+        this_00 = UPTutorialManager.Instance;
+        bVar1 = this_00.IsInputType(Tutorial.Enum.InputType.Click, string.Empty);
+        if (bVar1)
+        {
+            this_01 = this.OOEDPDKLLFK;
+            var auStack_1b0 = this._HJFDJPOFPHH_k__BackingField;
+            GStack_f0 = auStack_1b0;
+            this_01.Invoke(GStack_f0);
+        }
+        return;
+    }
+
+    public IEnumerator StartPress()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        UPTutorialManager pUVar2;
+        WaitForSeconds pWVar3;
+        UI_Ready_Slot this_00;
+
+        while (true)
+        {
+            this_00 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_00.BBNHMPDKGLJ) == (false))
+                {
+                    this_00.CJOODFKECHI = true;
+                    this_00.LongTouchAction();
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar2 = UPTutorialManager.Instance;
+                bVar1 = pUVar2.IsInputType(Tutorial.Enum.InputType.LongTouch, string.Empty);
+                if (bVar1)
+                {
+                    pUVar2 = UPTutorialManager.Instance;
+                    pUVar2.PressStart();
+                }
+                if ((this_00) != (null))
+                {
+                    this_00.CJOODFKECHI = false;
+                    this_00.BBNHMPDKGLJ = false;
+                    pWVar3 = this_00.HHCNOOGABGG;
+                    DKPPOLODFOJ = 1;
+                    HNDLHAEMIJF = pWVar3;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+    }
+
+    public void LongTouchAction()
+    {
+        bool bVar1;
+        UPTutorialManager pUVar2;
+        Action<CharacterObj> this_00;
+        CharacterObj GStack_100;
+
+        bVar1 = this.IHNKHGMGELB.isDragging;
+        if ((!(bVar1)) && ((this.LFGIIBGILDI) != (null)))
+        {
+            pUVar2 = UPTutorialManager.Instance;
+            bVar1 = pUVar2.IsInputType(Tutorial.Enum.InputType.LongTouch, string.Empty);
+            if (bVar1)
+            {
+                pUVar2 = UPTutorialManager.Instance;
+                pUVar2.CheckToInput(Tutorial.Enum.InputType.LongTouch);
+                this_00 = this.LFGIIBGILDI;
+                var auStack_1c0 = this._HJFDJPOFPHH_k__BackingField;
+                GStack_100 = auStack_1c0;
+                this_00.Invoke(GStack_100);
+            }
+        }
+        return;
+    }
 }

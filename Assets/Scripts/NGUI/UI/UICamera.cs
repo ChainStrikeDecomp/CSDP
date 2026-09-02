@@ -2748,7 +2748,7 @@ public class UICamera : MonoBehaviour
 						if (onHover != null) onHover(currentTouch.current, true);
 						Notify(currentTouch.current, "OnHover", true);
 					}
-					else hoveredObject = currentTouch.current;
+					//else hoveredObject = currentTouch.current;
 				}
 			}
 
@@ -2764,23 +2764,16 @@ public class UICamera : MonoBehaviour
 					ShowTooltip(null);
 					float time = RealTime.time;
 
-					if (currentTouch.clickTime + 0.8f > time)
-					{
-                        Notify(currentTouch.pressed, "OnLongTouch", null);
-                    }
-					else
-					{
-                        if (onClick != null) onClick(currentTouch.pressed);
-                        Notify(currentTouch.pressed, "OnClick", null);
+                    if (onClick != null) onClick(currentTouch.pressed);
+                    Notify(currentTouch.pressed, "OnClick", null);
 
-                        if (currentTouch.clickTime + 0.35f > time)
-                        {
-                            if (onDoubleClick != null) onDoubleClick(currentTouch.pressed);
-                            Notify(currentTouch.pressed, "OnDoubleClick", null);
-                        }
+                    if (currentTouch.clickTime + 0.35f > time)
+                    {
+                        if (onDoubleClick != null) onDoubleClick(currentTouch.pressed);
+                        Notify(currentTouch.pressed, "OnDoubleClick", null);
                     }
 
-					currentTouch.clickTime = time;
+                    currentTouch.clickTime = time;
 				}
 			}
 			else if (currentTouch.dragStarted) // The button/touch was released on a different object

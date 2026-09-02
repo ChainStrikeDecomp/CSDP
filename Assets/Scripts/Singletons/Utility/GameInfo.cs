@@ -5,6 +5,7 @@ using System.Reflection;
 using Unity.VisualScripting;
 using UnityEngine;
 using static GameDefine;
+using static GameDefine.SaveData_RepeatOption;
 using static LogClass;
 using static UPResourceManager;
 using static UPSceneManager;
@@ -2282,6 +2283,17 @@ public class GameInfo : SingletonT<GameInfo>
             }
             LocalPlayerData.SetData_2(LocalPlayerData.Type.EXPIRED_SHOP_NEW_ID, pSVar4);
         }
+        return;
+    }
+
+    public void StartRepeatBattle()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void TurnOffRepeatBattle()
+    {
+        LocalPlayerData.SetData_1(LocalPlayerData.Type.REPEAT_BATTLE, false);
         return;
     }
 }

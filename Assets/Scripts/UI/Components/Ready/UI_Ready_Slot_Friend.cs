@@ -110,4 +110,29 @@ public class UI_Ready_Slot_Friend : MonoBehaviour
         return;
     }
 
+    public void DoLongTouch()
+    {
+        bool bVar1;
+        UPTutorialManager pUVar2;
+        Action<FriendRepresentativeObj> this_00;
+        FriendRepresentativeObj GStack_158;
+
+
+        bVar1 = this.IHNKHGMGELB.isDragging;
+        if (!(bVar1))
+        {
+            pUVar2 = UPTutorialManager.Instance;
+            bVar1 = pUVar2.IsInputType(Tutorial.Enum.InputType.LongTouch, string.Empty);
+            if (bVar1)
+            {
+                pUVar2 = UPTutorialManager.Instance;
+                pUVar2.CheckToInput(Tutorial.Enum.InputType.LongTouch);
+                this_00 = this.LFGIIBGILDI;
+                var auStack_270 = this._JCMNDPAGFHA_k__BackingField;
+                GStack_158 = auStack_270;
+                this_00.Invoke(GStack_158);
+            }
+        }
+        return;
+    }
 }

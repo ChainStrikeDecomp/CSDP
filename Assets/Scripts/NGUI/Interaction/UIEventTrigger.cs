@@ -69,7 +69,6 @@ public class UIEventTrigger : MonoBehaviour
         if (current != null || !isColliderEnabled) return;
         current = this;
         EventDelegate.Execute(onLongTouch);
-		Debug.Log("LONGTOUCH?!");
         current = null;
     }
 
@@ -86,7 +85,7 @@ public class UIEventTrigger : MonoBehaviour
 	{
 		if (current != null || !isColliderEnabled) return;
 		current = this;
-		EventDelegate.Execute(onClick);
+        EventDelegate.Execute(onClick);
 		current = null;
 	}
 

@@ -252,6 +252,7 @@ public class UI_Ready_Arrangement_Slot_MyCharacter : MonoBehaviour
         CharacterObj GStack_1d0;
         CharacterObj aEStack_110;
 
+        _HJFDJPOFPHH_k__BackingField = EANLOPNHBIE;
         aEStack_110 = new();
         uVar5 = EANLOPNHBIE.Equals(aEStack_110);
         pGVar8 = this.DNCBDDENBMJ;
@@ -497,9 +498,29 @@ public class UI_Ready_Arrangement_Slot_MyCharacter : MonoBehaviour
         return;
     }
 
-    private bool IsValidChapter(List<int> CBNALDNADCI)
+    public bool IsValidChapter(List<int> CBNALDNADCI)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        int iVar2;
+        GameInfo this_00;
+        int index;
+        ChapterStr local_d8;
+
+        index = 0;
+        do
+        {
+            iVar2 = CBNALDNADCI.Count;
+            if ((iVar2) <= (index))
+            {
+                return false;
+            }
+            this_00 = GameInfo.Instance;
+            local_d8 = this_00.CurrentChapter;
+            iVar1 = local_d8.mID;
+            iVar2 = CBNALDNADCI[index];
+            index = (index) + (1);
+        } while ((iVar1) != (iVar2));
+        return true;
     }
 
     public void SetChainDisable(bool HMJKFJGNEOP)
@@ -625,8 +646,119 @@ public class UI_Ready_Arrangement_Slot_MyCharacter : MonoBehaviour
         return;
     }
 
-    internal void SetState(eSTATE DJGCFHHJPLL)
+    public void SetState(UI_Ready_Arrangement_Slot_MyCharacter.eSTATE DJGCFHHJPLL)
     {
-        throw new NotImplementedException();
+        bool uVar3;
+        GameObject pGVar5;
+
+
+        this.MCBJDKFFOAN = DJGCFHHJPLL;
+        pGVar5 = this.FGONILJPICI;
+        UtilityClass.SetActiveSafe(pGVar5, false);
+        pGVar5 = this.JAMFDIBFMHH.gameObject;
+        UtilityClass.SetActiveSafe(pGVar5, false);
+        pGVar5 = this.JGOGEBFFKEL.gameObject;
+        UtilityClass.SetActiveSafe(pGVar5, false);
+        UtilityClass.SetActiveSafe(this.LFEOMOLLPPE, false);
+        pGVar5 = this.AIFIGKEINLH.gameObject;
+        UtilityClass.SetActiveSafe(pGVar5, false);
+        switch (DJGCFHHJPLL)
+        {
+            case eSTATE.NORMAL:
+                pGVar5 = this.LFEOMOLLPPE;
+                UtilityClass.SetActiveSafe(pGVar5, true);
+                this.ALGIGNHGBNP.Play();
+                break;
+            case eSTATE.NORMAL_MAX:
+                this.ALGIGNHGBNP.Play();
+                break;
+            case eSTATE.PLACE:
+                pGVar5 = this.JAMFDIBFMHH.gameObject;
+                UtilityClass.SetActiveSafe(pGVar5, true);
+                this.JAMFDIBFMHH.tweenFactor = 0.0f;
+                pGVar5 = this.LFEOMOLLPPE;
+                UtilityClass.SetActiveSafe(pGVar5, true);
+                break;
+            case eSTATE.CHANGE:
+                pGVar5 = this.JGOGEBFFKEL.gameObject;
+                UtilityClass.SetActiveSafe(pGVar5, true);
+                this.JGOGEBFFKEL.ResetToBeginning();
+                this.JGOGEBFFKEL.PlayForward();
+                break;
+            case eSTATE.SELECTED:
+                pGVar5 = this.FGONILJPICI;
+                UtilityClass.SetActiveSafe(pGVar5, true);
+                break;
+            case eSTATE.WAIT_LEADER:
+                var auStack_100 = this._HJFDJPOFPHH_k__BackingField;
+                uVar3 = auStack_100.Equals(new CharacterObj());
+                if (!uVar3)
+                {
+                    pGVar5 = this.AIFIGKEINLH.gameObject;
+                    UtilityClass.SetActiveSafe(pGVar5, true);
+                    this.AIFIGKEINLH.Play(true);
+                }
+                break;
+        }
+        return;
+    }
+
+    public void DoLongTouch()
+    {
+        CharacterObj pGVar1;
+        Vector2 arg3;
+        bool bVar3;
+        GameDefine.ESTAGE_TYPE GVar4;
+        GameInfo this_00;
+        UPTutorialManager this_01;
+        bool uVar7;
+        UIManager this_02;
+        UI_Ready_Mouse this_03;
+        Base_UI_Ready pBVar11;
+        CharacterObj GStack_290;
+        CharacterObj GStack_110;
+
+        this_00 = GameInfo.Instance;
+        GVar4 = this_00.GetStageType();
+        if ((GVar4 != ESTAGE_TYPE.REALTIME_PVP_STAGE) && ((this.BBNHMPDKGLJ) == (false)))
+        {
+            this.CJOODFKECHI = true;
+            this_01 = UPTutorialManager.Instance;
+            bVar3 = this_01.IsInputType(Tutorial.Enum.InputType.LongTouch, string.Empty);
+            if (bVar3)
+            {
+                pGVar1 = this._HJFDJPOFPHH_k__BackingField;
+                var auStack_1d0 = pGVar1;
+                uVar7 = auStack_1d0.Equals(new CharacterObj());
+                if (!uVar7)
+                {
+                    pBVar11 = this.BNJCHBHPJIJ;
+                    bVar3 = pBVar11 != null;
+                    if (bVar3)
+                    {
+                        pBVar11 = this.BNJCHBHPJIJ;
+                        pBVar11.ClearSeletedChar();
+                    }
+                    var this_04 = this.KGECGOAFJJP;
+                    if ((this_04) != (null))
+                    {
+                        var arg1 = this.MCBJDKFFOAN;
+                        arg3 = this._LDFJLLMAGKE_k__BackingField;
+                        GStack_110 = pGVar1;
+                        this_04.Invoke(arg1, GStack_110, arg3);
+                    }
+                    this_02 = UIManager.Instance;
+                    this_03 = this_02.GetSubUI(UIManager.eSUB_UI.UI_Ready_Mouse) as UI_Ready_Mouse;
+                    bVar3 = this_03 != null;
+                    if (bVar3)
+                    {
+                        GStack_110 = pGVar1;
+                        GStack_290 = GStack_110;
+                        this_03.PickCharObj(GStack_290);
+                    }
+                }
+            }
+        }
+        return;
     }
 }
