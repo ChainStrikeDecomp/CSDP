@@ -2139,13 +2139,13 @@ public class UserInfo : SingletonT<UserInfo>
                             else
                             {
                                 GVar6.mLevel = 1;
-                                GVar6.mNaturalTypeEnum = ESKILL_NATURAL_TYPE.NONE;
                             }
                         }
                         else if (uVar3_1 == ESKILL_NATURAL_TYPE.LEADER_SKILL)
                         {
                             GVar6.mLevel = EANLOPNHBIE.mSkill_leader_level;
                         }
+                        GVar6.mNaturalTypeEnum = auVar10.mNaturalTypeEnum;
                         this_01[iVar1] = GVar6;
                     }
                     else

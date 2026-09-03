@@ -2317,4 +2317,66 @@ public static class Inlined
     {
         return param_1 - param_2;
     }
+
+    public static void FUN_01a26790(ref DungeonRankMissionTableStr param_1, int param_2, List<InnerDungeonRankMissionTableStr> param_3)
+    {
+        string pSVar1;
+        int iVar2;
+        int iVar3;
+        int iVar5;
+        List<InnerDungeonRankMissionTableStr> this_00;
+        int index;
+        InnerDungeonRankMissionTableStr GStack_228;
+        InnerDungeonRankMissionTableStr GStack_1e8;
+        InnerDungeonRankMissionTableStr GStack_1a8;
+        InnerDungeonRankMissionTableStr GStack_168;
+        InnerDungeonRankMissionTableStr GStack_128;
+        InnerDungeonRankMissionTableStr local_e8;
+
+        param_1.mTableID = param_2;
+        this_00 = new();
+        param_1.mRankMissionInfoList = this_00;
+        index = 0;
+        while (true)
+        {
+            iVar5 = param_3.Count;
+            if ((iVar5) <= (index))
+            {
+                return;
+            }
+            local_e8 = param_3[index];
+            var uVar4 = local_e8.mRankMissionTypeEnum;
+            GStack_128 = param_3[index];
+            iVar5 = GStack_128.mTurnLimitCount;
+            GStack_168 = param_3[index];
+            iVar3 = GStack_168.mValue_1;
+            GStack_1a8 = param_3[index];
+            iVar2 = GStack_1a8.mValue_2;
+            GStack_1e8 = param_3[index];
+            pSVar1 = GStack_1e8.mDescricptionStr;
+            if ((param_3) == (null))
+            {
+                break;
+            }
+            GStack_228 = param_3[index];
+            var local_a0 = new InnerDungeonRankMissionTableStr
+            {
+                mTurnLimitCount = iVar5,
+                mValue_1 = iVar3,
+                mValue_2 = iVar2,
+                mDescriptionTableID = null,
+                mDescricptionStr = pSVar1,
+                mReadyDescriptionTableID = null,
+                mReadyDescricptionStr = GStack_228.mReadyDescricptionStr,
+                mCurrentValue_1 = 0,
+                mCurrentValue_2 = 0,
+                mCurrentTurnLimitCount = iVar5,
+                mResultTypeEnum = EDungeonRankMissionResultType.NONE,
+                mRankMissionTypeEnum = uVar4
+            };
+            param_1.mRankMissionInfoList.Add(local_a0);
+            index = (index) + (1);
+        }
+    }
+
 }

@@ -856,14 +856,488 @@ public class UI_Battle_Goal : BaseSubUI
         return;
     }
 
-    private void SetRanks()
+    public void SetRanks()
     {
-        throw new NotImplementedException();
+        Vector3 value;
+        Vector3 value_00;
+        Vector3 value_01;
+        Vector3 value_02;
+        Vector3 value_03;
+        Vector3 value_04;
+        Vector3 value_05;
+        Vector3 value_06;
+        int iVar3;
+        int iVar4;
+        GameInfo pGVar5;
+        GameInfo this_00;
+        DungeonRankMissionManager pDVar6;
+        List<InnerDungeonRankMissionTableStr> pLVar7;
+        string pSVar9;
+        Transform pTVar10;
+        string LNENGBAHBKI;
+        List<int> this_01;
+        bool LNENGBAHBKI_00;
+        GameObject pGVar11;
+        int uVar12;
+        Data[] pUVar13;
+        UILabel pUVar14;
+        UISprite pUVar15;
+        float fVar16;
+        float fVar17;
+        float fVar18;
+        Vector3 value_07;
+        Vector3 value_08;
+        InnerDungeonRankMissionTableStr local_310;
+        InnerDungeonRankMissionTableStr local_2d0;
+        InnerDungeonRankMissionTableStr GStack_290;
+        Vector3 local_d0;
+        Vector3 local_c0;
+        Vector3 local_b0;
+        Vector3 local_a0;
+
+        pGVar5 = GameInfo.Instance;
+        var local_1c8 = pGVar5.CurrentStage;
+        if ((0) < (local_1c8.mStage_s_rank_reward))
+        {
+            pGVar5 = GameInfo.Instance;
+            this_00 = GameInfo.Instance;
+            local_1c8 = this_00.CurrentStage;
+            var auStack_250 = pGVar5.GetStageInProgress(local_1c8.mID);
+            if ((auStack_250.mRank) != BattleRank.S)
+            {
+                goto LAB_01ac1b50;
+            }
+        }
+        pGVar5 = GameInfo.Instance;
+        var local_1c8_1 = pGVar5.CurrentChapter;
+        if ((local_1c8_1.mType) != ChapterType.Week)
+        {
+            pGVar5 = GameInfo.Instance;
+            local_1c8_1 = pGVar5.CurrentChapter;
+            if ((local_1c8_1.mType) != (ChapterType.GuildWarStone))
+            {
+                return;
+            }
+        }
+    LAB_01ac1b50:
+        uVar12 = 0;
+        while (true)
+        {
+            if ((this.DAFFLOCJFCK.Length) <= (uVar12))
+            {
+                break;
+            }
+            pUVar13 = this.DAFFLOCJFCK;
+            pGVar11 = pUVar13[uVar12].mGo;
+            UtilityClass.SetActiveSafe(pGVar11, false);
+            uVar12 = (uVar12) + (1);
+        }
+        pDVar6 = DungeonRankMissionManager.Instance;
+        pLVar7 = pDVar6.GetDungeonRankMissions();
+        uVar12 = 0;
+        do
+        {
+            iVar3 = pLVar7.Count;
+            if ((iVar3) <= (uVar12))
+            {
+                pDVar6 = DungeonRankMissionManager.Instance;
+                pLVar7 = pDVar6.GetDungeonRankMissions();
+                iVar3 = pLVar7.Count;
+                pDVar6 = DungeonRankMissionManager.Instance;
+                if ((pDVar6) != (null))
+                {
+                    this_01 = pDVar6.GetSuccessRankMissionTypeList();
+                    if ((this_01) != (null))
+                    {
+                        iVar4 = this_01.Count;
+                        pGVar11 = this.BCBMEOHOPCK;
+                        if ((iVar3) == (iVar4))
+                        {
+                            LNENGBAHBKI_00 = false;
+                        }
+                        else
+                        {
+                            LNENGBAHBKI_00 = true;
+                        }
+                        UtilityClass.SetActiveSafe(pGVar11, LNENGBAHBKI_00);
+                        return;
+                    }
+                }
+            }
+            pUVar13 = this.DAFFLOCJFCK;
+            pGVar11 = pUVar13[uVar12].mGo;
+            UtilityClass.SetActiveSafe(pGVar11, true);
+            pDVar6 = DungeonRankMissionManager.Instance;
+            var local_1c8_2 = pLVar7[uVar12];
+            var local_210 = local_1c8_2;
+            pSVar9 = pDVar6.GetDescription(local_210);
+            pUVar13 = this.DAFFLOCJFCK;
+            pUVar14 = pUVar13[uVar12].mLbClear;
+            pUVar14.text = pSVar9;
+            pUVar13 = this.DAFFLOCJFCK;
+            pUVar14 = pUVar13[uVar12].mLbIng;
+            pUVar14.text = pSVar9;
+            pUVar13 = this.DAFFLOCJFCK;
+            pUVar14 = pUVar13[uVar12].mLbFail;
+            pUVar14.text = pSVar9;
+            pUVar13 = this.DAFFLOCJFCK;
+            pUVar14 = pUVar13[uVar12].mLbClear;
+            pTVar10 = pUVar14.transform;
+            pTVar10 = pTVar10.parent;
+            pGVar11 = pTVar10.gameObject;
+            var auStack_250 = pLVar7[uVar12];
+            UtilityClass.SetActiveSafe(pGVar11, (auStack_250.mResultTypeEnum) == (EDungeonRankMissionResultType.SUCCESS));
+            pUVar13 = this.DAFFLOCJFCK;
+            pUVar14 = pUVar13[uVar12].mLbIng;
+            pTVar10 = pUVar14.transform;
+            pTVar10 = pTVar10.parent;
+            pGVar11 = pTVar10.gameObject;
+            GStack_290 = pLVar7[uVar12];
+            UtilityClass.SetActiveSafe(pGVar11, (GStack_290.mResultTypeEnum) == EDungeonRankMissionResultType.NONE);
+            pUVar13 = this.DAFFLOCJFCK;
+            pUVar14 = pUVar13[uVar12].mLbFail;
+            pTVar10 = pUVar14.transform;
+            pTVar10 = pTVar10.parent;
+            pGVar11 = pTVar10.gameObject;
+            local_2d0 = pLVar7[uVar12];
+            UtilityClass.SetActiveSafe(pGVar11, (local_2d0.mResultTypeEnum) == EDungeonRankMissionResultType.FAIL);
+            local_310 = pLVar7[uVar12];
+            if ((local_310.mRankMissionTypeEnum) == EDungeonRankMissionType.CLEAR_INCLUDE_MOVE_TYPE_MEMBERS)
+            {
+                pUVar13 = this.DAFFLOCJFCK;
+                pUVar15 = pUVar13[uVar12].mSpRange;
+                var GVar2_1 = pLVar7[uVar12];
+                LNENGBAHBKI = UIUtilityClass.GetSpriteName_Pattern_2((ECHAR_ATTACK_RANGE_TYPE)GVar2_1.mValue_1, GameDefine.EPARTY_TYPE.USER, false);
+                pUVar15.spriteName = LNENGBAHBKI;
+                pUVar13 = this.DAFFLOCJFCK;
+                pUVar15 = pUVar13[uVar12].mSpRange;
+                pGVar11 = pUVar15.gameObject;
+                pGVar11.SetActive(true);
+                local_a0 = new(46, -1, 0);
+                pUVar13 = this.DAFFLOCJFCK;
+                pUVar14 = pUVar13[uVar12].mLbClear;
+                pTVar10 = pUVar14.transform;
+                value_05.y = local_a0.y;
+                value_05.x = local_a0.x;
+                value_05.z = local_a0.z;
+                pTVar10.localPosition = value_05;
+                pUVar13 = this.DAFFLOCJFCK;
+                pUVar14 = pUVar13[uVar12].mLbIng;
+                pTVar10 = pUVar14.transform;
+                value_06.y = local_a0.y;
+                value_06.x = local_a0.x;
+                value_06.z = local_a0.z;
+                pTVar10.localPosition = value_06;
+                pUVar13 = this.DAFFLOCJFCK;
+                pUVar14 = pUVar13[uVar12].mLbFail;
+                pTVar10 = pUVar14.transform;
+                fVar16 = local_a0.x;
+                fVar17 = local_a0.y;
+                fVar18 = local_a0.z;
+            }
+            else
+            {
+                var local_1c8_3 = pLVar7[uVar12];
+                if ((local_1c8_3.mRankMissionTypeEnum) == (EDungeonRankMissionType.CLEAR_NOT_INCLUDE_MOVE_TYPE_MEMBERS))
+                {
+                    pUVar13 = this.DAFFLOCJFCK;
+                    pUVar15 = pUVar13[uVar12].mSpRange;
+                    var GVar2_1 = pLVar7[uVar12];
+                    LNENGBAHBKI = UIUtilityClass.GetSpriteName_Pattern_2((ECHAR_ATTACK_RANGE_TYPE)GVar2_1.mValue_1, GameDefine.EPARTY_TYPE.USER, false);
+                    pUVar15.spriteName = LNENGBAHBKI;
+                    pUVar13 = this.DAFFLOCJFCK;
+                    pUVar15 = pUVar13[uVar12].mSpRange;
+                    pGVar11 = pUVar15.gameObject;
+                    pGVar11.SetActive(true);
+                    local_a0 = new(46, -1, 0);
+                    pUVar13 = this.DAFFLOCJFCK;
+                    pUVar14 = pUVar13[uVar12].mLbClear;
+                    pTVar10 = pUVar14.transform;
+                    value_05.y = local_a0.y;
+                    value_05.x = local_a0.x;
+                    value_05.z = local_a0.z;
+                    pTVar10.localPosition = value_05;
+                    pUVar13 = this.DAFFLOCJFCK;
+                    pUVar14 = pUVar13[uVar12].mLbIng;
+                    pTVar10 = pUVar14.transform;
+                    value_06.y = local_a0.y;
+                    value_06.x = local_a0.x;
+                    value_06.z = local_a0.z;
+                    pTVar10.localPosition = value_06;
+                    pUVar13 = this.DAFFLOCJFCK;
+                    pUVar14 = pUVar13[uVar12].mLbFail;
+                    pTVar10 = pUVar14.transform;
+                    fVar16 = local_a0.x;
+                    fVar17 = local_a0.y;
+                    fVar18 = local_a0.z;
+                }
+                else
+                {
+                    pUVar13 = this.DAFFLOCJFCK;
+                    pUVar15 = pUVar13[uVar12].mSpRange;
+                    pGVar11 = pUVar15.gameObject;
+                    pGVar11.SetActive(false);
+                    local_b0 = new(18, -1, 0);
+                    pUVar13 = this.DAFFLOCJFCK;
+                    pUVar14 = pUVar13[uVar12].mLbClear;
+                    pTVar10 = pUVar14.transform;
+                    value_03.y = local_b0.y;
+                    value_03.x = local_b0.x;
+                    value_03.z = local_b0.z;
+                    pTVar10.localPosition = value_03;
+                    pUVar13 = this.DAFFLOCJFCK;
+                    pUVar14 = pUVar13[uVar12].mLbIng;
+                    pTVar10 = pUVar14.transform;
+                    value_04.y = local_b0.y;
+                    value_04.x = local_b0.x;
+                    value_04.z = local_b0.z;
+                    pTVar10.localPosition = value_04;
+                    pUVar13 = this.DAFFLOCJFCK;
+                    pUVar14 = pUVar13[uVar12].mLbFail;
+                    pTVar10 = pUVar14.transform;
+                    fVar16 = local_b0.x;
+                    fVar17 = local_b0.y;
+                    fVar18 = local_b0.z;
+                }
+            }
+            value_07.y = fVar17;
+            value_07.x = fVar16;
+            value_07.z = fVar18;
+            pTVar10.localPosition = value_07;
+            pUVar13 = this.BPMOOGBBDLP;
+            pGVar11 = pUVar13[uVar12].mGo;
+            UtilityClass.SetActiveSafe(pGVar11, true);
+            pUVar13 = this.BPMOOGBBDLP;
+            pUVar14 = pUVar13[uVar12].mLbClear;
+            pUVar14.text = pSVar9;
+            pUVar13 = this.BPMOOGBBDLP;
+            pUVar14 = pUVar13[uVar12].mLbIng;
+            pUVar14.text = pSVar9;
+            pUVar13 = this.BPMOOGBBDLP;
+            pUVar14 = pUVar13[uVar12].mLbFail;
+            pUVar14.text = pSVar9;
+            pUVar13 = this.BPMOOGBBDLP;
+            pUVar14 = pUVar13[uVar12].mLbClear;
+            pTVar10 = pUVar14.transform;
+            pTVar10 = pTVar10.parent;
+            pGVar11 = pTVar10.gameObject;
+            var local_1c8_4 = pLVar7[uVar12];
+            UtilityClass.SetActiveSafe(pGVar11, (local_1c8_4.mResultTypeEnum) == EDungeonRankMissionResultType.SUCCESS);
+            pUVar13 = this.BPMOOGBBDLP;
+            pUVar14 = pUVar13[uVar12].mLbIng;
+            pTVar10 = pUVar14.transform;
+            pTVar10 = pTVar10.parent;
+            pGVar11 = pTVar10.gameObject;
+            auStack_250 = pLVar7[uVar12];
+            UtilityClass.SetActiveSafe(pGVar11, (auStack_250.mResultTypeEnum) == EDungeonRankMissionResultType.NONE);
+            pUVar13 = this.BPMOOGBBDLP;
+            pUVar14 = pUVar13[uVar12].mLbFail;
+            pTVar10 = pUVar14.transform;
+            pTVar10 = pTVar10.parent;
+            pGVar11 = pTVar10.gameObject;
+            GStack_290 = pLVar7[uVar12];
+            UtilityClass.SetActiveSafe(pGVar11, (GStack_290.mResultTypeEnum) == EDungeonRankMissionResultType.FAIL);
+            local_2d0 = pLVar7[uVar12];
+            if ((local_2d0.mRankMissionTypeEnum) == EDungeonRankMissionType.CLEAR_INCLUDE_MOVE_TYPE_MEMBERS)
+            {
+                pUVar13 = this.BPMOOGBBDLP;
+                pUVar15 = pUVar13[uVar12].mSpRange;
+                var GVar2_1 = pLVar7[uVar12];
+                pSVar9 = UIUtilityClass.GetSpriteName_Pattern_2((ECHAR_ATTACK_RANGE_TYPE)GVar2_1.mValue_1, GameDefine.EPARTY_TYPE.USER, false);
+                pUVar15.spriteName = pSVar9;
+                pUVar13 = this.BPMOOGBBDLP;
+                pUVar15 = pUVar13[uVar12].mSpRange;
+                pGVar11 = pUVar15.gameObject;
+                pGVar11.SetActive(true);
+                local_c0 = new(46, -1, 0);
+                pUVar13 = this.BPMOOGBBDLP;
+                pUVar14 = pUVar13[uVar12].mLbClear;
+                pTVar10 = pUVar14.transform;
+                value_01.y = local_c0.y;
+                value_01.x = local_c0.x;
+                value_01.z = local_c0.z;
+                pTVar10.localPosition = value_01;
+                pUVar13 = this.BPMOOGBBDLP;
+                pUVar14 = pUVar13[uVar12].mLbIng;
+                pTVar10 = pUVar14.transform;
+                value_02.y = local_c0.y;
+                value_02.x = local_c0.x;
+                value_02.z = local_c0.z;
+                pTVar10.localPosition = value_02;
+                pUVar13 = this.BPMOOGBBDLP;
+                pUVar14 = pUVar13[uVar12].mLbFail;
+                pTVar10 = pUVar14.transform;
+                fVar16 = local_c0.x;
+                fVar17 = local_c0.y;
+                fVar18 = local_c0.z;
+            }
+            else
+            {
+                local_1c8_2 = pLVar7[uVar12];
+                if ((local_1c8_2.mRankMissionTypeEnum) == EDungeonRankMissionType.CLEAR_NOT_INCLUDE_MOVE_TYPE_MEMBERS)
+                {
+                    pUVar13 = this.BPMOOGBBDLP;
+                    pUVar15 = pUVar13[uVar12].mSpRange;
+                    var GVar2_1 = pLVar7[uVar12];
+                    pSVar9 = UIUtilityClass.GetSpriteName_Pattern_2((ECHAR_ATTACK_RANGE_TYPE)GVar2_1.mValue_1, GameDefine.EPARTY_TYPE.USER, false);
+                    pUVar15.spriteName = pSVar9;
+                    pUVar13 = this.BPMOOGBBDLP;
+                    pUVar15 = pUVar13[uVar12].mSpRange;
+                    pGVar11 = pUVar15.gameObject;
+                    pGVar11.SetActive(true);
+                    local_c0 = new(46, -1, 0);
+                    pUVar13 = this.BPMOOGBBDLP;
+                    pUVar14 = pUVar13[uVar12].mLbClear;
+                    pTVar10 = pUVar14.transform;
+                    value_01.y = local_c0.y;
+                    value_01.x = local_c0.x;
+                    value_01.z = local_c0.z;
+                    pTVar10.localPosition = value_01;
+                    pUVar13 = this.BPMOOGBBDLP;
+                    pUVar14 = pUVar13[uVar12].mLbIng;
+                    pTVar10 = pUVar14.transform;
+                    value_02.y = local_c0.y;
+                    value_02.x = local_c0.x;
+                    value_02.z = local_c0.z;
+                    pTVar10.localPosition = value_02;
+                    pUVar13 = this.BPMOOGBBDLP;
+                    pUVar14 = pUVar13[uVar12].mLbFail;
+                    pTVar10 = pUVar14.transform;
+                    fVar16 = local_c0.x;
+                    fVar17 = local_c0.y;
+                    fVar18 = local_c0.z;
+                }
+                else
+                {
+                    pUVar13 = this.BPMOOGBBDLP;
+                    pUVar15 = pUVar13[uVar12].mSpRange;
+                    pGVar11 = pUVar15.gameObject;
+                    pGVar11.SetActive(false);
+                    local_d0 = new(18, -1, 0);
+                    pUVar13 = this.BPMOOGBBDLP;
+                    pUVar14 = pUVar13[uVar12].mLbClear;
+                    pTVar10 = pUVar14.transform;
+                    value.y = local_d0.y;
+                    value.x = local_d0.x;
+                    value.z = local_d0.z;
+                    pTVar10.localPosition = value;
+                    pUVar13 = this.BPMOOGBBDLP;
+                    pUVar14 = pUVar13[uVar12].mLbIng;
+                    pTVar10 = pUVar14.transform;
+                    value_00.y = local_d0.y;
+                    value_00.x = local_d0.x;
+                    value_00.z = local_d0.z;
+                    pTVar10.localPosition = value_00;
+                    pUVar13 = this.BPMOOGBBDLP;
+                    pUVar14 = pUVar13[uVar12].mLbFail;
+                    pTVar10 = pUVar14.transform;
+                    fVar16 = local_d0.x;
+                    fVar17 = local_d0.y;
+                    fVar18 = local_d0.z;
+                }
+            }
+            value_08.y = fVar17;
+            value_08.x = fVar16;
+            value_08.z = fVar18;
+            pTVar10.localPosition = value_08;
+            uVar12 = (uVar12) + (1);
+        } while (true);
     }
 
-    private void SetGoal()
+    public void SetGoal()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        GameInfo this_00;
+        DungeonClearMissionManager this_01;
+        List<InnerDungeonClearMissionTableStr> this_02;
+        Transform pTVar5;
+        uint uVar6;
+        int NIAOLDPKEHA;
+        int index;
+        Data[] pUVar7;
+        GameObject pGVar8;
+        UILabel pUVar9;
+        InnerDungeonClearMissionTableStr GStack_1b8;
+        InnerDungeonClearMissionTableStr GStack_198;
+        InnerDungeonClearMissionTableStr GStack_178;
+        StageStr GStack_158;
+
+        uVar6 = 0;
+        while (true)
+        {
+            if ((this.IMKDKDBJOHJ.Length) <= (uVar6))
+            {
+                break;
+            }
+            pUVar7 = this.IMKDKDBJOHJ;
+            pGVar8 = pUVar7[uVar6].mGo;
+            UtilityClass.SetActiveSafe(pGVar8, false);
+            uVar6 = (uVar6) + (1);
+        }
+        this_00 = GameInfo.Instance;
+        GStack_158 = this_00.CurrentStage;
+        iVar2 = GStack_158.mRoundTableIDList.Count;
+        if ((0) < (iVar2))
+        {
+            uVar6 = 0;
+            NIAOLDPKEHA = 0;
+            do
+            {
+                this_01 = DungeonClearMissionManager.Instance;
+                this_02 = this_01.GetDungeonClearMissions(NIAOLDPKEHA);
+                index = 0;
+                while (true)
+                {
+                    iVar3 = this_02.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        break;
+                    }
+                    var GStack_158_1 = this_02[index];
+                    bVar1 = string.IsNullOrEmpty(GStack_158_1.mDescriptionStr);
+                    if (!(bVar1))
+                    {
+                        pUVar7 = this.IMKDKDBJOHJ;
+                        pGVar8 = pUVar7[uVar6].mGo;
+                        UtilityClass.SetActiveSafe(pGVar8, true);
+                        pUVar7 = this.IMKDKDBJOHJ;
+                        pUVar9 = pUVar7[uVar6].mLbIng;
+                        GStack_158_1 = this_02[index];
+                        pUVar9.text = GStack_158_1.mDescriptionStr;
+                        pUVar7 = this.IMKDKDBJOHJ;
+                        pUVar9 = pUVar7[uVar6].mLbClear;
+                        GStack_178 = this_02[index];
+                        pUVar9.text = GStack_178.mDescriptionStr;
+                        pUVar7 = this.IMKDKDBJOHJ;
+                        pUVar9 = pUVar7[uVar6].mLbIng;
+                        pTVar5 = pUVar9.transform;
+                        pTVar5 = pTVar5.parent;
+                        pGVar8 = pTVar5.gameObject;
+                        GStack_198 = this_02[index];
+                        UtilityClass.SetActiveSafe(pGVar8, (GStack_198.mIsClear) == (false));
+                        pUVar7 = this.IMKDKDBJOHJ;
+                        pUVar9 = pUVar7[uVar6].mLbClear;
+                        pTVar5 = pUVar9.transform;
+                        pTVar5 = pTVar5.parent;
+                        pGVar8 = pTVar5.gameObject;
+                        GStack_1b8 = this_02[index];
+                        UtilityClass.SetActiveSafe(pGVar8, GStack_1b8.mIsClear);
+                        pUVar7 = this.IMKDKDBJOHJ;
+                        pUVar9 = pUVar7[uVar6].mLbFail;
+                        pTVar5 = pUVar9.transform;
+                        pTVar5 = pTVar5.parent;
+                        pGVar8 = pTVar5.gameObject;
+                        UtilityClass.SetActiveSafe(pGVar8, false);
+                        uVar6 = (uVar6) + (1);
+                    }
+                    index = (index) + (1);
+                }
+                NIAOLDPKEHA = (NIAOLDPKEHA) + (1);
+            } while ((NIAOLDPKEHA) != (iVar2));
+        }
+        return;
     }
 
     public void SetVisible_UI_ForTutorial(bool EHBAEIFKANF)

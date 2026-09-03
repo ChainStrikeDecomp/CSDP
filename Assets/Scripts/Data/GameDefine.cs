@@ -4159,6 +4159,27 @@ public class GameDefine
         private int OKHDADGGOPN;
         private int KEJKMBOGEKP;
 
+        public UserGoodsObj()
+        {
+            var GVar2 = TableManager.Instance.GetGameInfo(0x30da7, 0);
+            this.CIEPKGICKCE = GVar2.mValue01;
+
+            GVar2 = TableManager.Instance.GetGameInfo(0x30da8, 0);
+            this.DMPEEPJMJFE = GVar2.mValue01;
+
+            GVar2 = TableManager.Instance.GetGameInfo(0x92806, 0);
+            this.EEGIPGELCEC = GVar2.mValue02;
+
+            GVar2 = TableManager.Instance.GetGameInfo(0x92808, 0);
+            this.LDFIPEHDODA = GVar2.mValue02;
+
+            GVar2 = TableManager.Instance.GetGameInfo(0x92806, 0);
+            this.OKHDADGGOPN = GVar2.mValue03;
+
+            GVar2 = TableManager.Instance.GetGameInfo(0x92808, 0);
+            this.KEJKMBOGEKP = GVar2.mValue03;
+        }
+
         public void UpdateTickets()
         {
             TableManager this_00;

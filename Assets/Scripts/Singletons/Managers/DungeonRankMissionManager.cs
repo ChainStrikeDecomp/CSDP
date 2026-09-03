@@ -1035,4 +1035,33 @@ public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManage
         return;
     }
 
+    public List<int> GetSuccessRankMissionTypeList()
+    {
+        int iVar1;
+        List<int> this_00;
+        int index;
+        List<InnerDungeonRankMissionTableStr> pLVar2;
+        InnerDungeonRankMissionTableStr local_90;
+
+        this_00 = new();
+        index = 0;
+        do
+        {
+            pLVar2 = this.MFFLPMHDAEF.mRankMissionInfoList;
+            iVar1 = pLVar2.Count;
+            if ((iVar1) <= (index))
+            {
+                return this_00;
+            }
+            pLVar2 = this.MFFLPMHDAEF.mRankMissionInfoList;
+            local_90 = pLVar2[index];
+            if ((local_90.mResultTypeEnum) == EDungeonRankMissionResultType.SUCCESS)
+            {
+                pLVar2 = this.MFFLPMHDAEF.mRankMissionInfoList;
+                local_90 = pLVar2[index];
+                this_00.Add((int)local_90.mRankMissionTypeEnum);
+            }
+            index = (index) + (1);
+        } while (true);
+    }
 }

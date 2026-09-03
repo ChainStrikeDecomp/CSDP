@@ -675,4 +675,22 @@ public class DungeonClearMissionManager : MonoSingletonT<DungeonClearMissionMana
         }
         return this_00;
     }
+
+    public List<InnerDungeonClearMissionTableStr> GetDungeonClearMissions(int NIAOLDPKEHA)
+    {
+        Dictionary<int, List<InnerDungeonClearMissionTableStr>> this_00;
+        List<InnerDungeonClearMissionTableStr> this_01;
+
+        this_00 = this.AIJOMDMLLJG.mClearMissionInfoByRoundDictionary;
+        if ((this_00) == (null))
+        {
+            this_01 = new();
+        }
+        else
+        {
+            this_01 = this_00[(NIAOLDPKEHA) + (1)];
+        }
+        return this_01;
+    }
+
 }

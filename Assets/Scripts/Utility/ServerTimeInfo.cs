@@ -19,7 +19,7 @@ public static class ServerTimeInfo
         local_28 = DateTime.UnixEpoch;
         d2 = local_28;
         local_30 = d1 - d2;
-        return local_30.Ticks;
+        return (int)local_30.TotalSeconds;
     }
 
     public static DateTime TempGetServerTime()
@@ -79,7 +79,12 @@ public static class ServerTimeInfo
         TVar4 = TVar3;
         ServerTimeInfo.OIHDNFABNGA = TVar3;
         ServerTimeInfo.UpdateMidNight();
-        DVar1 = DateTime.UnixEpoch.AddHours(9).AddTicks(NIFEPNMEMNN);
+        //DVar1 = DateTime.UnixEpoch.AddHours(9).AddTicks(NIFEPNMEMNN);
+        // note here: 
+        // I am guessing this 9 hour add is because south korea is UTC+9 and they ran machines in local timezone
+        // (that's an insane thing to do but it is very likely the reason)
+        // csps-sharp uses local time of UTC. so we just use the UTC time instead.
+        DVar1 = DateTime.UnixEpoch.AddHours(0).AddTicks(NIFEPNMEMNN);
         DVar2 = DateTime.Now;
         TVar4 = DVar1 - DVar2;
         ServerTimeInfo.GNBLEHGBEBK = TVar4;

@@ -1,0 +1,116 @@
+{
+    "assetName": "Map_Stage_Rank",
+    "collection": "14c0d1605a5824f41970b8cceabbfb31",
+    "pathId": "1",
+    "enabled": true,
+    "layer": 16,
+    "children": [],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "14c0d1605a5824f41970b8cceabbfb31",
+            "pathId": "2",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(-0)",
+                "m_LocalRotation.y": "int(-0)",
+                "m_LocalRotation.z": "int(-0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(0)",
+                "m_LocalEulerAnglesHint.z": "int(0)"
+            }
+        },
+        {
+            "className": "MeshFilter",
+            "collection": "14c0d1605a5824f41970b8cceabbfb31",
+            "pathId": "4",
+            "builtin": true,
+            "propertyReprs": {
+                "m_Mesh": "asset(ui_m_rank, ui/fx_mesh/ui_m_rank, Mesh_2018_3, asset)"
+            }
+        },
+        {
+            "className": "MeshRenderer",
+            "collection": "14c0d1605a5824f41970b8cceabbfb31",
+            "pathId": "3",
+            "builtin": true,
+            "propertyReprs": {
+                "m_Enabled": "bool(true)",
+                "m_CastShadows": "int(1)",
+                "m_ReceiveShadows": "int(1)",
+                "m_DynamicOccludee": "int(1)",
+                "m_MotionVectors": "int(1)",
+                "m_LightProbeUsage": "int(1)",
+                "m_ReflectionProbeUsage": "int(1)",
+                "m_RenderingLayerMask": "int(1)",
+                "m_RendererPriority": "int(0)",
+                "m_Materials[0]": "asset(e_m_rank, ui/fx_material/e_m_rank, Material_2018_3, mat)",
+                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                "m_ScaleInLightmap": "int(1)",
+                "m_PreserveUVs": "bool(false)",
+                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                "m_ImportantGI": "bool(false)",
+                "m_StitchLightmapSeams": "bool(false)",
+                "m_SelectedEditorRenderState": "int(3)",
+                "m_MinimumChartSize": "int(4)",
+                "m_AutoUVMaxDistance": "float(0.5)",
+                "m_AutoUVMaxAngle": "int(89)",
+                "m_SortingLayerID": "int(0)",
+                "m_SortingLayer": "int(0)",
+                "m_SortingOrder": "int(0)"
+            }
+        }
+    ],
+    "materialDeps": [
+        {
+            "material": {
+                "materialName": "e_m_rank",
+                "materialPath": "ui/fx_material",
+                "materialOverrides": {
+                    "_Color": "color(1, 1, 1, 1)",
+                    "_EmissionColor": "color(0, 0, 0, 1)",
+                    "_OverlayColor": "color(0.5, 0.5, 0.5, 1)",
+                    "_TintColor": "color(1, 1, 1, 1)",
+                    "_BumpScale": "float(1)",
+                    "_Cutoff": "float(0.5)",
+                    "_DetailNormalMapScale": "float(1)",
+                    "_Dimmed": "float(1)",
+                    "_DstBlend": "float(0)",
+                    "_GlossMapScale": "float(1)",
+                    "_Glossiness": "float(0.5)",
+                    "_GlossyReflections": "float(1)",
+                    "_Metallic": "float(0)",
+                    "_Mode": "float(0)",
+                    "_OcclusionStrength": "float(1)",
+                    "_Parallax": "float(0.02)",
+                    "_SmoothnessTextureChannel": "float(0)",
+                    "_SpecularHighlights": "float(1)",
+                    "_SrcBlend": "float(1)",
+                    "_UVSec": "float(0)",
+                    "_ZWrite": "float(1)",
+                    "_MainTex": "texture(rank_s, 1, 1, 0, 0)"
+                }
+            },
+            "shader": {
+                "shaderName": "UP/01_BG_StageBase",
+                "shaderFileName": "bg_stagebase",
+                "shaderPath": "shader/bg",
+                "shaderProperties": {
+                    "_TintColor": "Color",
+                    "_MainTex": "2D",
+                    "_OverlayColor": "Color",
+                    "_Dimmed": "Range(0, 1)"
+                }
+            }
+        }
+    ],
+    "wasAutoImported": true
+}
