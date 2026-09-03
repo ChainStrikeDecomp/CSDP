@@ -47,6 +47,7 @@ public class DungeonRankMissionManager : MonoSingletonT<DungeonRankMissionManage
             pGVar1 = GameInfo.Instance;
             GStack_138 = pGVar1.CurrentStage;
             GVar2 = this_01.GetDungeonRankMissionTable(GStack_138.mRankMissionTableID);
+            Inlined.FUN_01a26790(ref MFFLPMHDAEF, GVar2.mTableID, GVar2.mRankMissionInfoList);
         }
         this.KHOCAHPCJIC = new() { mDieMyPartyMemberUIDList = new() };
         this.PHHMJIBAMEJ = new();

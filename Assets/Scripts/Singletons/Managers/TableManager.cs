@@ -19410,4 +19410,8 @@ Load_LocalTableData_Binary_Top:
         return this.OGBIANOPNHJ;
     }
 
+    public Dictionary<int, HelpStr> GetHelpDictionary()
+    {
+        return this.GJMFBGLICOL;
+    }
 }
