@@ -1,3 +1,4 @@
+using System;
 using UnityEditor.Animations;
 using UnityEngine;
 using UnityEngine.TextCore.Text;
@@ -10,14 +11,12 @@ public class RelinkSimpleAnimation
 
         if (controller.layers[0].stateMachine.states.Length != 1)
         {
-            Debug.LogError($"Cannot relink animation for controller {controller.name} as it is non-simple.");
-            return;
+            throw new Exception($"Cannot relink animation for controller {controller.name} as it is non-simple.");
         }
 
         if (!SetStateAnimation(source, controller.layers[0].stateMachine.states[0].state))
         {
-            Debug.LogError($"Cannot relink animation for controller {controller.name} as the linking process failed.");
-            return;
+            throw new Exception($"Cannot relink animation for controller {controller.name} as the linking process failed.");
         }
     }
 

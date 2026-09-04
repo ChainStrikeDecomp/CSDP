@@ -1,4 +1,5 @@
 using Google.Protobuf.Reflection;
+using hive;
 using Newtonsoft.Json;
 using NUnit.Framework.Internal;
 using System;
@@ -10,6 +11,7 @@ using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 using static ImportDeAtlas;
+using static UnityEngine.GraphicsBuffer;
 
 public class ImportDePrefab : EditorWindow
 {
@@ -180,7 +182,27 @@ public class ImportDePrefab : EditorWindow
             throw new Exception("Prefab has unmet dependencies, unguided deprefab cannot proceed.");
         }
 
-        DoPrefabRebuild(root);
+        var newObject = DoPrefabRebuild(root);
+
+        var outputPath = string.Join("/", input.Replace("Assets/ExportedPrefab/", "Resources/").Split("/")[..^1]);
+        Debug.Log($"Exporting prefab from {newObject.name} to path {outputPath}");
+
+        // create any missing directories
+        Directory.CreateDirectory(Application.dataPath + "/" + outputPath);
+        Debug.Log($"Created directories at path {Application.dataPath + "/" + outputPath}");
+
+        // save prefab
+        GameObject prefabAsset = PrefabUtility.SaveAsPrefabAsset(newObject, $"Assets/{outputPath}/{newObject.name}.prefab", out var success);
+
+        if (success)
+        {
+            Debug.Log($"Prefab {outputPath}/{newObject.name} saved successfully.");
+            Undo.DestroyObjectImmediate(newObject);
+        }
+        else
+        {
+            throw new Exception($"Failed to save prefab to {outputPath}/{newObject.name}.");
+        }
     }
 
     private void OnGUI()
@@ -256,7 +278,7 @@ public class ImportDePrefab : EditorWindow
         EditorGUI.EndDisabledGroup();
     }
 
-    private void DoPrefabRebuild(GameObject rootObject = null)
+    private GameObject DoPrefabRebuild(GameObject rootObject = null)
     {
         // clean up any previous build.
         foreach (var go in createdObjectMap)
@@ -282,7 +304,7 @@ public class ImportDePrefab : EditorWindow
                 if (shaderPath == "")
                 {
                     Debug.LogWarning("You must provide a path for the shader output.");
-                    return;
+                    return null;
                 }
 
                 var propertyLines = new List<string>();
@@ -349,7 +371,7 @@ public class ImportDePrefab : EditorWindow
                 if (materialPath == "")
                 {
                     Debug.LogWarning("You must provide a path for the material output.");
-                    return;
+                    return null;
                 }
 
                 var shd = Shader.Find(shader.shaderName);
@@ -397,7 +419,7 @@ public class ImportDePrefab : EditorWindow
 
         // 1. recreate the GameObject structure inside the currently-open scene. tag all GOs with the collection and path ID to easily find them later.
         var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabAsset>(File.ReadAllText(inputFile));
-        CreateGameObjectRecursive(inputAsset, rootObject);
+        var obj = CreateGameObjectRecursive(inputAsset, rootObject);
 
         // 2. on each GO in the structure, add its components. if possible, tag the components with collection and path IDs.
         CreateComponentsRecursive(inputAsset);
@@ -407,6 +429,8 @@ public class ImportDePrefab : EditorWindow
 
         // 4. reapply rotations to all Transform objects
         ApplyComponentRotations(inputAsset);
+
+        return obj;
     }
 
     private void ApplyComponentRotations(SerializedPrefabAsset asset)
@@ -1020,7 +1044,7 @@ public class ImportDePrefab : EditorWindow
         }
     }
 
-    private void CreateGameObjectRecursive(SerializedPrefabAsset asset, GameObject parent)
+    private GameObject CreateGameObjectRecursive(SerializedPrefabAsset asset, GameObject parent)
     {
         var did = $"{asset.collection}:{asset.pathId}";
         if (createdObjectMap.ContainsKey(did))
@@ -1042,6 +1066,8 @@ public class ImportDePrefab : EditorWindow
         {
             CreateGameObjectRecursive(child, gameObject);
         }
+
+        return gameObject;
     }
 
     private void CheckDependencies()
