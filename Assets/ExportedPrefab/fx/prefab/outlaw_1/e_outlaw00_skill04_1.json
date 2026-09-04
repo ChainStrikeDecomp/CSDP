@@ -1,0 +1,1484 @@
+{
+    "assetName": "e_outlaw00_skill04_1",
+    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+    "pathId": "6",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+            "pathId": "10",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "c_m_outlaw00_awk01",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "7",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "14",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.14358753)",
+                                "m_LocalRotation.y": "float(-0.6040685)",
+                                "m_LocalRotation.z": "float(-0.693154)",
+                                "m_LocalRotation.w": "float(0.3660894)",
+                                "m_LocalPosition.x": "float(-0.16176462)",
+                                "m_LocalPosition.y": "float(1.445005)",
+                                "m_LocalPosition.z": "float(0.3577199)",
+                                "m_LocalScale.x": "float(0.9800006)",
+                                "m_LocalScale.y": "float(0.9799998)",
+                                "m_LocalScale.z": "float(0.9800004)",
+                                "m_LocalEulerAnglesHint.x": "float(72.63699)",
+                                "m_LocalEulerAnglesHint.y": "float(39.89201)",
+                                "m_LocalEulerAnglesHint.z": "float(154.1912)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "42",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "34",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "c_m_outlaw00_awk01 (1)",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "9",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "19",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.36165428)",
+                                "m_LocalRotation.y": "float(-0.66595256)",
+                                "m_LocalRotation.z": "float(-0.6502643)",
+                                "m_LocalRotation.w": "float(0.053569883)",
+                                "m_LocalPosition.x": "float(-0.146)",
+                                "m_LocalPosition.y": "float(1.486)",
+                                "m_LocalPosition.z": "float(0.34)",
+                                "m_LocalScale.x": "float(0.9800012)",
+                                "m_LocalScale.y": "float(0.9799998)",
+                                "m_LocalScale.z": "float(0.98000044)",
+                                "m_LocalEulerAnglesHint.x": "float(100.18059)",
+                                "m_LocalEulerAnglesHint.y": "float(32.798878)",
+                                "m_LocalEulerAnglesHint.z": "float(-150.6487)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "44",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "25",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "c_m_outlaw00_awk01 (2)",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "12",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "24",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.393613)",
+                                "m_LocalRotation.y": "float(-0.6877143)",
+                                "m_LocalRotation.z": "float(-0.55916655)",
+                                "m_LocalRotation.w": "float(-0.24382499)",
+                                "m_LocalPosition.x": "float(-0.09783816)",
+                                "m_LocalPosition.y": "float(1.3761806)",
+                                "m_LocalPosition.z": "float(0.35785794)",
+                                "m_LocalScale.x": "float(0.9800017)",
+                                "m_LocalScale.y": "float(0.9800006)",
+                                "m_LocalScale.z": "float(0.9800011)",
+                                "m_LocalEulerAnglesHint.x": "float(104.90287)",
+                                "m_LocalEulerAnglesHint.y": "float(6.0171766)",
+                                "m_LocalEulerAnglesHint.z": "float(-125.05769)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "41",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "28",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "c_m_outlaw00_awk01 (3)",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "1",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "16",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.47454518)",
+                                "m_LocalRotation.y": "float(-0.6274275)",
+                                "m_LocalRotation.z": "float(-0.449723)",
+                                "m_LocalRotation.w": "float(-0.42295495)",
+                                "m_LocalPosition.x": "float(-0.033783436)",
+                                "m_LocalPosition.y": "float(1.2353618)",
+                                "m_LocalPosition.z": "float(0.3748672)",
+                                "m_LocalScale.x": "float(0.9800008)",
+                                "m_LocalScale.y": "float(0.98000014)",
+                                "m_LocalScale.z": "float(0.9800006)",
+                                "m_LocalEulerAnglesHint.x": "float(103.82817)",
+                                "m_LocalEulerAnglesHint.y": "float(-5.96491)",
+                                "m_LocalEulerAnglesHint.z": "float(-101.1207)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "39",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "27",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "c_m_outlaw00_awk01 (4)",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "8",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "22",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.6188753)",
+                                "m_LocalRotation.y": "float(-0.45177612)",
+                                "m_LocalRotation.z": "float(-0.22476992)",
+                                "m_LocalRotation.w": "float(-0.6019719)",
+                                "m_LocalPosition.x": "float(0.008164883)",
+                                "m_LocalPosition.y": "float(1.0604925)",
+                                "m_LocalPosition.z": "float(0.38225293)",
+                                "m_LocalScale.x": "float(0.9800001)",
+                                "m_LocalScale.y": "float(0.9799997)",
+                                "m_LocalScale.z": "float(0.98000014)",
+                                "m_LocalEulerAnglesHint.x": "float(100.411255)",
+                                "m_LocalEulerAnglesHint.y": "float(-15.408786)",
+                                "m_LocalEulerAnglesHint.z": "float(-59.39932)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "43",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "33",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "c_m_outlaw00_awk01 (5)",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "3",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "18",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.6766222)",
+                                "m_LocalRotation.y": "float(-0.17778175)",
+                                "m_LocalRotation.z": "float(0.039991323)",
+                                "m_LocalRotation.w": "float(-0.7134261)",
+                                "m_LocalPosition.x": "float(-0.032398462)",
+                                "m_LocalPosition.y": "float(0.9406361)",
+                                "m_LocalPosition.z": "float(0.40254617)",
+                                "m_LocalScale.x": "float(0.9800002)",
+                                "m_LocalScale.y": "float(0.9799991)",
+                                "m_LocalScale.z": "float(0.9799998)",
+                                "m_LocalEulerAnglesHint.x": "float(88.72613)",
+                                "m_LocalEulerAnglesHint.y": "float(-17.925873)",
+                                "m_LocalEulerAnglesHint.z": "float(-11.121132)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "36",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "26",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "c_m_outlaw00_awk01 (6)",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "11",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "15",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.53785884)",
+                                "m_LocalRotation.y": "float(0.2610475)",
+                                "m_LocalRotation.z": "float(0.40449482)",
+                                "m_LocalRotation.w": "float(-0.6920593)",
+                                "m_LocalPosition.x": "float(-0.14542747)",
+                                "m_LocalPosition.y": "float(1.0038245)",
+                                "m_LocalPosition.z": "float(0.4056542)",
+                                "m_LocalScale.x": "float(0.98000103)",
+                                "m_LocalScale.y": "float(0.9800001)",
+                                "m_LocalScale.z": "float(0.9800006)",
+                                "m_LocalEulerAnglesHint.x": "float(73.38712)",
+                                "m_LocalEulerAnglesHint.y": "float(-4.232364)",
+                                "m_LocalEulerAnglesHint.z": "float(57.456264)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "38",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "32",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "c_m_outlaw00_awk01 (7)",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "5",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "23",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.3287253)",
+                                "m_LocalRotation.y": "float(0.5231069)",
+                                "m_LocalRotation.z": "float(0.60632503)",
+                                "m_LocalRotation.w": "float(-0.50066835)",
+                                "m_LocalPosition.x": "float(-0.1510868)",
+                                "m_LocalPosition.y": "float(1.1788216)",
+                                "m_LocalPosition.z": "float(0.3356223)",
+                                "m_LocalScale.x": "float(0.98000216)",
+                                "m_LocalScale.y": "float(0.9800013)",
+                                "m_LocalScale.z": "float(0.98000157)",
+                                "m_LocalEulerAnglesHint.x": "float(76.20354)",
+                                "m_LocalEulerAnglesHint.y": "float(7.1909976)",
+                                "m_LocalEulerAnglesHint.z": "float(106.5458)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "40",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "29",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "c_m_outlaw00_awk01 (8)",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "2",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "17",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.12353171)",
+                                "m_LocalRotation.y": "float(0.6380338)",
+                                "m_LocalRotation.z": "float(0.68083745)",
+                                "m_LocalRotation.w": "float(-0.33780655)",
+                                "m_LocalPosition.x": "float(-0.14171576)",
+                                "m_LocalPosition.y": "float(1.364624)",
+                                "m_LocalPosition.z": "float(0.30382657)",
+                                "m_LocalScale.x": "float(0.9799998)",
+                                "m_LocalScale.y": "float(0.9799993)",
+                                "m_LocalScale.z": "float(0.98000026)",
+                                "m_LocalEulerAnglesHint.x": "float(80.73704)",
+                                "m_LocalEulerAnglesHint.y": "float(15.239472)",
+                                "m_LocalEulerAnglesHint.z": "float(140.1987)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "37",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "31",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "c_m_outlaw00_awk01 (9)",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "4",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "13",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(0.008363545)",
+                                "m_LocalRotation.y": "float(0.6747503)",
+                                "m_LocalRotation.z": "float(0.70299125)",
+                                "m_LocalRotation.w": "float(-0.22460064)",
+                                "m_LocalPosition.x": "float(-0.057219505)",
+                                "m_LocalPosition.y": "float(1.3723822)",
+                                "m_LocalPosition.z": "float(0.29953122)",
+                                "m_LocalScale.x": "float(0.9800018)",
+                                "m_LocalScale.y": "float(0.98000026)",
+                                "m_LocalScale.z": "float(0.98000103)",
+                                "m_LocalEulerAnglesHint.x": "float(84.60228)",
+                                "m_LocalEulerAnglesHint.y": "float(18.352222)",
+                                "m_LocalEulerAnglesHint.z": "float(161.28778)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "35",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(c_m_outlaw00_awk01, fx/mesh/c_m_outlaw00_awk01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                            "pathId": "30",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_outlaw_gun_1, fx/material/e_m_outlaw_gun_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_outlaw_gun_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_BRDFColor": "color(1, 0.35821497, 0.16911763, 1)",
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(0.7352941, 0.69457704, 0.5244377, 1)",
+                                    "_HighColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_LowColor": "color(0, 0, 0, 1)",
+                                    "_Maincolor": "color(0, 0, 0, 0.5)",
+                                    "_OutRimColor": "color(0.27450982, 0.27450982, 0.27450982, 1)",
+                                    "_OverlayColor": "color(0.78676474, 0.78676474, 0.78676474, 1)",
+                                    "_RimColor": "color(1, 0.51724136, 0, 1)",
+                                    "_SpecularColor": "color(0.8455882, 0.79653376, 0.70880187, 1)",
+                                    "_Subcolor": "color(0, 0, 0, 0.5)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_outRimColor": "color(0.2794118, 0.2794118, 0.2794118, 1)",
+                                    "_AnisoOffset": "float(0.55)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_Brightness": "float(1)",
+                                    "_Bumpset": "float(1)",
+                                    "_Cubeset": "float(1)",
+                                    "_Cutoff": "float(0.7)",
+                                    "_DamageRimPower": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(1)",
+                                    "_Fresnel": "float(1)",
+                                    "_LambertValue": "float(0)",
+                                    "_LineWidth": "float(0.05)",
+                                    "_OutRimPower": "float(2)",
+                                    "_OutRimPowerCurve": "float(1.2)",
+                                    "_ProbePower": "float(1)",
+                                    "_RimPower": "float(1.64)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Shininess": "float(2.97)",
+                                    "_ShininessCurve": "float(3.88)",
+                                    "_WrappedValue": "float(0.5)",
+                                    "_outRimPower": "float(2.82)",
+                                    "_outRimPowerCurve": "float(1)",
+                                    "_MainTex": "texture(c_t_outlaw00_awk01, 1, 1, 0, 0)",
+                                    "_RimTex": "texture(e_t_ming_mask_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_Rimlight",
+                                "shaderFileName": "bg_rimlight",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_OverlayColor": "Color",
+                                    "_MainTex": "2D",
+                                    "_RimTex": "2D",
+                                    "_RimColor": "Color",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "20",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(0)",
+                        "m_LocalRotation.y": "int(0)",
+                        "m_LocalRotation.z": "int(0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                        "m_LocalEulerAnglesHint.z": "int(-0)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "932fe5337c5e1e34b89cde334e623cd5",
+                    "pathId": "45",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(0)",
+                        "m_Controller": "asset(e_a_outlaw00_skill04_1, fx/animation/e_a_outlaw00_skill04_1, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(0)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+            "pathId": "21",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "932fe5337c5e1e34b89cde334e623cd5",
+            "pathId": "46",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(0)",
+                "RotationFollowType": "int(0)",
+                "IsFollowOnPlaying": "bool(false)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "InstancingMetrialMeshList[0]": "ref(invalid)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}
