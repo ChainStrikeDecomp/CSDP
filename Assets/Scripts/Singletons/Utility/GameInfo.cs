@@ -1487,10 +1487,22 @@ public class GameInfo : SingletonT<GameInfo>
     }
 
 
-    internal SaveData_RepeatOption LoadRepeatOption()
+    public SaveData_RepeatOption LoadRepeatOption()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        string value;
+        SaveData_RepeatOption GVar2;
+
+        value = LocalPlayerData.GetString(LocalPlayerData.Type.REPEAT_BATTLE_OPTION);
+        bVar1 = string.IsNullOrEmpty(value);
+        GVar2 = new();
+        if (!(bVar1))
+        {
+            GVar2 = JsonUtility.FromJson<SaveData_RepeatOption>(value);
+        }
+        return GVar2;
     }
+
 
     public int MaxTileCountOfAllRound()
     {
@@ -1701,6 +1713,7 @@ public class GameInfo : SingletonT<GameInfo>
         DungeonStageObj local_a0;
 
         local_a0 = ServerObjectParser.ParseDungeonStageObj(HHHAAPFAKPI);
+        var s = local_a0.mDungeonUniqueID;
         iVar2 = local_a0.mBestTurnCount;
         iVar3 = local_a0.mRank;
         bVar6 = this.EEPHANMAIAA.ContainsKey(this._IFIBMNKBJKJ_k__BackingField.mID);
@@ -1720,6 +1733,7 @@ public class GameInfo : SingletonT<GameInfo>
             this_00 = this.EEPHANMAIAA;
             key = this._IFIBMNKBJKJ_k__BackingField.mID;
         }
+        local_a0.mDungeonUniqueID = s;
         this_00[key] = local_a0;
         return;
     }
@@ -2295,5 +2309,36 @@ public class GameInfo : SingletonT<GameInfo>
     {
         LocalPlayerData.SetData_1(LocalPlayerData.Type.REPEAT_BATTLE, false);
         return;
+    }
+
+    public List<BattleRank> GetClearedStageRankList()
+    {
+        List<BattleRank> this_00;
+        DungeonStageObj auStack_180;
+
+        this_00 = new();
+        var auStack_148 = this.EEPHANMAIAA.GetEnumerator();
+        var auStack_a8 = auStack_148;
+        while (true)
+        {
+            do
+            {
+                var uVar1 = auStack_a8.MoveNext();
+                if (!uVar1)
+                {
+                    auStack_a8.Dispose();
+                    return this_00;
+                }
+                var auStack_148_1 = auStack_a8.Current;
+                var pDStack_f0 = auStack_148_1;
+                auStack_180 = pDStack_f0.Value;
+            } while (auStack_180.mRank == BattleRank.None || auStack_180.mRank == BattleRank.MAX);
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.Add(auStack_180.mRank);
+        }
+        return this_00;
     }
 }

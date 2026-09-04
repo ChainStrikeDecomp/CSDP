@@ -23,13 +23,54 @@ public class UI_Button_Tip : MonoBehaviour
         return;
     }
 
-    private void OnEventPress()
+    public void OnEventPress()
     {
+        bool bVar1;
+        string LNENGBAHBKI;
+        UILabel pUVar2;
+        Object x;
 
+        bVar1 = string.IsNullOrEmpty(this.mDescriptionID);
+        if (!(bVar1))
+        {
+            pUVar2 = this.mTipLabel;
+            bVar1 = pUVar2 != null;
+            if (bVar1)
+            {
+                pUVar2 = this.mTipLabel;
+                LNENGBAHBKI = Helper.GetDescription(this.mDescriptionID);
+                pUVar2.text = LNENGBAHBKI;
+            }
+        }
+        x = this.mTipObject;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.mTipObject.SetActive(true);
+        }
+        bVar1 = string.IsNullOrEmpty(this.mSoundTableID);
+        if (bVar1)
+        {
+            return;
+        }
+        SoundHelper.Play(this.mSoundTableID, 0.0f);
+        return;
     }
 
-    private void OnEventRelease()
-    {
 
+    public void OnEventRelease()
+    {
+        bool bVar1;
+        Object x;
+
+        x = this.mTipObject;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.mTipObject.SetActive(false);
+            return;
+        }
+        return;
     }
+
 }

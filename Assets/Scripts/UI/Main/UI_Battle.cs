@@ -3959,9 +3959,13 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    internal bool GetActive_RepeatBattle()
+    public bool GetActive_RepeatBattle()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameObject this_00;
+        this_00 = this.FFHHALMAMLF.gameObject;
+        bVar1 = this_00.activeSelf;
+        return bVar1;
     }
 
     public void TurnOff_RepeatBattle()
@@ -4181,9 +4185,170 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    private void CheckPlatformSocial()
+    public void CheckPlatformSocial()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        RuntimePlatform RVar2;
+        int iVar3;
+        GameInfo pGVar4;
+        GameInfo this_00;
+        bool uVar7;
+
+        bVar1 = EditorGameOption.IsValid_HiveModule;
+        if (!(bVar1))
+        {
+            return;
+        }
+        bVar1 = Flag.IsOpenning;
+        if (bVar1)
+        {
+            return;
+        }
+        pGVar4 = GameInfo.Instance;
+        var auStack_3c8 = pGVar4.CurrentStage;
+        if ((auStack_3c8.mChapter_id) == (0xb4))
+        {
+            pGVar4 = GameInfo.Instance;
+            auStack_3c8 = pGVar4.CurrentStage;
+            if ((auStack_3c8.mStage_button) == (10))
+            {
+                Achievement.Clear(4);
+            }
+        }
+        else
+        {
+            pGVar4 = GameInfo.Instance;
+            auStack_3c8 = pGVar4.CurrentStage;
+            if ((auStack_3c8.mChapter_id) == (0xb5))
+            {
+                pGVar4 = GameInfo.Instance;
+                auStack_3c8 = pGVar4.CurrentStage;
+                if ((auStack_3c8.mStage_button) == (10))
+                {
+                    Achievement.Clear(4);
+                }
+            }
+        }
+        pGVar4 = GameInfo.Instance;
+        auStack_3c8 = pGVar4.CurrentStage;
+        if ((auStack_3c8.mID) == (0x77))
+        {
+            Achievement.Clear(0xb);
+        }
+        pGVar4 = GameInfo.Instance;
+        auStack_3c8 = pGVar4.CurrentStage;
+        if ((auStack_3c8.mID) == (0xbd))
+        {
+            Achievement.Clear(0x11);
+        }
+        pGVar4 = GameInfo.Instance;
+        auStack_3c8 = pGVar4.CurrentStage;
+        if ((auStack_3c8.mID) == (0x185))
+        {
+            Achievement.Clear(0x1d);
+        }
+        pGVar4 = GameInfo.Instance;
+        auStack_3c8 = pGVar4.CurrentStage;
+        if ((auStack_3c8.mID) == (0xfaa))
+        {
+            Achievement.Clear(0x13);
+        }
+        pGVar4 = GameInfo.Instance;
+        auStack_3c8 = pGVar4.CurrentStage;
+        if ((auStack_3c8.mID) == (0x1392))
+        {
+            Achievement.Clear(0x14);
+        }
+        RVar2 = Application.platform;
+        if ((RVar2) == (RuntimePlatform.IPhonePlayer))
+        {
+            pGVar4 = GameInfo.Instance;
+            var pLVar9 = pGVar4.GetClearedStageRankList();
+            iVar3 = pLVar9.Count;
+            iVar3 = Mathf.FloorToInt(((iVar3) / (40.0f)) * (100.0f));
+            Achievement.Increment(0x18, iVar3);
+        }
+        else if (RVar2 == RuntimePlatform.Android)
+        {
+            iVar3 = 1;
+            Achievement.Increment(0x18, iVar3);
+        }
+        pGVar4 = GameInfo.Instance;
+        var auStack_3c8_1 = pGVar4.CurrentChapter;
+        if ((auStack_3c8_1.mType) == ChapterType.NormalBattle)
+        {
+            RVar2 = Application.platform;
+            if ((RVar2) == (RuntimePlatform.IPhonePlayer))
+            {
+                pGVar4 = GameInfo.Instance;
+                var pLVar9 = pGVar4.GetClearedStageRankList();
+                pLVar9 = pLVar9.FindAll((EFJNFCBLEFK) => EFJNFCBLEFK == BattleRank.S);
+                iVar3 = pLVar9.Count;
+                iVar3 = Mathf.FloorToInt(((iVar3) / (40.0f)) * (100.0f));
+                Achievement.Increment(0x10, iVar3);
+            }
+            else
+            {
+                if ((RVar2) == (RuntimePlatform.Android))
+                {
+                    pGVar4 = GameInfo.Instance;
+                    this_00 = GameInfo.Instance;
+                    auStack_3c8 = this_00.CurrentStage;
+                    var auStack_400 = pGVar4.GetStageInProgress(auStack_3c8.mID);
+                    var pSStack_2d0 = auStack_400;
+                    uVar7 = pSStack_2d0.mRank.Equals(BattleRank.S);
+                    if (uVar7)
+                    {
+                        iVar3 = 1;
+                        Achievement.Increment(0x10, iVar3);
+                    }
+                }   
+            }
+        }
+        pGVar4 = GameInfo.Instance;
+        var auStack_3c8_2 = pGVar4.GetStageInProgress(0xfd2);
+        var auStack_90 = auStack_3c8_2;
+        pGVar4 = GameInfo.Instance;
+        var auStack_400_1 = pGVar4.GetStageInProgress(0x1036);
+        var auStack_d0 = auStack_400_1;
+        pGVar4 = GameInfo.Instance;
+        var uStack_438 = pGVar4.GetStageInProgress(0x109a);
+        var auStack_110 = uStack_438;
+        pGVar4 = GameInfo.Instance;
+        var auStack_470 = pGVar4.GetStageInProgress(0x10fe);
+        var auStack_150 = auStack_470;
+        pGVar4 = GameInfo.Instance;
+        var auStack_4a8 = pGVar4.GetStageInProgress(0x1162);
+        var auStack_190 = auStack_4a8;
+        pGVar4 = GameInfo.Instance;
+        var auStack_4e0 = pGVar4.GetStageInProgress(0x11c6);
+        var auStack_1d0 = auStack_4e0;
+        if (Inlined.FUN_01a269d0(auStack_90) && Inlined.FUN_01a269d0(auStack_d0) && Inlined.FUN_01a269d0(auStack_110) && Inlined.FUN_01a269d0(auStack_150) &&
+            Inlined.FUN_01a269d0(auStack_190) && Inlined.FUN_01a269d0(auStack_1d0) && auStack_90.mRank != BattleRank.None && auStack_d0.mRank != BattleRank.None
+            && auStack_110.mRank != BattleRank.None && auStack_150.mRank != BattleRank.None && auStack_190.mRank != BattleRank.None && auStack_1d0.mRank != BattleRank.None)
+        {
+            Achievement.Clear(0x1a);
+        }
+        pGVar4 = GameInfo.Instance;
+        if ((pGVar4) != (null))
+        {
+            var auStack_3c8_3 = pGVar4.GetStageInProgress(0x13ec);
+            var auStack_210 = auStack_3c8_3;
+            pGVar4 = GameInfo.Instance;
+            var auStack_400 = pGVar4.GetStageInProgress(0x1450);
+            var auStack_250 = auStack_400;
+            pGVar4 = GameInfo.Instance;
+            if ((pGVar4) != (null))
+            {
+                uStack_438 = pGVar4.GetStageInProgress(0x14b4);
+                var auStack_290 = uStack_438;
+                if (Inlined.FUN_01a269d0(auStack_210) && Inlined.FUN_01a269d0(auStack_250) && Inlined.FUN_01a269d0(auStack_290))
+                {
+                    Achievement.Clear(0x1b);
+                }
+                return;
+            }
+        }
     }
 
     public void ReceiveResult_Dungeon(Dictionary<string, object> GDCDAPAAKAG)
@@ -4213,7 +4378,6 @@ public class UI_Battle : BaseMainUI
         GVar3 = pGVar7.GetStageType();
         if (GVar3 == ESTAGE_TYPE.STORY_STAGE)
         {
-        LAB_01825990:
             GVar4 = this.GetResult(receiveData);
             //pUVar8.m_CachedPtr = GVar4;
             if ((GVar4) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS))
@@ -4820,7 +4984,85 @@ public class UI_Battle : BaseMainUI
 
     public void CheckMarketTrackingEvent()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameInfo pGVar2;
+        bool uVar3;
+        GameInfo pPVar4;
+
+        bVar1 = EditorGameOption.IsValid_HiveModule;
+        if (bVar1)
+        {
+            pGVar2 = GameInfo.Instance;
+            var auStack_278 = pGVar2.GetStageInProgress(0x95);
+            var auStack_80 = auStack_278;
+            uVar3 = Inlined.FUN_01a269d0(auStack_80);
+            if (uVar3 && ((auStack_80.mRank) != (0)))
+            {
+                MarketAnalytics.SendEvent(MarketAnalytics.Event.Forgotten_Open);
+            }
+            pGVar2 = GameInfo.Instance;
+            auStack_278 = pGVar2.GetStageInProgress(0xfd2);
+            auStack_80 = auStack_278;
+            uVar3 = Inlined.FUN_01a269d0(auStack_80);
+            if (uVar3 && ((auStack_80.mRank) != (0)))
+            {
+                MarketAnalytics.SendEvent(MarketAnalytics.Event.UnknownLand_5_Complete);
+            }
+            pGVar2 = GameInfo.Instance;
+            auStack_278 = pGVar2.GetStageInProgress(0x1036);
+            auStack_80 = auStack_278;
+            uVar3 = Inlined.FUN_01a269d0(auStack_80);
+            if (uVar3 && ((auStack_80.mRank) != (0)))
+            {
+                MarketAnalytics.SendEvent(MarketAnalytics.Event.UnknownLand_5_Complete);
+            }
+            pGVar2 = GameInfo.Instance;
+            auStack_278 = pGVar2.GetStageInProgress(0x109a);
+            auStack_80 = auStack_278;
+            uVar3 = Inlined.FUN_01a269d0(auStack_80);
+            if (uVar3 && ((auStack_80.mRank) != (0)))
+            {
+                MarketAnalytics.SendEvent(MarketAnalytics.Event.UnknownLand_5_Complete);
+            }
+            pGVar2 = GameInfo.Instance;
+            auStack_278 = pGVar2.GetStageInProgress(0x10fe);
+            auStack_80 = auStack_278;
+            uVar3 = Inlined.FUN_01a269d0(auStack_80);
+            if (uVar3 && ((auStack_80.mRank) != (0)))
+            {
+                MarketAnalytics.SendEvent(MarketAnalytics.Event.UnknownLand_5_Complete);
+            }
+            pGVar2 = GameInfo.Instance;
+            auStack_278 = pGVar2.GetStageInProgress(0x1162);
+            auStack_80 = auStack_278;
+            uVar3 = Inlined.FUN_01a269d0(auStack_80);
+            if (uVar3 && ((auStack_80.mRank) != (0)))
+            {
+                MarketAnalytics.SendEvent(MarketAnalytics.Event.UnknownLand_5_Complete);
+            }
+            pGVar2 = GameInfo.Instance;
+            auStack_278 = pGVar2.GetStageInProgress(0x11c6);
+            auStack_80 = auStack_278;
+            uVar3 = Inlined.FUN_01a269d0(auStack_80);
+            if (uVar3 && ((auStack_80.mRank) != (0)))
+            {
+                MarketAnalytics.SendEvent(MarketAnalytics.Event.UnknownLand_5_Complete);
+            }
+            pGVar2 = GameInfo.Instance;
+            auStack_278 = pGVar2.GetStageInProgress(0xb3);
+            auStack_80 = auStack_278;
+            uVar3 = Inlined.FUN_01a269d0(auStack_80);
+            if (uVar3 && ((auStack_80.mRank) != (0)))
+            {
+                MarketAnalytics.SendEvent(MarketAnalytics.Event.Chapter_7_Complete);
+                pPVar4 = GameInfo.Instance;
+                if ((pPVar4.mIsOpenAwakenDungeon) != (false))
+                {
+                    MarketAnalytics.SendEvent(MarketAnalytics.Event.All_Contents_Open);
+                }
+            }
+        }
+        return;
     }
 
     public void SetPanelDepth_RepeatBattle(int MPFFGBMJENO)
@@ -4829,8 +5071,11 @@ public class UI_Battle : BaseMainUI
         return;
     }
 
-    internal void SetActive_RepeatBattle(bool v)
+    public void SetActive_RepeatBattle(bool HMJKFJGNEOP)
     {
-        throw new NotImplementedException();
+        GameObject this_00;
+        this_00 = this.FFHHALMAMLF.gameObject;
+        this_00.SetActive(HMJKFJGNEOP);
+        return;
     }
 }

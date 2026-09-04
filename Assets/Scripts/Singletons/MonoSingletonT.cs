@@ -24,7 +24,7 @@ public class MonoSingletonT<T> : MonoBehaviour where T : MonoSingletonT<T>
         }
     }
 
-    public bool hasInstance()
+    public static bool hasInstance()
     {
         return _instance != null;
     }

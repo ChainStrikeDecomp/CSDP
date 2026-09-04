@@ -99,10 +99,31 @@ public class UI_Battle_Pause : BaseSubUI
         return;
     }
 
-    private void ClickStop(Action INKMIGFKDBA)
+    public void ClickStop(Action INKMIGFKDBA)
     {
-        throw new NotImplementedException();
+        TableManager this_01;
+        string NIALLLEJJJA;
+        CommonMessageBox this_02;
+
+        this_01 = TableManager.Instance;
+        NIALLLEJJJA = this_01.GetDescription("battle0004");
+        this_02 = CommonMessageBox.Instance;
+        // INKMIGFKDBA
+        this_02.ShowYesNo(NIALLLEJJJA, string.Empty, string.Empty, (HPKAGJKGDMC) =>
+        {
+            UI_Battle this_00;
+            if ((HPKAGJKGDMC) != (UI_MessageBox.Action.Yes))
+            {
+                return;
+            }
+            INKMIGFKDBA.Invoke();
+            this_00 = UI_Battle.Instance;
+            this_00.TurnOff_RepeatBattle();
+            return;
+        });
+        return;
     }
+
 
     public void ClickResume()
     {
@@ -428,10 +449,19 @@ public class UI_Battle_Pause : BaseSubUI
         return;
     }
 
-    private void ChangeSaveMode(bool DEHMJKJNEFK)
+    public void ChangeSaveMode(bool DEHMJKJNEFK)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager this_00;
+        GameInfo this_01;
+
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("option_SaveMode");
+        this_01 = GameInfo.Instance;
+        this_01.IsSavingMode = (!(bVar1)) && (DEHMJKJNEFK);
+        return;
     }
+
 
     public void InitSkillDirection()
     {
@@ -557,10 +587,19 @@ public class UI_Battle_Pause : BaseSubUI
         return;
     }
 
-    private void ChangeVibration(bool KCNMMMDJOCG)
+    public void ChangeVibration(bool KCNMMMDJOCG)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager this_00;
+        GameInfo this_01;
+
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("option_Vibration");
+        this_01 = GameInfo.Instance;
+        this_01.IsVibration = (!(bVar1)) && (KCNMMMDJOCG);
+        return;
     }
+
 
     public void ClickGraphicOption()
     {

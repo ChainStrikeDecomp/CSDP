@@ -92,9 +92,24 @@ public class UI_Battle_SystemMenu : BaseSubUI
         }
     }
 
-    private void ClickPause(Action CLMJEMIFADL)
+    public void ClickPause(Action CLMJEMIFADL)
     {
-        throw new NotImplementedException();
+        BattlePartyManager pBVar1;
+        BattleParty pBVar2;
+        pBVar1 = BattlePartyManager.Instance;
+        pBVar2 = pBVar1.GetUserParty();
+        if ((pBVar2) != (null))
+        {
+            pBVar1 = BattlePartyManager.Instance;
+            pBVar2 = pBVar1.GetUserParty();
+            pBVar2.ResetClickForClickSystemMenu();
+        }
+        if ((CLMJEMIFADL) != (null))
+        {
+            CLMJEMIFADL.Invoke();
+            return;
+        }
+        return;
     }
 
     public void ClickAuto(bool AMFGANDCBNN)
@@ -416,9 +431,20 @@ public class UI_Battle_SystemMenu : BaseSubUI
         }
     }
 
-    private void ClickSpeed(bool EFAKPPHOECD)
+    public void ClickSpeed(bool EFAKPPHOECD)
     {
-        throw new NotImplementedException();
+        BattlePartyManager this_00;
+        BattleParty this_01;
+        TimeController this_02;
+
+        EGAME_SPEED EFAKPPHOECD_00 = EFAKPPHOECD ? EGAME_SPEED.GAME_SPEED_FAST : EGAME_SPEED.GAME_SPEED_NORMAL;
+        this_00 = BattlePartyManager.Instance;
+        this_01 = this_00.GetUserParty();
+        this_01.ResetClickForClickSystemMenu();
+        this_02 = TimeController.Instance;
+        this_02.NotifyChangeGameSpeedFromUI(EFAKPPHOECD_00);
+        LocalPlayerData.SetData_3(LocalPlayerData.Type.GAME_SPEED_TYPE, (int)EFAKPPHOECD_00);
+        return;
     }
 
     public void ShowChat(bool POCNBNHDDBG)

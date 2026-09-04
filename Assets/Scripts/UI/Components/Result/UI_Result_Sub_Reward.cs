@@ -680,8 +680,7 @@ public class UI_Result_Sub_Reward : MonoBehaviour
         pSVar20 = Inlined.FUN_024e6208(local_84, "N0");
         pUVar29.text = pSVar20;
         pGVar21 = GameInfo.Instance;
-        // TODO: 78_4 vs 78 for moonstone/gold
-        pGVar21.AddReward_RepeatBattle_1(local_78_4, local_78, local_84, iVar30, (ABGAJNCDLLL) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS) ? 1 : 0, (ABGAJNCDLLL) == (GameDefine.EBATTLE_RESULT_TYPE.FAIL) ? 1 : 0, 0, 0, 0);
+        pGVar21.AddReward_RepeatBattle_1(local_78, local_78_4, local_84, iVar30, (ABGAJNCDLLL) == (GameDefine.EBATTLE_RESULT_TYPE.SUCCESS) ? 1 : 0, (ABGAJNCDLLL) == (GameDefine.EBATTLE_RESULT_TYPE.FAIL) ? 1 : 0, 0, 0, 0);
         pGVar21 = GameInfo.Instance;
         var local_1c8_1 = pGVar21.CurrentStage;
         if ((local_1c8_1.mTicket_type) == EGAME_GOODS_TYPE.EQUIP_CHALLENGE_TICKET)

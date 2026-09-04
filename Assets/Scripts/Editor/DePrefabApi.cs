@@ -34,6 +34,7 @@ public class DePrefabApi
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptAnimEffect/");
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptSkillAttackEffect/");
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptSkillDamageEffect/");
+            _listener.Prefixes.Add("http://localhost:8182/LinkSimpleAnimation/");
             _listener.Prefixes.Add("http://localhost:8182/Waiting/");
             _listener.Start();
 
@@ -192,6 +193,18 @@ public class DePrefabApi
                 {
                     var controller = Resources.Load<AnimatorController>($"char/animation/controller/{capturedParam}");
                     RelinkCharacterAnimation.LinkAnimationsForCharacterAsset_Internal(controller);
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "LinkSimpleAnimation":
+                try
+                {
+                    var controller = Resources.Load<AnimatorController>(capturedParam);
+                    RelinkSimpleAnimation.LinkAnimationsForAsset_Internal(capturedParam, controller);
                 }
                 catch (Exception ex)
                 {

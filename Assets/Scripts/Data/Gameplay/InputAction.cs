@@ -94,7 +94,6 @@ public class InputAction
 
     public virtual void SetPriorityTargetAuto_ByTargetAIOption()
     {
-        throw new NotImplementedException();
     }
 
     public void SetForceClickTilePosForTutorial(Vector2 ILFONPCPNGD)

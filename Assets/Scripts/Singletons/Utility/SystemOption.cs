@@ -342,4 +342,25 @@ public class SystemOption : MonoSingletonT<SystemOption>
     {
         throw new NotImplementedException();
     }
+
+    public void SetGraphicQuality_Effect(EGRAPHIC_QUALITY_TYPE EODEHPPLFGM)
+    {
+        EGRAPHIC_QUALITY_TYPE EODEHPPLFGM_00;
+        bool bVar1;
+        TableManager this_00;
+        EffectDataManager this_01;
+        this_00 = TableManager.Instance;
+
+        bVar1 = this_00.IsBlockedFunctionControl("option_GraphicQuality");
+        EODEHPPLFGM_00 = GameDefine.EGRAPHIC_QUALITY_TYPE.LOW;
+        if (!(bVar1))
+        {
+            EODEHPPLFGM_00 = EODEHPPLFGM;
+        }
+        LocalPlayerData.SetData_3(LocalPlayerData.Type.GRAPHIC_QUALITY_EFFECT, (int)EODEHPPLFGM_00);
+        this_01 = EffectDataManager.Instance;
+        this_01.SetGraphicQualityPrefab(EODEHPPLFGM_00, false);
+        return;
+    }
+
 }

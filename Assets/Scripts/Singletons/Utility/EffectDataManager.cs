@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static GameDefine;
 
 public class EffectDataManager : SingletonT<EffectDataManager>
 {
@@ -166,5 +167,58 @@ public class EffectDataManager : SingletonT<EffectDataManager>
             index = (index) + (1);
         }
         return;
+    }
+
+    public void SetGraphicQualityPrefab(EGRAPHIC_QUALITY_TYPE EODEHPPLFGM, bool DOBFMMNCNDE)
+    {
+        bool bVar1;
+        int iVar2;
+        EffectData pDVar3;
+        GameObject pGVar4;
+        int iVar5;
+
+        if (DOBFMMNCNDE)
+        {
+            iVar5 = 0;
+            while (true)
+            {
+                iVar2 = this.OLOFHJLHGEM.Count;
+                if ((iVar2) <= (iVar5))
+                {
+                    break;
+                }
+                pDVar3 = this.OLOFHJLHGEM[iVar5];
+                pGVar4 = pDVar3.gameObject;
+                bVar1 = pGVar4.activeSelf;
+                pDVar3 = this.OLOFHJLHGEM[iVar5];
+                pDVar3.HideObject_GraphicQualityOption.ResetChildObjectActiveByGraphicQualityOption(EODEHPPLFGM);
+                pDVar3 = this.OLOFHJLHGEM[iVar5];
+                pGVar4 = pDVar3.gameObject;
+                UtilityClass.SetActiveSafe(pGVar4, bVar1);
+                iVar5 = (iVar5) + (1);
+            }
+        }
+        iVar5 = 0;
+        while (true)
+        {
+            iVar2 = this.CNFJKFALCAL.Count;
+            if ((iVar2) <= (iVar5))
+            {
+                return;
+            }
+            var pDVar3_1 = this.CNFJKFALCAL[iVar5];
+            pGVar4 = pDVar3_1.gameObject;
+            bVar1 = pGVar4.activeSelf;
+            pDVar3_1 = this.CNFJKFALCAL[iVar5];
+            if ((pDVar3_1.HideObject_GraphicQualityOption) == (null))
+            {
+                break;
+            }
+            pDVar3_1.HideObject_GraphicQualityOption.ResetChildObjectActiveByGraphicQualityOption(EODEHPPLFGM);
+            pDVar3_1 = this.CNFJKFALCAL[iVar5];
+            pGVar4 = pDVar3_1.gameObject;
+            UtilityClass.SetActiveSafe(pGVar4, bVar1);
+            iVar5 = (iVar5) + (1);
+        }
     }
 }

@@ -9988,7 +9988,7 @@ Load_LocalTableData_Binary_Top:
                     pSVar8 = pSVar14.Split(separator);
                     if ((pSVar8) == (null))
                     {
-                        pSVar12 = String.Empty;
+                        pSVar12 = string.Empty;
                         pSVar14 = pSVar12;
                     }
                     else
@@ -9996,7 +9996,7 @@ Load_LocalTableData_Binary_Top:
                         pSVar12 = pSVar8[0];
                         if ((pSVar8.Length) < (2))
                         {
-                            pSVar14 = null;
+                            pSVar14 = string.Empty;
                         }
                         else
                         {
@@ -15764,9 +15764,10 @@ Load_LocalTableData_Binary_Top:
                 ppSVar6.mSubTitleDescriptionStr = pSVar5;
                 ppSVar6.mDescriptionIDStr = this_01;
                 ppSVar6.mDescritionStr = CJKIHDINGAE;
-                uVar8 = (uVar8) + (1);
                 ppSVar6.mSpriteStr = pSVar10;
                 ppSVar6.mAtlasStr = pSVar9;
+                GStack_88.mInnerDataArray[uVar8] = ppSVar6;
+                uVar8 = (uVar8) + (1);
             } while ((uVar8) != (5));
             pDVar7 = this.GJMFBGLICOL;
             iVar2 = this_00[index];

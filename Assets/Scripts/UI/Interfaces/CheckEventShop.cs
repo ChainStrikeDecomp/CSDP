@@ -18,28 +18,43 @@ public class CheckEventShop : ICheckEventShop
         this_00 = TableManager.Instance;
         GVar3 = this_00.GetGameInfo(0x497c9, 0);
         local_38 = new();
-        Inlined.FUN_013a39e8(ref local_38, local_28.Year, local_28.Month, GVar3.mValue03);
+        Inlined.FUN_013a39e8(ref local_38, local_28.Year, local_28.Month, GVar3.mValue01);
         this.DKCCNGAEHIF = local_38;
         return;
     }
 
     public TimeSpan GetEventShopRemainTime()
     {
-        throw new NotImplementedException();
+        DateTime d2;
+        TimeSpan TVar1;
+        DateTime d1;
+
+        d1 = this.DKCCNGAEHIF;
+        d2 = ServerTimeInfo.GetServerCurrentTime(true);
+        TVar1 = d1 - d2;
+        return TVar1;
     }
 
     public bool IsAbleToGetEventCash()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TimeSpan t1;
+
+        t1 = this.GetEventShopRemainTime();
+        bVar1 = t1 > TimeSpan.Zero;
+        return bVar1;
     }
 
     public bool IsAbleToUseShop()
     {
-        throw new NotImplementedException();
+        return true;
     }
 
     public void SetEndTime(long INDNKFEEBAG)
     {
-        throw new NotImplementedException();
+        DateTime DVar1;
+        DVar1 = ServerTimeInfo.GetTimeStamp(INDNKFEEBAG, true);
+        this.DKCCNGAEHIF = DVar1;
+        return;
     }
 }

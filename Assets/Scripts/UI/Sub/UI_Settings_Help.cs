@@ -246,48 +246,51 @@ public class UI_Settings_Help : BaseSubUI
                         UtilityClass.SetActiveSafe(pGVar10, false);
                         fVar24 = (fVar24) + (this.ODAMIKCNFEE.padding.y);
                     }
-                    pGVar8 = FHHJKAKFHGM.mInnerDataArray;
-                    pSVar11 = pGVar8[lVar13].mSpriteStr;
-                    bVar2 = pSVar11.Equals("help-07");
-                    if (bVar2)
-                    {
-                        this_01 = UIManager.Instance;
-                        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Settings_Help_Direction) as UI_Settings_Help_Direction;
-                        pTVar5 = this_02.transform;
-                        pGVar9 = this.GGKFPPENNDG;
-                        value_00 = pGVar9[uVar12].transform;
-                        pTVar5.parent = value_00;
-                        pTVar5 = this_02.transform;
-                        VVar26 = Vector3.one;
-                        pTVar5.localScale = VVar26;
-                        pTVar5 = this_02.transform;
-                        VVar26 = Vector3.zero;
-                        pTVar5.localPosition = VVar26;
-                        pGVar9 = this.HIJFIMFOGDD;
-                        pGVar10 = pGVar9[uVar12];
-                    }
                     else
                     {
-                        pGVar9 = this.HIJFIMFOGDD;
-                        this_03 = pGVar9[uVar12].GetComponent<UISprite>();
                         pGVar8 = FHHJKAKFHGM.mInnerDataArray;
-                        pSVar11 = pGVar8[lVar13].mAtlasStr;
-                        LNENGBAHBKI = UIUtilityClass.LoadAtlas(pSVar11);
-                        this_03.atlas = LNENGBAHBKI;
-                        pGVar8 = FHHJKAKFHGM.mInnerDataArray;
-                        this_03.spriteName = pGVar8[lVar13].mSpriteStr;
-                        this_03.keepAspectRatio = 0;
-                        this_03.MakePixelPerfect();
-                        this_03.keepAspectRatio = UIWidget.AspectRatioSource.BasedOnWidth;
-                        this_03.width = 0x290;
-                        pGVar9 = this.HIJFIMFOGDD;
-                        pUVar6 = pGVar9[uVar12].GetComponent<BoxCollider>();
-                        VVar26 = pUVar6.size;
-                        pGVar9 = this.GGKFPPENNDG;
-                        pGVar10 = pGVar9[uVar12];
-                        fVar24 = (fVar24) + (VVar26.y);
+                        pSVar11 = pGVar8[lVar13].mSpriteStr;
+                        bVar2 = pSVar11.Equals("help-07");
+                        if (bVar2)
+                        {
+                            this_01 = UIManager.Instance;
+                            this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Settings_Help_Direction) as UI_Settings_Help_Direction;
+                            pTVar5 = this_02.transform;
+                            pGVar9 = this.GGKFPPENNDG;
+                            value_00 = pGVar9[uVar12].transform;
+                            pTVar5.parent = value_00;
+                            pTVar5 = this_02.transform;
+                            VVar26 = Vector3.one;
+                            pTVar5.localScale = VVar26;
+                            pTVar5 = this_02.transform;
+                            VVar26 = Vector3.zero;
+                            pTVar5.localPosition = VVar26;
+                            pGVar9 = this.HIJFIMFOGDD;
+                            pGVar10 = pGVar9[uVar12];
+                        }
+                        else
+                        {
+                            pGVar9 = this.HIJFIMFOGDD;
+                            this_03 = pGVar9[uVar12].GetComponent<UISprite>();
+                            pGVar8 = FHHJKAKFHGM.mInnerDataArray;
+                            pSVar11 = pGVar8[lVar13].mAtlasStr;
+                            LNENGBAHBKI = UIUtilityClass.LoadAtlas(pSVar11);
+                            this_03.atlas = LNENGBAHBKI;
+                            pGVar8 = FHHJKAKFHGM.mInnerDataArray;
+                            this_03.spriteName = pGVar8[lVar13].mSpriteStr;
+                            this_03.keepAspectRatio = 0;
+                            this_03.MakePixelPerfect();
+                            this_03.keepAspectRatio = UIWidget.AspectRatioSource.BasedOnWidth;
+                            this_03.width = 0x290;
+                            pGVar9 = this.HIJFIMFOGDD;
+                            pUVar6 = pGVar9[uVar12].GetComponent<BoxCollider>();
+                            VVar26 = pUVar6.size;
+                            pGVar9 = this.GGKFPPENNDG;
+                            pGVar10 = pGVar9[uVar12];
+                            fVar24 = (fVar24) + (VVar26.y);
+                        }
+                        UtilityClass.SetActiveSafe(pGVar10, false);
                     }
-                    UtilityClass.SetActiveSafe(pGVar10, false);
                 }
                 uVar12 = (uVar12) + (1);
                 lVar13 = (lVar13) + (1);
@@ -552,7 +555,7 @@ public class UI_Settings_Help : BaseSubUI
             this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Settings_Help);
             return;
         });
-        pTVar3 = pUVar7.transform;
+        pTVar3 = pUVar7_1.transform;
         pTVar3 = pTVar3.Find("Label");
         pUVar4 = pTVar3.GetComponent<UILabel>();
         pTVar5 = TableManager.Instance;

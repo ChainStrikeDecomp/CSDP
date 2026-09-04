@@ -11,4 +11,8 @@ public class Achievement
     internal static void Clear(int v)
     {
     }
+
+    internal static void Increment(int i, int v)
+    {
+    }
 }
