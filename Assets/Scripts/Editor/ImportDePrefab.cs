@@ -169,7 +169,7 @@ public class ImportDePrefab : EditorWindow
         Debug.Log($"Start unguided asset deprefab with input path {inputFile}");
 
         if (!File.Exists(inputFile))
-            throw new Exception("Input file for deprefab does not exist.");
+            throw new Exception($"Input file {input} for deprefab does not exist.");
 
         CheckDependencies();
 
@@ -179,7 +179,7 @@ public class ImportDePrefab : EditorWindow
             {
                 Debug.LogWarning(line);
             }
-            throw new Exception("Prefab has unmet dependencies, unguided deprefab cannot proceed.");
+            throw new Exception($"Prefab {input} has unmet dependencies, unguided deprefab cannot proceed.");
         }
 
         var newObject = DoPrefabRebuild(root);
