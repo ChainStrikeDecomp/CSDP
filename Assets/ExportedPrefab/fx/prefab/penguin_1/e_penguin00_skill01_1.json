@@ -1,0 +1,1752 @@
+{
+    "assetName": "e_penguin00_skill01_1",
+    "collection": "ce8200e6e70c2794dae378254f9c3846",
+    "pathId": "14",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "ce8200e6e70c2794dae378254f9c3846",
+            "pathId": "3",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "trail",
+                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                    "pathId": "11",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "trail00_b_1",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "8",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "35",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.06748497)",
+                                        "m_LocalRotation.y": "float(-0.74187773)",
+                                        "m_LocalRotation.z": "float(-0.08954897)",
+                                        "m_LocalRotation.w": "float(0.66109324)",
+                                        "m_LocalPosition.x": "float(0.237)",
+                                        "m_LocalPosition.y": "float(0.077)",
+                                        "m_LocalPosition.z": "float(-0.483)",
+                                        "m_LocalScale.x": "float(1.1)",
+                                        "m_LocalScale.y": "float(0.35)",
+                                        "m_LocalScale.z": "float(1.1)",
+                                        "m_LocalEulerAnglesHint.x": "float(158.33736)",
+                                        "m_LocalEulerAnglesHint.y": "float(83.21043)",
+                                        "m_LocalEulerAnglesHint.z": "float(171.11037)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "55",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "44",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_penguin00_skill02_1_trail01, fx/material/e_m_penguin00_skill02_1_trail01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_penguin00_skill02_1_trail01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(0.24264705, 1, 0.9686611, 0.5019608)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_line_4_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_4, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive_2side",
+                                        "shaderFileName": "fx_additive_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail00_b_2",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "10",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "33",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.06748497)",
+                                        "m_LocalRotation.y": "float(-0.74187773)",
+                                        "m_LocalRotation.z": "float(-0.08954897)",
+                                        "m_LocalRotation.w": "float(0.66109324)",
+                                        "m_LocalPosition.x": "float(0.121)",
+                                        "m_LocalPosition.y": "float(0.103)",
+                                        "m_LocalPosition.z": "float(-0.465)",
+                                        "m_LocalScale.x": "float(1.15)",
+                                        "m_LocalScale.y": "float(0.4)",
+                                        "m_LocalScale.z": "float(1.15)",
+                                        "m_LocalEulerAnglesHint.x": "float(158.33736)",
+                                        "m_LocalEulerAnglesHint.y": "float(83.21043)",
+                                        "m_LocalEulerAnglesHint.z": "float(171.11037)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "60",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "42",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_penguin00_skill02_1_trail01, fx/material/e_m_penguin00_skill02_1_trail01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_penguin00_skill02_1_trail01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(0.24264705, 1, 0.9686611, 0.5019608)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_line_4_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_4, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive_2side",
+                                        "shaderFileName": "fx_additive_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail00_b_3",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "7",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "36",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.06748497)",
+                                        "m_LocalRotation.y": "float(-0.74187773)",
+                                        "m_LocalRotation.z": "float(-0.08954897)",
+                                        "m_LocalRotation.w": "float(0.66109324)",
+                                        "m_LocalPosition.x": "float(0.001)",
+                                        "m_LocalPosition.y": "float(0.131)",
+                                        "m_LocalPosition.z": "float(-0.51)",
+                                        "m_LocalScale.x": "float(1.1)",
+                                        "m_LocalScale.y": "float(0.35)",
+                                        "m_LocalScale.z": "float(1.1)",
+                                        "m_LocalEulerAnglesHint.x": "float(158.33736)",
+                                        "m_LocalEulerAnglesHint.y": "float(83.21043)",
+                                        "m_LocalEulerAnglesHint.z": "float(171.11037)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "59",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "43",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_penguin00_skill02_1_trail01, fx/material/e_m_penguin00_skill02_1_trail01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_penguin00_skill02_1_trail01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(0.24264705, 1, 0.9686611, 0.5019608)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_line_4_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_4, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive_2side",
+                                        "shaderFileName": "fx_additive_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail00_a_1",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "1",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "21",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.06748497)",
+                                        "m_LocalRotation.y": "float(-0.74187773)",
+                                        "m_LocalRotation.z": "float(-0.08954897)",
+                                        "m_LocalRotation.w": "float(0.66109324)",
+                                        "m_LocalPosition.x": "float(0.237)",
+                                        "m_LocalPosition.y": "float(0.077)",
+                                        "m_LocalPosition.z": "float(-0.483)",
+                                        "m_LocalScale.x": "float(1.1)",
+                                        "m_LocalScale.y": "float(0.3)",
+                                        "m_LocalScale.z": "float(1.1)",
+                                        "m_LocalEulerAnglesHint.x": "float(158.33736)",
+                                        "m_LocalEulerAnglesHint.y": "float(83.21043)",
+                                        "m_LocalEulerAnglesHint.z": "float(171.11037)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "50",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "40",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_penguin00_skill02_1_trail02, fx/material/e_m_penguin00_skill02_1_trail02, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_penguin00_skill02_1_trail02",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(0.08012544, 0.34894547, 0.5735294, 0.5019608)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1.2)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_light_trail01, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_spark_0006, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlended_2side",
+                                        "shaderFileName": "fx_alphablend_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail00_a_2",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "13",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "28",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.06748497)",
+                                        "m_LocalRotation.y": "float(-0.74187773)",
+                                        "m_LocalRotation.z": "float(-0.08954897)",
+                                        "m_LocalRotation.w": "float(0.66109324)",
+                                        "m_LocalPosition.x": "float(0.121)",
+                                        "m_LocalPosition.y": "float(0.103)",
+                                        "m_LocalPosition.z": "float(-0.465)",
+                                        "m_LocalScale.x": "float(1.15)",
+                                        "m_LocalScale.y": "float(0.35)",
+                                        "m_LocalScale.z": "float(1.15)",
+                                        "m_LocalEulerAnglesHint.x": "float(158.33736)",
+                                        "m_LocalEulerAnglesHint.y": "float(83.21043)",
+                                        "m_LocalEulerAnglesHint.z": "float(171.11037)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "52",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "38",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_penguin00_skill02_1_trail02, fx/material/e_m_penguin00_skill02_1_trail02, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_penguin00_skill02_1_trail02",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(0.08012544, 0.34894547, 0.5735294, 0.5019608)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1.2)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_light_trail01, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_spark_0006, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlended_2side",
+                                        "shaderFileName": "fx_alphablend_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail00_a_3",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "16",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "19",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.06748497)",
+                                        "m_LocalRotation.y": "float(-0.74187773)",
+                                        "m_LocalRotation.z": "float(-0.08954897)",
+                                        "m_LocalRotation.w": "float(0.66109324)",
+                                        "m_LocalPosition.x": "float(0.001)",
+                                        "m_LocalPosition.y": "float(0.131)",
+                                        "m_LocalPosition.z": "float(-0.51)",
+                                        "m_LocalScale.x": "float(1.1)",
+                                        "m_LocalScale.y": "float(0.3)",
+                                        "m_LocalScale.z": "float(1.1)",
+                                        "m_LocalEulerAnglesHint.x": "float(158.33736)",
+                                        "m_LocalEulerAnglesHint.y": "float(83.21043)",
+                                        "m_LocalEulerAnglesHint.z": "float(171.11037)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "49",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "41",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_penguin00_skill02_1_trail02, fx/material/e_m_penguin00_skill02_1_trail02, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_penguin00_skill02_1_trail02",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(0.08012544, 0.34894547, 0.5735294, 0.5019608)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1.2)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_light_trail01, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_spark_0006, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlended_2side",
+                                        "shaderFileName": "fx_alphablend_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "30",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "int(-0)",
+                                "m_LocalRotation.y": "int(-0)",
+                                "m_LocalRotation.z": "int(-0)",
+                                "m_LocalRotation.w": "int(1)",
+                                "m_LocalPosition.x": "float(0.243)",
+                                "m_LocalPosition.y": "float(0.813)",
+                                "m_LocalPosition.z": "float(0.624)",
+                                "m_LocalScale.x": "int(1)",
+                                "m_LocalScale.y": "int(1)",
+                                "m_LocalScale.z": "int(1)",
+                                "m_LocalEulerAnglesHint.x": "int(0)",
+                                "m_LocalEulerAnglesHint.y": "int(0)",
+                                "m_LocalEulerAnglesHint.z": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                },
+                {
+                    "assetName": "weapon",
+                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                    "pathId": "2",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "e_mh_penguin_weapon_0",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "17",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [
+                                {
+                                    "assetName": "e_mh_penguin_weapon",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "18",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "29",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(-0.7071068)",
+                                                "m_LocalRotation.y": "int(0)",
+                                                "m_LocalRotation.z": "int(0)",
+                                                "m_LocalRotation.w": "float(0.7071067)",
+                                                "m_LocalPosition.x": "float(-0.17689058)",
+                                                "m_LocalPosition.y": "float(0.042605937)",
+                                                "m_LocalPosition.z": "float(7.450581E-09)",
+                                                "m_LocalScale.x": "int(1)",
+                                                "m_LocalScale.y": "int(1)",
+                                                "m_LocalScale.z": "int(1)",
+                                                "m_LocalEulerAnglesHint.x": "float(-90.00001)",
+                                                "m_LocalEulerAnglesHint.y": "int(-0)",
+                                                "m_LocalEulerAnglesHint.z": "int(0)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshFilter",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "53",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Mesh": "asset(e_mh_penguin_weapon, fx/mesh/e_mh_penguin_weapon, Mesh_2018_3, asset)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshRenderer",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "45",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Enabled": "bool(true)",
+                                                "m_CastShadows": "int(0)",
+                                                "m_ReceiveShadows": "int(0)",
+                                                "m_DynamicOccludee": "int(1)",
+                                                "m_MotionVectors": "int(0)",
+                                                "m_LightProbeUsage": "int(1)",
+                                                "m_ReflectionProbeUsage": "int(1)",
+                                                "m_RenderingLayerMask": "int(1)",
+                                                "m_RendererPriority": "int(0)",
+                                                "m_Materials[0]": "asset(e_m_penguin00_skill01_1_weapon00, fx/material/e_m_penguin00_skill01_1_weapon00, Material_2018_3, mat)",
+                                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                                "m_ScaleInLightmap": "int(1)",
+                                                "m_PreserveUVs": "bool(false)",
+                                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                                "m_ImportantGI": "bool(false)",
+                                                "m_StitchLightmapSeams": "bool(false)",
+                                                "m_SelectedEditorRenderState": "int(3)",
+                                                "m_MinimumChartSize": "int(4)",
+                                                "m_AutoUVMaxDistance": "float(0.5)",
+                                                "m_AutoUVMaxAngle": "int(89)",
+                                                "m_SortingLayerID": "int(0)",
+                                                "m_SortingLayer": "int(0)",
+                                                "m_SortingOrder": "int(0)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": [
+                                        {
+                                            "material": {
+                                                "materialName": "e_m_penguin00_skill01_1_weapon00",
+                                                "materialPath": "fx/material",
+                                                "materialOverrides": {
+                                                    "_Color": "color(0.588, 0.588, 0.588, 1)",
+                                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                                    "_LineColor": "color(1, 1, 1, 1)",
+                                                    "_OverlayColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_RimColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_SubColor": "color(0.5, 0.5, 0.5, 0.5)",
+                                                    "_TintColor": "color(1, 1, 1, 0.5019608)",
+                                                    "_BlurFactor": "float(0)",
+                                                    "_BumpScale": "float(1)",
+                                                    "_ColorStrength": "float(1)",
+                                                    "_Curve": "float(0)",
+                                                    "_CutOutLightCore": "float(0)",
+                                                    "_Cutoff": "float(0.5)",
+                                                    "_DepthX": "float(0.1)",
+                                                    "_DepthY": "float(0)",
+                                                    "_DepthZ": "float(0.1)",
+                                                    "_DetailNormalMapScale": "float(1)",
+                                                    "_Dimmed": "float(1)",
+                                                    "_DispScrollSpeedX": "float(0)",
+                                                    "_DispScrollSpeedY": "float(0)",
+                                                    "_DissolveVal": "float(1.2)",
+                                                    "_DstBlend": "float(0)",
+                                                    "_GlossMapScale": "float(1)",
+                                                    "_Glossiness": "float(0.5)",
+                                                    "_GlossyReflections": "float(1)",
+                                                    "_LineWidth": "float(0.05)",
+                                                    "_Metallic": "float(0)",
+                                                    "_Mode": "float(0)",
+                                                    "_OcclusionStrength": "float(1)",
+                                                    "_Parallax": "float(0.02)",
+                                                    "_ReflectionIntensity": "float(0.159)",
+                                                    "_RefractionIntensity": "float(0)",
+                                                    "_SmoothnessTextureChannel": "float(0)",
+                                                    "_SpecularHighlights": "float(1)",
+                                                    "_Speed": "float(1)",
+                                                    "_SrcBlend": "float(1)",
+                                                    "_SubStrength": "float(1)",
+                                                    "_TintStrength": "float(1)",
+                                                    "_UVSec": "float(0)",
+                                                    "_XScrollSpeed": "float(0)",
+                                                    "_YScrollSpeed": "float(0)",
+                                                    "_ZWrite": "float(1)",
+                                                    "_ZeroHeight": "float(0)",
+                                                    "_isToggled": "float(1)",
+                                                    "_MainTex": "texture(e_t_penguin00_skill01_weapon00, 1, 1, 0, 0)"
+                                                }
+                                            },
+                                            "shader": {
+                                                "shaderName": "UP/01_Bg_alphablend",
+                                                "shaderFileName": "bg_alphablend",
+                                                "shaderPath": "shader/bg",
+                                                "shaderProperties": {
+                                                    "_MainTex": "2D",
+                                                    "_Color": "Color",
+                                                    "_Dimmed": "Range(0, 1)"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "assetName": "e_mh_penguin_weapon001",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "6",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "22",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(-0.7071068)",
+                                                "m_LocalRotation.y": "int(0)",
+                                                "m_LocalRotation.z": "int(0)",
+                                                "m_LocalRotation.w": "float(0.7071067)",
+                                                "m_LocalPosition.x": "float(-0.17699762)",
+                                                "m_LocalPosition.y": "float(0.044223413)",
+                                                "m_LocalPosition.z": "float(6.92904E-07)",
+                                                "m_LocalScale.x": "int(1)",
+                                                "m_LocalScale.y": "int(1)",
+                                                "m_LocalScale.z": "int(1)",
+                                                "m_LocalEulerAnglesHint.x": "float(-90.00001)",
+                                                "m_LocalEulerAnglesHint.y": "int(-0)",
+                                                "m_LocalEulerAnglesHint.z": "int(0)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshFilter",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "56",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Mesh": "asset(e_mh_penguin_weapon001, fx/mesh/e_mh_penguin_weapon001, Mesh_2018_3, asset)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshRenderer",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "46",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Enabled": "bool(true)",
+                                                "m_CastShadows": "int(0)",
+                                                "m_ReceiveShadows": "int(0)",
+                                                "m_DynamicOccludee": "int(1)",
+                                                "m_MotionVectors": "int(0)",
+                                                "m_LightProbeUsage": "int(1)",
+                                                "m_ReflectionProbeUsage": "int(1)",
+                                                "m_RenderingLayerMask": "int(1)",
+                                                "m_RendererPriority": "int(0)",
+                                                "m_Materials[0]": "asset(e_m_penguin00_skill01_1_weapon01, fx/material/e_m_penguin00_skill01_1_weapon01, Material_2018_3, mat)",
+                                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                                "m_ScaleInLightmap": "int(1)",
+                                                "m_PreserveUVs": "bool(false)",
+                                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                                "m_ImportantGI": "bool(false)",
+                                                "m_StitchLightmapSeams": "bool(false)",
+                                                "m_SelectedEditorRenderState": "int(3)",
+                                                "m_MinimumChartSize": "int(4)",
+                                                "m_AutoUVMaxDistance": "float(0.5)",
+                                                "m_AutoUVMaxAngle": "int(89)",
+                                                "m_SortingLayerID": "int(0)",
+                                                "m_SortingLayer": "int(0)",
+                                                "m_SortingOrder": "int(0)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": [
+                                        {
+                                            "material": {
+                                                "materialName": "e_m_penguin00_skill01_1_weapon01",
+                                                "materialPath": "fx/material",
+                                                "materialOverrides": {
+                                                    "_Color": "color(0.588, 0.588, 0.588, 1)",
+                                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                                    "_LineColor": "color(1, 1, 1, 1)",
+                                                    "_OverlayColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_RimColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_SubColor": "color(0.5, 0.5, 0.5, 0.5)",
+                                                    "_TintColor": "color(0.015138423, 0.06410343, 1, 1)",
+                                                    "_BumpScale": "float(1)",
+                                                    "_ColorStrength": "float(3)",
+                                                    "_CutOutLightCore": "float(0)",
+                                                    "_Cutoff": "float(0.5)",
+                                                    "_DetailNormalMapScale": "float(1)",
+                                                    "_Dimmed": "float(1)",
+                                                    "_DispScrollSpeedX": "float(0)",
+                                                    "_DispScrollSpeedY": "float(0)",
+                                                    "_DissolveVal": "float(1.2)",
+                                                    "_DstBlend": "float(0)",
+                                                    "_GlossMapScale": "float(1)",
+                                                    "_Glossiness": "float(0.5)",
+                                                    "_GlossyReflections": "float(1)",
+                                                    "_LineWidth": "float(0.1)",
+                                                    "_Metallic": "float(0)",
+                                                    "_Mode": "float(0)",
+                                                    "_OcclusionStrength": "float(1)",
+                                                    "_Parallax": "float(0.02)",
+                                                    "_ReflectionIntensity": "float(0.1)",
+                                                    "_RefractionIntensity": "float(0.1)",
+                                                    "_SmoothnessTextureChannel": "float(0)",
+                                                    "_SpecularHighlights": "float(1)",
+                                                    "_SrcBlend": "float(1)",
+                                                    "_SubStrength": "float(1)",
+                                                    "_TintStrength": "float(2)",
+                                                    "_UVSec": "float(0)",
+                                                    "_XScrollSpeed": "float(0)",
+                                                    "_YScrollSpeed": "float(1)",
+                                                    "_ZWrite": "float(1)",
+                                                    "_isToggled": "float(1)",
+                                                    "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                                    "_MainTex": "texture(e_t_penguin00_skill01_weapon00, 1, 1, 0, 0)"
+                                                }
+                                            },
+                                            "shader": {
+                                                "shaderName": "UP_FX/additive+10_2side",
+                                                "shaderFileName": "fx_additive+10_2side",
+                                                "shaderPath": "shader/fx",
+                                                "shaderProperties": {
+                                                    "_TintColor": "Color",
+                                                    "_ColorStrength": "Float",
+                                                    "_MainTex": "2D",
+                                                    "_AlphaTex": "2D",
+                                                    "_Dimmed": "Range(0, 1)"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "assetName": "e_mh_penguin_weapon002",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "4",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "32",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(-0.7071069)",
+                                                "m_LocalRotation.y": "int(-0)",
+                                                "m_LocalRotation.z": "float(-3.1664964E-08)",
+                                                "m_LocalRotation.w": "float(0.70710677)",
+                                                "m_LocalPosition.x": "float(-0.17699769)",
+                                                "m_LocalPosition.y": "float(0.044223472)",
+                                                "m_LocalPosition.z": "float(6.9104135E-07)",
+                                                "m_LocalScale.x": "float(1.0000007)",
+                                                "m_LocalScale.y": "float(1.0000008)",
+                                                "m_LocalScale.z": "int(1)",
+                                                "m_LocalEulerAnglesHint.x": "float(-90.00001)",
+                                                "m_LocalEulerAnglesHint.y": "float(2.5657637E-06)",
+                                                "m_LocalEulerAnglesHint.z": "float(2.5657632E-06)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshFilter",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "51",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Mesh": "asset(e_mh_penguin_weapon001, fx/mesh/e_mh_penguin_weapon001, Mesh_2018_3, asset)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshRenderer",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "48",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Enabled": "bool(true)",
+                                                "m_CastShadows": "int(0)",
+                                                "m_ReceiveShadows": "int(0)",
+                                                "m_DynamicOccludee": "int(1)",
+                                                "m_MotionVectors": "int(0)",
+                                                "m_LightProbeUsage": "int(1)",
+                                                "m_ReflectionProbeUsage": "int(1)",
+                                                "m_RenderingLayerMask": "int(1)",
+                                                "m_RendererPriority": "int(0)",
+                                                "m_Materials[0]": "asset(e_m_penguin00_skill01_1_weapon01, fx/material/e_m_penguin00_skill01_1_weapon01, Material_2018_3, mat)",
+                                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                                "m_ScaleInLightmap": "int(1)",
+                                                "m_PreserveUVs": "bool(false)",
+                                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                                "m_ImportantGI": "bool(false)",
+                                                "m_StitchLightmapSeams": "bool(false)",
+                                                "m_SelectedEditorRenderState": "int(3)",
+                                                "m_MinimumChartSize": "int(4)",
+                                                "m_AutoUVMaxDistance": "float(0.5)",
+                                                "m_AutoUVMaxAngle": "int(89)",
+                                                "m_SortingLayerID": "int(0)",
+                                                "m_SortingLayer": "int(0)",
+                                                "m_SortingOrder": "int(0)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": [
+                                        {
+                                            "material": {
+                                                "materialName": "e_m_penguin00_skill01_1_weapon01",
+                                                "materialPath": "fx/material",
+                                                "materialOverrides": {
+                                                    "_Color": "color(0.588, 0.588, 0.588, 1)",
+                                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                                    "_LineColor": "color(1, 1, 1, 1)",
+                                                    "_OverlayColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_RimColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_SubColor": "color(0.5, 0.5, 0.5, 0.5)",
+                                                    "_TintColor": "color(0.015138423, 0.06410343, 1, 1)",
+                                                    "_BumpScale": "float(1)",
+                                                    "_ColorStrength": "float(3)",
+                                                    "_CutOutLightCore": "float(0)",
+                                                    "_Cutoff": "float(0.5)",
+                                                    "_DetailNormalMapScale": "float(1)",
+                                                    "_Dimmed": "float(1)",
+                                                    "_DispScrollSpeedX": "float(0)",
+                                                    "_DispScrollSpeedY": "float(0)",
+                                                    "_DissolveVal": "float(1.2)",
+                                                    "_DstBlend": "float(0)",
+                                                    "_GlossMapScale": "float(1)",
+                                                    "_Glossiness": "float(0.5)",
+                                                    "_GlossyReflections": "float(1)",
+                                                    "_LineWidth": "float(0.1)",
+                                                    "_Metallic": "float(0)",
+                                                    "_Mode": "float(0)",
+                                                    "_OcclusionStrength": "float(1)",
+                                                    "_Parallax": "float(0.02)",
+                                                    "_ReflectionIntensity": "float(0.1)",
+                                                    "_RefractionIntensity": "float(0.1)",
+                                                    "_SmoothnessTextureChannel": "float(0)",
+                                                    "_SpecularHighlights": "float(1)",
+                                                    "_SrcBlend": "float(1)",
+                                                    "_SubStrength": "float(1)",
+                                                    "_TintStrength": "float(2)",
+                                                    "_UVSec": "float(0)",
+                                                    "_XScrollSpeed": "float(0)",
+                                                    "_YScrollSpeed": "float(1)",
+                                                    "_ZWrite": "float(1)",
+                                                    "_isToggled": "float(1)",
+                                                    "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                                    "_MainTex": "texture(e_t_penguin00_skill01_weapon00, 1, 1, 0, 0)"
+                                                }
+                                            },
+                                            "shader": {
+                                                "shaderName": "UP_FX/additive+10_2side",
+                                                "shaderFileName": "fx_additive+10_2side",
+                                                "shaderPath": "shader/fx",
+                                                "shaderProperties": {
+                                                    "_TintColor": "Color",
+                                                    "_ColorStrength": "Float",
+                                                    "_MainTex": "2D",
+                                                    "_AlphaTex": "2D",
+                                                    "_Dimmed": "Range(0, 1)"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "23",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(0.7097869)",
+                                        "m_LocalRotation.y": "float(-0.122945234)",
+                                        "m_LocalRotation.z": "float(-0.69247013)",
+                                        "m_LocalRotation.w": "float(0.039651573)",
+                                        "m_LocalPosition.x": "float(0.023)",
+                                        "m_LocalPosition.y": "float(0.134)",
+                                        "m_LocalPosition.z": "float(-0.185)",
+                                        "m_LocalScale.x": "int(1)",
+                                        "m_LocalScale.y": "int(1)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "float(99.47851)",
+                                        "m_LocalEulerAnglesHint.y": "float(-76.720825)",
+                                        "m_LocalEulerAnglesHint.z": "float(87.3202)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": []
+                        },
+                        {
+                            "assetName": "e_mh_penguin_weapon_1",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "5",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [
+                                {
+                                    "assetName": "e_mh_penguin_weapon",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "9",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "27",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(-0.7071068)",
+                                                "m_LocalRotation.y": "int(0)",
+                                                "m_LocalRotation.z": "int(0)",
+                                                "m_LocalRotation.w": "float(0.7071067)",
+                                                "m_LocalPosition.x": "float(-0.17689058)",
+                                                "m_LocalPosition.y": "float(0.042605937)",
+                                                "m_LocalPosition.z": "float(7.450581E-09)",
+                                                "m_LocalScale.x": "int(1)",
+                                                "m_LocalScale.y": "int(1)",
+                                                "m_LocalScale.z": "int(1)",
+                                                "m_LocalEulerAnglesHint.x": "float(-90.00001)",
+                                                "m_LocalEulerAnglesHint.y": "int(-0)",
+                                                "m_LocalEulerAnglesHint.z": "int(0)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshFilter",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "54",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Mesh": "asset(e_mh_penguin_weapon, fx/mesh/e_mh_penguin_weapon, Mesh_2018_3, asset)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshRenderer",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "39",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Enabled": "bool(true)",
+                                                "m_CastShadows": "int(0)",
+                                                "m_ReceiveShadows": "int(0)",
+                                                "m_DynamicOccludee": "int(1)",
+                                                "m_MotionVectors": "int(0)",
+                                                "m_LightProbeUsage": "int(1)",
+                                                "m_ReflectionProbeUsage": "int(1)",
+                                                "m_RenderingLayerMask": "int(1)",
+                                                "m_RendererPriority": "int(0)",
+                                                "m_Materials[0]": "asset(e_m_penguin00_skill01_1_weapon00, fx/material/e_m_penguin00_skill01_1_weapon00, Material_2018_3, mat)",
+                                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                                "m_ScaleInLightmap": "int(1)",
+                                                "m_PreserveUVs": "bool(false)",
+                                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                                "m_ImportantGI": "bool(false)",
+                                                "m_StitchLightmapSeams": "bool(false)",
+                                                "m_SelectedEditorRenderState": "int(3)",
+                                                "m_MinimumChartSize": "int(4)",
+                                                "m_AutoUVMaxDistance": "float(0.5)",
+                                                "m_AutoUVMaxAngle": "int(89)",
+                                                "m_SortingLayerID": "int(0)",
+                                                "m_SortingLayer": "int(0)",
+                                                "m_SortingOrder": "int(0)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": [
+                                        {
+                                            "material": {
+                                                "materialName": "e_m_penguin00_skill01_1_weapon00",
+                                                "materialPath": "fx/material",
+                                                "materialOverrides": {
+                                                    "_Color": "color(0.588, 0.588, 0.588, 1)",
+                                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                                    "_LineColor": "color(1, 1, 1, 1)",
+                                                    "_OverlayColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_RimColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_SubColor": "color(0.5, 0.5, 0.5, 0.5)",
+                                                    "_TintColor": "color(1, 1, 1, 0.5019608)",
+                                                    "_BlurFactor": "float(0)",
+                                                    "_BumpScale": "float(1)",
+                                                    "_ColorStrength": "float(1)",
+                                                    "_Curve": "float(0)",
+                                                    "_CutOutLightCore": "float(0)",
+                                                    "_Cutoff": "float(0.5)",
+                                                    "_DepthX": "float(0.1)",
+                                                    "_DepthY": "float(0)",
+                                                    "_DepthZ": "float(0.1)",
+                                                    "_DetailNormalMapScale": "float(1)",
+                                                    "_Dimmed": "float(1)",
+                                                    "_DispScrollSpeedX": "float(0)",
+                                                    "_DispScrollSpeedY": "float(0)",
+                                                    "_DissolveVal": "float(1.2)",
+                                                    "_DstBlend": "float(0)",
+                                                    "_GlossMapScale": "float(1)",
+                                                    "_Glossiness": "float(0.5)",
+                                                    "_GlossyReflections": "float(1)",
+                                                    "_LineWidth": "float(0.05)",
+                                                    "_Metallic": "float(0)",
+                                                    "_Mode": "float(0)",
+                                                    "_OcclusionStrength": "float(1)",
+                                                    "_Parallax": "float(0.02)",
+                                                    "_ReflectionIntensity": "float(0.159)",
+                                                    "_RefractionIntensity": "float(0)",
+                                                    "_SmoothnessTextureChannel": "float(0)",
+                                                    "_SpecularHighlights": "float(1)",
+                                                    "_Speed": "float(1)",
+                                                    "_SrcBlend": "float(1)",
+                                                    "_SubStrength": "float(1)",
+                                                    "_TintStrength": "float(1)",
+                                                    "_UVSec": "float(0)",
+                                                    "_XScrollSpeed": "float(0)",
+                                                    "_YScrollSpeed": "float(0)",
+                                                    "_ZWrite": "float(1)",
+                                                    "_ZeroHeight": "float(0)",
+                                                    "_isToggled": "float(1)",
+                                                    "_MainTex": "texture(e_t_penguin00_skill01_weapon00, 1, 1, 0, 0)"
+                                                }
+                                            },
+                                            "shader": {
+                                                "shaderName": "UP/01_Bg_alphablend",
+                                                "shaderFileName": "bg_alphablend",
+                                                "shaderPath": "shader/bg",
+                                                "shaderProperties": {
+                                                    "_MainTex": "2D",
+                                                    "_Color": "Color",
+                                                    "_Dimmed": "Range(0, 1)"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "assetName": "e_mh_penguin_weapon001",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "12",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "24",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(-0.7071068)",
+                                                "m_LocalRotation.y": "int(0)",
+                                                "m_LocalRotation.z": "int(0)",
+                                                "m_LocalRotation.w": "float(0.7071067)",
+                                                "m_LocalPosition.x": "float(-0.17699762)",
+                                                "m_LocalPosition.y": "float(0.044223413)",
+                                                "m_LocalPosition.z": "float(6.92904E-07)",
+                                                "m_LocalScale.x": "int(1)",
+                                                "m_LocalScale.y": "int(1)",
+                                                "m_LocalScale.z": "int(1)",
+                                                "m_LocalEulerAnglesHint.x": "float(-90.00001)",
+                                                "m_LocalEulerAnglesHint.y": "int(-0)",
+                                                "m_LocalEulerAnglesHint.z": "int(0)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshFilter",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "57",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Mesh": "asset(e_mh_penguin_weapon001, fx/mesh/e_mh_penguin_weapon001, Mesh_2018_3, asset)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshRenderer",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "37",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Enabled": "bool(true)",
+                                                "m_CastShadows": "int(0)",
+                                                "m_ReceiveShadows": "int(0)",
+                                                "m_DynamicOccludee": "int(1)",
+                                                "m_MotionVectors": "int(0)",
+                                                "m_LightProbeUsage": "int(1)",
+                                                "m_ReflectionProbeUsage": "int(1)",
+                                                "m_RenderingLayerMask": "int(1)",
+                                                "m_RendererPriority": "int(0)",
+                                                "m_Materials[0]": "asset(e_m_penguin00_skill01_1_weapon01, fx/material/e_m_penguin00_skill01_1_weapon01, Material_2018_3, mat)",
+                                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                                "m_ScaleInLightmap": "int(1)",
+                                                "m_PreserveUVs": "bool(false)",
+                                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                                "m_ImportantGI": "bool(false)",
+                                                "m_StitchLightmapSeams": "bool(false)",
+                                                "m_SelectedEditorRenderState": "int(3)",
+                                                "m_MinimumChartSize": "int(4)",
+                                                "m_AutoUVMaxDistance": "float(0.5)",
+                                                "m_AutoUVMaxAngle": "int(89)",
+                                                "m_SortingLayerID": "int(0)",
+                                                "m_SortingLayer": "int(0)",
+                                                "m_SortingOrder": "int(0)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": [
+                                        {
+                                            "material": {
+                                                "materialName": "e_m_penguin00_skill01_1_weapon01",
+                                                "materialPath": "fx/material",
+                                                "materialOverrides": {
+                                                    "_Color": "color(0.588, 0.588, 0.588, 1)",
+                                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                                    "_LineColor": "color(1, 1, 1, 1)",
+                                                    "_OverlayColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_RimColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_SubColor": "color(0.5, 0.5, 0.5, 0.5)",
+                                                    "_TintColor": "color(0.015138423, 0.06410343, 1, 1)",
+                                                    "_BumpScale": "float(1)",
+                                                    "_ColorStrength": "float(3)",
+                                                    "_CutOutLightCore": "float(0)",
+                                                    "_Cutoff": "float(0.5)",
+                                                    "_DetailNormalMapScale": "float(1)",
+                                                    "_Dimmed": "float(1)",
+                                                    "_DispScrollSpeedX": "float(0)",
+                                                    "_DispScrollSpeedY": "float(0)",
+                                                    "_DissolveVal": "float(1.2)",
+                                                    "_DstBlend": "float(0)",
+                                                    "_GlossMapScale": "float(1)",
+                                                    "_Glossiness": "float(0.5)",
+                                                    "_GlossyReflections": "float(1)",
+                                                    "_LineWidth": "float(0.1)",
+                                                    "_Metallic": "float(0)",
+                                                    "_Mode": "float(0)",
+                                                    "_OcclusionStrength": "float(1)",
+                                                    "_Parallax": "float(0.02)",
+                                                    "_ReflectionIntensity": "float(0.1)",
+                                                    "_RefractionIntensity": "float(0.1)",
+                                                    "_SmoothnessTextureChannel": "float(0)",
+                                                    "_SpecularHighlights": "float(1)",
+                                                    "_SrcBlend": "float(1)",
+                                                    "_SubStrength": "float(1)",
+                                                    "_TintStrength": "float(2)",
+                                                    "_UVSec": "float(0)",
+                                                    "_XScrollSpeed": "float(0)",
+                                                    "_YScrollSpeed": "float(1)",
+                                                    "_ZWrite": "float(1)",
+                                                    "_isToggled": "float(1)",
+                                                    "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                                    "_MainTex": "texture(e_t_penguin00_skill01_weapon00, 1, 1, 0, 0)"
+                                                }
+                                            },
+                                            "shader": {
+                                                "shaderName": "UP_FX/additive+10_2side",
+                                                "shaderFileName": "fx_additive+10_2side",
+                                                "shaderPath": "shader/fx",
+                                                "shaderProperties": {
+                                                    "_TintColor": "Color",
+                                                    "_ColorStrength": "Float",
+                                                    "_MainTex": "2D",
+                                                    "_AlphaTex": "2D",
+                                                    "_Dimmed": "Range(0, 1)"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "assetName": "e_mh_penguin_weapon002",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "15",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "20",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(-0.7071068)",
+                                                "m_LocalRotation.y": "float(5.9604634E-08)",
+                                                "m_LocalRotation.z": "float(1.00582824E-07)",
+                                                "m_LocalRotation.w": "float(0.70710677)",
+                                                "m_LocalPosition.x": "float(-0.17699766)",
+                                                "m_LocalPosition.y": "float(0.044223458)",
+                                                "m_LocalPosition.z": "float(6.854534E-07)",
+                                                "m_LocalScale.x": "float(1.0000004)",
+                                                "m_LocalScale.y": "float(1.0000004)",
+                                                "m_LocalScale.z": "float(0.9999996)",
+                                                "m_LocalEulerAnglesHint.x": "float(-90.00001)",
+                                                "m_LocalEulerAnglesHint.y": "float(-1.29797445E-05)",
+                                                "m_LocalEulerAnglesHint.z": "float(-3.3203994E-06)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshFilter",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "58",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Mesh": "asset(e_mh_penguin_weapon001, fx/mesh/e_mh_penguin_weapon001, Mesh_2018_3, asset)"
+                                            }
+                                        },
+                                        {
+                                            "className": "MeshRenderer",
+                                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                            "pathId": "47",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Enabled": "bool(true)",
+                                                "m_CastShadows": "int(0)",
+                                                "m_ReceiveShadows": "int(0)",
+                                                "m_DynamicOccludee": "int(1)",
+                                                "m_MotionVectors": "int(0)",
+                                                "m_LightProbeUsage": "int(1)",
+                                                "m_ReflectionProbeUsage": "int(1)",
+                                                "m_RenderingLayerMask": "int(1)",
+                                                "m_RendererPriority": "int(0)",
+                                                "m_Materials[0]": "asset(e_m_penguin00_skill01_1_weapon01, fx/material/e_m_penguin00_skill01_1_weapon01, Material_2018_3, mat)",
+                                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                                "m_ScaleInLightmap": "int(1)",
+                                                "m_PreserveUVs": "bool(false)",
+                                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                                "m_ImportantGI": "bool(false)",
+                                                "m_StitchLightmapSeams": "bool(false)",
+                                                "m_SelectedEditorRenderState": "int(3)",
+                                                "m_MinimumChartSize": "int(4)",
+                                                "m_AutoUVMaxDistance": "float(0.5)",
+                                                "m_AutoUVMaxAngle": "int(89)",
+                                                "m_SortingLayerID": "int(0)",
+                                                "m_SortingLayer": "int(0)",
+                                                "m_SortingOrder": "int(0)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": [
+                                        {
+                                            "material": {
+                                                "materialName": "e_m_penguin00_skill01_1_weapon01",
+                                                "materialPath": "fx/material",
+                                                "materialOverrides": {
+                                                    "_Color": "color(0.588, 0.588, 0.588, 1)",
+                                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                                    "_LineColor": "color(1, 1, 1, 1)",
+                                                    "_OverlayColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_RimColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_SubColor": "color(0.5, 0.5, 0.5, 0.5)",
+                                                    "_TintColor": "color(0.015138423, 0.06410343, 1, 1)",
+                                                    "_BumpScale": "float(1)",
+                                                    "_ColorStrength": "float(3)",
+                                                    "_CutOutLightCore": "float(0)",
+                                                    "_Cutoff": "float(0.5)",
+                                                    "_DetailNormalMapScale": "float(1)",
+                                                    "_Dimmed": "float(1)",
+                                                    "_DispScrollSpeedX": "float(0)",
+                                                    "_DispScrollSpeedY": "float(0)",
+                                                    "_DissolveVal": "float(1.2)",
+                                                    "_DstBlend": "float(0)",
+                                                    "_GlossMapScale": "float(1)",
+                                                    "_Glossiness": "float(0.5)",
+                                                    "_GlossyReflections": "float(1)",
+                                                    "_LineWidth": "float(0.1)",
+                                                    "_Metallic": "float(0)",
+                                                    "_Mode": "float(0)",
+                                                    "_OcclusionStrength": "float(1)",
+                                                    "_Parallax": "float(0.02)",
+                                                    "_ReflectionIntensity": "float(0.1)",
+                                                    "_RefractionIntensity": "float(0.1)",
+                                                    "_SmoothnessTextureChannel": "float(0)",
+                                                    "_SpecularHighlights": "float(1)",
+                                                    "_SrcBlend": "float(1)",
+                                                    "_SubStrength": "float(1)",
+                                                    "_TintStrength": "float(2)",
+                                                    "_UVSec": "float(0)",
+                                                    "_XScrollSpeed": "float(0)",
+                                                    "_YScrollSpeed": "float(1)",
+                                                    "_ZWrite": "float(1)",
+                                                    "_isToggled": "float(1)",
+                                                    "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                                    "_MainTex": "texture(e_t_penguin00_skill01_weapon00, 1, 1, 0, 0)"
+                                                }
+                                            },
+                                            "shader": {
+                                                "shaderName": "UP_FX/additive+10_2side",
+                                                "shaderFileName": "fx_additive+10_2side",
+                                                "shaderPath": "shader/fx",
+                                                "shaderProperties": {
+                                                    "_TintColor": "Color",
+                                                    "_ColorStrength": "Float",
+                                                    "_MainTex": "2D",
+                                                    "_AlphaTex": "2D",
+                                                    "_Dimmed": "Range(0, 1)"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                }
+                            ],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                                    "pathId": "31",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(0.03752748)",
+                                        "m_LocalRotation.y": "float(-0.69345516)",
+                                        "m_LocalRotation.z": "float(0.122467734)",
+                                        "m_LocalRotation.w": "float(-0.70902276)",
+                                        "m_LocalPosition.x": "float(-0.004)",
+                                        "m_LocalPosition.y": "float(-0.076)",
+                                        "m_LocalPosition.z": "float(-0.127)",
+                                        "m_LocalScale.x": "int(1)",
+                                        "m_LocalScale.y": "int(1)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "float(-80.97674)",
+                                        "m_LocalEulerAnglesHint.y": "float(-76.946396)",
+                                        "m_LocalEulerAnglesHint.z": "float(87.90844)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": []
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "ce8200e6e70c2794dae378254f9c3846",
+                            "pathId": "25",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(0.11462428)",
+                                "m_LocalRotation.y": "float(-0.014022678)",
+                                "m_LocalRotation.z": "float(-0.029139178)",
+                                "m_LocalRotation.w": "float(0.9928825)",
+                                "m_LocalPosition.x": "float(0.262)",
+                                "m_LocalPosition.y": "float(0.626)",
+                                "m_LocalPosition.z": "float(1.377)",
+                                "m_LocalScale.x": "float(1.25)",
+                                "m_LocalScale.y": "float(1.25)",
+                                "m_LocalScale.z": "float(1.25)",
+                                "m_LocalEulerAnglesHint.x": "float(13.207909)",
+                                "m_LocalEulerAnglesHint.y": "float(1.2127916)",
+                                "m_LocalEulerAnglesHint.z": "float(3.50249)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                    "pathId": "34",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(-0)",
+                        "m_LocalRotation.y": "int(-0)",
+                        "m_LocalRotation.z": "int(-0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(0)",
+                        "m_LocalEulerAnglesHint.z": "int(0)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "ce8200e6e70c2794dae378254f9c3846",
+                    "pathId": "61",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(0)",
+                        "m_Controller": "asset(e_a_penguin00_skill01_1, fx/animation/e_a_penguin00_skill01_1, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(0)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "ce8200e6e70c2794dae378254f9c3846",
+            "pathId": "26",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "ce8200e6e70c2794dae378254f9c3846",
+            "pathId": "62",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(0)",
+                "RotationFollowType": "int(0)",
+                "IsFollowOnPlaying": "bool(true)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

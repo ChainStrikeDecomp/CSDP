@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Net;
+using System.Text;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.Callbacks;
@@ -35,6 +36,7 @@ public class DePrefabApi
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptSkillAttackEffect/");
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptSkillDamageEffect/");
             _listener.Prefixes.Add("http://localhost:8182/LinkSimpleAnimation/");
+            _listener.Prefixes.Add("http://localhost:8182/RelinkProper/");
             _listener.Prefixes.Add("http://localhost:8182/Waiting/");
             _listener.Start();
 
@@ -75,11 +77,23 @@ public class DePrefabApi
 
             string endpoint = string.Empty;
             string textParam = string.Empty;
+            string textBody = string.Empty;
 
             if (segments.Length >= 2)
             {
                 endpoint = segments[0];
                 textParam = Uri.UnescapeDataString(string.Join('/', segments[1..]));
+            }
+
+            if (endpoint == "RelinkProper")
+            {
+                using (Stream bodyStream = request.InputStream)
+                {
+                    using (StreamReader reader = new StreamReader(bodyStream, request.ContentEncoding ?? Encoding.UTF8))
+                    {
+                        textBody = reader.ReadToEnd();
+                    }
+                }
             }
 
             string capturedEndpoint = endpoint;
@@ -125,7 +139,7 @@ public class DePrefabApi
             _processing = true; // set this here instead of in handler since main thread only runs while focused
             EditorApplication.delayCall += () =>
             {
-                HandleReceivedData(capturedEndpoint, capturedParam);
+                HandleReceivedData(capturedEndpoint, capturedParam, textBody);
             };
 
             response = context.Response;
@@ -140,7 +154,7 @@ public class DePrefabApi
         }
     }
 
-    private static void HandleReceivedData(string capturedEndpoint, string capturedParam)
+    private static void HandleReceivedData(string capturedEndpoint, string capturedParam, string textBody)
     {
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
@@ -238,6 +252,18 @@ public class DePrefabApi
                 try
                 {
                     ScriptableObjectImporter.Create_SkillDamageEffectScriptableObjectData_Internal($"{Application.dataPath}/ExportedPrefab/{capturedParam}.json");
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "RelinkProper":
+                try
+                {
+                    var controller = Resources.Load<AnimatorController>(capturedParam);
+                    RelinkSimpleAnimation.LinkAnimationsForAsset_FromDump(controller, textBody);
                 }
                 catch (Exception ex)
                 {
