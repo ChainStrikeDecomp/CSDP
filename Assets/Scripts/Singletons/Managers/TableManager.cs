@@ -19415,4 +19415,75 @@ Load_LocalTableData_Binary_Top:
     {
         return this.GJMFBGLICOL;
     }
+
+    public bool IsProhibitWordName(string NNAHIDHNOAG)
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager this_00;
+        GameInfo this_01;
+        string pSVar3;
+        object pOVar4;
+        SystemLanguage pSVar5;
+        int iVar6;
+        ProhibitWordStr GVar7;
+
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("609001");
+        if (bVar1)
+        {
+            iVar6 = 0;
+            while (true)
+            {
+                iVar2 = this.KGLBJBHMIOM.Count;
+                if ((iVar2) <= (iVar6))
+                {
+                    return false;
+                }
+                GVar7 = this.KGLBJBHMIOM[iVar6];
+                if ((NNAHIDHNOAG) == (null))
+                {
+                    break;
+                }
+                iVar2 = NNAHIDHNOAG.IndexOf(GVar7.mText, StringComparison.OrdinalIgnoreCase);
+                iVar6 = (iVar6) + (1);
+                if ((-(1)) < (iVar2))
+                {
+                    return true;
+                }
+            }
+        }
+        this_01 = GameInfo.Instance;
+        pSVar3 = this_01.CurrentLanguage;
+        pOVar4 = Enum.Parse(typeof(SystemLanguage), pSVar3);
+        pSVar5 = (SystemLanguage)pOVar4;
+        pSVar3 = UtilityClass.GetSystemLanguage_To_ISO639Code(pSVar5);
+        iVar6 = 0;
+        do
+        {
+            iVar2 = this.KGLBJBHMIOM.Count;
+            if ((iVar2) <= (iVar6))
+            {
+                return false;
+            }
+            GVar7 = this.KGLBJBHMIOM[iVar6];
+            iVar2 = NNAHIDHNOAG.IndexOf(GVar7.mText, StringComparison.OrdinalIgnoreCase);
+            if ((-(1)) < (iVar2))
+            {
+                GVar7 = this.KGLBJBHMIOM[iVar6];
+                bVar1 = GVar7.mLanguage.Equals(pSVar3);
+                if (bVar1)
+                {
+                    return true;
+                }
+                GVar7 = this.KGLBJBHMIOM[iVar6];
+                bVar1 = GVar7.mLanguage.Equals("ALL");
+                if (bVar1)
+                {
+                    return true;
+                }
+            }
+            iVar6 = (iVar6) + (1);
+        } while (true);
+    }
 }

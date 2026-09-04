@@ -79,9 +79,78 @@ public class UI_InputNickName : BaseSubUI
         return;
     }
 
-    private void ClickOk(bool DDMNFCJNICE)
+    public void ClickOk(bool DDMNFCJNICE)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        string pSVar3;
+        TableManager pTVar4;
+        CommonMessageBox this_00;
+        NetworkManager this_01;
+        HttpData_SetUserNickName this_02;
+        string ppSVar5;
+
+        pSVar3 = this.PFBJILMMGMC.value;
+        pTVar4 = TableManager.Instance;
+        bVar1 = pTVar4.IsProhibitWordName(pSVar3);
+        if (!(bVar1))
+        {
+            bVar1 = pSVar3.Contains(" ");
+            if (!(bVar1))
+            {
+                bVar1 = UtilityClass.CheckSpecialString(pSVar3);
+                if (!(bVar1))
+                {
+                    iVar2 = UtilityClass.getByteCount(pSVar3);
+                    if ((iVar2) < (4))
+                    {
+                        this_00 = CommonMessageBox.Instance;
+                        pTVar4 = TableManager.Instance;
+                        ppSVar5 = "common_msg0030";
+                    }
+                    else
+                    {
+                        iVar2 = UtilityClass.getByteCount(pSVar3);
+                        if ((iVar2) < (0xf))
+                        {
+                            this_01 = NetworkManager.Instance;
+                            this_02 = new(pSVar3, DDMNFCJNICE);
+                            this_01.SendPacket<HttpData_SetUserNickName>(this_02, (IHDIMAPMCNH) =>
+                            {
+                                UserInfo pUVar1;
+                                UIManager this_00;
+
+                                pUVar1 = UserInfo.Instance;
+                                pUVar1.SetShopObjList(IHDIMAPMCNH);
+                                pUVar1 = UserInfo.Instance;
+                                pUVar1.SetUserNickName(IHDIMAPMCNH);
+                                this_00 = UIManager.Instance;
+                                this_00.DeleteSubUI(UIManager.eSUB_UI.UI_InputNickName);
+                                if ((this.DMGELPNKLBD) != (null))
+                                {
+                                    this.DMGELPNKLBD.Invoke();
+                                    return;
+                                }
+                                return;
+                            }, true);
+                            return;
+                        }
+                        this_00 = CommonMessageBox.Instance;
+                        pTVar4 = TableManager.Instance;
+                        ppSVar5 = "common_msg0031";
+                    }
+                    pSVar3 = pTVar4.GetDescription(ppSVar5);
+                    this_00.ShowOk(pSVar3, string.Empty, string.Empty, null);
+                    return;
+                }
+            }
+        }
+        this_00 = CommonMessageBox.Instance;
+        pTVar4 = TableManager.Instance;
+        ppSVar5 = "guild_create_14";
+        pSVar3 = pTVar4.GetDescription(ppSVar5);
+        this_00.ShowOk(pSVar3, string.Empty, string.Empty, null);
+        return;
     }
 
     public override void CustomBackFunction()
@@ -112,8 +181,29 @@ public class UI_InputNickName : BaseSubUI
         return;
     }
 
-    private bool IsCorrect(string BGJPPJGAGKJ)
+    public bool IsCorrect(string BGJPPJGAGKJ)
     {
-        throw new NotImplementedException();
+        char uVar1;
+        int iVar2;
+        int index;
+
+        iVar2 = BGJPPJGAGKJ.Length;
+        if ((iVar2) != (0))
+        {
+            index = 0;
+            do
+            {
+                iVar2 = BGJPPJGAGKJ.Length;
+                if ((iVar2) <= (index))
+                {
+                    return true;
+                }
+                uVar1 = BGJPPJGAGKJ[index];
+                index = (index) + (1);
+            } while ((uVar1) != (0x20));
+            return false;
+        }
+        return BGJPPJGAGKJ.Length > 0;
     }
+
 }

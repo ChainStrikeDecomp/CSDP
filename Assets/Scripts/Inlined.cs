@@ -2379,4 +2379,8 @@ public static class Inlined
         }
     }
 
+    internal static DateTime FUN_013a4dac(long param_1)
+    {
+        return DateTimeOffset.FromUnixTimeSeconds(param_1).UtcDateTime;
+    }
 }

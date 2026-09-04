@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using static GameDefine;
 using static NetworkManager;
@@ -1538,5 +1539,67 @@ public static class UtilityClass
             return pSVar1;
         }
         return string.Empty;
+    }
+
+    public static bool CheckSpecialString(string JKLOBADAHCO)
+    {
+        bool bVar1;
+        int iVar2;
+        Regex this_00;
+        string input;
+        int index;
+
+        this_00 = new("[a-z]|[A-Z]|[0-9]|[ê°?-í?£]|[\u4E00-\u9FFF]|[\u3040-\u30FC]");
+        index = 0;
+        while (true)
+        {
+            iVar2 = JKLOBADAHCO.Length;
+            if ((iVar2) <= (index))
+            {
+                return false;
+            }
+            var auStack_34 = JKLOBADAHCO[index];
+            input = Inlined.FUN_01242e4c(auStack_34);
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            bVar1 = this_00.IsMatch(input);
+            index = (index) + (1);
+            if (!(bVar1))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static int getByteCount(string JKLOBADAHCO)
+    {
+        char[] pCVar1;
+        int iVar3;
+        int uVar4;
+        int iVar5;
+        int lVar6;
+
+        pCVar1 = JKLOBADAHCO.ToCharArray();
+        uVar4 = 0;
+        iVar3 = 0;
+        while (true)
+        {
+            if ((pCVar1.Length) <= (uVar4))
+            {
+                break;
+            }
+            lVar6 = uVar4;
+            uVar4 = (uVar4) + (1);
+            iVar5 = 1;
+            if ((0x7f) < (pCVar1[lVar6]))
+            {
+                iVar5 = 2;
+            }
+            iVar3 = (iVar5) + (iVar3);
+        }
+        return iVar3;
     }
 }

@@ -4456,4 +4456,15 @@ public class UserInfo : SingletonT<UserInfo>
         LocalPlayerData.SetData_3(OMFLOJFMKNO, (int)HJPNBNKHEJO);
         return;
     }
+
+    public void SetUserNickName(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        object value;
+        string pSVar1;
+
+        value = GDCDAPAAKAG["nickname"];
+        pSVar1 = Convert.ToString(value);
+        this.ALLJPPADCJC.mGameNickName = pSVar1;
+        return;
+    }
 }

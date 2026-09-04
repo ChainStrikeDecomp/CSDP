@@ -897,13 +897,13 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
             pSVar4 = Inlined.FUN_024e61d4(local_44);
             pUVar5.text = pSVar4;
             pUVar5 = this.BMNJKHEBMEG;
-            var local_50 = new DateTime(GStack_88.mBestTime);
+            var local_50 = Inlined.FUN_013a4dac(GStack_88.mBestTime);
             pSVar4 = local_50.ToString("mm:ss");
             pUVar5.text = pSVar4;
             pUVar5 = this.LLMFGAHFFNM;
             if ((GStack_88.mEndTime) != (0))
             {
-                local_50 = new DateTime((GStack_88.mEndTime) - (GStack_88.mBeginTime));
+                local_50 = Inlined.FUN_013a4dac((GStack_88.mEndTime) - (GStack_88.mBeginTime));
                 pSVar4 = local_50.ToString("mm:ss");
                 pUVar5.text = pSVar4;
                 return;
@@ -916,7 +916,7 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
             pUVar5 = this.CGPMJJGOEPD;
             if ((GStack_88.mBestTime) != (0))
             {
-                var local_50 = new DateTime(GStack_88.mBestTime);
+                var local_50 = Inlined.FUN_013a4dac(GStack_88.mBestTime);
                 pSVar4 = local_50.ToString("mm:ss");
                 pUVar5.text = pSVar4;
                 return;
