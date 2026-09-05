@@ -276,6 +276,8 @@ public class DePrefabApi
                 break;
         }
         Debug.Log($"Finished processing {capturedEndpoint} {capturedParam}.");
+        EditorUtility.UnloadUnusedAssetsImmediate();
+        GC.Collect();
         _processing = false;
     }
 }

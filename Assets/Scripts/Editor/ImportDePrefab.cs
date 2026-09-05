@@ -69,6 +69,11 @@ public class ImportDePrefab : EditorWindow
                         value = Convert.ChangeType(value, this.field.FieldType);
                     }
                     catch (InvalidCastException) { }
+                    catch (OverflowException)
+                    {
+                        value = Convert.ChangeType(value, typeof(int));
+                        value = (uint)(int)value;
+                    }
                 }
                 if (typeof(Component).IsAssignableFrom(this.field.FieldType))
                 {
@@ -92,6 +97,11 @@ public class ImportDePrefab : EditorWindow
                         value = Convert.ChangeType(value, this.property.PropertyType);
                     }
                     catch (InvalidCastException) { }
+                    catch (OverflowException)
+                    {
+                        value = Convert.ChangeType(value, typeof(int));
+                        value = (uint)(int)value;
+                    }
                 }
                 if (typeof(Component).IsAssignableFrom(this.property.PropertyType))
                 {
@@ -504,6 +514,11 @@ public class ImportDePrefab : EditorWindow
                     {
                         Material defaultStandard = new Material(Shader.Find("Standard"));
                         RecursiveSetProperty(property.Key, sourceComponent, defaultStandard);
+                    }
+                    else if (assetMap[$"{propertyTarget}:{propertyType}"] == "unity default resources/Default-Particle")
+                    {
+                        Material defaultParticleMat = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Particle.mat");
+                        RecursiveSetProperty(property.Key, sourceComponent, defaultParticleMat);
                     }
                     else if (assetMap[$"{propertyTarget}:{propertyType}"].StartsWith("unity default resources/"))
                     {
@@ -1161,6 +1176,12 @@ public class ImportDePrefab : EditorWindow
         if (filename == "unity default resources/Default-Material")
         {
             assetMap[$"{filename}:{assetType}"] = "unity default resources/Default-Material";
+            return true;
+        }
+
+        if (filename == "unity default resources/Default-Particle")
+        {
+            assetMap[$"{filename}:{assetType}"] = "unity default resources/Default-Particle";
             return true;
         }
 

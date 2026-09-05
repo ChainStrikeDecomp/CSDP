@@ -459,7 +459,7 @@ public class ScriptableObjectImporter
         var rsc = Resources.Load<GameObject>(comp[1].Trim());
         if (rsc == null)
         {
-            EditorUtility.DisplayDialog("Missing Asset", $"Prefab asset with path {comp[1]} was missing.", "OK");
+            Debug.LogError($"Prefab asset with path {comp[1]} was missing.");
         }
         return rsc;
     }
