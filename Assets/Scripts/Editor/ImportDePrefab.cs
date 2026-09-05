@@ -187,7 +187,7 @@ public class ImportDePrefab : EditorWindow
         {
             foreach(var line in dependencyText)
             {
-                Debug.LogWarning(line);
+                Debug.LogError(line);
             }
             throw new Exception($"Prefab {input} has unmet dependencies, unguided deprefab cannot proceed.");
         }

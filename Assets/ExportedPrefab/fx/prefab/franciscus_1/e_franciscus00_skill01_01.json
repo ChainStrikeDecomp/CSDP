@@ -1,0 +1,732 @@
+{
+    "assetName": "e_franciscus00_skill01_01",
+    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+    "pathId": "6",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+            "pathId": "3",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "ring_trail",
+                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                    "pathId": "4",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "ring_trail00",
+                            "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                            "pathId": "8",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "14",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "float(0.32474294)",
+                                        "m_LocalRotation.w": "float(0.94580233)",
+                                        "m_LocalPosition.x": "int(0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "int(0)",
+                                        "m_LocalScale.x": "float(0.6)",
+                                        "m_LocalScale.y": "float(0.6)",
+                                        "m_LocalScale.z": "float(0.7)",
+                                        "m_LocalEulerAnglesHint.x": "int(0)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "float(-37.900005)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "25",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "20",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_franciscus00_skill01_01_ring_trail00, fx/material/e_m_franciscus00_skill01_01_ring_trail00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_franciscus00_skill01_01_ring_trail00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(1, 0.42647058, 0.42647058, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_light_trail02, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_star_8, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive+10_2side",
+                                        "shaderFileName": "fx_additive+10_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "ring_trail01",
+                            "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                            "pathId": "5",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "16",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(1)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "int(0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "int(0)",
+                                        "m_LocalScale.x": "float(0.7)",
+                                        "m_LocalScale.y": "float(0.7)",
+                                        "m_LocalScale.z": "float(0.7)",
+                                        "m_LocalEulerAnglesHint.x": "int(0)",
+                                        "m_LocalEulerAnglesHint.y": "int(0)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "23",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "19",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_franciscus00_skill01_01_ring_trail00, fx/material/e_m_franciscus00_skill01_01_ring_trail00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_franciscus00_skill01_01_ring_trail00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(1, 0.42647058, 0.42647058, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_light_trail02, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_star_8, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive+10_2side",
+                                        "shaderFileName": "fx_additive+10_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "ring_trail02",
+                            "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                            "pathId": "1",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "10",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "float(-0.65619075)",
+                                        "m_LocalRotation.w": "float(0.7545951)",
+                                        "m_LocalPosition.x": "float(5.6332592E-08)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-1.3336015E-07)",
+                                        "m_LocalScale.x": "float(0.5)",
+                                        "m_LocalScale.y": "float(0.5)",
+                                        "m_LocalScale.z": "float(0.7)",
+                                        "m_LocalEulerAnglesHint.x": "int(0)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "float(82.02)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "22",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "17",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_franciscus00_skill01_01_ring_trail00, fx/material/e_m_franciscus00_skill01_01_ring_trail00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_franciscus00_skill01_01_ring_trail00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(1, 0.42647058, 0.42647058, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_light_trail02, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_star_8, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive+10_2side",
+                                        "shaderFileName": "fx_additive+10_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "ring_trail03",
+                            "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                            "pathId": "2",
+                            "enabled": false,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "15",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(-0)",
+                                        "m_LocalRotation.y": "int(-0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "int(1)",
+                                        "m_LocalPosition.x": "float(5.6332592E-08)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-1.3336015E-07)",
+                                        "m_LocalScale.x": "float(0.7)",
+                                        "m_LocalScale.y": "float(0.7)",
+                                        "m_LocalScale.z": "float(0.7)",
+                                        "m_LocalEulerAnglesHint.x": "int(0)",
+                                        "m_LocalEulerAnglesHint.y": "int(0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "26",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "18",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_franciscus00_skill01_01_ring_trail01, fx/material/e_m_franciscus00_skill01_01_ring_trail01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_franciscus00_skill01_01_ring_trail01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(0, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1.2)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_ap_dot_ap_1_r, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_tile_p_01, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_5, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "plane_trail00",
+                            "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                            "pathId": "7",
+                            "enabled": false,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "13",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "int(1)",
+                                        "m_LocalPosition.x": "int(0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "int(0)",
+                                        "m_LocalScale.x": "int(2)",
+                                        "m_LocalScale.y": "int(2)",
+                                        "m_LocalScale.z": "int(2)",
+                                        "m_LocalEulerAnglesHint.x": "int(0)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(-0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "24",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                                    "pathId": "21",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_franciscus00_skill01_01_ring_trail02, fx/material/e_m_franciscus00_skill01_01_ring_trail02, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_franciscus00_skill01_01_ring_trail02",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_TintColor": "color(0.53676474, 0.14208479, 0.14208479, 0.6431373)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1.2)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_ring_15, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wave_2, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlended_2side",
+                                        "shaderFileName": "fx_alphablend_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                            "pathId": "11",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "int(0)",
+                                "m_LocalRotation.y": "float(0.34429115)",
+                                "m_LocalRotation.z": "int(-0)",
+                                "m_LocalRotation.w": "float(-0.938863)",
+                                "m_LocalPosition.x": "float(0.096)",
+                                "m_LocalPosition.y": "float(1.25)",
+                                "m_LocalPosition.z": "float(-0.353)",
+                                "m_LocalScale.x": "float(1.1)",
+                                "m_LocalScale.y": "float(1.1)",
+                                "m_LocalScale.z": "float(1.1)",
+                                "m_LocalEulerAnglesHint.x": "int(-0)",
+                                "m_LocalEulerAnglesHint.y": "float(40.277058)",
+                                "m_LocalEulerAnglesHint.z": "int(-0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                    "pathId": "9",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(-0)",
+                        "m_LocalRotation.y": "int(-0)",
+                        "m_LocalRotation.z": "int(-0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(0)",
+                        "m_LocalEulerAnglesHint.z": "int(0)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+                    "pathId": "27",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(0)",
+                        "m_Controller": "asset(e_a_franciscus00_skill01_01, fx/animation/e_a_franciscus00_skill01_01, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(0)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+            "pathId": "12",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "3d775e3bd6d31a346af8061465a4f7f2",
+            "pathId": "28",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(0)",
+                "RotationFollowType": "int(0)",
+                "IsFollowOnPlaying": "bool(true)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

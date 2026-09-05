@@ -88,7 +88,7 @@ public class RelinkCharacterAnimation
             clip = Resources.Load<AnimationClip>($"char/animation/{character}/c_a_{character}_{animationName}{suffix}");
             if (clip == null)
             {
-                Debug.LogError($"No animation clip could be found for state {state.name} for character {character}.");
+                Debug.LogWarning($"No animation clip could be found for state {state.name} for character {character}.");
                 return false;
             }
         }

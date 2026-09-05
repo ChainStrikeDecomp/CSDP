@@ -1,0 +1,239 @@
+{
+    "assetName": "e_anubis00_skill01_01",
+    "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+    "pathId": "1",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+            "pathId": "2",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "A-1",
+                    "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+                    "pathId": "3",
+                    "enabled": true,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+                            "pathId": "4",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.2819581)",
+                                "m_LocalRotation.y": "float(-0.6484595)",
+                                "m_LocalRotation.z": "float(-0.39027846)",
+                                "m_LocalRotation.w": "float(0.5896463)",
+                                "m_LocalPosition.x": "float(0.3439752)",
+                                "m_LocalPosition.y": "float(0.7448351)",
+                                "m_LocalPosition.z": "float(0.4003062)",
+                                "m_LocalScale.x": "float(2.7)",
+                                "m_LocalScale.y": "float(2.7)",
+                                "m_LocalScale.z": "float(2.7)",
+                                "m_LocalEulerAnglesHint.x": "float(90.000015)",
+                                "m_LocalEulerAnglesHint.y": "float(79.999985)",
+                                "m_LocalEulerAnglesHint.z": "float(147.00002)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+                            "pathId": "8",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(Plane001_15, fx/mesh/Plane001_15, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+                            "pathId": "7",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_anubis_sword_3, fx/material/e_m_anubis_sword_3, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_anubis_sword_3",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                    "_LineColor": "color(0, 0, 0, 1)",
+                                    "_TintColor": "color(0.5019608, 0.5019608, 0.5019608, 0.5019608)",
+                                    "_BumpScale": "float(1)",
+                                    "_ColorStrength": "float(1.3)",
+                                    "_Cutoff": "float(0.5)",
+                                    "_DetailNormalMapScale": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DispScrollSpeedX": "float(1)",
+                                    "_DispScrollSpeedY": "float(0.3)",
+                                    "_DissolveVal": "float(0.299)",
+                                    "_DstBlend": "float(0)",
+                                    "_Glossiness": "float(0.5)",
+                                    "_LineWidth": "float(0)",
+                                    "_Metallic": "float(0)",
+                                    "_Mode": "float(0)",
+                                    "_OcclusionStrength": "float(1)",
+                                    "_Parallax": "float(0.02)",
+                                    "_RefractionIntensity": "float(1)",
+                                    "_SrcBlend": "float(1)",
+                                    "_UVSec": "float(0)",
+                                    "_XScrollSpeed": "float(2)",
+                                    "_YScrollSpeed": "float(0)",
+                                    "_ZWrite": "float(1)",
+                                    "_isToggled": "float(1)",
+                                    "_AlphaMask": "texture(e_t_ap_dot_ap_2, 1, 1, 0, 0)",
+                                    "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                    "_DissolveMap": "texture(e_t_dust_01, 1, 1, 0, 0)",
+                                    "_MainTex": "texture(e_t_sand_1, 1, 1, 0, 0)",
+                                    "_Refraction": "texture(e_t_crack_1, 3, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                "shaderPath": "shader/fx",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_ColorStrength": "Float",
+                                    "_MainTex": "2D",
+                                    "_AlphaTex": "2D",
+                                    "_AlphaMask": "2D",
+                                    "_XScrollSpeed": "Float",
+                                    "_YScrollSpeed": "Float",
+                                    "_DissolveMap": "2D",
+                                    "_DissolveVal": "Range(-0.2, 1.2)",
+                                    "_LineWidth": "Range(0, 0.2)",
+                                    "_LineColor": "Color",
+                                    "_Refraction": "2D",
+                                    "_RefractionIntensity": "Range(0, 1)",
+                                    "_DispScrollSpeedX": "Float",
+                                    "_DispScrollSpeedY": "Float",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+                    "pathId": "6",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "float(-0.0022980112)",
+                        "m_LocalRotation.y": "float(-0.003836635)",
+                        "m_LocalRotation.z": "float(0.004490551)",
+                        "m_LocalRotation.w": "float(0.9999799)",
+                        "m_LocalPosition.x": "float(0.041030645)",
+                        "m_LocalPosition.y": "float(-0.44193423)",
+                        "m_LocalPosition.z": "float(0.00741601)",
+                        "m_LocalScale.x": "float(1.15)",
+                        "m_LocalScale.y": "float(1.15)",
+                        "m_LocalScale.z": "float(1.15)",
+                        "m_LocalEulerAnglesHint.x": "float(-0.26531038)",
+                        "m_LocalEulerAnglesHint.y": "float(0.43845892)",
+                        "m_LocalEulerAnglesHint.z": "float(-0.5156013)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+                    "pathId": "9",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(0)",
+                        "m_Controller": "asset(e_a_anubis00_skill01_01, fx/animation/e_a_anubis00_skill01_01, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(1)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+            "pathId": "5",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "f46629b2c7155ee4db1d0aa542bfdd69",
+            "pathId": "10",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(0)",
+                "RotationFollowType": "int(0)",
+                "IsFollowOnPlaying": "bool(true)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

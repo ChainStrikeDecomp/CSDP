@@ -156,28 +156,8 @@ public class ScriptableObjectImporter
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
     }
 
-    [MenuItem("CSDP/Objects/SkillAttackEffectScriptableObjectData")]
-
-    public static void Create_SkillAttackEffectScriptableObjectData()
+    public static void Create_ScreenFlashEffectScriptableObjectData_Internal(string inputFile)
     {
-        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
-        Create_SkillAttackEffectScriptableObjectData_Internal(inputFile);
-    }
-
-    [MenuItem("CSDP/Objects/AnimationEffectScriptableObjectData")]
-
-    public static void Create_AnimationEffectScriptableObjectData()
-    {
-        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
-        Create_AnimationEffectScriptableObjectData_Internal(inputFile);
-    }
-
-    [MenuItem("CSDP/Objects/ScreenFlashEffectScriptableObjectData")]
-
-    public static void Create_ScreenFlashEffectScriptableObjectData()
-    {
-        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
-
         var targetFile = inputFile.Split("ExportedPrefab/")[1].Replace(".json", "");
         var inputAsset = JsonConvert.DeserializeObject<SerializedPrefabComponent>(File.ReadAllText(inputFile));
 
@@ -204,6 +184,30 @@ public class ScriptableObjectImporter
         EditorUtility.SetDirty(obj);
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+    }
+
+    [MenuItem("CSDP/Objects/SkillAttackEffectScriptableObjectData")]
+
+    public static void Create_SkillAttackEffectScriptableObjectData()
+    {
+        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
+        Create_SkillAttackEffectScriptableObjectData_Internal(inputFile);
+    }
+
+    [MenuItem("CSDP/Objects/AnimationEffectScriptableObjectData")]
+
+    public static void Create_AnimationEffectScriptableObjectData()
+    {
+        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
+        Create_AnimationEffectScriptableObjectData_Internal(inputFile);
+    }
+
+    [MenuItem("CSDP/Objects/ScreenFlashEffectScriptableObjectData")]
+
+    public static void Create_ScreenFlashEffectScriptableObjectData()
+    {
+        var inputFile = EditorUtility.OpenFilePanel("Select Object Script", "Assets/ExportedPrefab", "json");
+        Create_ScreenFlashEffectScriptableObjectData_Internal(inputFile);
     }
 
     [MenuItem("CSDP/Objects/SkillDamageEffectScriptableObjectData")]

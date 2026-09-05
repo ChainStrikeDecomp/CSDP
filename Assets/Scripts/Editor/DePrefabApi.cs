@@ -35,6 +35,7 @@ public class DePrefabApi
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptAnimEffect/");
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptSkillAttackEffect/");
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptSkillDamageEffect/");
+            _listener.Prefixes.Add("http://localhost:8182/ImportScriptScreenFlashEffect/");
             _listener.Prefixes.Add("http://localhost:8182/LinkSimpleAnimation/");
             _listener.Prefixes.Add("http://localhost:8182/RelinkProper/");
             _listener.Prefixes.Add("http://localhost:8182/Waiting/");
@@ -230,6 +231,17 @@ public class DePrefabApi
                 try
                 {
                     ScriptableObjectImporter.Create_AnimationEffectScriptableObjectData_Internal($"{Application.dataPath}/ExportedPrefab/{capturedParam}.json");
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "ImportScriptScreenFlashEffect":
+                try
+                {
+                    ScriptableObjectImporter.Create_ScreenFlashEffectScriptableObjectData_Internal($"{Application.dataPath}/ExportedPrefab/{capturedParam}.json");
                 }
                 catch (Exception ex)
                 {
