@@ -396,8 +396,16 @@ public class ImportDePrefab : EditorWindow
                     {
                         string[] textureValues = property.Value[8..^1].Split(',');
                         if (string.IsNullOrEmpty(textureValues[0])) continue;
-                        string texturePath = assetMap[$"{textureValues[0]}:Texture"].Substring(0, assetMap[$"{textureValues[0]}:Texture"].LastIndexOf('.')).Replace('\\', '/').Replace("Assets/Resources/", "");
-                        var textureAsset = Resources.Load<Texture>(texturePath);
+                        Texture textureAsset = null;
+                        if (assetMap[$"{textureValues[0]}:Texture"] == "unity default resources/white")
+                        {
+                            textureAsset = Texture2D.whiteTexture;
+                        }
+                        else
+                        {
+                            string texturePath = assetMap[$"{textureValues[0]}:Texture"].Substring(0, assetMap[$"{textureValues[0]}:Texture"].LastIndexOf('.')).Replace('\\', '/').Replace("Assets/Resources/", "");
+                            textureAsset = Resources.Load<Texture>(texturePath);
+                        }
 
                         newMaterial.SetTexture(property.Key, textureAsset);
                         newMaterial.SetTextureScale(property.Key, new Vector2(float.Parse(textureValues[1].Trim()), float.Parse(textureValues[2].Trim())));
@@ -901,7 +909,7 @@ public class ImportDePrefab : EditorWindow
                     unityProperty.quaternionValue = new Quaternion(vec4Value.x, vec4Value.y, vec4Value.z, vec4Value.w);
                 else if (value is Quaternion quatValue)
                     unityProperty.quaternionValue = quatValue;
-                else
+                //else
                     //Debug.LogWarning($"Could not construct Quaternion value from input value {value}.");
                 break;
             case "Rect":
@@ -1156,7 +1164,7 @@ public class ImportDePrefab : EditorWindow
                         dependencyText.Add($"Reference to component with name {propertyValues[2]} (Component={propertyValues[0]}, Path={propertyValues[1]}) was unresolved for object with name {current.assetName}.");
                     else if (propertyValues.Length != 3 && propertyValues[0] != "invalid")
                         dependencyText.Add($"Invalid reference {property.Value} was unresolved for object with name {current.assetName}.");
-                    else
+                    //else
                         //Debug.Log($"Reference on {current.assetName} exists.");
                 }
             }
@@ -1257,7 +1265,7 @@ public class ImportDePrefab : EditorWindow
             if (materialExists)
             {
                 //Debug.Log($"Found existing material {dep.material.materialName} for asset {current.assetName}.");
-                if (shader == null) //Debug.Log($"Material {current.assetName} exists, but required shader is missing.");
+                //if (shader == null) //Debug.Log($"Material {current.assetName} exists, but required shader is missing.");
             }
 
             // check shader props
@@ -1318,7 +1326,12 @@ public class ImportDePrefab : EditorWindow
                 {
                     var texturePath = materialProperty.Value[8..].Split(',')[0];
                     if (string.IsNullOrEmpty(texturePath)) continue;
-                    if (!FindAssetByFilename(texturePath, "Texture", extension: ".png"))
+                    if (texturePath == "unity default resources/white")
+                    {
+                        resourceMap[$"Texture {texturePath}"] = "unity default resources/white";
+                        assetMap[$"{texturePath}:Texture"] = "unity default resources/white";
+                    }
+                    else if (!FindAssetByFilename(texturePath, "Texture", extension: ".png"))
                     {
                         dependencyText.Add($"Texture {texturePath} for material {dep.material.materialName} does not exist.");
                     }
@@ -1348,7 +1361,7 @@ public class ImportDePrefab : EditorWindow
                             dependencyText.Add($"Asset reference to {property.Value} was unresolved for object with name {current.assetName}.");
                         }
                     }
-                    else
+                    //else
                         //Debug.Log($"Asset reference to {propertyValues[0]} on {current.assetName} exists.");
                 }
             }

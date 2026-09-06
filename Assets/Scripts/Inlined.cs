@@ -2383,4 +2383,12 @@ public static class Inlined
     {
         return DateTimeOffset.FromUnixTimeSeconds(param_1).UtcDateTime;
     }
+
+    internal static void FUN_02667474(float x1, float y1, float z1, float x2, float y2, float z2, out Ray rStack_88)
+    {
+        rStack_88 = new();
+        rStack_88.origin = new(x1, y1, z1);
+        var VVar1 = FUN_031e9e08(new(x2, y2, z2));
+        rStack_88.direction = VVar1;
+    }
 }

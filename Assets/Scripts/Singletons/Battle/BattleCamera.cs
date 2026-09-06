@@ -14,7 +14,7 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
     public readonly Vector3 mInitRotation;
     private readonly string BDCJHIGNLBM;
     private readonly string KNFEODOGKGF;
-    private Transform CGAPJBPGKGO;
+    public Transform CGAPJBPGKGO;
     private CameraShake DCPOOPPJIAE;
     private Camera BAMKKGJFNJE;
     private Camera GOAHOHDKBLB;
