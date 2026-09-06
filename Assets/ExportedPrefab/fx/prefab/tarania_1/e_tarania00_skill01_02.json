@@ -1,0 +1,871 @@
+{
+    "assetName": "e_tarania00_skill01_02",
+    "collection": "6c3734be47d385e48b8f122fb46477bb",
+    "pathId": "7",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "6c3734be47d385e48b8f122fb46477bb",
+            "pathId": "6",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "trail",
+                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                    "pathId": "5",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "trail00_0",
+                            "collection": "6c3734be47d385e48b8f122fb46477bb",
+                            "pathId": "3",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "15",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.0077187493)",
+                                        "m_LocalRotation.y": "float(-0.017689168)",
+                                        "m_LocalRotation.z": "float(-0.00038969517)",
+                                        "m_LocalRotation.w": "float(0.9998137)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-0.134)",
+                                        "m_LocalScale.x": "float(0.87500155)",
+                                        "m_LocalScale.y": "float(0.8750011)",
+                                        "m_LocalScale.z": "float(0.8750009)",
+                                        "m_LocalEulerAnglesHint.x": "float(-0.88413733)",
+                                        "m_LocalEulerAnglesHint.y": "float(2.0274196)",
+                                        "m_LocalEulerAnglesHint.z": "float(0.029019492)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "26",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "19",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_tarania00_skill01_01_trail01, fx/material/e_m_tarania00_skill01_01_trail01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_tarania00_skill01_01_trail01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 1, 1, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(0.85)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1.2)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_mask_15, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_line_4_0, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive+10_2side",
+                                        "shaderFileName": "fx_additive+10_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail00_1",
+                            "collection": "6c3734be47d385e48b8f122fb46477bb",
+                            "pathId": "2",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "16",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.0077187493)",
+                                        "m_LocalRotation.y": "float(-0.017689168)",
+                                        "m_LocalRotation.z": "float(-0.00038969517)",
+                                        "m_LocalRotation.w": "float(0.9998137)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-0.134)",
+                                        "m_LocalScale.x": "float(0.84999996)",
+                                        "m_LocalScale.y": "float(0.8500008)",
+                                        "m_LocalScale.z": "float(0.8500007)",
+                                        "m_LocalEulerAnglesHint.x": "float(-0.88413733)",
+                                        "m_LocalEulerAnglesHint.y": "float(2.0274196)",
+                                        "m_LocalEulerAnglesHint.z": "float(0.029019492)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "28",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "21",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_tarania00_skill01_01_trail00, fx/material/e_m_tarania00_skill01_01_trail00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_tarania00_skill01_01_trail00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1.5)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_light_trail00, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_1, 1, 1.5, 0, 0)",
+                                            "_MainTex": "texture(e_t_line_4_0, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail01_0",
+                            "collection": "6c3734be47d385e48b8f122fb46477bb",
+                            "pathId": "9",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "14",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "int(1)",
+                                        "m_LocalPosition.x": "int(0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "int(0)",
+                                        "m_LocalScale.x": "float(0.87500054)",
+                                        "m_LocalScale.y": "float(0.8750004)",
+                                        "m_LocalScale.z": "float(0.8750003)",
+                                        "m_LocalEulerAnglesHint.x": "int(0)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(-0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "25",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "20",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_tarania00_skill01_01_trail01, fx/material/e_m_tarania00_skill01_01_trail01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_tarania00_skill01_01_trail01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 1, 1, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(0.85)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1.2)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_mask_15, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_line_4_0, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive+10_2side",
+                                        "shaderFileName": "fx_additive+10_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail01_1",
+                            "collection": "6c3734be47d385e48b8f122fb46477bb",
+                            "pathId": "8",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "12",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "int(1)",
+                                        "m_LocalPosition.x": "int(0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "int(0)",
+                                        "m_LocalScale.x": "float(0.84999996)",
+                                        "m_LocalScale.y": "float(0.85000026)",
+                                        "m_LocalScale.z": "float(0.8500002)",
+                                        "m_LocalEulerAnglesHint.x": "int(0)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(-0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "30",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "23",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_tarania00_skill01_01_trail00, fx/material/e_m_tarania00_skill01_01_trail00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_tarania00_skill01_01_trail00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1.5)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_light_trail00, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_1, 1, 1.5, 0, 0)",
+                                            "_MainTex": "texture(e_t_line_4_0, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail02_0",
+                            "collection": "6c3734be47d385e48b8f122fb46477bb",
+                            "pathId": "1",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "10",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-7.450581E-09)",
+                                        "m_LocalRotation.y": "float(0.024059176)",
+                                        "m_LocalRotation.z": "float(2.9802322E-08)",
+                                        "m_LocalRotation.w": "float(0.99971056)",
+                                        "m_LocalPosition.x": "float(0.001)",
+                                        "m_LocalPosition.y": "int(-0)",
+                                        "m_LocalPosition.z": "float(0.153)",
+                                        "m_LocalScale.x": "float(0.87500054)",
+                                        "m_LocalScale.y": "float(0.8750004)",
+                                        "m_LocalScale.z": "float(0.8750003)",
+                                        "m_LocalEulerAnglesHint.x": "float(-7.722562E-07)",
+                                        "m_LocalEulerAnglesHint.y": "float(-2.7572446)",
+                                        "m_LocalEulerAnglesHint.z": "float(-3.3974982E-06)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "27",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "24",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_tarania00_skill01_01_trail01, fx/material/e_m_tarania00_skill01_01_trail01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_tarania00_skill01_01_trail01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 1, 1, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(0.85)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1.2)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.1)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_mask_15, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_line_4_0, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive+10_2side",
+                                        "shaderFileName": "fx_additive+10_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "trail02_1",
+                            "collection": "6c3734be47d385e48b8f122fb46477bb",
+                            "pathId": "4",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "18",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-7.450581E-09)",
+                                        "m_LocalRotation.y": "float(0.024059176)",
+                                        "m_LocalRotation.z": "float(2.9802322E-08)",
+                                        "m_LocalRotation.w": "float(0.99971056)",
+                                        "m_LocalPosition.x": "float(0.001)",
+                                        "m_LocalPosition.y": "int(-0)",
+                                        "m_LocalPosition.z": "float(0.153)",
+                                        "m_LocalScale.x": "float(0.84999996)",
+                                        "m_LocalScale.y": "float(0.85000026)",
+                                        "m_LocalScale.z": "float(0.8500002)",
+                                        "m_LocalEulerAnglesHint.x": "float(-7.722562E-07)",
+                                        "m_LocalEulerAnglesHint.y": "float(-2.7572446)",
+                                        "m_LocalEulerAnglesHint.z": "float(-3.3974982E-06)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "29",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane002, fx/mesh/Plane002, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                                    "pathId": "22",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_tarania00_skill01_01_trail00, fx/material/e_m_tarania00_skill01_01_trail00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_tarania00_skill01_01_trail00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1.5)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_light_trail00, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_1, 1, 1.5, 0, 0)",
+                                            "_MainTex": "texture(e_t_line_4_0, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "6c3734be47d385e48b8f122fb46477bb",
+                            "pathId": "17",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.6234896)",
+                                "m_LocalRotation.y": "float(-0.31897712)",
+                                "m_LocalRotation.z": "float(0.37882316)",
+                                "m_LocalRotation.w": "float(0.6049855)",
+                                "m_LocalPosition.x": "float(0.082)",
+                                "m_LocalPosition.y": "float(0.756)",
+                                "m_LocalPosition.z": "float(0.068)",
+                                "m_LocalScale.x": "float(1.25)",
+                                "m_LocalScale.y": "float(1.25)",
+                                "m_LocalScale.z": "float(1.25)",
+                                "m_LocalEulerAnglesHint.x": "float(-88.90557)",
+                                "m_LocalEulerAnglesHint.y": "float(-4.95835)",
+                                "m_LocalEulerAnglesHint.z": "float(-59.2424)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                    "pathId": "11",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(-0)",
+                        "m_LocalRotation.y": "int(-0)",
+                        "m_LocalRotation.z": "int(-0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(0)",
+                        "m_LocalEulerAnglesHint.z": "int(0)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "6c3734be47d385e48b8f122fb46477bb",
+                    "pathId": "31",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(0)",
+                        "m_Controller": "asset(e_a_tarania00_skill01_02, fx/animation/e_a_tarania00_skill01_02, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(0)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "6c3734be47d385e48b8f122fb46477bb",
+            "pathId": "13",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "6c3734be47d385e48b8f122fb46477bb",
+            "pathId": "32",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(0)",
+                "RotationFollowType": "int(0)",
+                "IsFollowOnPlaying": "bool(false)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

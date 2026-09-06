@@ -1,0 +1,495 @@
+{
+    "assetName": "e_breo00_skill04_01",
+    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+    "pathId": "11",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+            "pathId": "4",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "Cone001",
+                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                    "pathId": "7",
+                    "enabled": true,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                            "pathId": "12",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.7071068)",
+                                "m_LocalRotation.y": "int(0)",
+                                "m_LocalRotation.z": "int(-0)",
+                                "m_LocalRotation.w": "float(0.7071068)",
+                                "m_LocalPosition.x": "int(-0)",
+                                "m_LocalPosition.y": "int(0)",
+                                "m_LocalPosition.z": "int(0)",
+                                "m_LocalScale.x": "int(1)",
+                                "m_LocalScale.y": "int(1)",
+                                "m_LocalScale.z": "int(1)",
+                                "m_LocalEulerAnglesHint.x": "int(-90)",
+                                "m_LocalEulerAnglesHint.y": "int(-0)",
+                                "m_LocalEulerAnglesHint.z": "int(0)"
+                            }
+                        },
+                        {
+                            "className": "SkinnedMeshRenderer",
+                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                            "pathId": "24",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(1)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(1)",
+                                "m_LightProbeUsage": "int(0)",
+                                "m_ReflectionProbeUsage": "int(0)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_breo_mesh_1, fx/material/e_m_breo_mesh_1, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)",
+                                "m_Quality": "int(0)",
+                                "m_UpdateWhenOffscreen": "bool(false)",
+                                "m_SkinnedMotionVectors": "bool(true)",
+                                "m_Mesh": "asset(Cone001_3, fx/mesh/Cone001_3, Mesh_2018_3, asset)",
+                                "m_Bones[0]": "ref(20a703dc0d2069b49b0ad1fb0f37b510, 18, Dummy001)",
+                                "m_Bones[1]": "ref(20a703dc0d2069b49b0ad1fb0f37b510, 21, Bone005)",
+                                "m_Bones[2]": "ref(20a703dc0d2069b49b0ad1fb0f37b510, 20, Bone006)",
+                                "m_Bones[3]": "ref(20a703dc0d2069b49b0ad1fb0f37b510, 15, Bone007)",
+                                "m_Bones[4]": "ref(20a703dc0d2069b49b0ad1fb0f37b510, 13, Bone008)",
+                                "m_Bones[5]": "ref(20a703dc0d2069b49b0ad1fb0f37b510, 17, Bone009)",
+                                "m_Bones[6]": "ref(20a703dc0d2069b49b0ad1fb0f37b510, 14, Bone010)",
+                                "m_RootBone": "ref(20a703dc0d2069b49b0ad1fb0f37b510, 18, Dummy001)",
+                                "m_AABB.m_Center.x": "float(-0.0075204074)",
+                                "m_AABB.m_Center.y": "float(-2.5024712)",
+                                "m_AABB.m_Center.z": "float(0.009185791)",
+                                "m_AABB.m_Extent.x": "float(0.14704654)",
+                                "m_AABB.m_Extent.y": "float(2.5013773)",
+                                "m_AABB.m_Extent.z": "float(0.1487133)",
+                                "m_DirtyAABB": "bool(false)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_breo_mesh_1",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                    "_TintColor": "color(1, 1, 1, 1)",
+                                    "_BumpScale": "float(1)",
+                                    "_Cutoff": "float(0.5)",
+                                    "_DetailNormalMapScale": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DstBlend": "float(0)",
+                                    "_GlossMapScale": "float(1)",
+                                    "_Glossiness": "float(0.5)",
+                                    "_GlossyReflections": "float(1)",
+                                    "_Metallic": "float(0)",
+                                    "_Mode": "float(0)",
+                                    "_OcclusionStrength": "float(1)",
+                                    "_Parallax": "float(0.02)",
+                                    "_SmoothnessTextureChannel": "float(0)",
+                                    "_SpecularHighlights": "float(1)",
+                                    "_SrcBlend": "float(1)",
+                                    "_UVSec": "float(0)",
+                                    "_XScrollSpeed": "float(0)",
+                                    "_YScrollSpeed": "float(0)",
+                                    "_ZWrite": "float(1)",
+                                    "_UvTex": "texture(e_t_guild_decal_1, 2, 3, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP/01_Bg_nolihgtUV",
+                                "shaderFileName": "bg_nolightuv",
+                                "shaderPath": "shader/bg",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_UvTex": "2D",
+                                    "_XScrollSpeed": "Float",
+                                    "_YScrollSpeed": "Float",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "Dummy002",
+                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                    "pathId": "9",
+                    "enabled": true,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "Dummy001",
+                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                            "pathId": "2",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [
+                                {
+                                    "assetName": "Bone005",
+                                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                    "pathId": "8",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [
+                                        {
+                                            "assetName": "Bone006",
+                                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                            "pathId": "5",
+                                            "enabled": true,
+                                            "layer": 0,
+                                            "children": [
+                                                {
+                                                    "assetName": "Bone007",
+                                                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                                    "pathId": "3",
+                                                    "enabled": true,
+                                                    "layer": 0,
+                                                    "children": [
+                                                        {
+                                                            "assetName": "Bone008",
+                                                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                                            "pathId": "10",
+                                                            "enabled": true,
+                                                            "layer": 0,
+                                                            "children": [
+                                                                {
+                                                                    "assetName": "Bone009",
+                                                                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                                                    "pathId": "6",
+                                                                    "enabled": true,
+                                                                    "layer": 0,
+                                                                    "children": [
+                                                                        {
+                                                                            "assetName": "Bone010",
+                                                                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                                                            "pathId": "1",
+                                                                            "enabled": true,
+                                                                            "layer": 0,
+                                                                            "children": [],
+                                                                            "components": [
+                                                                                {
+                                                                                    "className": "Transform",
+                                                                                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                                                                    "pathId": "14",
+                                                                                    "builtin": true,
+                                                                                    "propertyReprs": {
+                                                                                        "m_LocalRotation.x": "float(0.9264579)",
+                                                                                        "m_LocalRotation.y": "float(-7.4504624E-07)",
+                                                                                        "m_LocalRotation.z": "float(-9.840259E-07)",
+                                                                                        "m_LocalRotation.w": "float(-0.37639847)",
+                                                                                        "m_LocalPosition.x": "float(-0.9951172)",
+                                                                                        "m_LocalPosition.y": "int(0)",
+                                                                                        "m_LocalPosition.z": "int(0)",
+                                                                                        "m_LocalScale.x": "int(1)",
+                                                                                        "m_LocalScale.y": "int(1)",
+                                                                                        "m_LocalScale.z": "int(1)",
+                                                                                        "m_LocalEulerAnglesHint.x": "float(-135.77846)",
+                                                                                        "m_LocalEulerAnglesHint.y": "float(-0.00013660378)",
+                                                                                        "m_LocalEulerAnglesHint.z": "float(3.6654186E-05)"
+                                                                                    }
+                                                                                }
+                                                                            ],
+                                                                            "materialDeps": []
+                                                                        }
+                                                                    ],
+                                                                    "components": [
+                                                                        {
+                                                                            "className": "Transform",
+                                                                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                                                            "pathId": "17",
+                                                                            "builtin": true,
+                                                                            "propertyReprs": {
+                                                                                "m_LocalRotation.x": "float(0.21840324)",
+                                                                                "m_LocalRotation.y": "float(-1.3313816E-06)",
+                                                                                "m_LocalRotation.z": "float(-2.4310725E-06)",
+                                                                                "m_LocalRotation.w": "float(0.9758586)",
+                                                                                "m_LocalPosition.x": "float(-0.9980469)",
+                                                                                "m_LocalPosition.y": "int(0)",
+                                                                                "m_LocalPosition.z": "int(0)",
+                                                                                "m_LocalScale.x": "float(0.9999999)",
+                                                                                "m_LocalScale.y": "float(0.9999999)",
+                                                                                "m_LocalScale.z": "int(1)",
+                                                                                "m_LocalEulerAnglesHint.x": "float(25.23053)",
+                                                                                "m_LocalEulerAnglesHint.y": "float(8.80391E-05)",
+                                                                                "m_LocalEulerAnglesHint.z": "float(0.00030517578)"
+                                                                            }
+                                                                        }
+                                                                    ],
+                                                                    "materialDeps": []
+                                                                }
+                                                            ],
+                                                            "components": [
+                                                                {
+                                                                    "className": "Transform",
+                                                                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                                                    "pathId": "13",
+                                                                    "builtin": true,
+                                                                    "propertyReprs": {
+                                                                        "m_LocalRotation.x": "float(-0.0066807563)",
+                                                                        "m_LocalRotation.y": "float(-2.6986856E-07)",
+                                                                        "m_LocalRotation.z": "float(5.3084113E-07)",
+                                                                        "m_LocalRotation.w": "float(0.9999777)",
+                                                                        "m_LocalPosition.x": "float(-0.98339844)",
+                                                                        "m_LocalPosition.y": "int(0)",
+                                                                        "m_LocalPosition.z": "int(0)",
+                                                                        "m_LocalScale.x": "int(1)",
+                                                                        "m_LocalScale.y": "int(1)",
+                                                                        "m_LocalScale.z": "int(1)",
+                                                                        "m_LocalEulerAnglesHint.x": "float(-0.765564)",
+                                                                        "m_LocalEulerAnglesHint.y": "float(3.051758E-05)",
+                                                                        "m_LocalEulerAnglesHint.z": "float(-6.1035156E-05)"
+                                                                    }
+                                                                }
+                                                            ],
+                                                            "materialDeps": []
+                                                        }
+                                                    ],
+                                                    "components": [
+                                                        {
+                                                            "className": "Transform",
+                                                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                                            "pathId": "15",
+                                                            "builtin": true,
+                                                            "propertyReprs": {
+                                                                "m_LocalRotation.x": "float(-0.045344297)",
+                                                                "m_LocalRotation.y": "float(1.8986968E-07)",
+                                                                "m_LocalRotation.z": "float(1.0749797E-06)",
+                                                                "m_LocalRotation.w": "float(0.9989714)",
+                                                                "m_LocalPosition.x": "float(-1.0625)",
+                                                                "m_LocalPosition.y": "int(0)",
+                                                                "m_LocalPosition.z": "int(0)",
+                                                                "m_LocalScale.x": "int(1)",
+                                                                "m_LocalScale.y": "int(1)",
+                                                                "m_LocalScale.z": "int(1)",
+                                                                "m_LocalEulerAnglesHint.x": "float(-5.197856)",
+                                                                "m_LocalEulerAnglesHint.y": "float(-2.7320757E-05)",
+                                                                "m_LocalEulerAnglesHint.z": "float(-0.00012207031)"
+                                                            }
+                                                        }
+                                                    ],
+                                                    "materialDeps": []
+                                                }
+                                            ],
+                                            "components": [
+                                                {
+                                                    "className": "Transform",
+                                                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                                    "pathId": "20",
+                                                    "builtin": true,
+                                                    "propertyReprs": {
+                                                        "m_LocalRotation.x": "float(-0.038015265)",
+                                                        "m_LocalRotation.y": "float(-1.1852442E-07)",
+                                                        "m_LocalRotation.z": "float(-1.070544E-06)",
+                                                        "m_LocalRotation.w": "float(0.9992772)",
+                                                        "m_LocalPosition.x": "float(-0.96484375)",
+                                                        "m_LocalPosition.y": "int(0)",
+                                                        "m_LocalPosition.z": "int(0)",
+                                                        "m_LocalScale.x": "int(1)",
+                                                        "m_LocalScale.y": "int(1)",
+                                                        "m_LocalScale.z": "int(1)",
+                                                        "m_LocalEulerAnglesHint.x": "float(-4.3572783)",
+                                                        "m_LocalEulerAnglesHint.y": "float(1.8235614E-05)",
+                                                        "m_LocalEulerAnglesHint.z": "float(0.00012207031)"
+                                                    }
+                                                }
+                                            ],
+                                            "materialDeps": []
+                                        }
+                                    ],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                            "pathId": "21",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(-0.24544643)",
+                                                "m_LocalRotation.y": "float(-0.22969499)",
+                                                "m_LocalRotation.z": "float(0.66314113)",
+                                                "m_LocalRotation.w": "float(0.6687602)",
+                                                "m_LocalPosition.x": "int(-0)",
+                                                "m_LocalPosition.y": "float(-0.00390625)",
+                                                "m_LocalPosition.z": "float(-0.0007324219)",
+                                                "m_LocalScale.x": "int(1)",
+                                                "m_LocalScale.y": "int(1)",
+                                                "m_LocalScale.z": "int(1)",
+                                                "m_LocalEulerAnglesHint.x": "float(-39.27448)",
+                                                "m_LocalEulerAnglesHint.y": "float(-1.0491165)",
+                                                "m_LocalEulerAnglesHint.z": "float(-89.14221)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": []
+                                }
+                            ],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                                    "pathId": "18",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(0.011749074)",
+                                        "m_LocalRotation.y": "float(0.7165269)",
+                                        "m_LocalRotation.z": "float(-0.001340027)",
+                                        "m_LocalRotation.w": "float(0.6974593)",
+                                        "m_LocalPosition.x": "float(-0.5220016)",
+                                        "m_LocalPosition.y": "float(14.999786)",
+                                        "m_LocalPosition.z": "float(-6.072223E-07)",
+                                        "m_LocalScale.x": "float(0.001)",
+                                        "m_LocalScale.y": "float(0.001)",
+                                        "m_LocalScale.z": "float(0.001)",
+                                        "m_LocalEulerAnglesHint.x": "float(151.90019)",
+                                        "m_LocalEulerAnglesHint.y": "float(-88.239685)",
+                                        "m_LocalEulerAnglesHint.z": "float(-150.83946)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": []
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                            "pathId": "16",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(1.5454312E-08)",
+                                "m_LocalRotation.y": "float(-0.7071068)",
+                                "m_LocalRotation.z": "float(1.5454312E-08)",
+                                "m_LocalRotation.w": "float(0.7071068)",
+                                "m_LocalPosition.x": "float(2.7898462E-08)",
+                                "m_LocalPosition.y": "int(0)",
+                                "m_LocalPosition.z": "int(0)",
+                                "m_LocalScale.x": "int(1)",
+                                "m_LocalScale.y": "int(1)",
+                                "m_LocalScale.z": "int(1)",
+                                "m_LocalEulerAnglesHint.x": "float(2.5044783E-06)",
+                                "m_LocalEulerAnglesHint.y": "int(90)",
+                                "m_LocalEulerAnglesHint.z": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                    "pathId": "22",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(0)",
+                        "m_LocalRotation.y": "int(0)",
+                        "m_LocalRotation.z": "int(0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "float(1.66)",
+                        "m_LocalScale.y": "float(1.66)",
+                        "m_LocalScale.z": "float(1.66)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                        "m_LocalEulerAnglesHint.z": "int(-0)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+                    "pathId": "23",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)",
+                        "m_Avatar": "asset(e_mh_breo00_skill04Avatar, fx/mesh/e_mh_breo00_skill04Avatar, Avatar_2018_3, asset)",
+                        "m_Controller": "asset(e_a_breo00_skill04_01, fx/animation/e_a_breo00_skill04_01, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(0)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+            "pathId": "19",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "20a703dc0d2069b49b0ad1fb0f37b510",
+            "pathId": "25",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(0)",
+                "RotationFollowType": "int(0)",
+                "IsFollowOnPlaying": "bool(false)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "HideObject_GraphicQualityOption.LowGraphicQuality[0]": "ref(invalid)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

@@ -1,0 +1,418 @@
+// Upgrade NOTE: commented out 'float3 _WorldSpaceCameraPos', a built-in variable
+
+Shader "UP/02_Char_worldboss_appear"
+{
+	Properties
+	{
+		[Header(Ambient)] _MainTex ("Ambient Texture (RGB Channel)", 2D) = "white" {}
+		_ColorStrength ("Ambient Intensity", Float) = 1
+		_TintColor ("Ambient Color", Color) = (1,1,1,1)
+		[Header(TextureBlend)] _SubTex ("TextureBlend", 2D) = "black" {}
+		_BlendColor ("Color", Color) = (1,1,1,1)
+		_BlendStrength ("Color Strength", Range(0, 1)) = 0
+		_Speed ("Speed", Range(0.1, 4)) = 1
+		_Amount ("Amount", Range(0.1, 10)) = 3
+		_Distance ("Distance", Range(0, 1)) = 0.3
+		[Header(Specular)] _SpecTex ("Spec,Gloss,Aniso Texture (RGB Channel)", 2D) = "white" {}
+		_Fresnel ("Fresnel Value", Float) = 1
+		_SpecularColor ("Specular Color", Color) = (1,1,1,1)
+		_AnisoDirection ("Aniso Texture", 2D) = "black" {}
+		_AnisoOffset ("Anisotropic Offset", Range(-1, 1)) = 0
+		_AnisoTick ("Anisotropic Thickness", Range(0.008, 0.03)) = 0.008
+		_HairSpecularColor ("Anisotropic Color", Color) = (1,1,1,1)
+		[Header(Emission to Spec Texture)] _EmiValR ("R Emission Intensity", Float) = 1
+		[HDR] _EmiColorR ("   Emission Color", Color) = (0,0,0,1)
+		_EmiValG ("G Emission Intensity", Float) = 1
+		[HDR] _EmiColorG ("   Emission Color", Color) = (0,0,0,1)
+		_EmiValB ("B Emission Intensity", Float) = 1
+		[HDR] _EmiColorB ("   Emission Color", Color) = (0,0,0,1)
+		[Header(BRDF)] _ThidTex ("Body Texture (Gray)", 2D) = "white" {}
+		_BRDFTex ("BRDF (Gray)", 2D) = "white" {}
+		_BRDFColor ("BRDF Color", Color) = (1,1,1,1)
+		[Header(Rim)] _RimTex ("Rim Texture (Gray)", 2D) = "black" {}
+		_OutRimColor ("Rim Color", Color) = (0.5,0.5,0.5,1)
+		_RimColor ("State Color", Color) = (0,0,0,1)
+		_DamageRimColor ("Damage Color", Color) = (0,0,0,1)
+		_BgRimTex ("BG Rim Texture (Gray)", 2D) = "white" {}
+		_BgRimheight ("BG Rim height", Range(-1, 1)) = 0
+		[Header(Shadow)] _ShadowPower ("Shadow Power", Range(0, 1)) = 1
+		_ShadowInput ("Don't Touch", Range(0, 1)) = 0.4
+		_ShadowlengthX ("Shadow length(Left/Right)", Range(-1, 1)) = 0
+		_ShadowlengthY ("Shadow length(Up/Down)", Range(-1, 1)) = 0
+		_Shadowheight ("Shadow height", Float) = 0
+		[Header(Dissolve)] _DissolveMap ("Dissolve Texture", 2D) = "white" {}
+		_DissolveVal ("Dissolve Value", Range(0, 1)) = 0
+		_LineWidth ("Line Width", Range(0, 1)) = 0.05
+		_LineColor ("Line Color", Color) = (1,1,1,1)
+		[Header(Dont Touch)] _Dimmed ("Dimmed, Don't Touch", Range(0, 1)) = 1
+	}
+	SubShader
+	{
+		LOD 1000
+		Tags { "LIGHTMODE" = "FORWARDBASE" "QUEUE" = "Geometry" "RenderType" = "Opaque" }
+		Pass
+		{
+			LOD 1000
+			Tags { "LIGHTMODE" = "FORWARDBASE" "QUEUE" = "Geometry" "RenderType" = "Opaque" }
+
+			CGPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+
+			#include "UnityCG.cginc"
+
+			struct appdata
+			{
+				float4 in_POSITION0 : POSITION;
+				float4 in_NORMAL0 : NORMAL0;
+				float2 in_TEXCOORD0 : TEXCOORD0;
+			};
+
+			struct v2f
+			{
+				float4 vs_NORMAL0 : NORMAL0;
+				float2 vs_TEXCOORD0 : TEXCOORD0;
+				float vs_TEXCOORD3 : TEXCOORD3;
+				float3 vs_TEXCOORD1 : TEXCOORD1;
+				float3 vs_TEXCOORD2 : TEXCOORD2;
+				float3 vs_TEXCOORD4 : TEXCOORD4;
+				float4 vs_POSITION : SV_POSITION;
+			};
+
+			// float3 _WorldSpaceCameraPos;
+			float _Speed;
+			float _Amount;
+			float u_xlat3;
+			float u_xlat6;
+			float u_xlat9;
+			float4 _BlendColor;
+			float _ColorStrength;
+			float4 _TintColor;
+			float _BlendStrength;
+			float _Distance;
+			float4 _SpecularColor;
+			float4 _HairSpecularColor;
+			float _Fresnel;
+			float _AnisoOffset;
+			float _AnisoTick;
+			float4 _EmiColorR;
+			float4 _EmiColorG;
+			float4 _EmiColorB;
+			float _EmiValR;
+			float _EmiValG;
+			float _EmiValB;
+			float4 _BRDFColor;
+			float4 _RimColor;
+			float4 _DamageRimColor;
+			float4 _OutRimColor;
+			float _BgRimheight;
+			float _Dimmed;
+			sampler2D _MainTex;
+			sampler2D _SubTex;
+			sampler2D _SpecTex;
+			sampler2D _ThidTex;
+			sampler2D _AnisoDirection;
+			sampler2D _BRDFTex;
+			sampler2D _BgRimTex;
+			sampler2D _RimTex;
+			float4 u_xlat0;
+			float3 u_xlat10_0;
+			float4 u_xlat1;
+			float3 u_xlat10_1;
+			float4 u_xlat2;
+			float3 u_xlat10_2;
+			float3 u_xlat16_3;
+			float3 u_xlat16_4;
+			float3 u_xlat16_5;
+			float3 u_xlat16_6;
+			float3 u_xlat16_7;
+			float3 u_xlat16_8;
+			float u_xlat10_9;
+			float u_xlat18;
+			float u_xlat27;
+			float u_xlat28;
+			float u_xlat16_30;
+
+			v2f vert(appdata i)
+			{
+				v2f o;
+				float4x4 unity_ObjectToWorld_t = transpose(unity_ObjectToWorld);
+				float4x4 unity_WorldToObject_t = transpose(unity_WorldToObject);
+				float4x4 unity_MatrixVP_t = transpose(unity_MatrixVP);
+				u_xlat0 = i.in_POSITION0.yyyy * unity_ObjectToWorld_t[1];
+				u_xlat0 = unity_ObjectToWorld_t[0] * i.in_POSITION0.xxxx + u_xlat0;
+				u_xlat0 = unity_ObjectToWorld_t[2] * i.in_POSITION0.zzzz + u_xlat0;
+				u_xlat0 = unity_ObjectToWorld_t[3] * i.in_POSITION0.wwww + u_xlat0;
+				u_xlat1.xy = u_xlat0.yz * float2(_Amount, _Amount);
+				u_xlat1.xy = _Time.yy * float2(_Speed, _Speed) + u_xlat1.xy;
+				u_xlat1.xy = sin(u_xlat1.xy);
+				u_xlat0.xy = u_xlat1.xy * float2(_Distance, _Distance) + u_xlat0.xy;
+				u_xlat6 = (-u_xlat1.y) * _Distance + u_xlat0.z;
+				u_xlat1 = u_xlat0.yyyy * unity_WorldToObject_t[1];
+				u_xlat1 = unity_WorldToObject_t[0] * u_xlat0.xxxx + u_xlat1;
+				u_xlat1 = unity_WorldToObject_t[2] * float4(u_xlat6, u_xlat6, u_xlat6, u_xlat6) + u_xlat1;
+				u_xlat0 = unity_WorldToObject_t[3] * u_xlat0.wwww + u_xlat1;
+				u_xlat0 = i.in_NORMAL0 * float4(_Distance, _Distance, _Distance, _Distance) + u_xlat0;
+				u_xlat1 = u_xlat0.yyyy * unity_ObjectToWorld_t[1];
+				u_xlat1 = unity_ObjectToWorld_t[0] * u_xlat0.xxxx + u_xlat1;
+				u_xlat1 = unity_ObjectToWorld_t[2] * u_xlat0.zzzz + u_xlat1;
+				u_xlat2 = u_xlat1 + unity_ObjectToWorld_t[3];
+				o.vs_TEXCOORD4.xyz = unity_ObjectToWorld_t[3].xyz * u_xlat0.www + u_xlat1.xyz;
+				u_xlat1 = u_xlat2.yyyy * unity_MatrixVP_t[1];
+				u_xlat1 = unity_MatrixVP_t[0] * u_xlat2.xxxx + u_xlat1;
+				u_xlat1 = unity_MatrixVP_t[2] * u_xlat2.zzzz + u_xlat1;
+				o.vs_POSITION = unity_MatrixVP_t[3] * u_xlat2.wwww + u_xlat1;
+				o.vs_NORMAL0 = i.in_NORMAL0;
+				u_xlat1.xyz = _WorldSpaceCameraPos.yyy * unity_WorldToObject_t[1].xyz;
+				u_xlat1.xyz = unity_WorldToObject_t[0].xyz * _WorldSpaceCameraPos.xxx + u_xlat1.xyz;
+				u_xlat1.xyz = unity_WorldToObject_t[2].xyz * _WorldSpaceCameraPos.zzz + u_xlat1.xyz;
+				u_xlat1.xyz = u_xlat1.xyz + unity_WorldToObject_t[3].xyz;
+				u_xlat0.xyz = (-u_xlat0.xyz) + u_xlat1.xyz;
+				u_xlat9 = dot(u_xlat0.xyz, u_xlat0.xyz);
+				u_xlat9 = rsqrt(u_xlat9);
+				u_xlat1.xyz = u_xlat0.xyz * float3(u_xlat9, u_xlat9, u_xlat9) + unity_WorldToObject_t[1].xyz;
+				u_xlat0.xyz = float3(u_xlat9, u_xlat9, u_xlat9) * u_xlat0.xyz;
+				u_xlat9 = dot(u_xlat1.xyz, u_xlat1.xyz);
+				u_xlat9 = rsqrt(u_xlat9);
+				u_xlat1.xyz = float3(u_xlat9, u_xlat9, u_xlat9) * u_xlat1.xyz;
+				u_xlat9 = dot(u_xlat0.xyz, u_xlat1.xyz);
+				o.vs_TEXCOORD2.xyz = u_xlat1.xyz;
+				o.vs_TEXCOORD1.xyz = u_xlat0.xyz;
+				u_xlat0.x = (-u_xlat9) + 1.0;
+				u_xlat3 = u_xlat0.x * u_xlat0.x;
+				u_xlat3 = u_xlat3 * u_xlat3;
+				o.vs_TEXCOORD3 = u_xlat3 * u_xlat0.x;
+				o.vs_TEXCOORD0.xy = i.in_TEXCOORD0.xy;
+				return o;
+			}
+
+			fixed4 frag(v2f i) : SV_Target
+			{
+				fixed4 result;
+				u_xlat0.x = i.vs_TEXCOORD4.x;
+				u_xlat0.y = i.vs_TEXCOORD4.y + _BgRimheight;
+				u_xlat10_0.x = tex2D(_BgRimTex, u_xlat0.xy).x;
+				u_xlat10_9 = tex2D(_ThidTex, i.vs_TEXCOORD0.xy).x;
+				u_xlat1.xyz = (-_BRDFColor.xyz) + float3(1.0, 1.0, 1.0);
+				u_xlat18 = dot(i.vs_NORMAL0.xyz, i.vs_NORMAL0.xyz);
+				u_xlat18 = rsqrt(u_xlat18);
+				u_xlat2.xyz = float3(u_xlat18, u_xlat18, u_xlat18) * i.vs_NORMAL0.xyz;
+				u_xlat27 = dot(u_xlat2.xyz, i.vs_TEXCOORD1.xyz);
+				u_xlat27 = clamp(u_xlat27, 0.0, 1.0);
+				u_xlat28 = u_xlat27 * 0.5 + 0.49000001;
+				u_xlat10_2.xyz = tex2D(_BRDFTex, float2(u_xlat28, u_xlat28)).xyz;
+				u_xlat1.xyz = u_xlat10_2.xyz * u_xlat1.xyz + _BRDFColor.xyz;
+				u_xlat16_3.xyz = u_xlat1.xyz + float3(-1.0, -1.0, -1.0);
+				u_xlat16_3.xyz = float3(u_xlat10_9, u_xlat10_9, u_xlat10_9) * u_xlat16_3.xyz + float3(1.0, 1.0, 1.0);
+				u_xlat10_1.xyz = tex2D(_MainTex, i.vs_TEXCOORD0.xy).xyz;
+				u_xlat16_3.xyz = u_xlat16_3.xyz * u_xlat10_1.xyz;
+				u_xlat16_3.xyz = u_xlat10_0.xxx * u_xlat16_3.xyz;
+				u_xlat16_3.xyz = clamp(u_xlat16_3.xyz, 0.0, 1.0);
+				u_xlat0.x = log2(u_xlat27);
+				u_xlat10_1.xyz = tex2D(_SpecTex, i.vs_TEXCOORD0.xy).xyz;
+				u_xlat16_30 = u_xlat10_1.y * 128.0;
+				u_xlat0.x = u_xlat0.x * u_xlat16_30;
+				u_xlat0.x = exp2(u_xlat0.x);
+				u_xlat0.x = u_xlat10_1.x * u_xlat0.x;
+				u_xlat0.x = u_xlat0.x * _Fresnel;
+				u_xlat0.x = clamp(u_xlat0.x, 0.0, 1.0);
+				u_xlat16_3.xyz = u_xlat0.xxx * _SpecularColor.xyz + u_xlat16_3.xyz;
+				u_xlat10_0.x = tex2D(_AnisoDirection, i.vs_TEXCOORD0.xy).x;
+				u_xlat0.xyz = i.vs_NORMAL0.xyz * float3(u_xlat18, u_xlat18, u_xlat18) + u_xlat10_0.xxx;
+				u_xlat0.x = dot(u_xlat0.xyz, i.vs_TEXCOORD2.xyz);
+				u_xlat0.x = clamp(u_xlat0.x, 0.0, 1.0);
+				u_xlat16_4.x = u_xlat0.x + _AnisoOffset;
+				u_xlat16_4.x = u_xlat16_4.x * _AnisoTick;
+				u_xlat16_4.x = u_xlat16_4.x * 180.0;
+				u_xlat16_4.x = sin(u_xlat16_4.x);
+				u_xlat16_4.x = max(u_xlat16_4.x, 0.0);
+				u_xlat16_4.x = log2(u_xlat16_4.x);
+				u_xlat16_30 = u_xlat16_30 * u_xlat16_4.x;
+				u_xlat16_30 = exp2(u_xlat16_30);
+				u_xlat16_30 = u_xlat10_1.z * u_xlat16_30;
+				u_xlat16_30 = u_xlat16_30 * _Fresnel;
+				u_xlat16_30 = clamp(u_xlat16_30, 0.0, 1.0);
+				u_xlat16_3.xyz = float3(u_xlat16_30, u_xlat16_30, u_xlat16_30) * _HairSpecularColor.xyz + u_xlat16_3.xyz;
+				u_xlat10_0.xyz = tex2D(_RimTex, float2(u_xlat27, u_xlat27)).xyz;
+				u_xlat27 = u_xlat27 + -0.5;
+				u_xlat10_2.xyz = tex2D(_RimTex, float2(u_xlat27, u_xlat27)).xyz;
+				u_xlat16_4.xyz = u_xlat10_2.xyz * _DamageRimColor.xyz;
+				u_xlat16_5.xyz = u_xlat10_2.xyz * _RimColor.xyz;
+				u_xlat16_4.xyz = u_xlat10_0.xyz * _OutRimColor.xyz + u_xlat16_4.xyz;
+				u_xlat16_3.xyz = u_xlat16_3.xyz + u_xlat16_4.xyz;
+				u_xlat16_4.xyz = float3(_ColorStrength, _ColorStrength, _ColorStrength) * _TintColor.xyz;
+				u_xlat16_6.xyz = u_xlat10_1.yyy * _EmiColorG.xyz;
+				u_xlat16_6.xyz = u_xlat16_6.xyz * float3(_EmiValG, _EmiValG, _EmiValG);
+				u_xlat16_7.xyz = u_xlat10_1.xxx * _EmiColorR.xyz;
+				u_xlat16_8.xyz = u_xlat10_1.zzz * _EmiColorB.xyz;
+				u_xlat16_6.xyz = u_xlat16_7.xyz * float3(_EmiValR, _EmiValR, _EmiValR) + u_xlat16_6.xyz;
+				u_xlat16_6.xyz = u_xlat16_8.xyz * float3(_EmiValB, _EmiValB, _EmiValB) + u_xlat16_6.xyz;
+				u_xlat16_3.xyz = u_xlat16_3.xyz * u_xlat16_4.xyz + u_xlat16_6.xyz;
+				u_xlat10_0.xyz = tex2D(_SubTex, i.vs_TEXCOORD0.xy).xyz;
+				u_xlat0.xyz = u_xlat10_0.xyz + _BlendColor.xyz;
+				u_xlat16_4.xyz = (-u_xlat16_3.xyz) + u_xlat0.xyz;
+				u_xlat16_30 = _BlendStrength + _Distance;
+				u_xlat16_3.xyz = float3(u_xlat16_30, u_xlat16_30, u_xlat16_30) * u_xlat16_4.xyz + u_xlat16_3.xyz;
+				result.xyz = u_xlat16_3.xyz * float3(_Dimmed, _Dimmed, _Dimmed) + u_xlat16_5.xyz;
+				result.w = 1.0;
+				return result;
+			}
+
+			ENDCG
+		}
+	}
+	SubShader
+	{
+		LOD 990
+		Tags { "LIGHTMODE" = "FORWARDBASE" "QUEUE" = "Geometry" "RenderType" = "Opaque" }
+		Pass
+		{
+			LOD 990
+			Tags { "LIGHTMODE" = "FORWARDBASE" "QUEUE" = "Geometry" "RenderType" = "Opaque" }
+
+			CGPROGRAM
+			#pragma vertex vert
+			#pragma fragment frag
+
+			#include "UnityCG.cginc"
+
+			struct appdata
+			{
+				float4 in_POSITION0 : POSITION;
+				float4 in_NORMAL0 : NORMAL0;
+				float2 in_TEXCOORD0 : TEXCOORD0;
+			};
+
+			struct v2f
+			{
+				float4 vs_NORMAL0 : NORMAL0;
+				float2 vs_TEXCOORD0 : TEXCOORD0;
+				float3 vs_TEXCOORD1 : TEXCOORD1;
+				float3 vs_TEXCOORD2 : TEXCOORD2;
+				float4 vs_POSITION : SV_POSITION;
+			};
+
+			// float3 _WorldSpaceCameraPos;
+			float _Speed;
+			float _Amount;
+			float4 u_xlat2;
+			float u_xlat4;
+			float u_xlat9;
+			float4 _BlendColor;
+			float _ColorStrength;
+			float4 _TintColor;
+			float _BlendStrength;
+			float _Distance;
+			float4 _BRDFColor;
+			float4 _RimColor;
+			float4 _DamageRimColor;
+			float4 _OutRimColor;
+			float _BgRimheight;
+			float _Dimmed;
+			sampler2D _MainTex;
+			sampler2D _SubTex;
+			sampler2D _ThidTex;
+			sampler2D _BRDFTex;
+			sampler2D _BgRimTex;
+			sampler2D _RimTex;
+			float4 u_xlat0;
+			float3 u_xlat10_0;
+			float4 u_xlat1;
+			float3 u_xlat10_1;
+			float3 u_xlat16_2;
+			float3 u_xlat16_3;
+			float3 u_xlat16_4;
+			float3 u_xlat16_5;
+			float u_xlat6_1;
+			float3 u_xlat6;
+			float3 u_xlat10_6;
+			float u_xlat16_20;
+
+			v2f vert(appdata i)
+			{
+				v2f o;
+				float4x4 unity_ObjectToWorld_t = transpose(unity_ObjectToWorld);
+				float4x4 unity_WorldToObject_t = transpose(unity_WorldToObject);
+				float4x4 unity_MatrixVP_t = transpose(unity_MatrixVP);
+				u_xlat0 = i.in_POSITION0.yyyy * unity_ObjectToWorld_t[1];
+				u_xlat0 = unity_ObjectToWorld_t[0] * i.in_POSITION0.xxxx + u_xlat0;
+				u_xlat0 = unity_ObjectToWorld_t[2] * i.in_POSITION0.zzzz + u_xlat0;
+				u_xlat0 = unity_ObjectToWorld_t[3] * i.in_POSITION0.wwww + u_xlat0;
+				u_xlat1.xy = u_xlat0.yz * float2(_Amount, _Amount);
+				u_xlat1.xy = _Time.yy * float2(_Speed, _Speed) + u_xlat1.xy;
+				u_xlat1.xz = sin(u_xlat1.xy);
+				u_xlat4 = sin((-u_xlat1.y));
+				u_xlat6_1 = u_xlat4 * _Distance + u_xlat0.z;
+				u_xlat0.xy = u_xlat1.xz * float2(_Distance, _Distance) + u_xlat0.xy;
+				u_xlat1 = u_xlat0.yyyy * unity_WorldToObject_t[1];
+				u_xlat1 = unity_WorldToObject_t[0] * u_xlat0.xxxx + u_xlat1;
+				u_xlat1 = unity_WorldToObject_t[2] * float4(u_xlat6_1, u_xlat6_1, u_xlat6_1, u_xlat6_1) + u_xlat1;
+				u_xlat0 = unity_WorldToObject_t[3] * u_xlat0.wwww + u_xlat1;
+				u_xlat0 = i.in_NORMAL0 * float4(_Distance, _Distance, _Distance, _Distance) + u_xlat0;
+				u_xlat1 = u_xlat0.yyyy * unity_ObjectToWorld_t[1];
+				u_xlat1 = unity_ObjectToWorld_t[0] * u_xlat0.xxxx + u_xlat1;
+				u_xlat1 = unity_ObjectToWorld_t[2] * u_xlat0.zzzz + u_xlat1;
+				u_xlat2 = u_xlat1 + unity_ObjectToWorld_t[3];
+				o.vs_TEXCOORD2.xyz = unity_ObjectToWorld_t[3].xyz * u_xlat0.www + u_xlat1.xyz;
+				u_xlat1 = u_xlat2.yyyy * unity_MatrixVP_t[1];
+				u_xlat1 = unity_MatrixVP_t[0] * u_xlat2.xxxx + u_xlat1;
+				u_xlat1 = unity_MatrixVP_t[2] * u_xlat2.zzzz + u_xlat1;
+				o.vs_POSITION = unity_MatrixVP_t[3] * u_xlat2.wwww + u_xlat1;
+				o.vs_NORMAL0 = i.in_NORMAL0;
+				o.vs_TEXCOORD0.xy = i.in_TEXCOORD0.xy;
+				u_xlat1.xyz = _WorldSpaceCameraPos.yyy * unity_WorldToObject_t[1].xyz;
+				u_xlat1.xyz = unity_WorldToObject_t[0].xyz * _WorldSpaceCameraPos.xxx + u_xlat1.xyz;
+				u_xlat1.xyz = unity_WorldToObject_t[2].xyz * _WorldSpaceCameraPos.zzz + u_xlat1.xyz;
+				u_xlat1.xyz = u_xlat1.xyz + unity_WorldToObject_t[3].xyz;
+				u_xlat0.xyz = (-u_xlat0.xyz) + u_xlat1.xyz;
+				u_xlat9 = dot(u_xlat0.xyz, u_xlat0.xyz);
+				u_xlat9 = rsqrt(u_xlat9);
+				o.vs_TEXCOORD1.xyz = float3(u_xlat9, u_xlat9, u_xlat9) * u_xlat0.xyz;
+				return o;
+			}
+
+			fixed4 frag(v2f i) : SV_Target
+			{
+				fixed4 result;
+				u_xlat0.x = dot(i.vs_NORMAL0.xyz, i.vs_NORMAL0.xyz);
+				u_xlat0.x = rsqrt(u_xlat0.x);
+				u_xlat0.xyz = u_xlat0.xxx * i.vs_NORMAL0.xyz;
+				u_xlat0.x = dot(u_xlat0.xyz, i.vs_TEXCOORD1.xyz);
+				u_xlat0.x = clamp(u_xlat0.x, 0.0, 1.0);
+				u_xlat6.x = u_xlat0.x * 0.5 + 0.49000001;
+				u_xlat10_6.xyz = tex2D(_BRDFTex, u_xlat6.xx).xyz;
+				u_xlat1.xyz = (-_BRDFColor.xyz) + float3(1.0, 1.0, 1.0);
+				u_xlat6.xyz = u_xlat10_6.xyz * u_xlat1.xyz + _BRDFColor.xyz;
+				u_xlat16_2.xyz = u_xlat6.xyz + float3(-1.0, -1.0, -1.0);
+				u_xlat10_6.x = tex2D(_ThidTex, i.vs_TEXCOORD0.xy).x;
+				u_xlat16_2.xyz = u_xlat10_6.xxx * u_xlat16_2.xyz + float3(1.0, 1.0, 1.0);
+				u_xlat10_6.xyz = tex2D(_MainTex, i.vs_TEXCOORD0.xy).xyz;
+				u_xlat16_2.xyz = u_xlat16_2.xyz * u_xlat10_6.xyz;
+				u_xlat1.x = i.vs_TEXCOORD2.x;
+				u_xlat1.y = i.vs_TEXCOORD2.y + _BgRimheight;
+				u_xlat10_6.x = tex2D(_BgRimTex, u_xlat1.xy).x;
+				u_xlat16_2.xyz = u_xlat10_6.xxx * u_xlat16_2.xyz;
+				u_xlat16_2.xyz = clamp(u_xlat16_2.xyz, 0.0, 1.0);
+				u_xlat10_6.xyz = tex2D(_RimTex, u_xlat0.xx).xyz;
+				u_xlat0.x = u_xlat0.x + -0.5;
+				u_xlat10_1.xyz = tex2D(_RimTex, u_xlat0.xx).xyz;
+				u_xlat16_3.xyz = u_xlat10_1.xyz * _DamageRimColor.xyz;
+				u_xlat16_4.xyz = u_xlat10_1.xyz * _RimColor.xyz;
+				u_xlat16_3.xyz = u_xlat10_6.xyz * _OutRimColor.xyz + u_xlat16_3.xyz;
+				u_xlat16_2.xyz = u_xlat16_2.xyz + u_xlat16_3.xyz;
+				u_xlat10_0.xyz = tex2D(_SubTex, i.vs_TEXCOORD0.xy).xyz;
+				u_xlat0.xyz = u_xlat10_0.xyz + _BlendColor.xyz;
+				u_xlat16_3.xyz = float3(_ColorStrength, _ColorStrength, _ColorStrength) * _TintColor.xyz;
+				u_xlat16_5.xyz = (-u_xlat16_2.xyz) * u_xlat16_3.xyz + u_xlat0.xyz;
+				u_xlat16_2.xyz = u_xlat16_2.xyz * u_xlat16_3.xyz;
+				u_xlat16_20 = _BlendStrength + _Distance;
+				u_xlat16_2.xyz = float3(u_xlat16_20, u_xlat16_20, u_xlat16_20) * u_xlat16_5.xyz + u_xlat16_2.xyz;
+				result.xyz = u_xlat16_2.xyz * float3(_Dimmed, _Dimmed, _Dimmed) + u_xlat16_4.xyz;
+				result.w = 1.0;
+				return result;
+			}
+
+			ENDCG
+		}
+	}
+}
