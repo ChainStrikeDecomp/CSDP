@@ -1,0 +1,1384 @@
+{
+    "assetName": "e_bathory00_skill01_02",
+    "collection": "417d64bae1825294898c296f03609c88",
+    "pathId": "5",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "417d64bae1825294898c296f03609c88",
+            "pathId": "9",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "nail_line00",
+                    "collection": "417d64bae1825294898c296f03609c88",
+                    "pathId": "1",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "nail_line_plane001",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "13",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "15",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(-0)",
+                                        "m_LocalRotation.y": "int(1)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "float(-1.123)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-0.171)",
+                                        "m_LocalScale.x": "int(2)",
+                                        "m_LocalScale.y": "float(0.5)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(180)",
+                                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "43",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "33",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_bathory00_skill02_02_nailline00, fx/material/e_m_bathory00_skill02_02_nailline00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_bathory00_skill02_02_nailline00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(-0.5)",
+                                            "_DispScrollSpeedY": "float(0)",
+                                            "_DissolveVal": "float(0.25)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.0001)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(0.5)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(0)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "nail_line_plane002",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "8",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "17",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(1)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "float(-1.123)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-0.163)",
+                                        "m_LocalScale.x": "float(2.5)",
+                                        "m_LocalScale.y": "int(2)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(180)",
+                                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "41",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "37",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_bathory00_skill02_02_nailline01, fx/material/e_m_bathory00_skill02_02_nailline01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_bathory00_skill02_02_nailline01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0)",
+                                            "_DispScrollSpeedY": "float(0)",
+                                            "_DissolveVal": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.0001)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(0)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(1)",
+                                            "_YScrollSpeed": "float(1)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_line_4_2, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_line_4_2, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlended_2side",
+                                        "shaderFileName": "fx_alphablend_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "nail_line_plane003",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "10",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "28",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(1)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "float(-1.123)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-0.149)",
+                                        "m_LocalScale.x": "float(2.5000005)",
+                                        "m_LocalScale.y": "float(0.5)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(180)",
+                                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "42",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "32",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_bathory00_skill02_02_nailline00, fx/material/e_m_bathory00_skill02_02_nailline00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_bathory00_skill02_02_nailline00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(-0.5)",
+                                            "_DispScrollSpeedY": "float(0)",
+                                            "_DissolveVal": "float(0.25)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.0001)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(0.5)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(0)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "26",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "int(0)",
+                                "m_LocalRotation.y": "int(0)",
+                                "m_LocalRotation.z": "float(-0.25498173)",
+                                "m_LocalRotation.w": "float(0.9669459)",
+                                "m_LocalPosition.x": "float(0.925)",
+                                "m_LocalPosition.y": "float(-0.72)",
+                                "m_LocalPosition.z": "float(0.03)",
+                                "m_LocalScale.x": "int(1)",
+                                "m_LocalScale.y": "int(1)",
+                                "m_LocalScale.z": "int(1)",
+                                "m_LocalEulerAnglesHint.x": "int(0)",
+                                "m_LocalEulerAnglesHint.y": "int(-0)",
+                                "m_LocalEulerAnglesHint.z": "float(29.545006)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                },
+                {
+                    "assetName": "nail_line01",
+                    "collection": "417d64bae1825294898c296f03609c88",
+                    "pathId": "14",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "nail_line_plane001",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "11",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "22",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(-0)",
+                                        "m_LocalRotation.y": "int(1)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "float(-1.155)",
+                                        "m_LocalPosition.y": "int(-0)",
+                                        "m_LocalPosition.z": "float(-0.171)",
+                                        "m_LocalScale.x": "int(2)",
+                                        "m_LocalScale.y": "float(0.5)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(180)",
+                                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "39",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "31",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_bathory00_skill02_02_nailline00, fx/material/e_m_bathory00_skill02_02_nailline00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_bathory00_skill02_02_nailline00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(-0.5)",
+                                            "_DispScrollSpeedY": "float(0)",
+                                            "_DissolveVal": "float(0.25)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.0001)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(0.5)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(0)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "nail_line_plane002",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "7",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "20",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(1)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "float(-1.155)",
+                                        "m_LocalPosition.y": "int(-0)",
+                                        "m_LocalPosition.z": "float(-0.163)",
+                                        "m_LocalScale.x": "float(2.5)",
+                                        "m_LocalScale.y": "int(2)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(180)",
+                                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "40",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "29",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_bathory00_skill02_02_nailline01, fx/material/e_m_bathory00_skill02_02_nailline01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_bathory00_skill02_02_nailline01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0)",
+                                            "_DispScrollSpeedY": "float(0)",
+                                            "_DissolveVal": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.0001)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(0)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(1)",
+                                            "_YScrollSpeed": "float(1)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_line_4_2, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_line_4_2, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlended_2side",
+                                        "shaderFileName": "fx_alphablend_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "nail_line_plane003",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "4",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "19",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(1)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "float(-1.155)",
+                                        "m_LocalPosition.y": "int(-0)",
+                                        "m_LocalPosition.z": "float(-0.149)",
+                                        "m_LocalScale.x": "float(2.5000005)",
+                                        "m_LocalScale.y": "float(0.5)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(180)",
+                                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "44",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "36",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_bathory00_skill02_02_nailline00, fx/material/e_m_bathory00_skill02_02_nailline00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_bathory00_skill02_02_nailline00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(-0.5)",
+                                            "_DispScrollSpeedY": "float(0)",
+                                            "_DissolveVal": "float(0.25)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.0001)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(0.5)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(0)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "21",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "int(0)",
+                                "m_LocalRotation.y": "int(0)",
+                                "m_LocalRotation.z": "float(-0.25498173)",
+                                "m_LocalRotation.w": "float(0.9669459)",
+                                "m_LocalPosition.x": "float(0.913)",
+                                "m_LocalPosition.y": "float(-0.51)",
+                                "m_LocalPosition.z": "float(0.03)",
+                                "m_LocalScale.x": "float(0.012326481)",
+                                "m_LocalScale.y": "int(0)",
+                                "m_LocalScale.z": "int(1)",
+                                "m_LocalEulerAnglesHint.x": "int(0)",
+                                "m_LocalEulerAnglesHint.y": "int(-0)",
+                                "m_LocalEulerAnglesHint.z": "float(29.545006)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                },
+                {
+                    "assetName": "nail_line02",
+                    "collection": "417d64bae1825294898c296f03609c88",
+                    "pathId": "2",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "nail_line_plane001",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "6",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "24",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(1)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "float(-1.14)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-0.171)",
+                                        "m_LocalScale.x": "int(2)",
+                                        "m_LocalScale.y": "float(0.5)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(180)",
+                                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "38",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "34",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_bathory00_skill02_02_nailline00, fx/material/e_m_bathory00_skill02_02_nailline00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_bathory00_skill02_02_nailline00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(-0.5)",
+                                            "_DispScrollSpeedY": "float(0)",
+                                            "_DissolveVal": "float(0.25)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.0001)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(0.5)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(0)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "nail_line_plane002",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "3",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "23",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(1)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "float(-1.14)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-0.163)",
+                                        "m_LocalScale.x": "float(2.5)",
+                                        "m_LocalScale.y": "int(2)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(180)",
+                                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "45",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "35",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_bathory00_skill02_02_nailline01, fx/material/e_m_bathory00_skill02_02_nailline01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_bathory00_skill02_02_nailline01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0)",
+                                            "_DispScrollSpeedY": "float(0)",
+                                            "_DissolveVal": "float(1)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.0001)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(0)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(1)",
+                                            "_YScrollSpeed": "float(1)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_line_4_2, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_line_4_2, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlended_2side",
+                                        "shaderFileName": "fx_alphablend_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "nail_line_plane003",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "12",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "27",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(0)",
+                                        "m_LocalRotation.y": "int(1)",
+                                        "m_LocalRotation.z": "int(0)",
+                                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                                        "m_LocalPosition.x": "float(-1.14)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(-0.149)",
+                                        "m_LocalScale.x": "float(2.5000005)",
+                                        "m_LocalScale.y": "float(0.5)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(180)",
+                                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                                        "m_LocalEulerAnglesHint.z": "int(180)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "46",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(Plane001_3, fx/mesh/Plane001_3, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "417d64bae1825294898c296f03609c88",
+                                    "pathId": "30",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_bathory00_skill02_02_nailline00, fx/material/e_m_bathory00_skill02_02_nailline00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_bathory00_skill02_02_nailline00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(0, 0, 0, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 0, 0, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(-0.5)",
+                                            "_DispScrollSpeedY": "float(0)",
+                                            "_DissolveVal": "float(0.25)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.0001)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(0.5)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(0)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_splash_1_left, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedDissolve_2side",
+                                        "shaderFileName": "fx_alphablenddissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "417d64bae1825294898c296f03609c88",
+                            "pathId": "18",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "int(0)",
+                                "m_LocalRotation.y": "int(-0)",
+                                "m_LocalRotation.z": "float(0.2549986)",
+                                "m_LocalRotation.w": "float(-0.9669415)",
+                                "m_LocalPosition.x": "float(0.843)",
+                                "m_LocalPosition.y": "float(-0.277)",
+                                "m_LocalPosition.z": "float(0.03)",
+                                "m_LocalScale.x": "float(0.012326481)",
+                                "m_LocalScale.y": "int(0)",
+                                "m_LocalScale.z": "int(1)",
+                                "m_LocalEulerAnglesHint.x": "int(-0)",
+                                "m_LocalEulerAnglesHint.y": "int(-0)",
+                                "m_LocalEulerAnglesHint.z": "float(29.547)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "417d64bae1825294898c296f03609c88",
+                    "pathId": "16",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(-0)",
+                        "m_LocalRotation.y": "int(-0)",
+                        "m_LocalRotation.z": "int(-0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "float(1.25)",
+                        "m_LocalScale.y": "float(1.25)",
+                        "m_LocalScale.z": "float(1.25)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(0)",
+                        "m_LocalEulerAnglesHint.z": "int(0)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "417d64bae1825294898c296f03609c88",
+                    "pathId": "47",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(0)",
+                        "m_Controller": "asset(e_a_bathory00_skill01_02, fx/animation/e_a_bathory00_skill01_02, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(0)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "417d64bae1825294898c296f03609c88",
+            "pathId": "25",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "417d64bae1825294898c296f03609c88",
+            "pathId": "48",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(2)",
+                "RotationFollowType": "int(4)",
+                "IsFollowOnPlaying": "bool(false)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

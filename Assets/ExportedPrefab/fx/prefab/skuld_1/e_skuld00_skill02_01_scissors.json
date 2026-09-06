@@ -1,0 +1,396 @@
+{
+    "assetName": "e_skuld00_skill02_01_scissors",
+    "collection": "d2104e124239d654aa5fdc1474ee94e4",
+    "pathId": "5",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "d2104e124239d654aa5fdc1474ee94e4",
+            "pathId": "2",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "scissors",
+                    "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                    "pathId": "3",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "e_mh_skuld00_skill02_scissors",
+                            "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                            "pathId": "4",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [
+                                {
+                                    "assetName": "e_mh_skuld00_skill02_scissors_01",
+                                    "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                                    "pathId": "7",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                                            "pathId": "11",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(-0.7071068)",
+                                                "m_LocalRotation.y": "int(0)",
+                                                "m_LocalRotation.z": "int(-0)",
+                                                "m_LocalRotation.w": "float(0.7071068)",
+                                                "m_LocalPosition.x": "int(-0)",
+                                                "m_LocalPosition.y": "int(0)",
+                                                "m_LocalPosition.z": "int(0)",
+                                                "m_LocalScale.x": "int(1)",
+                                                "m_LocalScale.y": "int(1)",
+                                                "m_LocalScale.z": "int(1)",
+                                                "m_LocalEulerAnglesHint.x": "int(-90)",
+                                                "m_LocalEulerAnglesHint.y": "int(-0)",
+                                                "m_LocalEulerAnglesHint.z": "int(0)"
+                                            }
+                                        },
+                                        {
+                                            "className": "SkinnedMeshRenderer",
+                                            "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                                            "pathId": "17",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_Enabled": "bool(true)",
+                                                "m_CastShadows": "int(0)",
+                                                "m_ReceiveShadows": "int(0)",
+                                                "m_DynamicOccludee": "int(1)",
+                                                "m_MotionVectors": "int(0)",
+                                                "m_LightProbeUsage": "int(1)",
+                                                "m_ReflectionProbeUsage": "int(1)",
+                                                "m_RenderingLayerMask": "int(1)",
+                                                "m_RendererPriority": "int(0)",
+                                                "m_Materials[0]": "asset(e_m_skuld00_skill02_01_scissors, fx/material/e_m_skuld00_skill02_01_scissors, Material_2018_3, mat)",
+                                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                                "m_ScaleInLightmap": "int(1)",
+                                                "m_PreserveUVs": "bool(false)",
+                                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                                "m_ImportantGI": "bool(false)",
+                                                "m_StitchLightmapSeams": "bool(false)",
+                                                "m_SelectedEditorRenderState": "int(3)",
+                                                "m_MinimumChartSize": "int(4)",
+                                                "m_AutoUVMaxDistance": "float(0.5)",
+                                                "m_AutoUVMaxAngle": "int(89)",
+                                                "m_SortingLayerID": "int(0)",
+                                                "m_SortingLayer": "int(0)",
+                                                "m_SortingOrder": "int(0)",
+                                                "m_Quality": "int(0)",
+                                                "m_UpdateWhenOffscreen": "bool(false)",
+                                                "m_SkinnedMotionVectors": "bool(true)",
+                                                "m_Mesh": "asset(e_mh_skuld00_skill02_scissors_01, fx/mesh/e_mh_skuld00_skill02_scissors_01, Mesh_2018_3, asset)",
+                                                "m_Bones[0]": "ref(d2104e124239d654aa5fdc1474ee94e4, 14, e_mh_skuld00_skill02_scissors_bone01)",
+                                                "m_Bones[1]": "ref(d2104e124239d654aa5fdc1474ee94e4, 12, e_mh_skuld00_skill02_scissors_bone00)",
+                                                "m_RootBone": "ref(d2104e124239d654aa5fdc1474ee94e4, 12, e_mh_skuld00_skill02_scissors_bone00)",
+                                                "m_AABB.m_Center.x": "float(-2151.8384)",
+                                                "m_AABB.m_Center.y": "float(-119.82421)",
+                                                "m_AABB.m_Center.z": "float(1010.8244)",
+                                                "m_AABB.m_Extent.x": "float(2153.605)",
+                                                "m_AABB.m_Extent.y": "float(342.78842)",
+                                                "m_AABB.m_Extent.z": "float(1010.9941)",
+                                                "m_DirtyAABB": "bool(false)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": [
+                                        {
+                                            "material": {
+                                                "materialName": "e_m_skuld00_skill02_01_scissors",
+                                                "materialPath": "fx/material",
+                                                "materialOverrides": {
+                                                    "_AtmoColor": "color(0.5, 0.5, 1, 1)",
+                                                    "_BRDFColor": "color(1, 1, 1, 1)",
+                                                    "_CutOutColor": "color(0.5, 0.5, 0.5, 0.5)",
+                                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                                    "_HairSpecularColor": "color(1, 1, 1, 1)",
+                                                    "_LineColor": "color(1, 1, 1, 1)",
+                                                    "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                                    "_RimColor": "color(0, 0, 0, 1)",
+                                                    "_SpecularColor": "color(0.5019608, 0.5019608, 0.5019608, 1)",
+                                                    "_SubColor": "color(1, 1, 1, 1)",
+                                                    "_TintColor": "color(1, 1, 1, 1)",
+                                                    "_AnisoOffset": "float(0)",
+                                                    "_AnisoTick": "float(0.008)",
+                                                    "_BlurFactor": "float(0.5)",
+                                                    "_ColorStrength": "float(1)",
+                                                    "_CutOutLightCore": "float(0)",
+                                                    "_CutOutStrength": "float(1)",
+                                                    "_Dimmed": "float(1)",
+                                                    "_DispScrollSpeedX": "float(5)",
+                                                    "_DispScrollSpeedY": "float(0)",
+                                                    "_DissolveVal": "float(0.1)",
+                                                    "_Falloff": "float(5)",
+                                                    "_Fresnel": "float(1)",
+                                                    "_LineWidth": "float(0)",
+                                                    "_RefractionIntensity": "float(0.5)",
+                                                    "_ShadowInput": "float(0.4)",
+                                                    "_ShadowPower": "float(1)",
+                                                    "_Shadowheight": "float(0.03)",
+                                                    "_ShadowlengthX": "float(0)",
+                                                    "_ShadowlengthY": "float(0)",
+                                                    "_Size": "float(0.1)",
+                                                    "_SubStrength": "float(1)",
+                                                    "_TintStrength": "float(1)",
+                                                    "_Transparency": "float(15)",
+                                                    "_XScrollSpeed": "float(0)",
+                                                    "_YScrollSpeed": "float(0)",
+                                                    "_isToggled": "float(0)",
+                                                    "_isToggled_same": "float(1)",
+                                                    "_DissolveMap": "texture(, 1, 1, 0, 0)",
+                                                    "_MainTex": "texture(e_t_skuld00_skill02_weapon, 1, 1, 0, 0)",
+                                                    "_RimTex": "texture(, 1, 1, 0, 0)",
+                                                    "_SpecTex": "texture(, 1, 1, 0, 0)"
+                                                }
+                                            },
+                                            "shader": {
+                                                "shaderName": "UP_FX/Obj_Dissolve2_side",
+                                                "shaderFileName": "fx_objdissolve_2side",
+                                                "shaderPath": "shader/fx",
+                                                "shaderProperties": {
+                                                    "_TintColor": "Color",
+                                                    "_MainTex": "2D",
+                                                    "_SpecTex": "2D",
+                                                    "_Fresnel": "Float",
+                                                    "_SpecularColor": "Color",
+                                                    "_RimTex": "2D",
+                                                    "_OutRimColor": "Color",
+                                                    "_DissolveMap": "2D",
+                                                    "_DissolveVal": "Range(0, 1)",
+                                                    "_LineWidth": "Range(0, 1)",
+                                                    "_LineColor": "Color",
+                                                    "_Dimmed": "Range(0, 1)"
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "assetName": "e_mh_skuld00_skill02_scissors_bone00",
+                                    "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                                    "pathId": "1",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                                            "pathId": "12",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(-0.31624836)",
+                                                "m_LocalRotation.y": "float(0.41732562)",
+                                                "m_LocalRotation.z": "float(0.7577176)",
+                                                "m_LocalRotation.w": "float(0.38947454)",
+                                                "m_LocalPosition.x": "float(-0.22683358)",
+                                                "m_LocalPosition.y": "float(2.2050357)",
+                                                "m_LocalPosition.z": "float(-2.1626778)",
+                                                "m_LocalScale.x": "float(0.0001)",
+                                                "m_LocalScale.y": "float(0.0001)",
+                                                "m_LocalScale.z": "float(0.0001)",
+                                                "m_LocalEulerAnglesHint.x": "float(40.52499)",
+                                                "m_LocalEulerAnglesHint.y": "float(-53.54552)",
+                                                "m_LocalEulerAnglesHint.z": "float(-146.69472)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": []
+                                },
+                                {
+                                    "assetName": "e_mh_skuld00_skill02_scissors_bone01",
+                                    "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                                    "pathId": "6",
+                                    "enabled": true,
+                                    "layer": 0,
+                                    "children": [],
+                                    "components": [
+                                        {
+                                            "className": "Transform",
+                                            "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                                            "pathId": "14",
+                                            "builtin": true,
+                                            "propertyReprs": {
+                                                "m_LocalRotation.x": "float(0.3944726)",
+                                                "m_LocalRotation.y": "float(0.7425751)",
+                                                "m_LocalRotation.z": "float(-0.41469204)",
+                                                "m_LocalRotation.w": "float(0.34785652)",
+                                                "m_LocalPosition.x": "float(-0.017972857)",
+                                                "m_LocalPosition.y": "float(2.2670083)",
+                                                "m_LocalPosition.z": "float(-1.764371)",
+                                                "m_LocalScale.x": "float(0.0001)",
+                                                "m_LocalScale.y": "float(0.0001)",
+                                                "m_LocalScale.z": "float(0.0001)",
+                                                "m_LocalEulerAnglesHint.x": "float(-140.48999)",
+                                                "m_LocalEulerAnglesHint.y": "float(-57.542355)",
+                                                "m_LocalEulerAnglesHint.z": "float(-146.35481)"
+                                            }
+                                        }
+                                    ],
+                                    "materialDeps": []
+                                }
+                            ],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                                    "pathId": "10",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "int(-0)",
+                                        "m_LocalRotation.y": "int(-0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "int(1)",
+                                        "m_LocalPosition.x": "int(0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "int(0)",
+                                        "m_LocalScale.x": "int(1)",
+                                        "m_LocalScale.y": "int(1)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(0)",
+                                        "m_LocalEulerAnglesHint.y": "int(0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "Animation",
+                                    "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                                    "pathId": "16",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "int(1)",
+                                        "m_Animation": "asset(e_a_skuld00_skill02_scissors, fx/mesh/e_a_skuld00_skill02_scissors, AnimationClip_2018_3, anim)",
+                                        "m_Animations[0]": "asset(e_a_skuld00_skill02_scissors, fx/mesh/e_a_skuld00_skill02_scissors, AnimationClip_2018_3, anim)",
+                                        "m_WrapMode": "int(0)",
+                                        "m_PlayAutomatically": "bool(true)",
+                                        "m_AnimatePhysics": "bool(false)",
+                                        "m_CullingType": "int(1)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": []
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                            "pathId": "8",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "int(-0)",
+                                "m_LocalRotation.y": "int(-0)",
+                                "m_LocalRotation.z": "int(-0)",
+                                "m_LocalRotation.w": "int(1)",
+                                "m_LocalPosition.x": "int(0)",
+                                "m_LocalPosition.y": "int(0)",
+                                "m_LocalPosition.z": "int(0)",
+                                "m_LocalScale.x": "int(1)",
+                                "m_LocalScale.y": "int(1)",
+                                "m_LocalScale.z": "int(1)",
+                                "m_LocalEulerAnglesHint.x": "int(0)",
+                                "m_LocalEulerAnglesHint.y": "int(0)",
+                                "m_LocalEulerAnglesHint.z": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                    "pathId": "9",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(0)",
+                        "m_LocalRotation.y": "int(1)",
+                        "m_LocalRotation.z": "int(0)",
+                        "m_LocalRotation.w": "float(-4.371139E-08)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(180)",
+                        "m_LocalEulerAnglesHint.y": "float(5.008956E-06)",
+                        "m_LocalEulerAnglesHint.z": "int(180)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "d2104e124239d654aa5fdc1474ee94e4",
+                    "pathId": "15",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(0)",
+                        "m_Controller": "asset(e_a_skuld00_skill02_01_scissors, fx/animation/e_a_skuld00_skill02_01_scissors, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(0)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "d2104e124239d654aa5fdc1474ee94e4",
+            "pathId": "13",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "d2104e124239d654aa5fdc1474ee94e4",
+            "pathId": "18",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(0)",
+                "RotationFollowType": "int(0)",
+                "IsFollowOnPlaying": "bool(false)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

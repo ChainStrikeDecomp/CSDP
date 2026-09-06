@@ -1,0 +1,2340 @@
+{
+    "assetName": "e_verdi00_skill01_02",
+    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+    "pathId": "9",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+            "pathId": "11",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "e_mh_verdi00_skill01_wind00",
+                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                    "pathId": "15",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "wind_mesh00",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "2",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "22",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.51120263)",
+                                        "m_LocalRotation.y": "float(-0.48854062)",
+                                        "m_LocalRotation.z": "float(-0.51320827)",
+                                        "m_LocalRotation.w": "float(0.48643315)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.1684771)",
+                                        "m_LocalPosition.z": "float(-2.9802322E-08)",
+                                        "m_LocalScale.x": "float(0.4971181)",
+                                        "m_LocalScale.y": "float(0.4971181)",
+                                        "m_LocalScale.z": "float(0.55)",
+                                        "m_LocalEulerAnglesHint.x": "float(90.00193)",
+                                        "m_LocalEulerAnglesHint.y": "float(89.76427)",
+                                        "m_LocalEulerAnglesHint.z": "float(-177.16531)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "53",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh00_0, fx/mesh/wind_mesh00_0, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "38",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind00, fx/material/e_m_verdi00_skill01_02_wind00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.7205882, 0.67820066, 0.67820066, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(2.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh01",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "8",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "35",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.6134589)",
+                                        "m_LocalRotation.y": "float(0.35166514)",
+                                        "m_LocalRotation.z": "float(0.40645507)",
+                                        "m_LocalRotation.w": "float(0.57861406)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.22079149)",
+                                        "m_LocalPosition.z": "float(-1.4901163E-08)",
+                                        "m_LocalScale.x": "float(0.58850086)",
+                                        "m_LocalScale.y": "float(0.58850086)",
+                                        "m_LocalScale.z": "float(0.55)",
+                                        "m_LocalEulerAnglesHint.x": "float(-90.000046)",
+                                        "m_LocalEulerAnglesHint.y": "float(-64.91011)",
+                                        "m_LocalEulerAnglesHint.z": "float(-5.2631245)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "56",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh01, fx/mesh/wind_mesh01, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "37",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind01, fx/material/e_m_verdi00_skill01_02_wind01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53676474, 0.48545635, 0.48545635, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(-1.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh02",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "1",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "29",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.22206639)",
+                                        "m_LocalRotation.y": "float(-0.63827777)",
+                                        "m_LocalRotation.z": "float(-0.6434218)",
+                                        "m_LocalRotation.w": "float(0.35957807)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.48871875)",
+                                        "m_LocalPosition.z": "float(-5.9604645E-08)",
+                                        "m_LocalScale.x": "float(0.65366155)",
+                                        "m_LocalScale.y": "float(0.65366155)",
+                                        "m_LocalScale.z": "float(0.55)",
+                                        "m_LocalEulerAnglesHint.x": "float(82.54542)",
+                                        "m_LocalEulerAnglesHint.y": "float(48.14073)",
+                                        "m_LocalEulerAnglesHint.z": "float(164.41875)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "66",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh02, fx/mesh/wind_mesh02, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "52",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind00, fx/material/e_m_verdi00_skill01_02_wind00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.7205882, 0.67820066, 0.67820066, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(2.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh03",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "14",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "24",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.4363787)",
+                                        "m_LocalRotation.y": "float(-0.5563935)",
+                                        "m_LocalRotation.z": "float(-0.593419)",
+                                        "m_LocalRotation.w": "float(0.3845177)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.4459832)",
+                                        "m_LocalPosition.z": "float(-2.9802322E-08)",
+                                        "m_LocalScale.x": "float(0.69668204)",
+                                        "m_LocalScale.y": "float(0.69668204)",
+                                        "m_LocalScale.z": "float(0.6)",
+                                        "m_LocalEulerAnglesHint.x": "float(90.00001)",
+                                        "m_LocalEulerAnglesHint.y": "float(71.04907)",
+                                        "m_LocalEulerAnglesHint.z": "float(-174.83496)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "67",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh03, fx/mesh/wind_mesh03, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "51",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind02, fx/material/e_m_verdi00_skill01_02_wind02, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind02",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.61764705, 0.5268166, 0.5268166, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(-1.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh04",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "12",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "20",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.70416886)",
+                                        "m_LocalRotation.y": "float(-0.06439182)",
+                                        "m_LocalRotation.z": "float(0.0643918)",
+                                        "m_LocalRotation.w": "float(0.7041688)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.65412176)",
+                                        "m_LocalPosition.z": "float(-5.9604645E-08)",
+                                        "m_LocalScale.x": "float(0.7506052)",
+                                        "m_LocalScale.y": "float(0.7506052)",
+                                        "m_LocalScale.z": "float(0.65)",
+                                        "m_LocalEulerAnglesHint.x": "float(-90.00001)",
+                                        "m_LocalEulerAnglesHint.y": "float(1.3637941E-06)",
+                                        "m_LocalEulerAnglesHint.z": "float(-10.449616)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "63",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh04, fx/mesh/wind_mesh04, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "40",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind00, fx/material/e_m_verdi00_skill01_02_wind00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.7205882, 0.67820066, 0.67820066, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(2.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh05",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "5",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "31",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.579927)",
+                                        "m_LocalRotation.y": "float(0.3272358)",
+                                        "m_LocalRotation.z": "float(0.36663654)",
+                                        "m_LocalRotation.w": "float(0.64975315)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.80662763)",
+                                        "m_LocalPosition.z": "float(-1.1920929E-07)",
+                                        "m_LocalScale.x": "float(0.80065745)",
+                                        "m_LocalScale.y": "float(0.80065733)",
+                                        "m_LocalScale.z": "float(0.65)",
+                                        "m_LocalEulerAnglesHint.x": "float(-77.57167)",
+                                        "m_LocalEulerAnglesHint.y": "float(-58.264973)",
+                                        "m_LocalEulerAnglesHint.z": "float(-10.615941)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "55",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh05, fx/mesh/wind_mesh05, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "42",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind01, fx/material/e_m_verdi00_skill01_02_wind01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53676474, 0.48545635, 0.48545635, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(-1.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh06",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "16",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "25",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.5938575)",
+                                        "m_LocalRotation.y": "float(-0.38384035)",
+                                        "m_LocalRotation.z": "float(-0.47516006)",
+                                        "m_LocalRotation.w": "float(0.52366287)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.94992745)",
+                                        "m_LocalPosition.z": "float(-1.1920929E-07)",
+                                        "m_LocalScale.x": "float(0.85845155)",
+                                        "m_LocalScale.y": "float(0.8584516)",
+                                        "m_LocalScale.z": "float(0.7)",
+                                        "m_LocalEulerAnglesHint.x": "float(-90.00008)",
+                                        "m_LocalEulerAnglesHint.y": "float(75.09655)",
+                                        "m_LocalEulerAnglesHint.z": "float(9.343198)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "59",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh06, fx/mesh/wind_mesh06, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "48",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind00, fx/material/e_m_verdi00_skill01_02_wind00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.7205882, 0.67820066, 0.67820066, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(2.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "32",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "int(0)",
+                                "m_LocalRotation.y": "float(0.019372039)",
+                                "m_LocalRotation.z": "int(-0)",
+                                "m_LocalRotation.w": "float(-0.99981236)",
+                                "m_LocalPosition.x": "int(0)",
+                                "m_LocalPosition.y": "int(0)",
+                                "m_LocalPosition.z": "int(0)",
+                                "m_LocalScale.x": "int(1)",
+                                "m_LocalScale.y": "int(1)",
+                                "m_LocalScale.z": "int(1)",
+                                "m_LocalEulerAnglesHint.x": "int(-0)",
+                                "m_LocalEulerAnglesHint.y": "float(2.2200108)",
+                                "m_LocalEulerAnglesHint.z": "int(-0)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "61",
+                            "builtin": true,
+                            "propertyReprs": {}
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "44",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(false)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(1)",
+                                "m_ReflectionProbeUsage": "int(1)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_skuld00_skill04_01_thread_box, fx/material/e_m_skuld00_skill04_01_thread_box, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_skuld00_skill04_01_thread_box",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_AtmoColor": "color(0.5, 0.5, 1, 1)",
+                                    "_BRDFColor": "color(1, 1, 1, 1)",
+                                    "_CutOutColor": "color(0.5, 0.5, 0.5, 0.5)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                    "_RimColor": "color(0, 0, 0, 1)",
+                                    "_SpecularColor": "color(1, 1, 1, 1)",
+                                    "_SubColor": "color(1, 1, 1, 1)",
+                                    "_TintColor": "color(0, 0, 0, 0)",
+                                    "_AnisoOffset": "float(0)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_BlurFactor": "float(0.5)",
+                                    "_ColorStrength": "float(0)",
+                                    "_Curve": "float(0)",
+                                    "_CutOutLightCore": "float(0)",
+                                    "_CutOutStrength": "float(1)",
+                                    "_Depth": "float(0.2)",
+                                    "_Dimmed": "float(1)",
+                                    "_DispScrollSpeedX": "float(0)",
+                                    "_DispScrollSpeedY": "float(1)",
+                                    "_DissolveVal": "float(1.2)",
+                                    "_Falloff": "float(5)",
+                                    "_Fresnel": "float(1)",
+                                    "_Limited": "float(10)",
+                                    "_LineWidth": "float(0.1)",
+                                    "_PhaseOffset": "float(1)",
+                                    "_RefractionIntensity": "float(1)",
+                                    "_Scale": "float(1)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0.03)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Size": "float(1)",
+                                    "_Speed": "float(1)",
+                                    "_SubStrength": "float(1)",
+                                    "_TintStrength": "float(1)",
+                                    "_Transparency": "float(15)",
+                                    "_Variation": "float(0.5)",
+                                    "_XDrift": "float(0.5)",
+                                    "_XScrollSpeed": "float(0)",
+                                    "_YScrollSpeed": "float(5)",
+                                    "_ZDrift": "float(0.5)",
+                                    "_isToggled": "float(0)",
+                                    "_isToggled_same": "float(1)",
+                                    "_AlphaTex": "texture(e_t_thunder_0007, 1, 1, 0, 0)",
+                                    "_MainTex": "texture(e_t_apollon_laser03, 5, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP_FX/additive",
+                                "shaderFileName": "fx_additive",
+                                "shaderPath": "shader/fx",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_ColorStrength": "Float",
+                                    "_MainTex": "2D",
+                                    "_AlphaTex": "2D",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "e_mh_verdi00_skill01_wind01",
+                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                    "pathId": "13",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "wind_mesh00",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "17",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "33",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.51120263)",
+                                        "m_LocalRotation.y": "float(-0.48854062)",
+                                        "m_LocalRotation.z": "float(-0.51320827)",
+                                        "m_LocalRotation.w": "float(0.48643315)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.1684771)",
+                                        "m_LocalPosition.z": "float(-2.9802322E-08)",
+                                        "m_LocalScale.x": "float(0.4971181)",
+                                        "m_LocalScale.y": "float(0.4971181)",
+                                        "m_LocalScale.z": "float(0.45)",
+                                        "m_LocalEulerAnglesHint.x": "float(90.00193)",
+                                        "m_LocalEulerAnglesHint.y": "float(89.76427)",
+                                        "m_LocalEulerAnglesHint.z": "float(-177.16531)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "68",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh00_0, fx/mesh/wind_mesh00_0, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "45",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind00, fx/material/e_m_verdi00_skill01_02_wind00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.7205882, 0.67820066, 0.67820066, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(2.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh01",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "7",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "27",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.6134589)",
+                                        "m_LocalRotation.y": "float(0.35166514)",
+                                        "m_LocalRotation.z": "float(0.40645507)",
+                                        "m_LocalRotation.w": "float(0.57861406)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.22079149)",
+                                        "m_LocalPosition.z": "float(-1.4901163E-08)",
+                                        "m_LocalScale.x": "float(0.58850086)",
+                                        "m_LocalScale.y": "float(0.58850086)",
+                                        "m_LocalScale.z": "float(0.5)",
+                                        "m_LocalEulerAnglesHint.x": "float(-90.000046)",
+                                        "m_LocalEulerAnglesHint.y": "float(-64.91011)",
+                                        "m_LocalEulerAnglesHint.z": "float(-5.2631245)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "60",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh01, fx/mesh/wind_mesh01, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "41",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind01, fx/material/e_m_verdi00_skill01_02_wind01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53676474, 0.48545635, 0.48545635, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(-1.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh02",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "4",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "36",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.22206639)",
+                                        "m_LocalRotation.y": "float(-0.63827777)",
+                                        "m_LocalRotation.z": "float(-0.6434218)",
+                                        "m_LocalRotation.w": "float(0.35957807)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.48871875)",
+                                        "m_LocalPosition.z": "float(-5.9604645E-08)",
+                                        "m_LocalScale.x": "float(0.65366155)",
+                                        "m_LocalScale.y": "float(0.65366155)",
+                                        "m_LocalScale.z": "float(0.55)",
+                                        "m_LocalEulerAnglesHint.x": "float(82.54542)",
+                                        "m_LocalEulerAnglesHint.y": "float(48.14073)",
+                                        "m_LocalEulerAnglesHint.z": "float(164.41875)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "64",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh02, fx/mesh/wind_mesh02, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "43",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind02, fx/material/e_m_verdi00_skill01_02_wind02, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind02",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.61764705, 0.5268166, 0.5268166, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(-1.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh03",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "18",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "30",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.4363787)",
+                                        "m_LocalRotation.y": "float(-0.5563935)",
+                                        "m_LocalRotation.z": "float(-0.593419)",
+                                        "m_LocalRotation.w": "float(0.3845177)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.4459832)",
+                                        "m_LocalPosition.z": "float(-2.9802322E-08)",
+                                        "m_LocalScale.x": "float(0.69668204)",
+                                        "m_LocalScale.y": "float(0.69668204)",
+                                        "m_LocalScale.z": "float(0.6)",
+                                        "m_LocalEulerAnglesHint.x": "float(90.00001)",
+                                        "m_LocalEulerAnglesHint.y": "float(71.04907)",
+                                        "m_LocalEulerAnglesHint.z": "float(-174.83496)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "58",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh03, fx/mesh/wind_mesh03, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "39",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind01, fx/material/e_m_verdi00_skill01_02_wind01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53676474, 0.48545635, 0.48545635, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(-1.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh04",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "6",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "34",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.70416886)",
+                                        "m_LocalRotation.y": "float(-0.06439182)",
+                                        "m_LocalRotation.z": "float(0.0643918)",
+                                        "m_LocalRotation.w": "float(0.7041688)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.65412176)",
+                                        "m_LocalPosition.z": "float(-5.9604645E-08)",
+                                        "m_LocalScale.x": "float(0.7506052)",
+                                        "m_LocalScale.y": "float(0.7506052)",
+                                        "m_LocalScale.z": "float(0.65)",
+                                        "m_LocalEulerAnglesHint.x": "float(-90.00001)",
+                                        "m_LocalEulerAnglesHint.y": "float(1.3637941E-06)",
+                                        "m_LocalEulerAnglesHint.z": "float(-10.449616)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "54",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh04, fx/mesh/wind_mesh04, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "49",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind00, fx/material/e_m_verdi00_skill01_02_wind00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.7205882, 0.67820066, 0.67820066, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(2.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh05",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "3",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "28",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.579927)",
+                                        "m_LocalRotation.y": "float(0.3272358)",
+                                        "m_LocalRotation.z": "float(0.36663654)",
+                                        "m_LocalRotation.w": "float(0.64975315)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.80662763)",
+                                        "m_LocalPosition.z": "float(-1.1920929E-07)",
+                                        "m_LocalScale.x": "float(0.80065745)",
+                                        "m_LocalScale.y": "float(0.80065733)",
+                                        "m_LocalScale.z": "float(0.7)",
+                                        "m_LocalEulerAnglesHint.x": "float(-77.57167)",
+                                        "m_LocalEulerAnglesHint.y": "float(-58.264973)",
+                                        "m_LocalEulerAnglesHint.z": "float(-10.615941)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "65",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh05, fx/mesh/wind_mesh05, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "47",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind02, fx/material/e_m_verdi00_skill01_02_wind02, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind02",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.61764705, 0.5268166, 0.5268166, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(-1.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "wind_mesh06",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "10",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "19",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.5938575)",
+                                        "m_LocalRotation.y": "float(-0.38384035)",
+                                        "m_LocalRotation.z": "float(-0.47516006)",
+                                        "m_LocalRotation.w": "float(0.52366287)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "float(0.94992745)",
+                                        "m_LocalPosition.z": "float(-1.1920929E-07)",
+                                        "m_LocalScale.x": "float(0.85845155)",
+                                        "m_LocalScale.y": "float(0.8584516)",
+                                        "m_LocalScale.z": "float(0.75)",
+                                        "m_LocalEulerAnglesHint.x": "float(-90.00008)",
+                                        "m_LocalEulerAnglesHint.y": "float(75.09655)",
+                                        "m_LocalEulerAnglesHint.z": "float(9.343198)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "57",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(wind_mesh06, fx/mesh/wind_mesh06, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                                    "pathId": "50",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_verdi00_skill01_02_wind00, fx/material/e_m_verdi00_skill01_02_wind00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_verdi00_skill01_02_wind00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.7205882, 0.67820066, 0.67820066, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(2)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DispScrollSpeedX": "float(0.5)",
+                                            "_DispScrollSpeedY": "float(0.5)",
+                                            "_DissolveVal": "float(0.5)",
+                                            "_DstBlend": "float(0)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0.05)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_RefractionIntensity": "float(1)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_XScrollSpeed": "float(2.5)",
+                                            "_YScrollSpeed": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaMask": "texture(, 1, 1, 0, 0)",
+                                            "_AlphaTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_DissolveMap": "texture(e_t_crack_6, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_wind_1, 1, 1, 0, 0)",
+                                            "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                        "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_AlphaMask": "2D",
+                                            "_XScrollSpeed": "Float",
+                                            "_YScrollSpeed": "Float",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(-0.2, 1.2)",
+                                            "_LineWidth": "Range(0, 0.2)",
+                                            "_LineColor": "Color",
+                                            "_Refraction": "2D",
+                                            "_RefractionIntensity": "Range(0, 1)",
+                                            "_DispScrollSpeedX": "Float",
+                                            "_DispScrollSpeedY": "Float",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "21",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "int(0)",
+                                "m_LocalRotation.y": "float(0.7071068)",
+                                "m_LocalRotation.z": "int(-0)",
+                                "m_LocalRotation.w": "float(-0.7071068)",
+                                "m_LocalPosition.x": "int(0)",
+                                "m_LocalPosition.y": "int(0)",
+                                "m_LocalPosition.z": "int(0)",
+                                "m_LocalScale.x": "float(0.85)",
+                                "m_LocalScale.y": "float(1.2)",
+                                "m_LocalScale.z": "float(0.85)",
+                                "m_LocalEulerAnglesHint.x": "int(-0)",
+                                "m_LocalEulerAnglesHint.y": "int(90)",
+                                "m_LocalEulerAnglesHint.z": "int(0)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "62",
+                            "builtin": true,
+                            "propertyReprs": {}
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                            "pathId": "46",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(false)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(1)",
+                                "m_ReflectionProbeUsage": "int(1)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_skuld00_skill04_01_thread_box, fx/material/e_m_skuld00_skill04_01_thread_box, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_skuld00_skill04_01_thread_box",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_AtmoColor": "color(0.5, 0.5, 1, 1)",
+                                    "_BRDFColor": "color(1, 1, 1, 1)",
+                                    "_CutOutColor": "color(0.5, 0.5, 0.5, 0.5)",
+                                    "_DamageRimColor": "color(0, 0, 0, 1)",
+                                    "_HairSpecularColor": "color(1, 1, 1, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                    "_RimColor": "color(0, 0, 0, 1)",
+                                    "_SpecularColor": "color(1, 1, 1, 1)",
+                                    "_SubColor": "color(1, 1, 1, 1)",
+                                    "_TintColor": "color(0, 0, 0, 0)",
+                                    "_AnisoOffset": "float(0)",
+                                    "_AnisoTick": "float(0.008)",
+                                    "_BlurFactor": "float(0.5)",
+                                    "_ColorStrength": "float(0)",
+                                    "_Curve": "float(0)",
+                                    "_CutOutLightCore": "float(0)",
+                                    "_CutOutStrength": "float(1)",
+                                    "_Depth": "float(0.2)",
+                                    "_Dimmed": "float(1)",
+                                    "_DispScrollSpeedX": "float(0)",
+                                    "_DispScrollSpeedY": "float(1)",
+                                    "_DissolveVal": "float(1.2)",
+                                    "_Falloff": "float(5)",
+                                    "_Fresnel": "float(1)",
+                                    "_Limited": "float(10)",
+                                    "_LineWidth": "float(0.1)",
+                                    "_PhaseOffset": "float(1)",
+                                    "_RefractionIntensity": "float(1)",
+                                    "_Scale": "float(1)",
+                                    "_ShadowInput": "float(0.4)",
+                                    "_ShadowPower": "float(1)",
+                                    "_Shadowheight": "float(0.03)",
+                                    "_ShadowlengthX": "float(0)",
+                                    "_ShadowlengthY": "float(0)",
+                                    "_Size": "float(1)",
+                                    "_Speed": "float(1)",
+                                    "_SubStrength": "float(1)",
+                                    "_TintStrength": "float(1)",
+                                    "_Transparency": "float(15)",
+                                    "_Variation": "float(0.5)",
+                                    "_XDrift": "float(0.5)",
+                                    "_XScrollSpeed": "float(0)",
+                                    "_YScrollSpeed": "float(5)",
+                                    "_ZDrift": "float(0.5)",
+                                    "_isToggled": "float(0)",
+                                    "_isToggled_same": "float(1)",
+                                    "_AlphaTex": "texture(e_t_thunder_0007, 1, 1, 0, 0)",
+                                    "_MainTex": "texture(e_t_apollon_laser03, 5, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP_FX/additive",
+                                "shaderFileName": "fx_additive",
+                                "shaderPath": "shader/fx",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_ColorStrength": "Float",
+                                    "_MainTex": "2D",
+                                    "_AlphaTex": "2D",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                    "pathId": "23",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(-0)",
+                        "m_LocalRotation.y": "int(-0)",
+                        "m_LocalRotation.z": "int(-0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(0)",
+                        "m_LocalEulerAnglesHint.z": "int(0)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+                    "pathId": "69",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(0)",
+                        "m_Controller": "asset(e_a_verdi00_skill01_02, fx/animation/e_a_verdi00_skill01_02, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(0)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+            "pathId": "26",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "0f9d3362001f91a429ece1ccd4cfe089",
+            "pathId": "70",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(0)",
+                "RotationFollowType": "int(-1)",
+                "IsFollowOnPlaying": "bool(false)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "HideObject_GraphicQualityOption.LowGraphicQuality[0]": "ref(0f9d3362001f91a429ece1ccd4cfe089, 2, wind_mesh00)",
+                "HideObject_GraphicQualityOption.LowGraphicQuality[1]": "ref(0f9d3362001f91a429ece1ccd4cfe089, 1, wind_mesh02)",
+                "HideObject_GraphicQualityOption.LowGraphicQuality[2]": "ref(0f9d3362001f91a429ece1ccd4cfe089, 12, wind_mesh04)",
+                "HideObject_GraphicQualityOption.LowGraphicQuality[3]": "ref(0f9d3362001f91a429ece1ccd4cfe089, 16, wind_mesh06)",
+                "HideObject_GraphicQualityOption.LowGraphicQuality[4]": "ref(0f9d3362001f91a429ece1ccd4cfe089, 7, wind_mesh01)",
+                "HideObject_GraphicQualityOption.LowGraphicQuality[5]": "ref(0f9d3362001f91a429ece1ccd4cfe089, 18, wind_mesh03)",
+                "HideObject_GraphicQualityOption.LowGraphicQuality[6]": "ref(0f9d3362001f91a429ece1ccd4cfe089, 3, wind_mesh05)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}

@@ -199,14 +199,14 @@ public class ImportDePrefab : EditorWindow
 
         // create any missing directories
         Directory.CreateDirectory(Application.dataPath + "/" + outputPath);
-        Debug.Log($"Created directories at path {Application.dataPath + "/" + outputPath}");
+        //Debug.Log($"Created directories at path {Application.dataPath + "/" + outputPath}");
 
         // save prefab
         GameObject prefabAsset = PrefabUtility.SaveAsPrefabAsset(newObject, $"Assets/{outputPath}/{newObject.name}.prefab", out var success);
 
         if (success)
         {
-            Debug.Log($"Prefab {outputPath}/{newObject.name} saved successfully.");
+            //Debug.Log($"Prefab {outputPath}/{newObject.name} saved successfully.");
             Undo.DestroyObjectImmediate(newObject);
         }
         else
@@ -313,7 +313,7 @@ public class ImportDePrefab : EditorWindow
                     shaderPath = EditorUtility.SaveFilePanel("Select Shader Output", $"Assets/Resources/{shader.shaderPath}", $"{shader.shaderFileName}.shader", "shader");
                 if (shaderPath == "")
                 {
-                    Debug.LogWarning("You must provide a path for the shader output.");
+                    //Debug.LogWarning("You must provide a path for the shader output.");
                     return null;
                 }
 
@@ -350,7 +350,7 @@ public class ImportDePrefab : EditorWindow
                             propertyText += property.Value.Split("(")[1].Split(",")[0];
                             break;
                         default:
-                            Debug.LogWarning($"Did not recognize shader property type {property.Value}.");
+                            //Debug.LogWarning($"Did not recognize shader property type {property.Value}.");
                             break;
                     }
 
@@ -380,7 +380,7 @@ public class ImportDePrefab : EditorWindow
                     materialPath = EditorUtility.SaveFilePanel("Select Material Output", $"Assets/Resources/{material.materialPath}", $"{material.materialName}.mat", "mat");
                 if (materialPath == "")
                 {
-                    Debug.LogWarning("You must provide a path for the material output.");
+                    //Debug.LogWarning("You must provide a path for the material output.");
                     return null;
                 }
 
@@ -414,7 +414,7 @@ public class ImportDePrefab : EditorWindow
                     }
                     else
                     {
-                        Debug.LogWarning($"Could not determine how to assign value of {property.Value} to material override {property.Key}.");
+                        //Debug.LogWarning($"Could not determine how to assign value of {property.Value} to material override {property.Key}.");
                     }
                 }
 
@@ -487,14 +487,14 @@ public class ImportDePrefab : EditorWindow
                     if (createdObjectMap.ContainsKey(targetID))
                     {
                         var targetType = RecursiveSetProperty(property.Key, sourceComponent, createdObjectMap[targetID]);
-                        Debug.Log($"Successfully linked Component {targetType.GetType().FullName} on GameObject {asset.assetName} with target GameObject {createdObjectMap[targetID].name}.");
+                        //Debug.Log($"Successfully linked Component {targetType.GetType().FullName} on GameObject {asset.assetName} with target GameObject {createdObjectMap[targetID].name}.");
                     }
 
                     // Component ref
                     if (createdComponentMap.ContainsKey(targetID))
                     {
                         var targetType = RecursiveSetProperty(property.Key, sourceComponent, createdComponentMap[targetID]);
-                        Debug.Log($"Successfully linked Component {targetType.GetType().FullName} on GameObject {asset.assetName} with target Component {createdComponentMap[targetID].GetType().FullName} on GameObject {createdComponentMap[targetID].gameObject.name}.");
+                        //Debug.Log($"Successfully linked Component {targetType.GetType().FullName} on GameObject {asset.assetName} with target Component {createdComponentMap[targetID].GetType().FullName} on GameObject {createdComponentMap[targetID].gameObject.name}.");
                     }
                 }
                 // set a direct reference to a resource
@@ -582,7 +582,7 @@ public class ImportDePrefab : EditorWindow
                                 break;
                             default:
                                 {
-                                    Debug.LogWarning($"Using default path to load asset with explicit type {explicitType}");
+                                    //Debug.LogWarning($"Using default path to load asset with explicit type {explicitType}");
                                     var assetLoaded = Resources.Load(assetTarget);
                                     if (assetLoaded == null)
                                     {
@@ -598,7 +598,7 @@ public class ImportDePrefab : EditorWindow
                         }
                     }
 
-                    Debug.Log($"Successfully set property {property.Key} for target Component {sourceComponent?.GetType().FullName ?? "null?"} on GameObject {asset.assetName}.");
+                    //Debug.Log($"Successfully set property {property.Key} for target Component {sourceComponent?.GetType().FullName ?? "null?"} on GameObject {asset.assetName}.");
                 }
                 else if (property.Value.StartsWith("int("))
                 {
@@ -715,11 +715,11 @@ public class ImportDePrefab : EditorWindow
                 }
                 else if (property.Value.Length == 0)
                 {
-                    Debug.LogWarning($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: provided value is empty.");
+                    //Debug.LogWarning($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: provided value is empty.");
                 }
                 else
                 {
-                    Debug.LogWarning($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not identify datatype from value {property.Value}.");
+                    //Debug.LogWarning($"Could not set property {property.Key} for target Component {sourceComponent.GetType().FullName} on GameObject {asset.assetName}: could not identify datatype from value {property.Value}.");
                 }
             }
         }
@@ -732,11 +732,11 @@ public class ImportDePrefab : EditorWindow
 
     private object RecursiveSetProperty(string propertyName, object target, object value)
     {
-        Debug.Log($"Attempt to set field {propertyName} with Reflection.");
+        //Debug.Log($"Attempt to set field {propertyName} with Reflection.");
 
         if (target == null)
         {
-            Debug.LogWarning("Component was null during property set.");
+            //Debug.LogWarning("Component was null during property set.");
             return target;
         }
 
@@ -816,7 +816,7 @@ public class ImportDePrefab : EditorWindow
                 }
                 else
                 {
-                    Debug.LogWarning($"Expanded array type is not an array on property {nextPropertyName}.");
+                    //Debug.LogWarning($"Expanded array type is not an array on property {nextPropertyName}.");
                 }
             } 
             else 
@@ -824,7 +824,7 @@ public class ImportDePrefab : EditorWindow
                 // must be set by serialized object instead.
                 if (target is UnityEngine.Object unityObject)
                 {
-                    Debug.Log($"Could not set field {propertyName} via reflection, will try with SerializedObject instead.");
+                    //Debug.Log($"Could not set field {propertyName} via reflection, will try with SerializedObject instead.");
                     SetViaSerializedObject(propertyName, unityObject, value);
                 }
             }
@@ -851,13 +851,13 @@ public class ImportDePrefab : EditorWindow
                 // must be set by serialized object instead.
                 if (target is UnityEngine.Object unityObject)
                 {
-                    Debug.Log($"Could not set field {propertyName} via reflection, will try with SerializedObject instead.");
+                    //Debug.Log($"Could not set field {propertyName} via reflection, will try with SerializedObject instead.");
                     SetViaSerializedObject(propertyName, unityObject, value);
                 }
             }
         }
 
-        Debug.Log($"Successfully set field {propertyName} via Reflection to value {value}.");
+        //Debug.Log($"Successfully set field {propertyName} via Reflection to value {value}.");
         return target;
     }
 
@@ -902,7 +902,7 @@ public class ImportDePrefab : EditorWindow
                 else if (value is Quaternion quatValue)
                     unityProperty.quaternionValue = quatValue;
                 else
-                    Debug.LogWarning($"Could not construct Quaternion value from input value {value}.");
+                    //Debug.LogWarning($"Could not construct Quaternion value from input value {value}.");
                 break;
             case "Rect":
                 unityProperty.rectValue = (Rect)value;
@@ -934,14 +934,14 @@ public class ImportDePrefab : EditorWindow
                     unityProperty.InsertArrayElementAtIndex(targetIndex);
                     var inArrayProperty = unityProperty.GetArrayElementAtIndex(targetIndex);
                     SetSerializedProperty(inArrayProperty, value, false, 0);
-                    Debug.Log($"Successfully set in-array property for index {targetIndex} on {unityProperty.name}");
+                    //Debug.Log($"Successfully set in-array property for index {targetIndex} on {unityProperty.name}");
                 }
                 break;
             case "PPtr":
                 unityProperty.objectReferenceValue = (UnityEngine.Object)value;
                 break;
             default:
-                Debug.LogWarning($"Did not understand type of field {unityProperty.name}: {unityProperty.type}.");
+                //Debug.LogWarning($"Did not understand type of field {unityProperty.name}: {unityProperty.type}.");
                 return false;
         }
         return true;
@@ -964,12 +964,12 @@ public class ImportDePrefab : EditorWindow
             {
                 if (!SetSerializedProperty(unityProperty, value, false, 0)) return null;
                 serializedObject.ApplyModifiedProperties();
-                Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
+                //Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
                 return serializedObject;
             }
             else
             {
-                Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
+                //Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
             }
         }
         else
@@ -980,7 +980,7 @@ public class ImportDePrefab : EditorWindow
             var targetIndex = int.Parse(propertyName.Split('[')[1].Split(']')[0]);
             if (!baseProperty.isArray)
             {
-                Debug.LogWarning("Attempted array access on a type which is not an array.");
+                //Debug.LogWarning("Attempted array access on a type which is not an array.");
                 return null;
             }
 
@@ -998,13 +998,13 @@ public class ImportDePrefab : EditorWindow
             {
                 if (!SetSerializedProperty(unityProperty, value, false, 0)) return null;
                 serializedObject.ApplyModifiedProperties();
-                Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
+                //Debug.Log($"Successfully set field {propertyName} via SerializedObject to value {value}.");
                 return serializedObject;
             }
             else
             {
-                Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
-                Debug.LogWarning($"Array access details: base={propertyName.Split('[')[0]}, index={targetIndex}, inner={propertyName.Split(']')[1]}.");
+                //Debug.LogWarning($"Could not set field {propertyName} via SerializedObject: field could not be found.");
+                //Debug.LogWarning($"Array access details: base={propertyName.Split('[')[0]}, index={targetIndex}, inner={propertyName.Split(']')[1]}.");
             }
         }
 
@@ -1046,7 +1046,7 @@ public class ImportDePrefab : EditorWindow
                 }
                 catch (ArgumentException)
                 {
-                    Debug.LogWarning($"Type {typeMap[component.className].Name} could not be created or retrieved.");
+                    //Debug.LogWarning($"Type {typeMap[component.className].Name} could not be created or retrieved.");
                     continue;
                 }
             }
@@ -1102,7 +1102,7 @@ public class ImportDePrefab : EditorWindow
             // 2. ensure all `asset` are referencing an existing asset
             // 3. ensure all components exist
 
-            Debug.Log("checking references");
+            //Debug.Log("checking references");
             RecursiveCheckReferences(inputAsset, inputAsset);
             RecursiveCheckAssets(inputAsset);
             RecursiveCheckScripts(inputAsset);
@@ -1157,7 +1157,7 @@ public class ImportDePrefab : EditorWindow
                     else if (propertyValues.Length != 3 && propertyValues[0] != "invalid")
                         dependencyText.Add($"Invalid reference {property.Value} was unresolved for object with name {current.assetName}.");
                     else
-                        Debug.Log($"Reference on {current.assetName} exists.");
+                        //Debug.Log($"Reference on {current.assetName} exists.");
                 }
             }
         }
@@ -1203,19 +1203,19 @@ public class ImportDePrefab : EditorWindow
         {
             if (Path.GetFileNameWithoutExtension($"Assets/Resources/{path}") == filename && File.Exists($"Assets/Resources/{path}{extension}"))
             {
-                Debug.Log($"Found asset {filename} by direct reference {path}.");
+                //Debug.Log($"Found asset {filename} by direct reference {path}.");
                 assetMap[$"{filename}:{assetType}"] = $"Assets/Resources/{path}{extension}";
                 return true;
             }
             else if (assetType == "MonoBehaviour_2018_3" && Path.GetFileNameWithoutExtension($"Assets/Resources/{path}") == filename && File.Exists($"Assets/Resources/{path}.asset"))
             {
-                Debug.Log($"Found asset {filename} by direct reference {path}.");
+                //Debug.Log($"Found asset {filename} by direct reference {path}.");
                 assetMap[$"{filename}:{assetType}"] = $"Assets/Resources/{path}.asset";
                 return true;
             }
             else
             {
-                Debug.LogWarning($"Could not find asset {filename} with direct reference {path}{extension}.");
+                //Debug.LogWarning($"Could not find asset {filename} with direct reference {path}{extension}.");
                 return false;
             }
         }
@@ -1233,7 +1233,7 @@ public class ImportDePrefab : EditorWindow
         if (allExtraAssets.Any(x => x.name == filename))
         {
             var asset = allExtraAssets.First(x => x.name == filename);
-            Debug.Log($"Asset path for default asset: Library/unity default resources/{filename}");
+            //Debug.Log($"Asset path for default asset: Library/unity default resources/{filename}");
             if (extension == null) extension = ".asset";
             assetMap[$"{filename}:{assetType}"] = $"{filename}{extension}";
             return true;
@@ -1250,14 +1250,14 @@ public class ImportDePrefab : EditorWindow
 
             if (shader != null)
             {
-                Debug.Log($"Asset reference to shader {dep.shader.shaderName} on {current.assetName} exists.");
+                //Debug.Log($"Asset reference to shader {dep.shader.shaderName} on {current.assetName} exists.");
                 assetMap[$"{dep.shader.shaderName}:Shader"] = shader.ToString();
             }
 
             if (materialExists)
             {
-                Debug.Log($"Found existing material {dep.material.materialName} for asset {current.assetName}.");
-                if (shader == null) Debug.Log($"Material {current.assetName} exists, but required shader is missing.");
+                //Debug.Log($"Found existing material {dep.material.materialName} for asset {current.assetName}.");
+                if (shader == null) //Debug.Log($"Material {current.assetName} exists, but required shader is missing.");
             }
 
             // check shader props
@@ -1283,7 +1283,7 @@ public class ImportDePrefab : EditorWindow
                 }
                 else if (resourceMap.ContainsKey($"Material {dep.material.materialName}"))
                 {
-                    Debug.Log($"Material {dep.material.materialName} was already assigned to resource map.");
+                    //Debug.Log($"Material {dep.material.materialName} was already assigned to resource map.");
                 }
                 else
                 {
@@ -1304,7 +1304,7 @@ public class ImportDePrefab : EditorWindow
                 }
                 else if (resourceMap.ContainsKey($"Shader {dep.shader.shaderName}"))
                 {
-                    Debug.Log($"Shader {dep.shader.shaderName} was already assigned to resource map.");
+                    //Debug.Log($"Shader {dep.shader.shaderName} was already assigned to resource map.");
                 }
                 else
                 {
@@ -1349,7 +1349,7 @@ public class ImportDePrefab : EditorWindow
                         }
                     }
                     else
-                        Debug.Log($"Asset reference to {propertyValues[0]} on {current.assetName} exists.");
+                        //Debug.Log($"Asset reference to {propertyValues[0]} on {current.assetName} exists.");
                 }
             }
         }

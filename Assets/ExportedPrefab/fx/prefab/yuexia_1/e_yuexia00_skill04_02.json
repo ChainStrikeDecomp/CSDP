@@ -1,0 +1,2234 @@
+{
+    "assetName": "e_yuexia00_skill04_02",
+    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+    "pathId": "2",
+    "enabled": true,
+    "layer": 0,
+    "children": [
+        {
+            "assetName": "root",
+            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+            "pathId": "12",
+            "enabled": true,
+            "layer": 0,
+            "children": [
+                {
+                    "assetName": "e_mh_sphere_2",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "20",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "34",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "int(-0)",
+                                "m_LocalRotation.y": "int(-0)",
+                                "m_LocalRotation.z": "int(-0)",
+                                "m_LocalRotation.w": "int(1)",
+                                "m_LocalPosition.x": "int(0)",
+                                "m_LocalPosition.y": "int(0)",
+                                "m_LocalPosition.z": "int(0)",
+                                "m_LocalScale.x": "float(0.01)",
+                                "m_LocalScale.y": "float(0.01)",
+                                "m_LocalScale.z": "float(0.01)",
+                                "m_LocalEulerAnglesHint.x": "int(0)",
+                                "m_LocalEulerAnglesHint.y": "int(0)",
+                                "m_LocalEulerAnglesHint.z": "int(0)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "67",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(FTIE_hemisphere01, fx/mesh/FTIE_hemisphere01, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "61",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(1)",
+                                "m_ReflectionProbeUsage": "int(1)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_cylinder00, fx/material/e_m_yuexia00_skill04_02_cylinder00, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_yuexia00_skill04_02_cylinder00",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                    "_LineColor": "color(1, 1, 1, 1)",
+                                    "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                    "_SpecularColor": "color(1, 1, 1, 1)",
+                                    "_TintColor": "color(1, 0.30147058, 0.9518256, 1)",
+                                    "_BumpScale": "float(1)",
+                                    "_ColorStrength": "float(2)",
+                                    "_Cutoff": "float(0.5)",
+                                    "_DetailNormalMapScale": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DissolveVal": "float(0)",
+                                    "_DstBlend": "float(0)",
+                                    "_Fresnel": "float(1)",
+                                    "_GlossMapScale": "float(1)",
+                                    "_Glossiness": "float(0.5)",
+                                    "_GlossyReflections": "float(1)",
+                                    "_LineWidth": "float(0)",
+                                    "_Metallic": "float(0)",
+                                    "_Mode": "float(0)",
+                                    "_OcclusionStrength": "float(1)",
+                                    "_Parallax": "float(0.02)",
+                                    "_SmoothnessTextureChannel": "float(0)",
+                                    "_SpecularHighlights": "float(1)",
+                                    "_SrcBlend": "float(1)",
+                                    "_UVSec": "float(0)",
+                                    "_XScrollSpeed": "float(6)",
+                                    "_YScrollSpeed": "float(0)",
+                                    "_ZWrite": "float(1)",
+                                    "_AlphaMask": "texture(e_t_mask_6, 1, 1, 0, 0)",
+                                    "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                    "_MainTex": "texture(e_t_wave_wind02, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP_FX/alphablendAlphamask_2side",
+                                "shaderFileName": "fx_alphablendalphamask_2side",
+                                "shaderPath": "shader/fx",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_ColorStrength": "Float",
+                                    "_MainTex": "2D",
+                                    "_AlphaTex": "2D",
+                                    "_AlphaMask": "2D",
+                                    "_XScrollSpeed": "Float",
+                                    "_YScrollSpeed": "Float",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "up_ray00",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "1",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "45",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.7071068)",
+                                "m_LocalRotation.y": "int(-0)",
+                                "m_LocalRotation.z": "int(-0)",
+                                "m_LocalRotation.w": "float(0.7071068)",
+                                "m_LocalPosition.x": "int(0)",
+                                "m_LocalPosition.y": "int(0)",
+                                "m_LocalPosition.z": "int(0)",
+                                "m_LocalScale.x": "float(3.55)",
+                                "m_LocalScale.y": "float(3.55)",
+                                "m_LocalScale.z": "int(1)",
+                                "m_LocalEulerAnglesHint.x": "int(-90)",
+                                "m_LocalEulerAnglesHint.y": "int(0)",
+                                "m_LocalEulerAnglesHint.z": "int(0)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "72",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(Cylinder_NoneCap, fx/mesh/Cylinder_NoneCap, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "57",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(1)",
+                                "m_ReflectionProbeUsage": "int(1)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_yuexia00_skill04_03_ray00, fx/material/e_m_yuexia00_skill04_03_ray00, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_yuexia00_skill04_03_ray00",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                    "_LineColor": "color(0, 0, 0, 1)",
+                                    "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                    "_SpecularColor": "color(1, 1, 1, 1)",
+                                    "_TintColor": "color(0.53103447, 0, 1, 0.5019608)",
+                                    "_BumpScale": "float(1)",
+                                    "_ColorStrength": "float(3)",
+                                    "_Cutoff": "float(0.5)",
+                                    "_DetailNormalMapScale": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DispScrollSpeedX": "float(1)",
+                                    "_DispScrollSpeedY": "float(1)",
+                                    "_DissolveVal": "float(0.885)",
+                                    "_DstBlend": "float(0)",
+                                    "_Fresnel": "float(1)",
+                                    "_GlossMapScale": "float(1)",
+                                    "_Glossiness": "float(0.5)",
+                                    "_GlossyReflections": "float(1)",
+                                    "_LineWidth": "float(0)",
+                                    "_Metallic": "float(0)",
+                                    "_Mode": "float(0)",
+                                    "_OcclusionStrength": "float(1)",
+                                    "_Parallax": "float(0.02)",
+                                    "_RefractionIntensity": "float(0.1)",
+                                    "_SmoothnessTextureChannel": "float(0)",
+                                    "_SpecularHighlights": "float(1)",
+                                    "_SrcBlend": "float(1)",
+                                    "_UVSec": "float(0)",
+                                    "_XScrollSpeed": "float(0)",
+                                    "_YScrollSpeed": "float(-6)",
+                                    "_ZWrite": "float(1)",
+                                    "_AlphaMask": "texture(e_t_mask_18, 1, 1, 0, 0)",
+                                    "_AlphaTex": "texture(e_t_mask_6, 1, 1, 0, 0)",
+                                    "_DissolveMap": "texture(e_t_crack_5_1, 5, 1, 0, 0)",
+                                    "_MainTex": "texture(e_t_crack_3, 2, 1, 0, 0)",
+                                    "_Refraction": "texture(e_t_crack_6, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP_FX/alphaBlendedMaskDissolveRefraction 2side",
+                                "shaderFileName": "fx_alphablendedmaskdissolverefraction_2side",
+                                "shaderPath": "shader/fx",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_ColorStrength": "Float",
+                                    "_MainTex": "2D",
+                                    "_AlphaTex": "2D",
+                                    "_AlphaMask": "2D",
+                                    "_XScrollSpeed": "Float",
+                                    "_YScrollSpeed": "Float",
+                                    "_DissolveMap": "2D",
+                                    "_DissolveVal": "Range(-0.2, 1.2)",
+                                    "_LineWidth": "Range(0, 0.2)",
+                                    "_LineColor": "Color",
+                                    "_Refraction": "2D",
+                                    "_RefractionIntensity": "Range(0, 1)",
+                                    "_DispScrollSpeedX": "Float",
+                                    "_DispScrollSpeedY": "Float",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "up_ray01",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "6",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "41",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.7071068)",
+                                "m_LocalRotation.y": "int(-0)",
+                                "m_LocalRotation.z": "int(-0)",
+                                "m_LocalRotation.w": "float(0.7071068)",
+                                "m_LocalPosition.x": "int(0)",
+                                "m_LocalPosition.y": "float(-0.25)",
+                                "m_LocalPosition.z": "int(0)",
+                                "m_LocalScale.x": "float(3.4)",
+                                "m_LocalScale.y": "float(3.4)",
+                                "m_LocalScale.z": "int(2)",
+                                "m_LocalEulerAnglesHint.x": "int(-90)",
+                                "m_LocalEulerAnglesHint.y": "int(0)",
+                                "m_LocalEulerAnglesHint.z": "int(0)"
+                            }
+                        },
+                        {
+                            "className": "MeshFilter",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "71",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Mesh": "asset(Cylinder_NoneCap, fx/mesh/Cylinder_NoneCap, Mesh_2018_3, asset)"
+                            }
+                        },
+                        {
+                            "className": "MeshRenderer",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "49",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_Enabled": "bool(true)",
+                                "m_CastShadows": "int(0)",
+                                "m_ReceiveShadows": "int(0)",
+                                "m_DynamicOccludee": "int(1)",
+                                "m_MotionVectors": "int(0)",
+                                "m_LightProbeUsage": "int(1)",
+                                "m_ReflectionProbeUsage": "int(1)",
+                                "m_RenderingLayerMask": "int(1)",
+                                "m_RendererPriority": "int(0)",
+                                "m_Materials[0]": "asset(e_m_yuexia00_skill04_03_ray01, fx/material/e_m_yuexia00_skill04_03_ray01, Material_2018_3, mat)",
+                                "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                "m_ScaleInLightmap": "int(1)",
+                                "m_PreserveUVs": "bool(false)",
+                                "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                "m_ImportantGI": "bool(false)",
+                                "m_StitchLightmapSeams": "bool(false)",
+                                "m_SelectedEditorRenderState": "int(3)",
+                                "m_MinimumChartSize": "int(4)",
+                                "m_AutoUVMaxDistance": "float(0.5)",
+                                "m_AutoUVMaxAngle": "int(89)",
+                                "m_SortingLayerID": "int(0)",
+                                "m_SortingLayer": "int(0)",
+                                "m_SortingOrder": "int(0)"
+                            }
+                        }
+                    ],
+                    "materialDeps": [
+                        {
+                            "material": {
+                                "materialName": "e_m_yuexia00_skill04_03_ray01",
+                                "materialPath": "fx/material",
+                                "materialOverrides": {
+                                    "_Color": "color(1, 1, 1, 1)",
+                                    "_EmissionColor": "color(0, 0, 0, 1)",
+                                    "_LineColor": "color(0, 0, 0, 1)",
+                                    "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                    "_SpecularColor": "color(1, 1, 1, 1)",
+                                    "_TintColor": "color(1, 0.41176468, 0.98377293, 0.3764706)",
+                                    "_BumpScale": "float(1)",
+                                    "_ColorStrength": "float(1)",
+                                    "_Cutoff": "float(0.5)",
+                                    "_DetailNormalMapScale": "float(1)",
+                                    "_Dimmed": "float(1)",
+                                    "_DispScrollSpeedX": "float(1)",
+                                    "_DispScrollSpeedY": "float(1)",
+                                    "_DissolveVal": "float(0.885)",
+                                    "_DstBlend": "float(0)",
+                                    "_Fresnel": "float(1)",
+                                    "_GlossMapScale": "float(1)",
+                                    "_Glossiness": "float(0.5)",
+                                    "_GlossyReflections": "float(1)",
+                                    "_LineWidth": "float(0)",
+                                    "_Metallic": "float(0)",
+                                    "_Mode": "float(0)",
+                                    "_OcclusionStrength": "float(1)",
+                                    "_Parallax": "float(0.02)",
+                                    "_RefractionIntensity": "float(0.1)",
+                                    "_SmoothnessTextureChannel": "float(0)",
+                                    "_SpecularHighlights": "float(1)",
+                                    "_SrcBlend": "float(1)",
+                                    "_UVSec": "float(0)",
+                                    "_XScrollSpeed": "float(0)",
+                                    "_YScrollSpeed": "float(0)",
+                                    "_ZWrite": "float(1)",
+                                    "_AlphaMask": "texture(e_t_mask_2, 1, 1, 0, 0)",
+                                    "_AlphaTex": "texture(e_t_mask_2, 1, 1, 0, 0)",
+                                    "_MainTex": "texture(e_t_wave_1, 1, 1, 0, 0)"
+                                }
+                            },
+                            "shader": {
+                                "shaderName": "UP_FX/additiveAlphamask_2side",
+                                "shaderFileName": "fx_additivealphamask_2side",
+                                "shaderPath": "shader/fx",
+                                "shaderProperties": {
+                                    "_TintColor": "Color",
+                                    "_ColorStrength": "Float",
+                                    "_MainTex": "2D",
+                                    "_AlphaTex": "2D",
+                                    "_AlphaMask": "2D",
+                                    "_XScrollSpeed": "Float",
+                                    "_YScrollSpeed": "Float",
+                                    "_Dimmed": "Range(0, 1)"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "assetName": "e_mh_yuexia00_skill04_needle00",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "7",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle00",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "11",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "42",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "int(1)",
+                                        "m_LocalScale.y": "int(1)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "75",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle00, fx/mesh/e_hm_yuexia00_skill04_needle00, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "47",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle00, fx/material/e_m_yuexia00_skill04_02_needle00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 1, 1, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_DissolveMap": "texture(e_t_crack_5_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_yuexia00_skill04_01_needle01, 1, 1, 0, 0)",
+                                            "_RimTex": "texture(, 1, 1, 0, 0)",
+                                            "_SpecTex": "texture(, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/Obj_Dissolve2_side",
+                                        "shaderFileName": "fx_objdissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_MainTex": "2D",
+                                            "_SpecTex": "2D",
+                                            "_Fresnel": "Float",
+                                            "_SpecularColor": "Color",
+                                            "_RimTex": "2D",
+                                            "_OutRimColor": "Color",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(0, 1)",
+                                            "_LineWidth": "Range(0, 1)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle01",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "19",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "36",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "float(1.071)",
+                                        "m_LocalScale.y": "float(1.071)",
+                                        "m_LocalScale.z": "float(1.071)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "63",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle01, fx/mesh/e_hm_yuexia00_skill04_needle01, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "48",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle01, fx/material/e_m_yuexia00_skill04_02_needle01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53103447, 0, 1, 0.1254902)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_white_1, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive",
+                                        "shaderFileName": "fx_additive",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "33",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.19802277)",
+                                "m_LocalRotation.y": "float(-0.2836467)",
+                                "m_LocalRotation.z": "float(-0.07938897)",
+                                "m_LocalRotation.w": "float(0.9348952)",
+                                "m_LocalPosition.x": "float(0.851)",
+                                "m_LocalPosition.y": "float(6.37)",
+                                "m_LocalPosition.z": "float(-0.786)",
+                                "m_LocalScale.x": "int(2)",
+                                "m_LocalScale.y": "int(2)",
+                                "m_LocalScale.z": "int(2)",
+                                "m_LocalEulerAnglesHint.x": "float(-23.149302)",
+                                "m_LocalEulerAnglesHint.y": "float(34.180473)",
+                                "m_LocalEulerAnglesHint.z": "float(2.5012906)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                },
+                {
+                    "assetName": "e_mh_yuexia00_skill04_needle01",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "17",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle00",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "4",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "27",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "int(1)",
+                                        "m_LocalScale.y": "int(1)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "69",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle00, fx/mesh/e_hm_yuexia00_skill04_needle00, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "50",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle00, fx/material/e_m_yuexia00_skill04_02_needle00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 1, 1, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_DissolveMap": "texture(e_t_crack_5_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_yuexia00_skill04_01_needle01, 1, 1, 0, 0)",
+                                            "_RimTex": "texture(, 1, 1, 0, 0)",
+                                            "_SpecTex": "texture(, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/Obj_Dissolve2_side",
+                                        "shaderFileName": "fx_objdissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_MainTex": "2D",
+                                            "_SpecTex": "2D",
+                                            "_Fresnel": "Float",
+                                            "_SpecularColor": "Color",
+                                            "_RimTex": "2D",
+                                            "_OutRimColor": "Color",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(0, 1)",
+                                            "_LineWidth": "Range(0, 1)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle01",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "3",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "30",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "float(1.071)",
+                                        "m_LocalScale.y": "float(1.071)",
+                                        "m_LocalScale.z": "float(1.071)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "68",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle01, fx/mesh/e_hm_yuexia00_skill04_needle01, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "52",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle01, fx/material/e_m_yuexia00_skill04_02_needle01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53103447, 0, 1, 0.1254902)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_white_1, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive",
+                                        "shaderFileName": "fx_additive",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "24",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(0.08110338)",
+                                "m_LocalRotation.y": "float(-0.36771587)",
+                                "m_LocalRotation.z": "float(-0.24234587)",
+                                "m_LocalRotation.w": "float(0.89413416)",
+                                "m_LocalPosition.x": "float(0.39)",
+                                "m_LocalPosition.y": "float(4.969)",
+                                "m_LocalPosition.z": "float(1.85)",
+                                "m_LocalScale.x": "int(2)",
+                                "m_LocalScale.y": "int(2)",
+                                "m_LocalScale.z": "int(2)",
+                                "m_LocalEulerAnglesHint.x": "float(24.286036)",
+                                "m_LocalEulerAnglesHint.y": "float(38.189503)",
+                                "m_LocalEulerAnglesHint.z": "float(38.84992)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                },
+                {
+                    "assetName": "e_mh_yuexia00_skill04_needle05",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "23",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle00",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "15",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "28",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "int(1)",
+                                        "m_LocalScale.y": "int(1)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "76",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle00, fx/mesh/e_hm_yuexia00_skill04_needle00, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "59",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle00, fx/material/e_m_yuexia00_skill04_02_needle00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 1, 1, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_DissolveMap": "texture(e_t_crack_5_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_yuexia00_skill04_01_needle01, 1, 1, 0, 0)",
+                                            "_RimTex": "texture(, 1, 1, 0, 0)",
+                                            "_SpecTex": "texture(, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/Obj_Dissolve2_side",
+                                        "shaderFileName": "fx_objdissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_MainTex": "2D",
+                                            "_SpecTex": "2D",
+                                            "_Fresnel": "Float",
+                                            "_SpecularColor": "Color",
+                                            "_RimTex": "2D",
+                                            "_OutRimColor": "Color",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(0, 1)",
+                                            "_LineWidth": "Range(0, 1)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle01",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "13",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "32",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "float(1.071)",
+                                        "m_LocalScale.y": "float(1.071)",
+                                        "m_LocalScale.z": "float(1.071)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "65",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle01, fx/mesh/e_hm_yuexia00_skill04_needle01, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "56",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle01, fx/material/e_m_yuexia00_skill04_02_needle01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53103447, 0, 1, 0.1254902)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_white_1, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive",
+                                        "shaderFileName": "fx_additive",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "39",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(0.17183919)",
+                                "m_LocalRotation.y": "float(0.5249033)",
+                                "m_LocalRotation.z": "float(-0.071446836)",
+                                "m_LocalRotation.w": "float(0.830568)",
+                                "m_LocalPosition.x": "float(2.507)",
+                                "m_LocalPosition.y": "float(4.673)",
+                                "m_LocalPosition.z": "float(2.562)",
+                                "m_LocalScale.x": "int(2)",
+                                "m_LocalScale.y": "int(2)",
+                                "m_LocalScale.z": "int(2)",
+                                "m_LocalEulerAnglesHint.x": "float(28.357576)",
+                                "m_LocalEulerAnglesHint.y": "float(-63.70052)",
+                                "m_LocalEulerAnglesHint.z": "float(-8.006861)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                },
+                {
+                    "assetName": "e_mh_yuexia00_skill04_needle02",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "14",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle00",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "9",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "44",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "int(1)",
+                                        "m_LocalScale.y": "int(1)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "64",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle00, fx/mesh/e_hm_yuexia00_skill04_needle00, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "58",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle00, fx/material/e_m_yuexia00_skill04_02_needle00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 1, 1, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_DissolveMap": "texture(e_t_crack_5_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_yuexia00_skill04_01_needle01, 1, 1, 0, 0)",
+                                            "_RimTex": "texture(, 1, 1, 0, 0)",
+                                            "_SpecTex": "texture(, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/Obj_Dissolve2_side",
+                                        "shaderFileName": "fx_objdissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_MainTex": "2D",
+                                            "_SpecTex": "2D",
+                                            "_Fresnel": "Float",
+                                            "_SpecularColor": "Color",
+                                            "_RimTex": "2D",
+                                            "_OutRimColor": "Color",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(0, 1)",
+                                            "_LineWidth": "Range(0, 1)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle01",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "22",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "26",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "float(1.071)",
+                                        "m_LocalScale.y": "float(1.071)",
+                                        "m_LocalScale.z": "float(1.071)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "70",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle01, fx/mesh/e_hm_yuexia00_skill04_needle01, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "53",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle01, fx/material/e_m_yuexia00_skill04_02_needle01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53103447, 0, 1, 0.1254902)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_white_1, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive",
+                                        "shaderFileName": "fx_additive",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "25",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(0.12075481)",
+                                "m_LocalRotation.y": "float(0.20926358)",
+                                "m_LocalRotation.z": "float(0.15693372)",
+                                "m_LocalRotation.w": "float(0.95760065)",
+                                "m_LocalPosition.x": "float(-2.566)",
+                                "m_LocalPosition.y": "float(5.852)",
+                                "m_LocalPosition.z": "float(0.362)",
+                                "m_LocalScale.x": "int(2)",
+                                "m_LocalScale.y": "int(2)",
+                                "m_LocalScale.z": "int(2)",
+                                "m_LocalEulerAnglesHint.x": "float(18.582687)",
+                                "m_LocalEulerAnglesHint.y": "float(-21.277224)",
+                                "m_LocalEulerAnglesHint.z": "float(-22.13449)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                },
+                {
+                    "assetName": "e_mh_yuexia00_skill04_needle03",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "10",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle00",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "18",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "43",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "int(1)",
+                                        "m_LocalScale.y": "int(1)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "66",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle00, fx/mesh/e_hm_yuexia00_skill04_needle00, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "51",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle00, fx/material/e_m_yuexia00_skill04_02_needle00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 1, 1, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_DissolveMap": "texture(e_t_crack_5_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_yuexia00_skill04_01_needle01, 1, 1, 0, 0)",
+                                            "_RimTex": "texture(, 1, 1, 0, 0)",
+                                            "_SpecTex": "texture(, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/Obj_Dissolve2_side",
+                                        "shaderFileName": "fx_objdissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_MainTex": "2D",
+                                            "_SpecTex": "2D",
+                                            "_Fresnel": "Float",
+                                            "_SpecularColor": "Color",
+                                            "_RimTex": "2D",
+                                            "_OutRimColor": "Color",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(0, 1)",
+                                            "_LineWidth": "Range(0, 1)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle01",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "5",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "29",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "float(1.071)",
+                                        "m_LocalScale.y": "float(1.071)",
+                                        "m_LocalScale.z": "float(1.071)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "62",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle01, fx/mesh/e_hm_yuexia00_skill04_needle01, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "55",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle01, fx/material/e_m_yuexia00_skill04_02_needle01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53103447, 0, 1, 0.1254902)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_white_1, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive",
+                                        "shaderFileName": "fx_additive",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "31",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.28609988)",
+                                "m_LocalRotation.y": "float(0.30788165)",
+                                "m_LocalRotation.z": "float(0.09764265)",
+                                "m_LocalRotation.w": "float(0.9021207)",
+                                "m_LocalPosition.x": "float(-2.014)",
+                                "m_LocalPosition.y": "float(7.002)",
+                                "m_LocalPosition.z": "float(-5.411)",
+                                "m_LocalScale.x": "int(2)",
+                                "m_LocalScale.y": "int(2)",
+                                "m_LocalScale.z": "int(2)",
+                                "m_LocalEulerAnglesHint.x": "float(-35.191933)",
+                                "m_LocalEulerAnglesHint.y": "float(-37.688183)",
+                                "m_LocalEulerAnglesHint.z": "float(-8.033232E-05)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                },
+                {
+                    "assetName": "e_mh_yuexia00_skill04_needle04",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "21",
+                    "enabled": false,
+                    "layer": 0,
+                    "children": [
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle00",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "8",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "40",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "int(1)",
+                                        "m_LocalScale.y": "int(1)",
+                                        "m_LocalScale.z": "int(1)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "74",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle00, fx/mesh/e_hm_yuexia00_skill04_needle00, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "54",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle00, fx/material/e_m_yuexia00_skill04_02_needle00, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle00",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(1, 1, 1, 1)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_DissolveMap": "texture(e_t_crack_5_1, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_yuexia00_skill04_01_needle01, 1, 1, 0, 0)",
+                                            "_RimTex": "texture(, 1, 1, 0, 0)",
+                                            "_SpecTex": "texture(, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/Obj_Dissolve2_side",
+                                        "shaderFileName": "fx_objdissolve_2side",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_MainTex": "2D",
+                                            "_SpecTex": "2D",
+                                            "_Fresnel": "Float",
+                                            "_SpecularColor": "Color",
+                                            "_RimTex": "2D",
+                                            "_OutRimColor": "Color",
+                                            "_DissolveMap": "2D",
+                                            "_DissolveVal": "Range(0, 1)",
+                                            "_LineWidth": "Range(0, 1)",
+                                            "_LineColor": "Color",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "assetName": "e_hm_yuexia00_skill04_needle01",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "16",
+                            "enabled": true,
+                            "layer": 0,
+                            "children": [],
+                            "components": [
+                                {
+                                    "className": "Transform",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "46",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_LocalRotation.x": "float(-0.7071068)",
+                                        "m_LocalRotation.y": "int(0)",
+                                        "m_LocalRotation.z": "int(-0)",
+                                        "m_LocalRotation.w": "float(0.7071068)",
+                                        "m_LocalPosition.x": "int(-0)",
+                                        "m_LocalPosition.y": "int(0)",
+                                        "m_LocalPosition.z": "float(6.155741E-08)",
+                                        "m_LocalScale.x": "float(1.071)",
+                                        "m_LocalScale.y": "float(1.071)",
+                                        "m_LocalScale.z": "float(1.071)",
+                                        "m_LocalEulerAnglesHint.x": "int(-90)",
+                                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                                        "m_LocalEulerAnglesHint.z": "int(0)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshFilter",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "73",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Mesh": "asset(e_hm_yuexia00_skill04_needle01, fx/mesh/e_hm_yuexia00_skill04_needle01, Mesh_2018_3, asset)"
+                                    }
+                                },
+                                {
+                                    "className": "MeshRenderer",
+                                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                                    "pathId": "60",
+                                    "builtin": true,
+                                    "propertyReprs": {
+                                        "m_Enabled": "bool(true)",
+                                        "m_CastShadows": "int(0)",
+                                        "m_ReceiveShadows": "int(0)",
+                                        "m_DynamicOccludee": "int(1)",
+                                        "m_MotionVectors": "int(0)",
+                                        "m_LightProbeUsage": "int(1)",
+                                        "m_ReflectionProbeUsage": "int(1)",
+                                        "m_RenderingLayerMask": "int(1)",
+                                        "m_RendererPriority": "int(0)",
+                                        "m_Materials[0]": "asset(e_m_yuexia00_skill04_02_needle01, fx/material/e_m_yuexia00_skill04_02_needle01, Material_2018_3, mat)",
+                                        "m_StaticBatchInfo.firstSubMesh": "int(0)",
+                                        "m_StaticBatchInfo.subMeshCount": "int(0)",
+                                        "m_ScaleInLightmap": "int(1)",
+                                        "m_PreserveUVs": "bool(false)",
+                                        "m_IgnoreNormalsForChartDetection": "bool(false)",
+                                        "m_ImportantGI": "bool(false)",
+                                        "m_StitchLightmapSeams": "bool(false)",
+                                        "m_SelectedEditorRenderState": "int(3)",
+                                        "m_MinimumChartSize": "int(4)",
+                                        "m_AutoUVMaxDistance": "float(0.5)",
+                                        "m_AutoUVMaxAngle": "int(89)",
+                                        "m_SortingLayerID": "int(0)",
+                                        "m_SortingLayer": "int(0)",
+                                        "m_SortingOrder": "int(0)"
+                                    }
+                                }
+                            ],
+                            "materialDeps": [
+                                {
+                                    "material": {
+                                        "materialName": "e_m_yuexia00_skill04_02_needle01",
+                                        "materialPath": "fx/material",
+                                        "materialOverrides": {
+                                            "_Color": "color(1, 1, 1, 1)",
+                                            "_EmissionColor": "color(0, 0, 0, 1)",
+                                            "_LineColor": "color(1, 1, 1, 1)",
+                                            "_OutRimColor": "color(0.5, 0.5, 0.5, 1)",
+                                            "_SpecularColor": "color(1, 1, 1, 1)",
+                                            "_TintColor": "color(0.53103447, 0, 1, 0.1254902)",
+                                            "_BumpScale": "float(1)",
+                                            "_ColorStrength": "float(1)",
+                                            "_Cutoff": "float(0.5)",
+                                            "_DetailNormalMapScale": "float(1)",
+                                            "_Dimmed": "float(1)",
+                                            "_DissolveVal": "float(0)",
+                                            "_DstBlend": "float(0)",
+                                            "_Fresnel": "float(1)",
+                                            "_GlossMapScale": "float(1)",
+                                            "_Glossiness": "float(0.5)",
+                                            "_GlossyReflections": "float(1)",
+                                            "_LineWidth": "float(0)",
+                                            "_Metallic": "float(0)",
+                                            "_Mode": "float(0)",
+                                            "_OcclusionStrength": "float(1)",
+                                            "_Parallax": "float(0.02)",
+                                            "_SmoothnessTextureChannel": "float(0)",
+                                            "_SpecularHighlights": "float(1)",
+                                            "_SrcBlend": "float(1)",
+                                            "_UVSec": "float(0)",
+                                            "_ZWrite": "float(1)",
+                                            "_AlphaTex": "texture(, 1, 1, 0, 0)",
+                                            "_MainTex": "texture(e_t_white_1, 1, 1, 0, 0)"
+                                        }
+                                    },
+                                    "shader": {
+                                        "shaderName": "UP_FX/additive",
+                                        "shaderFileName": "fx_additive",
+                                        "shaderPath": "shader/fx",
+                                        "shaderProperties": {
+                                            "_TintColor": "Color",
+                                            "_ColorStrength": "Float",
+                                            "_MainTex": "2D",
+                                            "_AlphaTex": "2D",
+                                            "_Dimmed": "Range(0, 1)"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ],
+                    "components": [
+                        {
+                            "className": "Transform",
+                            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                            "pathId": "35",
+                            "builtin": true,
+                            "propertyReprs": {
+                                "m_LocalRotation.x": "float(-0.2548165)",
+                                "m_LocalRotation.y": "float(0.45763266)",
+                                "m_LocalRotation.z": "float(-0.10602028)",
+                                "m_LocalRotation.w": "float(0.84522223)",
+                                "m_LocalPosition.x": "float(1.127)",
+                                "m_LocalPosition.y": "float(9.734)",
+                                "m_LocalPosition.z": "float(-6.047)",
+                                "m_LocalScale.x": "int(2)",
+                                "m_LocalScale.y": "int(2)",
+                                "m_LocalScale.z": "int(2)",
+                                "m_LocalEulerAnglesHint.x": "float(-49.46821)",
+                                "m_LocalEulerAnglesHint.y": "float(-46.019085)",
+                                "m_LocalEulerAnglesHint.z": "float(36.437416)"
+                            }
+                        }
+                    ],
+                    "materialDeps": []
+                }
+            ],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "38",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(-0)",
+                        "m_LocalRotation.y": "int(-0)",
+                        "m_LocalRotation.z": "int(-0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(0)",
+                        "m_LocalEulerAnglesHint.z": "int(0)"
+                    }
+                },
+                {
+                    "className": "Animator",
+                    "collection": "bcba1559bd26cc5408c50b64edfbd908",
+                    "pathId": "77",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(0)",
+                        "m_Controller": "asset(e_a_yuexia00_skill04_02, fx/animation/e_a_yuexia00_skill04_02, AnimatorController_2018_3, controller)",
+                        "m_CullingMode": "int(0)",
+                        "m_UpdateMode": "int(0)",
+                        "m_ApplyRootMotion": "bool(false)",
+                        "m_LinearVelocityBlending": "bool(false)",
+                        "m_WarningMessage": "string()",
+                        "m_HasTransformHierarchy": "bool(true)",
+                        "m_AllowConstantClipSamplingOptimization": "bool(true)",
+                        "m_KeepAnimatorControllerStateOnDisable": "bool(false)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ],
+    "components": [
+        {
+            "className": "Transform",
+            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+            "pathId": "37",
+            "builtin": true,
+            "propertyReprs": {
+                "m_LocalRotation.x": "int(0)",
+                "m_LocalRotation.y": "int(0)",
+                "m_LocalRotation.z": "int(0)",
+                "m_LocalRotation.w": "int(1)",
+                "m_LocalPosition.x": "int(0)",
+                "m_LocalPosition.y": "int(0)",
+                "m_LocalPosition.z": "int(0)",
+                "m_LocalScale.x": "int(1)",
+                "m_LocalScale.y": "int(1)",
+                "m_LocalScale.z": "int(1)",
+                "m_LocalEulerAnglesHint.x": "int(0)",
+                "m_LocalEulerAnglesHint.y": "int(-0)",
+                "m_LocalEulerAnglesHint.z": "int(-0)"
+            }
+        },
+        {
+            "className": "EffectData",
+            "collection": "bcba1559bd26cc5408c50b64edfbd908",
+            "pathId": "78",
+            "builtin": false,
+            "propertyReprs": {
+                "PositionFollowType": "int(0)",
+                "RotationFollowType": "int(0)",
+                "IsFollowOnPlaying": "bool(true)",
+                "AutoChangePos_MeshEffect": "bool(false)",
+                "AutoChangePos_ParticleSystem": "bool(false)",
+                "ManualLoopSet": "bool(false)",
+                "InactiveShow_DuringLifeTime": "bool(true)",
+                "SoundTableID": "string()",
+                "SoundDelay": "float(0)",
+                "CameraBillboard_GuildWarBossMap": "bool(false)"
+            }
+        }
+    ],
+    "materialDeps": [],
+    "wasAutoImported": true
+}
