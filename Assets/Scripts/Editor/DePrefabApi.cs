@@ -1,11 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Text;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEditor.Callbacks;
+using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class DePrefabApi
 {
@@ -38,6 +41,7 @@ public class DePrefabApi
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptScreenFlashEffect/");
             _listener.Prefixes.Add("http://localhost:8182/LinkSimpleAnimation/");
             _listener.Prefixes.Add("http://localhost:8182/RelinkProper/");
+            _listener.Prefixes.Add("http://localhost:8182/CreateScene/");
             _listener.Prefixes.Add("http://localhost:8182/Waiting/");
             _listener.Start();
 
@@ -276,6 +280,41 @@ public class DePrefabApi
                 {
                     var controller = Resources.Load<AnimatorController>(capturedParam);
                     RelinkSimpleAnimation.LinkAnimationsForAsset_FromDump(controller, textBody);
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "CreateScene":
+                try
+                {
+                    if (!File.Exists(Application.dataPath + $"/Assets/Scenes/{capturedParam}.unity"))
+                    {
+                        Scene newScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                        if (EditorSceneManager.SaveScene(newScene, $"Assets/Scenes/{capturedParam}.unity"))
+                        {
+                            List<EditorBuildSettingsScene> buildScenes = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+                            bool alreadyInBuild = buildScenes.Exists(scene => scene.path == $"Assets/Scenes/{capturedParam}.unity");
+
+                            if (!alreadyInBuild)
+                            {
+                                buildScenes.Add(new EditorBuildSettingsScene($"Assets/Scenes/{capturedParam}.unity", true));
+
+                                EditorBuildSettings.scenes = buildScenes.ToArray();
+                                Debug.Log($"Successfully added Assets/Scenes/{capturedParam}.unity to Build Settings.");
+                            }
+                            else
+                            {
+                                Debug.LogError($"Scene at Assets/Scenes/{capturedParam}.unity is already in the Build Settings.");
+                            }
+                        }
+                        else
+                        {
+                            Debug.LogError($"Failed to save the scene at Assets/Scenes/{capturedParam}.unity");
+                        }
+                    }
                 }
                 catch (Exception ex)
                 {
