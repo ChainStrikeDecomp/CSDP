@@ -290,7 +290,7 @@ public class DePrefabApi
             case "CreateScene":
                 try
                 {
-                    if (!File.Exists(Application.dataPath + $"/Assets/Scenes/{capturedParam}.unity"))
+                    if (!File.Exists(Application.dataPath + $"/Scenes/{capturedParam}.unity"))
                     {
                         Scene newScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                         if (EditorSceneManager.SaveScene(newScene, $"Assets/Scenes/{capturedParam}.unity"))
@@ -314,6 +314,10 @@ public class DePrefabApi
                         {
                             Debug.LogError($"Failed to save the scene at Assets/Scenes/{capturedParam}.unity");
                         }
+                    }
+                    else
+                    {
+                        Debug.Log($"Scene Assets/Scenes/{capturedParam}.unity already exists.");
                     }
                 }
                 catch (Exception ex)

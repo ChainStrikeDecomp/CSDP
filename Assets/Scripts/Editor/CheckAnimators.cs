@@ -24,25 +24,23 @@ public class CheckAnimators
             {
                 var fn = dir + file.Split(dir)[^1].Split(".")[0].Replace("\\", "/");
                 var rsc = Resources.Load<AnimatorController>(fn);
-                var missingCount = CheckAnimator(rsc);
-                if (missingCount != 0)
+                if (!CheckAnimator(rsc))
                 {
-                    Debug.LogError($"{fn}::{missingCount}");
+                    Debug.LogError($"Animation controller from {fn} has no motions attached.");
                 }
             }
         }
     }
 
-    private static int CheckAnimator(AnimatorController rsc)
+    private static bool CheckAnimator(AnimatorController rsc)
     {
-        var count = 0;
         foreach (var state in rsc.layers[0].stateMachine.states)
         {
-            if (state.state.motion == null)
+            if (state.state.motion != null)
             {
-                count++;
+                return true;
             }
         }
-        return count;
+        return false;
     }
 }
