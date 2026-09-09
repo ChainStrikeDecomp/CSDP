@@ -1764,7 +1764,26 @@ namespace Tutorial
 
                 public override bool IsMatch()
                 {
-                    throw new NotImplementedException();
+                    bool bVar2;
+                    UIManager this_00;
+                    BaseMainUI x;
+                    GameObject this_01;
+
+                    bVar2 = this.IsBattleInGame();
+                    if (bVar2)
+                    {
+                        return false;
+                    }
+                    this_00 = UIManager.Instance;
+                    x = this_00.GetCurrentMainUI() as UI_Combination;
+                    bVar2 = x != null;
+                    if (!(bVar2))
+                    {
+                        return false;
+                    }
+                    this_01 = x.gameObject;
+                    bVar2 = this_01.activeSelf;
+                    return bVar2;
                 }
             }
             class TuCondition_UI_Open_Nexus_Popup : TuCondition

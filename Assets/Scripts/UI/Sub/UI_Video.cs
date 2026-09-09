@@ -1,6 +1,6 @@
+using Patch;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using static GameDefine;
@@ -347,7 +347,7 @@ public class UI_Video : BaseSubUI
 #else
                     pSVar5 = UtilityClass.StrFormat("file:///{0}/{1}/{2}", pSVar5, Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
 #endif
-                    bVar2 = File.Exists(pSVar4);
+                    bVar2 = System.IO.File.Exists(pSVar4);
                     if (!bVar2)
                     {
                         pSVar5 = NODFIHIECAB;
@@ -485,6 +485,120 @@ public class UI_Video : BaseSubUI
         uStack_50 = new(this.HOEBGKOHCJD, this.GPALPMBAOHK);
         value = uStack_50;
         this_00.localScale = value;
+        return;
+    }
+
+    public void PlaySummonVideo(string NODFIHIECAB, VideoFirstFrameReady CAMALMEBDKJ)
+    {
+        Vector3 value;
+        bool bVar1;
+        string pSVar2;
+        GameObject pGVar3;
+        MediaPlayerCtrl pMVar4;
+        Transform this_00;
+        VideoEnd pMVar7;
+        CommonMessageBox pCVar8;
+        VideoEnd a;
+        string pSVar10;
+
+        pSVar2 = string.Empty;
+        bVar1 = NODFIHIECAB.Contains("://");
+        if ((!(bVar1)))
+        {
+            pSVar2 = NODFIHIECAB;
+            if (EditorGameOption.IsLoadCdn)
+            {
+                pSVar2 = Application.persistentDataPath;
+                pSVar10 = Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
+                pSVar2 = UtilityClass.StrFormat("{0}/{1}/{2}", pSVar2, pSVar10, NODFIHIECAB);
+                pSVar10 = Application.persistentDataPath;
+#if UNITY_EDITOR
+                pSVar10 = UtilityClass.StrFormat("file://{0}/{1}/{2}", pSVar10, Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
+#else
+                pSVar10 = UtilityClass.StrFormat("file:///{0}/{1}/{2}", pSVar10, Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
+#endif
+                bVar1 = System.IO.File.Exists(pSVar2);
+                pSVar2 = pSVar10;
+                if ((!(bVar1)) && XFileManager.IsExistStreamingAsset(NODFIHIECAB))
+                {
+                    pSVar2 = UtilityClass.StrFormat("Not exist Movie File: {0}", pSVar10);
+                    LogClass.DebugLogWarning(pSVar2, null);
+                    pCVar8 = CommonMessageBox.Instance;
+                    pSVar10 = "ReStart";
+                    pSVar2 = "Not exist Movie File";
+                    if ((pCVar8) != (null))
+                    {
+                        pCVar8 = pCVar8.ShowOk(pSVar2, NODFIHIECAB, pSVar10, (HAIGDEJKPGC) =>
+                        {
+                            UPSceneManager this_00;
+                            if ((HAIGDEJKPGC) != (UI_MessageBox.Action.OKorNO))
+                            {
+                                return;
+                            }
+                            this_00 = UPSceneManager.Instance;
+                            this_00.GameStart(true);
+                            return;
+                        });
+                        if ((pCVar8) != (null))
+                        {
+                            pCVar8.SetDepthOnce(CommonMessageBox.DepthDefine.Top);
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        pGVar3 = this.gameObject;
+        pMVar4 = pGVar3.GetComponentInChildren<MediaPlayerCtrl>();
+        this.EOHIOMCEHJK = pMVar4;
+        this_00 = pMVar4.transform;
+        value = Vector3.zero;
+        this_00.localScale = value;
+        this.EOHIOMCEHJK.Load(pSVar2);
+        pGVar3 = this.LPLCCMEDHPI.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, false);
+        if ((this.CDLODBBCECN) != (null))
+        {
+            pGVar3 = this.CDLODBBCECN.gameObject;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+            if ((CAMALMEBDKJ) != (null))
+            {
+                pMVar4 = this.EOHIOMCEHJK;
+                pMVar4.OnVideoFirstFrameReady = (VideoFirstFrameReady)Delegate.Combine(pMVar4.OnVideoFirstFrameReady, CAMALMEBDKJ);
+            }
+            pMVar4 = this.EOHIOMCEHJK;
+            a = pMVar4.OnEnd;
+            pMVar7 = (VideoEnd) Delegate.Combine(a, (VideoEnd)this.OnSummonVideoEnd);
+            pMVar4.OnEnd = pMVar7;
+            return;
+        }
+    }
+
+    public void OnSummonVideoEnd()
+    {
+        Vector3 value;
+        bool bVar1;
+        Transform this_00;
+        MediaPlayerCtrl x;
+
+        x = this.EOHIOMCEHJK;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this_00 = this.EOHIOMCEHJK.transform;
+            var uStack_30 = Vector3.zero;
+            value = uStack_30;
+            this_00.localScale = value;
+            this.EOHIOMCEHJK.UnLoad();
+        }
+        return;
+    }
+
+    public void OnSummonVideoPlay(int OEFDDLGOHAN, int BFDDPJMMLPO)
+    {
+        this.HOEBGKOHCJD = OEFDDLGOHAN;
+        this.GPALPMBAOHK = BFDDPJMMLPO;
+        this.OnVideoPlay();
         return;
     }
 }

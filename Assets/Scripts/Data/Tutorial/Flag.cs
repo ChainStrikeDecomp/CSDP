@@ -50,6 +50,7 @@ namespace Tutorial
         public static bool IsSkipPrequelBattle { get => _KFGMFFKJAPJ_k__BackingField; set => _KFGMFFKJAPJ_k__BackingField = value; }
         public static ChapterType CurrentChapterType { get => _JHIMBBJNAKN_k__BackingField; set => _JHIMBBJNAKN_k__BackingField = value; }
         public static bool IsActiveLeaderskill { get => _AENGGCBGEOD_k__BackingField; set => _AENGGCBGEOD_k__BackingField = value; }
+        public static bool IsSummonSuccess { get => _HGLBDMNPKPO_k__BackingField; set => _HGLBDMNPKPO_k__BackingField = value; }
 
         public static void Init()
         {

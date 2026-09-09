@@ -1147,9 +1147,151 @@ public class Base_UI_Ready : BaseSubUI
         }
     }
 
-    internal CharacterObj GetCharObj_Leader(List<CharacterObj> IAJBENMNGCK)
+    public CharacterObj GetCharObj_Leader(List<CharacterObj> IAJBENMNGCK)
     {
-        throw new NotImplementedException();
+        List<SkillHitInfoStr> pLVar1;
+        ESPELL_TYPE sVar2;
+        int iVar3;
+        int CKNCLBKBLOG;
+        int iVar4;
+        List<CharacterObj> this_00;
+        TableManager pTVar5;
+        SkillHitInfoStr GVar6;
+        int iVar8;
+        int index;
+        int local_514;
+        int local_510;
+        SpellTableStr GStack_508;
+        SkillTableLevelDataStr GStack_4c0;
+        SkillTableStr GStack_438;
+        SpellTableStr GStack_3d0;
+        SkillTableLevelDataStr GStack_388;
+        SkillTableStr GStack_300;
+        CharacterObj GStack_298;
+
+        this_00 = new();
+        iVar8 = 0;
+        while (true)
+        {
+            iVar4 = IAJBENMNGCK.Count;
+            if ((iVar4) <= (iVar8))
+            {
+                break;
+            }
+            GStack_298 = IAJBENMNGCK[iVar8];
+            var local_120_1 = GStack_298;
+            this_00.Add(local_120_1);
+            iVar8 = (iVar8) + (1);
+        }
+        this_00.Sort((CharacterObj LDJAPMDAOBE, CharacterObj CJNDLCGGEPE) =>
+        {
+            int iVar1;
+            int iVar2;
+            int iVar3;
+            int EEIGDBEGHGG;
+            int iVar4;
+            TableManager pTVar5;
+            bool uVar6;
+            UserInfo pUVar7;
+            List<EquipmentObj> pLVar8;
+            CharacterObj GStack_4c8;
+            CharacterTableStr GStack_348;
+            CharacterTableStr GStack_288;
+
+            pTVar5 = TableManager.Instance;
+            GStack_348 = pTVar5.GetCharacterTable(LDJAPMDAOBE.mID);
+            var auStack_118 = GStack_348;
+            pTVar5 = TableManager.Instance;
+            GStack_288 = pTVar5.GetCharacterTable(CJNDLCGGEPE.mID);
+            var auStack_1d0 = GStack_288;
+            uVar6 = Inlined.FUN_01241938(auStack_118.mBorn_grade, auStack_1d0.mBorn_grade);
+            if (!uVar6)
+            {
+                iVar4 = Inlined.FUN_012418a4(auStack_1d0.mBorn_grade, auStack_118.mBorn_grade);
+            }
+            else
+            {
+                iVar4 = LDJAPMDAOBE.mID;
+                iVar1 = LDJAPMDAOBE.mLevel;
+                iVar2 = LDJAPMDAOBE.mEnchant_level;
+                pUVar7 = UserInfo.Instance;
+                pLVar8 = pUVar7.GetInstalledEquips(LDJAPMDAOBE.mUID);
+                var GStack_348_1 = LDJAPMDAOBE;
+                var GStack_408 = GStack_348_1;
+                iVar3 = UIUtilityClass.GetTotalNormalSKillLv(GStack_408);
+                iVar3 = UIUtilityClass.GetCombatPower(iVar4, iVar1, iVar2, pLVar8, iVar3, LDJAPMDAOBE.mUltimate_transcendence_level);
+                iVar4 = CJNDLCGGEPE.mID;
+                iVar1 = CJNDLCGGEPE.mLevel;
+                iVar2 = CJNDLCGGEPE.mEnchant_level;
+                pUVar7 = UserInfo.Instance;
+                pLVar8 = pUVar7.GetInstalledEquips(CJNDLCGGEPE.mUID);
+                GStack_4c8 = CJNDLCGGEPE;
+                EEIGDBEGHGG = UIUtilityClass.GetTotalNormalSKillLv(GStack_4c8);
+                var iStack_54 = UIUtilityClass.GetCombatPower(iVar4, iVar1, iVar2, pLVar8, EEIGDBEGHGG, LDJAPMDAOBE.mUltimate_transcendence_level);
+                iVar4 = Inlined.FUN_024e6118(iStack_54, iVar3);
+            }
+            return iVar4;
+        });
+        var local_120 = this_00[0];
+        iVar4 = local_120.mID;
+        local_514 = local_120.mUID;
+        local_510 = local_120.mID;
+        pTVar5 = TableManager.Instance;
+        var GStack_298_1 = pTVar5.GetCharacterTable(iVar4);
+        iVar8 = GStack_298_1.mLeaderSkillTableID;
+        CharacterObj selection = local_120;
+        if ((GStack_298_1.mLeaderSkillTableID) != (0))
+        {
+            index = 1;
+            while (true)
+            {
+                iVar4 = this_00.Count;
+                if ((iVar4) <= (index))
+                {
+                    break;
+                }
+                pTVar5 = TableManager.Instance;
+                local_120 = this_00[index];
+                GStack_298_1 = pTVar5.GetCharacterTable(local_120.mID);
+                CKNCLBKBLOG = GStack_298_1.mLeaderSkillTableID;
+                if ((GStack_298_1.mLeaderSkillTableID) != (0))
+                {
+                    pTVar5 = TableManager.Instance;
+                    GStack_300 = pTVar5.GetSkillTable(iVar8);
+                    iVar4 = GStack_300.mTableID;
+                    pTVar5 = TableManager.Instance;
+                    local_120 = this_00[index];
+                    GStack_388 = pTVar5.GetSkillTableLevelData(iVar4, local_120.mSkill_leader_level);
+                    pLVar1 = GStack_388.mHitInfoList;
+                    pTVar5 = TableManager.Instance;
+                    GVar6 = pLVar1[0];
+                    iVar4 = GVar6.mSpellTableIDList[0];
+                    GStack_3d0 = pTVar5.GetSpellTable(iVar4);
+                    iVar3 = GStack_3d0.mChangeValue01;
+                    sVar2 = GStack_3d0.mTypeEnum;
+                    pTVar5 = TableManager.Instance;
+                    GStack_438 = pTVar5.GetSkillTable(CKNCLBKBLOG);
+                    iVar4 = GStack_438.mTableID;
+                    pTVar5 = TableManager.Instance;
+                    GStack_298 = this_00[index];
+                    GStack_4c0 = pTVar5.GetSkillTableLevelData(iVar4, GStack_298.mSkill_leader_level);
+                    pLVar1 = GStack_4c0.mHitInfoList;
+                    pTVar5 = TableManager.Instance;
+                    GVar6 = pLVar1[0];
+                    iVar4 = GVar6.mSpellTableIDList[0];
+                    GStack_508 = pTVar5.GetSpellTable(iVar4);
+                    if (((sVar2) == (GStack_508.mTypeEnum)) && ((iVar3) < (GStack_508.mChangeValue01)))
+                    {
+                        local_120 = this_00[index];
+                        local_514 = local_120.mUID;
+                        local_510 = local_120.mID;
+                        selection = local_120;
+                    }
+                }
+                index = (index) + (1);
+            }
+        }
+        return selection;
     }
 
     public bool IsSatisfiedLeaderSkill(List<CharacterObj> IAJBENMNGCK)

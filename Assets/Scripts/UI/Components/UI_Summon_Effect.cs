@@ -1,11 +1,12 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
+using static GameDefine;
 
 public class UI_Summon_Effect : MonoBehaviour
 {
-    private UI_Summon CAGAMGOHHOE;
+    public UI_Summon CAGAMGOHHOE;
     private ECAMERA_STATE FCKJPOKDPIN;
     private Animator KEHELJDFEPA;
     private Animator CEPLLJLCNPA;
@@ -302,13 +303,579 @@ public class UI_Summon_Effect : MonoBehaviour
         this.IIMHELDGMCO = 1.0f;
     }
 
-    private void UpdateShaderDimmed()
+    public void UpdateShaderDimmed()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        MeshRenderer this_00;
+        Material this_01;
+        int index;
+
+        if ((this.mShaderDimmed) != (this.IIMHELDGMCO))
+        {
+            this.IIMHELDGMCO = this.mShaderDimmed;
+            index = 0;
+            while (true)
+            {
+                iVar1 = this.GAGCKIAGDDJ.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                this_00 = this.GAGCKIAGDDJ[index];
+                this_01 = this_00.material;
+                this_01.SetFloat("_Dimmed", this.mShaderDimmed);
+                index = (index) + (1);
+            }
+        }
+        return;
     }
 
-    private void UpdateCameraAnimation()
+    public void UpdateCameraAnimation()
     {
-        throw new NotImplementedException();
+        int iVar3;
+        int iVar4;
+        UI_Summon_Effect.ECAMERA_STATE DJGCFHHJPLL;
+        float fVar5;
+        AnimatorStateInfo AStack_88;
+        AnimatorStateInfo AStack_60;
+
+        if (((this.FCKJPOKDPIN) != (0)) && ((this.FCKJPOKDPIN) != ECAMERA_STATE.END))
+        {
+            AStack_88 = this.KEHELJDFEPA.GetCurrentAnimatorStateInfo(0);
+            AStack_60 = AStack_88;
+            iVar3 = Inlined.FUN_0160dca8(AStack_60);
+            iVar4 = this.EHDOPGELKAO[this.FCKJPOKDPIN];
+            if ((iVar3) == (iVar4))
+            {
+                AStack_88 = this.KEHELJDFEPA.GetCurrentAnimatorStateInfo(0);
+                AStack_60 = AStack_88;
+                fVar5 = Inlined.FUN_0160dcb0(AStack_60);
+                if ((1.0f) <= (fVar5))
+                {
+                    var uVar1 = FCKJPOKDPIN;
+                    if (uVar1 != ECAMERA_STATE.START && uVar1 != ECAMERA_STATE.RESTART && uVar1 != ECAMERA_STATE.RESTART_1)
+                    {
+                        if (uVar1 != ECAMERA_STATE.PLAY_0 && uVar1 != ECAMERA_STATE.PLAY_1 && uVar1 != ECAMERA_STATE.PLAY_2)
+                        {
+                            if ((uVar1) != ECAMERA_STATE.READY)
+                            {
+                                return;
+                            }
+                            DJGCFHHJPLL = ECAMERA_STATE.STAND;
+                        }
+                        else
+                        {
+                            DJGCFHHJPLL = ECAMERA_STATE.END;
+                        }
+                    }
+                    else
+                    {
+                        iVar3 = this.MPGGNEFALPA;
+                        if ((iVar3) == (2))
+                        {
+                            DJGCFHHJPLL = ECAMERA_STATE.PLAY_2;
+                        }
+                        else if (iVar3 == 1)
+                        {
+                            DJGCFHHJPLL = ECAMERA_STATE.PLAY_1;
+                        }
+                        else
+                        {
+                            if ((iVar3) != (0))
+                            {
+                                return;
+                            }
+                            DJGCFHHJPLL = ECAMERA_STATE.PLAY_0;
+                        }
+                    }
+                    this.PlayAnimationCamera(DJGCFHHJPLL);
+                }
+            }
+        }
+        return;
+    }
+
+    public void PlayAnimationCamera(UI_Summon_Effect.ECAMERA_STATE DJGCFHHJPLL)
+    {
+        string ppSVar1;
+        string ppSVar2;
+        bool bVar3;
+        int stateHashName;
+        UIManager this_01;
+        UI_Video this_02;
+        Material value;
+        IEnumerator routine;
+        GameObject x;
+        GameObject pGVar4;
+        Renderer pRVar5;
+        UI_Summon this_04;
+        string NODFIHIECAB;
+        Animator this_05;
+        Vector3 VVar7;
+        Vector2 VVar8;
+        SummonEffectInfo UStack_78;
+
+        this.FCKJPOKDPIN = DJGCFHHJPLL;
+        if (DJGCFHHJPLL == ECAMERA_STATE.PLAY_0 || DJGCFHHJPLL == ECAMERA_STATE.PLAY_1 || DJGCFHHJPLL == ECAMERA_STATE.PLAY_2)
+        {
+            UStack_78 = this.EEDKMEAIAKK[this.MPGGNEFALPA];
+            VVar7 = Vector3.zero;
+            UStack_78.mEffPlay.Play_2(null, string.Empty, VVar7, this.JIGNEDFAMNJ, this.JIGNEDFAMNJ, 1.0f, new(), false, null);
+            ppSVar1 = "summon_2.mp4";
+            if ((this.MPGGNEFALPA) != (1))
+            {
+                ppSVar1 = "summon_3.mp4";
+            }
+            ppSVar2 = "summon_1.mp4";
+            if ((this.MPGGNEFALPA) != (0))
+            {
+                ppSVar2 = ppSVar1;
+            }
+            NODFIHIECAB = ppSVar2;
+            this_01 = UIManager.Instance;
+            VVar8 = this_01.GetFullScreenSize();
+            this.BGKEAMMPHAH = false;
+            this_02 = this.DBHGLKDEEDL[this.MPGGNEFALPA];
+            // VVar8
+            var vecScreenSize = VVar8;
+            this_02.PlaySummonVideo(NODFIHIECAB, () =>
+            {
+                int stateHashName;
+                UI_Video this_00;
+                IEnumerator routine;
+                Coroutine pCVar1;
+                UI_Summon_Effect.ETOWER_STATE DJGCFHHJPLL;
+                int OEFDDLGOHAN;
+                Animator this_01;
+
+                if ((this.BGKEAMMPHAH) == (false))
+                {
+                    this.BGKEAMMPHAH = true;
+                    if ((this.MPGGNEFALPA) == (0))
+                    {
+                        DJGCFHHJPLL = ETOWER_STATE.PLAY_0;
+                    }
+                    else
+                    {
+                        if ((this.MPGGNEFALPA) == (1))
+                        {
+                            DJGCFHHJPLL = ETOWER_STATE.PLAY_1;
+                        }
+                        else
+                        {
+                            DJGCFHHJPLL = ETOWER_STATE.PLAY_2;
+                        }
+                    }
+                    this.PlayAnimationTower(DJGCFHHJPLL);
+                    this_01 = this.KEHELJDFEPA;
+                    stateHashName = this.EHDOPGELKAO[this.FCKJPOKDPIN];
+                    this_01.CrossFade(stateHashName, 0.02f);
+                    this_00 = this.DBHGLKDEEDL[this.MPGGNEFALPA];
+                    OEFDDLGOHAN = (int)vecScreenSize.x;
+                    this_00.OnSummonVideoPlay(OEFDDLGOHAN, (int)vecScreenSize.y);
+                    routine = this.CoroutinePlayScreenEffect();
+                    pCVar1 = this.StartCoroutine(routine);
+                    this.LMDDDCLMALB = pCVar1;
+                }
+                return;
+            });
+        }
+        else
+        {
+            bVar3 = this.EHDOPGELKAO.ContainsKey(DJGCFHHJPLL);
+            if (bVar3)
+            {
+                this_05 = this.KEHELJDFEPA;
+                stateHashName = this.EHDOPGELKAO[DJGCFHHJPLL];
+                if ((DJGCFHHJPLL) == (ECAMERA_STATE.END))
+                {
+                    this_05.Play(stateHashName);
+                    this.PlayAnimationTower(ETOWER_STATE.STAND);
+                    pGVar4 = this.KAJAKODPNIH;
+                    UtilityClass.SetActiveSafe(pGVar4, false);
+                    pRVar5 = this.GPPKAACMHFE;
+                    value = this.JJJBDICPPML[0];
+                    pRVar5.material = value;
+                    pRVar5 = this.OGDPADGCPPG;
+                    var pMVar6 = this.JJJBDICPPML[1];
+                    pRVar5.material = pMVar6;
+                    this.ResetSummonEffectInfo();
+                    this.ResetSummonVideo();
+                    this_04 = this.CAGAMGOHHOE;
+                    if ((this_04) != (null))
+                    {
+                        if ((this_04._BBCOFHDGEGI_k__BackingField) == (false))
+                        {
+                            this_04.EndSummon();
+                        }
+                        else
+                        {
+                            this_04.EndSummonTuto();
+                        }
+                        routine = this.CoroutinePlayEndEffect();
+                        this.StartCoroutine(routine);
+                        return;
+                    }
+                    return;
+                }
+                this_05.CrossFade(stateHashName, 0.02f);
+            }
+            switch (DJGCFHHJPLL)
+            {
+                case ECAMERA_STATE.START:
+                case ECAMERA_STATE.RESTART:
+                case ECAMERA_STATE.RESTART_1:
+                    this.CrystalMeshChange();
+                    this.ResetSummonEffectInfo();
+                    if ((DJGCFHHJPLL) == (ECAMERA_STATE.START))
+                    {
+                        this.PlayAnimationTower(ETOWER_STATE.START);
+                        UStack_78 = this.EEDKMEAIAKK[this.MPGGNEFALPA];
+                        VVar7 = Vector3.zero;
+                        UStack_78.mEffStart.Play_2(null, string.Empty, VVar7, this.JIGNEDFAMNJ, this.JIGNEDFAMNJ, 1.0f, new(), false, null);
+                    }
+                    else
+                    {
+                        this.PlayAnimationTower(ETOWER_STATE.RESTART);
+                        UStack_78 = this.EEDKMEAIAKK[this.MPGGNEFALPA];
+                        VVar7 = Vector3.zero;
+                        UStack_78.mEffReStart.Play_2(null, string.Empty, VVar7, this.JIGNEDFAMNJ, this.JIGNEDFAMNJ, 1.0f, new(), false, null);
+                        pGVar4 = this.KAJAKODPNIH;
+                        UtilityClass.SetActiveSafe(pGVar4, true);
+                    }
+                    break;
+                case ECAMERA_STATE.END:
+                    this.PlayAnimationTower(ETOWER_STATE.STAND);
+                    pGVar4 = this.KAJAKODPNIH;
+                    UtilityClass.SetActiveSafe(pGVar4, false);
+                    pRVar5 = this.GPPKAACMHFE;
+                    value = this.JJJBDICPPML[0];
+                    pRVar5.material = value;
+                    pRVar5 = this.OGDPADGCPPG;
+                    var pMVar6 = this.JJJBDICPPML[1];
+                    pRVar5.material = pMVar6;
+                    this.ResetSummonEffectInfo();
+                    this.ResetSummonVideo();
+                    this_04 = this.CAGAMGOHHOE;
+                    if ((this_04) != (null))
+                    {
+                        if ((this_04._BBCOFHDGEGI_k__BackingField) == (false))
+                        {
+                            this_04.EndSummon();
+                        }
+                        else
+                        {
+                            this_04.EndSummonTuto();
+                        }
+                        routine = this.CoroutinePlayEndEffect();
+                        this.StartCoroutine(routine);
+                        return;
+                    }
+                    return;
+                case ECAMERA_STATE.READY:
+                    x = this.KAJAKODPNIH;
+                    bVar3 = x != null;
+                    if (bVar3)
+                    {
+                        bVar3 = x.activeSelf;
+                        if (!(bVar3))
+                        {
+                            x.SetActive(true);
+                            return;
+                        }
+                    }
+                    return;
+            }
+        }
+        return;
+    }
+
+    public IEnumerator CoroutinePlayEndEffect()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        Pawn OEOJJLABFMK;
+        Pawn LBGLNKLKCMK;
+        List<SummonEffectInfo> pLVar2;
+        string ENJMEJBJNEL;
+        UI_Summon_Result pUVar3;
+        ViewPawn pVVar4;
+        UI_Summon_Effect pUVar5;
+        Vector3 KPJMPKCIFPB;
+        SummonEffectInfo UStack_b0;
+        SummonEffectInfo UStack_88;
+
+        while (true)
+        {
+            pUVar5 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                pLVar2 = pUVar5.EEDKMEAIAKK;
+                UStack_88 = pLVar2[pUVar5.MPGGNEFALPA];
+                UStack_88.mEffEnd.ProcessingTransform();
+                pLVar2 = pUVar5.EEDKMEAIAKK;
+                UStack_b0 = pLVar2[pUVar5.MPGGNEFALPA];
+                bVar1 = false;
+                UStack_b0.mEffEnd.IsFollowOnPlaying = false;
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                pLVar2 = pUVar5.EEDKMEAIAKK;
+                UStack_88 = pLVar2[pUVar5.MPGGNEFALPA];
+                UStack_88.mEffEnd.IsFollowOnPlaying = true;
+                pLVar2 = pUVar5.EEDKMEAIAKK;
+                UStack_b0 = pLVar2[pUVar5.MPGGNEFALPA];
+                ENJMEJBJNEL = String.Empty;
+                KPJMPKCIFPB = Vector3.zero;
+                pUVar3 = pUVar5.CAGAMGOHHOE.BFKKEOBPMAG;
+                pVVar4 = pUVar3.NIJLCLJGDBC;
+                OEOJJLABFMK = pVVar4.GetPawnReference();
+                pUVar3 = pUVar5.CAGAMGOHHOE.BFKKEOBPMAG;
+                pVVar4 = pUVar3.NIJLCLJGDBC;
+                LBGLNKLKCMK = pVVar4.GetPawnReference();
+                UStack_b0.mEffEnd.Play_2(null, ENJMEJBJNEL, KPJMPKCIFPB, OEOJJLABFMK, LBGLNKLKCMK, 1.0f, new(), false, null);
+                bVar1 = true;
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+            }
+            else
+            {
+                bVar1 = false;
+            }
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public void CrystalMeshChange()
+    {
+        TableManager this_00;
+        Material pDVar1;
+        int iVar2;
+        Renderer pRVar3;
+        List<Material> pLVar4;
+        CharacterTableStr GStack_1b8;
+        CharacterObj GStack_100;
+
+        GStack_100 = this.CAGAMGOHHOE.GetCurCharacterObj();
+        this_00 = TableManager.Instance;
+        GStack_1b8 = this_00.GetCharacterTable(GStack_100.mID);
+        if ((GStack_1b8.mGrade) < (4))
+        {
+            pRVar3 = this.GPPKAACMHFE;
+            this.MPGGNEFALPA = 0;
+            pDVar1 = this.JJJBDICPPML[2];
+            pRVar3.material = pDVar1;
+            pLVar4 = this.JJJBDICPPML;
+            pRVar3 = this.OGDPADGCPPG;
+            iVar2 = 3;
+        }
+        else
+        {
+            if ((GStack_1b8.mGrade) == (4))
+            {
+                pLVar4 = this.JJJBDICPPML;
+                pRVar3 = this.GPPKAACMHFE;
+                iVar2 = 1;
+            }
+            else
+            {
+                pLVar4 = this.JJJBDICPPML;
+                pRVar3 = this.GPPKAACMHFE;
+                iVar2 = 2;
+            }
+            this.MPGGNEFALPA = iVar2;
+            pDVar1 = pLVar4[4];
+            pRVar3.material = pDVar1;
+            pLVar4 = this.JJJBDICPPML;
+            pRVar3 = this.OGDPADGCPPG;
+            iVar2 = 5;
+        }
+        pDVar1 = pLVar4[iVar2];
+        pRVar3.material = pDVar1;
+        return;
+    }
+
+    public void PlayAnimationTower(UI_Summon_Effect.ETOWER_STATE DJGCFHHJPLL)
+    {
+        int stateHashName;
+        Animator this_00;
+        this_00 = this.CEPLLJLCNPA;
+        stateHashName = this.NCKIBEKBFOL[DJGCFHHJPLL];
+        this_00.CrossFade(stateHashName, 0.02f);
+        return;
+    }
+
+    public void ResetSummonEffectInfo()
+    {
+        int iVar1;
+        int index;
+        SummonEffectInfo UStack_1d0;
+        SummonEffectInfo UStack_1a8;
+        SummonEffectInfo UStack_180;
+        SummonEffectInfo UStack_158;
+        SummonEffectInfo UStack_130;
+        SummonEffectInfo UStack_108;
+        SummonEffectInfo UStack_e0;
+        SummonEffectInfo UStack_b8;
+        SummonEffectInfo UStack_90;
+        SummonEffectInfo UStack_68;
+
+        this.ELFOPGAEMPC.InactiveShow_DuringLifeTime = false;
+        this.ELFOPGAEMPC.Stop(false);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.EEDKMEAIAKK.Count;
+            if ((iVar1) <= (index))
+            {
+                if ((this.LMDDDCLMALB) != (null))
+                {
+                    this.StopCoroutine(this.LMDDDCLMALB);
+                }
+                return;
+            }
+            UStack_68 = this.EEDKMEAIAKK[index];
+            UStack_68.mEffStart.InactiveShow_DuringLifeTime = false;
+            UStack_90 = this.EEDKMEAIAKK[index];
+            UStack_90.mEffReStart.InactiveShow_DuringLifeTime = false;
+            UStack_b8 = this.EEDKMEAIAKK[index];
+            UStack_b8.mEffPlay.InactiveShow_DuringLifeTime = false;
+            UStack_e0 = this.EEDKMEAIAKK[index];
+            UStack_e0.mEffEnd.InactiveShow_DuringLifeTime = false;
+            UStack_108 = this.EEDKMEAIAKK[index];
+            UStack_108.mEffScreen.InactiveShow_DuringLifeTime = false;
+            UStack_130 = this.EEDKMEAIAKK[index];
+            UStack_130.mEffStart.Stop(false);
+            UStack_158 = this.EEDKMEAIAKK[index];
+            if ((UStack_158.mEffReStart) == (null))
+            {
+                break;
+            }
+            UStack_158.mEffReStart.Stop(false);
+            UStack_180 = this.EEDKMEAIAKK[index];
+            UStack_180.mEffPlay.Stop(false);
+            UStack_1a8 = this.EEDKMEAIAKK[index];
+            UStack_1a8.mEffEnd.Stop(false);
+            UStack_1d0 = this.EEDKMEAIAKK[index];
+            UStack_1d0.mEffScreen.Stop(false);
+            index = (index) + (1);
+        }
+    }
+
+    public void ResetSummonVideo()
+    {
+        int iVar1;
+        UI_Video this_00;
+        int iVar2;
+        iVar2 = 0;
+        while (true)
+        {
+            iVar1 = this.DBHGLKDEEDL.Count;
+            if ((iVar1) <= (iVar2))
+            {
+                return;
+            }
+            this_00 = this.DBHGLKDEEDL[this.MPGGNEFALPA];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.OnSummonVideoEnd();
+            iVar2 = (iVar2) + (1);
+        }
+    }
+
+    public void ShowCrystalIdleEffect(bool ONABENKMFJP)
+    {
+        EffectData this_00;
+        Vector3 KPJMPKCIFPB;
+        this_00 = this.ELFOPGAEMPC;
+        if (!(ONABENKMFJP))
+        {
+            this_00.Stop(false);
+            return;
+        }
+        KPJMPKCIFPB = Vector3.zero;
+        this_00.Play_2(null, string.Empty, KPJMPKCIFPB, this.JIGNEDFAMNJ, this.JIGNEDFAMNJ, 1.0f, new(), false, null);
+        SoundHelper.Play("se_ui_smon_select", 0.0f);
+        return;
+    }
+
+    public IEnumerator CoroutinePlayScreenEffect()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        WaitForSeconds pWVar1;
+        int iVar2;
+        UI_Summon_Effect pUVar3;
+        Vector3 KPJMPKCIFPB;
+        SummonEffectInfo UStack_68;
+
+        while (true)
+        {
+            pUVar3 = this;
+            if (((DKPPOLODFOJ) - (1U)) < (3))
+            {
+                DKPPOLODFOJ = -(1);
+                UStack_68 = pUVar3.EEDKMEAIAKK[pUVar3.MPGGNEFALPA];
+                KPJMPKCIFPB = Vector3.zero;
+                UStack_68.mEffScreen.Play_2(null, string.Empty, KPJMPKCIFPB, pUVar3.JIGNEDFAMNJ, pUVar3.JIGNEDFAMNJ, 1.0f, new(), false, null);
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((pUVar3.MPGGNEFALPA) != (0))
+                {
+                    if ((pUVar3.MPGGNEFALPA) == (1))
+                    {
+                        pWVar1 = pUVar3.HPMJOEJILHO;
+                        iVar2 = 2;
+                    }
+                    else
+                    {
+                        pWVar1 = pUVar3.CGIIGGNIOBA;
+                        iVar2 = 3;
+                    }
+                    DKPPOLODFOJ = iVar2;
+                    HNDLHAEMIJF = pWVar1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+                pWVar1 = pUVar3.GEPBAKMPIHE;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+    }
+
+    public void StartSummonEffect()
+    {
+        UI_Summon_Effect.ECAMERA_STATE DJGCFHHJPLL;
+
+        this.ResetSummonEffectInfo();
+        if ((this.CAGAMGOHHOE.CCBIOOCMKIA) == (false))
+        {
+            DJGCFHHJPLL = ECAMERA_STATE.START;
+        }
+        else
+        {
+            DJGCFHHJPLL = ECAMERA_STATE.RESTART_1;
+        }
+        this.PlayAnimationCamera(DJGCFHHJPLL);
+        return;
     }
 }

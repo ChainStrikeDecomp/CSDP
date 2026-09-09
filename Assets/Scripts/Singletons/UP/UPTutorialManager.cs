@@ -247,7 +247,94 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
 
     public void SettingPresetBatchDataForStage112()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        List<ArrangedChar> this_00;
+        TableManager pTVar2;
+        UserInfo pUVar3;
+        bool uVar4;
+        GameInfo pGVar5;
+        string MOBPMGIGFHI;
+        GameTableDataStr GVar10;
+        GameTableDataStr GVar11;
+
+        this_00 = new();
+        pTVar2 = TableManager.Instance;
+        GVar10 = pTVar2.GetGameInfo(0x186a3, 0);
+        pUVar3 = UserInfo.Instance;
+        var auStack_168 = pUVar3.GetCharObj(GVar10.mValue01);
+        var GStack_228 = auStack_168;
+        uVar4 = Inlined.FUN_01a25264(GStack_228);
+        iVar1 = GStack_228.mID;
+        if (uVar4)
+        {
+            pTVar2 = TableManager.Instance;
+            GVar11 = pTVar2.GetGameInfo(0x186a4, 0);
+            if (((GStack_228.mID) == (0x26d3a)) || ((iVar1) == (GVar11.mValue02)))
+            {
+                var auStack_168_arr = new ArrangedChar();
+                auStack_168_arr.mX = GVar10.mValue02;
+                auStack_168_arr.mCharUid = GStack_228.mUID;
+                auStack_168_arr.mY = GVar10.mValue03;
+                auStack_168_arr.mCharObj = GStack_228;
+                auStack_168_arr.mNexusObj = new();
+                auStack_168_arr.mIsNexus = false;
+                auStack_168_arr.mIsLeader = true;
+                auStack_168_arr.mIsFriend = false;
+                auStack_168_arr.mPartyTypeForBattleTool = EPARTY_TYPE.NEUTRAL;
+                this_00.Add(auStack_168_arr);
+            }
+        }
+        pUVar3 = UserInfo.Instance;
+        auStack_168 = pUVar3.GetCharObj(1);
+        var GStack_328 = auStack_168;
+        uVar4 = Inlined.FUN_01a25264(GStack_328);
+        iVar1 = GStack_328.mID;
+        if (uVar4)
+        {
+            pTVar2 = TableManager.Instance;
+            GVar10 = pTVar2.GetGameInfo(0x186a4, 0);
+            if (((GStack_328.mID) == (0x26951)) || ((iVar1) == (GVar10.mValue01)))
+            {
+                var auStack_168_arr = new ArrangedChar();
+                auStack_168_arr.mX = 1;
+                auStack_168_arr.mCharUid = GStack_328.mUID;
+                auStack_168_arr.mY = 1;
+                auStack_168_arr.mCharObj = GStack_328;
+                auStack_168_arr.mNexusObj = new();
+                auStack_168_arr.mIsNexus = false;
+                auStack_168_arr.mIsLeader = false;
+                auStack_168_arr.mIsFriend = false;
+                auStack_168_arr.mPartyTypeForBattleTool = EPARTY_TYPE.NEUTRAL;
+                this_00.Add(auStack_168_arr);
+                LogClass.DebugLog("Set Preset Batch Data For Stage 1-2", LogClass.EDEBUG_CATEGORY.DEBUG_TUTORIAL, 0, null);
+            }
+        }
+        LocalPlayerData.Clear(LocalPlayerData.Type.SLOT_BATCH_NORMAL);
+        pGVar5 = GameInfo.Instance;
+        var auStack_168_1 = pGVar5.CurrentStage;
+        var auStack_420 = auStack_168_1;
+        uVar4 = auStack_420.Equals(new StageStr());
+        if (!uVar4)
+        {
+            pUVar3 = UserInfo.Instance;
+            pUVar3.SaveArrangedChar(this_00);
+        }
+        else
+        {
+            pGVar5 = GameInfo.Instance;
+            pTVar2 = TableManager.Instance;
+            auStack_168_1 = pTVar2.GetStage_1(0x70);
+            var GStack_658 = auStack_168_1;
+            pGVar5.CurrentStage = GStack_658;
+            pUVar3 = UserInfo.Instance;
+            pUVar3.SaveArrangedChar(this_00);
+            pGVar5 = GameInfo.Instance;
+            pGVar5.CurrentStage = new();
+        }
+        var iStack_424 = this_00.Count;
+        MOBPMGIGFHI = Inlined.FUN_024e61d4(iStack_424);
+        UtilityClass.DeviceTestLogger("Configured preload data for stage 1-2 with {0} characters", MOBPMGIGFHI);
+        return;
     }
 
     public void SettingPresetBatchDataForStage111()

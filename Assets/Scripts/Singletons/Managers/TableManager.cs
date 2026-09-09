@@ -56,7 +56,7 @@ public class TableManager : MonoSingletonT<TableManager>
     private List<GameDefine.DefaultLegendaryListStr> OGBIANOPNHJ;
     private List<GameDefine.DefeatedGuide> PMOJELIJNPO;
     private static readonly string BCGCBLCNMHH = "L_";
-    private Dictionary<string, GameDefine.DescriptionTableStr> OPGEHBMFCID;
+    public Dictionary<string, GameDefine.DescriptionTableStr> OPGEHBMFCID;
     private string AHENHAPBAPI;
     private StringBuilder CJJBMMIHAFD;
     private Dictionary<string, GameDefine.DescriptionImageTableStr> BBBHOIMIKIO;
@@ -19485,5 +19485,107 @@ Load_LocalTableData_Binary_Top:
             }
             iVar6 = (iVar6) + (1);
         } while (true);
+    }
+
+    public bool IsBlockedEventSummon(int IMEAMOALBLN)
+    {
+        bool bVar1;
+        List<int> this_02;
+
+        var summonId = IMEAMOALBLN;
+        this_02 = this.FENCGHJBPKG;
+        bVar1 = this_02.Exists((LGMPNDOONNL) => summonId == LGMPNDOONNL);
+        return bVar1;
+    }
+
+    public CommonRscStr GetCommonRscInfoByKey(string LHMIFGOPIPP)
+    {
+        int key;
+        Dictionary<int, CommonRscStr> this_00;
+        this_00 = this.KNEBPFLHHMC;
+        key = this.GetCommonRscUID(LHMIFGOPIPP);
+        return this_00[key];
+    }
+
+    public List<CharacterTableStr> GetLegendCharacterTableListByGroupId(int PLBNEMIOIHO, int AEPLIAGOBHF, bool IKCNPOINBFH)
+    {
+        bool bVar1;
+        List<CharacterTableStr> this_00;
+        bool uVar2;
+
+        this_00 = new();
+        var DStack_388 = this.mCharacterTableDictionary.GetEnumerator();
+        var auStack_1f0 = DStack_388;
+        uVar2 = auStack_1f0.MoveNext();
+        do
+        {
+            if (!uVar2)
+            {
+                return this_00;
+            }
+            var auStack_2b0 = auStack_1f0.Current;
+            var GStack_118 = auStack_2b0.Value;
+            if ((GStack_118.mCharacterGroupUID) == (PLBNEMIOIHO))
+            {
+                auStack_2b0 = auStack_1f0.Current;
+                GStack_118 = auStack_2b0.Value;
+                if ((0) < (GStack_118.mLegendType))
+                {
+                    auStack_2b0 = auStack_1f0.Current;
+                    GStack_118 = auStack_2b0.Value;
+                    if ((GStack_118.mGrade) == (AEPLIAGOBHF))
+                    {
+                        auStack_2b0 = auStack_1f0.Current;
+                        GStack_118 = auStack_2b0.Value;
+                        if (((GStack_118.mIsAwaken) != (false)) == (IKCNPOINBFH))
+                        {
+                            auStack_2b0 = auStack_1f0.Current;
+                            GStack_118 = auStack_2b0.Value;
+                            bVar1 = this.IsBlockedHideCharInCollection(GStack_118.mID);
+                            if (!(bVar1))
+                            {
+                                auStack_2b0 = auStack_1f0.Current;
+                                GStack_118 = auStack_2b0.Value;
+                                if (GStack_118.mHideColliection != 1 || EditorGameOption.IsAbiMode || Application.isEditor)
+                                {
+                                    auStack_2b0 = auStack_1f0.Current;
+                                    var auStack_440 = auStack_2b0.Value;
+                                    GStack_118 = auStack_440;
+                                    this_00.Add(GStack_118);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            uVar2 = auStack_1f0.MoveNext();
+        } while (true);
+    }
+
+    public TutorialTableStr GetTutorialInfo(int LCGDOCKGKMG)
+    {
+        bool bVar1;
+        string message;
+        List<TutorialTableStr> pLVar3;
+
+        var idx = LCGDOCKGKMG;
+        pLVar3 = this.BLDLCGGNDIO;
+        bVar1 = pLVar3.Exists((LGMPNDOONNL) => LGMPNDOONNL.mID == idx);
+        if (!(bVar1))
+        {
+            bVar1 = EditorGameOption.IsValidTutorial;
+            if (bVar1)
+            {
+                message = "no tutorial data";
+            }
+            else
+            {
+                message = UtilityClass.StrFormat("EditorGameOption.IsValidTutorial {0}", EditorGameOption.IsValidTutorial);
+            }
+            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+            return new();
+        }
+        pLVar3 = this.BLDLCGGNDIO;
+        return pLVar3.Find((LGMPNDOONNL) => LGMPNDOONNL.mID == idx);
     }
 }

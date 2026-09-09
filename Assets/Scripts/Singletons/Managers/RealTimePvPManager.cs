@@ -720,4 +720,29 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         this.PGLLEGNGCDC = 0.0f;
         return;
     }
+
+    public void SetCharBanMy(int MONJFKNKBEP)
+    {
+        throw new NotImplementedException();
+    }
+
+    public String GetCharBanText(int MONJFKNKBEP)
+    {
+        TableManager pTVar2;
+        string pSVar3;
+        string BCLIJBDDECA;
+
+        if ((0) < (MONJFKNKBEP))
+        {
+            pTVar2 = TableManager.Instance;
+            pSVar3 = pTVar2.GetCharacterName(MONJFKNKBEP);
+            pTVar2 = TableManager.Instance;
+            BCLIJBDDECA = pTVar2.GetDescription("arena_0228");
+            pSVar3 = UtilityClass.StrFormat(BCLIJBDDECA, pSVar3);
+            return pSVar3;
+        }
+        pTVar2 = TableManager.Instance;
+        pSVar3 = pTVar2.GetDescription("arena_0227");
+        return pSVar3;
+    }
 }

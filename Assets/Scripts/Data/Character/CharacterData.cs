@@ -810,4 +810,9 @@ public class CharacterData : MonoBehaviour
     {
         return this.mIsIdleBlend_Lobby;
     }
+
+    public bool GetFollowRootboneRolling()
+    {
+        return this.FollowRootbone_Rolling;
+    }
 }

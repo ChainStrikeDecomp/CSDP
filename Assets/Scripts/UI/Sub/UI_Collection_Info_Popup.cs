@@ -101,7 +101,7 @@ public class UI_Collection_Info_Popup : BaseSubUI
         return;
     }
 
-    private void ClickBack()
+    public void ClickBack()
     {
         throw new NotImplementedException();
     }
@@ -516,6 +516,11 @@ public class UI_Collection_Info_Popup : BaseSubUI
     }
 
     public void Set(CharacterTableStr HPFPEOIINDC)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void SetDirectionOnly(CharacterTableStr HPFPEOIINDC, Action CLMJEMIFADL)
     {
         throw new NotImplementedException();
     }

@@ -4794,4 +4794,250 @@ public class UIUtilityClass
         });
         return;
     }
+
+    public static string GetRemainTimeText(TimeSpan ILCBCFCLFLA)
+    {
+        bool bVar1;
+        string[] plVar3;
+        TableManager pTVar4;
+        string pSVar5;
+        int[] lVar6;
+        bool uVar8;
+        string pSVar9;
+        int uVar11;
+        object pOVar12;
+        int piVar13;
+        int lVar14;
+        int iStack_6c;
+        TimeSpan TStack_68;
+
+        TStack_68 = ILCBCFCLFLA;
+        pSVar9 = string.Empty;
+        plVar3 = new string[3];
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("common0043");
+        plVar3[0] = pSVar5;
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("common0044");
+        plVar3[1] = pSVar5;
+        pTVar4 = TableManager.Instance;
+        if ((pTVar4) != (null))
+        {
+            pSVar5 = pTVar4.GetDescription("common0045");
+            plVar3[2] = pSVar5;
+            lVar6 = new int[3];
+            var uVar2 = Inlined.FUN_00fafb4c(TStack_68);
+            lVar6[0] = uVar2;
+            uVar2 = Inlined.FUN_00fafb78(TStack_68);
+            lVar6[1] = uVar2;
+            uVar2 = Inlined.FUN_00fafbc0(TStack_68);
+            uVar11 = lVar6.Length;
+            lVar6[2] = uVar2;
+            if ((uVar11) != (0))
+            {
+                uVar8 = Inlined.FUN_024e61bc(lVar6[0], 0);
+                if (uVar8)
+                {
+                    uVar8 = Inlined.FUN_024e61bc(lVar6[1], 0);
+                    if (uVar8)
+                    {
+                        uVar8 = Inlined.FUN_024e61bc(lVar6[2], 0);
+                        if (uVar8)
+                        {
+                            pTVar4 = TableManager.Instance;
+                            if ((pTVar4) != (null))
+                            {
+                                pSVar9 = pTVar4.GetDescription("game_option_097");
+                                pSVar9 = UtilityClass.StrFormat(" {0}", pSVar9);
+                                return pSVar9;
+                            }
+                        }
+                    }
+                }
+                if ((0) < plVar3.Length)
+                {
+                    uVar11 = 0;
+                    do
+                    {
+                        lVar14 = uVar11;
+                        piVar13 = lVar6[lVar14];
+                        if ((0) < (piVar13))
+                        {
+                            bVar1 = string.IsNullOrEmpty(pSVar9);
+                            iStack_6c = piVar13;
+                            if (bVar1)
+                            {
+                                pOVar12 = plVar3[lVar14];
+                                pSVar9 = UtilityClass.StrFormat("{0:00}{1}", iStack_6c, pOVar12);
+                            }
+                            else
+                            {
+                                pOVar12 = plVar3[lVar14];
+                                pSVar9 = UtilityClass.StrFormat("{0} {1:00}{2}", pSVar9, iStack_6c, pOVar12);
+                            }
+                        }
+                        uVar11 = (uVar11) + (1);
+                    } while ((uVar11) < plVar3.Length);
+                }
+                return pSVar9;
+            }
+        }
+        return string.Empty;
+    }
+
+    public static IEnumerator SetCharPosition(ViewPawn viewPawn, UI_CommonRolling rolling, bool immediatly, bool bTempPosition = true)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        Transform pTVar2;
+        bool uVar3;
+        CharacterData pUVar4;
+        Transform this_00;
+        ViewPawn pVVar5;
+        Vector3 VVar12;
+        Vector3 VVar13;
+        Vector3 VVar14;
+        Vector3 VVar15;
+        Vector3 VVar16;
+        Vector3 other;
+        Vector3 VStack_60;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) != (0))
+                {
+                    yield break;
+                }
+                DKPPOLODFOJ = -(1);
+                if ((bTempPosition) != (false))
+                {
+                    pTVar2 = viewPawn.transform;
+                    VStack_60 = new(1000, 1000, 0);
+                    VVar12.z = VStack_60.z;
+                    VVar12.x = VStack_60.x;
+                    VVar12.y = VStack_60.y;
+                    pTVar2.localPosition = VVar12;
+                }
+                if ((immediatly) == (false))
+                {
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            pVVar5 = viewPawn;
+            uVar3 = pVVar5.GetFollowRootboneRolling();
+            pVVar5 = viewPawn;
+            if (!uVar3)
+            {
+                pTVar2 = pVVar5.transform;
+                VVar12 = Vector3.zero;
+                pTVar2.position = VVar12;
+                pTVar2 = viewPawn.transform;
+                this_00 = viewPawn.transform;
+                VVar12 = this_00.localPosition;
+                VStack_60 = new(0, VVar12.y, 0);
+                VVar13.z = VStack_60.z;
+                VVar13.x = VStack_60.x;
+                VVar13.y = VStack_60.y;
+                pTVar2.localPosition = VVar13;
+            }
+            else
+            {
+                pUVar4 = pVVar5.GetComponent<CharacterData>();
+                pTVar2 = pUVar4.RootboneTransform;
+                VVar12 = pTVar2.position;
+                pTVar2 = rolling.transform;
+                VVar13 = pTVar2.position;
+                pTVar2 = viewPawn.transform;
+                VVar14 = pTVar2.position;
+                pTVar2 = rolling.transform;
+                VVar15 = pTVar2.position;
+                pTVar2 = viewPawn.transform;
+                VVar16 = pTVar2.position;
+                pTVar2 = viewPawn.transform;
+                other.y = 0.0f;
+                other.x = ((VVar13.x) + (VVar14.x)) - (VVar12.x);
+                other.z = ((VVar15.z) + (VVar16.z)) - (VVar12.z);
+                VStack_60 = new(other.x, other.y, other.z);
+                VVar14.z = VStack_60.z;
+                VVar14.x = VStack_60.x;
+                VVar14.y = VStack_60.y;
+                pTVar2.position = VVar14;
+            }
+            yield break;
+        }
+    }
+
+    public static string GetAttackRangeTypeDescription(ECHAR_ATTACK_RANGE_TYPE OMFLOJFMKNO)
+    {
+        bool bVar1;
+        DescriptionTableStr GVar2;
+        string pSVar4;
+        TableManager this_00;
+        string ppSVar5;
+
+        var auStack_24 = OMFLOJFMKNO;
+        switch (OMFLOJFMKNO)
+        {
+            case ECHAR_ATTACK_RANGE_TYPE.ROOK:
+                this_00 = TableManager.Instance;
+                ppSVar5 = "common0052";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.BISHOP:
+                this_00 = TableManager.Instance;
+                ppSVar5 = "common0053";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.KING:
+                this_00 = TableManager.Instance;
+                ppSVar5 = "common0055";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.KNIGHT:
+                this_00 = TableManager.Instance;
+                ppSVar5 = "common0054";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.QUEEN:
+                this_00 = TableManager.Instance;
+                ppSVar5 = "common0056";
+                break;
+            default:
+                pSVar4 = auStack_24.ToString();
+                return pSVar4;
+        }
+        pSVar4 = ppSVar5;
+        bVar1 = string.IsNullOrEmpty(pSVar4);
+        if (bVar1)
+        {
+            GVar2.mText = String.Empty;
+        }
+        else
+        {
+            bVar1 = this_00.OPGEHBMFCID.ContainsKey(pSVar4);
+            if (!(bVar1))
+            {
+                pSVar4 = this_00.GetDescription_Local(pSVar4);
+                return pSVar4;
+            }
+            GVar2 = this_00.OPGEHBMFCID[pSVar4];
+        }
+        return GVar2.mText;
+    }
+
+    public static string GetFormatDescription_1(string DACPJPKFMAG, object BBKDNMIGAFA, object FJIFEIABLFE)
+    {
+        TableManager this_00;
+        string pSVar1;
+
+        this_00 = TableManager.Instance;
+        pSVar1 = this_00.GetDescription(DACPJPKFMAG);
+        pSVar1 = string.Format(pSVar1, BBKDNMIGAFA, FJIFEIABLFE);
+        return pSVar1;
+    }
 }

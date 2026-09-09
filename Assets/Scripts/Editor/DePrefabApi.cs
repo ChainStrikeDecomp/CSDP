@@ -42,6 +42,7 @@ public class DePrefabApi
             _listener.Prefixes.Add("http://localhost:8182/LinkSimpleAnimation/");
             _listener.Prefixes.Add("http://localhost:8182/RelinkProper/");
             _listener.Prefixes.Add("http://localhost:8182/CreateScene/");
+            _listener.Prefixes.Add("http://localhost:8182/LoadSceneLightmaps/");
             _listener.Prefixes.Add("http://localhost:8182/Waiting/");
             _listener.Start();
 
@@ -90,7 +91,7 @@ public class DePrefabApi
                 textParam = Uri.UnescapeDataString(string.Join('/', segments[1..]));
             }
 
-            if (endpoint == "RelinkProper")
+            if (endpoint == "RelinkProper" || endpoint == "LoadSceneLightmaps")
             {
                 using (Stream bodyStream = request.InputStream)
                 {
@@ -280,6 +281,17 @@ public class DePrefabApi
                 {
                     var controller = Resources.Load<AnimatorController>(capturedParam);
                     RelinkSimpleAnimation.LinkAnimationsForAsset_FromDump(controller, textBody);
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "LoadSceneLightmaps":
+                try
+                {
+                    SceneDecompHelper.LoadLightmaps(capturedParam, textBody);
                 }
                 catch (Exception ex)
                 {

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
+using static GameDefine;
 
 public class UI_Summon_Event_Button : MonoBehaviour
 {
@@ -14,7 +15,6 @@ public class UI_Summon_Event_Button : MonoBehaviour
     {
         Transform pTVar1;
         UIButton pUVar2;
-        Callback this_00;
         UILabel this_01;
         List<EventDelegate> GKMEFHBPPKM;
 
@@ -33,7 +33,16 @@ public class UI_Summon_Event_Button : MonoBehaviour
 
     public void ClickEventButton()
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+        UI_Summon_Event_Popup this_01;
+        SummonInfoStr GStack_170;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Summon_Event_Popup) as UI_Summon_Event_Popup;
+        var auStack_d0 = this._NELMHDOIJFG_k__BackingField;
+        GStack_170 = auStack_d0;
+        this_01.SetData(null, GStack_170);
+        return;
     }
 
     public void Update()
@@ -59,6 +68,18 @@ public class UI_Summon_Event_Button : MonoBehaviour
         this_01 = this.DFFBJPFIEDJ;
         LNENGBAHBKI = UIUtilityClass.GetRemainTimeShortText(t1);
         this_01.text = LNENGBAHBKI;
+        return;
+    }
+
+    public void SetData(UI_Summon LLHGOKOKLFA, SummonInfoStr KDKDABOMHEC)
+    {
+        int FKBGDKBAFOL;
+        DateTime DVar1;
+        this.CAGAMGOHHOE = LLHGOKOKLFA;
+        this._NELMHDOIJFG_k__BackingField = KDKDABOMHEC;
+        FKBGDKBAFOL = this._NELMHDOIJFG_k__BackingField.mEndDate;
+        DVar1 = UtilityClass.GetDateTime(FKBGDKBAFOL);
+        this.DKCCNGAEHIF = DVar1;
         return;
     }
 }

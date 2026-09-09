@@ -970,4 +970,132 @@ public class UI_UPGridReuse : UIWidgetContainer
         return;
     }
 
+    public void SetPosition(int FGNBLEPEEJI, bool BLPHCCJFKGE)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        Vector3 value;
+        bool bVar6;
+        UIPanel pUVar7;
+        Transform pTVar8;
+        GameObject KPABBBGBLAP;
+        UI_UPScrollViewReuse this_00;
+        float fVar12;
+        float fVar15;
+        float fVar16;
+        float fVar17;
+        Vector3 VVar18;
+        Vector3 other;
+        Vector2 VVar19;
+        Vector3 VStack_70;
+        Vector2 VStack_38;
+        ulong uVar10;
+        float fVar14;
+
+        if ((this.IHNKHGMGELB.movement) == UI_UPScrollViewReuse.Movement.Vertical)
+        {
+            iVar1 = this.mSlotHeight;
+            iVar2 = this.HFHJEAOLPEI;
+            fVar15 = this.DKEMBINCAOI.y;
+            iVar3 = 0;
+            if ((iVar2) != (0))
+            {
+                iVar3 = (this.EKDPHJPGOBO) / (iVar2);
+            }
+            iVar3 = ((iVar3) * (iVar2)) - (((this.OLIDKNFHOHB) + (-(2))) * (iVar2));
+            if ((FGNBLEPEEJI) <= (iVar3))
+            {
+                iVar3 = FGNBLEPEEJI;
+            }
+            iVar4 = 0;
+            if ((iVar2) != (0))
+            {
+                iVar4 = (iVar3) / (iVar2);
+            }
+            pUVar7 = this.IHNKHGMGELB.panel;
+            fVar17 = (iVar4) * (iVar1);
+            VVar19 = pUVar7.clipSoftness;
+            fVar12 = VVar19.x;
+            fVar15 = (fVar15) + (fVar17);
+            pTVar8 = this.IHNKHGMGELB.transform;
+            VVar18 = pTVar8.localPosition;
+            fVar14 = VVar18.z;
+            fVar16 = (fVar15) - (fVar12);
+            if ((fVar16) <= (VVar18.y))
+            {
+                pTVar8 = this.IHNKHGMGELB.transform;
+                VVar18 = pTVar8.localPosition;
+                fVar14 = VVar18.z;
+                if ((VVar18.y) <= ((fVar15) + (fVar12)))
+                {
+                    return;
+                }
+                fVar17 = (fVar17) - (fVar12);
+            }
+            else
+            {
+                fVar17 = (fVar12) + (fVar17);
+                fVar16 = (fVar15) + (fVar12);
+            }
+            this_00 = this.IHNKHGMGELB;
+            if (BLPHCCJFKGE)
+            {
+                var x = this_00.GetComponent<SpringPanel>();
+                bVar6 = x == null;
+                if (bVar6)
+                {
+                    fVar15 = 13.0f;
+                }
+                else
+                {
+                    fVar15 = x.strength;
+                }
+                if ((this.IHNKHGMGELB) != (null))
+                {
+                    KPABBBGBLAP = this.IHNKHGMGELB.gameObject;
+                    VStack_70 = new(0, fVar16, 0);
+                    VVar18.z = VStack_70.z;
+                    VVar18.x = VStack_70.x;
+                    VVar18.y = VStack_70.y;
+                    SpringPanel.Begin(KPABBBGBLAP, VVar18, fVar15);
+                    return;
+                }
+            }
+            pUVar7 = this_00.panel;
+            VStack_38 = new(0.0f, -(fVar17));
+            pUVar7.clipOffset = VStack_38;
+            pTVar8 = this.IHNKHGMGELB.transform;
+            fVar17 = (fVar17) + (this.DKEMBINCAOI.y);
+            fVar15 = 0.0f;
+        }
+        else
+        {
+            iVar1 = ((this.EKDPHJPGOBO) + (1)) - (this.OLIDKNFHOHB);
+            if ((FGNBLEPEEJI) <= (iVar1))
+            {
+                iVar1 = FGNBLEPEEJI;
+            }
+            fVar15 = (iVar1) * (this.mSlotWidth);
+            pUVar7 = this.IHNKHGMGELB.panel;
+            VStack_38 = new(fVar15, 0.0f);
+            pUVar7.clipOffset = VStack_38;
+            pTVar8 = this.IHNKHGMGELB.transform;
+            fVar15 = -(fVar15);
+            fVar17 = 0.0f;
+        }
+        other.y = fVar17;
+        other.x = fVar15;
+        VStack_70 = new(other.x, other.y, 0);
+        if ((pTVar8) != (null))
+        {
+            value.z = VStack_70.z;
+            value.x = VStack_70.x;
+            value.y = VStack_70.y;
+            pTVar8.localPosition = value;
+            this.UpdateSlotDatas(this.EKDPHJPGOBO);
+            return;
+        }
+    }
 }

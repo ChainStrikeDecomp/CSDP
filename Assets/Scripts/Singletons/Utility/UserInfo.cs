@@ -4467,4 +4467,124 @@ public class UserInfo : SingletonT<UserInfo>
         this.ALLJPPADCJC.mGameNickName = pSVar1;
         return;
     }
+
+    public bool CheckCharInCollection(int LCGDOCKGKMG)
+    {
+        bool bVar1;
+        TableManager this_01;
+        List<CharacterTableStr> this_03;
+        CharacterTableStr GStack_e8;
+
+        this_01 = TableManager.Instance;
+        GStack_e8 = this_01.GetCharacterTable(LCGDOCKGKMG);
+        var charTb = GStack_e8;
+        this_03 = this.NDGPINMENPF;
+        bVar1 = this_03.Exists((LGMPNDOONNL) =>
+        {
+            if ((LGMPNDOONNL.mCharacterGroupUID) == (charTb.mCharacterGroupUID))
+            {
+                return (LGMPNDOONNL.mAttackRangeTableID) == (charTb.mAttackRangeTableID);
+            }
+            return false;
+        });
+        return bVar1;
+    }
+
+    public int GetCollectionCharacter(int EGOOIMNGCMA, int LHCEIFCGGHC)
+    {
+        int iVar1;
+        List<CharacterObj> this_00;
+        bool uVar2;
+        TableManager pTVar3;
+        CharacterTableStr GStack_468;
+        CharacterObj GStack_120;
+
+        this_00 = new();
+        var iStack_3a8 = this.LEKFEIDPLPI.GetEnumerator();
+        var auStack_200 = iStack_3a8;
+        uVar2 = auStack_200.MoveNext();
+        while (uVar2)
+        {
+            pTVar3 = TableManager.Instance;
+            var iStack_3a8_1 = auStack_200.Current;
+            var auStack_2c8 = iStack_3a8_1;
+            GStack_120 = auStack_2c8.Value;
+            GStack_468 = pTVar3.GetCharacterTable(GStack_120.mID);
+            if ((GStack_468.mCharacterGroupUID) == (EGOOIMNGCMA))
+            {
+                pTVar3 = TableManager.Instance;
+                iStack_3a8_1 = auStack_200.Current;
+                auStack_2c8 = iStack_3a8_1;
+                GStack_120 = auStack_2c8.Value;
+                GStack_468 = pTVar3.GetCharacterTable(GStack_120.mID);
+                if ((GStack_468.mAttackRangeTableID) == (LHCEIFCGGHC))
+                {
+                    iStack_3a8_1 = auStack_200.Current;
+                    auStack_2c8 = iStack_3a8_1;
+                    var GStack_468_1 = auStack_2c8.Value;
+                    GStack_120 = GStack_468_1;
+                    this_00.Add(GStack_120);
+                }
+            }
+            uVar2 = auStack_200.MoveNext();
+        }
+        iVar1 = this_00.Count;
+        if ((iVar1) != (1))
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) < (2))
+            {
+                return 0;
+            }
+            this_00.Sort((CharacterObj LEMPMCEDILC, CharacterObj NJMBLOOJCCK) =>
+            {
+                int iVar1;
+                TableManager pTVar2;
+                CharacterTableStr GStack_1c0;
+                CharacterTableStr GStack_108;
+                pTVar2 = TableManager.Instance;
+                GStack_108 = pTVar2.GetCharacterTable(LEMPMCEDILC.mID);
+                pTVar2 = TableManager.Instance;
+                GStack_1c0 = pTVar2.GetCharacterTable(NJMBLOOJCCK.mID);
+                if ((GStack_1c0.mLegendType) < (GStack_108.mLegendType))
+                {
+                    iVar1 = -(1);
+                }
+                else
+                {
+                    if ((GStack_1c0.mLegendType) <= (GStack_108.mLegendType))
+                    {
+                        if ((NJMBLOOJCCK.mAwaken) < (LEMPMCEDILC.mAwaken))
+                        {
+                            return -1;
+                        }
+                        if ((NJMBLOOJCCK.mAwaken) <= (LEMPMCEDILC.mAwaken))
+                        {
+                            if ((NJMBLOOJCCK.mGrade) < (LEMPMCEDILC.mGrade))
+                            {
+                                return -1;
+                            }
+                            if ((NJMBLOOJCCK.mGrade) <= (LEMPMCEDILC.mGrade))
+                            {
+                                if ((NJMBLOOJCCK.mLevel) < (LEMPMCEDILC.mLevel))
+                                {
+                                    return -1;
+                                }
+                                if ((NJMBLOOJCCK.mLevel) <= (LEMPMCEDILC.mLevel))
+                                {
+                                    if ((LEMPMCEDILC.mUID) <= (NJMBLOOJCCK.mUID))
+                                    {
+                                        return -(((LEMPMCEDILC.mUID) < (NJMBLOOJCCK.mUID)) ? 1 : 0);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    iVar1 = 1;
+                }
+                return iVar1;
+            });
+        }
+        return this_00[0].mUID;
+    }
 }

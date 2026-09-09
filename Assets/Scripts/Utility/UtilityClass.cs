@@ -1481,7 +1481,50 @@ public static class UtilityClass
 
     public static CharacterObj ChangeToInitCharObj(int ALDBJDMLJFN, int AIPDHOIMGJJ)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        TableManager this_01;
+        int[] pIVar2;
+        UserInfo this_00;
+        List<UserCharacterSkillStr> pLVar4;
+        int uVar5;
+        int lVar6;
+
+        this_01 = TableManager.Instance;
+        var GStack_188 = this_01.GetCharacterTable(ALDBJDMLJFN);
+        pIVar2 = new int[7];
+        uVar5 = 0;
+        while (true)
+        {
+            iVar1 = GStack_188.mNormalSkillTableIDList.Count;
+            if ((iVar1) <= (uVar5))
+            {
+                this_00 = UserInfo.Instance;
+                var local_268 = new CharacterObj();
+                local_268.mChar_type = EPvPCharacterType.NONE;
+                local_268.mID = GStack_188.mID;
+                local_268.mBattle_deck = false;
+                local_268.mGuild_battle_deck = false;
+                local_268.mSkill_leader = GStack_188.mLeaderSkillTableID;
+                local_268.mSkill_leader_level = 1;
+                local_268.mIs_lock = false;
+                local_268.mSkillInfoList = null;
+                local_268.mIsFriendChar = false;
+                local_268.mLevel = AIPDHOIMGJJ;
+                local_268.mSkillLevels = pIVar2;
+                pLVar4 = this_00.GetSkillInfos(local_268);
+                local_268.mChar_type = EPvPCharacterType.CHARACTER;
+                local_268.mSkillInfoList = pLVar4;
+                return local_268;
+            }
+            lVar6 = uVar5;
+            if ((pIVar2.Length) <= (uVar5))
+            {
+                break;
+            }
+            uVar5 = (uVar5) + (1);
+            pIVar2[lVar6] = 1;
+        }
+        return new();
     }
 
     public static DateTime GetDateTime(int FKBGDKBAFOL)
@@ -1602,4 +1645,92 @@ public static class UtilityClass
         }
         return iVar3;
     }
+
+    public static bool IsValidCurrTime(string PIMLCKLNKNK, string OOOLKEIFGEB)
+    {
+        bool bVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        string pSVar5;
+        DateTime DVar6;
+        TimeSpan TVar7;
+        DateTime DStack_48;
+
+        iVar2 = PIMLCKLNKNK.Length;
+        if ((7) < (iVar2))
+        {
+            iVar2 = OOOLKEIFGEB.Length;
+            if ((7) < (iVar2))
+            {
+                goto LAB_018f8934;
+            }
+        }
+        pSVar5 = string.Format("Wrong value - start date : {0}, end date : {1}", PIMLCKLNKNK, OOOLKEIFGEB);
+        LogClass.DebugLog(pSVar5, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+    LAB_018f8934:
+        pSVar5 = PIMLCKLNKNK.Substring(0, 4);
+        iVar2 = int.Parse(pSVar5);
+        pSVar5 = PIMLCKLNKNK.Substring(4, 2);
+        iVar3 = int.Parse(pSVar5);
+        pSVar5 = PIMLCKLNKNK.Substring(6, 2);
+        iVar4 = int.Parse(pSVar5);
+        DStack_48 = new();
+        Inlined.FUN_013a39e8(ref DStack_48, iVar2, iVar3, iVar4);
+        DVar6 = ServerTimeInfo.GetServerCurrentTime(true);
+        TVar7 = DStack_48 - DVar6;
+        bVar1 = TVar7 > TimeSpan.Zero;
+        if (bVar1)
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            pSVar5 = OOOLKEIFGEB.Substring(0, 4);
+            iVar2 = int.Parse(pSVar5);
+            pSVar5 = OOOLKEIFGEB.Substring(4, 2);
+            iVar3 = int.Parse(pSVar5);
+            pSVar5 = OOOLKEIFGEB.Substring(6, 2);
+            iVar4 = int.Parse(pSVar5);
+            DStack_48 = new();
+            Inlined.FUN_013a39e8(ref DStack_48, iVar2, iVar3, iVar4);
+            DVar6 = ServerTimeInfo.GetServerCurrentTime(true);
+            TVar7 = DStack_48 - DVar6;
+            bVar1 = TVar7 > TimeSpan.Zero;
+            bVar1 = !bVar1;
+        }
+        return bVar1;
+    }
+
+    public static GameObject Instantiate(GameObject KHEGAJCJHFF, Transform NLKOBBOKKGK)
+    {
+        bool bVar1;
+        GameObject this_00;
+        Transform pTVar2;
+        Transform pTVar3;
+        Vector3 VVar4;
+        Quaternion value;
+
+        this_00 = GameObject.Instantiate<GameObject>(KHEGAJCJHFF);
+        bVar1 = NLKOBBOKKGK != null;
+        if (bVar1)
+        {
+            pTVar2 = this_00.transform;
+            pTVar2.parent = NLKOBBOKKGK;
+            pTVar2 = this_00.transform;
+            pTVar3 = KHEGAJCJHFF.transform;
+            VVar4 = pTVar3.localPosition;
+            pTVar2.localPosition = VVar4;
+            pTVar2 = this_00.transform;
+            pTVar3 = KHEGAJCJHFF.transform;
+            value = pTVar3.localRotation;
+            pTVar2.localRotation = value;
+            pTVar2 = this_00.transform;
+            pTVar3 = KHEGAJCJHFF.transform;
+            VVar4 = pTVar3.localScale;
+            pTVar2.localScale = VVar4;
+        }
+        return this_00;
+    }
+
 }

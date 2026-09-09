@@ -743,9 +743,72 @@ public class UI_Ready : Base_UI_Ready
         return;
     }
 
-    private void RemoveBetweenSlots(List<UI_Ready_Arrangement_Slot_MyCharacter> NPCKEONNFMM, UI_Ready_Arrangement_Slot_MyCharacter KGJHCLOONOM, List<UI_Ready_Arrangement_Slot_Enemy> CNANLAENMJJ)
+    public void RemoveBetweenSlots(List<UI_Ready_Arrangement_Slot_MyCharacter> NPCKEONNFMM, UI_Ready_Arrangement_Slot_MyCharacter KGJHCLOONOM, List<UI_Ready_Arrangement_Slot_Enemy> CNANLAENMJJ)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        TableManager pTVar3;
+        UI_Ready_Arrangement_Slot_Enemy this_00;
+        UI_Ready_Arrangement_Slot_MyCharacter this_01;
+        int index;
+        int index_00;
+        Vector2 uVar5;
+        Vector2 fVar4;
+        Vector2 VVar8;
+        Vector2 VVar9;
+        Vector2 rhs;
+        CharacterAttackRangeTableStr GStack_240;
+        CharacterTableStr GStack_210;
+        CharacterObj GStack_158;
+        Vector2 VStack_98;
+
+        pTVar3 = TableManager.Instance;
+        GStack_158 = KGJHCLOONOM.mCharObj;
+        GStack_210 = pTVar3.GetCharacterTable(GStack_158.mID);
+        pTVar3 = TableManager.Instance;
+        GStack_240 = pTVar3.GetAttackRangeTable(GStack_210.mAttackRangeTableID);
+        if ((GStack_240.mAttackRangeTypeEnum) != ECHAR_ATTACK_RANGE_TYPE.KNIGHT)
+        {
+            index = 0;
+            while (true)
+            {
+                iVar2 = CNANLAENMJJ.Count;
+                if ((iVar2) <= (index))
+                {
+                    break;
+                }
+                this_00 = CNANLAENMJJ[index];
+                VVar9 = this_00.V2Position;
+                VVar8 = KGJHCLOONOM.V2Position;
+                VStack_98 = VVar9 - VVar8;
+                uVar5 = Inlined.FUN_031e8cc4(VStack_98);
+                index_00 = 0;
+                while (true)
+                {
+                    iVar2 = NPCKEONNFMM.Count;
+                    if ((iVar2) <= (index_00))
+                    {
+                        break;
+                    }
+                    this_01 = NPCKEONNFMM[index_00];
+                    VVar8 = this_01.V2Position;
+                    VVar9 = KGJHCLOONOM.V2Position;
+                    VStack_98 = VVar8 - VVar9;
+                    fVar4 = Inlined.FUN_031e8cc4(VStack_98);
+                    VVar8 = uVar5;
+                    rhs = fVar4;
+                    bVar1 = VVar8 == rhs;
+                    if (bVar1)
+                    {
+                        NPCKEONNFMM.RemoveAt(index_00);
+                        index_00 = (index_00) + (-(1));
+                    }
+                    index_00 = (index_00) + (1);
+                }
+                index = (index) + (1);
+            }
+        }
+        return;
     }
 
     public void InitBlocks()

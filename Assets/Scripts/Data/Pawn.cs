@@ -3390,4 +3390,11 @@ public class Pawn : MonoBehaviour
             index = (index) + (1);
         }
     }
+
+    public bool GetFollowRootboneRolling()
+    {
+        bool bVar1;
+        bVar1 = this.EHOLBFPCOKE.GetFollowRootboneRolling();
+        return bVar1;
+    }
 }

@@ -17,6 +17,8 @@ public class UI_Summon_Slot : MonoBehaviour
     private UISprite PHLKOKIHKLC;
     private GameDefine.SummonInfoStr _NELMHDOIJFG_k__BackingField;
 
+    public SummonInfoStr mSummonInfo { get => _NELMHDOIJFG_k__BackingField; set => _NELMHDOIJFG_k__BackingField = value; }
+
     public void Awake()
     {
         Transform pTVar1;
@@ -64,7 +66,29 @@ public class UI_Summon_Slot : MonoBehaviour
 
     public void ClickSlotItem()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        UI_Summon_Slot pUVar2;
+
+        pUVar2 = this.CAGAMGOHHOE.GetSeletedSummonSlot();
+        bVar1 = pUVar2 == this;
+        if (bVar1)
+        {
+            return;
+        }
+        pUVar2 = this.CAGAMGOHHOE.GetSeletedSummonSlot();
+        bVar1 = pUVar2 != null;
+        if (bVar1)
+        {
+            pUVar2 = this.CAGAMGOHHOE.GetSeletedSummonSlot();
+            pUVar2.BJCJAOFKCMM.ResetToBeginning();
+            pUVar2 = this.CAGAMGOHHOE.GetSeletedSummonSlot();
+            pUVar2.BJCJAOFKCMM.PlayReverse();
+        }
+        this.BJCJAOFKCMM.ResetToBeginning();
+        this.BJCJAOFKCMM.PlayForward();
+        this.CAGAMGOHHOE.ClickSummonSlot(this);
+        SoundHelper.Play("se_ui_smon_select02", 0.0f);
+        return;
     }
 
     public void Start()
@@ -164,8 +188,83 @@ public class UI_Summon_Slot : MonoBehaviour
         return;
     }
 
-    private void RefreshData()
+    public void RefreshData()
     {
-        throw new NotImplementedException();
+        string pSVar1;
+        int iVar2;
+        UserInfo pUVar3;
+        TableManager this_00;
+        object IBCMBJBAJOD;
+        string pSVar4;
+        UIAtlas LNENGBAHBKI;
+        UILabel pUVar5;
+        UISprite this_01;
+        Color LNENGBAHBKI_00;
+        int iStack_90;
+        int iStack_44;
+
+        iStack_44 = 0;
+        pUVar5 = this.CMNFNLHNELN;
+        LNENGBAHBKI_00 = Color.white;
+        pUVar5.color = LNENGBAHBKI_00;
+        pUVar3 = UserInfo.Instance;
+        iVar2 = pUVar3.GetGoodsCount(this._NELMHDOIJFG_k__BackingField.mPriceType);
+        pSVar1 = "FF2626";
+        pSVar4 = "FFFFFF";
+        if ((iVar2) < (this._NELMHDOIJFG_k__BackingField.mPriceValue))
+        {
+            this_00 = TableManager.Instance;
+            iVar2 = this._NELMHDOIJFG_k__BackingField.mShopDimRsc;
+            pSVar4 = pSVar1;
+        }
+        else
+        {
+            this_00 = TableManager.Instance;
+            iVar2 = this._NELMHDOIJFG_k__BackingField.mShopRsc;
+        }
+        var iStack_90_1 = this_00.GetCommonRscInfo(iVar2);
+        pUVar5 = this.CMNFNLHNELN;
+        pUVar3 = UserInfo.Instance;
+        iStack_44 = pUVar3.GetGoodsCount(this._NELMHDOIJFG_k__BackingField.mPriceType);
+        IBCMBJBAJOD = Inlined.FUN_024e61d4(iStack_44);
+        iStack_90 = this._NELMHDOIJFG_k__BackingField.mPriceValue;
+        pSVar4 = UtilityClass.StrFormat("[{0}]{1}[-]/{2}", pSVar4, IBCMBJBAJOD, iStack_90);
+        pUVar5.text = pSVar4;
+        this_01 = this.PHLKOKIHKLC;
+        LNENGBAHBKI = UIUtilityClass.LoadAtlas(iStack_90_1.mRsc1);
+        this_01.atlas = LNENGBAHBKI;
+        this.PHLKOKIHKLC.spriteName = iStack_90_1.mRsc1_Sprite;
+        return;
+    }
+
+    public void SetData(UI_Summon LLHGOKOKLFA, SummonInfoStr KDKDABOMHEC)
+    {
+        int iVar1;
+        GameObject pGVar2;
+        TableManager this_00;
+        UILabel this_01;
+
+        this.CAGAMGOHHOE = LLHGOKOKLFA;
+        this._NELMHDOIJFG_k__BackingField = KDKDABOMHEC;
+        iVar1 = KDKDABOMHEC.mId;
+        if ((iVar1) != (UI_Summon.EVENT_SUMMON_ID))
+        {
+            iVar1 = KDKDABOMHEC.mId;
+            if ((iVar1) != (UI_Summon.EVENT_SUMMON_ID_2))
+            {
+                pGVar2 = this.HEBCMCALNFI.gameObject;
+                pGVar2.SetActive(false);
+                this.RefreshData();
+                return;
+            }
+        }
+        pGVar2 = this.HEBCMCALNFI.gameObject;
+        pGVar2.SetActive(true);
+        this_01 = this.HEBCMCALNFI;
+        this_00 = TableManager.Instance;
+        var method_00 = this_00.GetDescription("summon_0154");
+        this_01.text = method_00;
+        this.RefreshData();
+        return;
     }
 }

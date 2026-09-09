@@ -1106,4 +1106,21 @@ public class UI_TopInfo : BaseSubUI
             return;
         }
     }
+
+    public void ShowTweenPosition(bool ONABENKMFJP, float BEJJHEMFKDB)
+    {
+        TweenPosition this_00;
+        this.CMNJNAKDDFL.duration = BEJJHEMFKDB;
+        this_00 = this.CMNJNAKDDFL;
+        if ((this_00) != (null))
+        {
+            if (ONABENKMFJP)
+            {
+                this_00.PlayReverse();
+                return;
+            }
+            this_00.PlayForward();
+            return;
+        }
+    }
 }

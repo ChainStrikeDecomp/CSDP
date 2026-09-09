@@ -40,7 +40,7 @@ public class PrefabLightmapData : MonoBehaviour
             {
                 if ((this.m_Lightmaps.Length) <= (uVar5))
                 {
-                    PrefabLightmapData.ApplyRendererInfo(this.m_RendererInfo, 0);
+                    PrefabLightmapData.ApplyRendererInfo(this.m_RendererInfo, this_00.Length);
                     LightmapSettings.lightmaps = value;
                     return;
                 }

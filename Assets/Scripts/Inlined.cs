@@ -2391,4 +2391,29 @@ public static class Inlined
         var VVar1 = FUN_031e9e08(new(x2, y2, z2));
         rStack_88.direction = VVar1;
     }
+
+    internal static Vector2 FUN_031e8cc4(Vector2 param_1)
+    {
+        return FUN_031e8afc(param_1);
+    }
+
+    internal static Vector2 FUN_031e8afc(Vector2 param_1)
+    {
+        var VVar4 = Vector2.zero;
+        var fVar1 = Inlined.FUN_031e8bb8(param_1);
+        if (fVar1 <= 1e-05f)
+        {
+            VVar4 = Vector2.zero;
+        }
+        else
+        {
+            VVar4 = new(param_1.x / fVar1, param_1.y / fVar1);
+        }
+        return VVar4;
+    }
+
+    private static float FUN_031e8bb8(Vector2 param_1)
+    {
+        return param_1.magnitude;
+    }
 }

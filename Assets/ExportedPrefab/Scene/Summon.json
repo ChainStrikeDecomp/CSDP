@@ -1,0 +1,129 @@
+{
+    "sceneName": "Summon",
+    "objects": [
+        {
+            "assetName": "Environmental Element",
+            "collection": "level6",
+            "pathId": "1",
+            "enabled": true,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "level6",
+                    "pathId": "3",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(0)",
+                        "m_LocalRotation.y": "int(0)",
+                        "m_LocalRotation.z": "int(0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                        "m_LocalEulerAnglesHint.z": "int(-0)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        },
+        {
+            "assetName": "Camera",
+            "collection": "level6",
+            "pathId": "2",
+            "enabled": true,
+            "layer": 0,
+            "children": [],
+            "components": [
+                {
+                    "className": "Transform",
+                    "collection": "level6",
+                    "pathId": "4",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_LocalRotation.x": "int(0)",
+                        "m_LocalRotation.y": "int(0)",
+                        "m_LocalRotation.z": "int(0)",
+                        "m_LocalRotation.w": "int(1)",
+                        "m_LocalPosition.x": "int(0)",
+                        "m_LocalPosition.y": "int(0)",
+                        "m_LocalPosition.z": "int(0)",
+                        "m_LocalScale.x": "int(1)",
+                        "m_LocalScale.y": "int(1)",
+                        "m_LocalScale.z": "int(1)",
+                        "m_LocalEulerAnglesHint.x": "int(0)",
+                        "m_LocalEulerAnglesHint.y": "int(-0)",
+                        "m_LocalEulerAnglesHint.z": "int(-0)"
+                    }
+                },
+                {
+                    "className": "Camera",
+                    "collection": "level6",
+                    "pathId": "5",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)",
+                        "m_ClearFlags": "int(1)",
+                        "m_BackGroundColor.r": "float(0.19215687)",
+                        "m_BackGroundColor.g": "float(0.3019608)",
+                        "m_BackGroundColor.b": "float(0.4745098)",
+                        "m_BackGroundColor.a": "int(0)",
+                        "m_projectionMatrixMode": "int(1)",
+                        "m_SensorSize.x": "int(36)",
+                        "m_SensorSize.y": "int(24)",
+                        "m_LensShift.x": "int(0)",
+                        "m_LensShift.y": "int(0)",
+                        "m_GateFitMode": "int(2)",
+                        "m_FocalLength": "int(50)",
+                        "m_NormalizedViewPortRect.x": "int(0)",
+                        "m_NormalizedViewPortRect.y": "int(0)",
+                        "m_NormalizedViewPortRect.width": "int(1)",
+                        "m_NormalizedViewPortRect.height": "int(1)",
+                        "near clip plane": "float(0.3)",
+                        "far clip plane": "int(1000)",
+                        "field of view": "int(60)",
+                        "orthographic": "bool(false)",
+                        "orthographic size": "int(5)",
+                        "m_Depth": "int(-2)",
+                        "m_CullingMask.m_Bits": "uint(4294967295)",
+                        "m_RenderingPath": "int(-1)",
+                        "m_TargetDisplay": "int(0)",
+                        "m_TargetEye": "int(3)",
+                        "m_HDR": "bool(false)",
+                        "m_AllowMSAA": "bool(true)",
+                        "m_AllowDynamicResolution": "bool(false)",
+                        "m_ForceIntoRT": "bool(false)",
+                        "m_OcclusionCulling": "bool(true)",
+                        "m_StereoConvergence": "int(10)",
+                        "m_StereoSeparation": "float(0.022)"
+                    }
+                },
+                {
+                    "className": "FlareLayer",
+                    "collection": "level6",
+                    "pathId": "8",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                },
+                {
+                    "className": "GUILayer",
+                    "collection": "level6",
+                    "pathId": "6",
+                    "builtin": true,
+                    "propertyReprs": {
+                        "m_Enabled": "int(1)"
+                    }
+                }
+            ],
+            "materialDeps": []
+        }
+    ]
+}

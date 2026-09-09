@@ -199,4 +199,38 @@ public class UI_CrystalRotation : MonoBehaviour
         this.mFPowerValue = 2.0f;
         this.mFValue = 0.7f;
     }
+
+    public void CrystalSetting()
+    {
+        Transform this_00;
+        GameObject this_01;
+        this.enabled = true;
+        this_00 = this.mEventTrigger.transform;
+        this_01 = this_00.gameObject;
+        this_01.SetActive(true);
+        return;
+    }
+
+    public void CrystalStop()
+    {
+        Material this_00;
+        GameObject this_01;
+        Transform pTVar1;
+        Vector3 value;
+
+        this.JFCDOHBNMJL = false;
+        this.GFAECFHFCMH = false;
+        this.mfAcceleration = 0.0f;
+        this.mfIncreaseAcceleration = 0.0f;
+        this_00 = this.mLight.material;
+        this_00.SetFloat("_ColorStrength", 0.0f);
+        pTVar1 = this.mtfRotationTarget;
+        value = Vector3.zero;
+        pTVar1.localEulerAngles = value;
+        this.enabled = false;
+        pTVar1 = this.mEventTrigger.transform;
+        this_01 = pTVar1.gameObject;
+        this_01.SetActive(false);
+        return;
+    }
 }

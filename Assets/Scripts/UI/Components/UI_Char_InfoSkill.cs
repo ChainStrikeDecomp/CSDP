@@ -72,7 +72,12 @@ public class UI_Char_InfoSkill : MonoBehaviour
 
     public void DoPress()
     {
-        throw new NotImplementedException();
+        if ((this.EOEAMHCBKNC) != (null))
+        {
+            this.EOEAMHCBKNC.Invoke();
+            return;
+        }
+        return;
     }
 
     public void SetData(SkillTableStr EOOGBFIKHKM, int ABHFMFJJJKM, Action MCHAIMBOCLG, bool OAEBEAEAGNJ, EquipmentCostumeStr CDFDNGMFLDD, bool DJICOKMEOIH)

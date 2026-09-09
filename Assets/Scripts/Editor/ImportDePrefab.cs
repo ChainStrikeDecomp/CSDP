@@ -1058,6 +1058,10 @@ public class ImportDePrefab : EditorWindow
                     continue;
                 }
             }
+            if (newComponent is Behaviour behaviour)
+            {
+                behaviour.enabled = component.enabled;
+            }
             createdComponentMap[cdid] = newComponent;
         }
 
@@ -1081,6 +1085,10 @@ public class ImportDePrefab : EditorWindow
         };
         if (!asset.enabled) gameObject.SetActive(false);
         gameObject.layer = asset.layer;
+        if (asset.tag != "Untagged")
+        {
+            gameObject.tag = asset.tag;
+        }
         createdObjectMap[did] = gameObject;
 
         if (parent != null) gameObject.transform.parent = parent.transform;
@@ -1428,6 +1436,7 @@ public class ImportDePrefab : EditorWindow
         public string collection;
         public string pathId;
         public bool builtin;
+        public bool enabled;
         public Dictionary<string, string> propertyReprs;
     }
 
@@ -1446,6 +1455,7 @@ public class ImportDePrefab : EditorWindow
         public string pathId;
         public bool enabled;
         public int layer;
+        public string tag;
         public bool? wasAutoImported;
 
         // child GameObjects attached to this asset
