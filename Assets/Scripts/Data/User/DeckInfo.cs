@@ -613,4 +613,23 @@ public class DeckInfo
         } while (true);
     }
 
+    public bool CheckNewChar(int AHJAPNIPEPO)
+    {
+        bool bVar1;
+        List<int> this_00;
+        UserInfo this_01;
+        string HHHAAPFAKPI;
+        List<int> pLStack_100;
+        UserInfoObj local_f8;
+
+        this_00 = this.GetNewChars();
+        this_01 = UserInfo.Instance;
+        local_f8 = this_01.UserInfoObj;
+        bVar1 = this_00.Remove(AHJAPNIPEPO);
+        var local_108 = local_f8.mUserId;
+        pLStack_100 = this_00;
+        HHHAAPFAKPI = JsonUtility.ToJson(new NewCharInfo() { mGameUid = local_108, mNewChars = pLStack_100 });
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_CHAR, HHHAAPFAKPI);
+        return bVar1;
+    }
 }

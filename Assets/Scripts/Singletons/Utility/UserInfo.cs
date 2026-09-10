@@ -124,6 +124,7 @@ public class UserInfo : SingletonT<UserInfo>
     public List<ObjectBuffObj> mBuffObjs_Totem { get => _OCIDOJCOLDE_k__BackingField; }
     public int CollectionStoryRemainReward { get => _NPEAKMDAGME_k__BackingField; }
     public int NewMailCount { get => _ICMNGEJBDDB_k__BackingField; }
+    public bool mIsGetMailBoxCharSlotOver { get => _EIDEIJACPPD_k__BackingField; set => _EIDEIJACPPD_k__BackingField = value; }
 
     public void Init()
     {
@@ -4586,5 +4587,62 @@ public class UserInfo : SingletonT<UserInfo>
             });
         }
         return this_00[0].mUID;
+    }
+
+    public bool CombinationFindTableID(int JHAMIPOKBNJ)
+    {
+        bool bVar1;
+        int iVar2;
+        string pSVar3;
+        char[] separator;
+        string[] pSVar5;
+        bool uVar6;
+        int uVar7;
+        int iStack_34;
+
+        iStack_34 = 0;
+        pSVar3 = LocalPlayerData.GetString(LocalPlayerData.Type.COMBINATION_NEW_TABLE_LIST);
+        bVar1 = pSVar3.Equals(String.Empty);
+        if (!(bVar1))
+        {
+            pSVar3 = LocalPlayerData.GetString(LocalPlayerData.Type.COMBINATION_NEW_TABLE_LIST);
+            separator = new char[1];
+            separator[0] = ',';
+            pSVar5 = pSVar3.Split(separator);
+            uVar7 = 0;
+            while (true)
+            {
+                if ((pSVar5.Length) <= (uVar7))
+                {
+                    break;
+                }
+                pSVar3 = pSVar5[uVar7];
+                iVar2 = pSVar3.Length;
+                if ((0) < (iVar2))
+                {
+                    iStack_34 = int.Parse(pSVar5[uVar7]);
+                    uVar6 = Inlined.FUN_024e61bc(iStack_34, JHAMIPOKBNJ);
+                    if (uVar6)
+                    {
+                        return true;
+                    }
+                }
+                uVar7 = (uVar7) + (1);
+            }
+        }
+        return false;
+    }
+
+    public bool CheckNewChar(int AHJAPNIPEPO)
+    {
+        bool bVar1;
+        bVar1 = this.NMKJEBAPNAP.CheckNewChar(AHJAPNIPEPO);
+        return bVar1;
+    }
+
+    public void SetCharMaxNum(int PKDMEJBCGEI)
+    {
+        this.ALLJPPADCJC.mCharSlotNum = PKDMEJBCGEI;
+        return;
     }
 }

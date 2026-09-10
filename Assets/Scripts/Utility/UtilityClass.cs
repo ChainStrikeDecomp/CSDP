@@ -141,6 +141,8 @@ public static class UtilityClass
         return pSVar1;
     }
 
+    public static String StrFormat_1(string BCLIJBDDECA, params object[] IPJKHGDPJFJ) => StrFormat(BCLIJBDDECA, IPJKHGDPJFJ);
+
     public static void DeviceTestLogger(string LHHOMOBODPM, string MOBPMGIGFHI)
     {
         bool bVar1;

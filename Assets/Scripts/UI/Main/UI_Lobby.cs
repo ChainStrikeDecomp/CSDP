@@ -495,7 +495,7 @@ public class UI_Lobby : BaseMainUI
                                 bVar2 = this_01 != null;
                                 if (bVar2)
                                 {
-                                    if (((KMJIGEAELGD) - (1U)) < (0x1c))
+                                    if (KMJIGEAELGD < 29 && KMJIGEAELGD != 0)
                                     {
                                         this_01.Show(KMJIGEAELGD, true);
                                         return;
@@ -3872,7 +3872,31 @@ public class UI_Lobby : BaseMainUI
 
     public void ClickPost()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UIManager pUVar3;
+        UPSceneManager this_01;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_post");
+        if (bVar1)
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+            return;
+        }
+        this.ClickBackground();
+        pUVar3 = UIManager.Instance;
+        pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+        pUVar3 = UIManager.Instance;
+        pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Mailbox);
+        this_01 = UPSceneManager.Instance;
+        this_01.EndFade(null, 0.5f);
+        return;
     }
 
     public void ClickProfile()
@@ -4029,9 +4053,67 @@ public class UI_Lobby : BaseMainUI
         throw new NotImplementedException();
     }
 
-    public void ClickNoticeList(NOTICE_TYPE DLDFJOJNCJD)
+    public void ClickNoticeList(UI_Lobby.NOTICE_TYPE DLDFJOJNCJD)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        HiveV4Info.CONTENTS_KEY LPBKKHLHGLP;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+
+        switch (DLDFJOJNCJD)
+        {
+            case NOTICE_TYPE.NOTICE:
+                pTVar2 = TableManager.Instance;
+                bVar1 = pTVar2.IsBlockedFunctionControl("lobby_notice_Notice");
+                if (!(bVar1))
+                {
+                    HiveV4Info.ShowPromotion(PromotionType.NOTICE, true);
+                    this.ClickBackground();
+                    return;
+                }
+                break;
+            case NOTICE_TYPE.EVENT:
+                pTVar2 = TableManager.Instance;
+                bVar1 = pTVar2.IsBlockedFunctionControl("lobby_notice_Event");
+                if (!(bVar1))
+                {
+                    this.ClickEvent();
+                    this.ClickBackground();
+                    return;
+                }
+                break;
+            case NOTICE_TYPE.OFFICIAL_CAFE:
+                if ((this.NGFBMKINGCE) != (false))
+                {
+                    LPBKKHLHGLP = HiveV4Info.CONTENTS_KEY.JapenAnalysisBook;
+                    HiveV4Info.CustomWebView(LPBKKHLHGLP, PromotionCustomType.VIEW);
+                    this.ClickBackground();
+                    return;
+                }
+                pTVar2 = TableManager.Instance;
+                bVar1 = pTVar2.IsBlockedFunctionControl("lobby_notice_OfficialCafe");
+                if (!(bVar1))
+                {
+                    LPBKKHLHGLP = HiveV4Info.CONTENTS_KEY.PublicCafe;
+                    HiveV4Info.CustomWebView(LPBKKHLHGLP, PromotionCustomType.VIEW);
+                    this.ClickBackground();
+                    return;
+                }
+                break;
+            case NOTICE_TYPE.TWITTER_CAFE:
+                LPBKKHLHGLP = HiveV4Info.CONTENTS_KEY.PublicCafe;
+                HiveV4Info.CustomWebView(LPBKKHLHGLP, PromotionCustomType.VIEW);
+                this.ClickBackground();
+                return;
+            default:
+                this.ClickBackground();
+                return;
+        }
+        this_00 = CommonMessageBox.Instance;
+        pTVar2 = TableManager.Instance;
+        this_00.ShowOk(pTVar2.GetDescription("common_msg0052"), string.Empty, string.Empty, null);
+        this.ClickBackground();
+        return;
     }
 
     public void ClickShop(UI_Cheat.eTAB OJONMFMKKMO, bool EGFCNMKDFLB = false, bool PACBHGPDICK = true)
@@ -5150,7 +5232,68 @@ public class UI_Lobby : BaseMainUI
 
     public void ClickCombination()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UserInfo this_01;
+        NetworkManager this_02;
+        HttpData_GetCharCombinationLogList BMNGCPCMGPJ;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_combination");
+        if (bVar1)
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+            return;
+        }
+        this_01 = UserInfo.Instance;
+        if ((this.BDHOJFNGJJA) != (null))
+        {
+            this.GoCombinationScene();
+            return;
+        }
+        this_02 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new();
+        this_02.SendPacket<HttpData_GetCharCombinationLogList>(BMNGCPCMGPJ, (KPKFOPLHEJN) =>
+        {
+            int item;
+            int uVar2;
+            UserInfo pPVar3;
+            List<int> pLVar4;
+            List<object> this_00;
+            object value;
+            int index;
+
+            pPVar3 = UserInfo.Instance;
+            pLVar4 = new();
+            pPVar3.mCombinationRewardList = pLVar4;
+            this_00 = KPKFOPLHEJN["combination_char_list"] as List<object>;
+            index = 0;
+            while (true)
+            {
+                uVar2 = this_00.Count;
+                if ((uVar2) <= (index))
+                {
+                    this.GoCombinationScene();
+                    return;
+                }
+                pPVar3 = UserInfo.Instance;
+                pLVar4 = pPVar3.mCombinationRewardList;
+                value = this_00[index];
+                item = Convert.ToInt32(value);
+                if ((pLVar4) == (null))
+                {
+                    break;
+                }
+                pLVar4.Add(item);
+                index = (index) + (1);
+            }
+        }, true);
+        return;
     }
 
     public void ClickCostumeShop()
@@ -5223,8 +5366,40 @@ public class UI_Lobby : BaseMainUI
 
     public void ClickSpecialMission()
     {
-        throw new NotImplementedException();
+        IEnumerator routine;
+
+        routine = this.ClickButtomDelay(() =>
+        {
+            UIManager this_00;
+            UPSceneManager this_01;
+
+            this_00 = UIManager.Instance;
+            this_00.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+            this_01 = UPSceneManager.Instance;
+            this_01.BeginFade(() =>
+            {
+                UIManager this_00;
+                LoadingTimeProfiler this_01;
+                LoadingTimeProfiler this_02;
+                UPSceneManager this_03;
+
+                this_00 = UIManager.Instance;
+                this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                this_01 = LoadingTimeProfiler.Instance;
+                this_01.ProfilingLoad("UI_Special_Mission Create");
+                this.CreateMainUI(UIManager.eMAIN_UI.UI_Special_Mission);
+                this_02 = LoadingTimeProfiler.Instance;
+                this_02.ProfilingLoad("UI_Special_Mission Create");
+                this_03 = UPSceneManager.Instance;
+                this_03.EndFade(null, 0.5f);
+                return;
+            }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+            return;
+        });
+        this.StartCoroutine(routine);
+        return;
     }
+
 
     public void DimensionShift()
     {
@@ -6271,4 +6446,45 @@ public class UI_Lobby : BaseMainUI
         return;
     }
 
+    public void ClickEvent()
+    {
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UIManager this_01;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_event");
+        if (!(bVar1))
+        {
+            this_01 = UIManager.Instance;
+            this_01.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Event);
+            return;
+        }
+        this_00 = CommonMessageBox.Instance;
+        pTVar2 = TableManager.Instance;
+        NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+        this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        return;
+    }
+
+    public void GoCombinationScene()
+    {
+        UPSceneManager this_00;
+
+        this_00 = UPSceneManager.Instance;
+        this_00.BeginFade(() =>
+        {
+            UIManager this_00;
+            UPSceneManager this_01;
+
+            this_00 = UIManager.Instance;
+            this_00.CreateMainUI(UIManager.eMAIN_UI.UI_Combination);
+            this_01 = UPSceneManager.Instance;
+            this_01.EndFade(null, 0.5f);
+            return;
+        }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+        return;
+    }
 }

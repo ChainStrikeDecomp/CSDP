@@ -2341,4 +2341,189 @@ public class GameInfo : SingletonT<GameInfo>
         }
         return this_00;
     }
+
+    public void AddNewBadgeTableIDList(int JHAMIPOKBNJ)
+    {
+        bool bVar1;
+        string pSVar2;
+        object IBCMBJBAJOD;
+        int iStack_24;
+
+        iStack_24 = JHAMIPOKBNJ;
+        pSVar2 = LocalPlayerData.GetString(LocalPlayerData.Type.COMBINATION_NEW_TABLE_LIST);
+        if ((pSVar2) != (null))
+        {
+            bVar1 = pSVar2.Equals(String.Empty);
+            if (bVar1)
+            {
+                pSVar2 = Inlined.FUN_024e61d4(iStack_24);
+            }
+            else
+            {
+                pSVar2 = LocalPlayerData.GetString(LocalPlayerData.Type.COMBINATION_NEW_TABLE_LIST);
+                IBCMBJBAJOD = Inlined.FUN_024e61d4(iStack_24);
+                pSVar2 = UtilityClass.StrFormat("{0},{1}", pSVar2, IBCMBJBAJOD);
+            }
+            LocalPlayerData.SetData_2(LocalPlayerData.Type.COMBINATION_NEW_TABLE_LIST, pSVar2);
+            return;
+        }
+    }
+
+    public bool CheckLimitedGoodsDaily()
+    {
+        bool bVar2;
+        int uVar3;
+        UserInfo pUVar4;
+        UIManager pUVar5;
+        BaseSubUI x;
+        TableManager pTVar6;
+        List<DisplayProductStr> this_00;
+        UI_Limitedgoods this_01;
+        int HMJOONAPIGI;
+        GameTableDataStr GVar8;
+        UserInfoObj GStack_128;
+
+        pUVar4 = UserInfo.Instance;
+        bVar2 = pUVar4.IsDoingVisit();
+        if (!(bVar2))
+        {
+            pUVar5 = UIManager.Instance;
+            x = pUVar5.GetSubUI(UIManager.eSUB_UI.UI_Community);
+            bVar2 = x != null;
+            if (!(bVar2))
+            {
+                pTVar6 = TableManager.Instance;
+                this_00 = pTVar6.GetDailyProductList();
+                uVar3 = this_00.Count;
+                if ((0) < (uVar3))
+                {
+                    uVar3 = this.GetLimitedGoodsDaily(this_00);
+                    this.SaveLimitedGoodsDailyOpenInfo(this_00);
+                    if ((0) < (uVar3))
+                    {
+                        pUVar4 = UserInfo.Instance;
+                        GStack_128 = pUVar4.UserInfoObj;
+                        pTVar6 = TableManager.Instance;
+                        GVar8 = pTVar6.GetGameInfo(0xc35c9, 0);
+                        HMJOONAPIGI = 0x14;
+                        if ((GVar8.mValue01) < (GStack_128.mLevel))
+                        {
+                            HMJOONAPIGI = 0x15;
+                        }
+                        pUVar5 = UIManager.Instance;
+                        this_01 = pUVar5.CreateSubUI(UIManager.eSUB_UI.UI_Limitedgoods) as UI_Limitedgoods;
+                        this_01.SetDaily(HMJOONAPIGI, uVar3, null);
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    public void SaveLimitedGoodsDailyOpenInfo(List<DisplayProductStr> GKMEFHBPPKM)
+    {
+        bool bVar1;
+        int iVar2;
+        int index;
+        string this_00;
+        int iStack_84;
+        DisplayProductStr GStack_80;
+
+        index = 0;
+        this_00 = String.Empty;
+        while (true)
+        {
+            iVar2 = GKMEFHBPPKM.Count;
+            if ((iVar2) <= (index))
+            {
+                LocalPlayerData.SetData_2(LocalPlayerData.Type.LIMITEDGOODS_DAILY_OPEN_ID, this_00);
+                return;
+            }
+            bVar1 = this_00.Equals(string.Empty);
+            if ((GKMEFHBPPKM) == (null))
+            {
+                break;
+            }
+            if (bVar1)
+            {
+                GStack_80 = GKMEFHBPPKM[index];
+                iStack_84 = GStack_80.mId;
+                this_00 = UtilityClass.StrFormat("{0}", iStack_84);
+            }
+            else
+            {
+                GStack_80 = GKMEFHBPPKM[index];
+                iStack_84 = GStack_80.mId;
+                this_00 = UtilityClass.StrFormat_1("{0},{1}", this_00, iStack_84);
+            }
+            index = (index) + (1);
+        }
+    }
+
+    public int GetLimitedGoodsDaily(List<DisplayProductStr> GKMEFHBPPKM)
+    {
+        int iVar1;
+        bool bVar2;
+        int iVar3;
+        string pSVar4;
+        char[] separator;
+        string[] pSVar6;
+        int iVar7;
+        int index;
+        int index_00;
+        uint uVar8;
+        DisplayProductStr GStack_c0;
+        DisplayProductStr GStack_a0;
+
+        pSVar4 = LocalPlayerData.GetString(LocalPlayerData.Type.LIMITEDGOODS_DAILY_OPEN_ID);
+        separator = new char[1];
+        separator[0] = ',';
+        pSVar6 = pSVar4.Split(separator);
+        index_00 = 0;
+        index = -(1);
+        do
+        {
+            iVar3 = GKMEFHBPPKM.Count;
+            if ((iVar3) <= (index_00))
+            {
+                if ((index) < (0))
+                {
+                    GStack_a0.mId = 0;
+                }
+                else
+                {
+                    GStack_a0 = GKMEFHBPPKM[index];
+                }
+                return GStack_a0.mId;
+            }
+            GStack_a0 = GKMEFHBPPKM[index_00];
+            var uStack_80 = GStack_a0;
+            pSVar4 = Inlined.FUN_024e61d4(uStack_80.mId);
+            uVar8 = 0;
+            do
+            {
+                if ((pSVar6.Length) <= (uVar8))
+                {
+                    iVar7 = index_00;
+                    if ((-(1)) < (index))
+                    {
+                        GStack_a0 = GKMEFHBPPKM[index];
+                        iVar1 = GStack_a0.mOrder;
+                        GStack_c0 = GKMEFHBPPKM[index_00];
+                        if ((iVar1) <= (GStack_c0.mOrder))
+                        {
+                            iVar7 = index;
+                        }
+                    }
+                    break;
+                }
+                bVar2 = pSVar6[uVar8].Equals(pSVar4);
+                uVar8 = (uVar8) + (1);
+                iVar7 = index;
+            } while (!(bVar2));
+            index_00 = (index_00) + (1);
+            index = iVar7;
+        } while (true);
+    }
 }

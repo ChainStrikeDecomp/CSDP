@@ -470,4 +470,13 @@ public class UI_Limitedgoods : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    public void SetDaily(int HMJOONAPIGI, int IFCJKGHCNEB, Action HAJDHAGNGOK)
+    {
+        var display_type = HMJOONAPIGI;
+        var firstDisplayID = IFCJKGHCNEB;
+        this.CNAMJNBMBAC = HAJDHAGNGOK;
+        this.SendShopInfo(UI_Limitedgoods_c_DisplayClass15_0__SetDaily_b__0);
+        return;
+    }
 }

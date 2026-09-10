@@ -21,8 +21,8 @@ public class UI_Mailbox : BaseSubUI
     private List<GameDefine.MailBoxObj> AMMLDDNHKGJ;
     private Badge[] BNPGFNLFDPH;
     private Badge[] HCLAFCJAOKF;
-    private bool DOPLMABDCBJ;
-    private Action CNAMJNBMBAC;
+    public bool DOPLMABDCBJ;
+    public Action CNAMJNBMBAC;
 
     public enum TabType
     {
@@ -505,12 +505,249 @@ public class UI_Mailbox : BaseSubUI
         var pOVar4 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Mailbox_SettingPopup) as UI_Mailbox_SettingPopup;
         if ((pOVar4) != (null))
         {
-            pOVar4.ALENGOLELHN = (bool OBFENGHIIMN, bool NNLNEAGCCFG) =>
-            {
-                throw new NotImplementedException();
-            };
+            pOVar4.ALENGOLELHN = _AllGet_b__1;
             return;
         }
+    }
+
+    public void _AllGet_b__1(bool OBFENGHIIMN, bool NNLNEAGCCFG)
+    {
+        string AACDGMKJPIM;
+        bool bVar3;
+        int iVar4;
+        UserInfo pUVar5;
+        List<MailBoxObj> this_00;
+        List<int> this_01;
+        NetworkManager this_02;
+        HttpData_GetMailBoxItemReward this_03;
+        CommonMessageBox pCVar6;
+        TableManager pTVar7;
+        string pSVar8;
+        int index;
+
+        pUVar5 = UserInfo.Instance;
+        pUVar5.mIsGetMailBoxCharSlotOver = false;
+        pUVar5 = UserInfo.Instance;
+        this_00 = pUVar5.GetNormalMailBoxList();
+        this_01 = new();
+        var iStack_124 = 0;
+        index = 0;
+        do
+        {
+            iVar4 = this_00.Count;
+            if ((iVar4) <= (index))
+            {
+                bVar3 = this_00.Exists((LGMPNDOONNL) =>
+                {
+                    bool bVar1;
+                    object[] args;
+                    string b;
+                    string a;
+
+                    a = LGMPNDOONNL.mDescId;
+                    args = Array.Empty<object>();
+                    b = string.Format("letter_dailypack_reward_028", args);
+                    bVar1 = a == b;
+                    return bVar1;
+                });
+                if (bVar3)
+                {
+                    this.CNAMJNBMBAC = () =>
+                    {
+                        GameInfo this_00;
+
+                        this_00 = GameInfo.Instance;
+                        this_00.CheckLimitedGoodsDaily();
+                        return;
+                    };
+                }
+                iVar4 = this_01.Count;
+                if ((iVar4) < (1))
+                {
+                    if ((iStack_124) < (1))
+                    {
+                        pCVar6 = CommonMessageBox.Instance;
+                        pTVar7 = TableManager.Instance;
+                        pSVar8 = pTVar7.GetDescription("letter_sys_018");
+                        pCVar6.ShowOk(pSVar8, string.Empty, string.Empty, null);
+                    }
+                    else
+                    {
+                        pCVar6 = CommonMessageBox.Instance;
+                        pTVar7 = TableManager.Instance;
+                        pSVar8 = pTVar7.GetDescription("letter_sys_009");
+                        AACDGMKJPIM = string.Empty;
+                        pCVar6.ShowYesNo(pSVar8, AACDGMKJPIM, AACDGMKJPIM, (LABJNIFOOAE) =>
+                        {
+                            UIManager this_00;
+                            if ((LABJNIFOOAE) != (UI_MessageBox.Action.Yes))
+                            {
+                                return;
+                            }
+                            this_00 = UIManager.Instance;
+                            this_00.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                            return;
+                        });
+                    }
+                }
+                else
+                {
+                    pUVar5 = UserInfo.Instance;
+                    bVar3 = UIUtilityClass.IsEnoughSlot(iStack_124);
+                    pUVar5.mIsGetMailBoxCharSlotOver = !bVar3;
+                    this.DOPLMABDCBJ = true;
+                    this_02 = NetworkManager.Instance;
+                    this_03 = new(this_01, null);
+                    this_02.SendPacket<HttpData_GetMailBoxItemReward>(this_03, (HGHKHGHPLOG) =>
+                    {
+                        bool bVar2;
+                        int iVar3;
+                        UserInfo pUVar4;
+                        List<object> LCGELDNLNJM;
+                        UIManager this_00;
+                        UI_Mailbox_SettingPopup this_01;
+                        CommonMessageBox this_02;
+                        TableManager this_03;
+
+                        pUVar4 = UserInfo.Instance;
+                        pUVar4.SetCollectionStoryRewardCount(HGHKHGHPLOG);
+                        bVar2 = HGHKHGHPLOG.ContainsKey("reward_item_list");
+                        List<object> method_00 = null;
+                        if (bVar2)
+                        {
+                            method_00 = HGHKHGHPLOG["reward_item_list"] as List<object>;
+                        }
+                        else
+                        {
+                            method_00 = new();
+                        }
+                        bVar2 = HGHKHGHPLOG.ContainsKey("mail_box_list");
+                        if (bVar2)
+                        {
+                            pUVar4 = UserInfo.Instance;
+                            LCGELDNLNJM = HGHKHGHPLOG["mail_box_list"] as List<object>;
+                            pUVar4.UpdateMailBoxList(LCGELDNLNJM);
+                        }
+                        iVar3 = method_00.Count;
+                        if ((iVar3) < (1))
+                        {
+                            this_02 = CommonMessageBox.Instance;
+                            this_03 = TableManager.Instance;
+                            var method_00_1 = this_03.GetDescription("letter_sys_018");
+                            this_02.ShowOk(method_00_1, string.Empty, string.Empty, null);
+                        }
+                        else
+                        {
+                            this_00 = UIManager.Instance;
+                            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Mailbox_Result_Popup) as UI_Mailbox_Result_Popup;
+                            this_01.Set(method_00);
+                        }
+                        this.ClickBack();
+                        this.SetScroll();
+                        this.DOPLMABDCBJ = false;
+                        return;
+                    }, false);
+                }
+                return;
+            }
+            if (OBFENGHIIMN)
+            {
+                var GStack_c0 = this_00[index];
+                if ((GStack_c0.mGoodsType) != EGAME_GOODS_TYPE.PVE_TICKET)
+                {
+                    GStack_c0 = this_00[index];
+                    if ((GStack_c0.mGoodsType) == EGAME_GOODS_TYPE.CHAR)
+                    {
+                        if (!(NNLNEAGCCFG))
+                        {
+                            pTVar7 = TableManager.Instance;
+                            GStack_c0 = this_00[index];
+                            var bVar2 = GStack_c0.mGoodsType;
+                            var GStack_120 = this_00[index];
+                            bVar3 = pTVar7.IsCollectAllMail(bVar2, GStack_120.mItemId);
+                            if (bVar3)
+                            {
+                                iStack_124 = (iStack_124) + (1);
+                                bVar3 = UIUtilityClass.IsEnoughSlot(iStack_124);
+                                if (bVar3)
+                                {
+                                    pTVar7 = TableManager.Instance;
+                                    GStack_c0 = this_00[index];
+                                    bVar2 = GStack_c0.mGoodsType;
+                                    GStack_120 = this_00[index];
+                                    bVar3 = pTVar7.IsCollectAllMail(bVar2, GStack_120.mItemId);
+                                    if (bVar3)
+                                    {
+                                        GStack_c0 = this_00[index];
+                                        this_01.Add(GStack_c0.mId);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        pTVar7 = TableManager.Instance;
+                        GStack_c0 = this_00[index];
+                        var bVar2 = GStack_c0.mGoodsType;
+                        var GStack_120 = this_00[index];
+                        bVar3 = pTVar7.IsCollectAllMail(bVar2, GStack_120.mItemId);
+                        if (bVar3)
+                        {
+                            GStack_c0 = this_00[index];
+                            this_01.Add(GStack_c0.mId);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                var GStack_c0 = this_00[index];
+                if ((GStack_c0.mGoodsType) == EGAME_GOODS_TYPE.CHAR)
+                {
+                    if (!(NNLNEAGCCFG))
+                    {
+                        pTVar7 = TableManager.Instance;
+                        GStack_c0 = this_00[index];
+                        var bVar2 = GStack_c0.mGoodsType;
+                        var GStack_120 = this_00[index];
+                        bVar3 = pTVar7.IsCollectAllMail(bVar2, GStack_120.mItemId);
+                        if (bVar3)
+                        {
+                            iStack_124 = (iStack_124) + (1);
+                            bVar3 = UIUtilityClass.IsEnoughSlot(iStack_124);
+                            if (bVar3)
+                            {
+                                pTVar7 = TableManager.Instance;
+                                GStack_c0 = this_00[index];
+                                bVar2 = GStack_c0.mGoodsType;
+                                GStack_120 = this_00[index];
+                                bVar3 = pTVar7.IsCollectAllMail(bVar2, GStack_120.mItemId);
+                                if (bVar3)
+                                {
+                                    GStack_c0 = this_00[index];
+                                    this_01.Add(GStack_c0.mId);
+                                }
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    pTVar7 = TableManager.Instance;
+                    GStack_c0 = this_00[index];
+                    var bVar2 = GStack_c0.mGoodsType;
+                    var GStack_120 = this_00[index];
+                    bVar3 = pTVar7.IsCollectAllMail(bVar2, GStack_120.mItemId);
+                    if (bVar3)
+                    {
+                        GStack_c0 = this_00[index];
+                        this_01.Add(GStack_c0.mId);
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
     }
 
     public void ToggleSort()

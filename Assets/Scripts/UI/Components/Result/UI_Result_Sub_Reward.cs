@@ -671,10 +671,10 @@ public class UI_Result_Sub_Reward : MonoBehaviour
             }
         }
         pUVar29 = this.LLIMFFJHENA;
-        pSVar20 = Inlined.FUN_024e6208(local_78_4, "N0");
+        pSVar20 = Inlined.FUN_024e6208(local_78, "N0");
         pUVar29.text = pSVar20;
         pUVar29 = this.FCDIOPONOKN;
-        pSVar20 = Inlined.FUN_024e6208(local_78, "N0");
+        pSVar20 = Inlined.FUN_024e6208(local_78_4, "N0");
         pUVar29.text = pSVar20;
         pUVar29 = this.KCEEOHCFJBA;
         pSVar20 = Inlined.FUN_024e6208(local_84, "N0");

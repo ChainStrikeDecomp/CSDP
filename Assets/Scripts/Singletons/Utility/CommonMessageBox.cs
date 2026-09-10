@@ -6,10 +6,10 @@ using static GameDefine;
 
 public class CommonMessageBox : SingletonT<CommonMessageBox>
 {
-    private UI_MessageBox EDFGNHCDMDO;
-    private string MJHCDKEAFDE;
-    private string GJCMKLHPBAD;
-    private MessageBoxID PFKJHHNKLDD;
+    public UI_MessageBox EDFGNHCDMDO;
+    public string MJHCDKEAFDE;
+    public string GJCMKLHPBAD;
+    public MessageBoxID PFKJHHNKLDD;
 
     public enum DepthDefine
     {

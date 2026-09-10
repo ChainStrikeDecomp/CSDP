@@ -113,7 +113,7 @@ public class UI_Char : BaseMainUI
         {
             this.SetDownAnchor();
         }
-        this.Awake();
+        base.Awake();
         this.ANDCCKCDALB.Clear();
         pTVar4 = this.transform;
         pTVar4 = pTVar4.Find("List/Info_UserCharList/Scroll View/Grid/Slot/New");

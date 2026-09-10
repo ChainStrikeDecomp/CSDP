@@ -19588,4 +19588,84 @@ Load_LocalTableData_Binary_Top:
         pLVar3 = this.BLDLCGGNDIO;
         return pLVar3.Find((LGMPNDOONNL) => LGMPNDOONNL.mID == idx);
     }
+
+    public bool IsCollectAllMail(EGAME_GOODS_TYPE OMFLOJFMKNO, int DACPJPKFMAG)
+    {
+        bool bVar1;
+        LetterCollectAllStr key;
+
+        key = new()
+        {
+            mId = 0,
+            mType = OMFLOJFMKNO
+        };
+        if ((OMFLOJFMKNO != EGAME_GOODS_TYPE.ITEM) || ((DACPJPKFMAG) != (0x1389)))
+        {
+            bVar1 = this.OGFCGMPAPEJ.ContainsKey(key);
+            if (!(bVar1))
+            {
+                bVar1 = this.OGFCGMPAPEJ.ContainsKey(new() { mId = DACPJPKFMAG, mType = OMFLOJFMKNO });
+                return bVar1;
+            }
+        }
+        return true;
+    }
+
+    public List<DisplayProductStr> GetDailyProductList()
+    {
+        bool bVar1;
+        int EJKBEAJPKCJ;
+        List<DisplayProductStr> this_00;
+        UserInfo this_01;
+        TableManager pTVar2;
+        bool uVar3;
+        int iVar4;
+        GameTableDataStr GVar5;
+
+        this_00 = new();
+        var auStack_110 = this.HMELGDPMFPG.GetEnumerator();
+        var pDStack_a0 = auStack_110;
+        this_01 = UserInfo.Instance;
+        var auStack_250 = this_01.UserInfoObj;
+        pTVar2 = TableManager.Instance;
+        GVar5 = pTVar2.GetGameInfo(0xc35c9, 0);
+        iVar4 = 0x14;
+        if ((GVar5.mValue01) < (auStack_250.mLevel))
+        {
+            iVar4 = 0x15;
+        }
+        uVar3 = pDStack_a0.MoveNext();
+        do
+        {
+            if (!uVar3)
+            {
+                return this_00;
+            }
+            var pDStack_d0 = pDStack_a0.Current;
+            var auStack_110_1 = pDStack_d0.Value;
+            if ((auStack_110_1.mType) == (iVar4))
+            {
+                pDStack_d0 = pDStack_a0.Current;
+                auStack_110_1 = pDStack_d0.Value;
+                var pDStack_130 = auStack_110_1;
+                bVar1 = this.IsEnableToDisplay(pDStack_130);
+                if (bVar1)
+                {
+                    pTVar2 = TableManager.Instance;
+                    pDStack_d0 = pDStack_a0.Current;
+                    var pDStack_150 = pDStack_d0.Value;
+                    EJKBEAJPKCJ = pDStack_150.mShopIdList[0];
+                    var auStack_250_1 = pTVar2.GetShopTable(EJKBEAJPKCJ);
+                    if ((auStack_250_1.mRepeatPurchaseLimit) == (5))
+                    {
+                        pDStack_d0 = pDStack_a0.Current;
+                        pDStack_150 = pDStack_d0.Value;
+                        auStack_110_1 = pDStack_150;
+                        this_00.Add(auStack_110_1);
+                    }
+                }
+            }
+            uVar3 = pDStack_a0.MoveNext();
+        } while (true);
+    }
 }

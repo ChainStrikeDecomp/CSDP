@@ -70,23 +70,56 @@ public class UI_Mailbox_SettingPopup : BaseSubUI
         return;
     }
 
-    private SaveData_MailOption Load()
+    public SaveData_MailOption Load()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        SaveData_MailOption GVar2;
+        string value;
+
+        value = LocalPlayerData.GetString(LocalPlayerData.Type.MAIL_OPTION);
+        bVar1 = string.IsNullOrEmpty(value);
+        GVar2.mPve = false;
+        GVar2.mChar = false;
+        if (!(bVar1))
+        {
+            GVar2 = JsonUtility.FromJson<SaveData_MailOption>(value);
+        }
+        return GVar2;
     }
 
-    private void Save()
+    public void Save()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        bool bVar2;
+        string HHHAAPFAKPI;
+
+        this.Load();
+        bVar1 = this.BPCEEGAEHDD.value;
+        bVar2 = this.CDAILNOOCKD.value;
+        var auStack_24 = new SaveData_MailOption() { mPve = bVar2, mChar = bVar1 };
+        HHHAAPFAKPI = JsonUtility.ToJson(auStack_24);
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.MAIL_OPTION, HHHAAPFAKPI);
+        return;
     }
 
-    private void ClickBack()
+
+    public void ClickBack()
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Mailbox_SettingPopup);
+        return;
     }
 
-    private void ClickGet()
+    public void ClickGet()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        bool bVar2;
+
+        bVar1 = this.BPCEEGAEHDD.value;
+        bVar2 = this.CDAILNOOCKD.value;
+        this.ALENGOLELHN.Invoke(!(bVar1), !(bVar2));
+        return;
     }
 }

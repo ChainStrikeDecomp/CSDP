@@ -218,10 +218,12 @@ public class UI_PortraitInfo_Equip : MonoBehaviour
         }
         return;
     }
-
-    private void Show(bool EHBAEIFKANF)
+    public void Show(bool EHBAEIFKANF)
     {
-        throw new System.NotImplementedException();
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EHBAEIFKANF);
+        return;
     }
 
     public void SetData(EquipmentObj DKEENLDPPDI, bool EPLLLKGOCIE)

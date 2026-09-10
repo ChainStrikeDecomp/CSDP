@@ -2416,4 +2416,9 @@ public static class Inlined
     {
         return param_1.magnitude;
     }
+
+    internal static string FUN_01c358d4(HiveV4Info.BandBanner param_1)
+    {
+        return param_1.image.Replace("\\/", "/");
+    }
 }

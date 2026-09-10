@@ -5040,4 +5040,17 @@ public class UIUtilityClass
         pSVar1 = string.Format(pSVar1, BBKDNMIGAFA, FJIFEIABLFE);
         return pSVar1;
     }
+
+    public static bool IsEnoughCostumeSlot(int ICCHFBBAFKP)
+    {
+        int iVar1;
+        UserInfo pUVar2;
+        UserInfoObj GStack_108;
+
+        pUVar2 = UserInfo.Instance;
+        GStack_108 = pUVar2.UserInfoObj;
+        pUVar2 = UserInfo.Instance;
+        iVar1 = pUVar2.AllCostumeCount();
+        return ((iVar1) + (ICCHFBBAFKP)) <= (GStack_108.mCostumeSlotNum);
+    }
 }
