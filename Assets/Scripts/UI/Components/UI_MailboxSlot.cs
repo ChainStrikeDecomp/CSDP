@@ -177,7 +177,6 @@ public class UI_MailboxSlot : MonoBehaviour
 
     public void SetData(MailBoxObj BGPFPBHEKJL, Action BODIMOANDDD)
     {
-        byte bVar1;
         EGAME_GOODS_TYPE uVar2;
         bool bVar3;
         UIManager this_00;
@@ -189,6 +188,7 @@ public class UI_MailboxSlot : MonoBehaviour
 
         this_00 = UIManager.Instance;
         pUVar4 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Mailbox) as UI_Mailbox;
+        this.CGGGCFPHIPA = BGPFPBHEKJL;
         this.KPOHJPCKGGA = pUVar4;
         this.ALENGOLELHN = BODIMOANDDD;
         pGVar7 = this.AOLNFIBCENL;
