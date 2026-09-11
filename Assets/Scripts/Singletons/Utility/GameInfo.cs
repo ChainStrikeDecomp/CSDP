@@ -254,6 +254,8 @@ public class GameInfo : SingletonT<GameInfo>
         }
     }
 
+    public bool IsReceivedDailyReward { set => _PLDABEGHEIK_k__BackingField = value; }
+
     public void RollbackScreenSleepTime()
     {
         if ((this.EEKMMINLDKK) != (false))

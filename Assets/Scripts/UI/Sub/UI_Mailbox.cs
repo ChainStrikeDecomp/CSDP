@@ -639,8 +639,8 @@ public class UI_Mailbox : BaseSubUI
                         else
                         {
                             this_00 = UIManager.Instance;
-                            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Mailbox_Result_Popup) as UI_Mailbox_Result_Popup;
-                            this_01.Set(method_00);
+                            var this_01_00 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Mailbox_Result_Popup) as UI_Mailbox_Result_Popup;
+                            this_01_00.Set(method_00);
                         }
                         this.ClickBack();
                         this.SetScroll();

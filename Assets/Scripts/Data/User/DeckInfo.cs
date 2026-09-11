@@ -632,4 +632,27 @@ public class DeckInfo
         LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_CHAR, HHHAAPFAKPI);
         return bVar1;
     }
+
+    public void AddNewCostume(int AHJAPNIPEPO)
+    {
+        UserInfo this_00;
+        string HHHAAPFAKPI;
+        long local_108;
+        List<int> pLStack_100;
+        UserInfoObj local_f8;
+
+        this_00 = UserInfo.Instance;
+        local_f8 = this_00.UserInfoObj;
+        pLStack_100 = this_00.GetNewCostumes();
+        pLStack_100.Add(AHJAPNIPEPO);
+        local_108 = local_f8.mUserId;
+        var local_108_1 = new NewCostumeInfo()
+        {
+            mGameUid = local_108,
+            mNewCostumes = pLStack_100
+        };
+        HHHAAPFAKPI = JsonUtility.ToJson(local_108_1);
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_COSTUME, HHHAAPFAKPI);
+        return;
+    }
 }

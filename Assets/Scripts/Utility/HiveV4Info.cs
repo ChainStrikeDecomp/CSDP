@@ -152,4 +152,13 @@ public static class HiveV4Info
     {
         return "-";
     }
+
+    internal static void ShowPromotion(PromotionType nOTICE, bool v)
+    {
+    }
+
+    internal static List<BandBanner> GetBandBanners()
+    {
+        return new();
+    }
 }

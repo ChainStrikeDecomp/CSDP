@@ -24,7 +24,7 @@ public class DownloadTexture : MonoBehaviour
         if (bVar1)
         {
             pTVar2 = this.JDEKDICNLLM;
-            Object.Destroy(pTVar2);
+            Destroy(pTVar2);
             return;
         }
         return;

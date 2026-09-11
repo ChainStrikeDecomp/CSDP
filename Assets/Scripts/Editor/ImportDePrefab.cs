@@ -9,6 +9,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEditor;
+using UnityEditorInternal;
 using UnityEngine;
 using static ImportDeAtlas;
 using static UnityEngine.GraphicsBuffer;
@@ -1087,6 +1088,11 @@ public class ImportDePrefab : EditorWindow
         gameObject.layer = asset.layer;
         if (asset.tag != "Untagged")
         {
+            if (!InternalEditorUtility.tags.Contains(asset.tag))
+            {
+                InternalEditorUtility.AddTag(asset.tag);
+                Debug.Log($"Successfully created tag: {asset.tag}");
+            }
             gameObject.tag = asset.tag;
         }
         createdObjectMap[did] = gameObject;

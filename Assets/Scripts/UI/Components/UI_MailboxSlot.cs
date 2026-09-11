@@ -438,8 +438,15 @@ public class UI_MailboxSlot : MonoBehaviour
             default:
                 if ((uVar1) == EGAME_GOODS_TYPE.FRIENDSHIP_POINT)
                 {
-                    Inlined.FUN_01f843b8();
-                    return;
+                    var pGVar6 = UserInfo.Instance.Goods;
+                    var iVar18 = pGVar6.mFriendshipPoint;
+                    var iVar15 = CGGGCFPHIPA.mItemCount;
+                    var stack48 = TableManager.Instance.GetFriendshipTable(0x67);
+                    if (stack48.mValue < iVar15 + iVar18)
+                    {
+                        CommonMessageBox.Instance.ShowOk(TableManager.Instance.GetDescription("letter_present_max_01"), "", "", null);
+                        return;
+                    }
                 }
                 break;
         }
@@ -1719,7 +1726,38 @@ public class UI_MailboxSlot : MonoBehaviour
             var pOVar1 = this.OpenRandomBox_Equip(equipList, (IDMNGAEOCBB) + (-(1)));
             action = pOVar1;
         }
-        return UI_MailboxSlot_c_DisplayClass34_0__OpenRandomBox_Equip_b__0;
+        return () =>
+        {
+            int iVar3;
+            UIManager this_00;
+            UI_Popup_Reward_Equip this_01;
+            List<EquipmentObj> this_02;
+            EquipmentObj GStack_d0;
+            EquipmentObj GStack_88;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Equip) as UI_Popup_Reward_Equip;
+            if ((action) == (null))
+            {
+                action = () =>
+                {
+                    Action this_00;
+                    if ((this.ALENGOLELHN) == (null))
+                    {
+                        return;
+                    }
+                    this_00 = this.ALENGOLELHN;
+                    this_00.Invoke();
+                    return;
+                };
+            }
+            this_02 = equipList;
+            iVar3 = this_02.Count;
+            GStack_88 = this_02[((iVar3) + (-(1))) - (index)];
+            GStack_d0 = GStack_88;
+            this_01.Init(GStack_d0, action);
+            return;
+        };
     }
 
     public Action OpenRandomBox_Item(List<RewardItemObj> MBMBBFNCLJO, int IDMNGAEOCBB)
@@ -1732,7 +1770,50 @@ public class UI_MailboxSlot : MonoBehaviour
             var pOVar1 = this.OpenRandomBox_Item(rewardList, (IDMNGAEOCBB) + (-(1)));
             action = pOVar1;
         }
-        return UI_MailboxSlot_c_DisplayClass36_0__OpenRandomBox_Item_b__0;
+        return () =>
+        {
+            UI_Popup_Reward pUVar1;
+            int iVar3;
+            UIManager this_00;
+            UI_Popup_Reward this_01;
+            TableManager pTVar4;
+            string pSVar5;
+            string GAFAKDPMIEG;
+            List<RewardItemObj> this_03;
+            RewardItemObj LDINNJBBFJJ;
+            ItemTableStr GStack_1d8;
+            RewardItemObj.Item GStack_188;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+            if ((action) == (null))
+            {
+                action = () =>
+                {
+                    Action this_00;
+                    if ((this.ALENGOLELHN) == (null))
+                    {
+                        return;
+                    }
+                    this_00 = this.ALENGOLELHN;
+                    this_00.Invoke();
+                    return;
+                };
+            }
+            this_03 = rewardList;
+            iVar3 = this_03.Count;
+            LDINNJBBFJJ = this_03[((iVar3) + (-(1))) - (index)];
+            pTVar4 = TableManager.Instance;
+            GStack_188 = LDINNJBBFJJ.mReward_item_obj_list[0];
+            GStack_1d8 = pTVar4.GetItemInfo(GStack_188.mItemObj.mId);
+            pTVar4 = TableManager.Instance;
+            pSVar5 = pTVar4.GetDescription("letter_present_accept_01");
+            pSVar5 = UtilityClass.StrFormat(pSVar5, GStack_1d8.mNameStr);
+            pTVar4 = TableManager.Instance;
+            GAFAKDPMIEG = pTVar4.GetDescription("letter_sys_007");
+            this_01.Init(GAFAKDPMIEG, pSVar5, LDINNJBBFJJ, action, 0, string.Empty);
+            return;
+        };
     }
 
     public Action OpenRandomBox_ItemSimple(List<RewardItemObj> MBMBBFNCLJO, int IDMNGAEOCBB, bool JPINJGPMFGE)
@@ -1746,7 +1827,25 @@ public class UI_MailboxSlot : MonoBehaviour
             var pOVar1 = this.OpenRandomBox_ItemSimple(rewardList, (IDMNGAEOCBB) + (-(1)), fast);
             action = pOVar1;
         }
-        return UI_MailboxSlot_c_DisplayClass35_0__OpenRandomBox_ItemSimple_b__0;
+        return () =>
+        {
+            int iVar2;
+            UIManager this_00;
+            UI_Popup_Reward_Simple this_01;
+            List<RewardItemObj> this_02;
+            RewardItemObj LDINNJBBFJJ;
+
+            this_02 = rewardList;
+            iVar2 = this_02.Count;
+            LDINNJBBFJJ = this_02[((iVar2) + (-(1))) - (index)];
+            this_00 = UIManager.Instance;
+            if ((this_00) != (null))
+            {
+                this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Simple) as UI_Popup_Reward_Simple;
+                this_01.Init(LDINNJBBFJJ, (fast) != (false), 0, action);
+                return;
+            }
+        };
     }
 
     public Action OpenRandomBox(List<RewardItemObj> MBMBBFNCLJO, int IDMNGAEOCBB, bool JPINJGPMFGE)
@@ -1760,7 +1859,99 @@ public class UI_MailboxSlot : MonoBehaviour
             var pOVar1 = this.OpenRandomBox(rewardList, (IDMNGAEOCBB) + (-(1)), fast);
             action = pOVar1;
         }
-        return UI_MailboxSlot_c_DisplayClass37_0__OpenRandomBox_b__0;
+        return () =>
+        {
+            int iVar5;
+            UIManager pUVar6;
+            UI_Popup_Reward_Equip this_00;
+            TableManager pTVar7;
+            UI_Popup_Reward_Simple pUVar8;
+            UI_Popup_Reward this_01;
+            string pSVar9;
+            string GAFAKDPMIEG;
+            List<RewardItemObj.Item> this_02;
+            List<RewardItemObj> this_03;
+            RewardItemObj LDINNJBBFJJ;
+            CharacterTableStr GStack_288;
+            EquipmentObj GStack_1d0;
+
+            this_03 = rewardList;
+            iVar5 = this_03.Count;
+            LDINNJBBFJJ = this_03[((iVar5) + (-(1))) - (index)];
+            this_02 = LDINNJBBFJJ.mReward_item_obj_list;
+            var uVar1 = LDINNJBBFJJ.mItemType;
+            if ((uVar1) == EGAME_GOODS_TYPE.CHAR)
+            {
+                if ((action) == (null))
+                {
+                    action = () =>
+                    {
+                        Action this_00;
+                        if ((this.ALENGOLELHN) == (null))
+                        {
+                            return;
+                        }
+                        this_00 = this.ALENGOLELHN;
+                        this_00.Invoke();
+                        return;
+                    };
+                }
+                pTVar7 = TableManager.Instance;
+                var auStack_188 = this_02[0];
+                GStack_288 = pTVar7.GetCharacterTable(auStack_188.mCharObj.mID);
+                if ((GStack_288.mMaterial_type) == (0))
+                {
+                    pUVar6 = UIManager.Instance;
+                    this_01 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+                    pTVar7 = TableManager.Instance;
+                    if ((pTVar7) != (null))
+                    {
+                        pSVar9 = pTVar7.GetDescription("letter_present_accept_01");
+                        pSVar9 = UtilityClass.StrFormat(pSVar9, GStack_288.mCharNameStr);
+                        pTVar7 = TableManager.Instance;
+                        GAFAKDPMIEG = pTVar7.GetDescription("letter_sys_007");
+                        this_01.Init(GAFAKDPMIEG, pSVar9, LDINNJBBFJJ, action, 0, string.Empty);
+                        return;
+                    }
+                }
+                pUVar6 = UIManager.Instance;
+                pUVar8 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Simple) as UI_Popup_Reward_Simple;
+                pUVar8.Init(LDINNJBBFJJ, (fast) != (false), 0, action);
+                return;
+            }
+            if ((uVar1) == EGAME_GOODS_TYPE.ITEM)
+            {
+                pUVar6 = UIManager.Instance;
+                pUVar8 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Simple) as UI_Popup_Reward_Simple;
+                pUVar8.Init(LDINNJBBFJJ, (fast) != (false), 0, action);
+                return;
+            }
+            if ((uVar1) != EGAME_GOODS_TYPE.EQUIPMENT)
+            {
+                return;
+            }
+            pUVar6 = UIManager.Instance;
+            this_00 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward_Equip) as UI_Popup_Reward_Equip;
+            if ((action) == (null))
+            {
+                action = () =>
+                {
+                    Action this_00;
+                    if ((this.ALENGOLELHN) == (null))
+                    {
+                        return;
+                    }
+                    this_00 = this.ALENGOLELHN;
+                    this_00.Invoke();
+                    return;
+                };
+            }
+            var auStack_188_1 = this_02[0];
+            var GStack_288_1 = auStack_188_1.mEquipObj;
+            GStack_1d0 = GStack_288_1;
+            this_00.Init(GStack_1d0, action);
+            return;
+        };
     }
 
     public bool PackageRandomBoxCheck(int IFBHGDMGBEM)
@@ -1879,7 +2070,31 @@ public class UI_MailboxSlot : MonoBehaviour
                         pTVar3 = TableManager.Instance;
                         NIALLLEJJJA = pTVar3.GetDescription("shop0084");
                         AACDGMKJPIM = string.Empty;
-                        this_02.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_MailboxSlot_c__PackageRandomBoxCheck_b__39_3);
+                        this_02.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, (JPJMAICOPIE) =>
+                        {
+                            ActionPack HOEKIKJFBFP;
+                            bool bVar1;
+                            TableManager this_00;
+                            UIManager this_01;
+                            ActionPack uStack_30;
+
+                            if ((JPJMAICOPIE) == (UI_MessageBox.Action.Yes))
+                            {
+                                this_00 = TableManager.Instance;
+                                bVar1 = this_00.IsBlockedFunctionControl("135_7_3");
+                                if (bVar1)
+                                {
+                                    this_01 = UIManager.Instance;
+                                    this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                                    return;
+                                }
+                                uStack_30 = new();
+                                Inlined.FUN_01c238e4(ref uStack_30, Goto.Type.Char, 2, 2);
+                                HOEKIKJFBFP = uStack_30;
+                                UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                            }
+                            return;
+                        });
                         return true;
                     }
                     else
@@ -1888,7 +2103,31 @@ public class UI_MailboxSlot : MonoBehaviour
                         pTVar3 = TableManager.Instance;
                         NIALLLEJJJA = pTVar3.GetDescription("letter_sys_011");
                         AACDGMKJPIM = string.Empty;
-                        this_02.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_MailboxSlot_c__PackageRandomBoxCheck_b__39_2);
+                        this_02.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, (JPJMAICOPIE) =>
+                        {
+                            ActionPack HOEKIKJFBFP;
+                            bool bVar1;
+                            TableManager this_00;
+                            UIManager this_01;
+                            ActionPack uStack_30;
+
+                            if ((JPJMAICOPIE) == (UI_MessageBox.Action.Yes))
+                            {
+                                this_00 = TableManager.Instance;
+                                bVar1 = this_00.IsBlockedFunctionControl("135_7_3");
+                                if (bVar1)
+                                {
+                                    this_01 = UIManager.Instance;
+                                    this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                                    return;
+                                }
+                                uStack_30 = new();
+                                Inlined.FUN_01c238e4(ref uStack_30, Goto.Type.Char, 2, 1);
+                                HOEKIKJFBFP = uStack_30;
+                                UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                            }
+                            return;
+                        });
                         return true;
                     }
                 }
@@ -1898,7 +2137,31 @@ public class UI_MailboxSlot : MonoBehaviour
                     pTVar3 = TableManager.Instance;
                     NIALLLEJJJA = pTVar3.GetDescription("letter_sys_008");
                     AACDGMKJPIM = string.Empty;
-                    this_02.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_MailboxSlot_c__PackageRandomBoxCheck_b__39_1);
+                    this_02.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, (JPJMAICOPIE) =>
+                    {
+                        ActionPack HOEKIKJFBFP;
+                        bool bVar1;
+                        TableManager this_00;
+                        UIManager this_01;
+                        ActionPack uStack_30;
+
+                        if ((JPJMAICOPIE) == (UI_MessageBox.Action.Yes))
+                        {
+                            this_00 = TableManager.Instance;
+                            bVar1 = this_00.IsBlockedFunctionControl("135_7_3");
+                            if (bVar1)
+                            {
+                                this_01 = UIManager.Instance;
+                                this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                                return;
+                            }
+                            uStack_30 = new();
+                            Inlined.FUN_01c238e4(ref uStack_30, Goto.Type.Char, 2, 0);
+                            HOEKIKJFBFP = uStack_30;
+                            UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                        }
+                        return;
+                    });
                     return true;
                 }
             }
@@ -1908,7 +2171,17 @@ public class UI_MailboxSlot : MonoBehaviour
                 pTVar3 = TableManager.Instance;
                 NIALLLEJJJA = pTVar3.GetDescription("shop0011");
                 AACDGMKJPIM = string.Empty;
-                this_02.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, UI_MailboxSlot_c__PackageRandomBoxCheck_b__39_0);
+                this_02.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, (JPJMAICOPIE) =>
+                {
+                    UIManager this_00;
+                    if ((JPJMAICOPIE) != (UI_MessageBox.Action.Yes))
+                    {
+                        return;
+                    }
+                    this_00 = UIManager.Instance;
+                    this_00.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                    return;
+                });
                 return true;
             }
         }

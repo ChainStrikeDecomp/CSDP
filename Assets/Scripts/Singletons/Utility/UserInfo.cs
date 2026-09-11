@@ -4645,4 +4645,48 @@ public class UserInfo : SingletonT<UserInfo>
         this.ALLJPPADCJC.mCharSlotNum = PKDMEJBCGEI;
         return;
     }
+
+    public void AddNewCostume(EquipmentCostumeStr NJHDLAAILAP)
+    {
+        bool bVar1;
+        string message;
+        EquipmentCostumeStr GStack_60;
+
+        bVar1 = this.CLEAKNGIEPO.ContainsKey(NJHDLAAILAP.mUID);
+        if (bVar1)
+        {
+            message = string.Concat("ì½?ì?¤í?¬ì?? ì?´ë¯¸ ê°?ì?? uidê°? ì??ë?¤. : ", NJHDLAAILAP.mUID);
+            LogClass.DebugLogError(message, null);
+        }
+        else
+        {
+            GStack_60 = NJHDLAAILAP;
+            this.CLEAKNGIEPO.Add(NJHDLAAILAP.mUID, GStack_60);
+            this.NMKJEBAPNAP.AddNewCostume(NJHDLAAILAP.mUID);
+        }
+        return;
+    }
+
+    public int AllCostumeCount()
+    {
+        bool uVar1;
+        int iVar2;
+
+        var local_108 = this.CLEAKNGIEPO.GetEnumerator();
+        var auStack_88 = local_108;
+        uVar1 = auStack_88.MoveNext();
+        iVar2 = 0;
+        while (uVar1)
+        {
+            var local_108_1 = auStack_88.Current;
+            var local_c0 = local_108_1;
+            var auStack_130 = local_c0.Value;
+            if ((auStack_130.mOwnerCharUID) == (0))
+            {
+                iVar2 = (iVar2) + (1);
+            }
+            uVar1 = auStack_88.MoveNext();
+        }
+        return iVar2;
+    }
 }

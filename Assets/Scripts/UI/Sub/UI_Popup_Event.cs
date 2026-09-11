@@ -1,3 +1,4 @@
+using hive;
 using MiniJSON;
 using System;
 using System.Collections;
@@ -35,7 +36,7 @@ public class UI_Popup_Event : BaseSubUI
         pTVar1 = pTVar1.Find("Group_Event_list/Scroll View/Grid");
         var pUVar2_1 = pTVar1.GetComponent<UI_UPGridReuse>();
         this.OKANNJAGFLH = pUVar2_1;
-        pUVar2_1.InitSlots<GameObject>(this.InitSlots);
+        pUVar2_1.InitSlots<Component>(this.InitSlots);
         routine = this.LoadBannerInfo();
         this.StartCoroutine(routine);
         pTVar1 = this.JJMOAMBLDHO.Find("Top_Info/Btn_Attend");
@@ -352,7 +353,7 @@ public class UI_Popup_Event : BaseSubUI
                             return;
                         }
                         return;
-                    };
+                    });
                 }
                 else
                 {
@@ -419,5 +420,42 @@ public class UI_Popup_Event : BaseSubUI
             JHIOLEAGGEG.Dispose();
             yield break;
         }
+    }
+
+    public void ClickBanner(BandBanner DFAAMFBNMDF)
+    {
+        bool bVar1;
+        int iVar2;
+        DateTime t2;
+        DateTime DVar3;
+        List<BandBanner> this_00;
+        string LPBKKHLHGLP;
+        UI_UPGridReuse this_01;
+
+        bVar1 = EditorGameOption.IsValid_HiveModule;
+        if (!(bVar1))
+        {
+            return;
+        }
+        t2 = ServerTimeInfo.TempGetServerTime();
+        DVar3 = Inlined.FUN_01c33d30(DFAAMFBNMDF);
+        iVar2 = DateTime.Compare(DVar3, t2);
+        if ((iVar2) < (1))
+        {
+            DVar3 = Inlined.FUN_01c33d9c(DFAAMFBNMDF);
+            iVar2 = DateTime.Compare(DVar3, t2);
+            if ((-(1)) < (iVar2))
+            {
+                LPBKKHLHGLP = Inlined.FUN_01c358cc(DFAAMFBNMDF);
+                HiveV4Info.CustomWebView_1(LPBKKHLHGLP, PromotionCustomType.DIRECT);
+                return;
+            }
+        }
+        this_00 = HiveV4Info.GetBandBanners();
+        this_01 = this.OKANNJAGFLH;
+        this.IOMABNNEMMN = this_00;
+        iVar2 = this_00.Count;
+        this_01.UpdateSlotDatas(iVar2);
+        return;
     }
 }

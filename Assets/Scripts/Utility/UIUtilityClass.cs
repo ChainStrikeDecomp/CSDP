@@ -5053,4 +5053,154 @@ public class UIUtilityClass
         iVar1 = pUVar2.AllCostumeCount();
         return ((iVar1) + (ICCHFBBAFKP)) <= (GStack_108.mCostumeSlotNum);
     }
+
+    public static string GetDescription_EquipSetEffect_Simple(EEQUIPMENT_SET_TYPE OGDMNBKFDAK)
+    {
+        TableManager this_00;
+        string pSVar1;
+        string ppSVar2;
+
+        switch (OGDMNBKFDAK)
+        {
+            case EEQUIPMENT_SET_TYPE.ATTACK_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0001";
+                break;
+            case EEQUIPMENT_SET_TYPE.DEFENSE_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0002";
+                break;
+            case EEQUIPMENT_SET_TYPE.COOPATTACK_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0003";
+                break;
+            case EEQUIPMENT_SET_TYPE.HP_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0004";
+                break;
+            case EEQUIPMENT_SET_TYPE.CRITICAL_HIT_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0005";
+                break;
+            case EEQUIPMENT_SET_TYPE.CRITICAL_DAMAGE_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0006";
+                break;
+            case EEQUIPMENT_SET_TYPE.SPELL_HIT_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0007";
+                break;
+            case EEQUIPMENT_SET_TYPE.SPELL_RESISTANCE_UP:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0008";
+                break;
+            case EEQUIPMENT_SET_TYPE.COUNTER_ATTACK:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0009";
+                break;
+            case EEQUIPMENT_SET_TYPE.BLOOD_SUCK:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0010";
+                break;
+            case EEQUIPMENT_SET_TYPE.DESTROY:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0011";
+                break;
+            case EEQUIPMENT_SET_TYPE.SWOON:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_apply_set_0012";
+                break;
+            default:
+                return String.Empty;
+        }
+        pSVar1 = this_00.GetDescription(ppSVar2);
+        return pSVar1;
+    }
+
+    public static string GetDescription_SetNum(EEQUIPMENT_SET_TYPE OGDMNBKFDAK)
+    {
+        TableManager pTVar2;
+        List<EquipmentSet> this_00;
+        string pSVar3;
+        string ppSVar4;
+        EquipmentSet GStack_50;
+
+        pTVar2 = TableManager.Instance;
+        this_00 = pTVar2.GetEquipmentSets(OGDMNBKFDAK);
+        GStack_50 = this_00[0];
+        if ((GStack_50.mVolume) == (2))
+        {
+            pTVar2 = TableManager.Instance;
+            ppSVar4 = "equipment10";
+        }
+        else
+        {
+            pTVar2 = TableManager.Instance;
+            ppSVar4 = "equipment11";
+        }
+        pSVar3 = pTVar2.GetDescription(ppSVar4);
+        return pSVar3;
+    }
+
+    public static string GetEquipName(EquipmentObj DKEENLDPPDI)
+    {
+        TableManager this_00;
+        string IPJKHGDPJFJ;
+        EquipmentMainStr GStack_98;
+
+        this_00 = TableManager.Instance;
+        GStack_98 = this_00.GetEquipmentMainTable(DKEENLDPPDI.mID);
+        var bVar1 = DKEENLDPPDI.mPrefix_opt_type;
+        if ((bVar1) != (GameDefine.EEQUIPMENT_STAT_TYPE.NONE))
+        {
+            IPJKHGDPJFJ = UIUtilityClass.GetDescription_EquipPrefix(bVar1);
+            GStack_98.mNameDesStr = UtilityClass.StrFormat_1("{0} {1}", IPJKHGDPJFJ, GStack_98.mNameDesStr);
+        }
+        return GStack_98.mNameDesStr;
+    }
+
+    public static void InsertToInven(RewardItemObj EOLKNNEFNDK)
+    {
+        int iVar2;
+        UserInfo pUVar3;
+        List<RewardItemObj.Item> this_00;
+        int index;
+        EquipmentObj GStack_360;
+        CharacterObj GStack_318;
+
+        this_00 = EOLKNNEFNDK.mReward_item_obj_list;
+        index = 0;
+        var uVar1 = EOLKNNEFNDK.mItemType;
+        while (true)
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+            {
+                pUVar3 = UserInfo.Instance;
+                var auStack_198 = this_00[index];
+                GStack_360 = auStack_198.mEquipObj;
+                pUVar3.AddNewEquip(GStack_360);
+            }
+            else if (uVar1 == EGAME_GOODS_TYPE.ITEM)
+            {
+                pUVar3 = UserInfo.Instance;
+                var auStack_198 = this_00[index];
+                pUVar3.AddItemObj(auStack_198.mItemObj);
+            }
+            else if (uVar1 == EGAME_GOODS_TYPE.CHAR)
+            {
+                pUVar3 = UserInfo.Instance;
+                var auStack_198 = this_00[index];
+                var auStack_258 = auStack_198;
+                GStack_318 = auStack_258.mCharObj;
+                pUVar3.AddNewChar(GStack_318);
+            }
+            index = (index) + (1);
+        }
+        return;
+    }
 }
