@@ -285,7 +285,7 @@ public class UI_Char : BaseMainUI
             this_05 = pGVar12.AddComponent<UI_Char_3DChar>();
             this.LDJEMDGLINO = this_05;
             this_05.Init();
-            this_05.SetPreload();
+            this.SetPreload();
             pGVar12 = this.NELPNOHAGDB;
             this_06 = new(pGVar12);
             this.mIWhisper = this_06;
@@ -899,7 +899,7 @@ public class UI_Char : BaseMainUI
 
         this_00 = UIManager.Instance;
         this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_TopInfo) as UI_TopInfo;
-        MKIHBKGJBNC = new eGOODS[1];
+        MKIHBKGJBNC = new eGOODS[2];
         MKIHBKGJBNC[1] = UI_TopInfo.eGOODS.CASH;
         this_01.ShowOtherType(MKIHBKGJBNC);
         return;

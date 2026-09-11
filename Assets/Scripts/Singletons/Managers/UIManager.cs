@@ -436,6 +436,8 @@ public class UIManager : MonoSingletonT<UIManager>
         set => _HICMGPIINFN_k__BackingField = value;
     }
 
+    public Rect mViewportRect { get => _FPLGEHBKIHN_k__BackingField; }
+
     public UIManager.eMAIN_UI GetCurrentMainUiType()
     {
         eMAIN_UI IVar1;

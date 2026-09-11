@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -111,48 +113,437 @@ public class UI_Char_Info : BaseSubUI
         return;
     }
 
-    private void InitStateIcon()
+    public void InitStateIcon()
     {
-        throw new NotImplementedException();
+        Transform pTVar1;
+        UILabel this_00;
+        GameObject pGVar2;
+        UIEventTrigger pUVar3;
+        Callback pEVar4;
+        List<EventDelegate> pLVar5;
+
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_setting/Tooltip/Label_data");
+        this_00 = pTVar1.GetComponent<UILabel>();
+        this.GFGAADFGLEE = this_00;
+        pTVar1 = this_00.transform;
+        pTVar1 = pTVar1.parent;
+        pGVar2 = pTVar1.gameObject;
+        UtilityClass.SetActiveSafe(pGVar2, false);
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_setting/Icon_Leader/On");
+        pGVar2 = pTVar1.gameObject;
+        this.KNGPIPNDMKL = pGVar2;
+        pTVar1 = pGVar2.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar3 = pTVar1.GetComponent<UIEventTrigger>();
+        pLVar5 = pUVar3.onPress;
+        EventDelegate.Set(pLVar5, UI_Char_Info__InitStateIcon_b__18_0);
+        pLVar5 = pUVar3.onRelease;
+        EventDelegate.Set(pLVar5, this.OffTooltip);
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_setting/Icon_Lock/On");
+        pGVar2 = pTVar1.gameObject;
+        this.BBMIHHJDODE = pGVar2;
+        pTVar1 = pGVar2.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar3 = pTVar1.GetComponent<UIEventTrigger>();
+        pLVar5 = pUVar3.onPress;
+        EventDelegate.Set(pLVar5, UI_Char_Info__InitStateIcon_b__18_1);
+        pLVar5 = pUVar3.onRelease;
+        EventDelegate.Set(pLVar5, this.OffTooltip);
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_setting/Icon_Defence/On");
+        pGVar2 = pTVar1.gameObject;
+        this.NEFBLEOKKNM = pGVar2;
+        pTVar1 = pGVar2.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar3 = pTVar1.GetComponent<UIEventTrigger>();
+        pLVar5 = pUVar3.onPress;
+        EventDelegate.Set(pLVar5, UI_Char_Info__InitStateIcon_b__18_2);
+        pLVar5 = pUVar3.onRelease;
+        EventDelegate.Set(pLVar5, this.OffTooltip);
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_setting/Icon_Lobby/On");
+        pGVar2 = pTVar1.gameObject;
+        this.NFCAALGCAMN = pGVar2;
+        pTVar1 = pGVar2.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar3 = pTVar1.GetComponent<UIEventTrigger>();
+        if ((pUVar3) != (null))
+        {
+            pLVar5 = pUVar3.onPress;
+            EventDelegate.Set(pLVar5, UI_Char_Info__InitStateIcon_b__18_3);
+            pLVar5 = pUVar3.onRelease;
+            EventDelegate.Set(pLVar5, this.OffTooltip);
+            return;
+        }
     }
 
-    private void CharCollectionEffectClick()
+    public void CharCollectionEffectClick()
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+        UI_Collection_Effect_Popup_Cha this_01;
+        GameObject pGVar3;
+        Transform pTVar4;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Collection_Effect_Popup_Cha) as UI_Collection_Effect_Popup_Cha;
+        var auStack_1d0 = this.FHKHNNOKAMK;
+        var auStack_110 = auStack_1d0;
+        this_01.CollectionEffectSetting(auStack_110);
+        pGVar3 = this_01.gameObject;
+        pGVar3.SetActive(false);
+        if ((this.JHLLCPPOHNF) != (null))
+        {
+            pTVar4 = this.JHLLCPPOHNF.transform;
+            if ((pTVar4) != (null))
+            {
+                pTVar4 = pTVar4.Find("Popup_Position");
+                this_01.PositionSetting(pTVar4);
+                pGVar3 = this_01.gameObject;
+                this.StartCoroutine("PopupActive", pGVar3);
+                return;
+            }
+        }
     }
 
-    private void ClickConversion()
+    public void ClickConversion()
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.CreateSubUI(UIManager.eSUB_UI.UI_Char_Conversion_Popup);
+        return;
     }
 
-    private void ClickExp()
+    public void ClickExp()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        TableManager pTVar3;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UIManager this_01;
+        UI_Char_Levelup this_02;
+        CharacterObj GStack_1c0;
+
+        pTVar3 = TableManager.Instance;
+        bVar2 = pTVar3.IsBlockedFunctionControl("CharExp");
+        if (bVar2)
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar3 = TableManager.Instance;
+            NIALLLEJJJA = pTVar3.GetDescription("common_msg0052");
+            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+            return;
+        }
+        this_01 = UIManager.Instance;
+        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Char_Levelup);
+        var auStack_100 = this.FHKHNNOKAMK;
+        GStack_1c0 = auStack_100;
+        this_02.SetData(GStack_1c0);
+        return;
     }
 
-    private void ClickSetting()
+    public void ClickSetting()
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+        UI_Char_SettingPopup this_01;
+        CharacterObj GStack_1b0;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Char_SettingPopup) as UI_Char_SettingPopup;
+        var auStack_f0 = this.FHKHNNOKAMK;
+        GStack_1b0 = auStack_f0;
+        this_01.SetData(GStack_1b0);
+        return;
     }
 
-    private void ClickSkill()
+    public void ClickSkill()
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+        UI_Char_Skill this_01;
+        CharacterObj GStack_1b0;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Char_Skill) as UI_Char_Skill;
+        var auStack_f0 = this.FHKHNNOKAMK;
+        GStack_1b0 = auStack_f0;
+        this_01.SetData(GStack_1b0);
+        return;
     }
 
-    private void ClickUser()
+    public void ClickUser()
     {
-        throw new NotImplementedException();
+        TableManager this_00;
+        UIManager this_01;
+        UI_Collection_Forum_Popup this_02;
+        CharacterTableStr GStack_318;
+
+        if ((this.DKDAOMKNAOF) == (false))
+        {
+            this.DKDAOMKNAOF = true;
+            this_00 = TableManager.Instance;
+            var GStack_1a8 = this_00.GetCharacterTable(this.FHKHNNOKAMK.mID);
+            var auStack_f0 = GStack_1a8;
+            this_01 = UIManager.Instance;
+            this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Collection_Forum_Popup) as UI_Collection_Forum_Popup;
+            var auStack_260 = auStack_f0;
+            GStack_318 = auStack_260;
+            this_02.Set(GStack_318, UI_Char_Info__ClickUser_b__27_0);
+        }
+        return;
     }
 
-    private Dictionary<ECHAR_STAT_TYPE, Stat> InitStats()
+    public Dictionary<ECHAR_STAT_TYPE, Stat> InitStats()
     {
-        throw new NotImplementedException();
+        Dictionary<ECHAR_STAT_TYPE, Stat> this_00;
+        Transform pTVar1;
+        string pSVar3;
+        UILabel pUVar4;
+        UILabel pUVar5;
+        TableManager pTVar6;
+        int uVar7;
+        Stat UVar8;
+        int uStack_68;
+        int uStack_64;
+
+        this_00 = new();
+        uVar7 = 1;
+        var key = ECHAR_STAT_TYPE.ATTACK;
+        do
+        {
+            pTVar1 = this.transform;
+            uStack_64 = uVar7;
+            pSVar3 = UtilityClass.StrFormat("Group_Stat/Group_stat/Label_stat{0}/Label_data", uStack_64);
+            pTVar1 = pTVar1.Find(pSVar3);
+            pUVar4 = pTVar1.GetComponent<UILabel>();
+            pTVar1 = this.transform;
+            uStack_68 = uVar7;
+            pSVar3 = UtilityClass.StrFormat("Group_Stat/Group_stat/Label_stat{0}/Label_plus", uStack_68);
+            pTVar1 = pTVar1.Find(pSVar3);
+            pUVar5 = pTVar1.GetComponent<UILabel>();
+            UVar8.mLbPlus = pUVar5;
+            UVar8.mLbValue = pUVar4;
+            this_00.Add(key, UVar8);
+            key = (key) + (1);
+            uVar7 = (int)key;
+        } while ((uVar7) < (9));
+        UVar8 = this_00[ECHAR_STAT_TYPE.ATTACK];
+        pTVar1 = UVar8.mLbValue.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar3 = pTVar6.GetDescription("common1001");
+        pUVar4.text = pSVar3;
+        UVar8 = this_00[ECHAR_STAT_TYPE.DEFENSE];
+        pTVar1 = UVar8.mLbValue.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar3 = pTVar6.GetDescription("common1002");
+        pUVar4.text = pSVar3;
+        UVar8 = this_00[ECHAR_STAT_TYPE.COOP_ATTACK];
+        pTVar1 = UVar8.mLbValue.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar3 = pTVar6.GetDescription("common1003");
+        pUVar4.text = pSVar3;
+        UVar8 = this_00[ECHAR_STAT_TYPE.HP];
+        pTVar1 = UVar8.mLbValue.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar3 = pTVar6.GetDescription("common1004");
+        pUVar4.text = pSVar3;
+        UVar8 = this_00[ECHAR_STAT_TYPE.CRITICAL_HIT];
+        pTVar1 = UVar8.mLbValue.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar3 = pTVar6.GetDescription("common1005");
+        pUVar4.text = pSVar3;
+        UVar8 = this_00[ECHAR_STAT_TYPE.CRITICAL_DAMAGE];
+        pTVar1 = UVar8.mLbValue.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar3 = pTVar6.GetDescription("common1006");
+        pUVar4.text = pSVar3;
+        UVar8 = this_00[ECHAR_STAT_TYPE.SPELL_HIT];
+        pTVar1 = UVar8.mLbValue.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar3 = pTVar6.GetDescription("common1007");
+        pUVar4.text = pSVar3;
+        UVar8 = this_00[ECHAR_STAT_TYPE.SPELL_RESISTANCE];
+        pTVar1 = UVar8.mLbValue.transform;
+        pTVar1 = pTVar1.parent;
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar6 = TableManager.Instance;
+        pSVar3 = pTVar6.GetDescription("common1008");
+        pUVar4.text = pSVar3;
+        return this_00;
     }
 
-    internal void SetData(CharacterObj EANLOPNHBIE)
+    public void SetData(CharacterObj EANLOPNHBIE)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        byte bVar2;
+        bool bVar3;
+        int iVar4;
+        TableManager pTVar5;
+        string pSVar7;
+        UserInfo this_00;
+        UIManager pUVar8;
+        UI_Char_Skill this_01;
+        UI_Char_Levelup this_02;
+        UIProgressBar this_03;
+        GameObject pGVar13;
+        UI_Char_Info_Btn_Collection_Effect this_04;
+        UILabel pUVar14;
+        float LNENGBAHBKI;
+        CharacterObj GStack_5b0;
+        CharacterObj GStack_4f0;
+
+        this.FHKHNNOKAMK = EANLOPNHBIE;
+        pTVar5 = TableManager.Instance;
+        var GStack_128 = pTVar5.GetCharacterTable(EANLOPNHBIE.mID);
+        pUVar14 = this.JNOCGLGJCKH;
+        var local_430 = EANLOPNHBIE;
+        var GStack_1e8 = local_430;
+        var local_68 = UIUtilityClass.GetCharMaxLv(GStack_1e8);
+        pSVar7 = UtilityClass.StrFormat_1("{0}/{1}", EANLOPNHBIE.mLevel, local_68);
+        pUVar14.text = pSVar7;
+        pUVar14 = this.GNJINHONFGN;
+        pSVar7 = UIUtilityClass.GetCharStatType(GStack_128.mCharacterStatType);
+        pUVar14.text = pSVar7;
+        iVar1 = EANLOPNHBIE.mLevel;
+        var GStack_2a8 = EANLOPNHBIE;
+        iVar4 = UIUtilityClass.GetCharMaxLv(GStack_2a8);
+        if ((iVar1) == (iVar4))
+        {
+            this.BCNEHLGKABM.text = "100%";
+            this_03 = this.CMAHBDOBENA;
+            LNENGBAHBKI = 1.0f;
+        }
+        else
+        {
+            pTVar5 = TableManager.Instance;
+            iVar4 = pTVar5.GetNeedExp(EANLOPNHBIE.mID, EANLOPNHBIE.mLevel);
+            if ((iVar4) == (0))
+            {
+                LNENGBAHBKI = 1.0f;
+            }
+            else
+            {
+                LNENGBAHBKI = (EANLOPNHBIE.mExp) / ((float)iVar4);
+            }
+            pUVar14 = this.BCNEHLGKABM;
+            var local_430_4 = Mathf.Max(0.0f, ((LNENGBAHBKI) * (100.0f)) + (-(0.05f)));
+            pSVar7 = UtilityClass.StrFormat("{0:F1}%", local_430_4);
+            pUVar14.text = pSVar7;
+            this_03 = this.CMAHBDOBENA;
+        }
+        this_03.value = LNENGBAHBKI;
+        iVar4 = this.GetLvUpItemCount();
+        pGVar13 = this.BDPEBNBKDPO;
+        UtilityClass.SetActiveSafe(pGVar13, (0) < (iVar4));
+        var GStack_368 = EANLOPNHBIE;
+        this.SetStats(GStack_368);
+        pGVar13 = this.KNGPIPNDMKL;
+        iVar1 = EANLOPNHBIE.mUID;
+        this_00 = UserInfo.Instance;
+        var local_430_1 = this_00.UserInfoObj;
+        UtilityClass.SetActiveSafe(pGVar13, (iVar1) == (local_430_1.mRepresentative));
+        UtilityClass.SetActiveSafe(this.BBMIHHJDODE, (EANLOPNHBIE.mIs_lock) != (false));
+        pGVar13 = this.NEFBLEOKKNM;
+        if ((EANLOPNHBIE.mBattle_deck) == (false))
+        {
+            bVar3 = (EANLOPNHBIE.mGuild_battle_deck) != (false);
+        }
+        else
+        {
+            bVar3 = true;
+        }
+        UtilityClass.SetActiveSafe(pGVar13, bVar3);
+        pGVar13 = this.NFCAALGCAMN;
+        iVar1 = EANLOPNHBIE.mLobbyCharNum;
+        UtilityClass.SetActiveSafe(pGVar13, (0) < (iVar1));
+        pUVar8 = UIManager.Instance;
+        this_01 = pUVar8.GetSubUI(UIManager.eSUB_UI.UI_Char_Skill) as UI_Char_Skill;
+        bVar3 = this_01 != null;
+        if (bVar3)
+        {
+            local_430 = EANLOPNHBIE;
+            GStack_4f0 = local_430;
+            this_01.SetData(GStack_4f0);
+        }
+        pUVar8 = UIManager.Instance;
+        if ((pUVar8) != (null))
+        {
+            this_02 = pUVar8.GetSubUI(UIManager.eSUB_UI.UI_Char_Levelup) as UI_Char_Levelup;
+            bVar3 = this_02 != null;
+            if (bVar3)
+            {
+                local_430 = EANLOPNHBIE;
+                GStack_5b0 = local_430;
+                this_02.SetData(GStack_5b0);
+            }
+            this_04 = this.JHLLCPPOHNF;
+            if ((GStack_128.mMaterial_type) == (0))
+            {
+                iVar4 = EANLOPNHBIE.mDirectionList.Count;
+                this_04.MedalShow(iVar4);
+                pGVar13 = this.JHLLCPPOHNF.gameObject;
+                bVar3 = true;
+            }
+            else
+            {
+                pGVar13 = this_04.gameObject;
+                bVar3 = false;
+            }
+            pGVar13.SetActive(bVar3);
+            pGVar13 = this.PNDMPBHPCMJ;
+            UtilityClass.SetActiveSafe(pGVar13, ((GStack_128.mCombination) != (1)) && ((GStack_128.mMaterial_type == 0 && GStack_128.mLegendType == 0) && ((2) < (GStack_128.mBorn_grade))));
+            return;
+        }
+    }
+
+    public IEnumerator PopupActive(GameObject gobjPopup)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        WaitForSeconds this_00;
+        GameObject this_01;
+        GameObject x;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                x = gobjPopup;
+                bVar1 = x != null;
+                if (bVar1)
+                {
+                    this_01 = gobjPopup.gameObject;
+                    this_01.SetActive(true);
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                this_00 = new(0.2f);
+                HNDLHAEMIJF = this_00;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
     }
 }

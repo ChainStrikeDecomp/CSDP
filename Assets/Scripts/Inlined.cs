@@ -2421,4 +2421,14 @@ public static class Inlined
     {
         return param_1.image.Replace("\\/", "/");
     }
+
+    internal static float FUN_0266773c(Rect param_1)
+    {
+        return param_1.yMin;
+    }
+
+    internal static void FUN_02667744(float param_1, ref Rect param_2)
+    {
+        param_2.yMin = param_1;
+    }
 }
