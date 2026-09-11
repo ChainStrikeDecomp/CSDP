@@ -34,6 +34,7 @@ public class DePrefabApi
             _listener.Prefixes.Add("http://localhost:8182/DePrefabUI/");
             _listener.Prefixes.Add("http://localhost:8182/DePrefab/");
             _listener.Prefixes.Add("http://localhost:8182/DeAtlas/");
+            _listener.Prefixes.Add("http://localhost:8182/DeAtlasSG/");
             _listener.Prefixes.Add("http://localhost:8182/CharAnimation/");
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptAnimEffect/");
             _listener.Prefixes.Add("http://localhost:8182/ImportScriptSkillAttackEffect/");
@@ -91,7 +92,7 @@ public class DePrefabApi
                 textParam = Uri.UnescapeDataString(string.Join('/', segments[1..]));
             }
 
-            if (endpoint == "RelinkProper" || endpoint == "LoadSceneLightmaps")
+            if (endpoint == "RelinkProper" || endpoint == "LoadSceneLightmaps" || endpoint == "DeAtlasSG")
             {
                 using (Stream bodyStream = request.InputStream)
                 {
@@ -201,6 +202,18 @@ public class DePrefabApi
                 {
                     var pf = new ImportDeAtlas();
                     pf.StartUnguided($"Assets/ExportedPrefab/ui/atlas/{capturedParam}.json");
+                }
+                catch (Exception ex)
+                {
+                    _error = true;
+                    Debug.LogError(ex);
+                }
+                break;
+            case "DeAtlasSG":
+                try
+                {
+                    var pf = new ImportDeAtlas();
+                    pf.StartUnguided($"Assets/ExportedPrefab/ui/atlas/{capturedParam}.json", textBody);
                 }
                 catch (Exception ex)
                 {

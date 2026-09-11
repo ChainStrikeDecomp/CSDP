@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using Newtonsoft.Json;
 using System.IO;
+using MiniJSON;
 
 public class ImportDeAtlas : EditorWindow
 {
@@ -69,7 +70,7 @@ public class ImportDeAtlas : EditorWindow
         EditorGUI.EndDisabledGroup();
     }
 
-    private void DoAtlasRebuild(bool skipConfirm = false)
+    private void DoAtlasRebuild(bool skipConfirm = false, string targetPath = "")
     {
         var inputAsset = JsonConvert.DeserializeObject<SerializedAtlasAsset>(File.ReadAllText(inputFile));
 
@@ -175,11 +176,17 @@ public class ImportDeAtlas : EditorWindow
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
         // load material
-        var astMaterialPath = assetMap[inputAsset.material.materialName].Substring(0, assetMap[inputAsset.material.materialName].LastIndexOf('.')).Replace('\\', '/').Replace("Assets/Resources/", "");
+        var astMaterialPath = "";
+        if (assetMap.ContainsKey(inputAsset.material.materialName))
+            astMaterialPath = assetMap[inputAsset.material.materialName].Substring(0, assetMap[inputAsset.material.materialName].LastIndexOf('.')).Replace('\\', '/').Replace("Assets/Resources/", "");
+        else if (assetMap.ContainsKey($"{inputAsset.material.materialPath}/{inputAsset.material.materialName}"))
+            astMaterialPath = assetMap[$"{inputAsset.material.materialPath}/{inputAsset.material.materialName}"].Substring(0, assetMap[$"{inputAsset.material.materialPath}/{inputAsset.material.materialName}"].LastIndexOf('.')).Replace('\\', '/').Replace("Assets/Resources/", "");
         var materialResource = Resources.Load<Material>(astMaterialPath);
 
         // create atlas
         string atlasPath = $"Assets/Resources/{inputAsset.material.materialPath}/{inputAsset.assetName}.prefab";
+        if (!string.IsNullOrEmpty(targetPath))
+            atlasPath = $"Assets/Resources/{targetPath}/{inputAsset.assetName}.prefab";
         if (!skipConfirm)
             atlasPath = EditorUtility.SaveFilePanel("Select Atlas Output", $"Assets/Resources/{inputAsset.material.materialPath}", $"{inputAsset.assetName}.prefab", "prefab");
         if (atlasPath == "")
@@ -243,7 +250,7 @@ public class ImportDeAtlas : EditorWindow
             Debug.Log("checking references");
 
             var shader = Shader.Find(inputAsset.shader.shaderName);
-            var materialExists = FindAssetByFilename(inputAsset.material.materialName, ".mat");
+            var materialExists = FindAssetByFilename($"{inputAsset.material.materialPath}/{inputAsset.material.materialName}", ".mat");
 
             if (shader != null)
             {
@@ -321,14 +328,25 @@ public class ImportDeAtlas : EditorWindow
                 assetMap[filename] = file;
                 return true;
             }
+            if (file.Replace("\\", "/").Replace("Assets/Resources/", "").Split(".")[0] == filename)
+            {
+                assetMap[filename] = file;
+                return true;
+            }
         }
         return false;
     }
 
-    public void StartUnguided(string input)
+    public void StartUnguided(string input, string options = "{}")
     {
         inputFile = Path.GetFullPath(input);
-        Debug.Log($"Start unguided deatlas with input path {inputFile}");
+        var opts = Json.Deserialize(options) as Dictionary<string, object>;
+        var targetPath = "";
+        if (opts.ContainsKey("path"))
+        {
+            targetPath = opts["path"] as string;
+        }
+        Debug.Log($"Start unguided deatlas with input path {inputFile} and target path {targetPath}.");
 
         if (!File.Exists(inputFile))
             throw new Exception("Input file for deatlas does not exist.");
@@ -344,7 +362,7 @@ public class ImportDeAtlas : EditorWindow
             throw new Exception("Atlas has unmet dependencies, unguided deatlas cannot proceed.");
         }
 
-        DoAtlasRebuild(true);
+        DoAtlasRebuild(true, targetPath);
     }
 
     [Serializable]
