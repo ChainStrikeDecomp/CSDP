@@ -12,7 +12,7 @@ public class UI_Costume_Char_Popup_Base : BaseSubUI
     protected UICostumeItemBase PGEGLPOPJAN;
     protected Action ICEOKCMKBKM;
     protected Action<int> DOOJBFIENFG;
-    public readonly int LKBAIPPCCDJ;
+    public int LKBAIPPCCDJ;
     protected eTYPE IJJNPDEFMJL;
     protected UIButton EFJNFLEILFD;
     protected UILabel LEGDMGJOALF;

@@ -19668,4 +19668,41 @@ Load_LocalTableData_Binary_Top:
             uVar3 = pDStack_a0.MoveNext();
         } while (true);
     }
+
+    public CollectionEffectTableDataStr GetCollectionEffectTableInfo_1(ECHARACTER_STAT_TYPE AAABOICJFBE, ECHARACTER_STAT_TYPE HFGKJGGEGHD)
+    {
+        bool bVar1;
+        Dictionary<ECHARACTER_STAT_TYPE, CollectionEffectTableDataStr> pDVar2;
+
+        bVar1 = this.GHBOCJDALDD.ContainsKey(AAABOICJFBE);
+        if (bVar1)
+        {
+            pDVar2 = this.GHBOCJDALDD[AAABOICJFBE];
+            bVar1 = pDVar2.ContainsKey(HFGKJGGEGHD);
+            if (bVar1)
+            {
+                pDVar2 = this.GHBOCJDALDD[AAABOICJFBE];
+                return pDVar2[HFGKJGGEGHD];
+            }
+        }
+        return new();
+    }
+
+    public ItemLvUpMaterialTable GetItemLvUpMaterialTable(int NBFKAKBLABM)
+    {
+        bool bVar1;
+        string message;
+        ItemLvUpMaterialTable GVar2;
+        int local_24;
+
+        bVar1 = this.GEFMBGFIFIN.ContainsKey(NBFKAKBLABM);
+        if (!(bVar1))
+        {
+            local_24 = NBFKAKBLABM;
+            message = string.Concat("ItemLvUpMaterialTable ID ì??ì?? : ", local_24);
+            LogClass.DebugLogError(message, null);
+        }
+        GVar2 = this.GEFMBGFIFIN[NBFKAKBLABM];
+        return GVar2;
+    }
 }

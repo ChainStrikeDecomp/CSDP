@@ -73,4 +73,28 @@ public class Helper
         Inlined.FUN_01a25648(ref auStack_98, HPFPEOIINDC, local_c0);
         return auStack_98.mPortraitSprite;
     }
+
+    public static GameDefine.EEQUIPMENT_STAT_TYPE GetEquipmentStatType(ECHARACTER_STAT_TYPE ECICHKBBKHD)
+    {
+        GameDefine.EEQUIPMENT_STAT_TYPE GVar1;
+        if (ECICHKBBKHD == ECHARACTER_STAT_TYPE.HP)
+        {
+            return EEQUIPMENT_STAT_TYPE.HP_RATE;
+        }
+        if (ECICHKBBKHD == ECHARACTER_STAT_TYPE.ATTACK)
+        {
+            return EEQUIPMENT_STAT_TYPE.ATTACK_RATE;
+        }
+        if (ECICHKBBKHD == ECHARACTER_STAT_TYPE.DEFENSE)
+        {
+            return EEQUIPMENT_STAT_TYPE.DEFENSE_RATE;
+        }
+        GVar1 = GameDefine.EEQUIPMENT_STAT_TYPE.COOPATTACK_RATE;
+        if (ECICHKBBKHD != ECHARACTER_STAT_TYPE.SUPPORT)
+        {
+            GVar1 = GameDefine.EEQUIPMENT_STAT_TYPE.HP;
+        }
+        return GVar1;
+    }
+
 }

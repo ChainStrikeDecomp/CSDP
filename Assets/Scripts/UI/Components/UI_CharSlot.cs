@@ -29,6 +29,8 @@ public class UI_CharSlot : MonoBehaviour
     public GameDefine.CharacterObj _HJFDJPOFPHH_k__BackingField;
     public UI_PortraitInfo _BLCHACJAOBB_k__BackingField;
 
+    public CharacterObj mCharObj { get => _HJFDJPOFPHH_k__BackingField; }
+
     public void Awake()
     {
         bool bVar1;
@@ -504,6 +506,147 @@ public class UI_CharSlot : MonoBehaviour
         {
             GStack_f0 = this._HJFDJPOFPHH_k__BackingField;
             this_00.Invoke(GStack_f0);
+        }
+        return;
+    }
+
+    public bool GetSelected()
+    {
+        bool bVar1;
+        GameObject x;
+
+        x = this.PFLLGLNMGFM;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            bVar1 = this.PFLLGLNMGFM.activeSelf;
+            return bVar1;
+        }
+        return false;
+    }
+
+    public void SetData_1(CharacterObj EANLOPNHBIE, Action<CharacterObj> NNKJNLIBJIB, Action<CharacterObj> LBCOAPPDJKC, Action GBBEBKHDNJB)
+    {
+        int iVar1;
+        bool bVar3;
+        bool uVar6;
+        GameObject pGVar8;
+        UserInfo this_01;
+        UIGrid pUVar9;
+        UI_PortraitInfo pUVar10;
+        GameObject pOVar11;
+        UserInfoObj GStack_298;
+        CharacterObj GStack_1d0;
+
+        this._HJFDJPOFPHH_k__BackingField = EANLOPNHBIE;
+        this.OOEDPDKLLFK = NNKJNLIBJIB;
+        this.BDMIMLODFIC = LBCOAPPDJKC;
+        this.JMDBICLBDBG = GBBEBKHDNJB;
+        var auStack_110 = this._HJFDJPOFPHH_k__BackingField;
+        GStack_298 = new();
+        uVar6 = auStack_110.Equals(new CharacterObj());
+        pUVar10 = this._BLCHACJAOBB_k__BackingField;
+        if (!uVar6)
+        {
+            bVar3 = pUVar10 != null;
+            if (bVar3)
+            {
+                pGVar8 = this._BLCHACJAOBB_k__BackingField.gameObject;
+                UtilityClass.SetActiveSafe(pGVar8, true);
+                UtilityClass.SetActiveSafe(this.BOJEDACNLGE, false);
+                pUVar10 = this._BLCHACJAOBB_k__BackingField;
+                GStack_1d0 = EANLOPNHBIE;
+                pUVar10.SetData(GStack_1d0, GameDefine.EPARTY_TYPE.USER, () =>
+                {
+                    GameObject BGPFPBHEKJL;
+                    BGPFPBHEKJL = this.BOJEDACNLGE;
+                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    return;
+                });
+            }
+        }
+        else
+        {
+            bVar3 = pUVar10 != null;
+            if (bVar3)
+            {
+                pGVar8 = this._BLCHACJAOBB_k__BackingField.gameObject;
+                UtilityClass.SetActiveSafe(pGVar8, false);
+            }
+        }
+        pOVar11 = this.OLENICHMCMC;
+        bVar3 = pOVar11 != null;
+        if (bVar3)
+        {
+            pGVar8 = this.OLENICHMCMC;
+            bVar3 = EANLOPNHBIE.mIs_lock;
+            UtilityClass.SetActiveSafe(pGVar8, (bVar3) != (false));
+        }
+        pOVar11 = this.ONAGMKAOGPF;
+        bVar3 = pOVar11 != null;
+        if (bVar3)
+        {
+            pGVar8 = this.ONAGMKAOGPF;
+            if ((EANLOPNHBIE.mBattle_deck) == (false))
+            {
+                bVar3 = (EANLOPNHBIE.mGuild_battle_deck) != (false);
+            }
+            else
+            {
+                bVar3 = true;
+            }
+            UtilityClass.SetActiveSafe(pGVar8, bVar3);
+        }
+        pOVar11 = this.OLPMBDLADPD;
+        bVar3 = pOVar11 != null;
+        if (bVar3)
+        {
+            pGVar8 = this.OLPMBDLADPD;
+            this_01 = UserInfo.Instance;
+            GStack_298 = this_01.UserInfoObj;
+            iVar1 = EANLOPNHBIE.mUID;
+            UtilityClass.SetActiveSafe(pGVar8, (GStack_298.mRepresentative) == (iVar1));
+        }
+        pOVar11 = this.IDELCLNFDPN;
+        bVar3 = pOVar11 != null;
+        if (bVar3)
+        {
+            pGVar8 = this.IDELCLNFDPN;
+            iVar1 = EANLOPNHBIE.mLobbyCharNum;
+            UtilityClass.SetActiveSafe(pGVar8, (0) < (iVar1));
+        }
+        pOVar11 = this.IDEGAJBBHIB;
+        bVar3 = pOVar11 != null;
+        if (bVar3)
+        {
+            pGVar8 = this.IDEGAJBBHIB;
+            iVar1 = (int)EANLOPNHBIE.mExpeditionState;
+            UtilityClass.SetActiveSafe(pGVar8, (iVar1) != (0));
+        }
+        pUVar9 = this.MNNEDELJOGL;
+        bVar3 = pUVar9 != null;
+        if (bVar3)
+        {
+            pUVar9 = this.MNNEDELJOGL;
+            pUVar9.Reposition();
+        }
+        return;
+    }
+
+    public void SetRemoveBtnSelecting(bool POCNBNHDDBG)
+    {
+        bool bVar1;
+        GameObject x;
+        GameObject BGPFPBHEKJL;
+
+        x = this.PFLLGLNMGFM;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.PFLLGLNMGFM;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+            this.SetSelecting(POCNBNHDDBG);
+            return;
         }
         return;
     }

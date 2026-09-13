@@ -1068,4 +1068,61 @@ public class UI_Char : BaseMainUI
             return;
         }
     }
+
+    public void SetPreload()
+    {
+        LoadingTimeProfiler pLVar1;
+        object[] pGVar2;
+        string pSVar3;
+        UIManager pUVar4;
+
+        pLVar1 = LoadingTimeProfiler.Instance;
+        pGVar2 = Array.Empty<object>();
+        pSVar3 = UtilityClass.StrFormat_6("UI_Char_Enchant Create", pGVar2);
+        pLVar1.ProfilingLoad(pSVar3);
+        pUVar4 = UIManager.Instance;
+        pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Char_Enchant);
+        pUVar4 = UIManager.Instance;
+        pUVar4.DeleteSubUI(UIManager.eSUB_UI.UI_Char_Enchant);
+        pLVar1 = LoadingTimeProfiler.Instance;
+        pGVar2 = Array.Empty<object>();
+        pSVar3 = UtilityClass.StrFormat_6("UI_Char_Enchant Create", pGVar2);
+        pLVar1.ProfilingLoad(pSVar3);
+        return;
+    }
+
+    public CharacterObj GetSelectedChar()
+    {
+        return this.FNFGNLGLPEC;
+    }
+
+    public void Refresh(CharacterObj EANLOPNHBIE, bool HPGGBLNDMAN)
+    {
+        CharacterObj GStack_e0;
+
+        GStack_e0 = EANLOPNHBIE;
+        this.SetSelectedChar(GStack_e0, HPGGBLNDMAN);
+        this.Refresh_1();
+        return;
+    }
+
+    public void RefreshCostume(bool HPGGBLNDMAN)
+    {
+        UserInfo this_00;
+        UIManager this_01;
+        UI_Char_Costume_List_Costume this_02;
+        CharacterObj GStack_1c8;
+        CharacterObj GStack_108;
+
+        this_00 = UserInfo.Instance;
+        GStack_108 = this_00.GetCharObj(this.FNFGNLGLPEC.mUID);
+        this.FNFGNLGLPEC = GStack_108;
+        GStack_1c8 = GStack_108;
+        this.SetSelectedChar(GStack_1c8, HPGGBLNDMAN);
+        this_01 = UIManager.Instance;
+        this_02 = this_01.GetSubUI(UIManager.eSUB_UI.UI_Char_Costume_List_Costume) as UI_Char_Costume_List_Costume;
+        this_02.Refresh();
+        this.Refresh_1();
+        return;
+    }
 }

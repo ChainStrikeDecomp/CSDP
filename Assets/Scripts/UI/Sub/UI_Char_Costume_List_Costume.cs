@@ -105,4 +105,47 @@ public class UI_Char_Costume_List_Costume : BaseSubUI
         this.SetCostumeList();
         return;
     }
+
+    public void Refresh()
+    {
+        UI_CommonSort_Costume.eMENU GMKOHIOAFOF;
+        UserInfo pUVar1;
+        EquipmentCostumeStr[] pGVar2;
+        string LNENGBAHBKI;
+        UILabel this_01;
+        int iStack_288;
+        CharacterObj GStack_280;
+        CharacterObj GStack_100;
+
+        pUVar1 = UserInfo.Instance;
+        GMKOHIOAFOF = pUVar1.LoadCostumeSortType();
+        GStack_100 = this.FHKHNNOKAMK;
+        pGVar2 = this.GetUnInstalledCostume(GMKOHIOAFOF, GStack_100);
+        this.KODKFCOJMLM = pGVar2;
+        this.OKANNJAGFLH.UpdateSlotDatas((pGVar2.Length) + (1));
+        this_01 = this.GFMDDLDONNG;
+        pUVar1 = UserInfo.Instance;
+        var auStack_1c0 = this.FHKHNNOKAMK;
+        GStack_280 = auStack_1c0;
+        pGVar2 = pUVar1.GetUnInstalledCostumes(UI_CommonSort_Costume.eMENU.ALL, GStack_280);
+        pUVar1 = UserInfo.Instance;
+        iStack_288 = pUVar1.GetMaxCostumeCount();
+        LNENGBAHBKI = UtilityClass.StrFormat_1("{0}/{1}", pGVar2.Length, iStack_288);
+        this_01.text = LNENGBAHBKI;
+        return;
+    }
+
+    public EquipmentCostumeStr[] GetUnInstalledCostume(UI_CommonSort_Costume.eMENU GMKOHIOAFOF, CharacterObj EANLOPNHBIE)
+    {
+        UserInfo this_00;
+        EquipmentCostumeStr[] pGVar1;
+        CharacterObj GStack_1b0;
+
+        this_00 = UserInfo.Instance;
+        var auStack_f0 = EANLOPNHBIE;
+        GStack_1b0 = auStack_f0;
+        pGVar1 = this_00.GetUnInstalledCostumes(GMKOHIOAFOF, GStack_1b0);
+        return pGVar1;
+    }
+
 }

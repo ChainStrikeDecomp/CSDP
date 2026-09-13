@@ -65,6 +65,17 @@ public class UI_Common_PlayIdle : MonoBehaviour
             }
             yield break;
         }
+    }
 
+    public void SetViewPawn(ViewPawn EFMKCBFLOGN)
+    {
+        int BPFMJAGIOGM;
+        this.NIJLCLJGDBC = EFMKCBFLOGN;
+        if ((EFMKCBFLOGN) != (null))
+        {
+            BPFMJAGIOGM = EFMKCBFLOGN.GetCharacterTableID();
+            EFMKCBFLOGN.SetCharacterTable(BPFMJAGIOGM, false);
+            return;
+        }
     }
 }

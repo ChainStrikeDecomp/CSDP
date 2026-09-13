@@ -3397,4 +3397,32 @@ public class Pawn : MonoBehaviour
         bVar1 = this.EHOLBFPCOKE.GetFollowRootboneRolling();
         return bVar1;
     }
+
+    public void SetShaderValue_Dissolve(float LNENGBAHBKI)
+    {
+        int iVar1;
+        SkinnedMeshRenderer this_00;
+        Material this_01;
+        int index;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.LHFOMFAIACE.Count;
+            if ((iVar1) <= (index))
+            {
+                this.SetShaderValue_Dissolve_Wp(LNENGBAHBKI);
+                this.SetLowShadowAlpha(LNENGBAHBKI);
+                return;
+            }
+            this_00 = this.LHFOMFAIACE[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_01 = this_00.material;
+            this_01.SetFloat(CommonRscEnumData.mID_DissolveShaderVariableName, LNENGBAHBKI);
+            index = (index) + (1);
+        }
+    }
 }

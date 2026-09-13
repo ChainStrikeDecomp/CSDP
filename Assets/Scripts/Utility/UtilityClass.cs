@@ -143,6 +143,10 @@ public static class UtilityClass
 
     public static String StrFormat_1(string BCLIJBDDECA, params object[] IPJKHGDPJFJ) => StrFormat(BCLIJBDDECA, IPJKHGDPJFJ);
     public static String StrFormat_2(string BCLIJBDDECA, params object[] IPJKHGDPJFJ) => StrFormat(BCLIJBDDECA, IPJKHGDPJFJ);
+    public static String StrFormat_3(string BCLIJBDDECA, params object[] IPJKHGDPJFJ) => StrFormat(BCLIJBDDECA, IPJKHGDPJFJ);
+    public static String StrFormat_4(string BCLIJBDDECA, params object[] IPJKHGDPJFJ) => StrFormat(BCLIJBDDECA, IPJKHGDPJFJ);
+    public static String StrFormat_5(string BCLIJBDDECA, params object[] IPJKHGDPJFJ) => StrFormat(BCLIJBDDECA, IPJKHGDPJFJ);
+    public static String StrFormat_6(string BCLIJBDDECA, params object[] IPJKHGDPJFJ) => StrFormat(BCLIJBDDECA, IPJKHGDPJFJ);
 
     public static void DeviceTestLogger(string LHHOMOBODPM, string MOBPMGIGFHI)
     {

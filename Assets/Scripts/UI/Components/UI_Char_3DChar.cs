@@ -393,4 +393,254 @@ public class UI_Char_3DChar : MonoBehaviour
             uVar13 = (uVar13) + (1);
         }
     }
+
+    public ViewPawn CreateChar(CharacterTableStr HPFPEOIINDC, EquipmentCostumeStr CDFDNGMFLDD)
+    {
+        UPResourceManager this_00;
+        GameObject this_01;
+        ViewPawn this_02;
+        GameObject this_03;
+        Animator this_04;
+        Transform pTVar1;
+        Transform pTVar2;
+
+        var local_110 = CDFDNGMFLDD;
+        var auStack_e8 = new CharRscTableStr();
+        Inlined.FUN_01a25648(ref auStack_e8, HPFPEOIINDC, local_110);
+        this_00 = UPResourceManager.Instance;
+        this_01 = this_00.LoadResource<GameObject>(auStack_e8.mPrefabNameStr, null, -(1), null, UPSoundManager.Type.None);
+        this_02 = this_01.AddComponent<ViewPawn>();
+        this_02.DisableCanUseCloth();
+        var local_170 = CDFDNGMFLDD;
+        this_02.SetCostume(local_170);
+        this_02.SetCharacterTable(HPFPEOIINDC.mID, false);
+        this_03 = this_02.gameObject;
+        this_04 = this_03.GetComponentInChildren<Animator>();
+        this_04.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        pTVar1 = this_02.transform;
+        pTVar2 = this.HJNNPIKBPHB.transform;
+        pTVar1.parent = pTVar2;
+        pTVar1 = this_02.transform;
+        pTVar2 = this_02.transform;
+        var QVar9 = pTVar2.rotation;
+        QVar9 = Quaternion.Euler(0.0f, (QVar9.y) + (-(5.0f)), 0.0f);
+        pTVar1.rotation = QVar9;
+        return this_02;
+    }
+
+    public CharInfo InitCharInfo()
+    {
+        int iVar1;
+        UISprite[] pUVar2;
+        string n;
+        long lVar3;
+        Transform pTVar5;
+        UIGrid pUVar6;
+        UILabel pUVar7;
+        UILabel pUVar8;
+        UISprite pUVar9;
+        int uVar10;
+        int local_64;
+
+        pUVar2 = new UISprite[6];
+        uVar10 = 0;
+        while (true)
+        {
+            iVar1 = pUVar2.Length;
+            pTVar5 = this.transform;
+            if ((iVar1) <= (uVar10))
+            {
+                break;
+            }
+            local_64 = (uVar10) + (1);
+            n = UtilityClass.StrFormat("Group_Info/Group_Grade/{0}", local_64);
+            pTVar5 = pTVar5.Find(n);
+            pUVar9 = pTVar5.GetComponent<UISprite>();
+            lVar3 = uVar10;
+            uVar10 = (uVar10) + (1);
+            pUVar2[lVar3] = pUVar9;
+        }
+        pTVar5 = pTVar5.Find("Group_Info/Group_Grade");
+        pUVar6 = pTVar5.GetComponent<UIGrid>();
+        pTVar5 = this.transform;
+        pTVar5 = pTVar5.Find("Group_Info/Label_Name/Label_Enchant");
+        pUVar7 = pTVar5.GetComponent<UILabel>();
+        pTVar5 = this.transform;
+        pTVar5 = pTVar5.Find("Group_Info/Label_Name");
+        pUVar8 = pTVar5.GetComponent<UILabel>();
+        pTVar5 = this.transform;
+        pTVar5 = pTVar5.Find("Group_Info/Label_Name/Sprite");
+        pUVar9 = pTVar5.GetComponent<UISprite>();
+        CharInfo __return_storage_ptr__ = new()
+        {
+            mSpGrades = pUVar2,
+            mSpRange = pUVar9,
+            mLbName = pUVar8,
+            mLbEnchant = pUVar7,
+            mGrid = pUVar6
+        };
+        return __return_storage_ptr__;
+    }
+
+    public IEnumerator PlayIdleAni(ViewPawn pawn, bool bOnce)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        IEnumerator pIVar2;
+        WaitForSeconds pWVar3;
+        UI_Char_3DChar this_00;
+        ViewPawn pUVar4;
+
+        while (true)
+        {
+            this_00 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                pUVar4 = pawn;
+                DKPPOLODFOJ = -(1);
+                pUVar4.StartAnimation_Idle();
+                pIVar2 = this.EndAni(pawn);
+                this_00.StartCoroutine(pIVar2);
+                pWVar3 = this_00.JPKKJFKKJKF;
+                bVar1 = true;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar3;
+            }
+            else
+            {
+                if ((DKPPOLODFOJ) == (0))
+                {
+                    pUVar4 = pawn;
+                    DKPPOLODFOJ = -(1);
+                    if ((bOnce) == (false))
+                    {
+                        pUVar4.StartAnimation_Stand();
+                        pWVar3 = this_00.JPKKJFKKJKF;
+                        bVar1 = true;
+                        DKPPOLODFOJ = 1;
+                        HNDLHAEMIJF = pWVar3;
+                    }
+                    else
+                    {
+                        pUVar4.StartAnimation_Idle();
+                        pIVar2 = this.EndAni(pawn);
+                        this_00.StartCoroutine(pIVar2);
+                    }
+                }
+                bVar1 = false;
+            }
+            if (bVar1)
+            {
+                yield return HNDLHAEMIJF;
+                continue;
+            }
+            else
+            {
+                yield break;
+            }
+        }
+    }
+
+    public IEnumerator SetDissolve(ViewPawn viewPawn)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        ViewPawn pVVar2;
+        float fVar3;
+        float fVar4;
+
+        bool KAMIKOOKHKG = false;
+        float BCLFKKDDFOJ = 0;
+        bool GMEBAMPBJEA = false;
+
+        while (true)
+        {
+            iVar1 = DKPPOLODFOJ;
+            if ((iVar1) == (2))
+            {
+                DKPPOLODFOJ = -(1);
+                if ((KAMIKOOKHKG) == (false))
+                {
+                    HNDLHAEMIJF = null;
+                    KAMIKOOKHKG = true;
+                    BCLFKKDDFOJ = 1.0f;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            else
+            {
+                if ((iVar1) != (1))
+                {
+                    if ((iVar1) != (0))
+                    {
+                        yield break;
+                    }
+                    DKPPOLODFOJ = -(1);
+                    BCLFKKDDFOJ = 1.0f;
+                    KAMIKOOKHKG = false;
+                    GMEBAMPBJEA = false;
+                    HNDLHAEMIJF = null;
+                    KAMIKOOKHKG = true;
+                    BCLFKKDDFOJ = 1.0f;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+                DKPPOLODFOJ = -(1);
+            }
+            if ((GMEBAMPBJEA) == (false))
+            {
+                viewPawn.PlayShader_Appear();
+                GMEBAMPBJEA = true;
+            }
+            fVar4 = BCLFKKDDFOJ;
+            if ((fVar4) <= (0.0f))
+            {
+                pVVar2 = viewPawn;
+                if ((pVVar2) != (null))
+                {
+                    pVVar2.PlayShader_Base();
+                    yield break;
+                }
+            }
+            fVar3 = Time.deltaTime;
+            fVar4 = (fVar4) + ((fVar3) * (-(1.5f)));
+            BCLFKKDDFOJ = fVar4;
+            viewPawn.SetShaderValue_Dissolve(fVar4);
+            HNDLHAEMIJF = null;
+            DKPPOLODFOJ = 2;
+            yield return HNDLHAEMIJF; continue;
+        }
+    }
+
+    public IEnumerator EndAni(ViewPawn pawn)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool uVar1;
+        ViewPawn pVVar2;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) < (2))
+            {
+                pVVar2 = pawn;
+                DKPPOLODFOJ = -(1);
+                uVar1 = pVVar2.IsEndPlayAnimation(EPAWN_ANIMATION_TYPE.IDLE_LOBBY);
+                if (!uVar1)
+                {
+                    HNDLHAEMIJF = null;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+                pawn.StartAnimation_Stand();
+            }
+            yield break;
+        }
+    }
 }

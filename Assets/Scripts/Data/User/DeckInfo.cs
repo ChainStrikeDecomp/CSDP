@@ -655,4 +655,29 @@ public class DeckInfo
         LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_COSTUME, HHHAAPFAKPI);
         return;
     }
+
+    public List<int> GetNewCostumes()
+    {
+        bool bVar1;
+        string value;
+        UserInfo this_00;
+        List<int> this_01;
+        NewCostumeInfo GVar2;
+        UserInfoObj local_f8;
+
+        value = LocalPlayerData.GetString(LocalPlayerData.Type.NEW_COSTUME);
+        bVar1 = string.IsNullOrEmpty(value);
+        if (!(bVar1))
+        {
+            GVar2 = JsonUtility.FromJson<NewCostumeInfo>(value);
+            this_00 = UserInfo.Instance;
+            local_f8 = this_00.UserInfoObj;
+            if ((GVar2.mGameUid) == (local_f8.mUserId))
+            {
+                return GVar2.mNewCostumes;
+            }
+        }
+        this_01 = new();
+        return this_01;
+    }
 }

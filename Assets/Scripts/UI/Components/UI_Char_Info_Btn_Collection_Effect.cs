@@ -67,4 +67,27 @@ public class UI_Char_Info_Btn_Collection_Effect : MonoBehaviour
         return;
     }
 
+    public void MedalShow(int GEKMACMCMKK)
+    {
+        int iVar1;
+        GameObject this_00;
+        int index;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.FOBADKCLOFK.Count;
+            if ((iVar1) <= (index))
+            {
+                return;
+            }
+            this_00 = this.FOBADKCLOFK[index];
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.SetActive(((GEKMACMCMKK) + (-(1))) == (index));
+            index = (index) + (1);
+        }
+    }
 }

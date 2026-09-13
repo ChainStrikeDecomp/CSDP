@@ -1123,4 +1123,26 @@ public class UI_TopInfo : BaseSubUI
             return;
         }
     }
+
+    public void ShowAddGold(int NPGGCICBHIF)
+    {
+        GameObject BGPFPBHEKJL;
+        string IPJKHGDPJFJ;
+        string LNENGBAHBKI;
+        UILabel this_00;
+        UIPlayTween pUVar1;
+        int iStack_24;
+
+        iStack_24 = NPGGCICBHIF;
+        pUVar1 = this.MAEGMEIGLLB.mPt;
+        BGPFPBHEKJL = pUVar1.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        pUVar1 = this.MAEGMEIGLLB.mPt;
+        pUVar1.Play(true);
+        this_00 = this.MAEGMEIGLLB.mLbVal;
+        IPJKHGDPJFJ = Inlined.FUN_024e6208(iStack_24, "N0");
+        LNENGBAHBKI = UtilityClass.StrFormat("+{0}", IPJKHGDPJFJ);
+        this_00.text = LNENGBAHBKI;
+        return;
+    }
 }

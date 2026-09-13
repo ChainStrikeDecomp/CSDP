@@ -4689,4 +4689,224 @@ public class UserInfo : SingletonT<UserInfo>
         }
         return iVar2;
     }
+
+    public void RemoveItems(List<int> LPONMFNCFKB)
+    {
+        int iVar2;
+        ItemObj GVar3;
+        int index;
+        Dictionary<int, ItemObj> pDVar4;
+
+        index = 0;
+        while (true)
+        {
+            iVar2 = LPONMFNCFKB.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            pDVar4 = this.EKHHMPLDNCC;
+            iVar2 = LPONMFNCFKB[index];
+            if ((pDVar4) == (null))
+            {
+                break;
+            }
+            GVar3 = pDVar4[iVar2];
+            pDVar4 = this.EKHHMPLDNCC;
+            iVar2 = LPONMFNCFKB[index];
+            pDVar4[iVar2] = new() { mId = GVar3.mId, mCount = GVar3.mCount - 1 };
+            index = (index) + (1);
+        }
+    }
+
+    public void UpdateUserInfo(Dictionary<string, object> IAKILILEHAE)
+    {
+        UserInfoObj GStack_e8;
+        GStack_e8 = ServerObjectParser.ParseUserInfoObj(IAKILILEHAE);
+        this.ALLJPPADCJC = GStack_e8;
+        return;
+    }
+
+    public void UpdateCostume(Dictionary<string, object> NJHDLAAILAP, bool NIHMLEJJDJB)
+    {
+        bool bVar1;
+        Dictionary<int, EquipmentCostumeStr> this_00;
+        
+        var local_150 = ServerObjectParser.ParseCostumeObj(NJHDLAAILAP);
+        bVar1 = this.CLEAKNGIEPO.ContainsKey(local_150.mUID);
+        this_00 = this.CLEAKNGIEPO;
+        if (bVar1)
+        {
+            this_00[local_150.mUID] = local_150;
+        }
+        else
+        {
+            this_00.Add(local_150.mUID, local_150);
+        }
+        if (((0) < (local_150.mOwnerCharUID)) && (NIHMLEJJDJB))
+        {
+            bVar1 = this.LEKFEIDPLPI.ContainsKey(local_150.mOwnerCharUID);
+            if (bVar1)
+            {
+                var local_150_1 = this.LEKFEIDPLPI[local_150.mOwnerCharUID];
+                var auStack_210 = local_150_1;
+                auStack_210.mEquipmentCostume = local_150;
+                this.UpdateCharDictInfo(auStack_210);
+            }
+        }
+        return;
+    }
+
+    public int GetMaxCostumeCount()
+    {
+        return this.ALLJPPADCJC.mCostumeSlotNum;
+    }
+
+    public EquipmentCostumeStr[] GetUnInstalledCostumes(UI_CommonSort_Costume.eMENU GMKOHIOAFOF, CharacterObj EANLOPNHBIE)
+    {
+        EquipmentCostumeStr[] pGVar2;
+        List<EquipmentCostumeStr> this_00;
+        CharacterObj GStack_140;
+        EquipmentCostumeStr local_80;
+
+        GStack_140 = EANLOPNHBIE;
+        pGVar2 = this.GetSortedCostumes(GMKOHIOAFOF, GStack_140);
+        this_00 = new();
+        int uVar4 = 0;
+        do
+        {
+            if ((pGVar2.Length) <= (uVar4))
+            {
+                pGVar2 = this_00.ToArray();
+                return pGVar2;
+            }
+            if ((pGVar2[uVar4].mOwnerCharUID) == (0))
+            {
+                local_80 = pGVar2[uVar4];
+                this_00.Add(local_80);
+            }
+            uVar4 = (uVar4) + (1);
+        } while (true);
+    }
+
+    public EquipmentCostumeStr[] GetSortedCostumes(UI_CommonSort_Costume.eMENU GMKOHIOAFOF, CharacterObj EANLOPNHBIE)
+    {
+        int iVar2;
+        List<EquipmentCostumeStr> this_01;
+        List<EquipmentCostumeStr> this_02;
+        bool uVar5;
+        TableManager pTVar7;
+        List<int> pLVar8;
+        Comparison<EquipmentCostumeStr> this_03;
+        EquipmentCostumeStr[] pGVar9;
+        int iVar10;
+
+        this_01 = new();
+        var collection = this.CLEAKNGIEPO.Values;
+        this_01.AddRange(collection);
+        this_02 = new();
+        uVar5 = EANLOPNHBIE.Equals(new CharacterObj());
+        if (!uVar5)
+        {
+            pTVar7 = TableManager.Instance;
+            var local_120 = pTVar7.GetCharacterTable(EANLOPNHBIE.mID);
+            var sVar1 = local_120.mCharacterGroupUID;
+            iVar10 = 0;
+            while (true)
+            {
+                iVar2 = this_01.Count;
+                if ((iVar2) <= (iVar10))
+                {
+                    break;
+                }
+                pTVar7 = TableManager.Instance;
+                var local_148 = this_01[iVar10];
+                var local_120_1 = pTVar7.GetEquipmentCostumeTable(local_148.mTableID);
+                if (((GMKOHIOAFOF) == (UI_CommonSort_Costume.eMENU.ALL)) || ((local_120_1.mCharGroup) == (sVar1)))
+                {
+                    var local_120_2 = local_148;
+                    this_02.Add(local_120_2);
+                }
+                iVar10 = (iVar10) + (1);
+            }
+        }
+        else
+        {
+            iVar10 = 0;
+            while (true)
+            {
+                iVar2 = this_01.Count;
+                if ((iVar2) <= (iVar10))
+                {
+                    break;
+                }
+                var local_148 = this_01[iVar10];
+                var local_120_2 = local_148;
+                this_02.Add(local_120_2);
+                iVar10 = (iVar10) + (1);
+            }
+        }
+        pLVar8 = this.NMKJEBAPNAP.GetNewCostumes();
+        var nNewCostumeUids = pLVar8;
+        this_02.Sort((EquipmentCostumeStr IHDFAMJECMI, EquipmentCostumeStr KGIONJFOBML) =>
+        {
+            int iVar1;
+            int iVar2;
+            int uVar3;
+            int iVar4;
+            bool uVar6;
+            TableManager pTVar7;
+            List<int> pLVar10;
+
+            var costumeObj0 = IHDFAMJECMI;
+            var costumeObj1 = KGIONJFOBML;
+            pLVar10 = nNewCostumeUids;
+            // the 2 Exists calls are never used (?) so I skipped them.
+            //var abStack_54 = pLVar10.Exists(UserInfo_c_DisplayClass302_1__GetSortedCostumes_b__1);
+            pLVar10 = nNewCostumeUids;
+            //pLVar10.Exists(UserInfo_c_DisplayClass302_1__GetSortedCostumes_b__2);
+            iVar2 = nNewCostumeUids.BinarySearch(costumeObj0.mUID);
+            var abStack_54 = iVar2 >= 0;
+            uVar3 = nNewCostumeUids.BinarySearch(costumeObj1.mUID);
+            var uVar3_1 = uVar3 >= 0;
+            uVar6 = Inlined.FUN_012402dc(abStack_54, uVar3_1);
+            var ppMVar8 = false;
+            if (!uVar6)
+            {
+                ppMVar8 = abStack_54;
+            }
+            else
+            {
+                pTVar7 = TableManager.Instance;
+                var auStack_100 = pTVar7.GetEquipmentCostumeTable(costumeObj0.mTableID);
+                var auStack_b0 = auStack_100;
+                pTVar7 = TableManager.Instance;
+                var uStack_150 = pTVar7.GetEquipmentCostumeTable(costumeObj1.mTableID);
+                iVar2 = uStack_150.mGrade;
+                iVar1 = uStack_150.mMainOptionValue;
+                uVar6 = Inlined.FUN_012402dc(costumeObj0.mLock, costumeObj1.mLock);
+                if (uVar6)
+                {
+                    uVar6 = Inlined.FUN_024e61bc(auStack_b0.mGrade, iVar2);
+                    if (uVar6)
+                    {
+                        uVar6 = Inlined.FUN_024e61bc(auStack_b0.mMainOptionValue, iVar1);
+                        iVar2 = iVar1;
+                        if (uVar6)
+                        {
+                            return 0;
+                        }
+                    }
+                    iVar4 = Inlined.FUN_024e6118(auStack_b0.mGrade, iVar2);
+                    return -(iVar4);
+                }
+                uVar3_1 = costumeObj1.mLock;
+                ppMVar8 = costumeObj0.mLock;
+            }
+            iVar4 = Inlined.FUN_012403e4(ppMVar8, uVar3_1);
+            return -(iVar4);
+        });
+        pGVar9 = this_02.ToArray();
+        return pGVar9;
+    }
 }

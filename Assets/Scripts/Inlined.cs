@@ -2431,4 +2431,9 @@ public static class Inlined
     {
         param_2.yMin = param_1;
     }
+
+    internal static float FUN_00c00e50(float param_1, float param_2)
+    {
+        return param_1 % param_2;
+    }
 }
