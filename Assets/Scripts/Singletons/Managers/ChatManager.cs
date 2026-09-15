@@ -24,7 +24,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
     private int MGHNOINFHGE;
     private long JOGMCOHGNON;
     private int KCODIHEFHPB;
-    private int BBPFGHKIIJK;
+    private string BBPFGHKIIJK;
     private int KFKPBDBNEDG;
     private int AMGHMBMKLIA;
     private long BPBMBIBLEDL;
@@ -271,7 +271,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         ChatServerInfoStr uStack80 = new();
 
                         auStack_190 = new();
-                        Inlined.FUN_01968820(ref auStack_190, uStack80, OLPFONMJOEE);
+                        Inlined.FUN_01968820(ref auStack_190, ref uStack80, OLPFONMJOEE);
                         this.NPKIENNJJDE = auStack_190;
                         if ((((this.NPKIENNJJDE.mResult) == (100)) || ((this.NPKIENNJJDE.mWaitSeconds) < (1))) || ((this.LOACONEHGNL) == (null)))
                         {
@@ -305,11 +305,10 @@ public class ChatManager : MonoSingletonT<ChatManager>
                                         this_02 = new();
                                         this_03 = new(this_02);
                                         iVar1 = this.NPKIENNJJDE.mGameServerID;
-                                        iVar2 = this.NPKIENNJJDE.mLoginKey;
                                         this.GIKMGBFMIIM = this_03;
                                         this.MGHNOINFHGE = 1;
                                         this.KCODIHEFHPB = iVar1;
-                                        this.BBPFGHKIIJK = iVar2;
+                                        this.BBPFGHKIIJK = this.NPKIENNJJDE.mLoginKey;
                                         pUVar5 = UserInfo.Instance;
                                         var auStack_190_user = pUVar5.UserInfoObj;
                                         pTVar6 = this.CJDKBBEHMPP;
@@ -400,7 +399,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
     public void OnConnected()
     {
         int LIAENGNIAKF;
-        int MJFNDOOFDLO;
+        string MJFNDOOFDLO;
         int GOHJHOGGJHF;
         int EPDMKHIJJIG;
         ELANGUAGE_TYPE LFANJNNBBJA;
@@ -410,11 +409,11 @@ public class ChatManager : MonoSingletonT<ChatManager>
         UserInfoObj GStack_118;
 
         GStack_118 = new();
-        GOHJHOGGJHF = this.MGHNOINFHGE;
-        FDGPNENJPBH = this.JOGMCOHGNON;
-        LIAENGNIAKF = this.KCODIHEFHPB;
-        MJFNDOOFDLO = this.BBPFGHKIIJK;
-        EPDMKHIJJIG = this.KFKPBDBNEDG;
+        GOHJHOGGJHF = this.MGHNOINFHGE; // channel?
+        FDGPNENJPBH = this.JOGMCOHGNON; // user ID
+        LIAENGNIAKF = this.KCODIHEFHPB; // game ID
+        MJFNDOOFDLO = this.BBPFGHKIIJK; // token 
+        EPDMKHIJJIG = this.KFKPBDBNEDG; // ?
         this_00 = UserInfo.Instance;
         GStack_1e0 = this_00.UserInfoObj;
         GStack_118 = GStack_1e0;
@@ -423,11 +422,10 @@ public class ChatManager : MonoSingletonT<ChatManager>
         return;
     }
 
-    public void SendLogin(int GOHJHOGGJHF, long FDGPNENJPBH, int LIAENGNIAKF, int MJFNDOOFDLO, int EPDMKHIJJIG, int LFANJNNBBJA, int AJCAHKJMNJA)
+    public void SendLogin(int GOHJHOGGJHF, long FDGPNENJPBH, int LIAENGNIAKF, string MJFNDOOFDLO, int EPDMKHIJJIG, int LFANJNNBBJA, int AJCAHKJMNJA)
     {
         int FFKGAOKGKID;
         int FFKGAOKGKID_00;
-        int FFKGAOKGKID_01;
         int FFKGAOKGKID_02;
         int FFKGAOKGKID_03;
         int FFKGAOKGKID_04;
@@ -436,7 +434,6 @@ public class ChatManager : MonoSingletonT<ChatManager>
         FFKGAOKGKID = IPAddress.HostToNetworkOrder(GOHJHOGGJHF);
         FFKGAOKGKID_05 = IPAddress.HostToNetworkOrder(FDGPNENJPBH);
         FFKGAOKGKID_00 = IPAddress.HostToNetworkOrder(LIAENGNIAKF);
-        FFKGAOKGKID_01 = IPAddress.HostToNetworkOrder(MJFNDOOFDLO);
         FFKGAOKGKID_02 = IPAddress.HostToNetworkOrder(EPDMKHIJJIG);
         FFKGAOKGKID_03 = IPAddress.HostToNetworkOrder(LFANJNNBBJA);
         FFKGAOKGKID_04 = IPAddress.HostToNetworkOrder(AJCAHKJMNJA);
@@ -444,7 +441,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
         this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID);
         this.CJDKBBEHMPP.PackInt64(FFKGAOKGKID_05);
         this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_00);
-        this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_01);
+        this.CJDKBBEHMPP.PackString(MJFNDOOFDLO);
         this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_02);
         this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_03);
         this.CJDKBBEHMPP.PackInt32(FFKGAOKGKID_04);

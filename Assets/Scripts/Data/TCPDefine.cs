@@ -162,7 +162,7 @@ public static class TCPDefine
         public string mServerDNS;
         public int mPort;
         public int mGameServerID;
-        public int mLoginKey;
+        public string mLoginKey;
         public int mWaitSeconds;
         public string mGameServerName;
     }

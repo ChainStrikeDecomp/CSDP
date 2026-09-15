@@ -255,7 +255,7 @@ public static class Inlined
         return GVar3.mSkillTableID;
     }
 
-    internal static void FUN_01968820(ref TCPDefine.ChatServerInfoStr param_1, TCPDefine.ChatServerInfoStr param_2, Dictionary<string, object> param_3)
+    internal static void FUN_01968820(ref TCPDefine.ChatServerInfoStr param_1, ref TCPDefine.ChatServerInfoStr param_2, Dictionary<string, object> param_3)
     {
         int iVar1;
         int iVar2;
@@ -284,6 +284,7 @@ public static class Inlined
             pUVar5 = param_3["result"];
             iVar4 = Convert.ToInt32(pUVar5);
             param_2.mResult = iVar4;
+            param_1.mResult = iVar4;
             if ((iVar4) == (100))
             {
                 bVar3 = param_3.ContainsKey("message");
@@ -314,8 +315,7 @@ public static class Inlined
                                 iVar4 = Convert.ToInt32(pUVar5);
                                 param_2.mGameServerID = iVar4;
                                 pUVar5 = param_3["login_key"];
-                                iVar4 = Convert.ToInt32(pUVar5);
-                                param_2.mLoginKey = iVar4;
+                                param_2.mLoginKey = pUVar5 as string;
                                 param_2.mWaitSeconds = 0;
                                 bVar3 = param_3.ContainsKey("game_server_name");
                                 if (bVar3)

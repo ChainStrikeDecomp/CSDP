@@ -152,8 +152,8 @@ public class UPCrashReport : MonoSingletonT<UPCrashReport>
         bVar1 = string.IsNullOrEmpty(value);
         if (bVar1)
         {
-            this.NJGHODDFHOI.Add(value);
-            JGFFFHHCMPB = value;
+            this.NJGHODDFHOI.Add(JHKCJFBIDOI);
+            JGFFFHHCMPB = JHKCJFBIDOI;
             this_02 = new(JGFFFHHCMPB, "custom log");
             routine = this.SendToURL(this_02);
             this.StartCoroutine(routine);
@@ -176,8 +176,8 @@ public class UPCrashReport : MonoSingletonT<UPCrashReport>
         bVar1 = string.IsNullOrEmpty(value);
         if (bVar1)
         {
-            this.NJGHODDFHOI.Add(value);
-            JGFFFHHCMPB = value;
+            this.NJGHODDFHOI.Add(JHKCJFBIDOI);
+            JGFFFHHCMPB = JHKCJFBIDOI;
             this_02 = new(JGFFFHHCMPB, KGLABNIDGKH);
             routine = this.SendToURL(this_02);
             this.StartCoroutine(routine);
@@ -348,15 +348,15 @@ public class UPCrashReport : MonoSingletonT<UPCrashReport>
             {
                 DKPPOLODFOJ = -(1);
                 this_00 = new();
+#if CSDP_EXTEND_URLS
+                this_03 = new(DecompDefine.Instance.GetReportUrl(), Encoding.UTF8.GetBytes(data), this_00);
+#else
                 this_00["Content-Type"] = "application/octet-stream";
                 this_01 = NetworkManager.Instance;
                 this_02 = this_01.GetDefaultCrypto();
                 pEVar3 = Encoding.UTF8;
                 pBVar4 = pEVar3.GetBytes(data);
                 pBVar4 = this_02.AES128Encrypt(pBVar4);
-#if CSDP_EXTEND_URLS
-                this_03 = new(DecompDefine.Instance.GetReportUrl(), pBVar4, this_00);
-#else
                 this_03 = new("https://chainstrike-crocs.qpyou.cn/reports/create", pBVar4, this_00);
 #endif
                 JHIOLEAGGEG = this_03;

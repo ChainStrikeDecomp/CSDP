@@ -7,6 +7,7 @@ using UnityEngine;
 using System.Threading;
 using static TCPDefine;
 using System.Linq;
+using System.Text;
 
 public class TCPChatClient : MonoBehaviour
 {
@@ -39,8 +40,16 @@ public class TCPChatClient : MonoBehaviour
 
     public void DisConnect()
     {
-        throw new NotImplementedException();
+        if ((this.CJDKBBEHMPP) != (null))
+        {
+            this.CJDKBBEHMPP.Close();
+            this.ANBJIOCIJAH.Clear();
+            this.Release();
+            return;
+        }
+        return;
     }
+
 
     public void Update()
     {
@@ -147,10 +156,34 @@ public class TCPChatClient : MonoBehaviour
         return;
     }
 
-    private void OnUpdateLogQueue()
+    public void OnUpdateLogQueue()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        object message;
+
+        while (true)
+        {
+            iVar1 = this.ANBJIOCIJAH.Count;
+            if ((iVar1) < (1))
+            {
+                return;
+            }
+            message = this.ANBJIOCIJAH[0];
+            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+            if ((this.ANBJIOCIJAH) == (null))
+            {
+                break;
+            }
+            this.ANBJIOCIJAH.RemoveAt(0);
+        }
     }
+
+    public void Release()
+    {
+        Destroy(this);
+        return;
+    }
+
 
     public void BeginPack(TCPDefine.PACKET_ID LDNGEAKKJFC)
     {
@@ -170,7 +203,7 @@ public class TCPChatClient : MonoBehaviour
         {
             pBVar5.Seek(0, 0);
             pBVar5 = this.HGLHPJJMGCD;
-            pBVar5.Write(0);
+            pBVar5.Write((short)0);
             pBVar5 = this.HGLHPJJMGCD;
             uVar3 = IPAddress.HostToNetworkOrder((short) LDNGEAKKJFC);
             if ((pBVar5) != (null))
@@ -206,6 +239,15 @@ public class TCPChatClient : MonoBehaviour
                 return;
             }
         }
+    }
+
+    public void PackString(string FFKGAOKGKID)
+    {
+        BinaryWriter pBVar1;
+        pBVar1 = this.HGLHPJJMGCD;
+        pBVar1.Write(IPAddress.HostToNetworkOrder(FFKGAOKGKID.Length));
+        pBVar1.Write(Encoding.UTF8.GetBytes(FFKGAOKGKID));
+        return;
     }
 
     public void PackInt64(long FFKGAOKGKID)
@@ -268,7 +310,7 @@ public class TCPChatClient : MonoBehaviour
         LingerOption this_00;
         IPAddress address;
         TcpClient this_02;
-        int iStack_48;
+        string iStack_48;
         int iStack_44;
         int iStack_38;
         int iStack_34;
@@ -389,7 +431,7 @@ public class TCPChatClient : MonoBehaviour
     public bool Initialize(ChatServerInfoStr OLPFONMJOEE)
     {
         IPAddress address;
-        int iVar2;
+        string iVar2;
         int iVar3;
         int iVar4;
         int iVar5;
@@ -438,11 +480,10 @@ public class TCPChatClient : MonoBehaviour
         pSVar10 = Inlined.FUN_01240194(auStack_34);
         string.Concat("OS IPv6 Enable : ", pSVar10);
         pSVar10 = OLPFONMJOEE.mServerDNS;
-        address = this.GDMFDEPNDII;
-        bVar8 = IPAddress.TryParse(pSVar10, out address);
+        bVar8 = IPAddress.TryParse(pSVar10, out this.GDMFDEPNDII);
         if (bVar8)
         {
-            this_04 = address;
+            this_04 = this.GDMFDEPNDII;
         }
         else
         {
@@ -450,7 +491,7 @@ public class TCPChatClient : MonoBehaviour
             this_00 = Dns.GetHostEntry(pSVar10);
             pIVar11 = this_00.AddressList;
             this_04 = pIVar11[0];
-            address = this_04;
+            this.GDMFDEPNDII = this_04;
         }
         family = this_04.AddressFamily;
         this_01 = new(family);
