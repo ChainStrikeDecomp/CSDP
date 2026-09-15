@@ -49,6 +49,9 @@ public class BundleDataManager
         pBVar2 = null;
         if (bVar1)
         {
+#if CSDP_BUNDLES_AS_TEXT
+            pBVar2 = JsonUtility.FromJson<BundleDataManager>(File.ReadAllText(BDNEBCDDBPH));
+#else
             this_01 = new(BDNEBCDDBPH);
             s = this_01.ReadToEnd();
             this_01.Close();
@@ -62,6 +65,7 @@ public class BundleDataManager
                 s = pEVar4.GetString(pBVar3, 0, pBVar3.Length);
             }
             pBVar2 = JsonUtility.FromJson<BundleDataManager>(s);
+#endif
         }
         return pBVar2;
     }

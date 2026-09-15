@@ -156,8 +156,24 @@ public class PCore : MonoSingletonT<PCore>
             this_00.CDN_BASE_URL = LNENGBAHBKI;
             pUVar2 = IHDIMAPMCNH["patch_version"];
             pSVar3 = Convert.ToString(pUVar2);
+#if CSDP_EXTEND_URLS
+            NetworkManager.Instance.SendPacket<HttpData_GetGameUrls>(new(EditorGameOption.ServerType), (response) =>
+            {
+                DecompDefine.Instance.AuthUrl = response["auth_url"] as string;
+                DecompDefine.Instance.PromotionUrl = response["promotion_url"] as string;
+                DecompDefine.Instance.ServiceUrl = response["service_url"] as string;
+                DecompDefine.Instance.CdnUrl = response["cdn_url"] as string;
+                DecompDefine.Instance.ReportUrl = response["report_url"] as string;
+
+                this_00.CDN_BASE_URL = DecompDefine.Instance.CdnUrl;
+
+                routine = this.CheckPatchInfo(pSVar3);
+                this.StartCoroutine(routine);
+            }, false);
+#else
             routine = this.CheckPatchInfo(pSVar3);
             this.StartCoroutine(routine);
+#endif
             return;
         }, false);
         return;
@@ -179,11 +195,13 @@ public class PCore : MonoSingletonT<PCore>
             this.MLALJJFMGHC = null;
         }
         pSVar2 = Patch.Path.DOWNLOAD_ARCHIVE_FULL_PATH;
+#if !CSDP_BUNDLES_AS_TEXT
         pSVar2 = string.Concat(pSVar2, "/total");
         this_00 = AssetBundle.LoadFromFile(pSVar2);
         this.MLALJJFMGHC = this_00;
         pAVar3 = this_00.LoadAsset<AssetBundleManifest>("AssetBundleManifest");
         this.OAFNIOJDFNH = pAVar3;
+#endif
         this.mEvent.Invoke(Patch.Enum.State.Complete, this.IJODANMKBLJ, null, null, null, null, null);
         return;
     }

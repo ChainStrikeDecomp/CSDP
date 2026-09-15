@@ -342,7 +342,9 @@ public class UI_Video : BaseSubUI
                     pSVar4 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
                     pSVar4 = UtilityClass.StrFormat("{0}/{1}/{2}", pSVar5, pSVar4, NODFIHIECAB);
                     pSVar5 = Application.persistentDataPath;
-#if UNITY_EDITOR
+#if CSDP_EXTEND_URLS
+                    pSVar5 = NODFIHIECAB;
+#elif UNITY_EDITOR
                     pSVar5 = UtilityClass.StrFormat("file://{0}/{1}/{2}", pSVar5, Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
 #else
                     pSVar5 = UtilityClass.StrFormat("file:///{0}/{1}/{2}", pSVar5, Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
@@ -512,14 +514,16 @@ public class UI_Video : BaseSubUI
                 pSVar10 = Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
                 pSVar2 = UtilityClass.StrFormat("{0}/{1}/{2}", pSVar2, pSVar10, NODFIHIECAB);
                 pSVar10 = Application.persistentDataPath;
-#if UNITY_EDITOR
+#if CSDP_EXTEND_URLS
+                pSVar10 = NODFIHIECAB;
+#elif UNITY_EDITOR
                 pSVar10 = UtilityClass.StrFormat("file://{0}/{1}/{2}", pSVar10, Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
 #else
                 pSVar10 = UtilityClass.StrFormat("file:///{0}/{1}/{2}", pSVar10, Path.DOWNLOAD_ARCHIVE_FOLDER_NAME, NODFIHIECAB);
 #endif
                 bVar1 = System.IO.File.Exists(pSVar2);
                 pSVar2 = pSVar10;
-                if ((!(bVar1)) && XFileManager.IsExistStreamingAsset(NODFIHIECAB))
+                if ((!(bVar1)) && !XFileManager.IsExistStreamingAsset(NODFIHIECAB))
                 {
                     pSVar2 = UtilityClass.StrFormat("Not exist Movie File: {0}", pSVar10);
                     LogClass.DebugLogWarning(pSVar2, null);

@@ -18,6 +18,8 @@ namespace Patch
         public bool mIsCompressed;
         public string mHash128;
 
+        public Form() { }
+
         public Form(FileInfo PHCIOFDAIAM, string MIGCMAOJOLF, string ODFIHABPHEM)
         {
             bool bVar1;

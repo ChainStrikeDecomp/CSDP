@@ -354,8 +354,11 @@ public class UPCrashReport : MonoSingletonT<UPCrashReport>
                 pEVar3 = Encoding.UTF8;
                 pBVar4 = pEVar3.GetBytes(data);
                 pBVar4 = this_02.AES128Encrypt(pBVar4);
-                //this_03 = new("https://chainstrike-crocs.qpyou.cn/reports/create", pBVar4, this_00);
-                this_03 = new("http://localhost:8080/reports/create", pBVar4, this_00);
+#if CSDP_EXTEND_URLS
+                this_03 = new(DecompDefine.Instance.GetReportUrl(), pBVar4, this_00);
+#else
+                this_03 = new("https://chainstrike-crocs.qpyou.cn/reports/create", pBVar4, this_00);
+#endif
                 JHIOLEAGGEG = this_03;
                 HNDLHAEMIJF = this_03;
                 DKPPOLODFOJ = 2;

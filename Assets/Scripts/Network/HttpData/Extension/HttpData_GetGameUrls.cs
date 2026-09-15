@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 
 // THIS CLASS DOES NOT EXIST IN CHAIN STRIKE OFFICIAL.
-// This exists to fill the gap left by removing Hive auth.
-public class HttpData_GetHiveAuthServer : HttpData
+// this exists to facilitate managing a private server, where the PS defines all domains (including domains normally owned by c2u, such as hive/promotion).
+public class HttpData_GetGameUrls : HttpData
 {
     private NetworkManager.ServerType LFEDPDGKNNK;
 
-    public HttpData_GetHiveAuthServer(NetworkManager.ServerType LFEDPDGKNNK) : base(true, true, true, 10.0f)
+    public HttpData_GetGameUrls(NetworkManager.ServerType LFEDPDGKNNK) : base(true, true, true, 10.0f)
     {
         base.Init();
         this.LFEDPDGKNNK = LFEDPDGKNNK;
@@ -17,7 +17,7 @@ public class HttpData_GetHiveAuthServer : HttpData
     {
         Dictionary<string, object> pDVar2;
 
-        this.GKKBDGHNDAL["api_name"] = "GetAuthServer";
+        this.GKKBDGHNDAL["api_name"] = "GetGameUrls";
         pDVar2 = this.PBMMIGPANOB;
         pDVar2["server_type"] = LFEDPDGKNNK;
         return;

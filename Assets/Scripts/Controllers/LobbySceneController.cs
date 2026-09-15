@@ -259,6 +259,9 @@ public class LobbySceneController : MonoBehaviour
                         ppSVar15 = "https://promotion.qpyou.cn/api/get/companion";
                     }
                 }
+#if CSDP_EXTEND_URLS
+                ppSVar15 = DecompDefine.Instance.GetPromotionUrl("get/companion");
+#endif
                 pSVar6 = ppSVar15;
                 pEVar11 = Encoding.UTF8;
                 var uVar12 = this_00.ToString();

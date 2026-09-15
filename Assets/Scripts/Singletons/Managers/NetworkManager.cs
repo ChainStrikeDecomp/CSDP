@@ -1059,6 +1059,13 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                                 }
                                 value = this_00.CurrentServerURL;
                                 pSVar4 = value;
+#if CSDP_EXTEND_URLS
+                                // continue to use CurrentServerURL unless the ServiceUrl has been received.
+                                if (!string.IsNullOrEmpty(DecompDefine.Instance.ServiceUrl))
+                                {
+                                    pSVar4 = DecompDefine.Instance.ServiceUrl;
+                                }
+#endif
                                 pBVar5 = this_00.MakePostData(IPFHGPNCKBM);
                                 pWVar7 = new(pSVar4, pBVar5);
                                 this_00.LKJPCJAMNKC = pWVar7;

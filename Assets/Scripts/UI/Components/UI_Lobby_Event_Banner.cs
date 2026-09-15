@@ -179,6 +179,9 @@ public class UI_Lobby_Event_Banner : MonoBehaviour
                             ppSVar18 = "https://promotion.qpyou.cn/api/banner";
                         }
                     }
+#if CSDP_EXTEND_URLS
+                    ppSVar18 = DecompDefine.Instance.GetPromotionUrl("banner");
+#endif
                     pSVar6 = ppSVar18;
                     pEVar14 = Encoding.UTF8;
                     var uVar15 = this_02.ToString();

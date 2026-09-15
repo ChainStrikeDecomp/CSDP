@@ -2436,7 +2436,8 @@ public class UI_Lobby : BaseMainUI
             pLVar35.Add(pUVar28_Button);
             pDVar40_Button = this.JGGOHPAKBPG[iVar65];
             pLVar57 = pDVar40_Button.onClick;
-            EventDelegate.Set(pLVar57, () => ClickMenuList((MENU_TYPE) iVar65));
+            var item = (MENU_TYPE)iVar65;
+            EventDelegate.Set(pLVar57, () => ClickMenuList(item));
             pLVar36 = this.KJGGKGDFGDE;
             pDVar40_Button = this.JGGOHPAKBPG[iVar65];
             pTVar21 = pDVar40_Button.transform;
@@ -2517,7 +2518,8 @@ public class UI_Lobby : BaseMainUI
                 pLVar35.Add(pUVar28_Button);
                 pDVar40_Button = this.FLILEHHCOHP[iVar65];
                 pLVar57 = pDVar40_Button.onClick;
-                EventDelegate.Set(pLVar57, () => ClickNoticeList((NOTICE_TYPE)iVar65));
+                var item = (NOTICE_TYPE)iVar65;
+                EventDelegate.Set(pLVar57, () => ClickNoticeList(item));
                 pLVar36 = this.IHDBONANKKN;
                 pDVar40_Button = this.FLILEHHCOHP[iVar65];
                 pTVar21 = pDVar40_Button.transform;

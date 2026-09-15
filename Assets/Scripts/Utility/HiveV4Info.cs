@@ -85,10 +85,17 @@ public static class HiveV4Info
 
     internal static void SetHiveServerInfo(NetworkManager.ServerType LFEDPDGKNNK) 
     {
-        NetworkManager.Instance.SendPacket(new HttpData_GetHiveAuthServer(LFEDPDGKNNK), (result) =>
+        if (string.IsNullOrEmpty(DecompDefine.Instance.AuthUrl))
         {
-            AuthV4.HiveAuthServer = result["auth_url"] as string;
-        }, false);
+            NetworkManager.Instance.SendPacket(new HttpData_GetGameUrls(LFEDPDGKNNK), (result) =>
+            {
+                AuthV4.HiveAuthServer = result["auth_url"] as string;
+            }, false);
+        }
+        else
+        {
+            AuthV4.HiveAuthServer = DecompDefine.Instance.AuthUrl;
+        }
 
         ServerType = LFEDPDGKNNK;
     }

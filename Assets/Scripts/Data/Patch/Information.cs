@@ -1,3 +1,4 @@
+using MiniJSON;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -61,6 +62,31 @@ namespace Patch
 
         public static Information DeserializeFromFile(string BDNEBCDDBPH)
         {
+#if CSDP_BUNDLES_AS_TEXT
+            Information pIVar2 = new();
+
+            var information = Json.Deserialize(File.ReadAllText(BDNEBCDDBPH)) as Dictionary<string, object>;
+            if (information != null && information.ContainsKey("files"))
+            {
+                var allFiles = information["files"] as List<object>;
+                foreach (var fileObj in allFiles)
+                {
+                    var file = fileObj as Dictionary<string, object>;
+                    var form = new Form()
+                    {
+                        mName = file["mName"] as string,
+                        mVersion = file["mVersion"] as string,
+                        mHash = file["mHash"] as string,
+                        mSize = Convert.ToInt64(file["mSize"]),
+                        mIsCompressed = false,
+                        mHash128 = file["mHash128"] as string
+                    };
+                    pIVar2.AddForm(form);
+                }
+            }
+
+            return pIVar2;
+#else
             FileStream this_fs;
             BinaryFormatter this_00;
             Information pIVar2;
@@ -74,6 +100,7 @@ namespace Patch
             pIVar2 = this_00.Deserialize(this_fs) as Information;
             this_fs.Dispose();
             return pIVar2;
+#endif
         }
 
         public Form GetForm(string IBNNNEKJJJF)

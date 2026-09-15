@@ -55,6 +55,15 @@ public class UI_Collection_Effect_Popup_Cha : UI_Collection_Effect_Popup
         return;
     }
 
+    public override void ClickX()
+    {
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Collection_Effect_Popup_Cha);
+        return;
+    }
+
     public void StatChangeClick()
     {
         UIManager this_00;

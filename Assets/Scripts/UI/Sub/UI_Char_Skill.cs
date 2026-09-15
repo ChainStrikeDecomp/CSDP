@@ -75,7 +75,7 @@ public class UI_Char_Skill : BaseSubUI
             pUVar3 = pTVar2.GetComponent<UISprite>();
             pUVar3.bottomAnchor.absolute = (pUVar3.bottomAnchor.absolute) + (-(0x2a));
         }
-        this.Awake();
+        base.Awake();
         pTVar2 = this.transform;
         pTVar2 = pTVar2.Find("Btn_x");
         var pUVar3_1 = pTVar2.GetComponent<UIButton>();

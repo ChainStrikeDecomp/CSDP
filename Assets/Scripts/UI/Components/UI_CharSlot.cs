@@ -278,8 +278,7 @@ public class UI_CharSlot : MonoBehaviour
         this.OOEDPDKLLFK = NNKJNLIBJIB;
         this.BDMIMLODFIC = LBCOAPPDJKC;
         aEStack_110 = this._HJFDJPOFPHH_k__BackingField;
-        GStack_298 = new();
-        uVar6 = aEStack_110.Equals(GStack_298);
+        uVar6 = aEStack_110.Equals(new CharacterObj());
         pUVar10 = this._BLCHACJAOBB_k__BackingField;
         if (!uVar6)
         {

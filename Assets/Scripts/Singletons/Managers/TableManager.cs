@@ -2542,6 +2542,18 @@ Load_LocalTableData_Binary_Top:
             bVar2 = EditorGameOption.IsLoadCdn;
             if (bVar2)
             {
+#if CSDP_BUNDLES_AS_TEXT
+                var fileName = NKHOBNCEKHD.Replace("Table/", "");
+                var filePath = $"{Application.persistentDataPath}/AssetBundles/{fileName}.txt";
+                if (!File.Exists(filePath))
+                {
+                    UtilityClass.DeviceTestLogger("LoadCsvData: asset failed to load", NKHOBNCEKHD);
+                    return null;
+                }
+                pSVar3 = File.ReadAllText(filePath);
+                pSVar7 = UtilityClass.LoadCSV(pSVar3);
+                return pSVar7;
+#else
                 pOVar4 = PHelper.LoadAsset(NKHOBNCEKHD) as TextAsset;
                 bVar2 = pOVar4 != null;
                 if (!(bVar2))
@@ -2558,6 +2570,7 @@ Load_LocalTableData_Binary_Top:
                 pSVar3 = pEVar6.GetString(pBVar5, 0, pBVar5.Length);
                 pSVar7 = UtilityClass.LoadCSV(pSVar3);
                 return pSVar7;
+#endif
             }
             pSVar3 = UtilityClass.MakeTableResPath(NKHOBNCEKHD);
         }
@@ -14612,6 +14625,34 @@ Load_LocalTableData_Binary_Top:
                     GDAPOOBHGNI = pSVar19;
                     pSVar19 = Application.persistentDataPath;
                     iVar1 = (int)piVar18;
+#if CSDP_BUNDLES_AS_TEXT
+                    if (iVar1 == 70 || iVar1 == 71 || iVar1 == 72 || iVar1 == 73 || iVar1 == 74)
+                    {
+                        pSVar20 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
+                        pSVar12 = GDAPOOBHGNI.ToLower();
+                        pSVar8.AppendFormat("{0}/{1}/{2}.bytes", pSVar19, pSVar20, pSVar12);
+                        pSVar8 = ACAJLFHPPNB;
+                        iVar6 = pSVar8.Length;
+                        pSVar8.Remove(0, iVar6);
+                        pSVar8 = ACAJLFHPPNB;
+                        pSVar19 = Application.persistentDataPath;
+                        pSVar20 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
+                        pSVar12 = GDAPOOBHGNI.ToLower();
+                        pSVar8.AppendFormat("{0}/{1}/{2}.bytes", pSVar19, pSVar20, pSVar12);
+                    }
+                    else
+                    {
+                        pSVar20 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
+                        pSVar12 = GDAPOOBHGNI.ToLower();
+                        pSVar8.AppendFormat("{0}/{1}/{2}.txt", pSVar19, pSVar20, pSVar12);
+                        pSVar8 = ACAJLFHPPNB;
+                        iVar6 = pSVar8.Length;
+                        pSVar8.Remove(0, iVar6);
+                        pSVar8 = ACAJLFHPPNB;
+                        pSVar19 = GDAPOOBHGNI.ToLower();
+                        pSVar8.AppendFormat("Table/{0}", pSVar19);
+                    }
+#else
                     if (iVar1 == 70 || iVar1 == 71 || iVar1 == 72 || iVar1 == 73 || iVar1 == 74)
                     {
                         pSVar20 = Patch.Path.DOWNLOAD_ARCHIVE_FOLDER_NAME;
@@ -14638,6 +14679,7 @@ Load_LocalTableData_Binary_Top:
                         pSVar19 = GDAPOOBHGNI.ToLower();
                         pSVar8.AppendFormat("Table/{0}", pSVar19);
                     }
+#endif
                     pSVar8 = IOEIOJKAPIP;
                     pSVar19 = pSVar8.ToString();
                     bVar5 = File.Exists(pSVar19);

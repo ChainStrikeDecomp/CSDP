@@ -265,7 +265,7 @@ public class UI_Char_Equip : BaseSubUI
         pTVar4 = pTVar4.Find("UI_Char_Equip_Btn_Costume");
         var pUVar10_bt = pTVar4.GetComponent<UIButton>();
         EventDelegate.Set(pUVar10_bt.onClick, ClickCostumeInventory);
-        pTVar4 = pUVar10.transform;
+        pTVar4 = pUVar10_bt.transform;
         pTVar4 = pTVar4.Find("Label_Arti");
         pUVar12 = pTVar4.GetComponent<UILabel>();
         pTVar13 = TableManager.Instance;
