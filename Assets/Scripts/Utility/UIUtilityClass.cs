@@ -5203,4 +5203,38 @@ public class UIUtilityClass
         }
         return;
     }
+
+    public static bool IsMaxSkillLv(CharacterObj EANLOPNHBIE)
+    {
+        int iVar1;
+        TableManager pTVar2;
+        int uVar4;
+        int[] pIVar5;
+        CharacterTableStr GStack_1c0;
+        CharacterTableStr GStack_108;
+
+        GStack_108 = new();
+        pTVar2 = TableManager.Instance;
+        GStack_1c0 = pTVar2.GetCharacterTable(EANLOPNHBIE.mID);
+        GStack_108 = GStack_1c0;
+        iVar1 = Inlined.FUN_01a258dc(GStack_108);
+        if ((0) < (iVar1))
+        {
+            uVar4 = 0;
+            do
+            {
+                pTVar2 = TableManager.Instance;
+                iVar1 = Inlined.FUN_01a259a0(GStack_108, uVar4, out var _);
+                var GStack_1c0_1 = pTVar2.GetSkillTable(iVar1);
+                pIVar5 = EANLOPNHBIE.mSkillLevels;
+                if ((pIVar5[uVar4]) < (GStack_1c0_1.mMaxLevel))
+                {
+                    return false;
+                }
+                uVar4 = (uVar4) + (1);
+                iVar1 = Inlined.FUN_01a258dc(GStack_108);
+            } while ((uVar4) < (iVar1));
+        }
+        return true;
+    }
 }

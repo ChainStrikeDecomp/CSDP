@@ -65,33 +65,85 @@ public class UI_UPDragScrollViewReuse : MonoBehaviour
         return;
     }
 
-    public void Start()
+    public void Start() => FindScrollView();
+
+    public void OnPress(bool FEGBMANHPHM)
     {
         bool bVar1;
-        UI_UPScrollViewReuse y;
+        GameObject KPABBBGBLAP;
         Transform AFLMBLNFPKE;
         UI_UPScrollViewReuse pUVar2;
+        UI_UPScrollViewReuse x;
+        UI_UPScrollViewReuse ppUVar3;
 
-        AFLMBLNFPKE = this.LCCDGAHOAKI;
-        y = NGUITools.FindInParents<UI_UPScrollViewReuse>(AFLMBLNFPKE);
-        pUVar2 = this.scrollView;
-        bVar1 = pUVar2 == null;
-        if (bVar1)
-        {
-            this.scrollView = y;
-        }
-        else
+        if ((this.KDJPGHAGJDC) != (false))
         {
             pUVar2 = this.scrollView;
-            bVar1 = pUVar2 == y;
-            if (!(bVar1))
+            x = this.LAGJNKBEMFJ;
+            bVar1 = x != pUVar2;
+            if (bVar1)
             {
+                this.KDJPGHAGJDC = false;
                 this.LAGJNKBEMFJ = this.scrollView;
+            }
+        }
+        ppUVar3 = this.scrollView;
+        pUVar2 = ppUVar3;
+        bVar1 = pUVar2 != null;
+        if ((bVar1) && this.enabled)
+        {
+            KPABBBGBLAP = this.gameObject;
+            bVar1 = NGUITools.GetActive(KPABBBGBLAP);
+            if (bVar1)
+            {
+                ppUVar3.Press(FEGBMANHPHM);
+                if ((!(FEGBMANHPHM)) && ((this.KDJPGHAGJDC) != (false)))
+                {
+                    AFLMBLNFPKE = this.LCCDGAHOAKI;
+                    pUVar2 = NGUITools.FindInParents<UI_UPScrollViewReuse>(AFLMBLNFPKE);
+                    ppUVar3 = pUVar2;
+                    this.LAGJNKBEMFJ = pUVar2;
+                }
+            }
+        }
+        return;
+    }
+
+    public void OnDrag(Vector2 PKHIOAGJNOA)
+    {
+        bool bVar1;
+        UI_UPScrollViewReuse exists;
+
+        exists = this.scrollView;
+        bVar1 = exists != null;
+        if (bVar1)
+        {
+            bVar1 = NGUITools.GetActive(this);
+            if (bVar1)
+            {
+                this.scrollView.Drag();
                 return;
             }
         }
-        this.KDJPGHAGJDC = true;
-        this.LAGJNKBEMFJ = this.scrollView;
+        return;
+    }
+
+    public void OnScroll(float PKHIOAGJNOA)
+    {
+        bool bVar1;
+        UI_UPScrollViewReuse exists;
+
+        exists = this.scrollView;
+        bVar1 = exists != null;
+        if (bVar1)
+        {
+            bVar1 = NGUITools.GetActive(this);
+            if (bVar1)
+            {
+                this.scrollView.Scroll(PKHIOAGJNOA);
+                return;
+            }
+        }
         return;
     }
 }

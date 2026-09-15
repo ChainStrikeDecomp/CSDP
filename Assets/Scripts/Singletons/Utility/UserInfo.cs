@@ -4909,4 +4909,77 @@ public class UserInfo : SingletonT<UserInfo>
         pGVar9 = this_02.ToArray();
         return pGVar9;
     }
+
+    public List<CharacterObj> UpdateCharacterAll(List<object> EKPMONBKLDC)
+    {
+        int KLNBJIGCNCJ;
+        int uVar3;
+        EPvPCharacterType iVar4;
+        int iVar5;
+        List<CharacterObj> this_00;
+        Dictionary<string, object> GDCDAPAAKAG;
+        Dictionary<string, object> DKKDMENOGNE;
+        Dictionary<int, List<int>> ACOPOLGGMPD;
+        List<int> pLVar6;
+        TableManager this_01;
+        long lVar8;
+        int index;
+
+        this_00 = new();
+        index = 0;
+        do
+        {
+            iVar5 = EKPMONBKLDC.Count;
+            if ((iVar5) <= (index))
+            {
+                return this_00;
+            }
+            GDCDAPAAKAG = EKPMONBKLDC[index] as Dictionary<string, object>;
+            DKKDMENOGNE = EKPMONBKLDC[index] as Dictionary<string, object>;
+            ACOPOLGGMPD = ServerObjectParser.CharGroupIDDirectionSetting(DKKDMENOGNE);
+            var auStack_290 = ServerObjectParser.ParseCharacterObj(GDCDAPAAKAG, ACOPOLGGMPD);
+            iVar4 = auStack_290.mChar_type;
+            uVar3 = auStack_290.mLevel;
+            KLNBJIGCNCJ = auStack_290.mID;
+            var auStack_120 = auStack_290;
+            this_00.Add(auStack_120);
+            if ((iVar4) == EPvPCharacterType.CHARACTER)
+            {
+                var auStack_400 = auStack_120;
+                pLVar6 = this.GetMyCharDirection(auStack_400);
+                var auStack_4c0 = auStack_400;
+                auStack_4c0.mDirectionList = pLVar6;
+                this.UpdateCharDictInfo(auStack_4c0);
+                lVar8 = this.BBAJDKOKOEO.mUserId;
+                if (((lVar8) < (1)) || ((this.ALLJPPADCJC.mUserId) == (lVar8)))
+                {
+                    this_01 = TableManager.Instance;
+                    var auStack_120_1 = this_01.GetCharacterTable(KLNBJIGCNCJ);
+                    if (((auStack_120_1.mGrade) == (4)) && ((uVar3) == auStack_120_1.mMaxLevel))
+                    {
+                        Achievement.Clear(0x16);
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public void SetCostumeMaxNum(int PKDMEJBCGEI)
+    {
+        this.ALLJPPADCJC.mCostumeSlotNum = PKDMEJBCGEI;
+        return;
+    }
+
+    public void SetEquipMaxNum(int PKDMEJBCGEI)
+    {
+        this.ALLJPPADCJC.mEquipmentSlotNum = PKDMEJBCGEI;
+        return;
+    }
+
+    public void SetRelicMaxNum(int PKDMEJBCGEI)
+    {
+        this.ALLJPPADCJC.mRelicSlotNum = PKDMEJBCGEI;
+        return;
+    }
 }

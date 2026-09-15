@@ -608,4 +608,127 @@ public class UI_Char_Enchant_List_Char : BaseSubUI
         return bVar1;
     }
 
+    public void GetNextEnchant_RemainExp(CharacterObj EANLOPNHBIE, ref int BKAEDABANFG, ref int FILNDOEFHBM)
+    {
+        bool bVar2;
+        int iVar3;
+        TableManager pTVar4;
+        int NIFONIMPPDO;
+        int iVar6;
+        int iVar7;
+        int uVar8;
+        UI_Char_Enchant_MatSlot[] pUVar10;
+        GameTableDataStr GVar11;
+        CharacterObj GStack_1d8;
+        CharacterTableStr GStack_118;
+
+        pTVar4 = TableManager.Instance;
+        GStack_118 = pTVar4.GetCharacterTable(EANLOPNHBIE.mID);
+        uVar8 = 0;
+        iVar7 = 0;
+        NIFONIMPPDO = GStack_118.mGrade;
+        while (true)
+        {
+            if ((this.BKMNMLCLMEJ.Length) <= (uVar8))
+            {
+                BKAEDABANFG = EANLOPNHBIE.mEnchant_level;
+                FILNDOEFHBM = (EANLOPNHBIE.mEnchant_exp) + (iVar7);
+                pTVar4 = TableManager.Instance;
+                if ((pTVar4) != (null))
+                {
+                    var GStack_118_1 = pTVar4.GetCharGradeTable(GStack_118.mBorn_grade, NIFONIMPPDO, GStack_118.mAttackRangeTableID, GStack_118.mLegendType);
+                    iVar7 = BKAEDABANFG;
+                    if ((iVar7) != (5))
+                    {
+                        iVar6 = FILNDOEFHBM;
+                        do
+                        {
+                            if ((iVar6) < (GStack_118_1.mEnchant_total_exp))
+                            {
+                                return;
+                            }
+                            BKAEDABANFG = (iVar7) + (1);
+                            iVar6 = (FILNDOEFHBM) - (GStack_118_1.mEnchant_total_exp);
+                            FILNDOEFHBM = iVar6;
+                            iVar7 = BKAEDABANFG;
+                        } while ((iVar7) != (5));
+                    }
+                    FILNDOEFHBM = 0;
+                    return;
+                }
+            }
+            pUVar10 = this.BKMNMLCLMEJ;
+            if ((pUVar10.Length) <= (uVar8))
+            {
+                break;
+            }
+            GStack_1d8 = pUVar10[uVar8]._HJFDJPOFPHH_k__BackingField;
+            bVar2 = this.IsEmptyCharObj(GStack_1d8);
+            if (!(bVar2))
+            {
+                pTVar4 = TableManager.Instance;
+                pUVar10 = this.BKMNMLCLMEJ;
+                GStack_118 = pTVar4.GetCharacterTable(pUVar10[uVar8]._HJFDJPOFPHH_k__BackingField.mID);
+                var bVar1 = GStack_118.mGrade;
+                var uVar9 = GStack_118.mMaterial_type;
+                if (uVar9 != EMATERIAL_TYPE.SKILL && uVar9 != EMATERIAL_TYPE.SKILL_4 && uVar9 != EMATERIAL_TYPE.LEGEND_SKILL)
+                {
+                    pTVar4 = TableManager.Instance;
+                    iVar3 = pTVar4.GetCharEnchantExp(GStack_118.mBorn_grade, NIFONIMPPDO, GStack_118.mAttackRangeTableID, bVar1, GStack_118.mLegendType);
+                    if ((uVar9) == EMATERIAL_TYPE.AWAKEN_FLORA)
+                    {
+                        pTVar4 = TableManager.Instance;
+                        GVar11 = pTVar4.GetGameInfo(0x495d5, 0);
+                        iVar3 = (iVar3) * (GVar11.mValue01);
+                    }
+                    iVar7 = (iVar3) + (iVar7);
+                }
+            }
+            uVar8 = (uVar8) + (1);
+        }
+    }
+
+    public void UpdateContents()
+    {
+        GameDefine.ESORT_ORDER LGEMNOIOBAB;
+        GameDefine.ESORT_DIRECTION NJCBOPDJKFA;
+        UserInfo pUVar1;
+        string LNENGBAHBKI;
+        UILabel this_00;
+        int local_114;
+        UserInfoObj GStack_110;
+
+        pUVar1 = UserInfo.Instance;
+        LGEMNOIOBAB = pUVar1.LoadSortOrder(GameDefine.ECHARACTER_MATERIAL_TYPE.MATERIAL);
+        pUVar1 = UserInfo.Instance;
+        NJCBOPDJKFA = pUVar1.LoadSortDirection(GameDefine.ECHARACTER_MATERIAL_TYPE.MATERIAL);
+        this.RefreshChars(LGEMNOIOBAB, NJCBOPDJKFA);
+        this_00 = this.GFMDDLDONNG;
+        pUVar1 = UserInfo.Instance;
+        GStack_110 = pUVar1.UserInfoObj;
+        local_114 = GStack_110.mCharSlotNum;
+        LNENGBAHBKI = UtilityClass.StrFormat_1("{0}/{1}", this.LENJKMBMMPE.Length, local_114);
+        this_00.text = LNENGBAHBKI;
+        return;
+    }
+
+    public bool Show()
+    {
+        bool bVar1;
+        GameObject pGVar2;
+
+        pGVar2 = this.gameObject;
+        bVar1 = pGVar2.activeSelf;
+        if (bVar1)
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            pGVar2 = this.gameObject;
+            bVar1 = true;
+            UtilityClass.SetActiveSafe(pGVar2, true);
+        }
+        return bVar1;
+    }
 }

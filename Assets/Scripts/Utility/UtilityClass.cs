@@ -1740,4 +1740,16 @@ public static class UtilityClass
         return this_00;
     }
 
+    public static BattlePawnStatStr GetStat_Enchant_For_UI(int ODPHBOANMFA, int ODIBFCIBNMM)
+    {
+        TableManager this_00;
+
+        if ((ODIBFCIBNMM) == (0))
+        {
+            return new();
+        }
+        this_00 = TableManager.Instance;
+        return this_00.GetCharStat_Enchant_For_UI(ODPHBOANMFA, ODIBFCIBNMM);
+    }
+
 }

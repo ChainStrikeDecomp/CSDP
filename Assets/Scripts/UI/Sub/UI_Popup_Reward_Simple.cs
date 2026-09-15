@@ -110,6 +110,7 @@ public class UI_Popup_Reward_Simple : BaseSubUI
                 pTVar10 = TableManager.Instance;
                 var auStack_580 = pTVar10.GetCharacterTable(auStack_350_1.mCharObj.mID);
                 pSVar14 = auStack_580.mCharNameStr;
+                pGVar9 = this_01.gameObject;
                 break;
             case EGAME_GOODS_TYPE.ITEM:
                 auStack_350_1 = this_07[0];
@@ -272,10 +273,10 @@ public class UI_Popup_Reward_Simple : BaseSubUI
                     auStack_350_1 = this_07[0];
                     iVar3 = auStack_350_1.mItemObj.mCount;
                 }
+                pGVar9 = this_03.gameObject;
                 pSVar14 = auStack_350_2.mNameDesStr;
                 break;
         }
-        pGVar9 = this_01.gameObject;
         UtilityClass.SetActiveSafe(pGVar9, true);
         pTVar8 = this.LOOBBJGDEEF.Find("Background/Label_Contents");
         this_04 = pTVar8.GetComponent<UILabel>();

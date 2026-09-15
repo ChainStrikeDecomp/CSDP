@@ -2436,4 +2436,20 @@ public static class Inlined
     {
         return param_1 % param_2;
     }
+
+    internal static void FUN_02662728(Vector3 param_1, Vector3 param_2, ref Plane param_3)
+    {
+        var rhs = param_2;
+        var VVar2 = param_1;
+        VVar2 = VVar2.normalized;
+        param_3.normal = VVar2;
+        param_3.distance = Vector3.Dot(VVar2, rhs);
+    }
+
+    internal static void FUN_031e9980(float param_1, float param_2, float param_3, ref Vector3 param_4)
+    {
+        param_4.x = param_4.x * param_1;
+        param_4.y = param_4.y * param_1;
+        param_4.z = param_4.z * param_1;
+    }
 }

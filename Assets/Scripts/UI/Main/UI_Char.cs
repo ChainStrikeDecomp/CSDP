@@ -15,7 +15,7 @@ public class UI_Char : BaseMainUI
     private GameDefine.CharacterObj[] FKMGCHPHCGI;
     private GameDefine.CharacterObj[] NFKHINPLFNP;
     private List<int> EJEFAFPMMDD;
-    private GameDefine.CharacterObj FNFGNLGLPEC;
+    public GameDefine.CharacterObj FNFGNLGLPEC;
     private Dictionary<eTAB, UIToggle> IAEDJENNPEH;
     private UILabel HMGMLAPEKHK;
     private UILabel NINOHNADIDD;
@@ -305,7 +305,6 @@ public class UI_Char : BaseMainUI
 
     public Dictionary<eTAB, UIToggle> InitTabs()
     {
-        object this_00;
         Dictionary<eTAB, UIToggle> this_01;
         Transform pTVar1;
         UILabel pUVar4;
@@ -317,7 +316,6 @@ public class UI_Char : BaseMainUI
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("UI_Tab/Btn_Tab1");
         var pOVar2 = pTVar1.GetComponent<UIToggle>();
-        // pOVar2
         EventDelegate.Add(pOVar2.onChange, () =>
         {
             bool bVar1;
@@ -348,13 +346,13 @@ public class UI_Char : BaseMainUI
         this_01.Add(eTAB.INFO, pOVar2);
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("UI_Tab/Btn_Tab2");
-        pOVar2 = pTVar1.GetComponent<UIToggle>();
-        EventDelegate.Add(pOVar2.onChange, () =>
+        var pOVar2_1 = pTVar1.GetComponent<UIToggle>();
+        EventDelegate.Add(pOVar2_1.onChange, () =>
         {
             bool bVar1;
             UIManager this_00;
 
-            bVar1 = pOVar2.value;
+            bVar1 = pOVar2_1.value;
             if (bVar1)
             {
                 this.ShowArea(UI_Char.eTAB.GROW);
@@ -364,23 +362,22 @@ public class UI_Char : BaseMainUI
             this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Char_Grow);
             return;
         });
-        pTVar1 = pOVar2.transform;
+        pTVar1 = pOVar2_1.transform;
         pTVar1 = pTVar1.Find("Checkmark/Label");
         pUVar4 = pTVar1.GetComponent<UILabel>();
         pTVar5 = TableManager.Instance;
         pSVar6 = pTVar5.GetDescription("guardianmanage_0128");
         pUVar4.text = pSVar6;
-        pTVar1 = pOVar2.transform;
+        pTVar1 = pOVar2_1.transform;
         pTVar1 = pTVar1.Find("Background/Label");
         pUVar4 = pTVar1.GetComponent<UILabel>();
         pTVar5 = TableManager.Instance;
         pSVar6 = pTVar5.GetDescription("guardianmanage_0128");
         pUVar4.text = pSVar6;
-        this_01.Add(eTAB.GROW, pOVar2);
+        this_01.Add(eTAB.GROW, pOVar2_1);
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("UI_Tab/Btn_Tab3");
         pUVar7 = pTVar1.GetComponent<UIToggle>();
-        // pUVar7
         EventDelegate.Add(pUVar7.onChange, () =>
         {
             bool bVar1;
@@ -988,24 +985,227 @@ public class UI_Char : BaseMainUI
         return bVar1;
     }
 
-    private void ClickAddToAwakenList(GameDefine.CharacterObj EANLOPNHBIE)
+    public void ClickAddToAwakenList(CharacterObj EANLOPNHBIE)
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        int iVar3;
+        TableManager pTVar5;
+        IEnumerator routine;
+        UIManager pUVar7;
+        UI_Char_Awaken_Flora this_00;
+        int index;
+        List<CharacterObj> pLVar9;
+        GameTableDataStr GVar10;
+        CharacterTableStr GStack_358;
+        CharacterTableStr GStack_2a0;
+        CharacterObj GStack_1e0;
+
+        GStack_1e0 = EANLOPNHBIE;
+        bVar2 = this.IsExists(GStack_1e0);
+        if (bVar2)
+        {
+            pLVar9 = this.OKOBNJGPJHM;
+            var auStack_120 = EANLOPNHBIE;
+            pLVar9.Remove(auStack_120);
+            pTVar5 = TableManager.Instance;
+            var auStack_120_1 = pTVar5.GetCharacterTable(EANLOPNHBIE.mID);
+            var grade = auStack_120_1.mGrade;
+            pLVar9 = this.OKOBNJGPJHM;
+            bVar2 = pLVar9.Exists((LGMPNDOONNL) =>
+            {
+                TableManager this_00;
+                CharacterTableStr GStack_e8;
+                this_00 = TableManager.Instance;
+                GStack_e8 = this_00.GetCharacterTable(LGMPNDOONNL.mID);
+                return (grade) < (GStack_e8.mGrade);
+            });
+            if (!(bVar2))
+            {
+                var biggestGrade = 0;
+                index = 0;
+                EANLOPNHBIE = this.FNFGNLGLPEC;
+                while (true)
+                {
+                    iVar3 = this.OKOBNJGPJHM.Count;
+                    if ((iVar3) <= (index))
+                    {
+                        break;
+                    }
+                    pTVar5 = TableManager.Instance;
+                    auStack_120 = this.OKOBNJGPJHM[index];
+                    GStack_2a0 = pTVar5.GetCharacterTable(auStack_120.mID);
+                    biggestGrade = GStack_2a0.mGrade;
+                    pLVar9 = this.OKOBNJGPJHM;
+                    bVar2 = pLVar9.Exists((LGMPNDOONNL) =>
+                    {
+                        TableManager this_00;
+                        CharacterTableStr GStack_e8;
+                        this_00 = TableManager.Instance;
+                        GStack_e8 = this_00.GetCharacterTable(LGMPNDOONNL.mID);
+                        return (biggestGrade) < (GStack_e8.mGrade);
+                    });
+                    if (!(bVar2))
+                    {
+                        auStack_120 = this.OKOBNJGPJHM[index];
+                        EANLOPNHBIE = auStack_120;
+                    }
+                    index = (index) + (1);
+                }
+                auStack_120 = EANLOPNHBIE;
+                routine = this.Set3dChar(auStack_120, true);
+                this.StartCoroutine(routine);
+            }
+        }
+        else
+        {
+            iVar3 = this.OKOBNJGPJHM.Count;
+            pTVar5 = TableManager.Instance;
+            GVar10 = pTVar5.GetGameInfo(0x495d6, 0);
+            if ((GVar10.mValue01) <= (iVar3))
+            {
+                return;
+            }
+            pLVar9 = this.OKOBNJGPJHM;
+            var auStack_120 = EANLOPNHBIE;
+            pLVar9.Add(auStack_120);
+            pTVar5 = TableManager.Instance;
+            var auStack_120_1 = pTVar5.GetCharacterTable(EANLOPNHBIE.mID);
+            pTVar5 = TableManager.Instance;
+            GStack_358 = pTVar5.GetCharacterTable(this.FNFGNLGLPEC.mID);
+            if ((auStack_120_1.mGrade) <= (GStack_358.mGrade))
+            {
+                iVar3 = this.OKOBNJGPJHM.Count;
+                if ((iVar3) != (1))
+                {
+                    goto LAB_019a5970;
+                }
+            }
+            this.FNFGNLGLPEC = EANLOPNHBIE;
+            auStack_120 = EANLOPNHBIE;
+            routine = this.Set3dChar(auStack_120, true);
+            this.StartCoroutine(routine);
+        }
+    LAB_019a5970:
+        pUVar7 = UIManager.Instance;
+        this_00 = pUVar7.GetSubUI(UIManager.eSUB_UI.UI_Char_Awaken_Flora) as UI_Char_Awaken_Flora;
+        bVar2 = this_00 == null;
+        if (bVar2)
+        {
+            pUVar7 = UIManager.Instance;
+            this_00 = pUVar7.CreateSubUI(UIManager.eSUB_UI.UI_Char_Awaken_Flora) as UI_Char_Awaken_Flora;
+            pLVar9 = this.OKOBNJGPJHM;
+            this_00.SetCheckedFlora(pLVar9);
+            if ((this.OKANNJAGFLH) != (null))
+            {
+                this.OKANNJAGFLH.UpdateSlotDatas(this.NFKHINPLFNP.Length);
+                return;
+            }
+        }
+        else
+        {
+            pLVar9 = this.OKOBNJGPJHM;
+            if ((this_00) != (null))
+            {
+                this_00.SetCheckedFlora(pLVar9);
+                if ((this.OKANNJAGFLH) != (null))
+                {
+                    this.OKANNJAGFLH.UpdateSlotDatas(this.NFKHINPLFNP.Length);
+                    return;
+                }
+            }
+        }
     }
 
-    private void ClickChar(GameDefine.CharacterObj EANLOPNHBIE)
+    public void ClickChar(CharacterObj EANLOPNHBIE)
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        UIManager pUVar3;
+        UI_Char_Conversion_Popup this_00;
+        CharacterObj EANLOPNHBIE_00;
+        CharacterObj GStack_280;
+        CharacterObj GStack_100;
+
+        pUVar3 = UIManager.Instance;
+        pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Collection_Effect_Popup_Cha);
+        this.CheckNewChar(EANLOPNHBIE.mUID);
+        GStack_100 = EANLOPNHBIE;
+        EANLOPNHBIE_00 = GStack_100;
+        this.SetSelectedChar(EANLOPNHBIE_00, true);
+        this.RefreshArea();
+        pUVar3 = UIManager.Instance;
+        bVar2 = pUVar3.IsExistSubUI(UIManager.eSUB_UI.UI_Char_Conversion_Popup);
+        if (bVar2)
+        {
+            pUVar3 = UIManager.Instance;
+            this_00 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Char_Conversion_Popup) as UI_Char_Conversion_Popup;
+            var auStack_1c0 = EANLOPNHBIE;
+            GStack_280 = auStack_1c0;
+            this_00.ClickChar(GStack_280);
+        }
+        return;
     }
 
-    private void ClickSlotExpand(GameDefine.CharacterObj EANLOPNHBIE)
+    public void ClickSlotExpand(CharacterObj EANLOPNHBIE)
     {
-        throw new NotImplementedException();
+        UserInfo this_00;
+        TableManager pTVar2;
+        UIManager this_01;
+        UI_Char_SlotExpand this_02;
+        CommonMessageBox this_03;
+        string NIALLLEJJJA;
+        GameTableDataStr GVar5;
+        UserInfoObj GStack_108;
+
+        this_00 = UserInfo.Instance;
+        GStack_108 = this_00.UserInfoObj;
+        pTVar2 = TableManager.Instance;
+        GVar5 = pTVar2.GetGameInfo(0x49446, 0);
+        if ((GStack_108.mCharSlotNum) < (GVar5.mValue01))
+        {
+            this_01 = UIManager.Instance;
+            this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Char_SlotExpand) as UI_Char_SlotExpand;
+            this_02.Init(UI_Char_SlotExpand.eSTATE.CHAR);
+        }
+        else
+        {
+            this_03 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("guardianmanage_0018");
+            this_03.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        }
+        return;
     }
 
-    private void ShowPlayerInfo(GameDefine.CharacterObj EANLOPNHBIE)
+    public void ShowPlayerInfo(CharacterObj EANLOPNHBIE)
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        UIManager this_00;
+        UI_Popup_PlayerInfo_Detail this_01;
+        UserInfo pUVar3;
+        List<EquipmentObj> JKPIFMEIOFG;
+        CharEquipmentObj GStack_220;
+        CharacterObj GStack_1f8;
+        CharEquipmentObj GStack_138;
+
+        if ((this.NIICBCJDHLG) == eTAB.GROW)
+        {
+            bVar2 = this.OKANNJAGFLH.IsDragging();
+            if (!(bVar2))
+            {
+                this_00 = UIManager.Instance;
+                this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_PlayerInfo_Detail) as UI_Popup_PlayerInfo_Detail;
+                var auStack_110 = EANLOPNHBIE;
+                pUVar3 = UserInfo.Instance;
+                JKPIFMEIOFG = pUVar3.GetInstalledEquips(EANLOPNHBIE.mUID);
+                pUVar3 = UserInfo.Instance;
+                GStack_138 = pUVar3.GetCharEquipObj(EANLOPNHBIE.mUID);
+                GStack_1f8 = auStack_110;
+                GStack_220 = GStack_138;
+                this_01.Init(GStack_1f8, JKPIFMEIOFG, GStack_220);
+                this.OKANNJAGFLH.StopDrag();
+            }
+        }
+        return;
     }
 
     public void GotoContent(int GJFGDJHLAGM, int PLLDLJHECJA)
@@ -1123,6 +1323,109 @@ public class UI_Char : BaseMainUI
         this_02 = this_01.GetSubUI(UIManager.eSUB_UI.UI_Char_Costume_List_Costume) as UI_Char_Costume_List_Costume;
         this_02.Refresh();
         this.Refresh_1();
+        return;
+    }
+
+    public void CheckNewChar(int AHJAPNIPEPO)
+    {
+        bool bVar1;
+        UserInfo pUVar2;
+        List<int> pLVar3;
+        pUVar2 = UserInfo.Instance;
+        bVar1 = pUVar2.CheckNewChar(AHJAPNIPEPO);
+        if (!(bVar1))
+        {
+            return;
+        }
+        pUVar2 = UserInfo.Instance;
+        pLVar3 = pUVar2.GetNewChars();
+        this.EJEFAFPMMDD = pLVar3;
+        if ((this.OKANNJAGFLH) != (null))
+        {
+            this.OKANNJAGFLH.UpdateSlotDatas((this.FKMGCHPHCGI.Length) + (1));
+            return;
+        }
+    }
+
+    public void StartAwakenEffect(CharacterObj GJCKIJCDNCB)
+    {
+        UIManager this_00;
+        BaseSubUI this_01;
+        GameObject pGVar1;
+        UI_Char_3DChar this_03;
+        CharacterObj GStack_1b0;
+
+        this.FNFGNLGLPEC = GJCKIJCDNCB;
+        pGVar1 = this.DGFMBNNKEKE;
+        UtilityClass.SetActiveSafe(pGVar1, false);
+        this_00 = UIManager.Instance;
+        this_01 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Char_Grow);
+        pGVar1 = this_01.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, false);
+        this_03 = this.LDJEMDGLINO;
+        var auStack_f0 = GJCKIJCDNCB;
+        GStack_1b0 = auStack_f0;
+        this_03.StartAwakenEffect(GStack_1b0, () =>
+        {
+            UIToggle this_00;
+            GameObject BGPFPBHEKJL;
+
+            BGPFPBHEKJL = this.DGFMBNNKEKE;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            this_00 = this.IAEDJENNPEH[0];
+            this_00.value = true;
+            return;
+        });
+        return;
+    }
+
+    public void StartAwakenEffectFlora(CharacterObj GJCKIJCDNCB, Action OFMGMPEAJLM, Action ACNMKHLKKMF)
+    {
+        UIManager this_01;
+        BaseSubUI this_02;
+        UI_Char_3DChar this_04;
+        GameObject pGVar1;
+        CharacterObj GStack_1c0;
+
+        var onFinish = ACNMKHLKKMF;
+        this.FNFGNLGLPEC = GJCKIJCDNCB;
+        if ((OFMGMPEAJLM) != (null))
+        {
+            OFMGMPEAJLM.Invoke();
+        }
+        pGVar1 = this.DGFMBNNKEKE;
+        UtilityClass.SetActiveSafe(pGVar1, false);
+        this_01 = UIManager.Instance;
+        this_02 = this_01.GetSubUI(UIManager.eSUB_UI.UI_Char_Grow);
+        pGVar1 = this_02.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, false);
+        this_04 = this.LDJEMDGLINO;
+        var auStack_100 = GJCKIJCDNCB;
+        GStack_1c0 = auStack_100;
+        this_04.StartAwakenEffect(GStack_1c0, () =>
+        {
+            UIManager this_00;
+            BaseSubUI this_01;
+            UIToggle this_02;
+            GameObject pGVar1;
+            Dictionary<eTAB, UIToggle> this_03;
+
+            pGVar1 = this.DGFMBNNKEKE;
+            UtilityClass.SetActiveSafe(pGVar1, true);
+            this_00 = UIManager.Instance;
+            this_01 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Char_Grow);
+            pGVar1 = this_01.gameObject;
+            UtilityClass.SetActiveSafe(pGVar1, true);
+            this_03 = this.IAEDJENNPEH;
+            this_02 = this_03[eTAB.GROW];
+            this_02.value = true;
+            if ((onFinish) != (null))
+            {
+                onFinish.Invoke();
+                return;
+            }
+            return;
+        });
         return;
     }
 }

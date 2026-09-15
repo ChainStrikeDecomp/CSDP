@@ -19705,4 +19705,96 @@ Load_LocalTableData_Binary_Top:
         GVar2 = this.GEFMBGFIFIN[NBFKAKBLABM];
         return GVar2;
     }
+
+    public int GetCharEnchantExp(int EEKAKJJGMOP, int NIFONIMPPDO, int GILHBGPLAHJ, int KBMJNAPLJIF, ELEGEND_CHAR_TYPE FAPCMDDKEON)
+    {
+        string message;
+        CharGradeTable local_d0;
+
+        local_d0 = this.GetCharGradeTable(EEKAKJJGMOP, NIFONIMPPDO, GILHBGPLAHJ, FAPCMDDKEON);
+        switch (KBMJNAPLJIF)
+        {
+            case 1:
+                local_d0.mEnchant_exp_gr_6 = local_d0.mEnchant_exp_gr_1;
+                break;
+            case 2:
+                local_d0.mEnchant_exp_gr_6 = local_d0.mEnchant_exp_gr_2;
+                break;
+            case 3:
+                local_d0.mEnchant_exp_gr_6 = local_d0.mEnchant_exp_gr_3;
+                break;
+            case 4:
+                local_d0.mEnchant_exp_gr_6 = local_d0.mEnchant_exp_gr_4;
+                break;
+            case 5:
+                local_d0.mEnchant_exp_gr_6 = local_d0.mEnchant_exp_gr_5;
+                break;
+            case 6:
+                break;
+            default:
+                message = string.Concat("ì?¬ë£? ë?±ê¸?ì?´ 1~6ì?±ì?´ ì??ë?? : ", KBMJNAPLJIF);
+                LogClass.DebugLogError(message, null);
+                local_d0.mEnchant_exp_gr_6 = 0;
+                break;
+        }
+        return local_d0.mEnchant_exp_gr_6;
+    }
+
+    public BattlePawnStatStr GetCharStat_Enchant_For_UI(int JCCKOJJLIHL, int ABHFMFJJJKM)
+    {
+        int iVar1;
+        int iVar2;
+        ObscuredInt OVar6;
+        ObscuredInt OVar7;
+        ObscuredInt OVar8;
+        ObscuredInt OVar9;
+        ObscuredInt OVar10;
+        ObscuredInt OVar11;
+        ObscuredInt OVar12;
+        ObscuredInt OVar13;
+        ObscuredInt OVar14;
+        ObscuredInt OVar15;
+        CharacterStatTableStr GStack_3a8;
+        CharacterStatTableStr GStack_308;
+        CharacterStatTableStr GStack_268;
+        CharacterStatTableStr local_1c8;
+        CharacterTableStr GStack_128;
+
+        GStack_128 = this.GetCharacterTable(JCCKOJJLIHL);
+        iVar1 = this.GetStatFormual_Enchant(JCCKOJJLIHL, ABHFMFJJJKM);
+        local_1c8 = this.HMBFGEPHNBN[GStack_128.mStatTableID];
+        iVar2 = (local_1c8.mStatTableInfo.mAttackValue);
+        iVar2 = Mathf.FloorToInt(((iVar2) * (iVar1)) * (0.0001f));
+        OVar6 = (iVar2);
+        GStack_268 = this.HMBFGEPHNBN[GStack_128.mStatTableID];
+        iVar2 = (GStack_268.mStatTableInfo.mDefenseValue);
+        iVar2 = Mathf.FloorToInt(((iVar2) * (iVar1)) * (0.0001f));
+        OVar7 = (iVar2);
+        GStack_308 = this.HMBFGEPHNBN[GStack_128.mStatTableID];
+        iVar2 = (GStack_308.mStatTableInfo.mHPValue);
+        iVar2 = Mathf.FloorToInt(((iVar2) * (iVar1)) * (0.0001f));
+        OVar8 = (iVar2);
+        GStack_3a8 = this.HMBFGEPHNBN[GStack_128.mStatTableID];
+        iVar2 = (GStack_3a8.mStatTableInfo.mCoopAttackValue);
+        iVar1 = Mathf.FloorToInt(((iVar2) * (iVar1)) * (0.0001f));
+        OVar9 = (iVar1);
+        OVar10 = (0);
+        OVar11 = (0);
+        OVar12 = (0);
+        OVar13 = (0);
+        OVar14 = (0);
+        OVar15 = (0);
+        var __return_storage_ptr__ = new BattlePawnStatStr();
+        __return_storage_ptr__.mCriticalDefenseRate = OVar12;
+        __return_storage_ptr__.mCriticalDamageDecreaseRate = OVar13;
+        __return_storage_ptr__.mSpellHitRate = OVar14;
+        __return_storage_ptr__.mAttackValue = OVar6;
+        __return_storage_ptr__.mSpellResistanceRate = OVar15;
+        __return_storage_ptr__.mDefenseValue = OVar7;
+        __return_storage_ptr__.mHPValue = OVar8;
+        __return_storage_ptr__.mCoopAttackValue = OVar9;
+        __return_storage_ptr__.mCriticalRate = OVar10;
+        __return_storage_ptr__.mCriticalDamageRate = OVar11;
+        return __return_storage_ptr__;
+    }
 }

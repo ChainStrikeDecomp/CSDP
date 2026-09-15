@@ -40,7 +40,15 @@ namespace Goto
 
         private static void ToReverse_c__ReverseToBeginnig_b__17_0()
         {
-            throw new NotImplementedException();
+            ToReverse this_00;
+            ToReverse pAVar1;
+
+            this_00 = ToReverse.Instance;
+            pAVar1 = ToReverse.Instance;
+            this_00.Process(pAVar1.AJIOGNNPGFB);
+            pAVar1 = ToReverse.Instance;
+            pAVar1.AJIOGNNPGFB = Goto.Type.MAX;
+            return;
         }
 
         public void End()

@@ -643,4 +643,60 @@ public class UI_Char_3DChar : MonoBehaviour
             yield break;
         }
     }
+
+    public void StartAwakenEffect(CharacterObj GJCKIJCDNCB, Action ACNMKHLKKMF)
+    {
+        UIManager pUVar1;
+        Transform pTVar2;
+        TableManager this_00;
+        ViewPawn pVVar3;
+        GameObject pGVar4;
+        IEnumerator routine;
+        FollowCharacterBoneCamera this_01;
+        UI_CommonRolling KIKPINKHBOO;
+        Vector3 VVar5;
+        Quaternion QVar6;
+        CharacterTableStr GStack_128;
+
+        this.MEGNHAAFECE = true;
+        Time.timeScale = 1.0f;
+        pUVar1 = UIManager.Instance;
+        pUVar1.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+        pUVar1 = UIManager.Instance;
+        pUVar1.DontBack = true;
+        pTVar2 = this.HJNNPIKBPHB.transform;
+        VVar5 = Vector3.zero;
+        QVar6 = Quaternion.Euler(VVar5);
+        pTVar2.localRotation = QVar6;
+        pTVar2 = this.NIJLCLJGDBC.transform;
+        VVar5 = Vector3.zero;
+        QVar6 = Quaternion.Euler(VVar5);
+        pTVar2.localRotation = QVar6;
+        this.FHKHNNOKAMK = GJCKIJCDNCB;
+        this_00 = TableManager.Instance;
+        GStack_128 = this_00.GetCharacterTable(GJCKIJCDNCB.mID);
+        var auStack_1e0 = GStack_128;
+        var local_208 = Inlined.FUN_01a25344(this.FHKHNNOKAMK);
+        var GStack_2c0 = auStack_1e0;
+        var local_2f0 = local_208;
+        pVVar3 = this.CreateChar(GStack_2c0, local_2f0);
+        this.FCGKGBBJFHD = pVVar3;
+        pGVar4 = pVVar3.gameObject;
+        UtilityClass.SetActiveSafe(pGVar4, false);
+        pVVar3 = this.FCGKGBBJFHD;
+        KIKPINKHBOO = this.HJNNPIKBPHB;
+        routine = UIUtilityClass.SetCharPosition(pVVar3, KIKPINKHBOO, true, true);
+        this.StartCoroutine(routine);
+        pGVar4 = this.PKDJNOMFNPB.gameObject;
+        UtilityClass.SetActiveSafe(pGVar4, false);
+        this.HJNNPIKBPHB.enabled = false;
+        this.JCHLLNBKMEL.Play(this.OFOBKPOIHHO);
+        this.NCCLCNOFBMK.Play(true);
+        this.StopAllCoroutines();
+        this.NIJLCLJGDBC.StartAnimation_Stand();
+        this_01 = FollowCharacterBoneCamera.Instance;
+        this_01.SetCharacterBone(null, false);
+        this.JAHGLNCDPHA = ACNMKHLKKMF;
+        return;
+    }
 }
