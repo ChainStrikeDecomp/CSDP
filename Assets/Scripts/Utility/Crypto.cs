@@ -28,8 +28,7 @@ public class Crypto
         }
         else
         {
-#if UNITY_EDITOR
-            // skip encryption for local development.
+#if CSDP_BUNDLES_AS_TEXT
             return HHHAAPFAKPI;
 #else
             using var memoryStream = new MemoryStream();
@@ -95,7 +94,7 @@ public class Crypto
 
     public byte[] AES128Decrypt(byte[] HHHAAPFAKPI)
     {
-#if UNITY_EDITOR
+#if CSDP_BUNDLES_AS_TEXT
         // disable encryption for development
         return HHHAAPFAKPI;
 #else

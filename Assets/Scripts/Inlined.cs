@@ -1,9 +1,12 @@
 
+using Google.Protobuf.WellKnownTypes;
 using Goto;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Net;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -2451,5 +2454,154 @@ public static class Inlined
         param_4.x = param_4.x * param_1;
         param_4.y = param_4.y * param_1;
         param_4.z = param_4.z * param_1;
+    }
+
+    internal static int FUN_01968f58(BinaryReader param_1)
+    {
+        return IPAddress.NetworkToHostOrder(param_1.ReadInt32());
+    }
+
+    internal static TCPDefine.Pack_Value FUN_019692d0(BinaryReader param_1)
+    {
+        var result = IPAddress.NetworkToHostOrder(param_1.ReadInt32());
+        var value = IPAddress.NetworkToHostOrder(param_1.ReadInt32());
+        return new()
+        {
+            result = result,
+            value = value
+        };
+    }
+
+    internal static TCPDefine.Pack_Message FUN_01968c08(BinaryReader param_1)
+    {
+        var result = new TCPDefine.Pack_Message();
+        var network = IPAddress.NetworkToHostOrder(param_1.ReadUInt16());
+
+        if (network != 0)
+        {
+            var inArray = param_1.ReadChars(network);
+            result.mBuffer = Convert.FromBase64CharArray(inArray, 0, network);
+#if !CSDP_BUNDLES_AS_TEXT
+            result.mBuffer = NetworkManager.Instance.GetDefaultCrypto().AES128Decrypt(result.mBuffer);
+#endif
+        }
+
+        return result;
+    }
+
+    internal static TCPDefine.Pack_V2_Login FUN_019691b8(BinaryReader param_1)
+    {
+        var mUserSeq = IPAddress.NetworkToHostOrder(param_1.ReadInt64());
+        var mChannel = IPAddress.NetworkToHostOrder(param_1.ReadInt32());
+        var mLangCode = IPAddress.NetworkToHostOrder(param_1.ReadInt32());
+        var mGuildIndex = IPAddress.NetworkToHostOrder(param_1.ReadInt32());
+        return new()
+        {
+            mUserSeq = mUserSeq,
+            mChannel = mChannel,
+            mLangCode = mLangCode,
+            mGuildIndex = mGuildIndex,
+        };
+    }
+
+    internal static TCPDefine.Pack_User_Info_List FUN_0196900c(BinaryReader param_1)
+    {
+        var result = new TCPDefine.Pack_User_Info_List()
+        {
+            result = IPAddress.NetworkToHostOrder(param_1.ReadInt32()),
+            _DPHCNNHKEIF_k__BackingField = new()
+        };
+
+        var iVar2 = IPAddress.NetworkToHostOrder(param_1.ReadInt32());
+        if (0 < iVar2)
+        {
+            do
+            {
+                var channel_user_id = IPAddress.NetworkToHostOrder(param_1.ReadInt64());
+                var user_group_num = IPAddress.NetworkToHostOrder(param_1.ReadInt32());
+                var info = new TCPDefine.UserChatInfo()
+                {
+                    channel_user_id = channel_user_id,
+                    user_group_num = user_group_num
+                };
+                result._DPHCNNHKEIF_k__BackingField.Add(info);
+                iVar2 -= 1;
+            } while (iVar2 != 0);
+        }
+
+        return result;
+    }
+
+    internal static TCPDefine.Pack_Message_Whisper FUN_01968d7c(BinaryReader param_1)
+    {
+        var result = new TCPDefine.Pack_Message_Whisper();
+
+        result.mSend_channel_user_id = IPAddress.NetworkToHostOrder(param_1.ReadInt64());
+        result.mRecv_channel_user_id = IPAddress.NetworkToHostOrder(param_1.ReadInt64());
+        result.mTimestamp = IPAddress.NetworkToHostOrder(param_1.ReadInt64());
+        var network = IPAddress.NetworkToHostOrder(param_1.ReadUInt16());
+        var inArray = param_1.ReadChars(network);
+        result.mBuffer = Convert.FromBase64CharArray(inArray, 0, network);
+#if !CSDP_BUNDLES_AS_TEXT
+        result.mBuffer = NetworkManager.Instance.GetDefaultCrypto().AES128Decrypt(result.mBuffer);
+#endif
+
+        return result;
+    }
+
+    internal static List<TCPDefine.UserChatInfo> FUN_01968ffc(TCPDefine.Pack_User_Info_List param_1)
+    {
+        return param_1._DPHCNNHKEIF_k__BackingField;
+    }
+
+    internal static bool FUN_024e6cac(long param_1, long param_2)
+    {
+        return param_1 == param_2;
+    }
+
+    internal static bool FUN_0175d6cc(object unaff_x26, ChatManager local_res28, ChatManager.HistoryStr stackf68)
+    {
+        stackf68.label1 = UtilityClass.StrFormat("{0}", unaff_x26);
+        if (!string.IsNullOrEmpty(stackf68.label1))
+        {
+            if (!stackf68.label1.Equals(""))
+            {
+                var iVar2 = local_res28.DPILPBMGPOH.Count;
+                if (50 < iVar2)
+                {
+                    local_res28.DPILPBMGPOH.RemoveAt(0);
+                }
+                local_res28.DPILPBMGPOH.Add(stackf68);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    internal static DateTime FUN_0139f744(long param_1)
+    {
+        return new DateTime(param_1);   
+    }
+
+    internal static string FUN_024e6cc8(long userID)
+    {
+        return userID.ToString(NumberFormatInfo.CurrentInfo);
+    }
+
+    internal static void FUN_01e6f42c(UI_Community_Chat unaff_x19)
+    {
+        unaff_x19.AddNoticeChat(GameInfo.Instance.mGMSChatFixObj.mMessage);
+        UtilityClass.SetActiveSafe(unaff_x19.JLHBNFGDCHC, true);
+    }
+
+    internal static string FUN_01a26d10(FriendObj param_1)
+    {
+        return param_1.mNickname;
+    }
+
+    internal static int FUN_024e6c08(long param_1, long param_2)
+    {
+        if (param_1 < param_2) return -1;
+        return (param_2 < param_1) ? 1 : 0;
     }
 }

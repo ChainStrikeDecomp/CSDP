@@ -119,7 +119,7 @@ public static class TCPDefine
     public struct Pack_User_Info_List
     {
         public int result;
-        private List<UserChatInfo> _DPHCNNHKEIF_k__BackingField;
+        public List<UserChatInfo> _DPHCNNHKEIF_k__BackingField;
     }
 
     public struct Pack_Result

@@ -745,4 +745,9 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
         pSVar3 = pTVar2.GetDescription("arena_0227");
         return pSVar3;
     }
+
+    public void Receive_FriendShipBattle(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        throw new NotImplementedException();
+    }
 }

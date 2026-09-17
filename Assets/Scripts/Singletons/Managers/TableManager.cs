@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Text;
+using System.Text.RegularExpressions;
 using Unity.VisualScripting;
 using UnityEngine;
 using static GameDefine;
@@ -19838,5 +19839,154 @@ Load_LocalTableData_Binary_Top:
         __return_storage_ptr__.mCriticalRate = OVar10;
         __return_storage_ptr__.mCriticalDamageRate = OVar11;
         return __return_storage_ptr__;
+    }
+
+    public NoticeReward GetNoticeReward(int IFBHGDMGBEM, EGAME_GOODS_TYPE BPNAGFPLDCE, int MJAPFAOHEPC)
+    {
+        bool bVar1;
+        List<NoticeReward> this_01;
+
+        var _eType = BPNAGFPLDCE;
+        var _nRewardID = MJAPFAOHEPC;
+        bVar1 = this.IPMACLJNBNB.ContainsKey(IFBHGDMGBEM);
+        if (bVar1)
+        {
+            this_01 = this.IPMACLJNBNB[IFBHGDMGBEM];
+            return this_01.Find((LGMPNDOONNL) => LGMPNDOONNL.mType == _eType && LGMPNDOONNL.mRewardID == _nRewardID);
+        }
+        return new();
+    }
+
+    public string GetUrl(COMMON_CHAT_REQ_PACKET AMAIOBIOBOB)
+    {
+        bool bVar1;
+        string pSVar2;
+
+        bVar1 = this.GIIJJNLAJNK.ContainsKey(AMAIOBIOBOB);
+        if (bVar1)
+        {
+            pSVar2 = this.GIIJJNLAJNK[AMAIOBIOBOB];
+        }
+        else
+        {
+            pSVar2 = string.Empty;
+        }
+#if CSDP_EXTEND_URLS
+        if (!string.IsNullOrEmpty(DecompDefine.Instance.ChatWebUrl))
+        {
+            var suffix = pSVar2.Split("/")[^1];
+            pSVar2 = $"{DecompDefine.Instance.ChatWebUrl}/{suffix}";
+        }
+#endif
+        return pSVar2;
+    }
+
+    public String CheckProhibitWordReceive(string NNAHIDHNOAG)
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager this_00;
+        string pSVar3;
+        string pSVar4;
+        GameInfo this_01;
+        object pOVar5;
+        SystemLanguage pSVar6;
+        string replacement;
+        int iVar8;
+        ProhibitWordStr GVar9;
+
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("609001");
+        if (bVar1)
+        {
+            iVar8 = 0;
+            while (true)
+            {
+                iVar2 = this.PHJPKLKDENG.Count;
+                if ((iVar2) <= (iVar8))
+                {
+                    break;
+                }
+                GVar9 = this.PHJPKLKDENG[iVar8];
+                iVar2 = NNAHIDHNOAG.IndexOf(GVar9.mText, StringComparison.OrdinalIgnoreCase);
+                if ((-(1)) < (iVar2))
+                {
+                    GVar9 = this.PHJPKLKDENG[iVar8];
+                    pSVar3 = Regex.Escape(GVar9.mText);
+                    GVar9 = this.PHJPKLKDENG[iVar8];
+                    pSVar4 = this.MaskWord(GVar9.mText);
+                    NNAHIDHNOAG = Regex.Replace(NNAHIDHNOAG, pSVar3, pSVar4, RegexOptions.IgnoreCase);
+                }
+                iVar8 = (iVar8) + (1);
+            }
+        }
+        else
+        {
+            this_01 = GameInfo.Instance;
+            pSVar3 = this_01.CurrentLanguage;
+            pOVar5 = Enum.Parse<SystemLanguage>(pSVar3);
+            pSVar6 = (SystemLanguage)pOVar5;
+            pSVar3 = UtilityClass.GetSystemLanguage_To_ISO639Code(pSVar6);
+            iVar8 = 0;
+            while (true)
+            {
+                iVar2 = this.PHJPKLKDENG.Count;
+                if ((iVar2) <= (iVar8))
+                {
+                    break;
+                }
+                GVar9 = this.PHJPKLKDENG[iVar8];
+                iVar2 = NNAHIDHNOAG.IndexOf(GVar9.mText, StringComparison.OrdinalIgnoreCase);
+                if ((-(1)) < (iVar2))
+                {
+                    GVar9 = this.PHJPKLKDENG[iVar8];
+                    bVar1 = GVar9.mLanguage.Equals(pSVar3);
+                    if (!(bVar1))
+                    {
+                        GVar9 = this.PHJPKLKDENG[iVar8];
+                        bVar1 = GVar9.mLanguage.Equals("ALL");
+                        if (!(bVar1))
+                        {
+                            iVar8 = (iVar8) + (1);
+                            continue;
+                        }
+                    }
+                    GVar9 = this.PHJPKLKDENG[iVar8];
+                    pSVar4 = Regex.Escape(GVar9.mText);
+                    GVar9 = this.PHJPKLKDENG[iVar8];
+                    replacement = this.MaskWord(GVar9.mText);
+                    NNAHIDHNOAG = Regex.Replace(NNAHIDHNOAG, pSVar4, replacement, RegexOptions.IgnoreCase);
+                }
+                iVar8 = (iVar8) + (1);
+            }
+        }
+        return NNAHIDHNOAG;
+    }
+
+    public string MaskWord(string LAPGDGPJLFL)
+    {
+        int iVar1;
+        StringBuilder this_00;
+        string pSVar2;
+        int iVar3;
+
+        this_00 = new();
+        iVar3 = 0;
+        while (true)
+        {
+            iVar1 = LAPGDGPJLFL.Length;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            if ((iVar1) <= (iVar3))
+            {
+                pSVar2 = this_00.ToString();
+                return pSVar2;
+            }
+            this_00.Append("*");
+            iVar3 = (iVar3) + (1);
+        }
+        return LAPGDGPJLFL;
     }
 }

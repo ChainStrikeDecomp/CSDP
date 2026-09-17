@@ -5,6 +5,7 @@ public class DecompDefine : SingletonT<DecompDefine>
     public string ServiceUrl { get; set; }
     public string CdnUrl { get; set; }
     public string ReportUrl { get; set; }
+    public string ChatWebUrl { get; set; }
 
     public string GetPromotionUrl(string endpoint)
     {

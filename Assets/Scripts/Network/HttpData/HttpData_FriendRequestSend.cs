@@ -17,6 +17,14 @@ public class HttpData_FriendRequestSend : HttpData
         base.Init();
     }
 
+    public HttpData_FriendRequestSend(string CMBOGGHNNOH) : base(true, true, true, 10)
+    {
+        this.FLBCPGHOLPP = CMBOGGHNNOH;
+        this.LBEGKNCFBCD = 0;
+        this.BOMEKNPGEDF = CMBOGGHNNOH;
+        base.Init();
+    }
+
     protected override void SetSpecificData()
     {
         UserInfo this_00;

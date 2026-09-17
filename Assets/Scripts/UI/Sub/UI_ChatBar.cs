@@ -2,8 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static ChatManager;
 using static EventDelegate;
+using static GameDefine;
+using static TCPDefine;
 using static UI_Community_Chat;
+using static UIRect;
 
 public class UI_ChatBar : BaseSubUI
 {
@@ -240,5 +244,223 @@ public class UI_ChatBar : BaseSubUI
         }
         pTVar1 = pTVar1.Find(ppSVar2);
         return pTVar1;
+    }
+
+    public void SetMessage(HistoryStr PGHADIBGBJC)
+    {
+        bool bVar1;
+        UPTutorialManager this_00;
+        ChatManager pAVar2;
+        HistoryStr CStack_3c0;
+        HistoryStr CStack_1f8;
+
+        this_00 = UPTutorialManager.Instance;
+        bVar1 = this_00.IsRunning;
+        if (!(bVar1))
+        {
+            pAVar2 = ChatManager.Instance;
+            if ((pAVar2.mChatTabType) == TCPDefine.CHAT_TYPE.GUILD)
+            {
+                CStack_1f8 = PGHADIBGBJC;
+                this.SetGuildMessage(CStack_1f8);
+            }
+            else
+            {
+                CStack_3c0 = PGHADIBGBJC;
+                this.SetNormalMessage(CStack_3c0);
+            }
+        }
+        return;
+    }
+
+    public void SetGuildMessage(HistoryStr PGHADIBGBJC)
+    {
+        CHAT_TYPE uVar1;
+        ELEGEND_CHAR_TYPE INNLCCEGGAC;
+        bool OAMAPIBMELE;
+        UserInfo pUVar2;
+        bool uVar3;
+        ChatManager this_00;
+        string NCBKBOGDOJO;
+        Action PLMNBDPBEGC;
+        string CGNEHDAOPEB;
+        long NCBKBOGDOJO_00;
+        CHAT_TYPE OMFLOJFMKNO;
+        GameObject BGPFPBHEKJL;
+        ChatLabel this_01;
+        GuildUserObj GStack_d8;
+
+        uVar1 = PGHADIBGBJC.type;
+        if ((uVar1) <= CHAT_TYPE.ALARM)
+        {
+            if ((uVar1) == CHAT_TYPE.GUILD_ALARM_NOTICE)
+            {
+                PGHADIBGBJC.nickname = string.Empty;
+            }
+        }
+        else if (uVar1 == CHAT_TYPE.ACQUIRE || uVar1 == CHAT_TYPE.ACQUIRE_GUILD)
+        {
+            if ((PGHADIBGBJC.guildUID) < (1))
+            {
+                return;
+            }
+            pUVar2 = UserInfo.Instance;
+            GStack_d8 = pUVar2.mGuildUserInfo;
+            uVar3 = Inlined.FUN_024e6cac(PGHADIBGBJC.guildUID, GStack_d8.mGuildUID);
+            if (!uVar3)
+            {
+                return;
+            }
+        }
+        BGPFPBHEKJL = this.JNBBENINIGL;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        OMFLOJFMKNO = PGHADIBGBJC.type;
+        if (OMFLOJFMKNO == CHAT_TYPE.ACQUIRE || OMFLOJFMKNO == CHAT_TYPE.ACQUIRE_GUILD)
+        {
+            pUVar2 = UserInfo.Instance;
+            GStack_d8 = pUVar2.mGuildUserInfo;
+            OMFLOJFMKNO = PGHADIBGBJC.type;
+            OAMAPIBMELE = (GStack_d8.mGuildUID) == (PGHADIBGBJC.guildUID);
+        }
+        else
+        {
+            OAMAPIBMELE = false;
+        }
+        this_01 = this.AFDAEOEMOCO;
+        NCBKBOGDOJO_00 = PGHADIBGBJC.userID;
+        CGNEHDAOPEB = PGHADIBGBJC.nickname;
+        INNLCCEGGAC = PGHADIBGBJC.legendType;
+        this_00 = ChatManager.Instance;
+        NCBKBOGDOJO = Inlined.FUN_024e6cc8(PGHADIBGBJC.userID);
+        PLMNBDPBEGC = this_00.SetNameAction(NCBKBOGDOJO);
+        this_01.Set(OMFLOJFMKNO, CGNEHDAOPEB, NCBKBOGDOJO_00, INNLCCEGGAC, PLMNBDPBEGC, PGHADIBGBJC.label1, PGHADIBGBJC.label2, PGHADIBGBJC.itemName, PGHADIBGBJC.objectAction, PGHADIBGBJC.charName, (PGHADIBGBJC.isObjectAwaken) != (false), PGHADIBGBJC.objectGrade, OAMAPIBMELE, true);
+        if ((this.CJFHKOCHLFA) != (null))
+        {
+            this.CJFHKOCHLFA.ResetToBeginning();
+            this.CJFHKOCHLFA.delay = 3.0f;
+            if ((this.CJFHKOCHLFA) != (null))
+            {
+                this.CJFHKOCHLFA.PlayForward();
+                return;
+            }
+        }
+    }
+
+    public void SetHide()
+    {
+        bool bVar1;
+        UIPanel pUVar2;
+        GameObject BGPFPBHEKJL;
+
+        bVar1 = this.JNBBENINIGL.activeSelf;
+        if (!(bVar1))
+        {
+            return;
+        }
+        BGPFPBHEKJL = this.JNBBENINIGL;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        pUVar2 = this.DIPAEFNKOJG;
+        pUVar2.alpha = 1;
+        return;
+    }
+
+    public void SetNormalMessage(HistoryStr PGHADIBGBJC)
+    {
+        CHAT_TYPE uVar1;
+        CHAT_TYPE OMFLOJFMKNO;
+        ELEGEND_CHAR_TYPE INNLCCEGGAC;
+        UserInfo this_00;
+        Transform pTVar2;
+        UIWidget pUVar3;
+        ChatManager this_01;
+        string NCBKBOGDOJO;
+        Action PLMNBDPBEGC;
+        UILabel.Overflow LNENGBAHBKI;
+        string CGNEHDAOPEB;
+        long NCBKBOGDOJO_00;
+        ChatLabel pUVar4;
+        GameObject BGPFPBHEKJL;
+        AnchorPoint pUVar5;
+        UILabel this_02;
+        long lVar6;
+        UserInfoObj local_128;
+
+        uVar1 = PGHADIBGBJC.type;
+        if ((uVar1) <= CHAT_TYPE.GUILD_ALARM_SUBMASTER)
+        {
+            if ((CHAT_TYPE.GUILD_ALARM_SUBMASTER) < (uVar1))
+            {
+                return;
+            }
+            if (uVar1 != CHAT_TYPE.MINE && uVar1 != CHAT_TYPE.WHISPHER && uVar1 != CHAT_TYPE.GUILD && uVar1 != CHAT_TYPE.GUILD_ALARM_JOIN && uVar1 != CHAT_TYPE.GUILD_ALARM_WITHDRAW && uVar1 != CHAT_TYPE.GUILD_ALARM_MASTER && uVar1 != CHAT_TYPE.GUILD_ALARM_SUBMASTER)
+            {
+                if ((uVar1) != CHAT_TYPE.GUILD_ALARM_NOTICE)
+                {
+                    return;
+                }
+                PGHADIBGBJC.nickname = string.Empty;
+            }
+        }
+        else if (uVar1 == CHAT_TYPE.ACQUIRE || uVar1 == CHAT_TYPE.ACQUIRE_GUILD)
+        {
+            if ((4) < (PGHADIBGBJC.objectGrade))
+            {
+                lVar6 = PGHADIBGBJC.userID;
+                this_00 = UserInfo.Instance;
+                local_128 = this_00.UserInfoObj;
+                if ((lVar6) == (local_128.mUserId))
+                {
+                    return;
+                }
+            }
+        }
+        else if ((uVar1 != CHAT_TYPE.ALARM) && (uVar1 > CHAT_TYPE.GUILD_BATTLE_GUARDIAN_END || uVar1 < CHAT_TYPE.GUILD_BATTLE_DAY_START))
+        {
+            return;
+        }
+        BGPFPBHEKJL = this.JNBBENINIGL;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        pUVar4 = this.AFDAEOEMOCO;
+        if (PGHADIBGBJC.type == CHAT_TYPE.GUILD_BATTLE_DAY_START || PGHADIBGBJC.type == CHAT_TYPE.GUILD_BATTLE_DAT_WIN || PGHADIBGBJC.type == CHAT_TYPE.GUILD_BATTLE_DAY_LOSE || PGHADIBGBJC.type == CHAT_TYPE.GUILD_BATTLE_GUARDSTONE_START ||
+            PGHADIBGBJC.type == CHAT_TYPE.GUILD_BATTLE_GUARDSTONE_WIN || PGHADIBGBJC.type == CHAT_TYPE.GUILD_BATTLE_GUARDSTONE_LOSE || PGHADIBGBJC.type == CHAT_TYPE.GUILD_BATTLE_GUARDIAN_START || PGHADIBGBJC.type == CHAT_TYPE.GUILD_BATTLE_GUARDIAN_END)
+        {
+            pTVar2 = pUVar4.mLbNormal.transform;
+            pUVar3 = pTVar2.GetComponent<UIWidget>();
+            pUVar5 = pUVar3.rightAnchor;
+            pTVar2 = this.transform;
+            pTVar2 = pTVar2.parent;
+            pUVar5.Set(pTVar2, 0.0f, -(30.0f));
+            this_02 = this.AFDAEOEMOCO.mLbNormal;
+            LNENGBAHBKI = UILabel.Overflow.ClampContent;
+        }
+        else
+        {
+            pTVar2 = pUVar4.mLbNormal.transform;
+            pUVar3 = pTVar2.GetComponent<UIWidget>();
+            pUVar5 = pUVar3.rightAnchor;
+            pUVar5.Set(null, 0.0f, 0.0f);
+            this_02 = this.AFDAEOEMOCO.mLbNormal;
+            LNENGBAHBKI = UILabel.Overflow.ResizeFreely;
+        }
+        this_02.overflowMethod = LNENGBAHBKI;
+        OMFLOJFMKNO = PGHADIBGBJC.type;
+        pUVar4 = this.AFDAEOEMOCO;
+        CGNEHDAOPEB = PGHADIBGBJC.nickname;
+        NCBKBOGDOJO_00 = PGHADIBGBJC.userID;
+        INNLCCEGGAC = PGHADIBGBJC.legendType;
+        this_01 = ChatManager.Instance;
+        NCBKBOGDOJO = Inlined.FUN_024e6cc8(PGHADIBGBJC.userID);
+        PLMNBDPBEGC = this_01.SetNameAction(NCBKBOGDOJO);
+        pUVar4.Set(OMFLOJFMKNO, CGNEHDAOPEB, NCBKBOGDOJO_00, INNLCCEGGAC, PLMNBDPBEGC, PGHADIBGBJC.label1, PGHADIBGBJC.label2, PGHADIBGBJC.itemName, PGHADIBGBJC.objectAction, PGHADIBGBJC.charName, (PGHADIBGBJC.isObjectAwaken) != (false), PGHADIBGBJC.objectGrade, false, true);
+        if ((this.CJFHKOCHLFA) != (null))
+        {
+            this.CJFHKOCHLFA.ResetToBeginning();
+            this.CJFHKOCHLFA.delay = 3.0f;
+            if ((this.CJFHKOCHLFA) != (null))
+            {
+                this.CJFHKOCHLFA.PlayForward();
+                return;
+            }
+        }
     }
 }

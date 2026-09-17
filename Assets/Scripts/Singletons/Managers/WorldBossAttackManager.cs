@@ -4,6 +4,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using static GameDefine;
+using static UIManager;
 using static UPResourceManager;
 
 public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
@@ -589,6 +590,262 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
         WVar1.mPrice = iVar3;
         WVar1.mCount = iVar2;
         this._FGBEPPCPKFH_k__BackingField = WVar1;
+        return;
+    }
+
+    public void CheckSuccess()
+    {
+        bool bVar3;
+        eMAIN_UI UVar4;
+        GameDefine.ESTAGE_TYPE GVar5;
+        UIManager pUVar6;
+        GameInfo this_00;
+        UserInfo this_01;
+        CommonMessageBox this_02;
+        TableManager this_03;
+        string pSVar7;
+        UI_WorldBoss_Attack this_05;
+        string IPJKHGDPJFJ;
+        UserInfoObj GStack_108;
+
+        pUVar6 = UIManager.Instance;
+        UVar4 = pUVar6.GetCurrentMainUiType();
+        if ((UVar4) == (UIManager.eMAIN_UI.UI_Battle))
+        {
+            this_00 = GameInfo.Instance;
+            GVar5 = this_00.GetStageType();
+            if (GVar5 != ESTAGE_TYPE.WORLD_BOSS_ATTACK)
+            {
+                return;
+            }
+            bVar3 = this.mLastUserNickName.Equals(String.Empty);
+            if (bVar3)
+            {
+                return;
+            }
+            if (!this.mEndPacket)
+            {
+                return;
+            }
+            this.mEndPacket = true;
+            this_01 = UserInfo.Instance;
+            GStack_108 = this_01.UserInfoObj;
+            var pMVar8 = this.mLastUserNickName;
+            bVar3 = GStack_108.mGameNickName.Equals(pMVar8);
+            if (bVar3)
+            {
+                return;
+            }
+            this.mSynchronizationMessage = true;
+            this.WorldBossPause();
+            this_02 = CommonMessageBox.Instance;
+            this_03 = TableManager.Instance;
+            pSVar7 = this_03.GetDescription("worldboss_attack_0016");
+            IPJKHGDPJFJ = this.mLastUserNickName;
+            pSVar7 = UtilityClass.StrFormat(pSVar7, IPJKHGDPJFJ);
+            if ((this_02) != (null))
+            {
+                this_02.ShowOk(pSVar7, string.Empty, string.Empty, (HAIGDEJKPGC) =>
+                {
+                    BattleController.EControlType BVar1;
+                    TimeController this_00;
+                    BattlePartyManager this_01;
+                    BattleParty this_02;
+                    UI_Battle this_03;
+                    BattleRule this_04;
+                    if ((HAIGDEJKPGC) == (UI_MessageBox.Action.OKorNO))
+                    {
+                        this_00 = TimeController.Instance;
+                        this_00.NotifyGamePause(false);
+                        this.mOtherUserOK = true;
+                        this_01 = BattlePartyManager.Instance;
+                        this_02 = this_01.GetUserParty();
+                        BVar1 = this_02.GetControllerType();
+                        if ((BVar1) != (BattleController.EControlType.AI))
+                        {
+                            this_03 = UI_Battle.Instance;
+                            this_03.ShowIngameUI(false);
+                            this_04 = BattleRule.Instance;
+                            this_04.GotoState(BattleRule.EBATTLE_RULE_STATE.Show_BattleResult);
+                            return;
+                        }
+                    }
+                    return;
+                });
+                return;
+            }
+        }
+        pUVar6 = UIManager.Instance;
+        UVar4 = pUVar6.GetCurrentMainUiType();
+        if ((UVar4) != (UIManager.eMAIN_UI.UI_WorldBoss_Attack))
+        {
+            pUVar6 = UIManager.Instance;
+            if ((pUVar6) != (null))
+            {
+                UVar4 = pUVar6.GetCurrentMainUiType();
+                if ((UVar4) != (UIManager.eMAIN_UI.UI_Lobby))
+                {
+                    return;
+                }
+                this.SendRefreshServerInfo();
+                return;
+            }
+        }
+        pUVar6 = UIManager.Instance;
+        this_05 = pUVar6.GetCurrentMainUI() as UI_WorldBoss_Attack;
+        bVar3 = this_05 != null;
+        if (!(bVar3))
+        {
+            return;
+        }
+        this_05.ShowLock();
+        return;
+    }
+
+    public void FailProcess()
+    {
+        bool bVar3;
+        eMAIN_UI UVar4;
+        GameDefine.ESTAGE_TYPE GVar5;
+        UIManager pUVar6;
+        GameInfo this_00;
+        CommonMessageBox this_01;
+        TableManager this_02;
+        string pSVar7;
+        UI_WorldBoss_Attack this_04;
+        string IPJKHGDPJFJ;
+
+        pUVar6 = UIManager.Instance;
+        UVar4 = pUVar6.GetCurrentMainUiType();
+        if ((UVar4) == (UIManager.eMAIN_UI.UI_Battle))
+        {
+            this_00 = GameInfo.Instance;
+            GVar5 = this_00.GetStageType();
+            if (GVar5 != ESTAGE_TYPE.WORLD_BOSS_ATTACK)
+            {
+                return;
+            }
+            if (this.mEndPacket)
+            {
+                return;
+            }
+            this.mEndPacket = true;
+            this.mSynchronizationMessage = true;
+            this.WorldBossPause();
+            this_01 = CommonMessageBox.Instance;
+            this_02 = TableManager.Instance;
+            pSVar7 = this_02.GetDescription("worldboss_attack_0031");
+            IPJKHGDPJFJ = this.mLastUserNickName;
+            pSVar7 = UtilityClass.StrFormat(pSVar7, IPJKHGDPJFJ);
+            this_01.ShowOk(pSVar7, string.Empty, string.Empty, (HAIGDEJKPGC) =>
+            {
+                BattleController.EControlType BVar1;
+                TimeController this_00;
+                BattlePartyManager this_01;
+                BattleParty this_02;
+                UI_Battle this_03;
+                BattleRule this_04;
+
+                if ((HAIGDEJKPGC) == (UI_MessageBox.Action.OKorNO))
+                {
+                    this_00 = TimeController.Instance;
+                    this_00.NotifyGamePause(false);
+                    this.mFailOK = true;
+                    this_01 = BattlePartyManager.Instance;
+                    this_02 = this_01.GetUserParty();
+                    BVar1 = this_02.GetControllerType();
+                    if ((BVar1) != (BattleController.EControlType.AI))
+                    {
+                        this_03 = UI_Battle.Instance;
+                        this_03.ShowIngameUI(false);
+                        this_04 = BattleRule.Instance;
+                        this_04.GotoState(BattleRule.EBATTLE_RULE_STATE.Show_BattleResult);
+                        return;
+                    }
+                }
+                return;
+            });
+            return;
+        }
+        pUVar6 = UIManager.Instance;
+        UVar4 = pUVar6.GetCurrentMainUiType();
+        if ((UVar4) != (UIManager.eMAIN_UI.UI_WorldBoss_Attack))
+        {
+            pUVar6 = UIManager.Instance;
+            if ((pUVar6) != (null))
+            {
+                UVar4 = pUVar6.GetCurrentMainUiType();
+                if ((UVar4) != (UIManager.eMAIN_UI.UI_Lobby))
+                {
+                    return;
+                }
+                this.SendRefreshServerInfo();
+                return;
+            }
+        }
+        pUVar6 = UIManager.Instance;
+        this_04 = pUVar6.GetCurrentMainUI() as UI_WorldBoss_Attack;
+        bVar3 = this_04 != null;
+        if (!(bVar3))
+        {
+            return;
+        }
+        this_04.ShowLock();
+        return;
+    }
+
+    public void SendRefreshServerInfo()
+    {
+        NetworkManager this_00;
+        HttpData_SetRefreshServerInfo BMNGCPCMGPJ;
+
+        this_00 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new();
+        this_00.SendPacket<HttpData_SetRefreshServerInfo>(BMNGCPCMGPJ, (KPKFOPLHEJN) =>
+        {
+            bool bVar2;
+            eMAIN_UI UVar3;
+            object pUVar4;
+            bool uVar6;
+            Dictionary<string, object> KPKFOPLHEJN_00;
+            UIManager pUVar7;
+            UI_Lobby this_00;
+            UI_Lobby_RightButtons this_01;
+            WorldBossAttackSeasonObj WStack_90;
+
+            bVar2 = KPKFOPLHEJN.ContainsKey("world_boss_attack_info");
+            if (!(bVar2))
+            {
+                return;
+            }
+            pUVar4 = KPKFOPLHEJN["world_boss_attack_info"];
+            uVar6 = pUVar4.Equals(null);
+            if (uVar6)
+            {
+                return;
+            }
+            KPKFOPLHEJN_00 = KPKFOPLHEJN["world_boss_attack_info"] as Dictionary<string, object>;
+            WStack_90 = this.ParseWorldBossAttackSeasonObj(KPKFOPLHEJN_00);
+            pUVar7 = UIManager.Instance;
+            UVar3 = pUVar7.GetCurrentMainUiType();
+            if ((UVar3) != (UIManager.eMAIN_UI.UI_Lobby))
+            {
+                return;
+            }
+            pUVar7 = UIManager.Instance;
+            this_00 = pUVar7.GetCurrentMainUI() as UI_Lobby;
+            bVar2 = this_00 != null;
+            if (bVar2)
+            {
+                bVar2 = this_00.GetGroupMainActive();
+                if (bVar2)
+                {
+                    this_01 = this_00.GetRightButtons();
+                    this_01.OpenWorldBossAttack();
+                }
+            }
+            return;
+        }, false);
         return;
     }
 

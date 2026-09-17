@@ -164,6 +164,7 @@ public class PCore : MonoSingletonT<PCore>
                 DecompDefine.Instance.ServiceUrl = response["service_url"] as string;
                 DecompDefine.Instance.CdnUrl = response["cdn_url"] as string;
                 DecompDefine.Instance.ReportUrl = response["report_url"] as string;
+                DecompDefine.Instance.ChatWebUrl = response["chat_web_url"] as string;
 
                 this_00.CDN_BASE_URL = DecompDefine.Instance.CdnUrl;
 

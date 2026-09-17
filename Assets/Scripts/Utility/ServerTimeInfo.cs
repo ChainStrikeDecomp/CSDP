@@ -146,4 +146,13 @@ public static class ServerTimeInfo
         return TVar1;
     }
 
+    public static TimeSpan TempGetLastTimeSpan(long GCLCHDOCDKG)
+    {
+        long iVar1;
+        TimeSpan iStack_28;
+
+        iVar1 = ServerTimeInfo.TempGetUnixTimeStamp();
+        Inlined.FUN_00faf9bc(out iStack_28, 0, 0, (iVar1) - (GCLCHDOCDKG));
+        return iStack_28;
+    }
 }

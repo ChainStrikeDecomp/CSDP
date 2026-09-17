@@ -6489,4 +6489,17 @@ public class UI_Lobby : BaseMainUI
         }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
         return;
     }
+
+    public bool GetGroupMainActive()
+    {
+        bool bVar1;
+        bVar1 = this.LIJBKGEJJBP.activeSelf;
+        return bVar1;
+    }
+
+    public UI_Lobby_RightButtons GetRightButtons()
+    {
+        return this.GMEIIKOGMFO;
+    }
+
 }

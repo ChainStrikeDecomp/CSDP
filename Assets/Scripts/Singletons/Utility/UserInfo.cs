@@ -4982,4 +4982,91 @@ public class UserInfo : SingletonT<UserInfo>
         this.ALLJPPADCJC.mRelicSlotNum = PKDMEJBCGEI;
         return;
     }
+
+    public bool IsChatBlockUser(long NCBKBOGDOJO)
+    {
+        bool bVar1;
+        List<long> this_02;
+        
+        var userId = NCBKBOGDOJO;
+        this_02 = this.IDGBDFKDMCJ;
+        bVar1 = this_02.Exists((LGMPNDOONNL) => userId == LGMPNDOONNL);
+        return bVar1;
+    }
+
+    public void ResetGuildInfo()
+    {
+        this._LCKJGNHCJFK_k__BackingField = new();
+        return;
+    }
+
+    public void ParseVisitInfo(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar3;
+        int iVar4;
+        Dictionary<string, object> pDVar5;
+        List<object> pLVar6;
+        List<object> this_00;
+        int index;
+
+        this.NCKKMKJBGBI.Clear();
+        this.ClearCharDictInfo();
+        this.OLHDGPCJKNI.Clear();
+        this.CLEAKNGIEPO.Clear();
+        this._GEJLMHPBGFE_k__BackingField.mBuff_list = null;
+        this._GEJLMHPBGFE_k__BackingField.mSkillLevels = null;
+        this._GEJLMHPBGFE_k__BackingField.mCritical_damage_rate_level = 0;
+        this._GEJLMHPBGFE_k__BackingField.mSpell_resistance_rate_level = 0;
+        this._GEJLMHPBGFE_k__BackingField.mHp_level = 0;
+        this._GEJLMHPBGFE_k__BackingField.mCritical_rate_level = 0;
+        this._GEJLMHPBGFE_k__BackingField.mAttack_level = 0;
+        this._GEJLMHPBGFE_k__BackingField.mDefense_level = 0;
+        this._GEJLMHPBGFE_k__BackingField.mUid = 0;
+        this._GEJLMHPBGFE_k__BackingField.mId = 0;
+        pDVar5 = GDCDAPAAKAG["user_info"] as Dictionary<string, object>;
+        var auStack_128 = ServerObjectParser.ParseUserInfoObj(pDVar5);
+        this.BBAJDKOKOEO = auStack_128;
+        bVar3 = GDCDAPAAKAG.ContainsKey("costume_list");
+        if (bVar3)
+        {
+            pLVar6 = GDCDAPAAKAG["costume_list"] as List<object>;
+            this.UpdateCostumeAll(pLVar6);
+        }
+        if ((GDCDAPAAKAG) != (null))
+        {
+            pLVar6 = GDCDAPAAKAG["char_list"] as List<object>;
+            this.UpdateCharacterList(pLVar6);
+            this_00 = GDCDAPAAKAG["char_equipment_list"] as List<object>;
+            if ((this_00) != (null) && 0 < this_00.Count)
+            {
+                index = 0;
+                do
+                {
+                    pDVar5 = this_00[index] as Dictionary<string, object>;
+                    var auStack_128_00 = ServerObjectParser.ParseCharEquipmentObj(pDVar5);
+                    var auStack_150 = auStack_128_00;
+                    this.UpdateCharEquip(auStack_150);
+                    index = (index) + (1);
+                    iVar4 = this_00.Count;
+                } while ((index) < (iVar4));
+            }
+            if ((GDCDAPAAKAG) != (null))
+            {
+                pLVar6 = GDCDAPAAKAG["total_equipment_list"] as List<object>;
+                this.UpdateEquipmentList(pLVar6);
+                if ((GDCDAPAAKAG) != (null))
+                {
+                    bVar3 = GDCDAPAAKAG.ContainsKey("nexus");
+                    if (bVar3)
+                    {
+                        pDVar5 = GDCDAPAAKAG["nexus"] as Dictionary<string, object>;
+                        var auStack_128_00 = ServerObjectParser.ParseNexusObj(pDVar5);
+                        this._GEJLMHPBGFE_k__BackingField = auStack_128_00;
+                    }
+                    this.UpdateCharDictInfoAll();
+                    return;
+                }
+            }
+        }
+    }
 }

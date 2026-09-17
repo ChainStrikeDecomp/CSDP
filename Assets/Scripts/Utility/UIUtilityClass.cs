@@ -5237,4 +5237,235 @@ public class UIUtilityClass
         }
         return true;
     }
+
+    public static void VisitAction(long HBKDNMBEJPE, string MALGFADEIPN, bool GIFKIEKEMAL)
+    {
+        TableManager this_00;
+        string pSVar1;
+        CommonMessageBox this_01;
+        NetworkManager this_03;
+        HttpData_GetVisitFriend this_04;
+        string IPJKHGDPJFJ;
+        long HBKDNMBEJPE_00;
+
+        var nVisitUserId = HBKDNMBEJPE;
+        var strVisitUserName = MALGFADEIPN;
+        if (!(GIFKIEKEMAL))
+        {
+            this_03 = NetworkManager.Instance;
+            HBKDNMBEJPE_00 = nVisitUserId;
+            this_04 = new(HBKDNMBEJPE_00);
+            this_03.SendPacket<HttpData_GetVisitFriend>(this_04, (HGHKHGHPLOG) =>
+            {
+                UPSceneManager this_01;
+                
+                var recvData = HGHKHGHPLOG;
+                this_01 = UPSceneManager.Instance;
+                this_01.BeginFade(() =>
+                {
+                    SceneType UVar1;
+                    eMAIN_UI UVar2;
+                    UPSceneManager pUVar3;
+                    UIManager pUVar4;
+
+                    Action load = () => UIUtilityClass_c_DisplayClass79_1__VisitAction_b__3(recvData);
+                    pUVar3 = UPSceneManager.Instance;
+                    UVar1 = pUVar3.CurrentSceneType;
+                    if ((UVar1) == (UPSceneManager.SceneType.Lobby))
+                    {
+                        pUVar4 = UIManager.Instance;
+                        UVar2 = pUVar4.GetCurrentMainUiType();
+                        if ((UVar2) != (UIManager.eMAIN_UI.UI_Summon))
+                        {
+                            pUVar4 = UIManager.Instance;
+                            UVar2 = pUVar4.GetCurrentMainUiType();
+                            if ((UVar2) != (UIManager.eMAIN_UI.UI_Guild_Battle))
+                            {
+                                load.Invoke();
+                                return;
+                            }
+                        }
+                        pUVar3 = UPSceneManager.Instance;
+                        pUVar3.LoadSceneLobbyOther("Lobby", () => load.Invoke());
+                        return;
+                    }
+                    pUVar3 = UPSceneManager.Instance;
+                    pUVar3.ChangeScene(UPSceneManager.SceneType.Lobby, false, load);
+                    return;
+                }, 0.1f, false, GameDefine.ELOADING_DESCRIPTION_TYPE.NONE);
+                return;
+            }, true);
+            return;
+        }
+        this_00 = TableManager.Instance;
+        pSVar1 = this_00.GetDescription("common_msg0024");
+        IPJKHGDPJFJ = strVisitUserName;
+        pSVar1 = UtilityClass.StrFormat(pSVar1, IPJKHGDPJFJ);
+        this_01 = CommonMessageBox.Instance;
+        this_01.ShowYesNo(pSVar1, string.Empty, string.Empty, (IHDIMAPMCNH) =>
+        {
+            bool bVar2;
+            eMAIN_UI UVar3;
+            UIManager pUVar4;
+            BaseSubUI pBVar5;
+            string MALGFADEIPN;
+            long HBKDNMBEJPE;
+
+            if ((IHDIMAPMCNH) != (UI_MessageBox.Action.Yes))
+            {
+                return;
+            }
+            pUVar4 = UIManager.Instance;
+            UVar3 = pUVar4.GetCurrentMainUiType();
+            if ((UVar3) == (UIManager.eMAIN_UI.UI_Collection))
+            {
+                pUVar4 = UIManager.Instance;
+                bVar2 = pUVar4.IsExistSubUI(UIManager.eSUB_UI.UI_Collection_Forum_Popup);
+                if (bVar2)
+                {
+                    pUVar4 = UIManager.Instance;
+                    pBVar5 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Collection_Forum_Popup);
+                    pBVar5.CustomBackFunction();
+                }
+                pUVar4 = UIManager.Instance;
+                bVar2 = pUVar4.IsExistSubUI(UIManager.eSUB_UI.UI_Collection_Info_Popup);
+                if (bVar2)
+                {
+                    pUVar4 = UIManager.Instance;
+                    pBVar5 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Collection_Info_Popup);
+                    pBVar5.CustomBackFunction();
+                    HBKDNMBEJPE = nVisitUserId;
+                    MALGFADEIPN = strVisitUserName;
+                    UIUtilityClass.VisitAction(HBKDNMBEJPE, MALGFADEIPN, false);
+                    return;
+                }
+            }
+            HBKDNMBEJPE = nVisitUserId;
+            MALGFADEIPN = strVisitUserName;
+            UIUtilityClass.VisitAction(HBKDNMBEJPE, MALGFADEIPN, false);
+            return;
+        });
+        return;
+    }
+
+    private static void UIUtilityClass_c_DisplayClass79_1__VisitAction_b__3(Dictionary<string, object> recvData)
+    {
+        bool bVar2;
+        ChatManager this_00;
+        UserInfo pUVar4;
+        Dictionary<int, List<int>> IOGPDGMAHAP;
+        UIManager this_01;
+        UI_Lobby this_02;
+        GameInfo pGVar5;
+        TableManager this_03;
+        UPSceneManager this_04;
+        ActionPack TVar11;
+        ActionPack TVar12;
+        ActionPack TVar13;
+        bool bVar3;
+
+        this_00 = ChatManager.Instance;
+        this_00.CloseMainUI();
+        pUVar4 = UserInfo.Instance;
+        pUVar4.ParseVisitInfo(recvData);
+        pUVar4 = UserInfo.Instance;
+        IOGPDGMAHAP = ServerObjectParser.CharGroupIDDirectionSetting(recvData);
+        pUVar4.AllCharDirectionSetting(IOGPDGMAHAP);
+        this_01 = UIManager.Instance;
+        this_02 = this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Lobby) as UI_Lobby;
+        this_02.SetCameraStateMain();
+        pUVar4 = UserInfo.Instance;
+        bVar2 = pUVar4.IsDoingVisit();
+        if (bVar2)
+        {
+            this_04 = UPSceneManager.Instance;
+            this_04.EndFade(null, 0.5f);
+            return;
+        }
+        pGVar5 = GameInfo.Instance;
+        TVar11 = pGVar5.VisitFromWhere;
+        if ((TVar11.mType) == Goto.Type.Lobby)
+        {
+            this_04 = UPSceneManager.Instance;
+            this_04.EndFade(null, 0.5f);
+            return;
+        }
+        pGVar5 = GameInfo.Instance;
+        TVar11 = pGVar5.VisitFromWhere;
+        if ((TVar11.mType) == Goto.Type.StageNotReady)
+        {
+            this_03 = TableManager.Instance;
+            pGVar5 = GameInfo.Instance;
+            TVar11 = pGVar5.VisitFromWhere;
+            var auStack_a0 = this_03.GetCronustowerInfo(TVar11.mValue1);
+            var lStack_70 = auStack_a0;
+            bVar3 = lStack_70.Equals(new CronustowerStr());
+            bVar3 = !bVar3;
+        }
+        else
+        {
+            pGVar5 = GameInfo.Instance;
+            TVar11 = pGVar5.VisitFromWhere;
+            if ((TVar11.mType) == Goto.Type.Community)
+            {
+                pGVar5 = GameInfo.Instance;
+                TVar11 = pGVar5.VisitFromWhere;
+                bVar3 = (TVar11.mValue1) == (1);
+            }
+            else
+            {
+                pGVar5 = GameInfo.Instance;
+                TVar11 = pGVar5.VisitFromWhere;
+                if ((TVar11.mType) != (Goto.Type.GUILD_BATTLE))
+                {
+                    pGVar5 = GameInfo.Instance;
+                    TVar11 = pGVar5.VisitFromWhere;
+                    if ((TVar11.mType) != (Goto.Type.WORLD_BOSS))
+                    {
+                        pGVar5 = GameInfo.Instance;
+                        TVar11 = pGVar5.VisitFromWhere;
+                        if ((TVar11.mType) != (Goto.Type.WORLD_BOSS_ATTACK))
+                        {
+                            pGVar5 = GameInfo.Instance;
+                            TVar11 = pGVar5.VisitFromWhere;
+                            bVar3 = (TVar11.mType) == (Goto.Type.COLLECTION_FORUM);
+                            pGVar5 = GameInfo.Instance;
+                            TVar11 = pGVar5.VisitFromWhere;
+                            pGVar5 = GameInfo.Instance;
+                            TVar12 = pGVar5.VisitFromWhere;
+                            pGVar5 = GameInfo.Instance;
+                            TVar13 = pGVar5.VisitFromWhere;
+                            ToMove.Excute(TVar11.mType, false, TVar12.mValue1, TVar13.mValue2);
+                            pGVar5 = GameInfo.Instance;
+                            pGVar5.VisitFromWhere = new();
+                            if (bVar3)
+                            {
+                                return;
+                            }
+                            this_04 = UPSceneManager.Instance;
+                            this_04.EndFade(null, 0.5f);
+                            return;
+                        }
+                    }
+                }
+                bVar3 = true;
+            }
+        }
+        pGVar5 = GameInfo.Instance;
+        TVar11 = pGVar5.VisitFromWhere;
+        pGVar5 = GameInfo.Instance;
+        TVar12 = pGVar5.VisitFromWhere;
+        pGVar5 = GameInfo.Instance;
+        TVar13 = pGVar5.VisitFromWhere;
+        ToMove.Excute(TVar11.mType, false, TVar12.mValue1, TVar13.mValue2);
+        pGVar5 = GameInfo.Instance;
+        pGVar5.VisitFromWhere = new();
+        if (bVar3)
+        {
+            return;
+        }
+        this_04 = UPSceneManager.Instance;
+        this_04.EndFade(null, 0.5f);
+        return;
+    }
 }

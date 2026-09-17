@@ -241,12 +241,19 @@ public class TCPChatClient : MonoBehaviour
         }
     }
 
-    public void PackString(string FFKGAOKGKID)
+    public void PackChars(char[] FFKGAOKGKID)
     {
         BinaryWriter pBVar1;
         pBVar1 = this.HGLHPJJMGCD;
-        pBVar1.Write(IPAddress.HostToNetworkOrder(FFKGAOKGKID.Length));
-        pBVar1.Write(Encoding.UTF8.GetBytes(FFKGAOKGKID));
+        pBVar1.Write(FFKGAOKGKID);
+        return;
+    }
+
+    public void PackUInt16(short FFKGAOKGKID)
+    {
+        BinaryWriter pBVar1;
+        pBVar1 = this.HGLHPJJMGCD;
+        pBVar1.Write(FFKGAOKGKID);
         return;
     }
 

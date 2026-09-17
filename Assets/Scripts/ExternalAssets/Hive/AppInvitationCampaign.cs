@@ -7,6 +7,11 @@ namespace hive
 {
     public class AppInvitationCampaign
     {
-
+        public string title;
+        public string description;
+        public string imageUrl;
+        public JSONObject item;
+        public int count;
+        public int limit;
     }
 }

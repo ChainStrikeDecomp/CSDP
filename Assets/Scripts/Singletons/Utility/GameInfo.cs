@@ -295,6 +295,9 @@ public class GameInfo : SingletonT<GameInfo>
         set => ENAGKEIJEAF = value;
     }
 
+    public GuildEmblemObj mGuildEmblem { get => _JEPLMLFMELI_k__BackingField; set => _JEPLMLFMELI_k__BackingField = value; }
+    public Goto.ToMove.ActionPack VisitFromWhere { get => _HPMOHFIFFGE_k__BackingField; set => _HPMOHFIFFGE_k__BackingField = value; }
+
     public int EnterStageIDForWorldMap
     {
         get

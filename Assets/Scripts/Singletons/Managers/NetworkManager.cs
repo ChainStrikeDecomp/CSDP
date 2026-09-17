@@ -2559,4 +2559,14 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         return;
     }
 
+    public bool CheckRunNetwork(bool IPDEGEOGDEJ)
+    {
+        bool bVar1;
+        if ((this.ODCMLPPKNCD) != (null))
+        {
+            bVar1 = this.CheckNetworkState();
+            return bVar1;
+        }
+        return false;
+    }
 }
