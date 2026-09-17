@@ -14523,10 +14523,36 @@ Load_LocalTableData_Binary_Top:
     }
 
 
-    internal PvpGrade GetPvpGradeByScore(GameDefine.PVP_GRADE_TYPE OMFLOJFMKNO, int KINPMMEHMJP)
+    public PvpGrade GetPvpGradeByScore(GameDefine.PVP_GRADE_TYPE OMFLOJFMKNO, int KINPMMEHMJP)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        List<PvpGrade> this_00;
+        int index;
+        PvpGrade GStack_78;
+
+        this_00 = this.GKPFLDDMJJF[(int)OMFLOJFMKNO];
+        index = 0;
+        do
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                index = 0;
+                return this_00[index];
+            }
+            GStack_78 = this_00[index];
+            if ((GStack_78.mMin_score) <= (KINPMMEHMJP))
+            {
+                GStack_78 = this_00[index];
+                if ((KINPMMEHMJP) <= (GStack_78.mMax_score))
+                {
+                    return this_00[index];
+                }
+            }
+            index = (index) + (1);
+        } while (true);
     }
+
 
     public IEnumerator Load_AssetBundlesTableData()
     {

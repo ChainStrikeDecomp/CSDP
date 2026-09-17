@@ -415,7 +415,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
             plVar6.Seek(0, 0);
             pBVar3 = this.GIKMGBFMIIM;
             iVar1 = pBVar3.ReadUInt16();
-            iVar2 = (PACKET_ID)IPAddress.NetworkToHostOrder(iVar1);
+            iVar2 = (PACKET_ID)IPAddress.NetworkToHostOrder((short)iVar1);
             if ((iVar2) < PACKET_ID.LOGIN_V2_REQ)
             {
                 if ((iVar2) == PACKET_ID.ERROR)

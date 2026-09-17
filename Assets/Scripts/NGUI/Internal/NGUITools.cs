@@ -1098,37 +1098,48 @@ static public class NGUITools
 		return t.gameObject;
 	}
 
-	/// <summary>
-	/// Finds the specified component on the game object or one of its parents.
-	/// This function has become obsolete with Unity 4.3.
-	/// </summary>
+    /// <summary>
+    /// Finds the specified component on the game object or one of its parents.
+    /// This function has become obsolete with Unity 4.3.
+    /// </summary>
 
-	static public T FindInParents<T> (GameObject go) where T : Component
-	{
-		if (go == null) return null;
-
-#if UNITY_5_5_OR_NEWER
-		UnityEngine.Profiling.Profiler.BeginSample("Editor-only GC allocation (GetComponent)");
-		var comp = go.GetComponentInParent<T>();
-		UnityEngine.Profiling.Profiler.EndSample();
+    static public T FindInParents<T>(GameObject go) where T : Component
+    {
+        if (go == null) return null;
+        // Commented out because apparently it causes Unity 4.5.3 to lag horribly:
+        // http://www.tasharen.com/forum/index.php?topic=10882.0
+        //#if UNITY_4_3
+#if UNITY_FLASH
+		object comp = go.GetComponent<T>();
 #else
-		Profiler.BeginSample("Editor-only GC allocation (GetComponent)");
-		var comp = go.GetComponentInParent<T>();
-		Profiler.EndSample();
+        T comp = go.GetComponent<T>();
 #endif
+        if (comp == null)
+        {
+            Transform t = go.transform.parent;
+
+            while (t != null && comp == null)
+            {
+                comp = t.gameObject.GetComponent<T>();
+                t = t.parent;
+            }
+        }
 #if UNITY_FLASH
 		return (T)comp;
 #else
-		return comp;
+        return comp;
 #endif
-	}
+        //#else
+        //		return go.GetComponentInParent<T>();
+        //#endif
+    }
 
-	/// <summary>
-	/// Finds the specified component on the game object or one of its parents.
-	/// This function has become obsolete with Unity 4.3.
-	/// </summary>
+    /// <summary>
+    /// Finds the specified component on the game object or one of its parents.
+    /// This function has become obsolete with Unity 4.3.
+    /// </summary>
 
-	static public T FindInParents<T> (Transform trans) where T : Component
+    static public T FindInParents<T> (Transform trans) where T : Component
 	{
 		if (trans == null) return null;
 

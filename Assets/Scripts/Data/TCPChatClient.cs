@@ -132,7 +132,7 @@ public class TCPChatClient : MonoBehaviour
             }
             pBVar9 = this.DKGDIMJEPOK;
             obj = pBVar9.ReadBytes((iVar3) - (2));
-            uVar1 = (int)(iVar6 - iVar3 & (iVar6 - iVar3 >> 0x1f ^ 0xffffffffU));
+            uVar1 = (int)Mathf.Max(iVar6 - iVar3, 0);
             if ((0) < (uVar1))
             {
                 pBVar9 = this.DKGDIMJEPOK;

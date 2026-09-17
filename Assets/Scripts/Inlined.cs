@@ -2475,7 +2475,7 @@ public static class Inlined
     internal static TCPDefine.Pack_Message FUN_01968c08(BinaryReader param_1)
     {
         var result = new TCPDefine.Pack_Message();
-        var network = IPAddress.NetworkToHostOrder(param_1.ReadUInt16());
+        var network = IPAddress.NetworkToHostOrder((short)param_1.ReadUInt16());
 
         if (network != 0)
         {
@@ -2539,7 +2539,7 @@ public static class Inlined
         result.mSend_channel_user_id = IPAddress.NetworkToHostOrder(param_1.ReadInt64());
         result.mRecv_channel_user_id = IPAddress.NetworkToHostOrder(param_1.ReadInt64());
         result.mTimestamp = IPAddress.NetworkToHostOrder(param_1.ReadInt64());
-        var network = IPAddress.NetworkToHostOrder(param_1.ReadUInt16());
+        var network = IPAddress.NetworkToHostOrder((short)param_1.ReadUInt16());
         var inArray = param_1.ReadChars(network);
         result.mBuffer = Convert.FromBase64CharArray(inArray, 0, network);
 #if !CSDP_BUNDLES_AS_TEXT
@@ -2603,5 +2603,20 @@ public static class Inlined
     {
         if (param_1 < param_2) return -1;
         return (param_2 < param_1) ? 1 : 0;
+    }
+
+    internal static CharRscTableStr FUN_01a25d58(CharacterTableStr param_1, int param_2)
+    {
+        var BNIBFABJFMI = FUN_01a25ca0(param_1, param_2);
+        return TableManager.Instance.GetCharResourceTable(BNIBFABJFMI);
+    }
+
+    private static int FUN_01a25ca0(CharacterTableStr param_1, int param_2)
+    {
+        if (param_2 < 1)
+        {
+            return param_1._mResourceTableID_k__BackingField;
+        }
+        return TableManager.Instance.GetEquipmentCostumeTable(param_2).mCharRsc;
     }
 }

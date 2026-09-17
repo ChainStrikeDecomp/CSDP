@@ -20,6 +20,12 @@ public class UI_Ready_Slot_Friend : MonoBehaviour
     private UI_UPScrollViewReuse IHNKHGMGELB;
     private GameObject BOJEDACNLGE;
 
+    public FriendRepresentativeObj mFriendRepObj
+    {
+        get => _JCMNDPAGFHA_k__BackingField;
+        set => _JCMNDPAGFHA_k__BackingField = value;
+    }
+
     public void Awake()
     {
         Transform pTVar1;
@@ -133,6 +139,105 @@ public class UI_Ready_Slot_Friend : MonoBehaviour
                 this_00.Invoke(GStack_158);
             }
         }
+        return;
+    }
+
+    public void SetData(FriendRepresentativeObj DNKFKEHJGCF, Action<FriendRepresentativeObj> NNKJNLIBJIB, Action<FriendRepresentativeObj> PPPNKMCJEEL)
+    {
+        bool uVar4;
+        GameObject pGVar6;
+        UI_PortraitInfo this_01;
+        FriendRepresentativeObj GStack_3f0;
+        CharacterObj GStack_2d8;
+
+        this._JCMNDPAGFHA_k__BackingField = DNKFKEHJGCF;
+        this.OOEDPDKLLFK = NNKJNLIBJIB;
+        this.LFGIIBGILDI = PPPNKMCJEEL;
+        pGVar6 = this.BOJEDACNLGE;
+        UtilityClass.SetActiveSafe(pGVar6, false);
+        uVar4 = DNKFKEHJGCF.Equals(new FriendRepresentativeObj());
+        pGVar6 = this.gameObject;
+        if (!uVar4)
+        {
+            UtilityClass.SetActiveSafe(pGVar6, true);
+            UtilityClass.SetActiveSafe(this.BOJEDACNLGE, false);
+            this_01 = this.LHALJGKIHAE;
+            var auStack_158 = DNKFKEHJGCF;
+            var auStack_218 = auStack_158.mCharObj;
+            GStack_2d8 = auStack_218;
+            this_01.SetData(GStack_2d8, GameDefine.EPARTY_TYPE.USER, () =>
+            {
+                GameObject BGPFPBHEKJL;
+
+                BGPFPBHEKJL = this.BOJEDACNLGE;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                return;
+            });
+            UtilityClass.SetActiveSafe(this.LHJJKAPOCFC, false);
+            UtilityClass.SetActiveSafe(this.FGONILJPICI, false);
+            UtilityClass.SetActiveSafe(this.LPMAADBCPKP, false);
+            UtilityClass.SetActiveSafe(this.CLGEOICJKAM, false);
+            GStack_3f0 = DNKFKEHJGCF;
+            this.SetNickName(GStack_3f0);
+        }
+        else
+        {
+            UtilityClass.SetActiveSafe(pGVar6, false);
+        }
+        return;
+    }
+
+    public void SetDimmed(bool EFAKPPHOECD)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.LPMAADBCPKP;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+        return;
+    }
+
+    public void SetPoint(bool EFAKPPHOECD)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.HIGHHHAMKAN;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+        return;
+    }
+
+    public void SetSelecting(bool EFAKPPHOECD)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.FGONILJPICI;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+        return;
+    }
+
+    public void SetSelection(bool EFAKPPHOECD)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.LHJJKAPOCFC;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+        return;
+    }
+
+    public void SetNickName(FriendRepresentativeObj DNKFKEHJGCF)
+    {
+        int iVar1;
+        UILabel this_00;
+        string pSVar2;
+
+        iVar1 = DNKFKEHJGCF.mNickname.Length;
+        if ((iVar1) < (9))
+        {
+            this_00 = this.BOGGBGHDJBG;
+            pSVar2 = DNKFKEHJGCF.mNickname;
+        }
+        else
+        {
+            pSVar2 = DNKFKEHJGCF.mNickname.Substring(0, 8);
+            this_00 = this.BOGGBGHDJBG;
+            pSVar2 = UtilityClass.StrFormat("{0}..", pSVar2);
+        }
+        this_00.text = pSVar2;
         return;
     }
 }

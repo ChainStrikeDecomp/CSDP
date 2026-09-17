@@ -2160,9 +2160,63 @@ public class UI_Ready : Base_UI_Ready
         return;
     }
 
-    private void InitSlot_FriendNormal(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
+    public void InitSlot_FriendNormal(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
     {
-        throw new NotImplementedException();
+        CharacterObj pGVar1;
+        bool bVar2;
+        UI_Ready_Slot_Friend this_00;
+        bool uVar5;
+        FriendRepresentativeObj GStack_570;
+        FriendRepresentativeObj GStack_458;
+        FriendRepresentativeObj GStack_280;
+
+        this_00 = KPABBBGBLAP.GetComponent<UI_Ready_Slot_Friend>();
+        var auStack_168 = this.AIEMIIJGOHN[FGNBLEPEEJI];
+        GStack_280 = auStack_168;
+        this_00.SetData(GStack_280, this.ClickListFriendSlot, this.ShowFriendCharInfo);
+        pGVar1 = this.FNFGNLGLPEC;
+        uVar5 = pGVar1.Equals(new CharacterObj());
+        if (!uVar5)
+        {
+            auStack_168 = this_00.mFriendRepObj;
+            uVar5 = pGVar1.Equals(auStack_168.mCharObj);
+            if (uVar5)
+            {
+                this_00.SetDimmed(false);
+                bVar2 = true;
+                goto LAB_01d43854;
+            }
+            bVar2 = true;
+        }
+        else
+        {
+            bVar2 = this.ExistFriendChar();
+            if (bVar2)
+            {
+                bVar2 = true;
+            }
+            else
+            {
+                bVar2 = false;
+            }
+        }
+        this_00.SetDimmed(bVar2);
+        bVar2 = false;
+    LAB_01d43854:
+        this_00.SetSelecting(bVar2);
+        auStack_168 = this_00.mFriendRepObj;
+        var GStack_458_00 = auStack_168.mCharObj;
+        var x = this.GetArrangedSlot(GStack_458_00);
+        bVar2 = x != null;
+        this_00.SetSelection(bVar2);
+        GStack_458 = this_00.mFriendRepObj;
+        this_00.SetPoint((GStack_458.mState) == EFREIND_STATE.FRIENDSHIP);
+        GStack_570 = this_00.mFriendRepObj;
+        if ((GStack_570.mState) == EFREIND_STATE.DONT_USE)
+        {
+            this_00.SetDimmed(true);
+        }
+        return;
     }
 
     private void InitSlot_FriendCompulsoryAttackRange(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
@@ -4399,4 +4453,143 @@ public class UI_Ready : Base_UI_Ready
         } while (true);
     }
 
+    public void ClickListFriendSlot(FriendRepresentativeObj BHKLIOJCGLA)
+    {
+        bool bVar1;
+        CommonMessageBox pCVar2;
+        TableManager pTVar3;
+        bool uVar6;
+        string pSVar8;
+        string ppSVar10;
+
+        var aGStack_228 = BHKLIOJCGLA;
+        var friendCharObj = BHKLIOJCGLA;
+        var pOVar9 = friendCharObj.mCharObj;
+        var auStack_2e8 = pOVar9;
+        var auStack_110 = auStack_2e8;
+        var x = this.GetArrangedSlot(auStack_110);
+        bVar1 = x == null;
+        if ((bVar1) && this.ExistFriendChar())
+        {
+            pCVar2 = CommonMessageBox.Instance;
+            pTVar3 = TableManager.Instance;
+            ppSVar10 = "battleready0007";
+        }
+        else
+        {
+            bVar1 = this.ExistFriendChar();
+            if (!(bVar1))
+            {
+                if ((friendCharObj.mState) == (EFREIND_STATE.FRIENDSHIP))
+                {
+                    var aGStack_228_00 = pOVar9;
+                    uVar6 = this.FNFGNLGLPEC.Equals(aGStack_228_00);
+                    if (!uVar6)
+                    {
+                        pTVar3 = TableManager.Instance;
+                        var aGStack_228_01 = pTVar3.GetFriendshipTable(100);
+                        var nNeedPoint = aGStack_228_01.mValue;
+                        pTVar3 = TableManager.Instance;
+                        pSVar8 = pTVar3.GetDescription("battleready0041");
+                        pSVar8 = UtilityClass.StrFormat(pSVar8, nNeedPoint);
+                        pCVar2 = CommonMessageBox.Instance;
+                        if ((pCVar2) != (null))
+                        {
+                            pCVar2.ShowYesNo(pSVar8, string.Empty, string.Empty, (IHDIMAPMCNH) =>
+                            {
+                                UserInfo this_00;
+                                UserGoodsObj pGVar1;
+                                CommonMessageBox this_01;
+                                TableManager this_02;
+                                string NIALLLEJJJA;
+
+                                if ((IHDIMAPMCNH) == (UI_MessageBox.Action.Yes))
+                                {
+                                    this_00 = UserInfo.Instance;
+                                    pGVar1 = this_00.Goods;
+                                    if ((pGVar1.mFriendshipPoint) < (nNeedPoint))
+                                    {
+                                        this_01 = CommonMessageBox.Instance;
+                                        this_02 = TableManager.Instance;
+                                        NIALLLEJJJA = this_02.GetDescription("battleready0042");
+                                        this_01.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+                                        return;
+                                    }
+                                    this.NGKOLNKGODE = true;
+                                    var auStack_1c0 = friendCharObj.mCharObj;
+                                    var auStack_100 = auStack_1c0;
+                                    this.ClickListSlot(auStack_100);
+                                    this.NGKOLNKGODE = false;
+                                }
+                                return;
+                            });
+                            return;
+                        }
+                    }
+                }
+            }
+            if ((friendCharObj.mState) != EFREIND_STATE.DONT_USE)
+            {
+                this.NGKOLNKGODE = true;
+                var auStack_3a8 = pOVar9;
+                var aGStack_228_02 = auStack_3a8;
+                this.ClickListSlot(aGStack_228_02);
+                this.NGKOLNKGODE = false;
+                return;
+            }
+            pCVar2 = CommonMessageBox.Instance;
+            pTVar3 = TableManager.Instance;
+            ppSVar10 = "battleready0043";
+        }
+        pSVar8 = pTVar3.GetDescription(ppSVar10);
+        if ((pCVar2) != (null))
+        {
+            pCVar2.ShowOk(pSVar8, string.Empty, string.Empty, null);
+            return;
+        }
+    }
+
+    public bool ExistFriendChar()
+    {
+        int iVar1;
+        List<CharacterObj> this_00;
+        int index;
+        CharacterObj GStack_f0;
+
+        this_00 = this.GetArrangedChars();
+        index = 0;
+        do
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return false;
+            }
+            GStack_f0 = this_00[index];
+            index = (index) + (1);
+        } while ((GStack_f0.mIsFriendChar) == (false));
+        return true;
+    }
+
+    public void ShowFriendCharInfo(FriendRepresentativeObj BHKLIOJCGLA)
+    {
+        UIManager this_00;
+        UI_Popup_PlayerInfo_Detail this_01;
+        List<EquipmentObj> JKPIFMEIOFG;
+        CharEquipmentObj GStack_450;
+        CharacterObj GStack_420;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_PlayerInfo_Detail) as UI_Popup_PlayerInfo_Detail;
+        var auStack_160 = BHKLIOJCGLA;
+        var auStack_220 = auStack_160.mCharObj;
+        JKPIFMEIOFG = BHKLIOJCGLA.mEquipObjs;
+        var auStack_338 = BHKLIOJCGLA;
+        var uStack_360 = auStack_338.mCharEquipObj;
+
+        GStack_420 = auStack_220;
+        GStack_450 = uStack_360;
+        this_01.Init(GStack_420, JKPIFMEIOFG, GStack_450);
+        return;
+    }
 }

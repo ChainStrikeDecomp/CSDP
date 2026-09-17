@@ -2610,30 +2610,126 @@ public class UIUtilityClass
         return bVar1;
     }
 
-    internal static string GetSpriteName_EquipBackground(int BONFCMBAJPH)
+    public static string GetSpriteName_EquipBackground(int BONFCMBAJPH)
     {
-        throw new NotImplementedException();
+        if ((BONFCMBAJPH) < (5))
+        {
+            return new string[] { "ui_item_back_01", "ui_item_back_02", "ui_item_back_03", "ui_item_back_04", "ui_item_back_05" }[BONFCMBAJPH];
+        }
+        return string.Empty;
     }
 
-    internal static void SetCommonRsc(UISprite AFGHGGHIJIN, int JBNCBFNHGKH)
+    public static void SetCommonRsc(UISprite AFGHGGHIJIN, int JBNCBFNHGKH)
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        TableManager this_00;
+        UIAtlas x;
+        string pSVar3;
+        string value;
+        CommonRscStr GStack_60;
+
+        bVar2 = AFGHGGHIJIN != null;
+        if (!(bVar2))
+        {
+            return;
+        }
+        this_00 = TableManager.Instance;
+        GStack_60 = this_00.GetCommonRscInfo(JBNCBFNHGKH);
+        x = UIUtilityClass.LoadAtlas(GStack_60.mRsc1);
+        var x_00 = AFGHGGHIJIN.atlas as UIAtlas;
+        bVar2 = x != null;
+        if (bVar2)
+        {
+            bVar2 = x_00 != null;
+            if (bVar2)
+            {
+                pSVar3 = x_00.name;
+                value = x.name;
+                bVar2 = pSVar3.Equals(value);
+                if (!(bVar2))
+                {
+                    AFGHGGHIJIN.atlas = x;
+                }
+            }
+        }
+        pSVar3 = AFGHGGHIJIN.spriteName;
+        if ((pSVar3) != (null))
+        {
+            bVar2 = pSVar3.Equals(GStack_60.mRsc1_Sprite);
+            if (!(bVar2))
+            {
+                AFGHGGHIJIN.spriteName = GStack_60.mRsc1_Sprite;
+            }
+            return;
+        }
     }
 
-    internal static void SetSprite_EquipSetOption(UISprite DECODEPLDBM, GameDefine.EEQUIPMENT_SET_TYPE BOKHNFODICG)
+
+    public static void SetSprite_EquipSetOption(UISprite DECODEPLDBM, EEQUIPMENT_SET_TYPE BOKHNFODICG)
     {
-        throw new NotImplementedException();
+        string LNENGBAHBKI;
+
+        LNENGBAHBKI = UIUtilityClass.GetSpriteName_EquipSetOption(BOKHNFODICG);
+        DECODEPLDBM.spriteName = LNENGBAHBKI;
+        return;
     }
 
-    internal static void SetSprite_RepresentativeCharacter(int DHNFBELIMPJ, UISprite AFGHGGHIJIN, int AKHHOHBLDIO = 0)
+    public static string GetSpriteName_EquipSetOption(EEQUIPMENT_SET_TYPE BOKHNFODICG)
     {
-        throw new NotImplementedException();
+        if (BOKHNFODICG >= EEQUIPMENT_SET_TYPE.ATTACK_UP && BOKHNFODICG <= EEQUIPMENT_SET_TYPE.SWOON)
+        {
+            var index = (int)BOKHNFODICG - 2;
+            return new string[] {
+                "ui_common_set_icon_01", "ui_common_set_icon_02", "ui_common_set_icon_03", "ui_common_set_icon_04",
+                "ui_common_set_icon_05", "ui_common_set_icon_06", "ui_common_set_icon_07", "ui_common_set_icon_08",
+                "ui_common_set_icon_09", "ui_common_set_icon_10", "ui_common_set_icon_11", "ui_common_set_icon_12"
+            }[index];
+        }
+        return string.Empty;
     }
 
-    internal static string GetSpriteName_PvpGrade(int MBIPNOLBBLM)
+
+    public static void SetSprite_RepresentativeCharacter(int DHNFBELIMPJ, UISprite AFGHGGHIJIN, int AKHHOHBLDIO)
     {
-        throw new NotImplementedException();
+        TableManager pTVar1;
+        string auStack_1b0_40;
+
+        if ((AKHHOHBLDIO) < (1))
+        {
+            if ((DHNFBELIMPJ) < (1))
+            {
+                return;
+            }
+            pTVar1 = TableManager.Instance;
+            var auStack_1b0 = pTVar1.GetCharRscTable(DHNFBELIMPJ);
+            auStack_1b0_40 = auStack_1b0.mPortraitSprite;
+        }
+        else
+        {
+            if ((DHNFBELIMPJ) < (1))
+            {
+                return;
+            }
+            pTVar1 = TableManager.Instance;
+            var auStack_1b0 = pTVar1.GetCharacterTable(DHNFBELIMPJ);
+            var auStack_f8 = auStack_1b0;
+            var auStack_238 = Inlined.FUN_01a25d58(auStack_f8, AKHHOHBLDIO);
+            auStack_1b0_40 = auStack_238.mPortraitSprite;
+        }
+        UIUtilityClass.SetSprite(auStack_1b0_40, AFGHGGHIJIN);
+        return;
     }
+
+    public static string GetSpriteName_PvpGrade(int MBIPNOLBBLM)
+    {
+        string pSVar1;
+        int local_24;
+
+        local_24 = MBIPNOLBBLM;
+        pSVar1 = UtilityClass.StrFormat("ui_pvp_rank{0}", local_24);
+        return pSVar1;
+    }
+
 
     public static UISprite SetTextImageSprite_1(Transform t) => SetTextImageSprite(t);
 
