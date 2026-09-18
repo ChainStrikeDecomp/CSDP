@@ -104,9 +104,9 @@ public class UI_Summon_Slot : MonoBehaviour
         TableManager pTVar5;
         string pSVar6;
         UIAtlas LNENGBAHBKI;
-        object pOVar7;
-        object IBCMBJBAJOD;
-        object FJIFEIABLFE;
+        int pOVar7;
+        int IBCMBJBAJOD;
+        int FJIFEIABLFE;
         GameObject pGVar8;
         UILabel pUVar9;
         UISprite this_00;
@@ -169,14 +169,14 @@ public class UI_Summon_Slot : MonoBehaviour
                 pUVar9 = this.JGBOECLOOEG;
                 if ((iVar3) < (1))
                 {
-                    pOVar7 = TStack_48.Hours.ToString();
-                    IBCMBJBAJOD = TStack_48.Minutes.ToString();
-                    FJIFEIABLFE = TStack_48.Seconds.ToString();
+                    pOVar7 = TStack_48.Hours;
+                    IBCMBJBAJOD = TStack_48.Minutes;
+                    FJIFEIABLFE = TStack_48.Seconds;
                     method_00 = UtilityClass.StrFormat("{0:D2}:{1:D2}:{2:D2}", pOVar7, IBCMBJBAJOD, FJIFEIABLFE);
                 }
                 else
                 {
-                    pOVar7 = TStack_48.Days.ToString();
+                    pOVar7 = TStack_48.Days;
                     pTVar5 = TableManager.Instance;
                     pSVar6 = pTVar5.GetDescription("common0043");
                     method_00 = UtilityClass.StrFormat("{0}{1}", pOVar7, pSVar6);

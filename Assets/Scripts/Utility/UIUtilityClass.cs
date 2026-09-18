@@ -2612,7 +2612,7 @@ public class UIUtilityClass
 
     public static string GetSpriteName_EquipBackground(int BONFCMBAJPH)
     {
-        if ((BONFCMBAJPH) < (5))
+        if (BONFCMBAJPH >= 0 && (BONFCMBAJPH) < (5))
         {
             return new string[] { "ui_item_back_01", "ui_item_back_02", "ui_item_back_03", "ui_item_back_04", "ui_item_back_05" }[BONFCMBAJPH];
         }

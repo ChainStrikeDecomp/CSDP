@@ -19,7 +19,7 @@ public static class ServerTimeInfo
         local_28 = DateTime.UnixEpoch;
         d2 = local_28;
         local_30 = d1 - d2;
-        return (int)local_30.TotalSeconds;
+        return (long)local_30.TotalSeconds;
     }
 
     public static DateTime TempGetServerTime()
@@ -54,7 +54,7 @@ public static class ServerTimeInfo
     {
         DateTime DVar1;
 
-        DVar1 = DateTime.UnixEpoch.AddTicks(PNPKHMBMAOD);
+        DVar1 = DateTime.UnixEpoch.AddSeconds(PNPKHMBMAOD);
         return DVar1;
     }
 
@@ -63,7 +63,7 @@ public static class ServerTimeInfo
         long iVar1;
 
         iVar1 = ServerTimeInfo.TempGetUnixTimeStamp();
-        return TimeSpan.FromTicks(INDNKFEEBAG - iVar1);
+        return TimeSpan.FromSeconds(INDNKFEEBAG - iVar1);
     }
 
     public static void SetServerTime(long NIFEPNMEMNN)

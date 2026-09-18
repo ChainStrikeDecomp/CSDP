@@ -960,8 +960,8 @@ public class ServerObjectParser
                 for (uVar5 = 0; uVar5 < iVar4; uVar5 = uVar5 + 1)
                 {
                     pDVar10 = pLVar7[uVar5];
-                    iVar4 = Convert.ToInt32(pDVar10);
-                    pGVar8[uVar5] = (EEQUIPMENT_STAT_TYPE)iVar4;
+                    var iVar4_00 = Convert.ToInt32(pDVar10);
+                    pGVar8[uVar5] = (EEQUIPMENT_STAT_TYPE)iVar4_00;
                 }
             }
             else
@@ -977,8 +977,8 @@ public class ServerObjectParser
                 for (uVar5 = 0; uVar5 < iVar4; uVar5 = uVar5 + 1)
                 {
                     pDVar10 = pLVar7[uVar5];
-                    iVar4 = Convert.ToInt32(pDVar10);
-                    pIVar9[uVar5] = iVar4;
+                    var iVar4_00 = Convert.ToInt32(pDVar10);
+                    pIVar9[uVar5] = iVar4_00;
                 }
             }
             else
@@ -2764,7 +2764,7 @@ public class ServerObjectParser
                 __return_storage_ptr__.mUser_id = iStack_1c0;
                 __return_storage_ptr__.mNickname = pSStack_1b8;
                 __return_storage_ptr__.mState = (EFREIND_STATE)iStack_1b0;
-                __return_storage_ptr__.mCharObj = GStack_2a8;
+                __return_storage_ptr__.mCharObj = auStack_1a8;
                 __return_storage_ptr__.mCharEquipObj = GStack_2d0;
                 __return_storage_ptr__.mEquipObjs = this_01;
                 __return_storage_ptr__.mCharCollectionRangeObj = new();

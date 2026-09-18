@@ -178,7 +178,7 @@ public class UI_Popup_Equip_Result : BaseSubUI
             pTVar5 = pTVar5.Find(pSVar10);
             var pUVar6_1 = pTVar5.GetComponent<UISprite>();
             plVar15_1[uVar22] = pUVar6_1;
-            pGVar12 = pUVar6.gameObject;
+            pGVar12 = pUVar6_1.gameObject;
             UtilityClass.SetActiveSafe(pGVar12, false);
             uVar22 = (uVar22) + (1);
         }
@@ -189,9 +189,9 @@ public class UI_Popup_Equip_Result : BaseSubUI
             uVar24 = 0;
             do
             {
-                if ((uVar24) < plVar15.Length)
+                if ((uVar24) < plVar15_1.Length)
                 {
-                    pGVar12 = plVar15[uVar24].gameObject;
+                    pGVar12 = plVar15_1[uVar24].gameObject;
                     UtilityClass.SetActiveSafe(pGVar12, true);
                 }
                 uVar24 = (uVar24) + (1);

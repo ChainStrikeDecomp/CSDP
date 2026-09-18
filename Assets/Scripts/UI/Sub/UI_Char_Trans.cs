@@ -262,9 +262,83 @@ public class UI_Char_Trans : BaseSubUI
         return;
     }
 
-    private void ReceivePacket(Dictionary<string, object> GDCDAPAAKAG)
+    public void ReceivePacket(Dictionary<string, object> GDCDAPAAKAG)
     {
-        throw new NotImplementedException();
+        UIManager this_01;
+
+        var receiveData = GDCDAPAAKAG;
+        this_01 = UIManager.Instance;
+        this_01.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+        this.OKJNIBNOIEH.Hide();
+        SoundHelper.Play("se_ui_evolve_01", 100.0f);
+        SoundHelper.Play("se_ui_evolve_02", 350.0f);
+        this.APHKNKIECDM = true;
+        Action onFinish = () =>
+        {
+            UserInfo pUVar2;
+            Dictionary<string, object> DGHADNOFDPD;
+            UIManager pUVar3;
+            UI_Char_Trans_Finish this_00;
+            UI_Char_Enchant_SkillLvUp this_01;
+            UI_Char this_02;
+            UI_Char_Enchant_MatSlot this_03;
+            CharacterObj GStack_888;
+
+            this.APHKNKIECDM = false;
+            Time.timeScale = 1.0f;
+            pUVar2 = UserInfo.Instance;
+            DGHADNOFDPD = receiveData["char_obj"] as Dictionary<string, object>;
+            var GStack_1c8 = pUVar2.UpdateCharacter(DGHADNOFDPD);
+            var auStack_108 = GStack_1c8;
+            pUVar3 = UIManager.Instance;
+            pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+            pUVar3 = UIManager.Instance;
+            this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Char_Trans_Finish) as UI_Char_Trans_Finish;
+            var auStack_288 = auStack_108;
+            var GStack_348 = auStack_288;
+            this_00.Init(GStack_348, UI_Char_Trans_Finish.eTYPE.TRANS);
+            pUVar2 = UserInfo.Instance;
+            this_03 = this.BIEPMBNKOLB;
+            var GStack_408 = this_03.mCharObj;
+            pUVar2.RemoveChar(GStack_408.mUID);
+            pUVar3 = UIManager.Instance;
+            this_01 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Char_Enchant_SkillLvUp) as UI_Char_Enchant_SkillLvUp;
+            var auStack_4c8 = this.FHKHNNOKAMK;
+            var auStack_588 = auStack_108;
+            var GStack_648 = auStack_4c8;
+            var GStack_708 = auStack_588;
+            this_01.SetData(GStack_648, GStack_708);
+            pUVar3 = UIManager.Instance;
+            this_02 = pUVar3.GetCurrentMainUI() as UI_Char;
+            var auStack_7c8 = auStack_108;
+            GStack_888 = auStack_7c8;
+            this_02.Refresh(GStack_888, false);
+            return;
+        };
+        var param_1 = MOLCDOICJMO;
+        var pGVar1 = param_1.mPt.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        param_1.mPt.Play(true);
+        var uVar4 = 0;
+        while(true)
+        {
+            if (param_1.mPss.Length <= uVar4) break;
+            var pPVar3 = param_1.mPss;
+            pPVar3[uVar4].Play(false);
+            uVar4 += 1;
+        }
+        var go = pGVar1;
+        var GKMEFHBPPKM = param_1.mTa.onFinished;
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            GameObject BGPFPBHEKJL;
+
+            onFinish.Invoke();
+            BGPFPBHEKJL = go;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            return;
+        });
+        return;
     }
 
     private bool IsValid()

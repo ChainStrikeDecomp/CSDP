@@ -2619,4 +2619,9 @@ public static class Inlined
         }
         return TableManager.Instance.GetEquipmentCostumeTable(param_2).mCharRsc;
     }
+
+    internal static string FUN_01c9eddc(TableManager param_1, string param_2)
+    {
+        return param_1.GetDescription(param_2);
+    }
 }

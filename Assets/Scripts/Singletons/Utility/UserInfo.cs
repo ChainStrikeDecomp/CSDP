@@ -399,7 +399,9 @@ public class UserInfo : SingletonT<UserInfo>
             if (bVar2)
             {
                 iVar3 = this.FNOOCEBAHHM[KDKDABOMHEC.mId];
-                iVar1 = KDKDABOMHEC.mOfferwallHour;
+                // this exists because the source servers in original CS were in Korean time.
+                // why did they not use UTC? who knows...
+                iVar1 = 0; // KDKDABOMHEC.mOfferwallHour;
                 t1 = ServerTimeInfo.TempTimestampToDateTime((iVar3) + (iVar1));
                 t2 = ServerTimeInfo.TempGetServerTime();
                 bVar2 = t1 < t2;
@@ -423,7 +425,9 @@ public class UserInfo : SingletonT<UserInfo>
             if (bVar2)
             {
                 iVar3 = this.FNOOCEBAHHM[KDKDABOMHEC.mId];
-                iVar1 = KDKDABOMHEC.mOfferwallHour;
+                // this exists because the source servers in original CS were in Korean time.
+                // why did they not use UTC? who knows...
+                iVar1 = 0; // KDKDABOMHEC.mOfferwallHour;
                 TVar4 = ServerTimeInfo.TempGetRemainTimeSpan((iVar3) + (iVar1));
                 return TVar4;
             }
