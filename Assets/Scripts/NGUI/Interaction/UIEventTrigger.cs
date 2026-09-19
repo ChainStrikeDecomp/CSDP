@@ -30,6 +30,9 @@ public class UIEventTrigger : MonoBehaviour
     public List<EventDelegate> onDrag = new List<EventDelegate>();
     // CS-specific extension
     public List<EventDelegate> onLongTouch = new List<EventDelegate>();
+	private bool mPressed;
+	private bool mLongTouchTriggered;
+	private float mPressTime;
 
     /// <summary>
     /// Whether the collider is enabled and the widget can be interacted with.
@@ -62,6 +65,17 @@ public class UIEventTrigger : MonoBehaviour
         if (pressed) EventDelegate.Execute(onPress);
         else EventDelegate.Execute(onRelease);
         current = null;
+
+        if (pressed)
+        {
+            mPressed = true;
+            mLongTouchTriggered = false;
+            mPressTime = Time.realtimeSinceStartup;
+        }
+        else
+        {
+            mPressed = false;
+        }
     }
 
     void OnLongTouch()
@@ -99,6 +113,7 @@ public class UIEventTrigger : MonoBehaviour
 
 	void OnDragStart ()
 	{
+		mPressed = false;
 		if (current != null) return;
 		current = this;
 		EventDelegate.Execute(onDragStart);
@@ -136,4 +151,17 @@ public class UIEventTrigger : MonoBehaviour
 		EventDelegate.Execute(onDrag);
 		current = null;
 	}
+
+    void Update()
+    {
+        if (!mPressed || mLongTouchTriggered || onLongTouch == null)
+            return;
+
+        if (Time.realtimeSinceStartup - mPressTime >= 0.4f)
+        {
+            mLongTouchTriggered = true;
+            OnLongTouch();
+        }
+    }
+
 }

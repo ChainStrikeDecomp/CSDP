@@ -708,7 +708,21 @@ public class UI_Title : BaseMainUI
                 {
                     UVar17 = eSTATE.CHECK_MAINTENANCE;
                 }
+#if CSDP_EXTEND_URLS
+                NetworkManager.Instance.SendPacket<HttpData_GetGameUrls>(new(EditorGameOption.ServerType), (response) =>
+                {
+                    DecompDefine.Instance.AuthUrl = response["auth_url"] as string;
+                    DecompDefine.Instance.PromotionUrl = response["promotion_url"] as string;
+                    DecompDefine.Instance.ServiceUrl = response["service_url"] as string;
+                    DecompDefine.Instance.CdnUrl = response["cdn_url"] as string;
+                    DecompDefine.Instance.ReportUrl = response["report_url"] as string;
+                    DecompDefine.Instance.ChatWebUrl = response["chat_web_url"] as string;
+
+                    SetState(UVar17);
+                }, false);
+#else
                 SetState(UVar17);
+#endif
                 break;
             case eSTATE.CHECK_MAINTENANCE:
                 bVar2 = EditorGameOption.IsValid_HiveModule;

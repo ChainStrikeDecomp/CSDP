@@ -410,7 +410,8 @@ public class UIManager : MonoSingletonT<UIManager>
         UI_Popup_Reward_Worldboss_Season_End = 311,
         UI_Dimension_Shift_List = 312,
         UI_Expedition_Char = 313,
-        UI_GMSNotice = 314
+        UI_GMSNotice = 314,
+        UI_InputPlayer = 315,
     }
 
     public GameDefine.DeviceScreenTableDataStr mDeviceScreenTableData

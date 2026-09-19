@@ -157,24 +157,10 @@ public class PCore : MonoSingletonT<PCore>
             pUVar2 = IHDIMAPMCNH["patch_version"];
             pSVar3 = Convert.ToString(pUVar2);
 #if CSDP_EXTEND_URLS
-            NetworkManager.Instance.SendPacket<HttpData_GetGameUrls>(new(EditorGameOption.ServerType), (response) =>
-            {
-                DecompDefine.Instance.AuthUrl = response["auth_url"] as string;
-                DecompDefine.Instance.PromotionUrl = response["promotion_url"] as string;
-                DecompDefine.Instance.ServiceUrl = response["service_url"] as string;
-                DecompDefine.Instance.CdnUrl = response["cdn_url"] as string;
-                DecompDefine.Instance.ReportUrl = response["report_url"] as string;
-                DecompDefine.Instance.ChatWebUrl = response["chat_web_url"] as string;
-
-                this_00.CDN_BASE_URL = DecompDefine.Instance.CdnUrl;
-
-                routine = this.CheckPatchInfo(pSVar3);
-                this.StartCoroutine(routine);
-            }, false);
-#else
+            this_00.CDN_BASE_URL = DecompDefine.Instance.CdnUrl;
+#endif
             routine = this.CheckPatchInfo(pSVar3);
             this.StartCoroutine(routine);
-#endif
             return;
         }, false);
         return;

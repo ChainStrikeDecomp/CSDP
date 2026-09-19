@@ -208,7 +208,13 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
 
         set
         {
+#if CSDP_CUSTOM_SERVER_LIST
+            // don't write local server to localplayerdata.
+            if (value != EGAME_SERVER.GLOBAL)
+                LocalPlayerData.SetData_3(LocalPlayerData.Type.GAME_SERVER, (int)value);
+#else
             LocalPlayerData.SetData_3(LocalPlayerData.Type.GAME_SERVER, (int)value);
+#endif
         }
     }
 
@@ -219,7 +225,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
             bool bVar1;
             ServerType NVar2;
             NVar2 = EditorGameOption.ServerType;
-            if (NVar2 == NetworkManager.ServerType.SERVICE || NVar2 == NetworkManager.ServerType.STAGING || NVar2 == NetworkManager.ServerType.QA)
+            if (NVar2 == NetworkManager.ServerType.SERVICE || NVar2 == NetworkManager.ServerType.STAGING || NVar2 == NetworkManager.ServerType.QA || NVar2 == NetworkManager.ServerType.DEV)
             {
                 bVar1 = true;
             }
@@ -473,8 +479,10 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         this.AJCDMIIPNCI = "https://staging-chainstrike-kr.qpyou.cn/Game/gateway.php";
         this.PJBMPLGGEKM = "https://staging-chainstrike-eu.qpyou.cn/Game/gateway.php";
         this.BPHENKLGELD = "https://staging-chainstrike-cn.qpyou.cn/Game/gateway.php";
-        this.MAOBHPJMAFL = "https://chainstrike-gb.qpyou.cn/Game/gateway.php";
-        this.NFGMKEAPDIH = "https://chainstrike-sea.qpyou.cn/Game/gateway.php";
+        // edited for CSDP
+        this.MAOBHPJMAFL = "http://localhost:8080/Game/gateway.php";
+        this.NFGMKEAPDIH = "https://cspserver.com/Game/gateway.php";
+
         this.ONFOKFOCACO = "https://chainstrike-jp.qpyou.cn/Game/gateway.php";
         this.DJNFECIOGAH = "https://chainstrike-kr.qpyou.cn/Game/gateway.php";
         this.GCIKGJAMLDO = "https://chainstrike-eu.qpyou.cn/Game/gateway.php";

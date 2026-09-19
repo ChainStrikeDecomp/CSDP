@@ -1,11 +1,14 @@
+using MiniJSON;
 using System;
 using System.Collections.Generic;
+using System.Net;
+using UnityEngine;
+using UnityEngine.Networking;
 
 namespace hive
 {
     public class AuthV4
     {
-        internal static string HiveAuthServer { get; set; }
         internal static PlayerInfo HivePlayerInfo { get; set; }
 
         public class ProfileInfo
@@ -33,22 +36,101 @@ namespace hive
             }
         }
 
+        private static PlayerInfo playerInfo;
+
+        private static ResultAPI GetDummyResponse() => new() { code = ResultAPI.Code.Success, errorCode = ResultAPI.ErrorCode.SUCCESS };
+        private static ResultAPI GetErrorResponse() => new() { code = ResultAPI.Code.AuthV4HIVENetworkError, errorCode = ResultAPI.ErrorCode.RESPONSE_FAIL };
+
+        private static void AuthRequestGet(string endpoint, Action<ResultAPI, Dictionary<string, object>> callback)
+        {
+            if (string.IsNullOrEmpty(DecompDefine.Instance.AuthUrl))
+            {
+                LogClass.DebugLogError($"AuthV4 request attempted before decomp paths are initialized: {endpoint}", null);
+                callback(GetDummyResponse(), new());
+            }
+            else
+            {
+                UnityWebRequest webRequest = UnityWebRequest.Get($"{DecompDefine.Instance.AuthUrl}{endpoint}");
+                var operation = webRequest.SendWebRequest();
+                operation.completed += (op) =>
+                {
+                    if (webRequest.result == UnityWebRequest.Result.Success)
+                    {
+                        var response = Json.Deserialize(webRequest.downloadHandler.text) as Dictionary<string, object>;
+                        LogClass.DebugLog($"AuthV4 success {endpoint}: {webRequest.downloadHandler.text}", LogClass.EDEBUG_CATEGORY.DEBUG_NETWORK, 0, null);
+                        callback(GetDummyResponse(), response);
+                    }
+                    else
+                    {
+                        var resultDetail = webRequest.downloadHandler != null && webRequest.downloadHandler.text != null ? webRequest.downloadHandler.text : "Unknown error";
+                        LogClass.DebugLogError($"AuthV4 request failed {endpoint}: {webRequest.downloadHandler.text}", null);
+                        callback(GetErrorResponse(), new());
+                    }
+                    webRequest.Dispose();
+                };
+            }
+        }
+
+        private static void AuthRequestPost(string endpoint, Dictionary<string, object> data, Action<ResultAPI, Dictionary<string, object>> callback)
+        {
+            if (string.IsNullOrEmpty(DecompDefine.Instance.AuthUrl))
+            {
+                LogClass.DebugLogError($"AuthV4 request attempted before decomp paths are initialized: {endpoint}", null);
+                callback(GetDummyResponse(), new());
+            }
+            else
+            {
+                var requestData = Json.Serialize(data);
+                LogClass.DebugLog($"AuthV4 request {endpoint}: {requestData}", LogClass.EDEBUG_CATEGORY.DEBUG_NETWORK, 0, null);
+                UnityWebRequest webRequest = UnityWebRequest.Post($"{DecompDefine.Instance.AuthUrl}{endpoint}", requestData, "application/json");
+                var operation = webRequest.SendWebRequest();
+                operation.completed += (op) =>
+                {
+                    if (webRequest.result == UnityWebRequest.Result.Success)
+                    {
+                        var response = Json.Deserialize(webRequest.downloadHandler.text) as Dictionary<string, object>;
+                        LogClass.DebugLog($"AuthV4 success {endpoint}: {webRequest.downloadHandler.text}", LogClass.EDEBUG_CATEGORY.DEBUG_NETWORK, 0, null);
+                        callback(GetDummyResponse(), response);
+                    }
+                    else
+                    {
+                        var resultDetail = webRequest.downloadHandler != null && webRequest.downloadHandler.text != null ? webRequest.downloadHandler.text : "Unknown error";
+                        LogClass.DebugLogError($"AuthV4 request failed {endpoint}: {webRequest.downloadHandler.text}", null);
+                        callback(GetErrorResponse(), new());
+                    }
+                    webRequest.Dispose();
+                };
+            }
+        }
+
         internal static void checkMaintenance(bool b, Action<ResultAPI, List<AuthV4MaintenanceInfo>> callback)
         {
-            ResultAPI dummy = new();
-            dummy.code = ResultAPI.Code.Success;
-            dummy.errorCode = ResultAPI.ErrorCode.SUCCESS;
-            callback(dummy, new());
+            AuthRequestGet("/checkMaintenance", (result, data) =>
+            {
+                if (!result.isSuccess())
+                {
+                    callback(result, null);
+                }
+                else
+                {
+                    if (data.ContainsKey("identity_provider_list"))
+                    {
+                        var providerList = data["identity_provider_list"] as List<object>;
+                        var providers = new List<ProviderType>();
+                        foreach(var p in providerList)
+                        {
+                            providers.Add((ProviderType)Convert.ToInt32(p));
+                        }
+
+                        HiveV4Info.SetProviderList(providers);
+                    }
+                    callback(result, new());
+                }
+            });
         }
 
         internal static PlayerInfo getPlayerInfo()
         {
-            PlayerInfo playerInfo = new();
-            playerInfo.playerId = 1;
-            playerInfo.playerName = "Internal";
-            playerInfo.did = "internal";
-            playerInfo.providerInfoData = new Dictionary<ProviderType, ProviderInfo>();
-            playerInfo.playerToken = "internal";
             return playerInfo;
         }
 
@@ -61,10 +143,11 @@ namespace hive
 
         internal static void setup(Action<ResultAPI, bool, string, List<ProviderType>> callback)
         {
+            // FYI: can't use this for anything. DecompDefine URLs aren't filled until later, because gameserver URL hasn't been determined yet.
             ResultAPI dummy = new();
             dummy.code = ResultAPI.Code.Success;
             dummy.errorCode = ResultAPI.ErrorCode.SUCCESS;
-            callback(dummy, false, "DID", new() { ProviderType.APPLE, ProviderType.FACEBOOK, ProviderType.GOOGLE });
+            callback(dummy, false, "DID", new() { ProviderType.HIVE });
         }
 
         internal static void signOut(Action<ResultAPI> callback)
@@ -77,11 +160,51 @@ namespace hive
 
         internal static void signIn(ProviderType NCPMFIEDBCB, onAuthV4SignIn callback)
         {
-            ResultAPI dummy = new();
-            dummy.code = ResultAPI.Code.Success;
-            dummy.errorCode = ResultAPI.ErrorCode.SUCCESS;
+            var commonData = new Dictionary<string, object>() { { "provider_type", (int)NCPMFIEDBCB } };
+            // different sign-in methods might pop up a webview.
+            if (NCPMFIEDBCB == ProviderType.LOCAL)
+            {
+                AuthRequestPost($"/signIn", commonData, (result, data) => commonSignInResponse(result, data, callback));
+            }
+            else if (NCPMFIEDBCB == ProviderType.LOCAL_OTHER)
+            {
+                var input = UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_InputPlayer) as UI_InputPlayer;
+                input.Init((inputId) =>
+                {
+                    UIManager.Instance.DeleteSubUI(UIManager.eSUB_UI.UI_InputPlayer);
+                    commonData["other_user_id"] = inputId;
+                    AuthRequestPost($"/signIn", commonData, (result, data) => commonSignInResponse(result, data, callback));
+                });
+            }
+            else
+            {
+                CommonMessageBox.Instance.ShowOk("Invalid Auth", "The authentication method selected is not supported yet.", "", null);
+            }
+        }
 
-            callback(dummy, getPlayerInfo());
+        private static void commonSignInResponse(ResultAPI result, Dictionary<string, object> data, onAuthV4SignIn callback)
+        {
+            if (!result.isSuccess())
+            {
+                callback(result, null);
+            }
+            else
+            {
+                var providerType = (ProviderType)Convert.ToInt32(data["provider_type"]);
+                playerInfo = new()
+                {
+                    playerId = Convert.ToInt64(data["player_id"]),
+                    playerName = data["player_name"] as string,
+                    did = data["did"] as string,
+                    providerInfoData = new()
+                            {
+                                { providerType, new() { providerType = providerType, providerUserId = data["provider_user"] as string } }
+                            },
+                    playerToken = data["player_token"] as string
+                };
+
+                callback(GetDummyResponse(), getPlayerInfo());
+            }
         }
 
         internal static void checkBlacklist(bool v, Action<ResultAPI, List<AuthV4MaintenanceInfo>> value)
@@ -103,7 +226,11 @@ namespace hive
             SIGNIN_APPLE = 9,
             LINE = 10,
             TWITTER = 11,
-            AUTO = 12
+            AUTO = 12,
+#if CSDP_CUSTOM_SERVER_LIST
+            LOCAL = 13,
+            LOCAL_OTHER = 14
+#endif
         }
 
         public enum AuthV4MaintenanceActionType

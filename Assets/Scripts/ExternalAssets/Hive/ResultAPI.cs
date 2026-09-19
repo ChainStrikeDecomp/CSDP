@@ -509,12 +509,12 @@ namespace hive
 
         public string toString()
         {
-            return $"dummy ResultAPI code={code} errorCode={errorCode}";
+            return $"FakeHive ResultAPI code={code} errorCode={errorCode}";
         }
 
         public bool isSuccess()
         {
-            return true;
+            return errorCode == ErrorCode.SUCCESS;
         }
     }
 }

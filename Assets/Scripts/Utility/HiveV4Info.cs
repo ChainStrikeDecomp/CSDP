@@ -64,6 +64,8 @@ public static class HiveV4Info
         public string type_banner;
     }
 
+    private static List<AuthV4.ProviderType> ProviderList { get; set; } = new() { AuthV4.ProviderType.HIVE };
+
     public static void SetEngagementReady(bool JHFOKMNKFHA) { }
 
     internal static void CheckAndRunPurchaseInAppStoreForiOS() { }
@@ -72,7 +74,10 @@ public static class HiveV4Info
 
     internal static void Init() { }
 
-    internal static void SetProviderList(List<AuthV4.ProviderType> LBOEAHJPDGD) { }
+    internal static void SetProviderList(List<AuthV4.ProviderType> LBOEAHJPDGD) 
+    {
+        ProviderList = LBOEAHJPDGD;
+    }
 
     internal static void ShowUISelectProvider(Action value)
     {
@@ -85,18 +90,6 @@ public static class HiveV4Info
 
     internal static void SetHiveServerInfo(NetworkManager.ServerType LFEDPDGKNNK) 
     {
-        if (string.IsNullOrEmpty(DecompDefine.Instance.AuthUrl))
-        {
-            NetworkManager.Instance.SendPacket(new HttpData_GetGameUrls(LFEDPDGKNNK), (result) =>
-            {
-                AuthV4.HiveAuthServer = result["auth_url"] as string;
-            }, false);
-        }
-        else
-        {
-            AuthV4.HiveAuthServer = DecompDefine.Instance.AuthUrl;
-        }
-
         ServerType = LFEDPDGKNNK;
     }
 
@@ -116,8 +109,7 @@ public static class HiveV4Info
 
     public static bool IsProvidedType(AuthV4.ProviderType p)
     {
-        if (p == AuthV4.ProviderType.HIVE || p == AuthV4.ProviderType.HIVE) return true;
-        return false;
+        return ProviderList.Contains(p);
     }
 
     internal static void CustomWebView(CONTENTS_KEY moreGame, object vIEW)
@@ -132,7 +124,17 @@ public static class HiveV4Info
 
     public static HiveV4Info.Account Player
     {
-        get => new();
+        get
+        {
+            var playerInfo = AuthV4.getPlayerInfo();
+            return new()
+            {
+                DID = playerInfo.did,
+                ID = playerInfo.playerId,
+                Name = playerInfo.playerName,
+                Token = playerInfo.playerToken
+            };
+        }
     }
 
     public static void UpdateBandBanners(List<object> CLGKDKHODFH)

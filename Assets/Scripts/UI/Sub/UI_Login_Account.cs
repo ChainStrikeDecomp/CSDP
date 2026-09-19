@@ -163,9 +163,44 @@ public class UI_Login_Account : BaseSubUI
             bVar1 = HiveV4Info.IsProvidedType(AuthV4.ProviderType.GUEST);
             ALEHIMACIFI = (ALEHIMACIFI) + (bVar1 ? 1 : 0);
         }
+#if CSDP_CUSTOM_SERVER_LIST
+        this.SetupLocalLogin(ref ALEHIMACIFI);
+#endif
         this.AdjustLayout(ALEHIMACIFI);
         return;
     }
+
+#if CSDP_CUSTOM_SERVER_LIST
+    public void SetupLocalLogin(ref int buttonCount)
+    {
+        var localButton = this.LOOBBJGDEEF.Find("Buttons/Grid/Button_Local");
+        var localLabel = this.LOOBBJGDEEF.Find("Buttons/Grid/Button_Local/Label_Guest");
+        localLabel.GetComponent<UILabel>().text = "Local User";
+        var buttonObject = localButton.gameObject.GetComponent<UIButton>();
+        EventDelegate.Set(buttonObject.onClick, () =>
+        {
+            this.OnClick_IDP_Selection(AuthV4.ProviderType.LOCAL);
+            return;
+        });
+        var bVar2 = HiveV4Info.IsProvidedType(AuthV4.ProviderType.LOCAL);
+        UtilityClass.SetActiveSafe(localButton.gameObject, bVar2);
+        buttonCount += bVar2 ? 1 : 0;
+
+        localButton = this.LOOBBJGDEEF.Find("Buttons/Grid/Button_Local_Other");
+        localLabel = this.LOOBBJGDEEF.Find("Buttons/Grid/Button_Local_Other/Label_Guest");
+        localLabel.GetComponent<UILabel>().text = "Local User (Alt ID)";
+        buttonObject = localButton.gameObject.GetComponent<UIButton>();
+        EventDelegate.Set(buttonObject.onClick, () =>
+        {
+            // TODO: implement a UI to select an alternate player ID.
+            this.OnClick_IDP_Selection(AuthV4.ProviderType.LOCAL_OTHER);
+            return;
+        });
+        bVar2 = HiveV4Info.IsProvidedType(AuthV4.ProviderType.LOCAL_OTHER);
+        UtilityClass.SetActiveSafe(localButton.gameObject, bVar2);
+        buttonCount += bVar2 ? 1 : 0;
+    }
+#endif
 
     public void AdjustLayout(int ALEHIMACIFI)
     {

@@ -283,6 +283,9 @@ public class UI_Start_Server_Popup : BaseSubUI
         }
         this_01 = this.GGELHKCFNAA[BVar10];
         this_01.value = true;
+#if CSDP_CUSTOM_SERVER_LIST
+        this.SetCustomServerList();
+#endif
         return;
     }
 
@@ -362,4 +365,31 @@ public class UI_Start_Server_Popup : BaseSubUI
         UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
         return;
     }
+
+#if CSDP_CUSTOM_SERVER_LIST
+    public void SetCustomServerList() 
+    {
+        // this disables several of the server selections,
+        // and adjusts the labels on the supported ones.
+        foreach(EGAME_SERVER serverType in Enum.GetValues(typeof(EGAME_SERVER)))
+        {
+            if (!this.GGELHKCFNAA.ContainsKey(serverType)) continue;
+            var toggle = this.GGELHKCFNAA[serverType];
+            switch (serverType)
+            {
+                case EGAME_SERVER.GLOBAL:
+                    toggle.transform.Find("Label").GetComponent<UILabel>().text = "Local Server";
+                    toggle.transform.Find("Label_GMT").GetComponent<UILabel>().text = "";
+                    break;
+                case EGAME_SERVER.ASIA:
+                    toggle.transform.Find("Label").GetComponent<UILabel>().text = "CSPS Global";
+                    toggle.transform.Find("Label_GMT").GetComponent<UILabel>().text = "";
+                    break;
+                default:
+                    UtilityClass.SetActiveSafe(toggle.gameObject, false);
+                    break;
+            }
+        }
+    }
+#endif
 }
