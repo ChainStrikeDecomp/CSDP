@@ -20015,4 +20015,16 @@ Load_LocalTableData_Binary_Top:
         }
         return LAPGDGPJLFL;
     }
+
+    public int GetUltimateMat2Id(int KODCNCBHADG, int LEFFDGDJLMK)
+    {
+        int iVar1;
+        Ultimate_Transcendence GStack_78;
+
+        var attackRange = LEFFDGDJLMK;
+        GStack_78 = this.GetUltimateTable(KODCNCBHADG);
+        iVar1 = GStack_78.mAttack_range_id_list.FindIndex((LGMPNDOONNL) => attackRange == LGMPNDOONNL);
+        iVar1 = GStack_78.mLegend_ult_material_2_id_list[iVar1];
+        return iVar1;
+    }
 }

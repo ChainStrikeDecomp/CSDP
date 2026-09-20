@@ -2624,4 +2624,9 @@ public static class Inlined
     {
         return param_1.GetDescription(param_2);
     }
+
+    internal static T? FUN_0240fd54<T>(T param_1)
+    {
+        return param_1;
+    }
 }

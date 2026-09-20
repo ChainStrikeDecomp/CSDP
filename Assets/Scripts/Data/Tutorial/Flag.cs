@@ -53,6 +53,7 @@ namespace Tutorial
         public static bool IsSummonSuccess { get => _HGLBDMNPKPO_k__BackingField; set => _HGLBDMNPKPO_k__BackingField = value; }
         public static bool IsEndPowerup { get => _KOICNFONOCC_k__BackingField; set => _KOICNFONOCC_k__BackingField = value; }
         public static bool IsEndRelicsOpenEvent { get => _AMFMMBNKAPB_k__BackingField; set => _AMFMMBNKAPB_k__BackingField = value; }
+        public static bool IsEndEvolution { get => _MGGKGBMBEBJ_k__BackingField; set => _MGGKGBMBEBJ_k__BackingField = value; }
 
         public static void Init()
         {

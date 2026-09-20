@@ -369,4 +369,148 @@ public class UI_Char_Trans : BaseSubUI
     {
         throw new NotImplementedException();
     }
+
+    public void SetData(CharacterObj EANLOPNHBIE)
+    {
+        GameObject BGPFPBHEKJL;
+        UI_Char_Trans_List this_01;
+        UI_PortraitInfo this_02;
+        CharacterObj GStack_400;
+        CharacterObj GStack_340;
+        CharacterObj GStack_1c0;
+
+        this.FHKHNNOKAMK = EANLOPNHBIE;
+        BGPFPBHEKJL = this.BOJEDACNLGE;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        this_02 = this.LHALJGKIHAE;
+        var auStack_100 = EANLOPNHBIE;
+        GStack_1c0 = auStack_100;
+        this_02.SetData(GStack_1c0, GameDefine.EPARTY_TYPE.USER, () =>
+        {
+            GameObject BGPFPBHEKJL;
+
+            BGPFPBHEKJL = this.BOJEDACNLGE;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            return;
+        });
+        this_01 = this.OKJNIBNOIEH;
+        var auStack_280 = EANLOPNHBIE;
+        GStack_340 = auStack_280;
+        this_01.SetData(GStack_340);
+        this.BIEPMBNKOLB.Clear();
+        this.OKJNIBNOIEH.Hide();
+        this.SetPrice();
+        this.SetButtonDimmed();
+        GStack_400 = EANLOPNHBIE;
+        this.SetTransState(GStack_400);
+        return;
+    }
+
+    public void SetButtonDimmed()
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = this.DNFLBBJKEIA;
+        bVar1 = this.CanTrans();
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, !bVar1);
+        return;
+    }
+
+    public void SetPrice()
+    {
+        string LNENGBAHBKI;
+        UILabel this_00;
+        int local_24;
+
+        this_00 = this.PMMGHCAMOFN;
+        local_24 = this.GetPrice();
+        LNENGBAHBKI = Inlined.FUN_024e6208(local_24, "N0");
+        this_00.text = LNENGBAHBKI;
+        return;
+    }
+
+    public void SetTransState(CharacterObj EANLOPNHBIE)
+    {
+        TableManager pTVar1;
+        string pSVar2;
+        CharacterTableStr piVar3;
+        UILabel pUVar5;
+        CharacterTableStr GStack_3d8;
+        CharacterTableStr local_268;
+        CharacterTableStr aiStack_1b0;
+
+        pTVar1 = TableManager.Instance;
+        GStack_3d8 = pTVar1.GetCharacterTable(EANLOPNHBIE.mID);
+        var local_f8 = GStack_3d8;
+        if ((local_f8.mTranscendence) == (0))
+        {
+            aiStack_1b0 = local_f8;
+            while (true)
+            {
+                pTVar1 = TableManager.Instance;
+                GStack_3d8 = pTVar1.GetCharacterTable(aiStack_1b0.mCharacterTableID_Upgrade);
+                local_268 = GStack_3d8;
+                if ((0) < (local_268.mTranscendence))
+                {
+                    break;
+                }
+                local_268 = aiStack_1b0;
+            }
+            this.BEGLGMGFPKJ.SetActive(false);
+            this.EJOBJHPGAKJ.SetActive(true);
+            pUVar5 = this.EELCOFBAMOL;
+            pSVar2 = Inlined.FUN_01241c68(aiStack_1b0.mMaxLevel);
+            pUVar5.text = pSVar2;
+            pUVar5 = this.ONEMJEMEHBD;
+            piVar3 = local_268;
+        }
+        else
+        {
+            pTVar1 = TableManager.Instance;
+            GStack_3d8 = pTVar1.GetCharacterTable(local_f8.mCharacterTableID_Upgrade);
+            var aiStack_320 = GStack_3d8;
+            this.EJOBJHPGAKJ.SetActive(false);
+            this.BEGLGMGFPKJ.SetActive(true);
+            pUVar5 = this.EELCOFBAMOL;
+            pSVar2 = Inlined.FUN_01241c68(local_f8.mMaxLevel);
+            pUVar5.text = pSVar2;
+            pUVar5 = this.ONEMJEMEHBD;
+            piVar3 = aiStack_320;
+        }
+        pSVar2 = Inlined.FUN_01241c68(piVar3.mMaxLevel);
+        pUVar5.text = pSVar2;
+        return;
+    }
+
+    public bool CanTrans()
+    {
+        TableManager this_00;
+        CharacterTableStr GStack_e8;
+
+        if ((this.FHKHNNOKAMK.mID) != (0))
+        {
+            this_00 = TableManager.Instance;
+            GStack_e8 = this_00.GetCharacterTable(this.FHKHNNOKAMK.mID);
+            if (((GStack_e8.mIsAwaken) != (false)) && ((4) < (this.FHKHNNOKAMK.mEnchant_level)))
+            {
+                return (GStack_e8.mMaxLevel) <= (this.FHKHNNOKAMK.mLevel);
+            }
+        }
+        return false;
+    }
+
+    public int GetPrice()
+    {
+        TableManager pTVar1;
+        CharGradeTable GStack_178;
+        CharacterTableStr GStack_f8;
+
+        pTVar1 = TableManager.Instance;
+        GStack_f8 = pTVar1.GetCharacterTable(this.FHKHNNOKAMK.mID);
+        pTVar1 = TableManager.Instance;
+        GStack_178 = pTVar1.GetCharGradeTable(GStack_f8.mBorn_grade, GStack_f8.mGrade, GStack_f8.mAttackRangeTableID, GameDefine.ELEGEND_CHAR_TYPE.NONE);
+        return GStack_178.mTra_gold_price;
+    }
+
 }

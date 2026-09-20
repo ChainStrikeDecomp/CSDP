@@ -387,4 +387,17 @@ public class UI_Char_Trans_List : BaseSubUI
         return;
     }
 
+    public void SetData(CharacterObj IHMIKDGIEAD)
+    {
+        bool bVar1;
+        CharacterObj GStack_1b0;
+
+        this.FHKHNNOKAMK = IHMIKDGIEAD;
+        var auStack_f0 = this.FHKHNNOKAMK;
+        GStack_1b0 = auStack_f0;
+        bVar1 = UIUtilityClass.IsMaxSkillLv(GStack_1b0);
+        this.BBBIJEGKGIE = bVar1;
+        this.UpdateContents();
+        return;
+    }
 }

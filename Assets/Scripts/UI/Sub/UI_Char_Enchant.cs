@@ -2081,4 +2081,54 @@ public class UI_Char_Enchant : BaseSubUI
             yield break;
         }
     }
+
+    public void SetData(CharacterObj EANLOPNHBIE)
+    {
+        int iVar1;
+        UI_Char_Enchant_MatSlot this_01;
+        int index;
+        GameObject BGPFPBHEKJL;
+        UI_Char_Enchant_List_Char this_02;
+        UI_PortraitInfo this_03;
+        CharacterObj GStack_350;
+        CharacterObj GStack_1d0;
+
+        this.FHKHNNOKAMK = EANLOPNHBIE;
+        BGPFPBHEKJL = this.BOJEDACNLGE;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        this_03 = this.LHALJGKIHAE;
+        var auStack_110 = EANLOPNHBIE;
+        GStack_1d0 = auStack_110;
+        this_03.SetData(GStack_1d0, GameDefine.EPARTY_TYPE.USER, () =>
+        {
+            GameObject BGPFPBHEKJL;
+
+            BGPFPBHEKJL = this.BOJEDACNLGE;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            return;
+        });
+        this_02 = this.OKJNIBNOIEH;
+        var auStack_290 = EANLOPNHBIE;
+        GStack_350 = auStack_290;
+        this_02.SetData(GStack_350);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.GLGNCJHJBIF.Count;
+            if ((iVar1) <= (index))
+            {
+                this.SetStats(this.GPMJFCPNEFK, EANLOPNHBIE.mEnchant_level);
+                this.SetNextInfo();
+                this.SetDefaultPos_SelectedSlot();
+                return;
+            }
+            this_01 = this.GLGNCJHJBIF[index];
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            this_01.Clear();
+            index = (index) + (1);
+        }
+    }
 }

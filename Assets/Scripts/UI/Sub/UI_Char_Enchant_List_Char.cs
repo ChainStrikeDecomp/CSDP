@@ -353,9 +353,10 @@ public class UI_Char_Enchant_List_Char : BaseSubUI
         return;
     }
 
-    private bool IsEmptyCharObj(CharacterObj EANLOPNHBIE)
+    public bool IsEmptyCharObj(CharacterObj EANLOPNHBIE)
     {
-        throw new NotImplementedException();
+        var bVar1 = EANLOPNHBIE.Equals(new CharacterObj());
+        return !bVar1;
     }
 
     public void ShowPlayerInfo(CharacterObj EANLOPNHBIE)
@@ -730,5 +731,11 @@ public class UI_Char_Enchant_List_Char : BaseSubUI
             UtilityClass.SetActiveSafe(pGVar2, true);
         }
         return bVar1;
+    }
+
+    public void SetData(CharacterObj IHMIKDGIEAD)
+    {
+        this.FHKHNNOKAMK = IHMIKDGIEAD;
+        return;
     }
 }
