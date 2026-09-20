@@ -1746,7 +1746,7 @@ public static class UtilityClass
 
         if ((ODIBFCIBNMM) == (0))
         {
-            return new();
+            return BattlePawnStatStr.New();
         }
         this_00 = TableManager.Instance;
         return this_00.GetCharStat_Enchant_For_UI(ODPHBOANMFA, ODIBFCIBNMM);

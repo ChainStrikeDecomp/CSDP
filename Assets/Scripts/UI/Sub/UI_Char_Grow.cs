@@ -48,12 +48,12 @@ public class UI_Char_Grow : BaseSubUI
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Base/Group_Tab/Btn_Tab_1");
         pOVar2 = pTVar1.GetComponent<UIToggle>();
-        // pOVar2
+        var tgEnchant = pOVar2;
         EventDelegate.Set(pOVar2.onChange, () =>
         {
             bool bVar1;
 
-            bVar1 = pOVar2.value;
+            bVar1 = tgEnchant.value;
             if (bVar1)
             {
                 this.SetState(UI_Char_Grow.eSTATE.ENCHANT);
@@ -77,11 +77,12 @@ public class UI_Char_Grow : BaseSubUI
         pTVar1 = pTVar1.Find("Base/Group_Tab/Btn_Tab_2");
         pOVar2 = pTVar1.GetComponent<UIToggle>();
         // pOVar2
+        var tgEvolution = pOVar2;
         EventDelegate.Set(pOVar2.onChange, () =>
         {
             bool bVar1;
 
-            bVar1 = pOVar2.value;
+            bVar1 = tgEvolution.value;
             if (bVar1)
             {
                 this.SetState(UI_Char_Grow.eSTATE.EVOLUTION);
@@ -105,11 +106,12 @@ public class UI_Char_Grow : BaseSubUI
         pTVar1 = pTVar1.Find("Base/Group_Tab/Btn_Tab_3");
         pUVar7 = pTVar1.GetComponent<UIToggle>();
         // pUVar7
+        var tgAwaken = pUVar7;
         EventDelegate.Set(pUVar7.onChange, () =>
         {
             bool bVar1;
 
-            bVar1 = pUVar7.value;
+            bVar1 = tgAwaken.value;
             if (bVar1)
             {
                 this.SetState(UI_Char_Grow.eSTATE.AWAKEN);
@@ -133,11 +135,12 @@ public class UI_Char_Grow : BaseSubUI
         pTVar1 = pTVar1.Find("Base/Group_Tab/Btn_Tab_4");
         pOVar2 = pTVar1.GetComponent<UIToggle>();
         // pOVar2
+        var tgTranscend = pOVar2;
         EventDelegate.Set(pOVar2.onChange, () =>
         {
             bool bVar1;
 
-            bVar1 = pOVar2.value;
+            bVar1 = tgTranscend.value;
             if (bVar1)
             {
                 this.SetState(UI_Char_Grow.eSTATE.TRANS);
@@ -145,7 +148,7 @@ public class UI_Char_Grow : BaseSubUI
             }
             return;
         });
-        pOVar2.value = true;
+        tgEnchant.value = true;
         return;
     }
 

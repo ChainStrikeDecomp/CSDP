@@ -215,24 +215,132 @@ public class UI_Char_Enchant_List_Char : BaseSubUI
         return;
     }
 
-    private bool IsSelected(CharacterObj MIPMEAGFBOG)
+    public bool IsSelected(CharacterObj MIPMEAGFBOG)
     {
-        throw new NotImplementedException();
+        bool uVar4;
+        UI_Char_Enchant_MatSlot[] pUVar6;
+        int uVar7;
+
+        uVar7 = 0;
+        do
+        {
+            if ((this.BKMNMLCLMEJ.Length) <= (uVar7))
+            {
+                return false;
+            }
+            pUVar6 = this.BKMNMLCLMEJ;
+            var auStack_110 = pUVar6[uVar7]._HJFDJPOFPHH_k__BackingField;
+            var auStack_1d0 = MIPMEAGFBOG;
+            uVar4 = auStack_110.Equals(auStack_1d0);
+            uVar7 = (uVar7) + (1);
+        } while (!uVar4);
+        return true;
     }
 
-    private bool IsBlock(CharacterObj FPGCAADGMOH)
+    public bool IsBlock(CharacterObj FPGCAADGMOH)
     {
-        throw new NotImplementedException();
+        CharacterObj pGVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        bool uVar7;
+        UserInfo this_00;
+        TableManager pTVar9;
+        CharacterObj GStack_4e0;
+        CharacterTableStr GStack_368;
+        CharacterObj GStack_2b0;
+
+        pGVar1 = this.FHKHNNOKAMK;
+        var auStack_1f0 = FPGCAADGMOH;
+        uVar7 = pGVar1.Equals(auStack_1f0);
+        if (!uVar7)
+        {
+            iVar2 = FPGCAADGMOH.mUID;
+            this_00 = UserInfo.Instance;
+            var auStack_1f0_00 = this_00.UserInfoObj;
+            if ((((((iVar2) != (auStack_1f0_00.mRepresentative)) && ((FPGCAADGMOH.mIs_lock) == (false))) && ((FPGCAADGMOH.mLobbyCharNum) < (1))) && (((FPGCAADGMOH.mBattle_deck) == (false)) && ((FPGCAADGMOH.mGuild_battle_deck) == (false)))) && (((FPGCAADGMOH.mUltimate_transcendence_level) < (1)) && ((FPGCAADGMOH.mExpeditionState) == (0))))
+            {
+                var local_68 = 0;
+                var local_68_4 = 0;
+                GStack_2b0 = pGVar1;
+                this.GetNextEnchant_RemainExp(GStack_2b0, ref local_68_4, ref local_68);
+                pTVar9 = TableManager.Instance;
+                var auStack_1f0_01 = pTVar9.GetCharacterTable(this.FHKHNNOKAMK.mID);
+                var local_90 = auStack_1f0_01;
+                pTVar9 = TableManager.Instance;
+                GStack_368 = pTVar9.GetCharacterTable(FPGCAADGMOH.mID);
+                iVar2 = local_68_4;
+                if ((((GStack_368.mMaterial_type == EMATERIAL_TYPE.SKILL || GStack_368.mMaterial_type == EMATERIAL_TYPE.SKILL_4 || GStack_368.mMaterial_type == EMATERIAL_TYPE.LEGEND_SKILL) || ((auStack_1f0_01.mCharacterGroupUID) == (GStack_368.mCharacterGroupUID))) || ((local_68_4) != (5))) && ((((auStack_1f0_01.mLegendType) == (GStack_368.mLegendType)) || ((local_68_4) != (5))) || ((auStack_1f0_01.mCharacterGroupUID) != (GStack_368.mCharacterGroupUID))))
+                {
+                    var auStack_420 = local_90;
+                    iVar3 = this.GetNeedSkillLevel(auStack_420);
+                    GStack_4e0 = pGVar1;
+                    iVar4 = this.GetEqualGroupNumber(GStack_4e0);
+                    var uVar11 = GStack_368.mMaterial_type;
+                    if (((((iVar4) < (iVar3)) || ((iVar2) != (5))) && (((GStack_368.mLegendType) == (0)) || (((auStack_1f0_01.mLegendType) == (GStack_368.mLegendType)) || ((auStack_1f0_01.mCharacterGroupUID) != (GStack_368.mCharacterGroupUID))))) && ((uVar11 != EMATERIAL_TYPE.SKILL && uVar11 != EMATERIAL_TYPE.SKILL_4 && uVar11 != EMATERIAL_TYPE.LEGEND_SKILL) || iVar4 < iVar3))
+                    { 
+                        return ((uVar11) != EMATERIAL_TYPE.LEGEND_SKILL) && (((GStack_368.mLegendType) != (0)) && ((auStack_1f0_01.mCharacterGroupUID) != (GStack_368.mCharacterGroupUID)));
+                    }
+                }
+            }
+        }
+        return true;
     }
 
-    private bool IsEqualGroup(CharacterObj FPGCAADGMOH)
+    public bool IsEqualGroup(CharacterObj FPGCAADGMOH)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        CharacterTableStr GStack_1b0;
+        CharacterTableStr GStack_f8;
+        pTVar2 = TableManager.Instance;
+        GStack_f8 = pTVar2.GetCharacterTable(this.FHKHNNOKAMK.mID);
+        pTVar2 = TableManager.Instance;
+        GStack_1b0 = pTVar2.GetCharacterTable(FPGCAADGMOH.mID);
+        if ((((GStack_f8.mLegendType) == (0)) && ((GStack_1b0.mMaterial_type) == EMATERIAL_TYPE.SKILL)) || GStack_1b0.mMaterial_type == EMATERIAL_TYPE.SKILL_4 || GStack_1b0.mMaterial_type == EMATERIAL_TYPE.LEGEND_SKILL)
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            bVar1 = ((GStack_f8.mCharacterGroupUID) == (GStack_1b0.mCharacterGroupUID)) && ((GStack_f8.mLegendType) == (GStack_1b0.mLegendType));
+        }
+        return bVar1;
     }
 
-    private int GetNeedSkillLevel(CharacterTableStr HPFPEOIINDC)
+    public int GetNeedSkillLevel(CharacterTableStr HPFPEOIINDC)
     {
-        throw new NotImplementedException();
+        int iVar2;
+        int piVar4;
+        int index;
+        int iVar5;
+        int[] pIVar6;
+        SkillInfoInCharacterTableStr GVar7;
+
+        index = 0;
+        iVar5 = 0;
+        do
+        {
+            iVar2 = HPFPEOIINDC.mSkillInfoList.Count;
+            if ((iVar2) <= (index))
+            {
+                return iVar5;
+            }
+            GVar7 = HPFPEOIINDC.mSkillInfoList[index];
+            var uVar1 = GVar7.mNaturalTypeEnum;
+            piVar4 = this.FHKHNNOKAMK.mSkill_leader_level;
+            if ((uVar1) == ESKILL_NATURAL_TYPE.LEADER_SKILL)
+            {
+                iVar5 = ((iVar5) + (GVar7.mSkillMaxLevel)) - (piVar4);
+            }
+            else if (uVar1 == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
+            {
+                pIVar6 = this.FHKHNNOKAMK.mSkillLevels;
+                piVar4 = pIVar6[index];
+                iVar5 = ((iVar5) + (GVar7.mSkillMaxLevel)) - (piVar4);
+            }
+            index = (index) + (1);
+        } while (true);
     }
 
     public void ClickMatInList(CharacterObj EANLOPNHBIE)
@@ -356,7 +464,7 @@ public class UI_Char_Enchant_List_Char : BaseSubUI
     public bool IsEmptyCharObj(CharacterObj EANLOPNHBIE)
     {
         var bVar1 = EANLOPNHBIE.Equals(new CharacterObj());
-        return !bVar1;
+        return bVar1;
     }
 
     public void ShowPlayerInfo(CharacterObj EANLOPNHBIE)
@@ -737,5 +845,58 @@ public class UI_Char_Enchant_List_Char : BaseSubUI
     {
         this.FHKHNNOKAMK = IHMIKDGIEAD;
         return;
+    }
+
+    public int GetEqualGroupNumber(CharacterObj DBKHNMDCHLO)
+    {
+        bool bVar1;
+        bool uVar2;
+        TableManager pTVar3;
+        int iVar5;
+        UI_Char_Enchant_MatSlot[] pUVar6;
+        int uVar7;
+        CharacterObj GStack_290;
+        CharacterTableStr GStack_1d0;
+
+        pTVar3 = TableManager.Instance;
+        GStack_1d0 = pTVar3.GetCharacterTable(DBKHNMDCHLO.mID);
+        uVar7 = 0;
+        iVar5 = 0;
+        do
+        {
+            if ((this.BKMNMLCLMEJ.Length) <= (uVar7))
+            {
+                return iVar5;
+            }
+            pUVar6 = this.BKMNMLCLMEJ;
+            GStack_290 = pUVar6[uVar7]._HJFDJPOFPHH_k__BackingField;
+            bVar1 = this.IsEmptyCharObj(GStack_290);
+            if (!(bVar1))
+            {
+                pTVar3 = TableManager.Instance;
+                pUVar6 = this.BKMNMLCLMEJ;
+                // note: this previously assigned GStack_1d0 then assigned that to auStack_118
+                // this is likely nonsense from Ghidra!
+                var auStack_118 = pTVar3.GetCharacterTable(pUVar6[uVar7]._HJFDJPOFPHH_k__BackingField.mID);
+                uVar2 = Inlined.FUN_024e5400(auStack_118.mCharacterGroupUID, GStack_1d0.mCharacterGroupUID);
+                if ((GStack_1d0.mLegendType) == (0))
+                {
+                    if (!uVar2)
+                    {
+                        if ((auStack_118.mMaterial_type != EMATERIAL_TYPE.SKILL_4) && (auStack_118.mMaterial_type != EMATERIAL_TYPE.SKILL))
+                        {
+                            uVar7 = (uVar7) + (1);
+                            continue;
+                        }
+                    }
+                    iVar5 = (iVar5) + (1);
+                }
+                else
+                {
+                    iVar5 = (iVar5) + ((uVar2 || auStack_118.mMaterial_type == EMATERIAL_TYPE.LEGEND_SKILL) ? 1 : 0);
+                }
+            }
+            uVar7 = (uVar7) + (1);
+        } while (true);
     }
 }

@@ -129,6 +129,8 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         BATTLE_OUT_OF_DATE = 893,
         IAP_COMMON_ERROR = 900,
         IAP_RECEIPT_CONFIRM_TIMEOUT_ERROR = 901,
+        SERVER_CUSTOM_MESSAGE_AND_RESTART = 997,
+        SERVER_CUSTOM_MESSAGE = 998,
         CLOSE_CONTENTS = 999
     }
 
@@ -1188,7 +1190,17 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                                     }
                                     else
                                     {
-                                        this_00.ErrorAction(NStack_48, iStack_44, ppHVar9);
+                                        if (iStack_44 == 998 || iStack_44 == 997)
+                                        {
+                                            pBVar5 = this_00.LKJPCJAMNKC.bytes;
+                                            pBVar5 = this_00.ParseBody(pBVar5, CKKALJLDLIN);
+                                            if ((pBVar5) != (null))
+                                            {
+                                                pHVar8 = ppHVar9;
+                                                pSVar4 = this_00.BodyToJsonData(pBVar5);
+                                            }
+                                        }
+                                        this_00.ErrorAction(NStack_48, iStack_44, ppHVar9, pSVar4);
                                     }
                                     bVar2 = this_00.DKBBPNEHDHE.Contains(ppHVar9);
                                     if (bVar2)
@@ -1390,7 +1402,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
     }
 
 
-    public void ErrorAction(ErrorActionType OMFLOJFMKNO, int GGENKBKPLEH, HttpData KKAOONEPGPD)
+    public void ErrorAction(ErrorActionType OMFLOJFMKNO, int GGENKBKPLEH, HttpData KKAOONEPGPD, string jsonData = "")
     {
         bool bVar4;
         object pOVar5;
@@ -1743,6 +1755,29 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         }
         switch ((ESERVER_ERROR_CUSTOM_MESSAGE) GGENKBKPLEH)
         {
+            case ESERVER_ERROR_CUSTOM_MESSAGE.SERVER_CUSTOM_MESSAGE_AND_RESTART:
+                var messageJson = Json.Deserialize(jsonData) as Dictionary<string, object>;
+                var bodyJson = messageJson["result"] as Dictionary<string, object>;
+                pCVar8 = CommonMessageBox.Instance;
+                pCVar8 = pCVar8.ShowOk("Server Error", bodyJson["custom_message"] as string, pSVar6, (PIMCCONDLBI) =>
+                {
+                    if (PIMCCONDLBI != UI_MessageBox.Action.OKorNO)
+                    {
+                        return;
+                    }
+
+                    UPSceneManager.Instance.IsReboot = true;
+                    UPSceneManager.Instance.GameStart(true);
+                });
+                pCVar8.SetDepthOnce(CommonMessageBox.DepthDefine.Top);
+                return;
+            case ESERVER_ERROR_CUSTOM_MESSAGE.SERVER_CUSTOM_MESSAGE:
+                messageJson = Json.Deserialize(jsonData) as Dictionary<string, object>;
+                bodyJson = messageJson["result"] as Dictionary<string, object>;
+                pCVar8 = CommonMessageBox.Instance;
+                pCVar8 = pCVar8.ShowOk("Server Error", bodyJson["custom_message"] as string, pSVar6, null);
+                pCVar8.SetDepthOnce(CommonMessageBox.DepthDefine.Top);
+                return;
             case ESERVER_ERROR_CUSTOM_MESSAGE.GUILD_EXIST:
                 pTVar9 = TableManager.Instance;
                 pSVar14 = pTVar9.GetDescription("guild_create_17");

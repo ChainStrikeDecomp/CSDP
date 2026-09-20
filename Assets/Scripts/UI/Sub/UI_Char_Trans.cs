@@ -341,9 +341,51 @@ public class UI_Char_Trans : BaseSubUI
         return;
     }
 
-    private bool IsValid()
+    public bool IsValid()
     {
-        throw new System.NotImplementedException();
+        bool bVar1;
+        int OIBALPNOHPD;
+        bool uVar4;
+        CommonMessageBox this_00;
+        TableManager this_01;
+        string NIALLLEJJJA;
+        string ppSVar6;
+        CharacterObj GStack_1b0;
+
+        bVar1 = this.CanTrans();
+        if (bVar1)
+        {
+            GStack_1b0 = this.BIEPMBNKOLB.mCharObj;
+            var auStack_f0 = GStack_1b0;
+            uVar4 = auStack_f0.Equals(new CharacterObj());
+            if (!uVar4)
+            {
+                OIBALPNOHPD = this.GetPrice();
+                bVar1 = UIUtilityClass.IsEnoughGoods(EGAME_GOODS_TYPE.GOLD, OIBALPNOHPD);
+                if (!(bVar1))
+                {
+                    UIUtilityClass.ShowNotEnoughGoodsPopup(EGAME_GOODS_TYPE.GOLD, null, null);
+                    return false;
+                }
+                return true;
+            }
+            this_00 = CommonMessageBox.Instance;
+            this_01 = TableManager.Instance;
+            ppSVar6 = "guardianmanage_0250";
+        }
+        else
+        {
+            this_00 = CommonMessageBox.Instance;
+            this_01 = TableManager.Instance;
+            ppSVar6 = "guardianmanage_0248";
+        }
+        NIALLLEJJJA = this_01.GetDescription(ppSVar6);
+        if ((this_00) != (null))
+        {
+            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+            return false;
+        }
+        return false;
     }
 
     public void SetNextInfo()
@@ -365,9 +407,10 @@ public class UI_Char_Trans : BaseSubUI
         return;
     }
 
-    internal void OffSlotActivation()
+    public void OffSlotActivation()
     {
-        throw new NotImplementedException();
+        this.BIEPMBNKOLB.SetActivation(false);
+        return;
     }
 
     public void SetData(CharacterObj EANLOPNHBIE)
@@ -455,7 +498,7 @@ public class UI_Char_Trans : BaseSubUI
                 {
                     break;
                 }
-                local_268 = aiStack_1b0;
+                aiStack_1b0 = local_268;
             }
             this.BEGLGMGFPKJ.SetActive(false);
             this.EJOBJHPGAKJ.SetActive(true);

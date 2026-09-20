@@ -339,7 +339,65 @@ public class UI_Char_Trans_List : BaseSubUI
 
     public CharacterObj[] GetCharObjs(GameDefine.ESORT_ORDER LGEMNOIOBAB, GameDefine.ESORT_DIRECTION NJCBOPDJKFA)
     {
-        throw new NotImplementedException();
+        ELEGEND_CHAR_TYPE iVar1;
+        short sVar2;
+        TableManager pTVar3;
+        UserInfo this_00;
+        CharacterObj[] pGVar4;
+        List<CharacterObj> this_01;
+        bool uVar8;
+        int uVar10;
+
+        pTVar3 = TableManager.Instance;
+        var auStack_120 = pTVar3.GetCharacterTable(this.FHKHNNOKAMK.mID);
+        sVar2 = auStack_120.mCharacterGroupUID;
+        iVar1 = auStack_120.mLegendType;
+        this_00 = UserInfo.Instance;
+        pGVar4 = this_00.GetSortedChars(LGEMNOIOBAB, NJCBOPDJKFA, true, false, null, GameDefine.ELEGEND_CHAR_TYPE.NORMAL);
+        this_01 = new();
+        uVar10 = 0;
+        do
+        {
+            if ((pGVar4.Length) <= (uVar10))
+            {
+                if ((this_01) != (null))
+                {
+                    pGVar4 = this_01.ToArray();
+                    return pGVar4;
+                }
+            }
+            var auStack_120_00 = pGVar4[uVar10];
+            uVar8 = this.FHKHNNOKAMK.Equals(auStack_120_00);
+            if (uVar8)
+            {
+                uVar10 = (uVar10) + (1);
+                continue;
+            }
+            pTVar3 = TableManager.Instance;
+            auStack_120 = pTVar3.GetCharacterTable(pGVar4[uVar10].mID);
+            if (((((auStack_120.mLegendType) == (iVar1)) && (auStack_120.mGrade == (6))) && ((auStack_120.mMaterial_type) == (0))) && ((auStack_120.mCharacterGroupUID) == (sVar2)))
+            {
+                var auStack_1e0 = pGVar4[uVar10];
+                auStack_120_00 = auStack_1e0;
+                this_01.Add(auStack_120_00);
+            }
+            else if (auStack_120.mMaterial_type == EMATERIAL_TYPE.LEGEND_AWAKEN)
+            {
+                if ((iVar1) != (0))
+                {
+                    var auStack_1e0 = pGVar4[uVar10];
+                    auStack_120_00 = auStack_1e0;
+                    this_01.Add(auStack_120_00);
+                }
+            }
+            else if ((auStack_120.mMaterial_type == EMATERIAL_TYPE.AWAKEN) && (iVar1 == 0))
+            {
+                var auStack_1e0 = pGVar4[uVar10];
+                auStack_120_00 = auStack_1e0;
+                this_01.Add(auStack_120_00);
+            }
+            uVar10 = (uVar10) + (1);
+        } while (true);
     }
 
     public bool Show()
