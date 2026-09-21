@@ -144,18 +144,38 @@ public class UI_CommonSort_Character : MonoBehaviour
             pUVar4[uVar15].mBt = pUVar8;
             pUVar4 = this.NCMBIMIIGPK;
             pUVar8 = pUVar4[uVar15].mBt;
+            var targetId = uVar15;
             EventDelegate.Set(pUVar8.onClick, () =>
             {
-                ClickMenu(uVar15, AOECAPGFPOM);
+                ClickMenu(targetId, AOECAPGFPOM);
             });
             pUVar4 = this.NCMBIMIIGPK;
             uVar15 = (uVar15) + (1);
         }
     }
 
-    private void ClickMenu(int FGNBLEPEEJI, Action<GameDefine.ESORT_ORDER, GameDefine.ESORT_DIRECTION> AOECAPGFPOM)
+    public void ClickMenu(int FGNBLEPEEJI, Action<ESORT_ORDER, ESORT_DIRECTION> AOECAPGFPOM)
     {
-        throw new NotImplementedException();
+        string LNENGBAHBKI;
+        UserInfo pUVar2;
+        GameObject BGPFPBHEKJL;
+        UILabel this_00;
+        Menu[] pUVar3;
+        UILabel this_01;
+
+        BGPFPBHEKJL = this.AEIKNLPACNK;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        pUVar3 = this.NCMBIMIIGPK;
+        this_00 = this.DBCMJGMILPN;
+        this_01 = pUVar3[FGNBLEPEEJI].mLbName;
+        LNENGBAHBKI = this_01.text;
+        this_00.text = LNENGBAHBKI;
+        pUVar2 = UserInfo.Instance;
+        pUVar2.SaveSortOrder((ESORT_ORDER) FGNBLEPEEJI, this.IJJNPDEFMJL);
+        pUVar2 = UserInfo.Instance;
+        var arg2 = pUVar2.LoadSortDirection(this.IJJNPDEFMJL);
+        AOECAPGFPOM.Invoke((ESORT_ORDER) FGNBLEPEEJI, arg2);
+        return;
     }
 
     public void OnEnable()

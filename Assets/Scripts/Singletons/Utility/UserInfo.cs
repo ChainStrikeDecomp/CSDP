@@ -3049,6 +3049,7 @@ public class UserInfo : SingletonT<UserInfo>
                         {
                             goto switchD_018ef108_caseD_7;
                         }
+                        iVar8 = Inlined.FUN_0153f254(uVar22, uVar4);
                         break;
                     case ESORT_ORDER.LEVEL:
                         uVar10 = char0.mLevel == char1.mLevel;
@@ -3085,7 +3086,7 @@ public class UserInfo : SingletonT<UserInfo>
                         iVar7 = pGVar2.mUID;
                         local_1e0_st = pDVar20[iVar7];
                         var pOVar17 = local_1e0_st.mAttackValue;
-                        iVar8 = Inlined.FUN_0153f254(auStack_340.mHPValue, pOVar17);
+                        iVar8 = Inlined.FUN_0153f254(auStack_340.mAttackValue, pOVar17);
                         return (nDirection) * (iVar8);
                     case ESORT_ORDER.HP:
                         pDVar20 = this.LBDGDKCBKPH;

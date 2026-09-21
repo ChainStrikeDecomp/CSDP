@@ -777,9 +777,9 @@ public class UI_Char_Enchant_List_Char : BaseSubUI
             {
                 pTVar4 = TableManager.Instance;
                 pUVar10 = this.BKMNMLCLMEJ;
-                GStack_118 = pTVar4.GetCharacterTable(pUVar10[uVar8]._HJFDJPOFPHH_k__BackingField.mID);
-                var bVar1 = GStack_118.mGrade;
-                var uVar9 = GStack_118.mMaterial_type;
+                var GStack_118_00 = pTVar4.GetCharacterTable(pUVar10[uVar8]._HJFDJPOFPHH_k__BackingField.mID);
+                var bVar1 = GStack_118_00.mGrade;
+                var uVar9 = GStack_118_00.mMaterial_type;
                 if (uVar9 != EMATERIAL_TYPE.SKILL && uVar9 != EMATERIAL_TYPE.SKILL_4 && uVar9 != EMATERIAL_TYPE.LEGEND_SKILL)
                 {
                     pTVar4 = TableManager.Instance;

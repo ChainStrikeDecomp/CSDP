@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Text;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -34,6 +35,29 @@ public class UI_Char_3DChar : MonoBehaviour
         public void Init(UI_Char_3DChar OKLHMFEOJBN)
         {
             this.mParentObj = OKLHMFEOJBN;
+            return;
+        }
+
+        public void ChangeAwakenChar()
+        {
+            this.mParentObj.ChangeAwakenChar();
+            return;
+        }
+
+        public void PlayIdle()
+        {
+            IEnumerator routine;
+            UI_Char_3DChar this_00;
+
+            this_00 = this.mParentObj;
+            routine = this_00.PlayIdleAni(this_00.NIJLCLJGDBC, true);
+            this_00.StartCoroutine(routine);
+            return;
+        }
+
+        public void ShowFinish()
+        {
+            this.mParentObj.ShowFinish();
             return;
         }
     }
@@ -697,6 +721,134 @@ public class UI_Char_3DChar : MonoBehaviour
         this_01 = FollowCharacterBoneCamera.Instance;
         this_01.SetCharacterBone(null, false);
         this.JAHGLNCDPHA = ACNMKHLKKMF;
+        return;
+    }
+
+    public void ChangeAwakenChar()
+    {
+        GameObject pGVar3;
+        Transform this_00;
+        Transform this_01;
+        string LNENGBAHBKI;
+        UISprite this_02;
+        ViewPawn pVVar5;
+        UIGrid pUVar6;
+        GameObject[] pGVar7;
+        uint uVar8;
+        Vector3 value;
+
+        this.MEGNHAAFECE = false;
+        Time.timeScale = 1.0f;
+        pGVar3 = this.NIJLCLJGDBC.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, false);
+        pGVar3 = this.FCGKGBBJFHD.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, true);
+        this_00 = this.FCGKGBBJFHD.transform;
+        this_01 = this.NIJLCLJGDBC.transform;
+        value = this_01.position;
+        this_00.position = value;
+        pVVar5 = this.FCGKGBBJFHD;
+        this.FCGKGBBJFHD = null;
+        this.NIJLCLJGDBC = pVVar5;
+        pGVar3 = this.EFCNLEMMGJC.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, true);
+        if ((this.NGGAIBLPEGG.mLegendType) == (0))
+        {
+            LNENGBAHBKI = UIUtilityClass.GetSpriteName_Grade(true);
+        }
+        else
+        {
+            LNENGBAHBKI = UIUtilityClass.GetSpriteName_GradeLegend(true);
+        }
+        uVar8 = 0;
+        while (true)
+        {
+            if ((this.NKKGLKLBDMI.Length) <= (uVar8))
+            {
+                pUVar6 = this.HEFGBIACHNB;
+                pUVar6.Reposition();
+                this.EFCNLEMMGJC.Play(true);
+                return;
+            }
+            pGVar7 = this.NKKGLKLBDMI;
+            this_02 = pGVar7[uVar8].GetComponent<UISprite>();
+            if ((this_02) == (null))
+            {
+                break;
+            }
+            this_02.spriteName = LNENGBAHBKI;
+            pGVar7 = this.NKKGLKLBDMI;
+            pGVar3 = pGVar7[uVar8];
+            var bVar1 = this.NGGAIBLPEGG.mGrade;
+            UtilityClass.SetActiveSafe(pGVar3, (uVar8) < (bVar1));
+            uVar8 = (uVar8) + (1);
+        }
+    }
+
+    public void ShowFinish()
+    {
+        UIManager pUVar2;
+        UI_Char this_00;
+        UI_Char_Awaken_Finish this_01;
+        CharacterObj EANLOPNHBIE;
+        CharacterObj GStack_100;
+
+        pUVar2 = UIManager.Instance;
+        this_00 = pUVar2.GetCurrentMainUI() as UI_Char;
+        var auStack_1c0 = this.FHKHNNOKAMK;
+        GStack_100 = auStack_1c0;
+        EANLOPNHBIE = GStack_100;
+        this_00.SetSelectedChar(EANLOPNHBIE, false);
+        this_00.Refresh_1();
+        pUVar2 = UIManager.Instance;
+        this_01 = pUVar2.CreateSubUI(UIManager.eSUB_UI.UI_Char_Awaken_Finish) as UI_Char_Awaken_Finish;
+        this_01.Init(() =>
+        {
+            UIManager this_00;
+            List<EventDelegate> GKMEFHBPPKM;
+
+            this_00 = UIManager.Instance;
+            this_00.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+            this.JEANHNMPALP.Play(true);
+            this.JCHLLNBKMEL.Play(this.HBCDIGMEHNI);
+            GKMEFHBPPKM = this.JEANHNMPALP.onFinished;
+            EventDelegate.Set(GKMEFHBPPKM, () =>
+            {
+                UIManager this_00;
+
+                if ((this.JAHGLNCDPHA) != (null))
+                {
+                    this.JAHGLNCDPHA.Invoke();
+                }
+                this_00 = UIManager.Instance;
+                this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                this.EndAwaken();
+                return;
+            });
+            return;
+        });
+        return;
+    }
+
+    public void EndAwaken()
+    {
+        GameObject BGPFPBHEKJL;
+        FollowCharacterBoneCamera this_00;
+        UIManager pUVar1;
+        IEnumerator routine;
+
+        BGPFPBHEKJL = this.PKDJNOMFNPB.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+        this.PKDJNOMFNPB.SetViewPawn(this.NIJLCLJGDBC);
+        this.HJNNPIKBPHB.enabled = true;
+        this_00 = FollowCharacterBoneCamera.Instance;
+        this_00.SetCharacterBone(this.NIJLCLJGDBC, true);
+        pUVar1 = UIManager.Instance;
+        pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+        pUVar1 = UIManager.Instance;
+        pUVar1.DontBack = false;
+        routine = this.PlayIdleAni(this.NIJLCLJGDBC, false);
+        this.StartCoroutine(routine);
         return;
     }
 }

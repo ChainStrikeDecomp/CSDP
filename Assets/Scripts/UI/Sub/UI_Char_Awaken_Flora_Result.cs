@@ -131,7 +131,7 @@ public class UI_Char_Awaken_Flora_Result : BaseSubUI
         var pUVar5_1 = pTVar1.GetComponent<UIButton>();
         GKMEFHBPPKM = pUVar5_1.onClick;
         EventDelegate.Set(GKMEFHBPPKM, this.ClickOk);
-        pTVar1 = pUVar5.transform;
+        pTVar1 = pUVar5_1.transform;
         pTVar1 = pTVar1.Find("Label_No");
         pUVar2 = pTVar1.GetComponent<UILabel>();
         pTVar3 = TableManager.Instance;
