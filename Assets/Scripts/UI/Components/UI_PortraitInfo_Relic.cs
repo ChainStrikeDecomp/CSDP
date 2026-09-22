@@ -1,4 +1,5 @@
 using UnityEngine;
+using static GameDefine;
 
 public class UI_PortraitInfo_Relic : MonoBehaviour
 {
@@ -51,6 +52,46 @@ public class UI_PortraitInfo_Relic : MonoBehaviour
             pUVar2 = pTVar1.GetComponent<UISprite>();
             this.KHMNBGHIMDF = pUVar2;
             return;
+        }
+    }
+
+    public void SetData(EquipmentObj DKEENLDPPDI, bool EPLLLKGOCIE)
+    {
+        int iVar1;
+        TableManager this_00;
+        string LNENGBAHBKI;
+        UISprite this_01;
+        GameObject[] pGVar3;
+        GameObject BGPFPBHEKJL;
+        int uVar4;
+        int[] pIVar5;
+        EquipmentMainStr GStack_120;
+        EquipmentMainStr GStack_b8;
+
+        this_00 = TableManager.Instance;
+        GStack_b8 = this_00.GetEquipmentMainTable(DKEENLDPPDI.mID);
+        GStack_120 = GStack_b8;
+        this.SetData_1(GStack_120, false);
+        pIVar5 = DKEENLDPPDI.mSub_opt_value_list;
+        this_01 = this.KHMNBGHIMDF;
+        LNENGBAHBKI = UIUtilityClass.GetSpriteName_EquipBackground(pIVar5.Length);
+        this_01.spriteName = LNENGBAHBKI;
+        uVar4 = 0;
+        while (true)
+        {
+            if ((this.BPBCGCCPDHF.Length) <= (uVar4))
+            {
+                return;
+            }
+            pGVar3 = this.BPBCGCCPDHF;
+            if ((pGVar3.Length) <= (uVar4))
+            {
+                break;
+            }
+            BGPFPBHEKJL = pGVar3[uVar4];
+            iVar1 = DKEENLDPPDI.mEnchantLevel;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, (uVar4) < (iVar1));
+            uVar4 = (uVar4) + (1);
         }
     }
 }

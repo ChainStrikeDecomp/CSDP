@@ -1,0 +1,228 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using static EventDelegate;
+using static GameDefine;
+
+public class UI_RelicSlot : MonoBehaviour
+{
+    private UI_PortraitInfo_Relic LHALJGKIHAE;
+    private Action OOEDPDKLLFK;
+    private GameObject KPFHEEEBINB;
+    private GameObject LPMAADBCPKP;
+    private GameObject CLGEOICJKAM;
+    private GameObject DKEGPOFOJKK;
+    private GameObject GMENBGIGDAE;
+    private UI_UPScrollViewReuse ONLNGEALFHO;
+    private bool CJOODFKECHI;
+    private bool KMCJJOCNMLD;
+    private WaitForSeconds HGMLOGGPFDB;
+    private GameDefine.EquipmentObj _HOEOAKPIIHJ_k__BackingField;
+
+    public EquipmentObj mEquipObj { get => _HOEOAKPIIHJ_k__BackingField; set => _HOEOAKPIIHJ_k__BackingField = value; }
+
+    public void Awake()
+    {
+        bool bVar1;
+        Transform pTVar2;
+        GameObject pGVar3;
+        UI_PortraitInfo_Relic this_00;
+        UIEventTrigger pUVar4;
+        UI_UPScrollViewReuse pUVar6;
+        List<EventDelegate> pLVar8;
+
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Relic");
+        pGVar3 = pTVar2.gameObject;
+        this_00 = pGVar3.AddComponent<UI_PortraitInfo_Relic>();
+        this.LHALJGKIHAE = this_00;
+        this_00.Init();
+        pUVar4 = this.GetComponent<UIEventTrigger>();
+        pLVar8 = pUVar4.onClick;
+        EventDelegate.Set(pLVar8, this.DoClick);
+        pLVar8 = pUVar4.onPress;
+        EventDelegate.Set(pLVar8, this.DoPress);
+        pLVar8 = pUVar4.onRelease;
+        EventDelegate.Set(pLVar8, this.DoRelease);
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Selecting");
+        bVar1 = pTVar2 != null;
+        if (bVar1)
+        {
+            pGVar3 = pTVar2.gameObject;
+            this.KPFHEEEBINB = pGVar3;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+        }
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Dimmed");
+        bVar1 = pTVar2 != null;
+        if (bVar1)
+        {
+            pGVar3 = pTVar2.gameObject;
+            this.LPMAADBCPKP = pGVar3;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+        }
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("New");
+        bVar1 = pTVar2 != null;
+        if (bVar1)
+        {
+            pGVar3 = pTVar2.gameObject;
+            this.CLGEOICJKAM = pGVar3;
+            this.SetNew(false);
+        }
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Check");
+        bVar1 = pTVar2 != null;
+        if (bVar1)
+        {
+            pGVar3 = pTVar2.gameObject;
+            this.DKEGPOFOJKK = pGVar3;
+            this.SetCheck(false);
+        }
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Slot_+");
+        bVar1 = pTVar2 != null;
+        if (bVar1)
+        {
+            pGVar3 = pTVar2.gameObject;
+            this.GMENBGIGDAE = pGVar3;
+            this.SetPlus(false);
+        }
+        pGVar3 = this.gameObject;
+        pUVar6 = NGUITools.FindInParents<UI_UPScrollViewReuse>(pGVar3);
+        this.ONLNGEALFHO = pUVar6;
+        return;
+    }
+
+    public UI_RelicSlot()
+    {
+        WaitForSeconds this_00;
+
+        this_00 = new(0.3f);
+        this.HGMLOGGPFDB = this_00;
+        return;
+    }
+
+    public void DoClick()
+    {
+        if (((this.CJOODFKECHI) == (false)) && ((this.OOEDPDKLLFK) != (null)))
+        {
+            this.OOEDPDKLLFK.Invoke();
+            return;
+        }
+        return;
+    }
+
+    public void DoPress()
+    {
+        IEnumerator routine;
+
+        routine = this.ShowToolTip();
+        this.StartCoroutine(routine);
+        return;
+    }
+
+    public void DoRelease()
+    {
+        this.StopAllCoroutines();
+        return;
+    }
+
+    public void SetCheck(bool POCNBNHDDBG)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = this.DKEGPOFOJKK;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.DKEGPOFOJKK;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+            return;
+        }
+        return;
+    }
+
+    public void SetData(EquipmentObj DKEENLDPPDI, bool EPLLLKGOCIE, bool CCOOFHMMFIG, Action NNKJNLIBJIB)
+    {
+        bool uVar3;
+        GameObject BGPFPBHEKJL;
+        bool LNENGBAHBKI;
+        UI_PortraitInfo_Relic this_00;
+        EquipmentObj GStack_d0;
+
+        this._HOEOAKPIIHJ_k__BackingField = DKEENLDPPDI;
+        this.KMCJJOCNMLD = CCOOFHMMFIG;
+        this.OOEDPDKLLFK = NNKJNLIBJIB;
+        uVar3 = DKEENLDPPDI.Equals(new EquipmentObj());
+        this_00 = this.LHALJGKIHAE;
+        if (!uVar3)
+        {
+            var auStack_88 = DKEENLDPPDI;
+            GStack_d0 = auStack_88;
+            this_00.SetData(GStack_d0, EPLLLKGOCIE);
+            BGPFPBHEKJL = this.LHALJGKIHAE.gameObject;
+            LNENGBAHBKI = true;
+        }
+        else
+        {
+            BGPFPBHEKJL = this_00.gameObject;
+            LNENGBAHBKI = false;
+        }
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, LNENGBAHBKI);
+        return;
+    }
+
+    public void SetNew(bool POCNBNHDDBG)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = this.CLGEOICJKAM;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.CLGEOICJKAM;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+            return;
+        }
+        return;
+    }
+
+    public void SetPlus(bool HMJKFJGNEOP)
+    {
+        bool bVar1;
+        GameObject x;
+
+        x = this.GMENBGIGDAE;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.GMENBGIGDAE.SetActive(HMJKFJGNEOP);
+            return;
+        }
+        return;
+    }
+
+    public void SetSelect(bool POCNBNHDDBG)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = this.KPFHEEEBINB;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.KPFHEEEBINB;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+            return;
+        }
+        return;
+    }
+}

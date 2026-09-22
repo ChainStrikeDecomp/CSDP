@@ -5564,4 +5564,59 @@ public class UIUtilityClass
         this_04.EndFade(null, 0.5f);
         return;
     }
+
+    public static string GetSetName(EEQUIPMENT_SET_TYPE EODEHPPLFGM)
+    {
+        TableManager this_00;
+        string pSVar2;
+        int local_24;
+
+        local_24 = 0;
+        if (EODEHPPLFGM == EEQUIPMENT_SET_TYPE.NONE)
+        {
+            this_00 = TableManager.Instance;
+            pSVar2 = "equipment_set_name_0099";
+        }
+        else
+        {
+            this_00 = TableManager.Instance;
+            local_24 = (int)EODEHPPLFGM - (1);
+            var IBCMBJBAJOD = Inlined.FUN_024e6208(local_24, "00");
+            pSVar2 = UtilityClass.StrFormat_1("{0}{1}", "equipment_set_name_00", IBCMBJBAJOD);
+        }
+        pSVar2 = this_00.GetDescription(pSVar2);
+        return pSVar2;
+    }
+
+    public static int GetRelicPrice(EquipmentObj DKEENLDPPDI)
+    {
+        UserInfo this_01;
+        bool uVar3;
+        TableManager this_00;
+        GmsHotTimeEventObj GStack_c8;
+
+        this_01 = UserInfo.Instance;
+        GStack_c8 = this_01.GetGmsHotTimeEvent(ChapterType.None, GmsHotTimeEventObj.eEVENT_TYPE.EQUIP);
+        var lStack_60 = GStack_c8;
+        uVar3 = lStack_60.Equals(new GmsHotTimeEventObj());
+        if (uVar3)
+        {
+            this_00 = TableManager.Instance;
+            var GStack_c8_00 = this_00.GetEquipmentGrade(DKEENLDPPDI.mGrade, DKEENLDPPDI.mEnchantLevel);
+            switch (DKEENLDPPDI.mSub_opt_type_list.Length)
+            {
+                case 0:
+                    return GStack_c8_00.mRelease_price;
+                case 1:
+                    return GStack_c8_00.mRelease_price_01;
+                case 2:
+                    return GStack_c8_00.mRelease_price_02;
+                case 3:
+                    return GStack_c8_00.mRelease_price_03;
+                case 4:
+                    return GStack_c8_00.mRelease_price_04;
+            }
+        }
+        return 0;
+    }
 }

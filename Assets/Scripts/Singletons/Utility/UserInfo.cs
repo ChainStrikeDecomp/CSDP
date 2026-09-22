@@ -5074,4 +5074,48 @@ public class UserInfo : SingletonT<UserInfo>
             }
         }
     }
+
+    public EquipmentObj[] GetUnInstalledEquips(EEQUIPMENT_SET_TYPE NCAEOMEOAMK, EEQUIPMENT_SLOT PNDOLNDIGDD)
+    {
+        EquipmentObj[] pGVar1;
+        List<EquipmentObj> this_00;
+        int uVar4;
+        EquipmentObj GStack_98;
+
+        pGVar1 = this.GetSortedEquips(NCAEOMEOAMK);
+        this_00 = new();
+        uVar4 = 0;
+        do
+        {
+            if ((pGVar1.Length) <= (uVar4))
+            {
+                pGVar1 = this_00.ToArray();
+                return pGVar1;
+            }
+            if ((pGVar1[uVar4].mUse_char_uid) == (0))
+            {
+                if (PNDOLNDIGDD != (0))
+                {
+                    if ((pGVar1[uVar4].mSlot) != PNDOLNDIGDD)
+                    {
+                        uVar4 = (uVar4) + (1);
+                        continue;
+                    }
+                }
+                var auStack_e0 = pGVar1[uVar4];
+                GStack_98 = auStack_e0;
+                this_00.Add(GStack_98);
+            }
+            uVar4 = (uVar4) + (1);
+        } while (true);
+    }
+
+    public GameDefine.EEQUIPMENT_SET_TYPE LoadEquipSortType()
+    {
+        EEQUIPMENT_SET_TYPE GVar1;
+
+        GVar1 = (EEQUIPMENT_SET_TYPE) LocalPlayerData.GetInt(LocalPlayerData.Type.EQUIP_SORT_TYPE);
+        return GVar1;
+    }
+
 }
