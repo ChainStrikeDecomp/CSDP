@@ -30,6 +30,9 @@ public class UI_Char_Equip : BaseSubUI
     private UIToggle DGFMOICAHCH;
     private UIToggle NLNKEKPIKPM;
 
+    public UI_Char_Equip_InstalledSlot mSlotRelic1 { get => _KFAIONCMMFC_k__BackingField; set => _KFAIONCMMFC_k__BackingField = value; }
+    public UI_Char_Equip_InstalledSlot mSlotRelic2 { get => _KIMPKLNEFAA_k__BackingField; set => _KIMPKLNEFAA_k__BackingField = value; }
+
     public struct SetEffect
     {
         public GameObject mGo;
@@ -1162,6 +1165,14 @@ public class UI_Char_Equip : BaseSubUI
             UtilityClass.SetActiveSafe(pGVar1, false);
             return;
         }
+        return;
+    }
+
+    public void SetDimmed(bool POCNBNHDDBG)
+    {
+        GameObject BGPFPBHEKJL;
+        BGPFPBHEKJL = this.MPFDAMDOACI;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
         return;
     }
 }

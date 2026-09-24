@@ -722,4 +722,75 @@ public class UI_Char_Equip_Popup_Equip_Installed : BaseSubUI
             }
         }
     }
+
+    public String GetQuality(int BONFCMBAJPH)
+    {
+        TableManager this_00;
+        string pSVar1;
+        string ppSVar2;
+
+        switch (BONFCMBAJPH)
+        {
+            case 0:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0001";
+                break;
+            case 1:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0002";
+                break;
+            case 2:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0003";
+                break;
+            case 3:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0004";
+                break;
+            case 4:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0005";
+                break;
+            default:
+                return string.Empty;
+        }
+        pSVar1 = this_00.GetDescription(ppSVar2);
+        return pSVar1;
+    }
+
+    public void ReceiveUninstall(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar5;
+        UserInfo pUVar6;
+        Dictionary<string, object> GDCDAPAAKAG_00;
+        UIManager pUVar7;
+        UI_Char this_00;
+
+        var uStack_70 = this.IADMJNAMAEE;
+        pUVar6 = UserInfo.Instance;
+        var auStack_118 = pUVar6.GetEquip(this.IADMJNAMAEE.mUID);
+        pUVar6 = UserInfo.Instance;
+        var auStack_1b0 = uStack_70;
+        auStack_1b0.mUse_char_uid = 0;
+        pUVar6.UpdateEquipment_1(auStack_1b0);
+        bVar5 = GDCDAPAAKAG.ContainsKey("char_equipment");
+        if (bVar5)
+        {
+            GDCDAPAAKAG_00 = GDCDAPAAKAG["char_equipment"] as Dictionary<string, object>;
+            var auStack_118_00 = ServerObjectParser.ParseCharEquipmentObj(GDCDAPAAKAG_00);
+            var uStack_d0 = auStack_118_00;
+            pUVar6 = UserInfo.Instance;
+            var auStack_1e0 = uStack_d0;
+            pUVar6.UpdateCharEquip(auStack_1e0);
+        }
+        pUVar7 = UIManager.Instance;
+        this_00 = pUVar7.GetCurrentMainUI() as UI_Char;
+        this_00.Refresh_1();
+        pUVar7 = UIManager.Instance;
+        if ((pUVar7) != (null))
+        {
+            pUVar7.DeleteSubUI(UIManager.eSUB_UI.UI_Char_Equip_Popup_Equip_Installed);
+            return;
+        }
+    }
 }

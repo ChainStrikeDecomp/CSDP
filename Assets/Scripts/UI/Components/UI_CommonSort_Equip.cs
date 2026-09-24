@@ -23,7 +23,6 @@ public class UI_CommonSort_Equip : MonoBehaviour
     {
         EEQUIPMENT_SET_TYPE EODEHPPLFGM;
         UIButton pUVar3;
-        Callback pEVar4;
         Transform pTVar5;
         UILabel pUVar6;
         GameObject pGVar7;
@@ -195,5 +194,25 @@ public class UI_CommonSort_Equip : MonoBehaviour
             uVar3 = (uVar3) + (1);
         }
         return new();
+    }
+
+    public void ClickMenu(EEQUIPMENT_SET_TYPE EODEHPPLFGM)
+    {
+        string LNENGBAHBKI;
+        UserInfo this_00;
+        GameObject BGPFPBHEKJL;
+        UILabel this_01;
+        Menu UStack_50;
+
+        BGPFPBHEKJL = this.BJIJMCBILOF;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        this_01 = this.DBCMJGMILPN;
+        UStack_50 = this.GetMenu(EODEHPPLFGM);
+        LNENGBAHBKI = UStack_50.mLbName.text;
+        this_01.text = LNENGBAHBKI;
+        this_00 = UserInfo.Instance;
+        this_00.SaveEquipSortType(EODEHPPLFGM);
+        this.OOEDPDKLLFK.Invoke();
+        return;
     }
 }

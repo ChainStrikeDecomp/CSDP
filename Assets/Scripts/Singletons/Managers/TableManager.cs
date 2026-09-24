@@ -20027,4 +20027,53 @@ Load_LocalTableData_Binary_Top:
         iVar1 = GStack_78.mLegend_ult_material_2_id_list[iVar1];
         return iVar1;
     }
+
+    public EquipmentRelicTable GetEquipmentRelicTable(int JCCKOJJLIHL, int CFGEJKFCILB)
+    {
+        bool bVar1;
+        Dictionary<int, EquipmentRelicTable> pDVar2;
+        object[] args;
+        string message;
+        string ppSVar6;
+        int iStack_48;
+        int iStack_44;
+
+        bVar1 = this.IHNJDKJNOCG.ContainsKey(JCCKOJJLIHL);
+        if (bVar1)
+        {
+            pDVar2 = this.IHNJDKJNOCG[JCCKOJJLIHL];
+            bVar1 = pDVar2.ContainsKey(CFGEJKFCILB);
+            if (bVar1)
+            {
+                pDVar2 = this.IHNJDKJNOCG[JCCKOJJLIHL];
+                return pDVar2[CFGEJKFCILB];
+            }
+            args = new object[4];
+            ppSVar6 = "GetEquipmentRelicTable enchant not Found : ";
+        }
+        else
+        {
+            args = new object[4];
+            ppSVar6 = "GetEquipmentRelicTable ID not Found : ";
+        }
+        args[0] = ppSVar6;
+        iStack_44 = JCCKOJJLIHL;
+        args[1] = iStack_44;
+        args[2] = "enchant: ";
+        iStack_48 = CFGEJKFCILB;
+        args[3] = iStack_48;
+        message = string.Concat(args);
+        LogClass.DebugLogError(message, null);
+        return new();
+    }
+
+    public EquipmentOptionStr GetEquipmentOption(int JGFBHGCBGEO, GameDefine.EEQUIPMENT_STAT_TYPE OMFLOJFMKNO)
+    {
+        EquipmentOptionStr GVar1;
+
+        var this_00 = this.NMNOLKNOFBF[JGFBHGCBGEO];
+        GVar1 = this_00[OMFLOJFMKNO];
+        return GVar1;
+    }
+
 }

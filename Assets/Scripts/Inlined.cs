@@ -2629,4 +2629,49 @@ public static class Inlined
     {
         return param_1;
     }
+
+    internal static void FUN_00effca0(UI_Char_Equip_Awaken.Effect param_1)
+    {
+        var BPG = param_1.mGo.gameObject;
+        UtilityClass.SetActiveSafe(BPG, true);
+        param_1.mPt.Play(true);
+        var uVar3 = 0;
+        while (true)
+        {
+            var pPVar2 = param_1.mPss;
+            if (pPVar2.Length <= uVar3) break;
+            pPVar2[uVar3].Play();
+            uVar3 += 1;
+        }
+    }
+
+    internal static void FUN_00f062ec(UI_Char_Equip_Enchant.Effect param_1)
+    {
+        var BPG = param_1.mGo.gameObject;
+        UtilityClass.SetActiveSafe(BPG, true);
+        param_1.mPt.Play(true);
+        var uVar3 = 0;
+        while (true)
+        {
+            var pPVar2 = param_1.mPss;
+            if (pPVar2.Length <= uVar3) break;
+            pPVar2[uVar3].Play();
+            uVar3 += 1;
+        }
+    }
+
+    internal static void FUN_01c778a4(UI_Refinery_Dismantle.Effect param_1)
+    {
+        var BPG = param_1.mPt.gameObject;
+        UtilityClass.SetActiveSafe(BPG, true);
+        param_1.mPt.Play(true);
+        var uVar3 = 0;
+        while (true)
+        {
+            var pPVar2 = param_1.mPss;
+            if (pPVar2.Length <= uVar3) break;
+            pPVar2[uVar3].Play();
+            uVar3 += 1;
+        }
+    }
 }

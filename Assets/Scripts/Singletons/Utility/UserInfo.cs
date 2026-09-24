@@ -5118,4 +5118,76 @@ public class UserInfo : SingletonT<UserInfo>
         return GVar1;
     }
 
+    public void SaveEquipSortType(EEQUIPMENT_SET_TYPE EODEHPPLFGM)
+    {
+        LocalPlayerData.SetData_3(LocalPlayerData.Type.EQUIP_SORT_TYPE, (int)EODEHPPLFGM);
+        return;
+    }
+
+    public void UpdateEquipment_1(EquipmentObj DKEENLDPPDI)
+    {
+        int key;
+        bool bVar2;
+        Dictionary<int, EquipmentObj> this_00;
+        EquipmentObj GStack_78;
+
+        bVar2 = this.NCKKMKJBGBI.ContainsKey(DKEENLDPPDI.mUID);
+        this_00 = this.NCKKMKJBGBI;
+        key = DKEENLDPPDI.mUID;
+        if (bVar2)
+        {
+            var auStack_c0 = DKEENLDPPDI;
+            GStack_78 = auStack_c0;
+            this_00[key] = GStack_78;
+        }
+        else
+        {
+            var auStack_c0 = DKEENLDPPDI;
+            GStack_78 = auStack_c0;
+            this_00.Add(key, GStack_78);
+        }
+        return;
+    }
+
+    public bool CheckNewEquip(int AHJAPNIPEPO)
+    {
+        bool bVar1;
+        bVar1 = this.NMKJEBAPNAP.CheckNewEquip(AHJAPNIPEPO);
+        return bVar1;
+    }
+
+    public void ParseCharEquipment(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        int key;
+        Dictionary<string, object> GDCDAPAAKAG_00;
+
+        GDCDAPAAKAG_00 = GDCDAPAAKAG["char_equipment"] as Dictionary<string, object>;
+        var auStack_b0 = ServerObjectParser.ParseCharEquipmentObj(GDCDAPAAKAG_00);
+        var GStack_128 = auStack_b0;
+        this.UpdateCharEquip(GStack_128);
+        var lVar11 = new int[8]
+        {
+            auStack_b0.mEquipment1Uid, auStack_b0.mEquipment2Uid,
+            auStack_b0.mEquipment3Uid, auStack_b0.mEquipment4Uid,
+            auStack_b0.mEquipment5Uid, auStack_b0.mEquipment6Uid,
+            auStack_b0.mEquipmentAwaken_1, auStack_b0.mEquipmentAwaken_2
+        };
+        var uVar12 = lVar11.Length;
+        if ((0) < (uVar12))
+        {
+            var uVar13 = 0;
+            do
+            {
+                key = lVar11[uVar12];
+                if ((key) != (0))
+                {
+                    var auStack_170 = this.NCKKMKJBGBI[key];
+                    var auStack_b0_00 = auStack_170;
+                    this.NCKKMKJBGBI[key] = auStack_b0_00;
+                }
+                uVar13 = (uVar13) + (1);
+            } while ((uVar13) < (uVar12));
+        }
+        return;
+    }
 }

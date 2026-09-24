@@ -330,4 +330,35 @@ public class UI_Char_Equip_Popup_Relic_Installed : BaseSubUI
             uVar14 = (uVar14) + (1);
         }
     }
+
+    public void ReceiveUninstall(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        UserInfo pUVar2;
+        Dictionary<string, object> GDCDAPAAKAG_00;
+        UIManager pUVar3;
+        UI_Char this_00;
+        CharEquipmentObj GStack_1e0;
+
+        var uStack_60 = this.IADMJNAMAEE;
+        pUVar2 = UserInfo.Instance;
+        var auStack_160 = uStack_60;
+        auStack_160.mUse_char_uid = 0;
+        pUVar2.UpdateEquipment_1(auStack_160);
+        GDCDAPAAKAG_00 = GDCDAPAAKAG["char_equipment"] as Dictionary<string, object>;
+        var GStack_188 = ServerObjectParser.ParseCharEquipmentObj(GDCDAPAAKAG_00);
+        var uStack_c0 = GStack_188;
+        pUVar2 = UserInfo.Instance;
+        GStack_1e0 = uStack_c0;
+        pUVar2.UpdateCharEquip(GStack_1e0);
+        pUVar3 = UIManager.Instance;
+        this_00 = pUVar3.GetCurrentMainUI() as UI_Char;
+        this_00.Refresh_1();
+        pUVar3 = UIManager.Instance;
+        if ((pUVar3) != (null))
+        {
+            pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Char_Equip_Popup_Relic_Installed);
+            return;
+        }
+    }
+
 }

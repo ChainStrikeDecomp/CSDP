@@ -18,6 +18,9 @@ public class UI_Char_Equip_InstalledSlot : MonoBehaviour
     private GameObject EMHDINBOGAH;
     private Action<UI_Char_Equip_InstalledSlot> FBBJKAEHJDF;
 
+    public EquipmentObj mEquipObj { get => _HOEOAKPIIHJ_k__BackingField; set => _HOEOAKPIIHJ_k__BackingField = value; }
+    public ERELIC_SLOT mRelicSlot { get => _DPBPNEOILHG_k__BackingField; set => _DPBPNEOILHG_k__BackingField = value; }
+
     public enum eTYPE
     {
         NONE = 0,

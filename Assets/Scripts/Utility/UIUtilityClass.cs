@@ -5619,4 +5619,39 @@ public class UIUtilityClass
         }
         return 0;
     }
+
+    public static string GetEquipQuality(EquipmentObj DKEENLDPPDI)
+    {
+        TableManager this_00;
+        string pSVar1;
+        string ppSVar2;
+
+        switch (DKEENLDPPDI.mSub_opt_type_list.Length)
+        {
+            case 0:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0001";
+                break;
+            case 1:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0002";
+                break;
+            case 2:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0003";
+                break;
+            case 3:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0004";
+                break;
+            case 4:
+                this_00 = TableManager.Instance;
+                ppSVar2 = "equipment_quality_0005";
+                break;
+            default:
+                return string.Empty;
+        }
+        pSVar1 = this_00.GetDescription(ppSVar2);
+        return pSVar1;
+    }
 }

@@ -110,4 +110,27 @@ public class BaseSubUI : MonoBehaviour
         this.DoCloser = () => { };
         return;
     }
+
+    public void SetIgnoreTimeScaleFalse()
+    {
+        UITweener[] pSVar1;
+        int uVar3;
+
+        pSVar1 = this.GetComponentsInChildren<UITweener>(true);
+        uVar3 = 0;
+        while (true)
+        {
+            if ((pSVar1.Length) <= (uVar3))
+            {
+                return;
+            }
+            var lVar4 = uVar3;
+            if ((pSVar1[lVar4]) == (null))
+            {
+                break;
+            }
+            uVar3 = (uVar3) + (1);
+            pSVar1[lVar4].ignoreTimeScale = false;
+        }
+    }
 }

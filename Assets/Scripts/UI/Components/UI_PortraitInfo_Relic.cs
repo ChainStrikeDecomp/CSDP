@@ -94,4 +94,20 @@ public class UI_PortraitInfo_Relic : MonoBehaviour
             uVar4 = (uVar4) + (1);
         }
     }
+
+    public void SetData_1(EquipmentMainStr FBHNKICLOLC, bool EPLLLKGOCIE)
+    {
+        string LNENGBAHBKI;
+        UISprite pUVar2;
+
+        pUVar2 = this.ELBIEHFFNCN;
+        var bVar1 = FBHNKICLOLC.mSetType;
+        UIUtilityClass.SetSprite_EquipSetOption(pUVar2, bVar1);
+        pUVar2 = this.KHMNBGHIMDF;
+        LNENGBAHBKI = UIUtilityClass.GetSpriteName_EquipBackground(-(1));
+        pUVar2.spriteName = LNENGBAHBKI;
+        UIUtilityClass.SetCommonRsc(this.ADPGKHJFOIO, FBHNKICLOLC.mResource);
+        return;
+    }
+
 }

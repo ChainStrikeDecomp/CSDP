@@ -225,4 +225,56 @@ public class UI_RelicSlot : MonoBehaviour
         }
         return;
     }
+
+    public IEnumerator ShowToolTip()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar2;
+        UIManager this_00;
+        UI_Popup_Relic this_01;
+        WaitForSeconds pWVar4;
+        UI_UPScrollViewReuse x;
+        UI_RelicSlot pUVar6;
+        EquipmentObj GStack_b8;
+
+        while (true)
+        {
+            pUVar6 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar6.CJOODFKECHI = true;
+                x = pUVar6.ONLNGEALFHO;
+                bVar2 = x == null;
+                if (!(bVar2))
+                {
+                    bVar2 = pUVar6.ONLNGEALFHO.isDragging;
+                    if (bVar2)
+                    {
+                        yield break;
+                    }
+                }
+                if ((pUVar6.KMCJJOCNMLD) != (false))
+                {
+                    this_00 = UIManager.Instance;
+                    this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Relic) as UI_Popup_Relic;
+                    var auStack_70 = pUVar6._HOEOAKPIIHJ_k__BackingField;
+                    GStack_b8 = auStack_70;
+                    this_01.Init(GStack_b8);
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar6.CJOODFKECHI = false;
+                pWVar4 = pUVar6.HGMLOGGPFDB;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar4;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
+    }
 }

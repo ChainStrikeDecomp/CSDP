@@ -466,7 +466,41 @@ public class UI_Char_Equip_List_Equip : BaseSubUI
             pTVar3 = TableManager.Instance;
             pSVar4 = pTVar3.GetDescription("guardianmanage_0075");
             pSVar4 = UtilityClass.StrFormat_1("{0} {1}", pSVar4, iVar6);
-            this_01.ShowYesNo_UseIcon(EGAME_GOODS_TYPE.GOLD, NIALLLEJJJA, pSVar4, string.Empty, UI_Char_Equip_List_Equip_c_DisplayClass27_0__ClickSellConfirm_b__0);
+            this_01.ShowYesNo_UseIcon(EGAME_GOODS_TYPE.GOLD, NIALLLEJJJA, pSVar4, string.Empty, (IHDIMAPMCNH) =>
+            {
+                NetworkManager this_00;
+                HttpData_SellEquipment BMNGCPCMGPJ;
+                List<int> KCELJOACHOP;
+
+                if ((IHDIMAPMCNH) != (UI_MessageBox.Action.Yes))
+                {
+                    return;
+                }
+                this_00 = NetworkManager.Instance;
+                KCELJOACHOP = nUids;
+                BMNGCPCMGPJ = new(KCELJOACHOP);
+                this_00.SendPacket<HttpData_SellEquipment>(BMNGCPCMGPJ, (GDCDAPAAKAG) =>
+                {
+                    UIManager pUVar2;
+                    List<object> MGJDLBKDBCA;
+                    UserInfo this_00;
+                    UI_Char this_01;
+
+                    pUVar2 = UIManager.Instance;
+                    pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_Char_Equip_Popup_Equip_Installed);
+                    pUVar2 = UIManager.Instance;
+                    pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_Char_Equip_Popup_Equip_Uninstalled);
+                    MGJDLBKDBCA = GDCDAPAAKAG["equipment_list"] as List<object>;
+                    this_00 = UserInfo.Instance;
+                    this_00.UpdateEquipmentList(MGJDLBKDBCA);
+                    pUVar2 = UIManager.Instance;
+                    this_01 = pUVar2.GetCurrentMainUI() as UI_Char;
+                    this_01.Refresh_1();
+                    this.KHDDMECKBIG.Clear();
+                    return;
+                }, true);
+                return;
+            });
         }
         return;
     }
@@ -635,5 +669,257 @@ public class UI_Char_Equip_List_Equip : BaseSubUI
         this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Char_Equip_Popup_Equip_Sell) as UI_Char_Equip_Popup_Equip_Sell;
         this_00.Init(UI_Char_Equip_Popup_Equip_Sell.eSTATE.SELL);
         return;
+    }
+
+    public void ClickEquip(EquipmentObj DKEENLDPPDI)
+    {
+        int iVar2;
+        bool bVar4;
+        int iVar5;
+        UserInfo this_01;
+        TableManager pTVar6;
+        UIManager this_02;
+        UI_Char_Equip_Popup_Equip_Uninstalled this_03;
+        CommonMessageBox this_06;
+        string pSVar8;
+        UI_UPGridReuse this_08;
+        string AACDGMKJPIM;
+        List<EquipmentObj> pLVar11;
+
+        var aGStack_160 = DKEENLDPPDI;
+        var equipObj = aGStack_160;
+        var pOVar1 = equipObj;
+        if ((this.LLADDCOAGMM) == eSTATE.SELL)
+        {
+            pLVar11 = this.KHDDMECKBIG;
+            var auStack_a0_00 = pOVar1;
+            aGStack_160 = auStack_a0_00;
+            bVar4 = pLVar11.Contains(aGStack_160);
+            if (!(bVar4))
+            {
+                this_01 = UserInfo.Instance;
+                aGStack_160 = this_01.GetEquip(equipObj.mUID);
+                if ((aGStack_160.mIsLock) == (1))
+                {
+                    pTVar6 = TableManager.Instance;
+                    bVar4 = pTVar6.IsBlockedFunctionControl("309006");
+                    if (!(bVar4))
+                    {
+                        this_06 = CommonMessageBox.Instance;
+                        pTVar6 = TableManager.Instance;
+                        pSVar8 = pTVar6.GetDescription("equip_lock_01");
+                        pSVar8 = UtilityClass.StrFormat("{0}", pSVar8);
+                        AACDGMKJPIM = String.Empty;
+                        if ((this_06) != (null))
+                        {
+                            this_06.ShowYesNo(pSVar8, AACDGMKJPIM, AACDGMKJPIM, (HPKAGJKGDMC) =>
+                            {
+                                int BPEEGAMCDDK;
+                                NetworkManager this_00;
+                                HttpData_SetEquipmentLock BMNGCPCMGPJ;
+
+                                if ((HPKAGJKGDMC) != (UI_MessageBox.Action.Yes))
+                                {
+                                    return;
+                                }
+                                this_00 = NetworkManager.Instance;
+                                BPEEGAMCDDK = equipObj.mUID;
+                                BMNGCPCMGPJ = new(BPEEGAMCDDK);
+                                this_00.SendPacket<HttpData_SetEquipmentLock>(BMNGCPCMGPJ, (GDCDAPAAKAG) =>
+                                {
+                                    bool bVar2;
+                                    UserInfo this_00;
+                                    EquipmentObj GStack_78;
+
+                                    bVar2 = GDCDAPAAKAG.ContainsKey("equipment");
+                                    if (!(bVar2))
+                                    {
+                                        return;
+                                    }
+                                    this_00 = UserInfo.Instance;
+                                    var method_00 = GDCDAPAAKAG["equipment"] as Dictionary<string, object>;
+                                    GStack_78 = this_00.UpdateEquipment(method_00);
+                                    this.UpdateEquipList();
+                                    return;
+                                }, true);
+                                return;
+                            });
+                            return;
+                        }
+                    }
+                }
+            }
+        }
+        this_02 = UIManager.Instance;
+        this_03 = this_02.CreateSubUI(UIManager.eSUB_UI.UI_Char_Equip_Popup_Equip_Uninstalled) as UI_Char_Equip_Popup_Equip_Uninstalled;
+        var aGStack_160_00 = this.FHKHNNOKAMK;
+        var auStack_a0 = pOVar1;
+        iVar2 = (int) this.LLADDCOAGMM;
+        var auStack_268 = auStack_a0;
+        this_03.SetData(aGStack_160_00, auStack_268, (iVar2) == (1), false, false, this.SetNonSelect, this.UpdateEquipList);
+        this.CheckNewEquip(equipObj.mUID);
+        this.GCCKOBDJPCF = pOVar1;
+        if ((this.LLADDCOAGMM) == eSTATE.SELL)
+        {
+            pLVar11 = this.KHDDMECKBIG;
+            auStack_a0 = pOVar1;
+            aGStack_160 = auStack_a0;
+            bVar4 = pLVar11.Contains(aGStack_160);
+            pLVar11 = this.KHDDMECKBIG;
+            if (bVar4)
+            {
+                auStack_a0 = pOVar1;
+                aGStack_160 = auStack_a0;
+                pLVar11.Remove(aGStack_160);
+            }
+            else
+            {
+                auStack_a0 = pOVar1;
+                aGStack_160 = auStack_a0;
+                pLVar11.Add(aGStack_160);
+            }
+        }
+        this_08 = this.OKANNJAGFLH;
+        if ((this.KODKFCOJMLM) != (null))
+        {
+            iVar5 = this.KODKFCOJMLM.Count;
+            if ((this_08) != (null))
+            {
+                this_08.UpdateSlotDatas((iVar5) + (1));
+                return;
+            }
+        }
+    }
+
+    public EquipmentObj[] GetUnInstalledEquipWithoutRelic(EEQUIPMENT_SET_TYPE HPCKNNNILCE)
+    {
+        int iVar1;
+        List<EquipmentObj> this_00;
+        UserInfo this_01;
+        EquipmentObj[] pGVar2;
+        int index;
+        EquipmentObj GStack_88;
+
+        this_00 = new();
+        this_01 = UserInfo.Instance;
+        pGVar2 = this_01.GetUnInstalledEquips(HPCKNNNILCE, EEQUIPMENT_SLOT.NONE);
+        this_00.AddRange(pGVar2);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            GStack_88 = this_00[index];
+            if ((GStack_88.mSlot) == EEQUIPMENT_SLOT.SET_STONE)
+            {
+                this_00.RemoveAt(index);
+                index = (index) + (-(1));
+            }
+            index = (index) + (1);
+        }
+        pGVar2 = this_00.ToArray();
+        return pGVar2;
+    }
+
+    public void SetNonSelect()
+    {
+        int iVar1;
+        UI_UPGridReuse this_00;
+        this.GCCKOBDJPCF = new();
+        this_00 = this.OKANNJAGFLH;
+        iVar1 = this.KODKFCOJMLM.Count;
+        this_00.UpdateSlotDatas((iVar1) + (1));
+        return;
+    }
+
+    public void CheckNewEquip(int AHJAPNIPEPO)
+    {
+        bool bVar1;
+        int iVar2;
+        UserInfo pUVar3;
+        List<int> pLVar4;
+        UI_UPGridReuse this_00;
+
+        pUVar3 = UserInfo.Instance;
+        bVar1 = pUVar3.CheckNewEquip(AHJAPNIPEPO);
+        if (!(bVar1))
+        {
+            return;
+        }
+        pUVar3 = UserInfo.Instance;
+        pLVar4 = pUVar3.GetNewEquips();
+        this_00 = this.OKANNJAGFLH;
+        this.ENMJEFDCKHF = pLVar4;
+        iVar2 = this.KODKFCOJMLM.Count;
+        this_00.UpdateSlotDatas((iVar2) + (1));
+        return;
+    }
+
+    public void UpdateEquipList()
+    {
+        bool bVar1;
+        EEQUIPMENT_SET_TYPE HPCKNNNILCE;
+        int iVar2;
+        UserInfo this_00;
+        EquipmentObj[] pGVar3;
+        int uVar5;
+        UI_UPGridReuse this_01;
+        List<EquipmentObj> pLVar6;
+        int uVar7;
+        EquipmentObj GStack_98;
+
+        if ((this.LLADDCOAGMM) == eSTATE.SELL)
+        {
+            pLVar6 = this.KHDDMECKBIG;
+            var auStack_e0 = this.GCCKOBDJPCF;
+            GStack_98 = auStack_e0;
+            bVar1 = pLVar6.Contains(GStack_98);
+            if (bVar1)
+            {
+                pLVar6 = this.KHDDMECKBIG;
+                auStack_e0 = this.GCCKOBDJPCF;
+                GStack_98 = auStack_e0;
+                pLVar6.Remove(GStack_98);
+            }
+        }
+        this_00 = UserInfo.Instance;
+        HPCKNNNILCE = this_00.LoadEquipSortType();
+        pGVar3 = this.GetUnInstalledEquipWithoutRelic(HPCKNNNILCE);
+        pLVar6 = new();
+        this.KODKFCOJMLM = pLVar6;
+        uVar7 = 0;
+        do
+        {
+            uVar5 = pGVar3.Length;
+            if ((uVar5) <= (uVar7))
+            {
+                this_01 = this.OKANNJAGFLH;
+                iVar2 = this.KODKFCOJMLM.Count;
+                this_01.UpdateSlotDatas((iVar2) + (1));
+                return;
+            }
+            if ((this.mCurSlot) == (0))
+            {
+                pLVar6 = this.KODKFCOJMLM;
+                var auStack_e0 = pGVar3[uVar7];
+                GStack_98 = auStack_e0;
+                pLVar6.Add(GStack_98);
+            }
+            else
+            {
+                if ((pGVar3[uVar7].mSlot) == (this.mCurSlot))
+                {
+                    uVar5 = pGVar3.Length;
+                    pLVar6 = this.KODKFCOJMLM;
+                    var auStack_e0 = pGVar3[uVar7];
+                    GStack_98 = auStack_e0;
+                    pLVar6.Add(GStack_98);
+                }
+            }
+            uVar7 = (uVar7) + (1);
+        } while (true);
     }
 }

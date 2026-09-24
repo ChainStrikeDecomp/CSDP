@@ -1428,4 +1428,39 @@ public class UI_Char : BaseMainUI
         });
         return;
     }
+
+    public void ShowEquipChatUI(bool ONABENKMFJP)
+    {
+        Transform pTVar2;
+        UIPanel this_00;
+        int LNENGBAHBKI;
+        GameObject pGVar3;
+        UI_ChatBar pUVar4;
+
+        pGVar3 = this.HOAKIPMJDIH;
+        if (ONABENKMFJP)
+        {
+            UtilityClass.SetActiveSafe(pGVar3, true);
+            pGVar3 = this.NHFHOFODOOA.gameObject;
+            UtilityClass.SetActiveSafe(pGVar3, false);
+            pUVar4 = this.ILMJFPBPIMB;
+            pTVar2 = this.DCONILLPAKC.transform;
+            pUVar4.Init(pTVar2);
+            this_00 = this.ILMJFPBPIMB.GetComponent<UIPanel>();
+            LNENGBAHBKI = 0x14;
+        }
+        else
+        {
+            UtilityClass.SetActiveSafe(pGVar3, false);
+            pGVar3 = this.NHFHOFODOOA.gameObject;
+            UtilityClass.SetActiveSafe(pGVar3, true);
+            pUVar4 = this.ILMJFPBPIMB;
+            pTVar2 = this.NHFHOFODOOA.transform;
+            pUVar4.Init(pTVar2);
+            this_00 = this.ILMJFPBPIMB.GetComponent<UIPanel>();
+            LNENGBAHBKI = 3;
+        }
+        this_00.depth = LNENGBAHBKI;
+        return;
+    }
 }
