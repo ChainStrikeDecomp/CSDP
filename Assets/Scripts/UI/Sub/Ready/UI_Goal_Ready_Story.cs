@@ -144,8 +144,49 @@ public class UI_Goal_Ready_Story : BaseSubUI
         }
     }
 
-    internal void SetData(bool NOPIEHJJNJD, bool FHAPGMJDPJK)
+    public void SetData(bool NOPIEHJJNJD, bool FHAPGMJDPJK)
     {
-        throw new NotImplementedException();
+        DungeonClearMissionManager this_00;
+        DungeonRankMissionManager this_01;
+        UITable[] pUVar1;
+        Transform pTVar3;
+        UIWidget this_02;
+        UITable pUVar4;
+        int uVar5;
+        Vector3 value;
+
+        if (!(NOPIEHJJNJD))
+        {
+            this_00 = DungeonClearMissionManager.Instance;
+            this_00.Init();
+            this_01 = DungeonRankMissionManager.Instance;
+            this_01.Init();
+        }
+        this.SetGoal(NOPIEHJJNJD);
+        this.SetRanks(NOPIEHJJNJD, FHAPGMJDPJK);
+        pUVar1 = this.GetComponentsInChildren<UITable>();
+        uVar5 = 0;
+        while (true)
+        {
+            if ((pUVar1.Length) <= (uVar5))
+            {
+                break;
+            }
+            pUVar4 = pUVar1[uVar5];
+            pUVar4.Reposition();
+            uVar5 = (uVar5) + (1);
+        }
+        if (!(NOPIEHJJNJD))
+        {
+            return;
+        }
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Parent");
+        this_02 = pTVar3.GetComponent<UIWidget>();
+        this_02.enabled = false;
+        pTVar3 = this.transform;
+        value = Vector3.zero;
+        pTVar3.localPosition = value;
+        return;
     }
 }

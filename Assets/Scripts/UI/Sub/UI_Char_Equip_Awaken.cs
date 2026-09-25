@@ -497,15 +497,13 @@ public class UI_Char_Equip_Awaken : BaseSubUI
             ppSVar8 = pSVar2[uVar7];
             if ((ppSVar8.tweenGroup) == (10))
             {
-                pUVar6 = this.OAJBEDDHDBP;
-                pUVar6.mPt = ppSVar8;
+                this.OAJBEDDHDBP.mPt = ppSVar8;
             }
             else
             {
                 if ((ppSVar8.tweenGroup) == (0xb))
                 {
-                    pUVar6 = this.JGHMIKGHKKL;
-                    pUVar6.mPt = ppSVar8;
+                    this.JGHMIKGHKKL.mPt = ppSVar8;
                 }
             }
             uVar7 = (uVar7) + (1);

@@ -361,7 +361,6 @@ public class UI_Char_Equip_Popup_Equip_Uninstalled : BaseSubUI
     public void ClickClose()
     {
         UIManager pUVar1;
-        MethodInfo extraout_x1;
 
         pUVar1 = UIManager.Instance;
         pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_Char_Equip_Popup_Equip_Uninstalled);
@@ -490,7 +489,6 @@ public class UI_Char_Equip_Popup_Equip_Uninstalled : BaseSubUI
 
     public void ClickInstall()
     {
-        EquipmentObj pGVar1;
         bool bVar3;
         int iVar4;
         TableManager pTVar5;
@@ -514,8 +512,7 @@ public class UI_Char_Equip_Popup_Equip_Uninstalled : BaseSubUI
         {
             pUVar8 = UserInfo.Instance;
             this_00 = pUVar8.GetInstalledEquips(this.FHKHNNOKAMK.mUID);
-            pGVar1 = this.IMHDJGOMHKJ;
-            pGVar1 = new();
+            this.IMHDJGOMHKJ = new();
             index = 0;
             while (true)
             {
@@ -529,12 +526,12 @@ public class UI_Char_Equip_Popup_Equip_Uninstalled : BaseSubUI
                 if ((uVar2) == (GStack_c8.mSlot))
                 {
                     GStack_c8 = this_00[index];
-                    pGVar1 = GStack_c8;
+                    this.IMHDJGOMHKJ = GStack_c8;
                     break;
                 }
                 index = (index) + (1);
             }
-            var uVar11 = pGVar1.Equals(new EquipmentObj());
+            var uVar11 = this.IMHDJGOMHKJ.Equals(new EquipmentObj());
             if (!uVar11)
             {
                 pTVar5 = TableManager.Instance;

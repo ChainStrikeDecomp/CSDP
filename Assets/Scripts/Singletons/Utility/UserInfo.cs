@@ -5178,7 +5178,7 @@ public class UserInfo : SingletonT<UserInfo>
             var uVar13 = 0;
             do
             {
-                key = lVar11[uVar12];
+                key = lVar11[uVar13];
                 if ((key) != (0))
                 {
                     var auStack_170 = this.NCKKMKJBGBI[key];

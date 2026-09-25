@@ -879,7 +879,7 @@ public class UI_Char_Equip : BaseSubUI
                 while (true)
                 {
                     var iVar4 = pLVar1.Count;
-                    if (iVar4 < unaff_w21)
+                    if (iVar4 <= unaff_w21)
                     {
                         if (0 < pLVar1.Count && EditorGameOption.IsValid_HiveModule)
                         {

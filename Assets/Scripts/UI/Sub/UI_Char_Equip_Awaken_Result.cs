@@ -165,8 +165,8 @@ public class UI_Char_Equip_Awaken_Result : BaseSubUI
             lVar5[uVar13].mLbName = pUVar6;
             pTVar2 = pTVar2.Find("Label_data");
             pUVar6 = pTVar2.GetComponent<UILabel>();
-            uVar13 = (uVar13) + (1);
             lVar5[uVar13].mLbValue = pUVar6;
+            uVar13 = (uVar13) + (1);
         }
         var uVar10 = 0;
         while (true)

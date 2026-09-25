@@ -403,15 +403,13 @@ public class UI_Char_Equip_Enchant : BaseSubUI
             ppSVar11 = pSVar2[uVar10];
             if ((ppSVar11.tweenGroup) == (10))
             {
-                pUVar9 = this.OAJBEDDHDBP;
-                pUVar9.mPt = ppSVar11;
+                this.OAJBEDDHDBP.mPt = ppSVar11;
             }
             else
             {
                 if ((ppSVar11.tweenGroup) == (0xb))
                 {
-                    pUVar9 = this.JGHMIKGHKKL;
-                    pUVar9.mPt = ppSVar11;
+                    this.JGHMIKGHKKL.mPt = ppSVar11;
                 }
             }
             uVar10 = (uVar10) + (1);
