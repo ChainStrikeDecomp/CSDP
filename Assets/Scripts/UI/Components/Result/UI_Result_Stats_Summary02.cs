@@ -153,7 +153,7 @@ public class UI_Result_Stats_Summary02 : MonoBehaviour
                     GStack_500 = uStack_2f0;
                     GMIBDMICMBP = GStack_500;
                 }
-                this_03.Init(EANLOPNHBIE, GMIBDMICMBP);
+                this_03.Init02(EANLOPNHBIE, GMIBDMICMBP);
                 iVar9 = (iVar9) + (1);
                 uVar7 = auStack_a8.MoveNext();
             } while (uVar7);
@@ -189,11 +189,12 @@ public class UI_Result_Stats_Summary02 : MonoBehaviour
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Summary_Sub_Menu/Toggle_Skill");
         var pOVar2 = pTVar1.GetComponent<UIToggle>();
+        var toggleTab1 = pOVar2;
         EventDelegate.Set(pOVar2.onChange, () =>
         {
             bool bVar1;
 
-            bVar1 = pOVar2.value;
+            bVar1 = toggleTab1.value;
             if (bVar1)
             {
                 this.SetState(eTAB.TAB1);
@@ -216,11 +217,12 @@ public class UI_Result_Stats_Summary02 : MonoBehaviour
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Summary_Sub_Menu/Toggle_Attack");
         pOVar2 = pTVar1.GetComponent<UIToggle>();
+        var toggleTab2 = pOVar2;
         EventDelegate.Set(pOVar2.onChange, () =>
         {
             bool bVar1;
 
-            bVar1 = pOVar2.value;
+            bVar1 = toggleTab2.value;
             if (bVar1)
             {
                 this.SetState(eTAB.TAB2);
@@ -240,7 +242,7 @@ public class UI_Result_Stats_Summary02 : MonoBehaviour
         pTVar5 = TableManager.Instance;
         pSVar6 = pTVar5.GetDescription("battle_stat_06");
         pUVar4.text = pSVar6;
-        pOVar2.value = true;
+        toggleTab1.value = true;
         return;
     }
 

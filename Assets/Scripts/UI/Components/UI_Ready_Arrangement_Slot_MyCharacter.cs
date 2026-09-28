@@ -761,4 +761,32 @@ public class UI_Ready_Arrangement_Slot_MyCharacter : MonoBehaviour
         }
         return;
     }
+
+    public void ReleaseMouse(CharacterObj EANLOPNHBIE)
+    {
+        Vector2 arg3;
+        bool uVar3;
+        CharacterObj GStack_110;
+
+        var auStack_1d0 = this._HJFDJPOFPHH_k__BackingField;
+        GStack_110 = EANLOPNHBIE;
+        uVar3 = auStack_1d0.Equals(GStack_110);
+        if (uVar3)
+        {
+            if (this.BNJCHBHPJIJ != null)
+            {
+                BNJCHBHPJIJ.ClearSeletedChar();
+            }
+            return;
+        }
+        var this_00 = this.KGECGOAFJJP;
+        if ((this_00) != (null))
+        {
+            var arg1 = this.MCBJDKFFOAN;
+            arg3 = this._LDFJLLMAGKE_k__BackingField;
+            GStack_110 = this._HJFDJPOFPHH_k__BackingField;
+            this_00.Invoke(arg1, GStack_110, arg3);
+        }
+        return;
+    }
 }

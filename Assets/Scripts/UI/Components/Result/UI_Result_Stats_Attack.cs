@@ -85,11 +85,12 @@ public class UI_Result_Stats_Attack : MonoBehaviour
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Attack_Sub_Menu/Toggle_Give_Damage");
         var pOVar2 = pTVar1.GetComponent<UIToggle>();
+        var toggleTab1 = pOVar2;
         EventDelegate.Set(pOVar2.onChange, () =>
         {
             bool bVar1;
 
-            bVar1 = pOVar2.value;
+            bVar1 = toggleTab1.value;
             if (bVar1)
             {
                 this.SetState(eTAB.TAB1);
@@ -112,11 +113,12 @@ public class UI_Result_Stats_Attack : MonoBehaviour
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("Attack_Sub_Menu/Toggle_Best_Damage");
         pOVar2 = pTVar1.GetComponent<UIToggle>();
+        var toggleTab2 = pOVar2;
         EventDelegate.Set(pOVar2.onChange, () =>
         {
             bool bVar1;
 
-            bVar1 = pOVar2.value;
+            bVar1 = toggleTab2.value;
             if (bVar1)
             {
                 this.SetState(eTAB.TAB2);
@@ -136,7 +138,7 @@ public class UI_Result_Stats_Attack : MonoBehaviour
         pTVar5 = TableManager.Instance;
         pSVar6 = pTVar5.GetDescription("battle_stat_08");
         pUVar4.text = pSVar6;
-        pOVar2.value = true;
+        toggleTab1.value = true;
         return;
     }
 

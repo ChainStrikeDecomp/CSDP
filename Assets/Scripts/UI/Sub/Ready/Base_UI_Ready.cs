@@ -164,10 +164,30 @@ public class Base_UI_Ready : BaseSubUI
         } while (true);
     }
 
-    protected virtual void ShowPlayerInfo(GameDefine.CharacterObj EANLOPNHBIE)
+    public virtual void ShowPlayerInfo(CharacterObj EANLOPNHBIE)
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+        UI_Popup_PlayerInfo_Detail this_01;
+        UserInfo pUVar2;
+        List<EquipmentObj> JKPIFMEIOFG;
+        CharEquipmentObj GStack_220;
+        CharacterObj GStack_1f8;
+        CharEquipmentObj GStack_138;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_PlayerInfo_Detail) as UI_Popup_PlayerInfo_Detail;
+        var auStack_110 = EANLOPNHBIE;
+        pUVar2 = UserInfo.Instance;
+        JKPIFMEIOFG = pUVar2.GetInstalledEquips(EANLOPNHBIE.mUID);
+        pUVar2 = UserInfo.Instance;
+        GStack_138 = pUVar2.GetCharEquipObj(EANLOPNHBIE.mUID);
+        GStack_1f8 = auStack_110;
+        GStack_220 = GStack_138;
+        this_01.Init(GStack_1f8, JKPIFMEIOFG, GStack_220);
+        this.OKANNJAGFLH.StopDrag();
+        return;
     }
+
 
     public virtual bool IsValidStart(List<CharacterObj> IAJBENMNGCK, bool JLKOEHCCOLN)
     {
@@ -1439,7 +1459,6 @@ public class Base_UI_Ready : BaseSubUI
     {
         TableManager this_00;
         GameInfo this_01;
-        Color CVar2;
         ChapterStr GStack_140;
         SkillTableStr GStack_b8;
 
@@ -1453,7 +1472,7 @@ public class Base_UI_Ready : BaseSubUI
             GStack_140 = this_01.CurrentChapter;
             var local_c4 = GStack_140.mLeaderSkillChapterTypeEnum;
             var local_w20 = GStack_b8.mLeaderSkillActiveChapterTypeEnum;
-            if (local_w20 != local_c4 && local_c4 != ESKILL_CHATER_TYPE.NONE)
+            if (local_w20 != local_c4 && local_w20 != ESKILL_CHATER_TYPE.NONE)
             {
                 pvStack_40 = local_50;
             }

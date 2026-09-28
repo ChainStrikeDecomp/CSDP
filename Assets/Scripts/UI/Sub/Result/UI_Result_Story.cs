@@ -522,9 +522,10 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
         pTVar1 = pTVar1.Find("Tooltip_Position");
         pLVar13 = pUVar9.onPress;
         // binds pTVar1
+        var goalButton = pTVar1;
         EventDelegate.Set(pLVar13, () =>
         {
-            this.CreateGoal(pTVar1, (this.MFHAKFHFIPE) != (false));
+            this.CreateGoal(goalButton, (this.MFHAKFHFIPE) != (false));
             return;
         });
         pLVar13 = pUVar9.onRelease;

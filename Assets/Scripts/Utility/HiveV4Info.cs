@@ -114,7 +114,7 @@ public static class HiveV4Info
 
     internal static void CustomWebView(CONTENTS_KEY moreGame, object vIEW)
     {
-        
+        AuthV4.GenericNotSupported("Open Webview", () => { });
     }
 
     internal static void LoadIapV4ShopInfoInHive(Action value1, Action value2)
@@ -170,4 +170,6 @@ public static class HiveV4Info
     {
         return new();
     }
+
+    internal static bool IsConnected(AuthV4.ProviderType provider) => AuthV4.getPlayerInfo().providerInfoData.ContainsKey(provider);
 }

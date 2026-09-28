@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel;
+using Tutorial;
 using UnityEngine;
 using static GameDefine;
 
@@ -104,9 +105,72 @@ public class UI_Ready_Mouse : BaseSubUI
         return;
     }
 
-    internal void ReleaseChar()
+    public void ReleaseChar()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        UI_Ready_Arrangement_Slot_MyCharacter this_00;
+        GameObject BGPFPBHEKJL;
+        GameInfo this_01;
+        UPTutorialManager this_02;
+        CharacterObj EANLOPNHBIE;
+        Base_UI_Ready pBVar4;
+        CharacterObj GStack_388;
+        StageStr GStack_208;
+        CharacterObj GStack_110;
+
+        var pCVar3 = Inlined.FUN_0161ee04(UICamera.lastHit);
+        this_00 = pCVar3.GetComponent<UI_Ready_Arrangement_Slot_MyCharacter>();
+        pCVar3 = Inlined.FUN_0161ee04(UICamera.lastHit);
+        var x = pCVar3.GetComponent<UI_Ready_LeaderSlot>();
+        bVar2 = this_00 != null;
+        if (bVar2)
+        {
+            GStack_110 = this.FNFGNLGLPEC;
+            EANLOPNHBIE = GStack_110;
+        }
+        else
+        {
+            bVar2 = x != null;
+            if (bVar2)
+            {
+                this_01 = GameInfo.Instance;
+                GStack_208 = this_01.CurrentStage;
+                pBVar4 = this.FPBBBCOEIGP;
+                if ((GStack_208.mBattle_mode) == ESTAGE_BATTLE_TYPE.WAVE)
+                {
+                    pBVar4.SetLeader(this.FNFGNLGLPEC, x.mTeam);
+                }
+                else
+                {
+                    pBVar4.SetLeader(this.FNFGNLGLPEC);
+                }
+                this.FNFGNLGLPEC = new();
+                BGPFPBHEKJL = this.LHALJGKIHAE.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                return;
+            }
+            this_02 = UPTutorialManager.Instance;
+            bVar2 = this_02.IsRunning;
+            if (bVar2)
+            {
+                Flag.IsStepSuccess = false;
+                pBVar4 = this.FPBBBCOEIGP;
+                pBVar4.ClearSeletedChar();
+                this.FNFGNLGLPEC = new();
+                BGPFPBHEKJL = this.LHALJGKIHAE.gameObject;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                return;
+            }
+            pBVar4 = this.FPBBBCOEIGP;
+            var auStack_2c8 = this.FNFGNLGLPEC;
+            this_00 = pBVar4.GetArrangedSlot(auStack_2c8);
+            EANLOPNHBIE = new();
+        }
+        this_00.ReleaseMouse(EANLOPNHBIE);
+        this.FNFGNLGLPEC = new();
+        BGPFPBHEKJL = this.LHALJGKIHAE.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        return;
     }
 
     public void PickCharObj(CharacterObj EANLOPNHBIE)

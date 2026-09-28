@@ -9,7 +9,7 @@ using UnityEngine;
  */
 public class State
 {
-    private static bool _KKAMMBONPBI_k__BackingField;
+    public static bool _KKAMMBONPBI_k__BackingField;
 
     public static bool IsLogined { set => _KKAMMBONPBI_k__BackingField = value; }
 }

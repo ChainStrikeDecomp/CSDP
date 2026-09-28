@@ -103,6 +103,16 @@ namespace hive
             }
         }
 
+        public static void GenericNotSupported(string name, Action callback)
+        {
+            CommonMessageBox.Instance.ShowOk("Invalid Function", $"The '{name}' Hive function is not supported yet.", "", (_) => callback.Invoke());
+        }
+
+        private static void GenericNotSupported(string name, Action<ResultAPI> callback)
+        {
+            CommonMessageBox.Instance.ShowOk("Invalid Function", $"The '{name}' Hive function is not supported yet.", "", (_) => callback.Invoke(GetDummyResponse()));
+        }
+
         internal static void checkMaintenance(bool b, Action<ResultAPI, List<AuthV4MaintenanceInfo>> callback)
         {
             AuthRequestGet("/checkMaintenance", (result, data) =>
@@ -211,6 +221,12 @@ namespace hive
         {
             value.Invoke(new(), new());
         }
+
+        internal static void showProfile(long id, Action<ResultAPI> callback) => GenericNotSupported("Profile Display", callback);
+
+        internal static void showInquiry(Action<ResultAPI> callback) => GenericNotSupported("User Inquiry", callback);
+
+        internal static void showTerms(Action<ResultAPI> callback) => GenericNotSupported("Terms of Service", callback);
 
         public enum ProviderType
         {

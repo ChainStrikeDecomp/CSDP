@@ -1038,10 +1038,9 @@ public class UI_Ready : Base_UI_Ready
                     }
                 }
                 bVar2 = this.IsLimitArrange();
-                pGVar13 = this.FNFGNLGLPEC;
                 if (bVar2)
                 {
-                    var GStack_158_1 = pGVar13;
+                    var GStack_158_1 = this.FNFGNLGLPEC;
                     pLVar12 = this.GetArrangedChars();
                     GStack_2d8 = GStack_158_1;
                     bVar2 = this.IsOverlap(GStack_2d8, pLVar12, false);
@@ -1056,7 +1055,7 @@ public class UI_Ready : Base_UI_Ready
                         return;
                     }
                 }
-                var GStack_158_2 = pGVar13;
+                var GStack_158_2 = this.FNFGNLGLPEC;
                 pLVar12 = this.GetArrangedChars();
                 GStack_398 = GStack_158_2;
                 bVar2 = this.IsOverlap(GStack_398, pLVar12, false);
@@ -1069,7 +1068,8 @@ public class UI_Ready : Base_UI_Ready
                     }
                     return;
                 }
-                pGVar13 = EANLOPNHBIE;
+                this.FNFGNLGLPEC = EANLOPNHBIE;
+                pGVar13 = this.FNFGNLGLPEC;
                 GStack_158 = new();
                 uVar10 = pGVar13.Equals(new CharacterObj());
                 if (!uVar10)

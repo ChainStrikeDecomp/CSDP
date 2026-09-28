@@ -2047,9 +2047,9 @@ public static class Inlined
         uStack_48 = iVar1 + iVar2;
     }
 
-    internal static DateTime FUN_013a4758(long param_1, long param_2)
+    internal static DateTime FUN_013a4758(double param_1, long param_2)
     {
-        throw new NotImplementedException();
+        return new DateTime(param_2).AddDays(param_1);
     }
 
     internal static bool FUN_01b27a98(QuestAchievementObj param_1)

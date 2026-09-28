@@ -86,7 +86,7 @@ public class UI_Char_Equip_InstalledSlot : MonoBehaviour
             pTVar4 = this.transform;
             pTVar4 = pTVar4.Find("Lock");
             var pUVar2_et = pTVar4.GetComponent<UIEventTrigger>();
-            bVar1 = pUVar2 != null;
+            bVar1 = pUVar2_et != null;
             if (bVar1)
             {
 

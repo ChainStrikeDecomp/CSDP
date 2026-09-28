@@ -74,7 +74,7 @@ public class UI_QuestAchievement_TimeLimited : MonoBehaviour
         DStack_28 = ServerTimeInfo.GetServerCurrentTime(true);
         Inlined.FUN_013a3cc0(out var uStack_48, DStack_28.Year, DStack_28.Month, DStack_28.Day, 0, 0, 0);
         var uStack_40 = uStack_48;
-        d1 = Inlined.FUN_013a4758(0x3ff0000000000000, uStack_40);
+        d1 = Inlined.FUN_013a4758(1.0, uStack_40);
         d2 = DStack_28;
         TStack_38 = d1 - d2;
         iVar5 = Inlined.FUN_00fafb78(TStack_38);

@@ -1934,8 +1934,11 @@ public class UI_Lobby_RightButtons : MonoBehaviour
 
                     this_00 = UserInfo.Instance;
                     this_00.ParseGuardianMissionInfo(KPKFOPLHEJN);
-                    BGPFPBHEKJL = this.gameObject;
-                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    if (this != null)
+                    {
+                        BGPFPBHEKJL = this.gameObject;
+                        UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+                    }
                     return;
                 }, false);
             }
