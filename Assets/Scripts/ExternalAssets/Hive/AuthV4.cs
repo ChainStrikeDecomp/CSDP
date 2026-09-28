@@ -105,12 +105,12 @@ namespace hive
 
         public static void GenericNotSupported(string name, Action callback)
         {
-            CommonMessageBox.Instance.ShowOk("Invalid Function", $"The '{name}' Hive function is not supported yet.", "", (_) => callback.Invoke());
+            CommonMessageBox.Instance.ShowOk($"The '{name}' Hive function is not supported yet.", "", "Invalid Function", (_) => callback.Invoke());
         }
 
         private static void GenericNotSupported(string name, Action<ResultAPI> callback)
         {
-            CommonMessageBox.Instance.ShowOk("Invalid Function", $"The '{name}' Hive function is not supported yet.", "", (_) => callback.Invoke(GetDummyResponse()));
+            CommonMessageBox.Instance.ShowOk($"The '{name}' Hive function is not supported yet.", "", "Invalid Function", (_) => callback.Invoke(GetDummyResponse()));
         }
 
         internal static void checkMaintenance(bool b, Action<ResultAPI, List<AuthV4MaintenanceInfo>> callback)
@@ -188,7 +188,7 @@ namespace hive
             }
             else
             {
-                CommonMessageBox.Instance.ShowOk("Invalid Auth", "The authentication method selected is not supported yet.", "", null);
+                CommonMessageBox.Instance.ShowOk("The authentication method selected is not supported yet.", "", "Invalid Auth", null);
             }
         }
 

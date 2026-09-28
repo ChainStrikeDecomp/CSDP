@@ -40,7 +40,7 @@ public class UI_InputPlayer : BaseSubUI
     {
         if (!int.TryParse(this.PFBJILMMGMC.value, out var inputId))
         {
-            CommonMessageBox.Instance.ShowOk("Invalid Input", "ID must be a number.", "", null);
+            CommonMessageBox.Instance.ShowOk("ID must be a number.", "", "Invalid Input", null);
             return;
         }
         this.DMGELPNKLBD.Invoke(inputId);

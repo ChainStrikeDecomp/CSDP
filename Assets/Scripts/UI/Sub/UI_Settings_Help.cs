@@ -530,7 +530,7 @@ public class UI_Settings_Help : BaseSubUI
                     this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Settings_Help);
                     return;
                 });
-                pTVar3 = pUVar7.transform;
+                pTVar3 = pUVar7_2.transform;
                 pTVar3 = pTVar3.Find("Label");
                 pUVar4 = pTVar3.GetComponent<UILabel>();
                 pTVar5 = TableManager.Instance;

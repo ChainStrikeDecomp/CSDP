@@ -1759,7 +1759,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                 var messageJson = Json.Deserialize(jsonData) as Dictionary<string, object>;
                 var bodyJson = messageJson["result"] as Dictionary<string, object>;
                 pCVar8 = CommonMessageBox.Instance;
-                pCVar8 = pCVar8.ShowOk("Server Error", bodyJson["custom_message"] as string, pSVar6, (PIMCCONDLBI) =>
+                pCVar8 = pCVar8.ShowOk(bodyJson["custom_message"] as string, "", "Server Error", (PIMCCONDLBI) =>
                 {
                     if (PIMCCONDLBI != UI_MessageBox.Action.OKorNO)
                     {
@@ -1775,7 +1775,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
                 messageJson = Json.Deserialize(jsonData) as Dictionary<string, object>;
                 bodyJson = messageJson["result"] as Dictionary<string, object>;
                 pCVar8 = CommonMessageBox.Instance;
-                pCVar8 = pCVar8.ShowOk("Server Error", bodyJson["custom_message"] as string, pSVar6, null);
+                pCVar8 = pCVar8.ShowOk(bodyJson["custom_message"] as string, "", "Server Error", null);
                 pCVar8.SetDepthOnce(CommonMessageBox.DepthDefine.Top);
                 return;
             case ESERVER_ERROR_CUSTOM_MESSAGE.GUILD_EXIST:
