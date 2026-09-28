@@ -36,6 +36,7 @@ public class JSONObject
         return Json.Serialize(json);
     }
 
+    internal void AddField_2(string k, int v) => AddFieldInternal(k, v);
     internal void AddField_3(string k, long v) => AddFieldInternal(k, v);
 
     internal void AddField_5(string k, string v) => AddFieldInternal(k, v);

@@ -19,7 +19,7 @@ public class Achievement
     {
     }
 
-    public void Achievement_Show()
+    public static void Show()
     {
         bool bVar1;
         RuntimePlatform RVar2;

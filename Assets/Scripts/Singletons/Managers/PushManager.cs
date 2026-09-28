@@ -1,7 +1,10 @@
 using hive;
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using static GameDefine;
+using static hive.Push;
+using static UPResourceManager;
 
 public class PushManager : SingletonT<PushManager>
 {
@@ -9,6 +12,10 @@ public class PushManager : SingletonT<PushManager>
     private bool _FNMJCEEDFLP_k__BackingField;
     private bool _BBBGCKBJJAI_k__BackingField;
     private bool _FBLFEEKJBIO_k__BackingField;
+
+    public bool IsAllowPushToGame { get => _FNMJCEEDFLP_k__BackingField; }
+    public bool IsAllowPushToNight { get => _FBLFEEKJBIO_k__BackingField; }
+    public bool IsAllowPushToNotice { get => _BBBGCKBJJAI_k__BackingField; }
 
     public enum GAME_PUSH_FLAG
     {
@@ -280,4 +287,138 @@ public class PushManager : SingletonT<PushManager>
         return;
     }
 
+    public void SetGamePushState(PushManager.GAME_PUSH_FLAG OKGJGMNMFPB)
+    {
+        bool bVar1;
+        NetworkManager this_00;
+        HttpData_PushSetting BMNGCPCMGPJ;
+
+        bVar1 = EditorGameOption.IsValid_HiveModule;
+        if ((!(bVar1)) || (((OKGJGMNMFPB) == (GAME_PUSH_FLAG.Use)) == ((this._FNMJCEEDFLP_k__BackingField) != (false))))
+        {
+            return;
+        }
+        this_00 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new((int)OKGJGMNMFPB);
+        this_00.SendPacket<HttpData_PushSetting>(BMNGCPCMGPJ, (Dictionary<string, object> IHDIMAPMCNH) =>
+        {
+            bool bVar1;
+            int iVar2;
+            object value;
+
+            bVar1 = EditorGameOption.IsValid_HiveModule;
+            if (bVar1)
+            {
+                Push.unregisterLocalPush(0x2774);
+            }
+            bVar1 = EditorGameOption.IsValid_HiveModule;
+            if (bVar1)
+            {
+                Push.unregisterLocalPush(0x4ee8);
+            }
+            bVar1 = EditorGameOption.IsValid_HiveModule;
+            if (bVar1)
+            {
+                Push.unregisterLocalPush(0x765d);
+            }
+            value = IHDIMAPMCNH["push_state"];
+            iVar2 = Convert.ToInt32(value);
+            this._FNMJCEEDFLP_k__BackingField = (iVar2) == (1);
+            if ((iVar2) == (1))
+            {
+                this.UpdateLocalPush();
+                return;
+            }
+            return;
+        }, true);
+        return;
+    }
+
+    public void SetHivePushState(bool KABFFGAGLJH, bool OECBBLIMKHP)
+    {
+        bool PHEIPHFDFCL;
+        bool bVar1;
+        RemotePush this_01;
+
+        var use_notice = KABFFGAGLJH;
+        var use_night = OECBBLIMKHP;
+        bVar1 = EditorGameOption.IsValid_HiveModule;
+        if (bVar1)
+        {
+            bVar1 = use_night;
+            PHEIPHFDFCL = use_notice;
+            this_01 = new(PHEIPHFDFCL, bVar1);
+            var remotePush = this_01;
+            Push.setRemotePush(this_01, (ResultAPI NOOCCCJJMLB, RemotePush EBLAKNECBDM) =>
+            {
+                string pSVar3;
+                UIManager pUVar4;
+                UI_Popup_Toast pUVar5;
+                TableManager pTVar7;
+                string ppSVar8;
+                DateTime DStack_38;
+                string pOVar6;
+
+                pSVar3 = NOOCCCJJMLB.toString();
+                UtilityClass.DeviceTestLogger("ë¦¬ëª¨í?¸ í?¸ì?? ì??í?? ì?¤ì ? ê²°ê³¼", pSVar3);
+                if (((this._BBBGCKBJJAI_k__BackingField) != (false)) != ((remotePush.isAgreeNotice) != (false)))
+                {
+                    this._BBBGCKBJJAI_k__BackingField = remotePush.isAgreeNotice;
+                    pSVar3 = Inlined.FUN_01240194(use_notice);
+                    UtilityClass.DeviceTestLogger("ë¦¬ëª¨í?¸ ì??í?? ì??ì²­(ê³µì§?)", pSVar3);
+                    pUVar4 = UIManager.Instance;
+                    pUVar5 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Toast) as UI_Popup_Toast;
+                    if ((this._BBBGCKBJJAI_k__BackingField) == (false))
+                    {
+                        DStack_38 = ServerTimeInfo.GetServerCurrentTime(true);
+                        pOVar6 = Inlined.FUN_013a6648(DStack_38, "yyyy.MM.dd HH:mm");
+                        pTVar7 = TableManager.Instance;
+                        ppSVar8 = "game_option_062";
+                    }
+                    else
+                    {
+                        DStack_38 = ServerTimeInfo.GetServerCurrentTime(true);
+                        pOVar6 = Inlined.FUN_013a6648(DStack_38, "yyyy.MM.dd HH:mm");
+                        pTVar7 = TableManager.Instance;
+                        ppSVar8 = "game_option_061";
+                    }
+                    pSVar3 = pTVar7.GetDescription(ppSVar8);
+                    pSVar3 = UtilityClass.StrFormat_1("{0} {1}", pOVar6, pSVar3);
+                    pUVar5.Show(pSVar3);
+                }
+                if (((this._FBLFEEKJBIO_k__BackingField) != (false)) == ((remotePush.isAgreeNight) != (false)))
+                {
+                    return;
+                }
+                this._FBLFEEKJBIO_k__BackingField = remotePush.isAgreeNight;
+                pSVar3 = Inlined.FUN_01240194(use_night);
+                UtilityClass.DeviceTestLogger("ë¦¬ëª¨í?¸ ì??í?? ì??ì²­(ì?¼ê°?)", pSVar3);
+                pUVar4 = UIManager.Instance;
+                pUVar5 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Toast) as UI_Popup_Toast;
+                if ((this._FBLFEEKJBIO_k__BackingField) == (false))
+                {
+                    DStack_38 = ServerTimeInfo.GetServerCurrentTime(true);
+                    pOVar6 = Inlined.FUN_013a6648(DStack_38, "yyyy.MM.dd HH:mm");
+                    pTVar7 = TableManager.Instance;
+                    ppSVar8 = "game_option_064";
+                }
+                else
+                {
+                    DStack_38 = ServerTimeInfo.GetServerCurrentTime(true);
+                    pOVar6 = Inlined.FUN_013a6648(DStack_38, "yyyy.MM.dd HH:mm");
+                    pTVar7 = TableManager.Instance;
+                    ppSVar8 = "game_option_063";
+                }
+                pSVar3 = pTVar7.GetDescription(ppSVar8);
+                pSVar3 = UtilityClass.StrFormat_1("{0} {1}", pOVar6, pSVar3);
+                if ((pUVar5) != (null))
+                {
+                    pUVar5.Show(pSVar3);
+                    return;
+                }
+            });
+            return;
+        }
+        return;
+    }
 }

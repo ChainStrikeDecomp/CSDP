@@ -1139,16 +1139,82 @@ public class UI_Settings : BaseSubUI
                 AACDGMKJPIM = String.Empty;
                 pTVar3 = TableManager.Instance;
                 AHFAENKFOJE = pTVar3.GetDescription("common0003");
-                this_00.ShowOk(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, UI_Settings_c__MessageBoxAction_LogOut_b__22_0);
+                this_00.ShowOk(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, (UI_MessageBox.Action PIMCCONDLBI) =>
+                {
+                    UPSceneManager this_00;
+                    LocalPlayerData.ResetLocalDataByAccount();
+                    this_00 = UPSceneManager.Instance;
+                    this_00.GameStart(true);
+                    return;
+                });
                 return;
             }
             bVar2 = HiveV4Info.IsGuestUser;
             if (!(bVar2))
             {
-                AuthV4.signOut(UI_Settings_c__MessageBoxAction_LogOut_b__22_1);
+                AuthV4.signOut((ResultAPI NOOCCCJJMLB) =>
+                {
+                    bool bVar1;
+                    CommonMessageBox this_00;
+                    TableManager pTVar2;
+                    string NIALLLEJJJA;
+                    string AHFAENKFOJE;
+                    string AACDGMKJPIM;
+
+                    bVar1 = NOOCCCJJMLB.isSuccess();
+                    if (!(bVar1))
+                    {
+                        CommonMessageBox.Instance.ShowOk(TableManager.Instance.GetDescription("title0016"), string.Empty, string.Empty, null);
+                        return;
+                    }
+                    HiveV4Info.IsShowIDPList = true;
+                    HiveV4Info.IsBlockCreateGuestUser = true;
+                    this_00 = CommonMessageBox.Instance;
+                    pTVar2 = TableManager.Instance;
+                    NIALLLEJJJA = pTVar2.GetDescription("title0015");
+                    AACDGMKJPIM = String.Empty;
+                    pTVar2 = TableManager.Instance;
+                    AHFAENKFOJE = pTVar2.GetDescription("common0003");
+                    this_00.ShowOk(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, (UI_MessageBox.Action PIMCCONDLBI) =>
+                    {
+                        UPSceneManager this_00;
+                        LocalPlayerData.ResetLocalDataByAccount();
+                        this_00 = UPSceneManager.Instance;
+                        this_00.GameStart(true);
+                        return;
+                    });
+                    return;
+                });
                 return;
             }
         }
         return;
     }
+
+    public void ChangeSaveMode(bool DEHMJKJNEFK)
+    {
+        bool bVar1;
+        TableManager this_00;
+        GameInfo this_01;
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("option_SaveMode");
+        JFJNAMGOIPJ = DEHMJKJNEFK && !bVar1;
+        this_01 = GameInfo.Instance;
+        this_01.IsSavingMode = (this.JFJNAMGOIPJ) != (false);
+        return;
+    }
+
+    public void ChangeVibration(bool KCNMMMDJOCG)
+    {
+        bool bVar1;
+        TableManager this_00;
+        GameInfo this_01;
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("option_Vibration");
+        LMACBPPCGLG = KCNMMMDJOCG & !bVar1;
+        this_01 = GameInfo.Instance;
+        this_01.IsVibration = (this.LMACBPPCGLG) != (false);
+        return;
+    }
+
 }

@@ -402,6 +402,35 @@ public class GameInfo : SingletonT<GameInfo>
         }
     }
 
+    public bool IsReceivePVP_All { get => HIACFHHGDLE; 
+        set
+        {
+            HIACFHHGDLE = value;
+            LocalPlayerData.SetData_1(LocalPlayerData.Type.RECEIVE_PVP_ALL, value);
+        }
+    }
+    public bool IsReceivePVP_Friend { get => GPJFLNJJKFJ;
+        set
+        {
+            GPJFLNJJKFJ = value;
+            LocalPlayerData.SetData_1(LocalPlayerData.Type.RECEIVE_PVP_FRIEND, value);
+        }
+    }
+    public bool IsReceivePVP_Normal { get => LJBKPPCBBIO; 
+        set
+        {
+            LJBKPPCBBIO = value;
+            LocalPlayerData.SetData_1(LocalPlayerData.Type.RECEIVE_PVP_NORMAL, value);
+        }
+    }
+    public bool IsReceivePVP_Guild { get => LFEBDNHBFCL;
+        set
+        {
+            LFEBDNHBFCL = value;
+            LocalPlayerData.SetData_1(LocalPlayerData.Type.RECEIVE_PVP_GUILD, value);
+        }
+    }
+
     public GameDefine.ESTAGE_TYPE GetStageType()
     {
         return this._IFIBMNKBJKJ_k__BackingField.mStage_type;

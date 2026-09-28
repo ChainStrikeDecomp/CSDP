@@ -18,6 +18,10 @@ public static class HiveV4Info
     public static bool HasIDPList { get; set; } = true;
     public static bool IsChangedGameServer { get; set; }
     public static AuthV4.ProviderType LastAttemptedProviderType { get; set; }
+    public static int ConnectedIDPCount 
+    {
+        get => AuthV4.getPlayerInfo().providerInfoData.Keys.Count;
+    }
 
     private static NetworkManager.ServerType ServerType { get; set; }
     public static HIVE_SERVER HiveServerType { get; set; } = HIVE_SERVER.DEV;
@@ -172,4 +176,8 @@ public static class HiveV4Info
     }
 
     internal static bool IsConnected(AuthV4.ProviderType provider) => AuthV4.getPlayerInfo().providerInfoData.ContainsKey(provider);
+
+    internal static void UpdatePlayer()
+    {
+    }
 }

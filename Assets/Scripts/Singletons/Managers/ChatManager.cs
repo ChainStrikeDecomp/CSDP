@@ -4188,4 +4188,12 @@ public class ChatManager : MonoSingletonT<ChatManager>
             index = (index) + (1);
         } while (true);
     }
+
+    public void ChatDisconnect()
+    {
+        this.KFKPBDBNEDG = 0;
+        this.Clear();
+        return;
+    }
+
 }

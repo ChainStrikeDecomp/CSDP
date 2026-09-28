@@ -1,0 +1,168 @@
+using System.Collections.Generic;
+using System.Text;
+using UnityEngine;
+using static EventDelegate;
+using static GameDefine;
+
+[CanBack]
+public class UI_Settings_Japan_Moonstone : BaseSubUI
+{
+    public override void Awake()
+    {
+        int iVar1;
+        Transform pTVar2;
+        UILabel pUVar3;
+        TableManager pTVar4;
+        string pSVar5;
+        StringBuilder this_00;
+        UserInfo pUVar6;
+        Transform pTVar8;
+        string pSVar9;
+        UserGoodsObj pGVar10;
+        UIButton this_01;
+        List<EventDelegate> GKMEFHBPPKM;
+        int iStack_78;
+        int iStack_74;
+        int iStack_70;
+        int iStack_6c;
+        int iStack_68;
+        int iStack_64;
+
+        base.Awake();
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Title/Label_Title");
+        pUVar3 = pTVar2.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("game_option_088");
+        pUVar3.text = pSVar5;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("All_Moonstone");
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("game_option_092");
+        this_00 = new();
+        pUVar6 = UserInfo.Instance;
+        iStack_64 = pUVar6.GetGoodsCount(EGAME_GOODS_TYPE.ELYON);
+        this_00.AppendFormat(pSVar5, iStack_64);
+        pTVar8 = pTVar2.Find("Label_Num");
+        pUVar3 = pTVar8.GetComponent<UILabel>();
+        pSVar9 = this_00.ToString();
+        pUVar3.text = pSVar9;
+        pTVar2 = pTVar2.Find("Icon/Label");
+        pUVar3 = pTVar2.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar9 = pTVar4.GetDescription("game_option_089");
+        pUVar3.text = pSVar9;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Charge_Moonstone");
+        iVar1 = this_00.Length;
+        this_00.Remove(0, iVar1);
+        pUVar6 = UserInfo.Instance;
+        pGVar10 = pUVar6.Goods;
+        iStack_68 = pGVar10.mElyon;
+        this_00.AppendFormat(pSVar5, iStack_68);
+        pTVar8 = pTVar2.Find("Label_Num");
+        pUVar3 = pTVar8.GetComponent<UILabel>();
+        pSVar9 = this_00.ToString();
+        pUVar3.text = pSVar9;
+        pTVar2 = pTVar2.Find("Icon/Label");
+        pUVar3 = pTVar2.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar9 = pTVar4.GetDescription("game_option_090");
+        pUVar3.text = pSVar9;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Free_Moonstone");
+        iVar1 = this_00.Length;
+        this_00.Remove(0, iVar1);
+        pUVar6 = UserInfo.Instance;
+        pGVar10 = pUVar6.Goods;
+        iStack_6c = pGVar10.mElyonFree;
+        this_00.AppendFormat(pSVar5, iStack_6c);
+        pTVar8 = pTVar2.Find("Label_Num");
+        pUVar3 = pTVar8.GetComponent<UILabel>();
+        pSVar9 = this_00.ToString();
+        pUVar3.text = pSVar9;
+        pTVar2 = pTVar2.Find("Icon/Label");
+        pUVar3 = pTVar2.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar9 = pTVar4.GetDescription("game_option_091");
+        pUVar3.text = pSVar9;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("All_Gold");
+        iVar1 = this_00.Length;
+        this_00.Remove(0, iVar1);
+        pUVar6 = UserInfo.Instance;
+        iStack_70 = pUVar6.GetGoodsCount(EGAME_GOODS_TYPE.GOLD);
+        this_00.AppendFormat(pSVar5, iStack_70);
+        pTVar8 = pTVar2.Find("Label_Num");
+        pUVar3 = pTVar8.GetComponent<UILabel>();
+        pSVar9 = this_00.ToString();
+        pUVar3.text = pSVar9;
+        pTVar2 = pTVar2.Find("Icon/Label");
+        pUVar3 = pTVar2.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar9 = pTVar4.GetDescription("game_option_094");
+        pUVar3.text = pSVar9;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Charge_Gold");
+        iVar1 = this_00.Length;
+        this_00.Remove(0, iVar1);
+        pUVar6 = UserInfo.Instance;
+        pGVar10 = pUVar6.Goods;
+        iStack_74 = pGVar10.mGold;
+        this_00.AppendFormat(pSVar5, iStack_74);
+        pTVar8 = pTVar2.Find("Label_Num");
+        pUVar3 = pTVar8.GetComponent<UILabel>();
+        pSVar9 = this_00.ToString();
+        pUVar3.text = pSVar9;
+        pTVar2 = pTVar2.Find("Icon/Label");
+        pUVar3 = pTVar2.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar9 = pTVar4.GetDescription("game_option_095");
+        pUVar3.text = pSVar9;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Free_Gold");
+        iVar1 = this_00.Length;
+        this_00.Remove(0, iVar1);
+        pUVar6 = UserInfo.Instance;
+        pGVar10 = pUVar6.Goods;
+        iStack_78 = pGVar10.mGoldFree;
+        this_00.AppendFormat(pSVar5, iStack_78);
+        pTVar8 = pTVar2.Find("Label_Num");
+        pUVar3 = pTVar8.GetComponent<UILabel>();
+        pSVar5 = this_00.ToString();
+        pUVar3.text = pSVar5;
+        pTVar2 = pTVar2.Find("Icon/Label");
+        pUVar3 = pTVar2.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("game_option_096");
+        pUVar3.text = pSVar5;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Label");
+        pUVar3 = pTVar2.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("game_option_093");
+        pUVar3.text = pSVar5;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Btn_Ok");
+        this_01 = pTVar2.GetComponent<UIButton>();
+        GKMEFHBPPKM = this_01.onClick;
+        EventDelegate.Add(GKMEFHBPPKM, this.ClickOk);
+        pTVar2 = this_01.transform;
+        pTVar2 = pTVar2.Find("Label");
+        pUVar3 = pTVar2.GetComponent<UILabel>();
+        pTVar4 = TableManager.Instance;
+        pSVar5 = pTVar4.GetDescription("common0001");
+        pUVar3.text = pSVar5;
+        return;
+    }
+
+    public void ClickOk()
+    {
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Settings_Japan_Moonstone);
+        return;
+    }
+
+}

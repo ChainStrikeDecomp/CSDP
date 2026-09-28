@@ -38,8 +38,8 @@ namespace hive
 
         private static PlayerInfo playerInfo;
 
-        private static ResultAPI GetDummyResponse() => new() { code = ResultAPI.Code.Success, errorCode = ResultAPI.ErrorCode.SUCCESS };
-        private static ResultAPI GetErrorResponse() => new() { code = ResultAPI.Code.AuthV4HIVENetworkError, errorCode = ResultAPI.ErrorCode.RESPONSE_FAIL };
+        public static ResultAPI GetDummyResponse() => new() { code = ResultAPI.Code.Success, errorCode = ResultAPI.ErrorCode.SUCCESS };
+        public static ResultAPI GetErrorResponse() => new() { code = ResultAPI.Code.AuthV4HIVENetworkError, errorCode = ResultAPI.ErrorCode.RESPONSE_FAIL };
 
         private static void AuthRequestGet(string endpoint, Action<ResultAPI, Dictionary<string, object>> callback)
         {
@@ -227,6 +227,12 @@ namespace hive
         internal static void showInquiry(Action<ResultAPI> callback) => GenericNotSupported("User Inquiry", callback);
 
         internal static void showTerms(Action<ResultAPI> callback) => GenericNotSupported("Terms of Service", callback);
+
+        internal static void showConflictSelection(object o, JSONObject j, Action<ResultAPI, PlayerInfo> callback) => callback.Invoke(GetDummyResponse(), getPlayerInfo());
+        internal static void resolveConflict(Action<ResultAPI> callback) => callback.Invoke(GetDummyResponse());
+
+        internal static void connect(ProviderType type, Action<ResultAPI, PlayerInfo> callback) => GenericNotSupported("Connect Provider", (r) => callback.Invoke(r, getPlayerInfo()));
+        internal static void disconnect(ProviderType type, Action<ResultAPI> callback) => GenericNotSupported("Disconnect Provider", callback);
 
         public enum ProviderType
         {

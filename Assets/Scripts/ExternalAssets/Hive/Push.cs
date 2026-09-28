@@ -1,3 +1,4 @@
+using System;
 using static hive.Push;
 
 namespace hive
@@ -10,10 +11,7 @@ namespace hive
 
         public static void getRemotePush(onRemotePush EDOCOAAIJMP)
         {
-            ResultAPI dummy = new();
-            dummy.code = ResultAPI.Code.Success;
-            dummy.errorCode = ResultAPI.ErrorCode.SUCCESS;
-            EDOCOAAIJMP(dummy, new());
+            EDOCOAAIJMP(AuthV4.GetDummyResponse(), new(false, false));
         }
 
         public static void unregisterLocalPush(int KPNHJODGDBP)
@@ -23,10 +21,12 @@ namespace hive
 
         public static void registerLocalPush(LocalPush FHCDDEEFOHP, onLocalPush EDOCOAAIJMP)
         {
-            ResultAPI dummy = new();
-            dummy.code = ResultAPI.Code.Success;
-            dummy.errorCode = ResultAPI.ErrorCode.SUCCESS;
-            EDOCOAAIJMP(dummy, new());
+            EDOCOAAIJMP(AuthV4.GetDummyResponse(), new());
+        }
+
+        public static void setRemotePush(RemotePush push, Action<ResultAPI, RemotePush> callback)
+        {
+            AuthV4.GenericNotSupported("Set Push Notifications", () => callback.Invoke(AuthV4.GetDummyResponse(), new(false, false)));
         }
     }
 }
