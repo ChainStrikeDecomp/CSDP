@@ -3288,9 +3288,11 @@ public class UserInfo : SingletonT<UserInfo>
         return new();
     }
 
-    internal List<int> GetNewCostumes()
+    public List<int> GetNewCostumes()
     {
-        throw new NotImplementedException();
+        List<int> pLVar1;
+        pLVar1 = this.NMKJEBAPNAP.GetNewCostumes();
+        return pLVar1;
     }
 
     public EquipmentCostumeStr GetCostumeStr(int PGGFKLCBGHP)
@@ -3307,9 +3309,12 @@ public class UserInfo : SingletonT<UserInfo>
         return new();
     }
 
-    internal UI_CommonSort_Costume.eMENU LoadCostumeSortType()
+    public UI_CommonSort_Costume.eMENU LoadCostumeSortType()
     {
-        throw new NotImplementedException();
+        UI_CommonSort_Costume.eMENU UVar1;
+
+        UVar1 = (UI_CommonSort_Costume.eMENU)LocalPlayerData.GetInt(LocalPlayerData.Type.COSTUME_SORT_TYPE);
+        return UVar1;
     }
 
     public Dictionary<int, List<int>> GetCharGroupIDDirectionList()
@@ -5188,6 +5193,86 @@ public class UserInfo : SingletonT<UserInfo>
                 uVar13 = (uVar13) + (1);
             } while ((uVar13) < (uVar12));
         }
+        return;
+    }
+
+    public void ClearLobbyCharNumGID()
+    {
+        int key;
+        bool uVar1;
+        Dictionary<int, CharacterObj> this_00;
+        int iVar2;
+        CharacterObj auStack_5f0;
+
+        iVar2 = 0;
+        do
+        {
+            var DStack_468 = this.LEKFEIDPLPI.GetEnumerator();
+            var auStack_200 = DStack_468;
+            iVar2 = (iVar2) + (1);
+            do
+            {
+                uVar1 = auStack_200.MoveNext();
+                if (!uVar1)
+                {
+                    goto LAB_016c18d4;
+                }
+                var auStack_2c8_00 = auStack_200.Current;
+                auStack_5f0 = auStack_2c8_00.Value;
+            } while ((auStack_5f0.mLobbyCharNum) != (iVar2));
+            var auStack_2c8 = auStack_200.Current;
+            var auStack_528 = auStack_2c8.Value;
+            var auStack_318 = auStack_528;
+            this_00 = this.LEKFEIDPLPI;
+            auStack_2c8 = auStack_200.Current;
+            key = auStack_2c8.Key;
+            var auStack_640 = auStack_318;
+            var auStack_120 = auStack_640;
+            auStack_120.mLobbyCharNum = 0;
+            this_00[key] = auStack_120;
+        LAB_016c18d4:
+            if ((iVar2) == (3))
+            {
+                return;
+            }
+        } while (true);
+    }
+
+    public void SetLobbyCharNum(int FCPIJADDPDE, int PKDMEJBCGEI)
+    {
+        Dictionary<int, CharacterObj> this_00;
+
+        var auStack_1c0 = this.LEKFEIDPLPI[FCPIJADDPDE];
+        this_00 = this.LEKFEIDPLPI;
+        var auStack_210 = auStack_1c0;
+        var auStack_100 = auStack_210;
+        auStack_100.mLobbyCharNum = PKDMEJBCGEI;
+        this_00[FCPIJADDPDE] = auStack_100;
+        return;
+    }
+
+    public void SaveCostumeSortType(UI_CommonSort_Costume.eMENU EODEHPPLFGM)
+    {
+        LocalPlayerData.SetData_3(LocalPlayerData.Type.COSTUME_SORT_TYPE, (int)EODEHPPLFGM);
+        return;
+    }
+
+    public bool CheckNewCostume(int AHJAPNIPEPO)
+    {
+        bool bVar1;
+        bVar1 = this.NMKJEBAPNAP.CheckNewCostume(AHJAPNIPEPO);
+        return bVar1;
+    }
+
+    public void AddLobbyBGItemObj(int ALDBJDMLJFN)
+    {
+        bool bVar1;
+        bVar1 = this.mDicBackgroundObjList.ContainsKey(ALDBJDMLJFN);
+        if (bVar1)
+        {
+            return;
+        }
+        this.mDicBackgroundObjList.Add(ALDBJDMLJFN, new() { mID = ALDBJDMLJFN, mInsertTime = 0, mUse = false });
         return;
     }
 }

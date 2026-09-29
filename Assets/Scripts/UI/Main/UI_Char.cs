@@ -1321,7 +1321,10 @@ public class UI_Char : BaseMainUI
         this.SetSelectedChar(GStack_1c8, HPGGBLNDMAN);
         this_01 = UIManager.Instance;
         this_02 = this_01.GetSubUI(UIManager.eSUB_UI.UI_Char_Costume_List_Costume) as UI_Char_Costume_List_Costume;
-        this_02.Refresh();
+        if (this_02 != null)
+        {
+            this_02.Refresh();
+        }
         this.Refresh_1();
         return;
     }
@@ -1461,6 +1464,12 @@ public class UI_Char : BaseMainUI
             LNENGBAHBKI = 3;
         }
         this_00.depth = LNENGBAHBKI;
+        return;
+    }
+
+    public void Set3DCharPositionActive(bool POCNBNHDDBG)
+    {
+        this.FEPCNIFKADI.SetActive(POCNBNHDDBG);
         return;
     }
 }

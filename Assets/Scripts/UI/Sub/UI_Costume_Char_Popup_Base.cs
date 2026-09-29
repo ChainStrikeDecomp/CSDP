@@ -135,7 +135,7 @@ public class UI_Costume_Char_Popup_Base : BaseSubUI
         auStack_b0 = GStack_160;
         pUVar13 = this.HMGMLAPEKHK;
         pTVar10 = TableManager.Instance;
-        this_00 = pTVar10.GetCharacterTableListByGroupId(GStack_110.mOwnerCharUID);
+        this_00 = pTVar10.GetCharacterTableListByGroupId(auStack_b0.mCharGroup);
         GStack_218 = this_00[0];
         pTVar10 = TableManager.Instance;
         pSVar11 = pTVar10.GetDescription(auStack_b0.mDescTitle);
@@ -154,8 +154,27 @@ public class UI_Costume_Char_Popup_Base : BaseSubUI
         return;
     }
 
-    private void SetStats(EquipmentCostumeStr NJHDLAAILAP)
+    public void SetStats(EquipmentCostumeStr NJHDLAAILAP)
     {
-        throw new NotImplementedException();
+        string pSVar3;
+        TableManager this_00;
+        Stat[] pUVar4;
+        UILabel pUVar5;
+        int iStack_84;
+        EquipmentCostumeTableStr GStack_80;
+
+        pUVar4 = this.OGELHBGPHBJ;
+        pUVar5 = pUVar4[0].mLbName;
+        var bVar1 = NJHDLAAILAP.mMainOptionType;
+        pSVar3 = UIUtilityClass.GetDescription_StatName(bVar1);
+        pUVar5.text = pSVar3;
+        pUVar4 = this.OGELHBGPHBJ;
+        pUVar5 = pUVar4[0].mLbValue;
+        this_00 = TableManager.Instance;
+        GStack_80 = this_00.GetEquipmentCostumeTable(NJHDLAAILAP.mTableID);
+        iStack_84 = GStack_80.mMainOptionValue;
+        pSVar3 = UtilityClass.StrFormat("{0}%", iStack_84);
+        pUVar5.text = pSVar3;
+        return;
     }
 }

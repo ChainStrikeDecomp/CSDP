@@ -2674,4 +2674,9 @@ public static class Inlined
             uVar3 += 1;
         }
     }
+
+    internal static float FUN_02667870(Rect param_1)
+    {
+        return param_1.height;
+    }
 }

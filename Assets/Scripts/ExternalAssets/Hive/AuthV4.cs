@@ -9,6 +9,9 @@ namespace hive
 {
     public class AuthV4
     {
+        private static bool autoSignIn = false;
+        private static ProviderInfo lastProvider = null;
+
         internal static PlayerInfo HivePlayerInfo { get; set; }
 
         public class ProfileInfo
@@ -146,7 +149,7 @@ namespace hive
 
         internal static bool isAutoSignIn()
         {
-            return false;
+            return autoSignIn && lastProvider != null;
         }
 
         internal static void setProviderChangedListener(Action<ResultAPI, ProviderInfo> onAuthV4SetProviderChangedListener) { }
@@ -170,6 +173,13 @@ namespace hive
 
         internal static void signIn(ProviderType NCPMFIEDBCB, onAuthV4SignIn callback)
         {
+            if (NCPMFIEDBCB == ProviderType.AUTO && autoSignIn && lastProvider != null && playerInfo != null)
+            {
+                playerInfo.providerInfoData = new() { { lastProvider.providerType, lastProvider } };
+                callback(GetDummyResponse(), getPlayerInfo());
+                return;
+            }
+
             var commonData = new Dictionary<string, object>() { { "provider_type", (int)NCPMFIEDBCB } };
             // different sign-in methods might pop up a webview.
             if (NCPMFIEDBCB == ProviderType.LOCAL)
@@ -196,6 +206,8 @@ namespace hive
         {
             if (!result.isSuccess())
             {
+                autoSignIn = false;
+                lastProvider = null;
                 callback(result, null);
             }
             else
@@ -212,6 +224,9 @@ namespace hive
                             },
                     playerToken = data["player_token"] as string
                 };
+
+                lastProvider = playerInfo.providerInfoData[providerType];
+                autoSignIn = true;
 
                 callback(GetDummyResponse(), getPlayerInfo());
             }

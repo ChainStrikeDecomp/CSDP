@@ -514,9 +514,12 @@ public class UI_Collection_Effect_State_Popup : BaseSubUI
                 pUVar4 = UIManager.Instance;
                 x = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Costume_Char_Popup_Select) as UI_Costume_Char_Popup_Select;
                 bVar2 = x != null;
-                pUVar3 = UserInfo.Instance;
-                GStack_a8 = pUVar3.GetCostumeStr(this.NAJMBBMFFAI.mUID);
-                x.SetCostumeData(GStack_a8);
+                if (bVar2)
+                {
+                    pUVar3 = UserInfo.Instance;
+                    GStack_a8 = pUVar3.GetCostumeStr(this.NAJMBBMFFAI.mUID);
+                    x.SetCostumeData(GStack_a8);
+                }
             }
             else
             {
@@ -528,9 +531,12 @@ public class UI_Collection_Effect_State_Popup : BaseSubUI
                 pUVar4 = UIManager.Instance;
                 x_00 = pUVar4.GetSubUI(UIManager.eSUB_UI.UI_Costume_Char_Popup_Use) as UI_Costume_Char_Popup_Use;
                 bVar2 = x_00 != null;
-                pUVar3 = UserInfo.Instance;
-                GStack_a8 = pUVar3.GetCostumeStr(this.NAJMBBMFFAI.mUID);
-                x_00.SetCostumeData(GStack_a8);
+                if (bVar2)
+                {
+                    pUVar3 = UserInfo.Instance;
+                    GStack_a8 = pUVar3.GetCostumeStr(this.NAJMBBMFFAI.mUID);
+                    x_00.SetCostumeData(GStack_a8);
+                }
             }
             this.ClickCancel();
             return;

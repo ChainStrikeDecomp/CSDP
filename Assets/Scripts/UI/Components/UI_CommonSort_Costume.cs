@@ -124,32 +124,107 @@ public class UI_CommonSort_Costume : MonoBehaviour
             pUVar8 = this.NCMBIMIIGPK;
             pUVar12 = pUVar8[lVar16].mBt;
             // iVar1;
-            EventDelegate.Set(pUVar12.onClick, () =>
+            var tg = iVar1;
+            var bt = pUVar12;
+            EventDelegate.Set(bt.onClick, () =>
             {
-                ClickMenu(iVar1);
+                ClickMenu(tg);
                 return;
             });
             uVar15 = (uVar15) + (1);
         }
     }
 
-    private void ClickMenu(eMENU EODEHPPLFGM)
+    public void ClickMenu(UI_CommonSort_Costume.eMENU EODEHPPLFGM)
     {
-        throw new NotImplementedException();
+        string LNENGBAHBKI;
+        UserInfo this_00;
+        GameObject BGPFPBHEKJL;
+        UILabel this_01;
+        Menu UStack_50;
+
+        BGPFPBHEKJL = this.BJIJMCBILOF;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        this_01 = this.DBCMJGMILPN;
+        UStack_50 = this.GetMenu(EODEHPPLFGM);
+        LNENGBAHBKI = UStack_50.mLbName.text;
+        this_01.text = LNENGBAHBKI;
+        this_00 = UserInfo.Instance;
+        this_00.SaveCostumeSortType(EODEHPPLFGM);
+        this.OOEDPDKLLFK.Invoke();
+        return;
     }
 
-    private Menu GetMenu(eMENU EODEHPPLFGM)
+    public Menu GetMenu(UI_CommonSort_Costume.eMENU EODEHPPLFGM)
     {
-        throw new NotImplementedException();
+        int uVar3;
+        Menu[] pUVar4;
+
+        uVar3 = 0;
+        while (true)
+        {
+            if ((this.NCMBIMIIGPK.Length) <= (uVar3))
+            {
+                return new();
+            }
+            pUVar4 = this.NCMBIMIIGPK;
+            if ((pUVar4.Length) <= (uVar3))
+            {
+                break;
+            }
+            if ((pUVar4[uVar3].mType) == (EODEHPPLFGM))
+            {
+                pUVar4 = this.NCMBIMIIGPK;
+                if ((uVar3) < (pUVar4.Length))
+                {
+                    return pUVar4[uVar3];
+                }
+            }
+            uVar3 = (uVar3) + (1);
+        }
+        return new();
     }
 
     public void ClickSort()
     {
-        throw new NotImplementedException();
+        eMENU EODEHPPLFGM;
+        UserInfo this_00;
+        GameObject pGVar2;
+        Menu[] pUVar3;
+        int uVar4;
+        Menu UStack_60;
+
+        pGVar2 = this.BJIJMCBILOF;
+        UtilityClass.SetActiveSafe(pGVar2, true);
+        uVar4 = 0;
+        while (true)
+        {
+            if ((this.NCMBIMIIGPK.Length) <= (uVar4))
+            {
+                this_00 = UserInfo.Instance;
+                EODEHPPLFGM = this_00.LoadCostumeSortType();
+                UStack_60 = this.GetMenu(EODEHPPLFGM);
+                UtilityClass.SetActiveSafe(UStack_60.mGoBlock, true);
+                return;
+            }
+            pUVar3 = this.NCMBIMIIGPK;
+            if ((pUVar3.Length) <= (uVar4))
+            {
+                break;
+            }
+            pGVar2 = pUVar3[uVar4].mGoBlock;
+            UtilityClass.SetActiveSafe(pGVar2, false);
+            uVar4 = (uVar4) + (1);
+        }
     }
 
     public void ClickBlock()
     {
-        throw new NotImplementedException();
+        GameObject BGPFPBHEKJL;
+
+        BGPFPBHEKJL = this.BJIJMCBILOF;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        return;
     }
+
 }

@@ -2733,9 +2733,18 @@ public class UIUtilityClass
 
     public static UISprite SetTextImageSprite_1(Transform t) => SetTextImageSprite(t);
 
-    internal static string GetCostumeSortName(UI_CommonSort_Costume.eMENU EODEHPPLFGM)
+    public static string GetCostumeSortName(UI_CommonSort_Costume.eMENU EODEHPPLFGM)
     {
-        throw new NotImplementedException();
+        TableManager this_00;
+        string pSVar1;
+        int iStack_24;
+
+        this_00 = TableManager.Instance;
+        iStack_24 = ((int)EODEHPPLFGM) + (4);
+        var IBCMBJBAJOD = Inlined.FUN_024e6208(iStack_24, "00");
+        pSVar1 = UtilityClass.StrFormat_1("{0}{1}", "guardianmanage_06", IBCMBJBAJOD);
+        pSVar1 = this_00.GetDescription(pSVar1);
+        return pSVar1;
     }
 
     public static List<AppliedSpellStr> GetSortedAppliedSpells(BattlePawn AJJEPFPPHON)
@@ -5653,5 +5662,38 @@ public class UIUtilityClass
         }
         pSVar1 = this_00.GetDescription(ppSVar2);
         return pSVar1;
+    }
+
+    public static IEnumerator SetCostumeCharPosition(ViewPawn viewPawn, UI_CommonRolling rolling, bool unk1, bool unk2)
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        Transform this_00;
+        UI_CommonRolling KIKPINKHBOO;
+        ViewPawn EFMKCBFLOGN;
+        Vector3 value;
+
+        while (true)
+        {
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_00 = viewPawn.transform;
+                value = Vector3.zero;
+                this_00.localPosition = value;
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                EFMKCBFLOGN = viewPawn;
+                KIKPINKHBOO = rolling;
+                UIUtilityClass.SetCharPosition(EFMKCBFLOGN, KIKPINKHBOO, false, true);
+                HNDLHAEMIJF = null;
+                DKPPOLODFOJ = 1;
+                yield return HNDLHAEMIJF; continue;
+            }
+            yield break;
+        }
     }
 }

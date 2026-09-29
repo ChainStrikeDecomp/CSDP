@@ -442,7 +442,6 @@ public class UI_Title : BaseMainUI
     {
         bool bVar1;
         RuntimePlatform FPLGEJNOGJI;
-        Action<bool> this_00;
         int MCPHJNEHNDK;
 
         if ((NOOCCCJJMLB) == (null))

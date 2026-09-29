@@ -701,4 +701,24 @@ public class DeckInfo
         LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_EQUIP, HHHAAPFAKPI);
         return bVar1;
     }
+
+    public bool CheckNewCostume(int AHJAPNIPEPO)
+    {
+        bool bVar1;
+        List<int> this_00;
+        UserInfo this_01;
+        string HHHAAPFAKPI;
+        List<int> pLStack_100;
+        UserInfoObj GStack_f8;
+
+        this_00 = this.GetNewCostumes();
+        this_01 = UserInfo.Instance;
+        GStack_f8 = this_01.UserInfoObj;
+        bVar1 = this_00.Remove(AHJAPNIPEPO);
+        var iStack_108 = GStack_f8.mUserId;
+        pLStack_100 = this_00;
+        HHHAAPFAKPI = JsonUtility.ToJson(new NewCostumeInfo() { mGameUid = iStack_108, mNewCostumes = pLStack_100 });
+        LocalPlayerData.SetData_2(LocalPlayerData.Type.NEW_COSTUME, HHHAAPFAKPI);
+        return bVar1;
+    }
 }

@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
+using static GameDefine;
 
 public class UI_CostumeSlot : MonoBehaviour
 {
@@ -17,6 +19,8 @@ public class UI_CostumeSlot : MonoBehaviour
     private bool KMCJJOCNMLD;
     private WaitForSeconds HGMLOGGPFDB;
     private GameDefine.EquipmentCostumeStr _HOEOAKPIIHJ_k__BackingField;
+
+    public EquipmentCostumeStr mEquipObj { get => _HOEOAKPIIHJ_k__BackingField; }
 
     public UI_CostumeSlot()
     {
@@ -80,33 +84,186 @@ public class UI_CostumeSlot : MonoBehaviour
         return;
     }
 
-    private void SetNew(bool POCNBNHDDBG)
+    public void SetNew(bool POCNBNHDDBG)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = this.FEIIFGKOMDK;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.FEIIFGKOMDK;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+            return;
+        }
+        return;
     }
 
-    private void SetCheck(bool POCNBNHDDBG)
+    public void SetCheck(bool POCNBNHDDBG)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = this.ADMHDAAIHGK;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.ADMHDAAIHGK;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+            return;
+        }
+        return;
     }
 
-    private void SetPlus(bool HMJKFJGNEOP)
+    public void SetPlus(bool HMJKFJGNEOP)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        GameObject x;
+
+        x = this.DICCKPOEMEP;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.DICCKPOEMEP.SetActive(HMJKFJGNEOP);
+            return;
+        }
+        return;
     }
 
-    private void DoClick()
+    public void DoClick()
     {
-        throw new NotImplementedException();
+        if (((this.CJOODFKECHI) == (false)) && ((this.OOEDPDKLLFK) != (null)))
+        {
+            this.OOEDPDKLLFK.Invoke();
+            return;
+        }
+        return;
     }
 
-    private void DoPress()
+    public void DoPress()
     {
-        throw new NotImplementedException();
+        IEnumerator routine;
+
+        routine = this.ShowToolTip();
+        this.StartCoroutine(routine);
+        return;
     }
 
-    private void DoRelease()
+    public void DoRelease()
     {
-        throw new NotImplementedException();
+        this.StopAllCoroutines();
+        return;
+    }
+
+    public void SetData(EquipmentCostumeStr DKEENLDPPDI, int MONJFKNKBEP, bool CCOOFHMMFIG, Action NNKJNLIBJIB)
+    {
+        bool bVar13;
+        GameObject pGVar18;
+        TableManager this_00;
+        UICostumeItemBase this_01;
+        EquipmentCostumeTableStr local_f0;
+        EquipmentCostumeStr local_a0;
+
+        this.OOEDPDKLLFK = NNKJNLIBJIB;
+        this.KMCJJOCNMLD = CCOOFHMMFIG;
+        this._HOEOAKPIIHJ_k__BackingField = DKEENLDPPDI;
+        var uVar16 = DKEENLDPPDI.Equals(new EquipmentCostumeStr());
+        this_01 = this.LHALJGKIHAE;
+        if (!uVar16)
+        {
+            local_a0 = DKEENLDPPDI;
+            this_01.SetData(local_a0);
+            pGVar18 = this.LHALJGKIHAE.gameObject;
+            pGVar18.SetActive(true);
+            this_00 = TableManager.Instance;
+            local_f0 = this_00.GetEquipmentCostumeTable(DKEENLDPPDI.mTableID);
+            bVar13 = (local_f0.mCharGroup) != (MONJFKNKBEP);
+        }
+        else
+        {
+            pGVar18 = this_01.gameObject;
+            pGVar18.SetActive(false);
+            bVar13 = false;
+        }
+        this.SetUnused(bVar13);
+        return;
+    }
+
+    public void SetSelect(bool POCNBNHDDBG)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = this.HKADFNHLCAJ;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.HKADFNHLCAJ;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, POCNBNHDDBG);
+            return;
+        }
+        return;
+    }
+
+    public IEnumerator ShowToolTip()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        bool bVar1;
+        WaitForSeconds pWVar2;
+        UI_UPScrollViewReuse x;
+        UI_CostumeSlot pUVar3;
+
+        while (true)
+        {
+            pUVar3 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                pUVar3.CJOODFKECHI = true;
+                x = pUVar3.ONLNGEALFHO;
+                bVar1 = x == null;
+                if (!(bVar1))
+                {
+                    //pUVar3.ONLNGEALFHO.isDragging;
+                    // unknown, probably unused.
+                }
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((pUVar3) != (null))
+                {
+                    pUVar3.CJOODFKECHI = false;
+                    pWVar2 = pUVar3.HGMLOGGPFDB;
+                    DKPPOLODFOJ = 1;
+                    HNDLHAEMIJF = pWVar2;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+    }
+
+    public void SetUnused(bool POCNBNHDDBG)
+    {
+        bool bVar1;
+        GameObject this_00;
+        GameObject x;
+
+        x = this.PDOPKJMNBAL;
+        bVar1 = x != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        this_00 = this.PDOPKJMNBAL.gameObject;
+        this_00.SetActive(POCNBNHDDBG);
+        return;
     }
 }

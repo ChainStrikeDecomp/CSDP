@@ -14413,19 +14413,110 @@ Load_LocalTableData_Binary_Top:
         return local_140.mLevelDataList[index];
     }
 
-    internal List<CharacterTableStr> GetCharacterTableListByGroupId(int PLBNEMIOIHO)
+    public List<CharacterTableStr> GetCharacterTableListByGroupId(int PLBNEMIOIHO)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        List<CharacterTableStr> this_00;
+        bool uVar2;
+        Dictionary<int, CharacterTableStr>.Enumerator DStack_388;
+        CharacterTableStr GStack_118;
+
+        this_00 = new();
+        DStack_388 = this.mCharacterTableDictionary.GetEnumerator();
+        var auStack_1f0 = DStack_388;
+        uVar2 = auStack_1f0.MoveNext();
+        do
+        {
+            if (!uVar2)
+            {
+                return this_00;
+            }
+            var auStack_2b0 = auStack_1f0.Current;
+            GStack_118 = auStack_2b0.Value;
+            if ((GStack_118.mCharacterGroupUID) == (PLBNEMIOIHO))
+            {
+                auStack_2b0 = auStack_1f0.Current;
+                GStack_118 = auStack_2b0.Value;
+                bVar1 = this.IsBlockedHideCharInCollection(GStack_118.mID);
+                if (!(bVar1))
+                {
+                    auStack_2b0 = auStack_1f0.Current;
+                    GStack_118 = auStack_2b0.Value;
+                    if ((((GStack_118.mHideColliection) != (1)) || EditorGameOption.IsAbiMode || Application.isEditor))
+                    {
+                        auStack_2b0 = auStack_1f0.Current;
+                        var auStack_440 = auStack_2b0.Value;
+                        GStack_118 = auStack_440;
+                        this_00.Add(GStack_118);
+                    }
+                }
+            }
+            uVar2 = auStack_1f0.MoveNext();
+        } while (true);
     }
 
-    internal CommonRscStr GetCommonRscInfoByKeyWithLanguage(string LHMIFGOPIPP)
+    public CommonRscStr GetCommonRscInfoByKeyWithLanguage(string LHMIFGOPIPP)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int key;
+        Dictionary<int, CommonRscStr> this_00;
+
+        bVar1 = this.DKKAOCDEGFJ.ContainsKey(LHMIFGOPIPP);
+        this_00 = this.KNEBPFLHHMC;
+        if (bVar1)
+        {
+            key = this.GetCommonRscUID(LHMIFGOPIPP);
+        }
+        else
+        {
+            key = this.GetCommonRscIDByLang(LHMIFGOPIPP);
+        }
+        return this_00[key];
     }
 
-    internal Dictionary<EEQUIPMENT_STAT_TYPE, EquipmentOptionStr> GetOptionAll(int JGFBHGCBGEO)
+    public int GetCommonRscIDByLang(string LHMIFGOPIPP)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        StringBuilder this_00;
+        string value;
+        Dictionary<string, int> pDVar4;
+
+        this_00 = new();
+        this_00.Append(LHMIFGOPIPP);
+        this_00.Append("_");
+        value = UtilityClass.GetLangStringForUIResources();
+        if ((this_00) != (null))
+        {
+            this_00.Append(value);
+            pDVar4 = this.DKKAOCDEGFJ;
+            var pOVar3 = this_00.ToString();
+            bVar1 = pDVar4.ContainsKey(pOVar3);
+            if (bVar1)
+            {
+                pDVar4 = this.DKKAOCDEGFJ;
+                pOVar3 = this_00.ToString();
+                iVar2 = pDVar4[pOVar3];
+                return iVar2;
+            }
+            return 0;
+        }
+        return 0;
+    }
+
+    public Dictionary<EEQUIPMENT_STAT_TYPE, EquipmentOptionStr> GetOptionAll(int JGFBHGCBGEO)
+    {
+        bool bVar1;
+        Dictionary<EEQUIPMENT_STAT_TYPE, EquipmentOptionStr> pDVar2;
+
+        bVar1 = this.NMNOLKNOFBF.ContainsKey(JGFBHGCBGEO);
+        if (!(bVar1))
+        {
+            pDVar2 = new();
+            return pDVar2;
+        }
+        pDVar2 = this.NMNOLKNOFBF[JGFBHGCBGEO];
+        return pDVar2;
     }
 
     public DungeonLimitTalbeStr GetDungeonLimitTable(int NBFKAKBLABM)
@@ -20076,4 +20167,33 @@ Load_LocalTableData_Binary_Top:
         return GVar1;
     }
 
+    public CharacterTableStr GetCharacterTableByGroupId(int PLBNEMIOIHO)
+    {
+        int iVar3;
+        List<CharacterTableStr> this_00;
+        int index;
+
+        this_00 = this.GetCharacterTableListByGroupId(PLBNEMIOIHO);
+        var auStack_1d0 = this_00[0];
+        var iVar4 = auStack_1d0.mLegendType;
+        var uStack_80 = auStack_1d0;
+        index = 1;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                break;
+            }
+            auStack_1d0 = this_00[index];
+            if ((iVar4) < (auStack_1d0.mLegendType))
+            {
+                auStack_1d0 = this_00[index];
+                iVar4 = auStack_1d0.mLegendType;
+                uStack_80 = auStack_1d0;
+            }
+            index = (index) + (1);
+        }
+        return uStack_80;
+    }
 }

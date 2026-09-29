@@ -530,7 +530,7 @@ public static class UtilityClass
         ObscuredInt OVar8;
         BattlePawnStatStr local_160;
 
-        if (0 < CDFDNGMFLDD.mTableID)
+        if (0 >= CDFDNGMFLDD.mTableID)
         {
             return BattlePawnStatStr.New();
         }
@@ -1272,10 +1272,28 @@ public static class UtilityClass
         return CJKIHDINGAE;
     }
 
-    internal static EquipmentCostumeStr ChangeToInitEquipmentCostumeStr(EquipmentCostumeTableStr GPDLCOMIHMK)
+    public static EquipmentCostumeStr ChangeToInitEquipmentCostumeStr(EquipmentCostumeTableStr GPDLCOMIHMK)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        bool bVar2;
+        TableManager this_00;
+        int iVar3;
+
+        iVar1 = GPDLCOMIHMK.mID;
+        this_00 = TableManager.Instance;
+        bVar2 = this_00.IsBlockedFunctionControl("133_7_1");
+        iVar3 = 1;
+        if (bVar2)
+        {
+            iVar3 = 2;
+        }
+        return new()
+        {
+            mTableID = iVar1,
+            mVisibleType = (ECOSTUME_VISIBLE_TYPE)iVar3
+        };
     }
+
 
     public static string GetStageDesc(string DPCALCCKIJP, string[] JJIFLGFEMEG)
     {
@@ -1752,4 +1770,98 @@ public static class UtilityClass
         return this_00.GetCharStat_Enchant_For_UI(ODPHBOANMFA, ODIBFCIBNMM);
     }
 
+    public static string GetStatTypeDescriptionID(ECHARACTER_STAT_TYPE HFGKJGGEGHD, ECHARACTER_STAT_TYPE LEOJJGELECE)
+    {
+        string ppSVar1;
+        ppSVar1 = "common1004";
+        while (true)
+        {
+            if (HFGKJGGEGHD == ECHARACTER_STAT_TYPE.HP || HFGKJGGEGHD == ECHARACTER_STAT_TYPE.ATTACK || HFGKJGGEGHD == ECHARACTER_STAT_TYPE.DEFENSE || HFGKJGGEGHD == ECHARACTER_STAT_TYPE.SUPPORT)
+            {
+                break;
+            }
+            if (LEOJJGELECE == ECHARACTER_STAT_TYPE.NONE)
+            {
+                return ppSVar1;
+            }
+            HFGKJGGEGHD = LEOJJGELECE;
+        }
+        ppSVar1 = new string[] { "common1004", "common1001", "common1002", "common1003" }[(int)HFGKJGGEGHD - 1];
+        return ppSVar1;
+    }
+
+    public static string GetLangStringForUIResources()
+    {
+        string ppSVar1;
+        int iVar2;
+        GameInfo this_00;
+        string value;
+        object pOVar3;
+        SystemLanguage piVar4;
+        int uVar5;
+        string ppSVar6;
+        string[] puVar7;
+
+        this_00 = GameInfo.Instance;
+        value = this_00.CurrentLanguage;
+        pOVar3 = Enum.Parse(typeof(SystemLanguage), value);
+        piVar4 = (SystemLanguage)pOVar3;
+        iVar2 = (int)piVar4;
+        if ((iVar2) < (0x18))
+        {
+            if ((iVar2) < (0xf))
+            {
+                ppSVar1 = "frn";
+                if ((iVar2) != (0xe))
+                {
+                    ppSVar1 = "eng";
+                }
+                ppSVar6 = "zhcn";
+                if ((iVar2) != (6))
+                {
+                    ppSVar6 = ppSVar1;
+                }
+                return ppSVar6;
+            }
+            if ((iVar2) == (0xf))
+            {
+                ppSVar6 = "grn";
+                return ppSVar6;
+            }
+            if ((iVar2) == (0x16))
+            {
+                ppSVar6 = "jpn";
+                return ppSVar6;
+            }
+            if ((iVar2) == (0x17))
+            {
+                ppSVar6 = "kor";
+                return ppSVar6;
+            }
+            ppSVar6 = "eng";
+        }
+        else
+        {
+            if ((iVar2) < (0x23))
+            {
+                uVar5 = (iVar2) - (0x1c);
+                if ((6) < (uVar5))
+                {
+                    return "eng";
+                }
+                puVar7 = new string[] { "prt", "eng", "rus", "eng", "eng", "eng", "esp" };
+            }
+            else
+            {
+                uVar5 = (iVar2) - (0x24);
+                if ((5) < (uVar5))
+                {
+                    return "eng";
+                }
+                puVar7 = new string[] { "tha", "eng", "eng", "eng", "zhtn", "zhcw" };
+            }
+            ppSVar6 = puVar7[uVar5];
+        }
+        return ppSVar6;
+    }
 }

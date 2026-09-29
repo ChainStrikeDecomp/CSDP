@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Goto;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -6,6 +7,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using static GameDefine;
 using static GameDefine.SaveData_RepeatOption;
+using static Goto.ToMove;
 using static LogClass;
 using static UPResourceManager;
 using static UPSceneManager;
@@ -2559,5 +2561,189 @@ public class GameInfo : SingletonT<GameInfo>
             index_00 = (index_00) + (1);
             index = iVar7;
         } while (true);
+    }
+
+    public void SendPurchase(ShopStr PHCIOFDAIAM, Action CLMJEMIFADL)
+    {
+        EGAME_GOODS_TYPE GVar1;
+        bool bVar2;
+        int iVar3;
+        UserInfo pUVar4;
+        EquipmentCostumeStr[] pGVar5;
+        NetworkManager this_01;
+        HttpData_ShopBuy this_02;
+        CommonMessageBox this_04;
+        TableManager this_05;
+        string NIALLLEJJJA;
+        string AACDGMKJPIM;
+        double dVar7;
+
+        var auStack_150 = PHCIOFDAIAM;
+        var info = auStack_150;
+        var callback = CLMJEMIFADL;
+        GVar1 = (EGAME_GOODS_TYPE)info.mPriceId;
+        if ((GVar1) != (EGAME_GOODS_TYPE.NONE))
+        {
+            dVar7 = info.mPriceValue;
+            bVar2 = UIUtilityClass.IsEnoughGoods(GVar1, (int)dVar7);
+            if (!(bVar2))
+            {
+                GVar1 = (EGAME_GOODS_TYPE)info.mPriceId;
+                UIUtilityClass.ShowNotEnoughGoodsPopup(GVar1, null, null);
+                return;
+            }
+        }
+        if ((info.mShopTabTmp) != (0x15))
+        {
+            pUVar4 = UserInfo.Instance;
+            pGVar5 = pUVar4.GetUnInstalledCostumes(UI_CommonSort_Costume.eMENU.ALL, new());
+            pUVar4 = UserInfo.Instance;
+            iVar3 = pUVar4.GetMaxCostumeCount();
+            if ((iVar3) <= (pGVar5.Length))
+            {
+                this_04 = CommonMessageBox.Instance;
+                this_05 = TableManager.Instance;
+                NIALLLEJJJA = this_05.GetDescription("shop0084");
+                AACDGMKJPIM = String.Empty;
+                if ((this_04) != (null))
+                {
+                    this_04.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AACDGMKJPIM, (UI_MessageBox.Action HAIGDEJKPGC) =>
+                    {
+                        UIManager this_00;
+                        UI_Costume_Char_Popup this_01;
+                        UPSceneManager this_02;
+
+                        if ((HAIGDEJKPGC) != (UI_MessageBox.Action.Yes))
+                        {
+                            return;
+                        }
+                        this_00 = UIManager.Instance;
+                        this_01 = this_00.GetSubUI(UIManager.eSUB_UI.UI_Costume_Char_Popup) as UI_Costume_Char_Popup;
+                        this_01.ClickClose();
+                        this_02 = UPSceneManager.Instance;
+                        this_02.BeginFade(() =>
+                        {
+                            ActionPack HOEKIKJFBFP;
+                            bool bVar1;
+                            TableManager this_00;
+                            UPSceneManager this_01;
+
+                            this_00 = TableManager.Instance;
+                            bVar1 = this_00.IsBlockedFunctionControl("135_7_3");
+                            if (bVar1)
+                            {
+                                ToMove.Excute(Goto.Type.Char, false, 0, 0);
+                            }
+                            else
+                            {
+                                var uStack_30 = new ActionPack();
+                                Inlined.FUN_01c238e4(ref uStack_30, Goto.Type.Char, 2, 2);
+                                HOEKIKJFBFP = uStack_30;
+                                UIUtilityClass.GotoScene(HOEKIKJFBFP, false, true, ELOADING_DESCRIPTION_TYPE.NONE);
+                            }
+                            this_01 = UPSceneManager.Instance;
+                            this_01.LoadSceneLobbyOther("Lobby", null);
+                            return;
+                        }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+                        return;
+                    });
+                    return;
+                }
+            }
+        }
+        this_01 = NetworkManager.Instance;
+        iVar3 = info.mId;
+        this_02 = new(iVar3);
+        if ((this_01) != (null))
+        {
+            this_01.SendPacket<HttpData_ShopBuy>(this_02, (Dictionary<string, object> KPKFOPLHEJN) =>
+            {
+                bool bVar3;
+                int iVar4;
+                List<object> this_00;
+                Dictionary<string, object> GDCDAPAAKAG;
+                Dictionary<string, object> pDVar5;
+                object value;
+                UserInfo pUVar6;
+                CommonMessageBox this_01;
+                TableManager this_02;
+                string NIALLLEJJJA;
+                List<RewardItemObj.Item> this_03;
+                int index;
+                RewardItemObj GVar7;
+
+                bVar3 = KPKFOPLHEJN.ContainsKey("reward_item_list");
+                if (bVar3)
+                {
+                    this_00 = KPKFOPLHEJN["reward_item_list"] as List<object>;
+                    if ((this_00) != (null) && 0 < this_00.Count)
+                    {
+                        index = 0;
+                        do
+                        {
+                            GDCDAPAAKAG = this_00[index] as Dictionary<string, object>;
+                            GVar7 = ServerObjectParser.ParseRewardItemObj(GDCDAPAAKAG, false);
+                            this_03 = GVar7.mReward_item_obj_list;
+                            switch (GVar7.mItemType)
+                            {
+                                case EGAME_GOODS_TYPE.CHAR:
+                                    pUVar6 = UserInfo.Instance;
+                                    var auStack_198 = this_03[0];
+                                    var uStack_2a0 = auStack_198;
+                                    var GStack_360 = uStack_2a0.mCharObj;
+                                    pUVar6.AddNewChar(GStack_360);
+                                    break;
+                                case EGAME_GOODS_TYPE.ITEM:
+                                    pUVar6 = UserInfo.Instance;
+                                    auStack_198 = this_03[0];
+                                    pUVar6.AddItemObj(auStack_198.mItemObj);
+                                    break;
+                                case EGAME_GOODS_TYPE.EQUIPMENT:
+                                    pUVar6 = UserInfo.Instance;
+                                    auStack_198 = this_03[0];
+                                    var GStack_1e0 = auStack_198.mEquipObj;
+                                    pUVar6.AddNewEquip(GStack_1e0);
+                                    break;
+                                case EGAME_GOODS_TYPE.COSTUME:
+                                    pUVar6 = UserInfo.Instance;
+                                    auStack_198 = this_03[0];
+                                    var auStack_390 = auStack_198.mCostumeObj;
+                                    pUVar6.AddNewCostume(auStack_390);
+                                    break;
+                                case EGAME_GOODS_TYPE.LOBBY_BG:
+                                    pDVar5 = this_00[index] as Dictionary<string, object>;
+                                    bVar3 = pDVar5.ContainsKey("item_id");
+                                    if (bVar3)
+                                    {
+                                        pUVar6 = UserInfo.Instance;
+                                        pDVar5 = this_00[index] as Dictionary<string, object>;
+                                        value = pDVar5["item_id"];
+                                        iVar4 = Convert.ToInt32(value);
+                                        pUVar6.AddLobbyBGItemObj(iVar4);
+                                    }
+                                    break;
+                            }
+                            index = (index) + (1);
+                            iVar4 = this_00.Count;
+                        } while ((index) < (iVar4));
+                    }
+                }
+                pUVar6 = UserInfo.Instance;
+                pUVar6.SetShopObjList(KPKFOPLHEJN);
+                if ((info.mReceiveMail) == (false))
+                {
+                    CommonMessageBox.Instance.ShowOk(TableManager.Instance.GetDescription("shop0023"), string.Empty, string.Empty, null);
+                    callback.Invoke();
+                    return;
+                }
+                this_01 = CommonMessageBox.Instance;
+                this_02 = TableManager.Instance;
+                NIALLLEJJJA = this_02.GetDescription("shop0024");
+                this_01.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+                callback.Invoke();
+                return;
+            }, false);
+            return;
+        }
     }
 }
