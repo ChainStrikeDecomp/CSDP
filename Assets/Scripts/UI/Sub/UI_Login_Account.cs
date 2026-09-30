@@ -192,11 +192,23 @@ public class UI_Login_Account : BaseSubUI
         buttonObject = localButton.gameObject.GetComponent<UIButton>();
         EventDelegate.Set(buttonObject.onClick, () =>
         {
-            // TODO: implement a UI to select an alternate player ID.
             this.OnClick_IDP_Selection(AuthV4.ProviderType.LOCAL_OTHER);
             return;
         });
         bVar2 = HiveV4Info.IsProvidedType(AuthV4.ProviderType.LOCAL_OTHER);
+        UtilityClass.SetActiveSafe(localButton.gameObject, bVar2);
+        buttonCount += bVar2 ? 1 : 0;
+
+        localButton = this.LOOBBJGDEEF.Find("Buttons/Grid/Button_Unity");
+        localLabel = this.LOOBBJGDEEF.Find("Buttons/Grid/Button_Unity/Label_Guest");
+        localLabel.GetComponent<UILabel>().text = "Unity Login";
+        buttonObject = localButton.gameObject.GetComponent<UIButton>();
+        EventDelegate.Set(buttonObject.onClick, () =>
+        {
+            this.OnClick_IDP_Selection(AuthV4.ProviderType.UNITY);
+            return;
+        });
+        bVar2 = HiveV4Info.IsProvidedType(AuthV4.ProviderType.UNITY);
         UtilityClass.SetActiveSafe(localButton.gameObject, bVar2);
         buttonCount += bVar2 ? 1 : 0;
     }

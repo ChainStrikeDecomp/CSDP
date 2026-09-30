@@ -116,9 +116,20 @@ public static class HiveV4Info
         return ProviderList.Contains(p);
     }
 
-    internal static void CustomWebView(CONTENTS_KEY moreGame, object vIEW)
+    internal static void CustomWebView(CONTENTS_KEY key, PromotionCustomType type)
     {
-        AuthV4.GenericNotSupported("Open Webview", () => { });
+        /*
+         * var webview = UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Webview) as UI_Webview;
+            webview.SetCallback("AuthCompleted", DoAuthCallback);
+            webview.StartView(url);
+        */
+        AuthV4.GenericNotSupported("Webview", () => { });
+        return;
+    }
+
+    private static void DoAuthCallback(Dictionary<string, object> dictionary)
+    {
+        throw new NotImplementedException();
     }
 
     internal static void LoadIapV4ShopInfoInHive(Action value1, Action value2)

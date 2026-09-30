@@ -412,6 +412,7 @@ public class UIManager : MonoSingletonT<UIManager>
         UI_Expedition_Char = 313,
         UI_GMSNotice = 314,
         UI_InputPlayer = 315,
+        UI_Webview = 316,
     }
 
     public GameDefine.DeviceScreenTableDataStr mDeviceScreenTableData

@@ -216,6 +216,13 @@ public class UI_Settings_Account : BaseSubUI
             return;
         });
         pDVar8[ProviderType.SIGNIN_APPLE] = pUVar5;
+        pDVar8 = this.ODNLKDKBCIA;
+        pUVar5 = new(pTVar1, "Unity", "Sign in with Unity", () =>
+        {
+            this.OnChangeConnectionState(AuthV4.ProviderType.UNITY);
+            return;
+        });
+        pDVar8[ProviderType.UNITY] = pUVar5;
         return;
     }
 

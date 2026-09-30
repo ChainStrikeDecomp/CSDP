@@ -3313,6 +3313,10 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         local_448.mNormalSkillLevelList = this_01;
         this_01.Add(1);
         local_448.mServerUID = pBVar3.GetServerUID();
+        local_448.mNormalStat = BattlePawnStatStr.New();
+        local_448.mEquipStat = BattlePawnStatStr.New();
+        local_448.mSetStat = BattlePawnStatStr.New();
+        local_448.mCostumeStat = BattlePawnStatStr.New();
         GStack_4e8 = BattlePawnStatStr.New();
         pLVar5 = LoadingTimeProfiler.Instance;
         pSVar6 = GStack_118.mCharNameStr;

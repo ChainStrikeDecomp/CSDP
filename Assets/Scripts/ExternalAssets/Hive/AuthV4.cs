@@ -2,6 +2,9 @@ using MiniJSON;
 using System;
 using System.Collections.Generic;
 using System.Net;
+using Unity.Services.Authentication;
+using Unity.Services.Authentication.PlayerAccounts;
+using Unity.Services.Core;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -11,6 +14,7 @@ namespace hive
     {
         private static bool autoSignIn = false;
         private static ProviderInfo lastProvider = null;
+        private static Action unitySigninHandler = null;
 
         internal static PlayerInfo HivePlayerInfo { get; set; }
 
@@ -42,7 +46,7 @@ namespace hive
         private static PlayerInfo playerInfo;
 
         public static ResultAPI GetDummyResponse() => new() { code = ResultAPI.Code.Success, errorCode = ResultAPI.ErrorCode.SUCCESS };
-        public static ResultAPI GetErrorResponse() => new() { code = ResultAPI.Code.AuthV4HIVENetworkError, errorCode = ResultAPI.ErrorCode.RESPONSE_FAIL };
+        public static ResultAPI GetErrorResponse(ResultAPI.ErrorCode error = ResultAPI.ErrorCode.RESPONSE_FAIL) => new() { code = ResultAPI.Code.AuthV4HIVENetworkError, errorCode = error };
 
         private static void AuthRequestGet(string endpoint, Action<ResultAPI, Dictionary<string, object>> callback)
         {
@@ -149,6 +153,10 @@ namespace hive
 
         internal static bool isAutoSignIn()
         {
+            if (LocalPlayerData.GetInt(LocalPlayerData.Type.AUTO_LOGIN_TYPE) != 0)
+            {
+                return true;
+            }
             return autoSignIn && lastProvider != null;
         }
 
@@ -163,12 +171,24 @@ namespace hive
             callback(dummy, false, "DID", new() { ProviderType.HIVE });
         }
 
-        internal static void signOut(Action<ResultAPI> callback)
+        internal static async void signOut(Action<ResultAPI> callback)
         {
-            ResultAPI dummy = new();
-            dummy.code = ResultAPI.Code.Success;
-            dummy.errorCode = ResultAPI.ErrorCode.SUCCESS;
-            callback(dummy);
+            // remove auto-signin
+            LocalPlayerData.Clear(LocalPlayerData.Type.AUTO_LOGIN_TYPE);
+            // remove cached credentials
+            playerInfo = null;
+            autoSignIn = false;
+            lastProvider = null;
+            // remove any Unity signin
+            if (UnityServices.State != ServicesInitializationState.Initialized)
+            {
+                await UnityServices.InitializeAsync();
+            }
+
+            PlayerAccountService.Instance.SignOut();
+            AuthenticationService.Instance.SignOut(clearCredentials: true);
+
+            callback(GetDummyResponse());
         }
 
         internal static void signIn(ProviderType NCPMFIEDBCB, onAuthV4SignIn callback)
@@ -177,6 +197,17 @@ namespace hive
             {
                 playerInfo.providerInfoData = new() { { lastProvider.providerType, lastProvider } };
                 callback(GetDummyResponse(), getPlayerInfo());
+                return;
+            }
+            else if (NCPMFIEDBCB == ProviderType.AUTO && LocalPlayerData.GetInt(LocalPlayerData.Type.AUTO_LOGIN_TYPE) != 0)
+            {
+                var provider = (ProviderType)LocalPlayerData.GetInt(LocalPlayerData.Type.AUTO_LOGIN_TYPE);
+                if (provider != ProviderType.UNITY && provider != ProviderType.GUEST)
+                {
+                    callback(GetErrorResponse(), null);
+                    return;
+                }
+                unitySignIn(unitySignInPost, callback);
                 return;
             }
 
@@ -196,10 +227,97 @@ namespace hive
                     AuthRequestPost($"/signIn", commonData, (result, data) => commonSignInResponse(result, data, callback));
                 });
             }
+            else if (NCPMFIEDBCB == ProviderType.UNITY)
+            {
+                unitySignIn(unitySignInPost, callback);
+            }
             else
             {
                 CommonMessageBox.Instance.ShowOk("The authentication method selected is not supported yet.", "", "Invalid Auth", null);
             }
+        }
+
+        private static async void unitySignIn(Action<onAuthV4SignIn> post, onAuthV4SignIn callback)
+        {
+            try
+            {
+                if (UnityServices.State != ServicesInitializationState.Initialized)
+                {
+                    await UnityServices.InitializeAsync();
+                }
+
+                if (unitySigninHandler != null)
+                {
+                    PlayerAccountService.Instance.SignedIn -= unitySigninHandler;
+                }
+                unitySigninHandler = () => SignInWithUnityAuth(post, callback);
+                PlayerAccountService.Instance.SignedIn += unitySigninHandler;
+
+                if (PlayerAccountService.Instance.IsSignedIn)
+                {
+                    post(callback);
+                    return;
+                }
+
+                if (AuthenticationService.Instance.SessionTokenExists)
+                {
+                    await AuthenticationService.Instance.SignInAnonymouslyAsync();
+                    post(callback);
+                    return;
+                }
+
+                await PlayerAccountService.Instance.StartSignInAsync();
+            }
+            catch (PlayerAccountsException ex)
+            {
+                Debug.LogException(ex);
+                callback(GetErrorResponse(ResultAPI.ErrorCode.INVALID_SESSION), null);
+            }
+            catch (AuthenticationException ex)
+            {
+                Debug.LogException(ex);
+                callback(GetErrorResponse(ResultAPI.ErrorCode.INVALID_SESSION), null);
+            }
+            catch (RequestFailedException ex)
+            {
+                Debug.LogException(ex);
+                callback(GetErrorResponse(ResultAPI.ErrorCode.RESPONSE_FAIL), null);
+            }
+        }
+
+        private async static void SignInWithUnityAuth(Action<onAuthV4SignIn> post, onAuthV4SignIn callback)
+        {
+            try
+            {
+                await AuthenticationService.Instance.SignInWithUnityAsync(PlayerAccountService.Instance.AccessToken);
+                post(callback);
+            }
+            catch (AuthenticationException ex)
+            {
+                Debug.LogException(ex);
+                callback(GetErrorResponse(ResultAPI.ErrorCode.INVALID_SESSION), null);
+            }
+            catch (RequestFailedException ex)
+            {
+                Debug.LogException(ex);
+                callback(GetErrorResponse(ResultAPI.ErrorCode.RESPONSE_FAIL), null);
+            }
+        }
+
+        private static async void unitySignInPost(onAuthV4SignIn callback)
+        {
+            var commonData = new Dictionary<string, object>() { { "provider_type", (int)ProviderType.UNITY }, { "access_token", AuthenticationService.Instance.AccessToken } };
+            AuthRequestPost($"/signIn", commonData, (result, data) => commonSignInResponse(result, data, callback));
+        }
+
+        private static async void unityConnectPost(onAuthV4SignIn callback)
+        {
+            NetworkManager.Instance.SendPacket<HttpData_ConnectUnity>(new(AuthenticationService.Instance.AccessToken), (result) =>
+            {
+                var providerId = result["provider_id"] as string;
+                playerInfo.providerInfoData[ProviderType.UNITY] = new() { providerType = ProviderType.UNITY, providerUserId = providerId };
+                callback(GetDummyResponse(), getPlayerInfo());
+            }, true);
         }
 
         private static void commonSignInResponse(ResultAPI result, Dictionary<string, object> data, onAuthV4SignIn callback)
@@ -225,6 +343,8 @@ namespace hive
                     playerToken = data["player_token"] as string
                 };
 
+                LocalPlayerData.SetData_3(LocalPlayerData.Type.AUTO_LOGIN_TYPE, (int)providerType);
+
                 lastProvider = playerInfo.providerInfoData[providerType];
                 autoSignIn = true;
 
@@ -246,7 +366,18 @@ namespace hive
         internal static void showConflictSelection(object o, JSONObject j, Action<ResultAPI, PlayerInfo> callback) => callback.Invoke(GetDummyResponse(), getPlayerInfo());
         internal static void resolveConflict(Action<ResultAPI> callback) => callback.Invoke(GetDummyResponse());
 
-        internal static void connect(ProviderType type, Action<ResultAPI, PlayerInfo> callback) => GenericNotSupported("Connect Provider", (r) => callback.Invoke(r, getPlayerInfo()));
+        internal static void connect(ProviderType type, Action<ResultAPI, PlayerInfo> callback)
+        {
+            if (type == ProviderType.UNITY)
+            {
+                unitySignIn(unityConnectPost, (r, p) => callback.Invoke(r, p));
+            }
+            else
+            {
+                GenericNotSupported("Connect Non Unity Provider", (r) => callback.Invoke(r, null));
+                return;
+            }
+        }
         internal static void disconnect(ProviderType type, Action<ResultAPI> callback) => GenericNotSupported("Disconnect Provider", callback);
 
         public enum ProviderType
@@ -266,7 +397,8 @@ namespace hive
             AUTO = 12,
 #if CSDP_CUSTOM_SERVER_LIST
             LOCAL = 13,
-            LOCAL_OTHER = 14
+            LOCAL_OTHER = 14,
+            UNITY = 15
 #endif
         }
 

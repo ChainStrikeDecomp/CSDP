@@ -1,3 +1,5 @@
+using Unity.Services.Core;
+
 public class DecompDefine : SingletonT<DecompDefine>
 {
     public string AuthUrl { get; set; }

@@ -105,7 +105,8 @@ public class LocalPlayerData
         EVOLUTION_DUNGEON_BASIC_TYPE = 92,
         BOSS_DIRECTION = 93,
         DIMENSION_SHIFT_RESULT_CHARACTER_ID = 94,
-        MAX = 95
+        AUTO_LOGIN_TYPE = 95,
+        MAX = 96
     }
 
     public static void SetData_1(Type OMFLOJFMKNO, bool HHHAAPFAKPI)
@@ -413,6 +414,7 @@ public class LocalPlayerData
                 return string.Empty;
             case Type.EVOLUTION_DUNGEON_BASIC_TYPE:
             case Type.DIMENSION_SHIFT_RESULT_CHARACTER_ID:
+            case Type.AUTO_LOGIN_TYPE:
             case Type.MAX:
                 return "0";
         }
