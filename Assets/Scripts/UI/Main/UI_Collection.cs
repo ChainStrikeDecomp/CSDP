@@ -51,7 +51,8 @@ public class UI_Collection : BaseMainUI
     {
         UPResourceManager this_00;
         Transform pTVar1;
-        this.Awake();
+
+        base.Awake();
         this_00 = UPResourceManager.Instance;
         this_00.PreLoadBattlePawnResource_SaveData();
         pTVar1 = this.transform;

@@ -4125,8 +4125,18 @@ public class UI_Lobby : BaseMainUI
 
     public void ClickVisitExit()
     {
-        throw new NotImplementedException();
+        UserInfo pUVar1;
+        UserInfoObj GStack_1c0;
+        UserInfoObj GStack_f8;
+
+        pUVar1 = UserInfo.Instance;
+        GStack_f8 = pUVar1.UserInfoObj;
+        pUVar1 = UserInfo.Instance;
+        GStack_1c0 = pUVar1.UserInfoObj;
+        UIUtilityClass.VisitAction(GStack_f8.mUserId, GStack_1c0.mGameNickName, false);
+        return;
     }
+
 
     public void ClickChapter(ChapterType EODEHPPLFGM, bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
     {
