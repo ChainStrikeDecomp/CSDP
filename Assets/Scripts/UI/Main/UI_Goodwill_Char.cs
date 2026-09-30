@@ -126,7 +126,7 @@ public class UI_Goodwill_Char : BaseMainUI
         this_06.Init();
         if ((this.FKMGCHPHCGI) != (null))
         {
-            if ((1) < (this.FKMGCHPHCGI.Length))
+            if (0 < (this.FKMGCHPHCGI.Length))
             {
                 pGVar9 = this.FKMGCHPHCGI;
                 this.SetSelectedChar(pGVar9[0], true);
@@ -194,14 +194,126 @@ public class UI_Goodwill_Char : BaseMainUI
         return;
     }
 
-    public void ClickChar(CharacterObj c)
+    public void ClickChar(CharacterObj EANLOPNHBIE)
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+        CharacterObj GStack_f0;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Collection_Effect_Popup);
+        GStack_f0 = EANLOPNHBIE;
+        this.SetSelectedChar(GStack_f0, true);
+        this.RefreshArea();
+        return;
     }
 
     public Dictionary<eTAB, UIToggle> InitTabs()
     {
-        throw new NotImplementedException();
+        Dictionary<eTAB, UIToggle> this_01;
+        Transform pTVar1;
+        UILabel pUVar4;
+        TableManager pTVar5;
+        string pSVar6;
+        UIToggle pUVar7;
+
+        this_01 = new();
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("UI_Tab/Btn_Tab1");
+        var pOVar2 = pTVar1.GetComponent<UIToggle>();
+        var tgInfo = pOVar2;
+        EventDelegate.Add(tgInfo.onChange, () =>
+        {
+            bool bVar1;
+            UIManager this_00;
+
+            bVar1 = tgInfo.value;
+            if (bVar1)
+            {
+                this.ShowArea(eTAB.INFO);
+                return;
+            }
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Goodwill_Char_Info);
+            return;
+        });
+        pTVar1 = tgInfo.transform;
+        pTVar1 = pTVar1.Find("Checkmark/Label");
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar5 = TableManager.Instance;
+        pSVar6 = pTVar5.GetDescription("guardianmanage_0005");
+        pUVar4.text = pSVar6;
+        pTVar1 = tgInfo.transform;
+        pTVar1 = pTVar1.Find("Background/Label");
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar5 = TableManager.Instance;
+        pSVar6 = pTVar5.GetDescription("guardianmanage_0005");
+        pUVar4.text = pSVar6;
+        this_01.Add(eTAB.INFO, tgInfo);
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("UI_Tab/Btn_Tab2");
+        pOVar2 = pTVar1.GetComponent<UIToggle>();
+        var tgGrow = pOVar2;
+        EventDelegate.Add(tgGrow.onChange, () =>
+        {
+            bool bVar1;
+            UIManager this_00;
+
+            bVar1 = tgGrow.value;
+            if (bVar1)
+            {
+                this.ShowArea(eTAB.GROW);
+                return;
+            }
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Char_Grow);
+            return;
+        });
+        pTVar1 = tgGrow.transform;
+        pTVar1 = pTVar1.Find("Checkmark/Label");
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar5 = TableManager.Instance;
+        pSVar6 = pTVar5.GetDescription("guardianmanage_0128");
+        pUVar4.text = pSVar6;
+        pTVar1 = tgGrow.transform;
+        pTVar1 = pTVar1.Find("Background/Label");
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar5 = TableManager.Instance;
+        pSVar6 = pTVar5.GetDescription("guardianmanage_0128");
+        pUVar4.text = pSVar6;
+        this_01.Add(eTAB.GROW, tgGrow);
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("UI_Tab/Btn_Tab3");
+        pUVar7 = pTVar1.GetComponent<UIToggle>();
+        var tgEquip = pUVar7;
+        EventDelegate.Add(tgEquip.onChange, () =>
+        {
+            bool bVar1;
+            UIManager this_00;
+
+            bVar1 = tgEquip.value;
+            if (bVar1)
+            {
+                this.ShowArea(eTAB.EQUIP);
+                return;
+            }
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Goodwill_Char_Equip);
+            return;
+        });
+        pTVar1 = tgEquip.transform;
+        pTVar1 = pTVar1.Find("Checkmark/Label");
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar5 = TableManager.Instance;
+        pSVar6 = pTVar5.GetDescription("equipment00");
+        pUVar4.text = pSVar6;
+        pTVar1 = tgEquip.transform;
+        pTVar1 = pTVar1.Find("Background/Label");
+        pUVar4 = pTVar1.GetComponent<UILabel>();
+        pTVar5 = TableManager.Instance;
+        pSVar6 = pTVar5.GetDescription("equipment00");
+        pUVar4.text = pSVar6;
+        this_01.Add(eTAB.EQUIP, tgEquip);
+        return this_01;
     }
 
     public void Refresh()
@@ -219,9 +331,39 @@ public class UI_Goodwill_Char : BaseMainUI
         return;
     }
 
-    private void RefreshArea()
+    public void RefreshArea()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        UIToggle pUVar2;
+        eTAB OJONMFMKKMO;
+
+        pUVar2 = this.IAEDJENNPEH[0];
+        bVar1 = pUVar2.value;
+        if (bVar1)
+        {
+            OJONMFMKKMO = eTAB.INFO;
+        }
+        else
+        {
+            pUVar2 = this.IAEDJENNPEH[eTAB.GROW];
+            bVar1 = pUVar2.value;
+            if (bVar1)
+            {
+                OJONMFMKKMO = eTAB.GROW;
+            }
+            else
+            {
+                pUVar2 = this.IAEDJENNPEH[eTAB.EQUIP];
+                bVar1 = pUVar2.value;
+                if (!(bVar1))
+                {
+                    return;
+                }
+                OJONMFMKKMO = eTAB.EQUIP;
+            }
+        }
+        this.ShowArea(OJONMFMKKMO);
+        return;
     }
 
     public void RefreshChars(GameDefine.ESORT_ORDER LGEMNOIOBAB, GameDefine.ESORT_DIRECTION NJCBOPDJKFA)
@@ -311,5 +453,63 @@ public class UI_Goodwill_Char : BaseMainUI
             }
             yield break;
         }
+    }
+
+    public void ShowArea(UI_Goodwill_Char.eTAB OJONMFMKKMO)
+    {
+        bool bVar2;
+        UIManager pUVar3;
+        UI_Goodwill_Char_Info this_00;
+        UI_Char_Grow this_01;
+        UI_Goodwill_Char_Equip this_02;
+        CharacterObj GStack_340;
+        CharacterObj GStack_280;
+        CharacterObj GStack_1c0;
+
+        pUVar3 = UIManager.Instance;
+        pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Collection_Effect_Popup);
+        if ((OJONMFMKKMO) == (eTAB.EQUIP))
+        {
+            pUVar3 = UIManager.Instance;
+            this_02 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Goodwill_Char_Equip) as UI_Goodwill_Char_Equip;
+            bVar2 = this_02 == null;
+            if (bVar2)
+            {
+                pUVar3 = UIManager.Instance;
+                this_02 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Goodwill_Char_Equip) as UI_Goodwill_Char_Equip;
+            }
+            var auStack_100 = this.FNFGNLGLPEC;
+            GStack_340 = auStack_100;
+            this_02.SetData(GStack_340);
+        }
+        else if (OJONMFMKKMO == eTAB.GROW)
+        {
+            pUVar3 = UIManager.Instance;
+            this_01 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Char_Grow) as UI_Char_Grow;
+            bVar2 = this_01 == null;
+            if (bVar2)
+            {
+                pUVar3 = UIManager.Instance;
+                this_01 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Char_Grow) as UI_Char_Grow;
+            }
+            var auStack_100 = this.FNFGNLGLPEC;
+            GStack_280 = auStack_100;
+            this_01.SetData(GStack_280);
+        }
+        else if (OJONMFMKKMO == eTAB.INFO)
+        {
+            pUVar3 = UIManager.Instance;
+            this_00 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Goodwill_Char_Info) as UI_Goodwill_Char_Info;
+            bVar2 = this_00 == null;
+            if (bVar2)
+            {
+                pUVar3 = UIManager.Instance;
+                this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_Goodwill_Char_Info) as UI_Goodwill_Char_Info;
+            }
+            var auStack_100 = this.FNFGNLGLPEC;
+            GStack_1c0 = auStack_100;
+            this_00.SetData(GStack_1c0);
+        }
+        return;
     }
 }

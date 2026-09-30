@@ -17,8 +17,37 @@ public class UI_Lobby_Object : MonoBehaviour
         this.mListVisitHide = pLVar1;
     }
 
-    internal void DoVisit()
+    public void DoVisit()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        GameObject pDVar2;
+        int iVar3;
+
+        iVar3 = 0;
+        while (true)
+        {
+            iVar1 = this.mListVisitShow.Count;
+            if ((iVar1) <= (iVar3))
+            {
+                break;
+            }
+            pDVar2 = this.mListVisitShow[iVar3];
+            UtilityClass.SetActiveSafe(pDVar2, true);
+            iVar3 = (iVar3) + (1);
+        }
+        iVar3 = 0;
+        while (true)
+        {
+            iVar1 = this.mListVisitHide.Count;
+            if ((iVar1) <= (iVar3))
+            {
+                break;
+            }
+            pDVar2 = this.mListVisitHide[iVar3];
+            UtilityClass.SetActiveSafe(pDVar2, false);
+            iVar3 = (iVar3) + (1);
+        }
+        return;
     }
+
 }
