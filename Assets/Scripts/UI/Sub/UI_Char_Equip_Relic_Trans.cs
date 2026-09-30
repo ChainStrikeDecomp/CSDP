@@ -986,7 +986,7 @@ public class UI_Char_Equip_Relic_Trans : BaseSubUI
         }
         else
         {
-            this_00.ClickClose();
+            this.ClickClose();
         }
         pUVar2 = UIManager.Instance;
         this_01 = pUVar2.GetCurrentMainUI() as UI_Char;

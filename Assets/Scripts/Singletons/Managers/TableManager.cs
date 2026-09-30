@@ -20196,4 +20196,66 @@ Load_LocalTableData_Binary_Top:
         }
         return uStack_80;
     }
+
+    public List<ManufacturingTable> GetManufacturings(GameDefine.EMANUFACTURING_TYPE EODEHPPLFGM)
+    {
+        List<ManufacturingTable> this_00;
+        Dictionary<int, ManufacturingTable>.Enumerator DStack_1d8;
+        ManufacturingTable GStack_a0;
+
+        this_00 = new();
+        DStack_1d8 = this.AEHDOCPLKEJ.GetEnumerator();
+        var auStack_110 = DStack_1d8;
+        var uVar1 = auStack_110.MoveNext();
+        do
+        {
+            if (!uVar1)
+            {
+                return this_00;
+            }
+            var auStack_168 = auStack_110.Current;
+            GStack_a0 = auStack_168.Value;
+            if ((GStack_a0.mManufacturing_type) == (EODEHPPLFGM))
+            {
+                auStack_168 = auStack_110.Current;
+                var auStack_228 = auStack_168.Value;
+                GStack_a0 = auStack_228;
+                this_00.Add(GStack_a0);
+            }
+            uVar1 = auStack_110.MoveNext();
+        } while (true);
+    }
+
+    public List<ItemTableStr> GetItemTables(GameDefine.EITEM_TYPE EODEHPPLFGM)
+    {
+        List<ItemTableStr> this_00;
+        ItemTableStr GStack_a0;
+
+        this_00 = new();
+        var DStack_1d8 = this.FBMBIEOKOKO.GetEnumerator();
+        var auStack_110 = DStack_1d8;
+        var uVar1 = auStack_110.MoveNext();
+        do
+        {
+            if (!uVar1)
+            {
+                return this_00;
+            }
+            var auStack_168 = auStack_110.Current;
+            GStack_a0 = auStack_168.Value;
+            if ((GStack_a0.mType) == EODEHPPLFGM)
+            {
+                auStack_168 = auStack_110.Current;
+                var auStack_228 = auStack_168.Value;
+                GStack_a0 = auStack_228;
+                this_00.Add(GStack_a0);
+            }
+            uVar1 = auStack_110.MoveNext();
+        } while (true);
+    }
+
+    public ManufacturingTable GetManufacturingTable(int JCCKOJJLIHL)
+    {
+        return this.AEHDOCPLKEJ[JCCKOJJLIHL];
+    }
 }
