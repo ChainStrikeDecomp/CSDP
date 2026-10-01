@@ -19,9 +19,26 @@ public class UI_Collection_Story_Popup : BaseSubUI
         return;
     }
 
-    private void ClickClose()
+    public void ClickClose()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        UIManager pUVar3;
+        UI_Collection_Info_Popup this_00;
+
+        pUVar3 = UIManager.Instance;
+        pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Collection_Story_Popup);
+        pUVar3 = UIManager.Instance;
+        this_00 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_Collection_Info_Popup) as UI_Collection_Info_Popup;
+        bVar2 = this_00 != null;
+        if (!(bVar2))
+        {
+            return;
+        }
+        if ((this_00) != (null))
+        {
+            this_00.Resume3DCharAni();
+            return;
+        }
     }
 
     public new void OnDestroy()

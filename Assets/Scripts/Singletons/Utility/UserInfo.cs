@@ -5275,4 +5275,67 @@ public class UserInfo : SingletonT<UserInfo>
         this.mDicBackgroundObjList.Add(ALDBJDMLJFN, new() { mID = ALDBJDMLJFN, mInsertTime = 0, mUse = false });
         return;
     }
+
+    public List<CharacterTableStr> GetCollectionCharTableList()
+    {
+        return this.NDGPINMENPF;
+    }
+
+    public List<CharCollectionStoryObj> GetCharCollectionStoryList()
+    {
+        return this.BBBHDIBLPGH;
+    }
+
+    public void ReceiveCollectionStoryReward()
+    {
+        if ((0) < (this._NPEAKMDAGME_k__BackingField))
+        {
+            this._NPEAKMDAGME_k__BackingField = (this._NPEAKMDAGME_k__BackingField) + (-(1));
+        }
+        return;
+    }
+
+    public void SetCollectionStory(Dictionary<string, object> GDCDAPAAKAG)
+    {;
+        bool bVar2;
+        int index;
+        Dictionary<string, object> GNBGAECDLEP;
+        CharCollectionStoryObj GVar3;
+        List<CharCollectionStoryObj> pLVar4;
+
+        bVar2 = GDCDAPAAKAG.ContainsKey("char_collection_story");
+        if (!(bVar2))
+        {
+            return;
+        }
+        GNBGAECDLEP = GDCDAPAAKAG["char_collection_story"] as Dictionary<string, object>;
+        GVar3 = ServerObjectParser.ParseCharCollectionStoryObj(GNBGAECDLEP);
+        var obj = GVar3;
+        pLVar4 = this.BBBHDIBLPGH;
+        index = pLVar4.FindIndex((CharCollectionStoryObj LGMPNDOONNL) =>
+        {
+            return (obj.mId) == (LGMPNDOONNL.mId);
+        });
+        pLVar4 = this.BBBHDIBLPGH;
+        if ((index) < (0))
+        {
+            if ((pLVar4) != (null))
+            {
+                pLVar4.Add(obj);
+                return;
+            }
+        }
+        pLVar4.RemoveAt(index);
+        if ((this.BBBHDIBLPGH) != (null))
+        {
+            this.BBBHDIBLPGH.Insert(index, obj);
+            return;
+        }
+    }
+
+    public List<int> GetCollectionGroupList()
+    {
+        return this.CCMJGNACLFE;
+    }
+
 }

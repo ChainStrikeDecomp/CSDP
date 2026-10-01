@@ -5696,4 +5696,31 @@ public class UIUtilityClass
             yield break;
         }
     }
+
+    public static string GetSpriteName_CollectionGrade(ELEGEND_CHAR_TYPE OMFLOJFMKNO, bool HPEGPDPLHKA)
+    {
+        string ppSVar2;
+
+        if (((OMFLOJFMKNO) == (ELEGEND_CHAR_TYPE.BIRTH)) || ((OMFLOJFMKNO) == (ELEGEND_CHAR_TYPE.NORMAL)))
+        {
+            if (HPEGPDPLHKA)
+            {
+                ppSVar2 = UIUtilityClass.CIFLCOHNNOH;
+                return ppSVar2;
+            }
+        }
+        else
+        {
+            if ((OMFLOJFMKNO) == (ELEGEND_CHAR_TYPE.NONE))
+            {
+                if (HPEGPDPLHKA)
+                {
+                    ppSVar2 = UIUtilityClass.IFOHCDGBHKF;
+                    return ppSVar2;
+                }
+            }
+        }
+        ppSVar2 = UIUtilityClass.JAOLPPEGLEM;
+        return ppSVar2;
+    }
 }

@@ -114,4 +114,23 @@ public class GroupCollect : MonoBehaviour
             return;
         }
     }
+
+    public void DefaultSubLabel(string HHEHJIFAAEB, int GJFGDJHLAGM)
+    {
+        TableManager this_00;
+        string pSVar1;
+        UILabel pUVar2;
+        int iStack_34;
+
+        pUVar2 = this.NPGOAOGDAHN;
+        this_00 = TableManager.Instance;
+        pSVar1 = this_00.GetDescription(HHEHJIFAAEB);
+        iStack_34 = GJFGDJHLAGM;
+        pSVar1 = UtilityClass.StrFormat(pSVar1, iStack_34);
+        pUVar2.text = pSVar1;
+        pUVar2 = this.GOMBECAKCHC;
+        pSVar1 = this.NPGOAOGDAHN.text;
+        pUVar2.text = pSVar1;
+        return;
+    }
 }

@@ -3425,4 +3425,64 @@ public class Pawn : MonoBehaviour
             index = (index) + (1);
         }
     }
+
+    public void InActiveBottomShadow()
+    {
+        int iVar1;
+        LowShadowInfo pDVar2;
+        int index;
+        List<LowShadowInfo> this_00;
+        GameObject BGPFPBHEKJL;
+
+        this_00 = this.FLAKIDFIIIE;
+        if ((this_00) != (null))
+        {
+            index = 0;
+            while (true)
+            {
+                iVar1 = this_00.Count;
+                if ((iVar1) <= (index))
+                {
+                    break;
+                }
+                pDVar2 = this.FLAKIDFIIIE[index];
+                BGPFPBHEKJL = pDVar2.mGoBottomShadow;
+                UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                this_00 = this.FLAKIDFIIIE;
+                index = (index) + (1);
+            }
+        }
+        return;
+    }
+
+    public void PauseAnimation()
+    {
+        bool bVar1;
+        Animator x;
+
+        x = this.OLJJMNCCJCD;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.OLJJMNCCJCD.speed = 0.0f;
+            return;
+        }
+        return;
+    }
+
+    public void ResumeAnimation()
+    {
+        bool bVar1;
+        Animator x;
+
+        x = this.OLJJMNCCJCD;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.OLJJMNCCJCD.speed = 1.0f;
+            return;
+        }
+        return;
+    }
+
 }

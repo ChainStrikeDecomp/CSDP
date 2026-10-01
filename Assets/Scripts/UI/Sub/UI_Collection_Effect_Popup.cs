@@ -304,4 +304,78 @@ public class UI_Collection_Effect_Popup : BaseSubUI
         lVar4.targetCam = pCVar3;
         return;
     }
+
+    public void CollectionFromCollectionEffectSetting(CharacterObj EANLOPNHBIE)
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager pTVar3;
+        GroupCollect pGVar4;
+        GameObject this_00;
+        GameObject pGVar5;
+        string LNENGBAHBKI;
+        List<int> this_01;
+        UILabel this_02;
+        int iVar6;
+
+        this.DHFBPKLNJEI = ePOPUP_TYPE.COLLECTION;
+        this.FHKHNNOKAMK = EANLOPNHBIE;
+        this_01 = EANLOPNHBIE.mDirectionList;
+        pTVar3 = TableManager.Instance;
+        var auStack_118 = pTVar3.GetCharacterTable(EANLOPNHBIE.mID);
+        iVar6 = 0;
+        while (true)
+        {
+            iVar2 = this.JLGBJLJHALI.Count;
+            if ((iVar2) <= (iVar6))
+            {
+                iVar6 = 0;
+                while (true)
+                {
+                    iVar2 = this.COBPCPAPIIE.Count;
+                    if ((iVar2) <= (iVar6))
+                    {
+                        break;
+                    }
+                    bVar1 = this_01.Contains((iVar6) + (0x65));
+                    this_00 = this.COBPCPAPIIE[iVar6];
+                    this_00.SetActive(!(bVar1));
+                    iVar6 = (iVar6) + (1);
+                }
+                iVar2 = this_01.Count;
+                this_02 = this.GFMDDLDONNG;
+                if ((iVar2) == (5))
+                {
+                    pGVar5 = this_02.gameObject;
+                    pGVar5.SetActive(false);
+                    pGVar5 = this.PBBOLFDIDBN.gameObject;
+                    bVar1 = true;
+                }
+                else
+                {
+                    LNENGBAHBKI = UtilityClass.StrFormat_1("{0}/{1}", this_01.Count, 5);
+                    this_02.text = LNENGBAHBKI;
+                    pGVar5 = this.GFMDDLDONNG.gameObject;
+                    pGVar5.SetActive(true);
+                    pGVar5 = this.PBBOLFDIDBN.gameObject;
+                    bVar1 = false;
+                }
+                pGVar5.SetActive(bVar1);
+                return;
+            }
+            pGVar4 = this.JLGBJLJHALI[iVar6];
+            pTVar3 = TableManager.Instance;
+            var auStack_118_00 = pTVar3.GetCollectionEffectTableInfo_1(auStack_118.mCharacterStatType, auStack_118.mCharacterStatType);
+            iVar2 = auStack_118_00.mValueList[(iVar6) + (1)];
+            if ((pGVar4) == (null))
+            {
+                break;
+            }
+            pGVar4.DefaultSubLabel("collection_set_10", iVar2);
+            iVar2 = this_01.Count;
+            pGVar4 = this.JLGBJLJHALI[iVar6];
+            pGVar4.ChangeActive((iVar6) == ((iVar2) + (-(2))));
+            iVar6 = (iVar6) + (1);
+        }
+    }
 }

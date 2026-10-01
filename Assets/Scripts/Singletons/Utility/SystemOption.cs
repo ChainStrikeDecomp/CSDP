@@ -338,9 +338,9 @@ public class SystemOption : MonoSingletonT<SystemOption>
         }
     }
 
-    internal bool IsEnableBloom()
+    public bool IsEnableBloom()
     {
-        throw new NotImplementedException();
+        return this.OOBCKFINHJL;
     }
 
     public void SetGraphicQuality_Effect(EGRAPHIC_QUALITY_TYPE EODEHPPLFGM)

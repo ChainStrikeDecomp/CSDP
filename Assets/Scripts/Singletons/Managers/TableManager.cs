@@ -20258,4 +20258,15 @@ Load_LocalTableData_Binary_Top:
     {
         return this.AEHDOCPLKEJ[JCCKOJJLIHL];
     }
+
+    public Dictionary<int, CharacterTableStr> GetAllCharacterTable()
+    {
+        return this.mCharacterTableDictionary;
+    }
+
+    public List<CollectionStoryStr> GetCollectionStoryList()
+    {
+        return this.CNPMFPOFOOB;
+    }
+
 }

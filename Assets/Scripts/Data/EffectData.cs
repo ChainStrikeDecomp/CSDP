@@ -991,7 +991,7 @@ public class EffectData : MonoBehaviour
         BattlePawn pBVar7;
         Transform this_00;
         BattleRule this_01;
-        BattlePawn pBVar8;
+        Pawn pBVar8;
         string ppSVar9;
         Transform pTVar10;
         Transform pTVar11;
@@ -1023,7 +1023,7 @@ public class EffectData : MonoBehaviour
         }
         else
         {
-            pBVar8 = OEOJJLABFMK as BattlePawn;
+            pBVar8 = OEOJJLABFMK as Pawn;
         }
         switch (this.PositionFollowType)
         {
@@ -1169,7 +1169,7 @@ public class EffectData : MonoBehaviour
                     }
                     else
                     {
-                        pBVar7 = pBVar8;
+                        pBVar7 = pBVar8 as BattlePawn;
                     }
                     pBVar6 = BattlePartyManager.Instance;
                     iVar3 = pBVar7.GetDamageSkillAttackerUID_EachTurn();
@@ -1955,7 +1955,7 @@ public class EffectData : MonoBehaviour
 
     public void SetTransform()
     {
-        EFFECT_FOLLOW_TYPE uVar1;
+        int uVar1;
         bool bVar3;
         object[] pOVar4;
         string pSVar7;
@@ -1966,61 +1966,15 @@ public class EffectData : MonoBehaviour
         float fVar12;
         float fVar13;
         float fVar14;
-        Vector3 VVar15;
-        Vector3 VVar16;
-        Quaternion QVar17;
+        Quaternion QVar15;
         Quaternion rhs;
-        EFFECT_FOLLOW_TYPE local_68;
-        EFFECT_FOLLOW_TYPE local_64;
+        Vector3 VVar16;
+        Vector3 VVar17;
 
-        uVar1 = (this.PositionFollowType);
-        if (uVar1 == EFFECT_FOLLOW_TYPE.NONE || uVar1 == EFFECT_FOLLOW_TYPE.WORLD_ZERO || uVar1 == EFFECT_FOLLOW_TYPE.LOCAL_ZERO)
+        uVar1 = ((int)this.PositionFollowType) + (1);
+        if (uVar1 < 11 && (uVar1 == 0 || uVar1 == 5 || uVar1 == 10))
         {
-            uVar1 = (this.RotationFollowType);
-            if (uVar1 != EFFECT_FOLLOW_TYPE.NONE && uVar1 != EFFECT_FOLLOW_TYPE.WORLD_ZERO && uVar1 != EFFECT_FOLLOW_TYPE.LOCAL_ZERO)
-            {
-                pTVar10 = this.LBGLNKLKCMK;
-                bVar3 = pTVar10 == null;
-                if (bVar3)
-                {
-                    pOVar4 = new object[4];
-                    pOVar4[0] = "PositionParent is null : ";
-                    pSVar7 = this.name;
-                    pOVar4[1] = pSVar7;
-                    pOVar4[2] = ", ";
-                    local_68 = this.RotationFollowType;
-                    pOVar4[3] = local_68;
-                    pSVar7 = string.Concat(pOVar4);
-                    LogClass.DebugLogError(pSVar7, null);
-                }
-                this_01 = this.HFPOFOKKJBH;
-                pTVar10 = this.LBGLNKLKCMK;
-                if ((this.RotationFollowType) == EFFECT_FOLLOW_TYPE.CHARACTER_ATTACKER)
-                {
-                    QVar17 = pTVar10.rotation;
-                    rhs = Quaternion.Euler(0.0f, 180.0f, 0.0f);
-                    QVar17 = QVar17 * rhs;
-                    fVar14 = QVar17.w;
-                    fVar13 = QVar17.z;
-                    fVar12 = QVar17.y;
-                    fVar11 = QVar17.x;
-                    this_01.rotation = QVar17;
-                }
-                else
-                {
-                    QVar17 = pTVar10.rotation;
-                    fVar14 = QVar17.w;
-                    fVar13 = QVar17.z;
-                    fVar12 = QVar17.y;
-                    fVar11 = QVar17.x;
-                }
-                QVar17.y = fVar12;
-                QVar17.x = fVar11;
-                QVar17.w = fVar14;
-                QVar17.z = fVar13;
-                this_01.rotation = QVar17;
-            }
-            return;
+            goto LAB_018d17c4;
         }
         pTVar10 = this.OEOJJLABFMK;
         bVar3 = pTVar10 == null;
@@ -2031,8 +1985,7 @@ public class EffectData : MonoBehaviour
             pSVar7 = this.name;
             pOVar4[1] = pSVar7;
             pOVar4[2] = ", ";
-            local_64 = this.PositionFollowType;
-            pOVar4[3] = local_64;
+            pOVar4[3] = this.PositionFollowType.ToString();
             pSVar7 = string.Concat(pOVar4);
             LogClass.DebugLogError(pSVar7, null);
         }
@@ -2042,26 +1995,28 @@ public class EffectData : MonoBehaviour
             bVar3 = this_00 != null;
             if (bVar3)
             {
-                var VVar17 = this_00.GetCurrentRotation();
-                VVar16 = Vector3.up;
-                VVar15.y = VVar16.y;
-                VVar15.x = VVar16.z;
-                VVar15.z = VVar16.x;
-                QVar17 = Quaternion.AngleAxis(VVar17.y, VVar15);
-                VVar16 = QVar17 * this.BFDBJKDFKDH;
-                this.BFDBJKDFKDH.x = VVar16.x;
-                this.BFDBJKDFKDH.y = VVar16.y;
-                this.BFDBJKDFKDH.z = VVar16.z;
+                VVar17 = this_00.GetCurrentRotation();
+                var in_s1 = VVar17.y;
+                VVar17 = Vector3.up;
+                VVar16.y = VVar17.y;
+                VVar16.x = VVar17.z;
+                VVar16.z = VVar17.x;
+                QVar15 = Quaternion.AngleAxis(in_s1, VVar16);
+                VVar17 = QVar15 * this.BFDBJKDFKDH;
+                this.BFDBJKDFKDH.x = VVar17.x;
+                this.BFDBJKDFKDH.y = VVar17.y;
+                this.BFDBJKDFKDH.z = VVar17.z;
             }
         }
         pTVar10 = this.HFPOFOKKJBH;
-        VVar15 = this.OEOJJLABFMK.position;
-        VVar16 = this.ICLGAGJDJOI;
-        VVar16 = VVar15 + VVar16;
-        VVar16 = VVar16 + this.BFDBJKDFKDH;
-        pTVar10.position = VVar16;
-        uVar1 = (this.RotationFollowType);
-        if (uVar1 != EFFECT_FOLLOW_TYPE.NONE && uVar1 != EFFECT_FOLLOW_TYPE.WORLD_ZERO && uVar1 != EFFECT_FOLLOW_TYPE.LOCAL_ZERO)
+        VVar16 = this.OEOJJLABFMK.position;
+        VVar17 = this.ICLGAGJDJOI;
+        VVar17 = VVar16 + VVar17;
+        VVar17 = VVar17 + this.BFDBJKDFKDH;
+        pTVar10.position = VVar17;
+    LAB_018d17c4:
+        uVar1 = ((int)this.RotationFollowType) + (1);
+        if (((10) < (uVar1)) || (uVar1 != 0 && uVar1 != 5 && uVar1 != 10))
         {
             pTVar10 = this.LBGLNKLKCMK;
             bVar3 = pTVar10 == null;
@@ -2072,8 +2027,7 @@ public class EffectData : MonoBehaviour
                 pSVar7 = this.name;
                 pOVar4[1] = pSVar7;
                 pOVar4[2] = ", ";
-                local_68 = this.RotationFollowType;
-                pOVar4[3] = local_68;
+                pOVar4[3] = this.RotationFollowType.ToString();
                 pSVar7 = string.Concat(pOVar4);
                 LogClass.DebugLogError(pSVar7, null);
             }
@@ -2081,28 +2035,28 @@ public class EffectData : MonoBehaviour
             pTVar10 = this.LBGLNKLKCMK;
             if ((this.RotationFollowType) == EFFECT_FOLLOW_TYPE.CHARACTER_ATTACKER)
             {
-                QVar17 = pTVar10.rotation;
+                QVar15 = pTVar10.rotation;
                 rhs = Quaternion.Euler(0.0f, 180.0f, 0.0f);
-                QVar17 = QVar17 * rhs;
-                fVar14 = QVar17.w;
-                fVar13 = QVar17.z;
-                fVar12 = QVar17.y;
-                fVar11 = QVar17.x;
-                this_01.rotation = QVar17;
+                QVar15 = QVar15 * rhs;
+                fVar14 = QVar15.w;
+                fVar13 = QVar15.z;
+                fVar12 = QVar15.y;
+                fVar11 = QVar15.x;
+                this_01.rotation = QVar15;
             }
             else
             {
-                QVar17 = pTVar10.rotation;
-                fVar14 = QVar17.w;
-                fVar13 = QVar17.z;
-                fVar12 = QVar17.y;
-                fVar11 = QVar17.x;
+                QVar15 = pTVar10.rotation;
+                fVar14 = QVar15.w;
+                fVar13 = QVar15.z;
+                fVar12 = QVar15.y;
+                fVar11 = QVar15.x;
             }
-            QVar17.y = fVar12;
-            QVar17.x = fVar11;
-            QVar17.w = fVar14;
-            QVar17.z = fVar13;
-            this_01.rotation = QVar17;
+            QVar15.y = fVar12;
+            QVar15.x = fVar11;
+            QVar15.w = fVar14;
+            QVar15.z = fVar13;
+            this_01.rotation = QVar15;
         }
         return;
     }

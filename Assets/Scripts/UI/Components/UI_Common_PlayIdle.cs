@@ -78,4 +78,34 @@ public class UI_Common_PlayIdle : MonoBehaviour
             return;
         }
     }
+
+    public void PauseAnimation()
+    {
+        bool bVar1;
+        ViewPawn x;
+
+        x = this.NIJLCLJGDBC;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.NIJLCLJGDBC.PauseAnimation();
+            return;
+        }
+        return;
+    }
+
+    public void ResumeAnimation()
+    {
+        bool bVar1;
+        ViewPawn x;
+
+        x = this.NIJLCLJGDBC;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.NIJLCLJGDBC.ResumeAnimation();
+            return;
+        }
+        return;
+    }
 }
