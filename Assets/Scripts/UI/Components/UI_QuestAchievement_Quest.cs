@@ -587,6 +587,7 @@ public class UI_QuestAchievement_Quest : MonoBehaviour
                 var pSStack_160 = pSStack_100;
                 this_00.SetData(pSStack_160, pUVar4);
                 LNENGBAHBKI = this_00.EventHandler;
+                this.mEvent += LNENGBAHBKI;
             }
             else
             {
@@ -597,6 +598,7 @@ public class UI_QuestAchievement_Quest : MonoBehaviour
                     var pSStack_1b0 = pSStack_100;
                     this_00.SetData(pSStack_1b0, pUVar4);
                     LNENGBAHBKI = this_00.EventHandler;
+                    this.mEvent += LNENGBAHBKI;
                 }
                 else
                 {
@@ -607,6 +609,7 @@ public class UI_QuestAchievement_Quest : MonoBehaviour
                         var pSStack_200 = pSStack_100;
                         this_00.SetData(pSStack_200, pUVar4);
                         LNENGBAHBKI = this_00.EventHandler;
+                        this.mEvent += LNENGBAHBKI;
                     }
                 }
             }
