@@ -186,6 +186,7 @@ namespace Quest
                                 auStack_b0.mCondition_Value = iVar5;
                                 auStack_b0.mReward_ID = iVar4;
                                 auStack_b0.mInsert_time = iVar7;
+                                auStack_b0.mGoalValue = auStack_b1.mCondition_Value;
                                 pLVar12.Add(auStack_b0);
                                 args = new object[6];
                                 auStack_b0.mID = iVar3;
@@ -591,6 +592,7 @@ namespace Quest
                         auStack_108.mCondition_Value = iVar7;
                         auStack_108.mReward_ID = iVar6;
                         auStack_108.mInsert_time = POLJIIDCPPP;
+                        auStack_108.mGoalValue = uVar15;
                         this_02.Add(auStack_108);
                         iVar14 = (iVar14) + (1);
                         iVar5 = pLVar8.Count;
@@ -1960,6 +1962,113 @@ namespace Quest
             }, true);
             return;
         }
+
+        public static QuestMainStr GetFirstClearedQuest()
+        {
+            ChapterIndex IDMNGAEOCBB;
+            QuestMainStr GStack_d0;
+            QuestMainStr auStack_80;
+
+            IDMNGAEOCBB = ChapterIndex.Chapter1;
+            while (true)
+            {
+                GStack_d0 = Manager.FindClearQuest(IDMNGAEOCBB);
+                auStack_80 = GStack_d0;
+                var auVar1 = Inlined.FUN_01b27ce8(auStack_80);
+                if (auVar1)
+                {
+                    break;
+                }
+                IDMNGAEOCBB = (IDMNGAEOCBB) + 1;
+                if ((IDMNGAEOCBB) == (ChapterIndex.MAX))
+                {
+                    return new();
+                }
+            }
+            return auStack_80;
+        }
+
+        public static QuestMainStr FindClearQuest(ChapterIndex IDMNGAEOCBB)
+        {
+            bool bVar1;
+            int iVar2;
+            List<QuestMainStr> pLVar3;
+            int index;
+            QuestMainStr GStack_a0;
+
+            pLVar3 = Main.Gets(IDMNGAEOCBB);
+            pLVar3 = pLVar3.FindAll((QuestMainStr JPEPGIHBKDG) =>
+            {
+                bool bVar2;
+                bool uVar5;
+
+                uVar5 = JPEPGIHBKDG.mType.Equals(MainQuestType.Main);
+                if (!uVar5)
+                {
+                    uVar5 = JPEPGIHBKDG.mType.Equals(MainQuestType.Sub);
+                    if (!uVar5)
+                    {
+                        bVar2 = JPEPGIHBKDG.mType.Equals(MainQuestType.Hidden);
+                        return bVar2;
+                    }
+                }
+                bVar2 = true;
+                return bVar2;
+            });
+            index = 0;
+            while (true)
+            {
+                iVar2 = pLVar3.Count;
+                if ((iVar2) <= (index))
+                {
+                    return new();
+                }
+                GStack_a0 = pLVar3[index];
+                iVar2 = GStack_a0.mID;
+                bVar1 = Manager.IsClear(iVar2);
+                if (bVar1)
+                {
+                    break;
+                }
+                index = (index) + (1);
+            }
+            return pLVar3[index];
+        }
+
+        public static int GetCompleteCount(ChapterIndex GKMBPABFCML)
+        {
+            bool bVar1;
+            int iVar2;
+            List<QuestMainStr> this_00;
+            bool uVar5;
+            int iVar7;
+            int index;
+            QuestMainStr GStack_100;
+
+            this_00 = Main.Gets(GKMBPABFCML);
+            index = 0;
+            iVar7 = 0;
+            while (true)
+            {
+                iVar2 = this_00.Count;
+                if ((iVar2) <= (index))
+                {
+                    return iVar7;
+                }
+                GStack_100 = this_00[index];
+                var auStack_b0 = GStack_100;
+                uVar5 = auStack_b0.mType.Equals(MainQuestType.Hidden);
+                if (!uVar5)
+                {
+                    GStack_100 = this_00[index];
+                    iVar2 = GStack_100.mID;
+                    bVar1 = Manager.IsComplete(iVar2);
+                    iVar7 = (iVar7) + (bVar1 ? 1 : 0);
+                }
+                index = (index) + (1);
+            }
+        }
+
 
     }
 }

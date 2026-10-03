@@ -1,7 +1,10 @@
+using Goto;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
+using static GameDefine;
+using static UPSceneManager;
 
 [CanBack]
 public class UI_QuestAchievement_Popup_Detail : BaseSubUI
@@ -85,12 +88,44 @@ public class UI_QuestAchievement_Popup_Detail : BaseSubUI
 
     public void Close()
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_QuestAchievement_Popup_Detail);
+        return;
     }
 
     public void OnGoto()
     {
-        throw new NotImplementedException();
+        UPSceneManager this_00;
+
+        this_00 = UPSceneManager.Instance;
+        this_00.BeginFade(() =>
+        {
+            SceneType UVar2;
+            UPSceneManager this_00;
+            UIManager pUVar3;
+
+            this_00 = UPSceneManager.Instance;
+            UVar2 = this_00.CurrentSceneType;
+            if ((UVar2) == (UPSceneManager.SceneType.Lobby))
+            {
+                pUVar3 = UIManager.Instance;
+                pUVar3.CreateMainUI(UIManager.eMAIN_UI.UI_Lobby);
+            }
+            else
+            {
+                pUVar3 = UIManager.Instance;
+                pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_MainQuest);
+                pUVar3 = UIManager.Instance;
+                pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_Achievement);
+                pUVar3 = UIManager.Instance;
+                pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_TopInfo);
+            }
+            ToMove.Excute((Goto.Type)this.JFNGPHLLBLD, true, this.FPFBMDBOHOH, 0);
+            return;
+        }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+        return;
     }
 
     public void SetData(bool IPDEGEOGDEJ, bool FMJIFECGPAL, string AHFAENKFOJE, string OMLCFKFLPOP, float BHKJKKLIKCO, string LJAHOKOGPHG, string KAENJNPENMG, UIAtlas MHIGNCEKFDC, string OHKPKKHFHNI, string PLKKJMFEJAA, int ODBMLEFAAFB, int DGFPNGNLGBM)

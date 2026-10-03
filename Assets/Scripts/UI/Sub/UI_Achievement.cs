@@ -185,14 +185,66 @@ public class UI_Achievement : BaseSubUI
         return;
     }
 
-    private void UpdateBadge()
+    public void UpdateBadge()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        bool bVar2;
+        int[] pIVar3;
+        GameObject pOVar5;
+        GameObject pGVar6;
+
+        pIVar3 = Quest.Manager.GetArrayCountByWorkType();
+        iVar1 = pIVar3[3];
+        pOVar5 = this.MAAKNEDPEOM;
+        bVar2 = pOVar5 != null;
+        if (bVar2)
+        {
+            pGVar6 = this.MAAKNEDPEOM;
+            bVar2 = (0) < (iVar1);
+            UtilityClass.SetActiveSafe(pGVar6, bVar2);
+            UtilityClass.SetActiveSafe(this.NKFHLOCGAMO, bVar2);
+        }
+        iVar1 = pIVar3[2];
+        pOVar5 = this.DIBEJMIFJCN;
+        bVar2 = pOVar5 != null;
+        if (bVar2)
+        {
+            pGVar6 = this.DIBEJMIFJCN;
+            bVar2 = (0) < (iVar1);
+            UtilityClass.SetActiveSafe(pGVar6, bVar2);
+            UtilityClass.SetActiveSafe(this.FJJJAFPFFIK, bVar2);
+            return;
+        }
+        return;
     }
 
-    private void UpdateContents()
+    public void UpdateContents()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        UIToggle pUVar2;
+
+        pUVar2 = this.ENHJGMOJLHP;
+        bVar1 = pUVar2 != null;
+        if (bVar1)
+        {
+            bVar1 = this.ENHJGMOJLHP.value;
+            if (bVar1)
+            {
+                this.HHJBHHCENOE.UpdateContents();
+            }
+        }
+        pUVar2 = this.MDLOJOPPILH;
+        bVar1 = pUVar2 != null;
+        if (bVar1)
+        {
+            bVar1 = this.MDLOJOPPILH.value;
+            if (bVar1)
+            {
+                this.MLBIGBLMBLN.UpdateContents();
+                return;
+            }
+        }
+        return;
     }
 
     public void Open(WorkType ANCPINIMGLI)

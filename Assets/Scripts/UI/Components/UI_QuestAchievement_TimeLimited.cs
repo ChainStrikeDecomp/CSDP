@@ -97,4 +97,10 @@ public class UI_QuestAchievement_TimeLimited : MonoBehaviour
             return;
         }
     }
+
+    public void UpdateContents()
+    {
+        this.SetVisible(true);
+        return;
+    }
 }

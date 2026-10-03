@@ -423,4 +423,41 @@ public class UI_QuestAchievement_Achievement : MonoBehaviour
         }
         return;
     }
+
+    public void UpdateContents()
+    {
+        int key;
+        bool uVar1;
+        UI_QuestAchievement_Achievement_Slot_Bar this_00;
+        GroupSubject ILIFILGDBCJ;
+        SortedDictionary<int, GroupSubject> this_01;
+
+        this.MakeInfos();
+        if ((this.KILHFNHHFDC) != (null))
+        {
+            var auStack_90 = this.KILHFNHHFDC.GetEnumerator();
+            uVar1 = auStack_90.MoveNext();
+            while (true)
+            {
+                if (!uVar1)
+                {
+                    return;
+                }
+                var auVar2 = auStack_90.Current;
+                var auStack_a0 = auVar2;
+                this_00 = auStack_a0.Value;
+                this_01 = this.EKHHMPLDNCC;
+                auVar2 = auStack_90.Current;
+                auStack_a0 = auVar2;
+                key = auStack_a0.Key;
+                if ((this_01) == (null))
+                {
+                    break;
+                }
+                ILIFILGDBCJ = this_01[key];
+                this_00.Refresh(ILIFILGDBCJ);
+                uVar1 = auStack_90.MoveNext();
+            }
+        }
+    }
 }

@@ -5,6 +5,7 @@ using System.Linq;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
+using static UI_QuestAchievement_Achievement;
 
 public class UI_QuestAchievement_Achievement_Slot_Bar : MonoBehaviour
 {
@@ -172,6 +173,39 @@ public class UI_QuestAchievement_Achievement_Slot_Bar : MonoBehaviour
                 break;
             }
             this_00.Show((this._GLDFJKNIBNC_k__BackingField) != (false));
+            index = (index) + (1);
+        }
+    }
+
+    public void Refresh(GroupSubject ILIFILGDBCJ)
+    {
+        int iVar1;
+        UI_QuestAchievement_Achievement_Slot this_00;
+        int index;
+        QuestArchievementStr GStack_f0;
+        QuestArchievementStr GStack_a8;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.KPAGODBJIKO.Count;
+            if ((iVar1) <= (index))
+            {
+                this.SetGroupInfo();
+                return;
+            }
+            if ((ILIFILGDBCJ.mTableItems) == (null))
+            {
+                break;
+            }
+            iVar1 = ILIFILGDBCJ.mTableItems.Count;
+            if ((index) < (iVar1))
+            {
+                this_00 = this.KPAGODBJIKO[index];
+                GStack_a8 = ILIFILGDBCJ.mTableItems[index];
+                GStack_f0 = GStack_a8;
+                this_00.SetData(GStack_f0);
+            }
             index = (index) + (1);
         }
     }
