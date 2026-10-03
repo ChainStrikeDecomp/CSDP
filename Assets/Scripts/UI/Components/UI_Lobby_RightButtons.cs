@@ -401,7 +401,10 @@ public class UI_Lobby_RightButtons : MonoBehaviour
                     }
                     bVar8 = false;
                 }
-                bVar8 = true;
+                else
+                {
+                    bVar8 = true;
+                }
             }
             else
             {

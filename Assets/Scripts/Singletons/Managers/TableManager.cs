@@ -150,7 +150,7 @@ public class TableManager : MonoSingletonT<TableManager>
     private Dictionary<int, GameDefine.SubTitle> DBHGOGKNFKI;
     private Dictionary<int, GameDefine.SuddenDeathStr> KKBKBGFEMOL;
     private Dictionary<int, GameDefine.SummonInfoStr> DFGAGHCLFJP;
-    private List<GameDefine.TrainingMissionStr> PODCKFOCBDD;
+    public List<GameDefine.TrainingMissionStr> PODCKFOCBDD;
     private List<GameDefine.TutorialTableStr> BLDLCGGNDIO;
     private List<GameDefine.Ultimate_Transcendence> AJMNGHANAEC;
     private List<GameDefine.UpdateNoticeObj> MMEONMLHGCG;
@@ -20269,4 +20269,122 @@ Load_LocalTableData_Binary_Top:
         return this.CNPMFPOFOOB;
     }
 
+    public List<TrainingMissionInfo> GetSortedTrainigMissionInfoByGroupId(int PLBNEMIOIHO)
+    {
+        List<TrainingMissionInfo> pLVar1;
+
+        pLVar1 = Inlined.FUN_016947c8(PLBNEMIOIHO, this);
+        return pLVar1;
+    }
+
+    public bool GetTrainingMissionCanGetRewardByGroupId(int PLBNEMIOIHO)
+    {
+        int iVar1;
+        int iVar2;
+        int index;
+        QuestAchievementObj GStack_c0;
+        TrainingMissionStr GStack_98;
+
+        index = 0;
+        do
+        {
+            iVar2 = this.PODCKFOCBDD.Count;
+            if ((iVar2) <= (index))
+            {
+                return false;
+            }
+            GStack_98 = this.PODCKFOCBDD[index];
+            if ((GStack_98.mGroupId) == (PLBNEMIOIHO))
+            {
+                GStack_98 = this.PODCKFOCBDD[index];
+                iVar2 = GStack_98.mId;
+                GStack_c0 = Quest.Manager.Get_1(WorkType.TrainingMission, iVar2);
+                iVar1 = GStack_c0.mCondition_Value;
+                if ((GStack_c0.mReward_ID) == (0))
+                {
+                    GStack_98 = this.PODCKFOCBDD[index];
+                    if ((GStack_98.mConditionValue) <= (iVar1))
+                    {
+                        return true;
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public List<int> GetTrainingMissionGroupOpenLevel()
+    {
+        bool bVar1;
+        int iVar2;
+        List<int> this_00;
+        int iVar3;
+        TrainingMissionStr GStack_a8;
+
+        this_00 = new();
+        iVar3 = 0;
+        do
+        {
+            var i = iVar3;
+            iVar2 = this.PODCKFOCBDD.Count;
+            if ((iVar2) <= (iVar3))
+            {
+                return this_00;
+            }
+            bVar1 = this_00.Exists((int LGMPNDOONNL) =>
+            {
+                List<TrainingMissionStr> this_00;
+                TrainingMissionStr GStack_78;
+
+                this_00 = this.PODCKFOCBDD;
+                GStack_78 = this_00[i];
+                return (GStack_78.mOpenValue) == (LGMPNDOONNL);
+            });
+            if (!(bVar1))
+            {
+                GStack_a8 = this.PODCKFOCBDD[i];
+                this_00.Add(GStack_a8.mOpenValue);
+            }
+            iVar3 = (i) + (1);
+        } while (true);
+    }
+
+    public int GetTrainingMissionRewardCount_1(int PLBNEMIOIHO)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int index;
+        QuestAchievementObj GStack_d0;
+        TrainingMissionStr GStack_a8;
+
+        index = 0;
+        iVar3 = 0;
+        while (true)
+        {
+            iVar2 = this.PODCKFOCBDD.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            GStack_a8 = this.PODCKFOCBDD[index];
+            if ((GStack_a8.mGroupId) == (PLBNEMIOIHO))
+            {
+                GStack_a8 = this.PODCKFOCBDD[index];
+                iVar2 = GStack_a8.mId;
+                GStack_d0 = Quest.Manager.Get_1(WorkType.TrainingMission, iVar2);
+                iVar1 = GStack_d0.mCondition_Value;
+                if ((GStack_d0.mReward_ID) == (0))
+                {
+                    GStack_a8 = this.PODCKFOCBDD[index];
+                    if ((GStack_a8.mConditionValue) <= (iVar1))
+                    {
+                        iVar3 = (iVar3) + (1);
+                    }
+                }
+            }
+            index = (index) + (1);
+        }
+        return iVar3;
+    }
 }

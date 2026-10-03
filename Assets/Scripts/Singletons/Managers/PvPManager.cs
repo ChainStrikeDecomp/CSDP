@@ -193,4 +193,61 @@ public class PvPManager : MonoSingletonT<PvPManager>
         return this.NKENIOAGGJJ;
     }
 
+    public bool IsSeason()
+    {
+        bool bVar1;
+        double dVar2;
+        SeasonObj GStack_50;
+        TimeSpan local_30;
+        TimeSpan local_28;
+
+        GStack_50 = this.GetCurSeason();
+        local_28 = ServerTimeInfo.TempGetRemainTimeSpan(GStack_50.mStart_time);
+        local_30 = ServerTimeInfo.TempGetRemainTimeSpan(GStack_50.mEnd_time);
+        dVar2 = local_28.Ticks;
+        if ((0.0) <= (dVar2))
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            dVar2 = local_30.Ticks;
+            bVar1 = (0.0) < (dVar2);
+        }
+        return bVar1;
+    }
+
+    public SeasonObj GetCurSeason()
+    {
+        long INDNKFEEBAG;
+        int iVar1;
+        int index;
+        double dVar2;
+        SeasonObj GStack_70;
+        TimeSpan local_48;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.FECJONMKAJJ.Count;
+            if ((iVar1) <= (index))
+            {
+                return new();
+            }
+            GStack_70 = this.FECJONMKAJJ[index];
+            INDNKFEEBAG = GStack_70.mEnd_time;
+            local_48 = ServerTimeInfo.TempGetRemainTimeSpan(INDNKFEEBAG);
+            dVar2 = local_48.Ticks;
+            if ((0.0) < (dVar2))
+            {
+                break;
+            }
+            index = (index) + (1);
+        }
+        if ((this.FECJONMKAJJ) != (null))
+        {
+            return this.FECJONMKAJJ[index];
+        }
+        return new();
+    }
 }

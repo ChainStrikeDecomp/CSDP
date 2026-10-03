@@ -2679,4 +2679,64 @@ public static class Inlined
     {
         return param_1.height;
     }
+
+    internal static List<TrainingMissionInfo> FUN_016947c8(int unaff_w20, TableManager unaff_x21)
+    {
+        var unaff_x19 = new List<TrainingMissionInfo>();
+        var index = 0;
+        do
+        {
+            var iVar4 = unaff_x21.PODCKFOCBDD.Count;
+            if (iVar4 <= index)
+            {
+                unaff_x19.Sort((TrainingMissionInfo AMOPNDFJNNK, TrainingMissionInfo IAPKMNEACKA) =>
+                {
+                    int iVar1;
+                    int iVar2;
+
+                    if ((AMOPNDFJNNK.mIsGetReward) == (false))
+                    {
+                        if ((IAPKMNEACKA.mIsGetReward) != (false))
+                        {
+                            return -(1);
+                        }
+                    }
+                    else if (IAPKMNEACKA.mIsGetReward == false)
+                    {
+                        return 1;
+                    }
+                    iVar1 = AMOPNDFJNNK.mStr.mId;
+                    iVar2 = IAPKMNEACKA.mStr.mId;
+                    if ((iVar2) < (iVar1))
+                    {
+                        return 1;
+                    }
+                    return -((iVar1) < (iVar2) ? 1 : 0);
+                });
+                return unaff_x19;
+            }
+            var x29_a0 = unaff_x21.PODCKFOCBDD[index];
+            if (x29_a0.mGroupId == unaff_w20)
+            {
+                var param_5 = unaff_x21.PODCKFOCBDD[index];
+                iVar4 = param_5.mId;
+                var param_4 = Quest.Manager.Get_1(Quest.Enum.WorkType.TrainingMission, iVar4);
+                var iVar2 = param_4.mReward_ID;
+                var iVar3 = param_4.mCondition_Value;
+                var param_3 = unaff_x21.PODCKFOCBDD[index];
+                var x29_e8 = param_3;
+                var param_2 = unaff_x21.PODCKFOCBDD[index];
+                var bVar1 = param_2.mConditionValue <= iVar3;
+                var param_1 = x29_e8;
+                unaff_x19.Add(new()
+                {
+                    mStr = param_1,
+                    mValue = iVar3,
+                    mIsComplete = bVar1,
+                    mIsGetReward = iVar2 != 0
+                });
+            }
+            index = index + 1;
+        } while (true);
+    }
 }

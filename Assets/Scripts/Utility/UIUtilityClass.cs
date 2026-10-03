@@ -5723,4 +5723,40 @@ public class UIUtilityClass
         ppSVar2 = UIUtilityClass.JAOLPPEGLEM;
         return ppSVar2;
     }
+
+    public static string GetRewardName(RewardTableStr FHPCICGCMNM)
+    {
+        TableManager pTVar2;
+        string pSStack_98;
+
+        var uVar1 = FHPCICGCMNM.mType;
+        if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+        {
+            pTVar2 = TableManager.Instance;
+            var auStack_d8 = pTVar2.GetEquipmentMainTable(FHPCICGCMNM.mRewardID);
+            pSStack_98 = auStack_d8.mNameDesStr;
+        }
+        else
+        {
+            if ((uVar1) == EGAME_GOODS_TYPE.ITEM)
+            {
+                pTVar2 = TableManager.Instance;
+                var auStack_d8 = pTVar2.GetItemInfo(FHPCICGCMNM.mRewardID);
+                pSStack_98 = auStack_d8.mNameStr;
+            }
+            if ((uVar1) == EGAME_GOODS_TYPE.CHAR)
+            {
+                pTVar2 = TableManager.Instance;
+                var auStack_d8 = pTVar2.GetCharacterTable(FHPCICGCMNM.mRewardID);
+                pSStack_98 = auStack_d8.mCharNameStr;
+            }
+            else
+            {
+                pTVar2 = TableManager.Instance;
+                var auStack_d8 = pTVar2.GetGoodsTable(FHPCICGCMNM.mType);
+                pSStack_98 = auStack_d8.mNameDesStr;
+            }
+        }
+        return pSStack_98;
+    }
 }

@@ -87,7 +87,7 @@ public class HttpData_EndDungeon : HttpData_EndBattle_Base
             var param_13 = pDVar2.mID;
             this_02["id"] = param_13;
             this_02["count"] = pDVar2.mValue;
-            this_02["work_type"] = pDVar2.mWorkType;
+            this_02["work_type"] = (int)pDVar2.mWorkType;
             pUVar3_1.Add(this_02);
             unaff_w21 += 1;
         }

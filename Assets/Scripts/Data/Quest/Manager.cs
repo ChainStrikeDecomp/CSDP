@@ -37,80 +37,86 @@ namespace Quest
             pUVar2 = GDCDAPAAKAG["quest_achievement_update_list"] as List<object>;
 
             int index = 0;
-
-            if (pUVar2.Count <= 0)
+            while(true)
             {
-                return;
-            }
-
-            GameDefine.QuestAchievementObj questAchievementObj = new();
-
-            var item = pUVar2[index] as Dictionary<string, object>;
-            questAchievementObj.mID = Convert.ToInt32(item["id"]);
-            questAchievementObj.mType = (WorkType)Convert.ToInt32(item["type"]);
-            questAchievementObj.mReward_ID = Convert.ToInt32(item["reward_id"]);
-            questAchievementObj.mInsert_time = Convert.ToInt32(item["insert_time"]);
-            questAchievementObj.mCondition_Value = Convert.ToInt32(item["condition_value"]);
-            questAchievementObj.mGoalValue = 0;
-
-            var iVar16 = questAchievementObj.mType;
-            if (iVar16 == WorkType.TrainingMission)
-            {
-                GameDefine.TrainingMissionStr trainingMissionStr = TableManager.Instance.GetTrainingMission(questAchievementObj.mID);
-                questAchievementObj.mGoalValue = trainingMissionStr.mConditionValue;
-                questAchievementObj.mCondition_Mode = (HighCond)trainingMissionStr.mConditionMode;
-                questAchievementObj.mCondition_Type = trainingMissionStr.mConditionType;
-            }
-            else if (iVar16 == WorkType.Achievement)
-            {
-                GameDefine.QuestArchievementStr questArchievementStr = Achievenment.Get(questAchievementObj.mID);
-                questAchievementObj.mGoalValue = questArchievementStr.mCondition_Value;
-                questAchievementObj.mCondition_Mode = (HighCond)questArchievementStr.mCondition_Mode;
-                questAchievementObj.mCondition_Type = questArchievementStr.mCondition_Type;
-            }
-            else if (iVar16 == WorkType.Quest)
-            {
-                GameDefine.QuestMainStr questMainStr = Main.Get(questAchievementObj.mID);
-                questAchievementObj.mGoalValue = questMainStr.mCondition_Value;
-                questAchievementObj.mCondition_Mode = (HighCond)questMainStr.mCondition_Mode;
-                questAchievementObj.mCondition_Type = questMainStr.mCondition_Type;
-            }
-
-            var iVar16_ = 0;
-            while (true)
-            {
-                var pLVar17 = GINANJDKLAK;
-                var iVar4 = pLVar17.Count;
-                if (iVar4 <= iVar16_) break;
-
-                var questAchievementObjTemp = pLVar17[iVar16_];
-
-                if (questAchievementObjTemp.mID == questAchievementObj.mID)
+                if (pUVar2.Count <= index)
                 {
-                    var in_stack100 = questAchievementObj;
-                    questAchievementObjTemp = in_stack100;
-                    pLVar17[iVar16_] = questAchievementObjTemp;
                     return;
                 }
-                iVar16_ += 1;
+
+                GameDefine.QuestAchievementObj questAchievementObj = new();
+
+                var item = pUVar2[index] as Dictionary<string, object>;
+                questAchievementObj.mID = Convert.ToInt32(item["id"]);
+                questAchievementObj.mType = (WorkType)Convert.ToInt32(item["type"]);
+                questAchievementObj.mReward_ID = Convert.ToInt32(item["reward_id"]);
+                questAchievementObj.mInsert_time = Convert.ToInt64(item["insert_time"]);
+                questAchievementObj.mCondition_Value = Convert.ToInt32(item["condition_value"]);
+                questAchievementObj.mGoalValue = 0;
+
+                var iVar16 = questAchievementObj.mType;
+                if (iVar16 == WorkType.TrainingMission)
+                {
+                    GameDefine.TrainingMissionStr trainingMissionStr = TableManager.Instance.GetTrainingMission(questAchievementObj.mID);
+                    questAchievementObj.mGoalValue = trainingMissionStr.mConditionValue;
+                    questAchievementObj.mCondition_Mode = (HighCond)trainingMissionStr.mConditionMode;
+                    questAchievementObj.mCondition_Type = trainingMissionStr.mConditionType;
+                }
+                else if (iVar16 == WorkType.Achievement)
+                {
+                    GameDefine.QuestArchievementStr questArchievementStr = Achievenment.Get(questAchievementObj.mID);
+                    questAchievementObj.mGoalValue = questArchievementStr.mCondition_Value;
+                    questAchievementObj.mCondition_Mode = (HighCond)questArchievementStr.mCondition_Mode;
+                    questAchievementObj.mCondition_Type = questArchievementStr.mCondition_Type;
+                }
+                else if (iVar16 == WorkType.Quest)
+                {
+                    GameDefine.QuestMainStr questMainStr = Main.Get(questAchievementObj.mID);
+                    questAchievementObj.mGoalValue = questMainStr.mCondition_Value;
+                    questAchievementObj.mCondition_Mode = (HighCond)questMainStr.mCondition_Mode;
+                    questAchievementObj.mCondition_Type = questMainStr.mCondition_Type;
+                }
+
+                var iVar16_ = 0;
+                var found = false;
+                while (true)
+                {
+                    var pLVar17 = GINANJDKLAK;
+                    var iVar4 = pLVar17.Count;
+                    if (iVar4 <= iVar16_) break;
+
+                    var questAchievementObjTemp = pLVar17[iVar16_];
+
+                    if (questAchievementObjTemp.mID == questAchievementObj.mID)
+                    {
+                        var in_stack100 = questAchievementObj;
+                        questAchievementObjTemp = in_stack100;
+                        pLVar17[iVar16_] = questAchievementObjTemp;
+                        found = true;
+                        break;
+                    }
+                    iVar16_ += 1;
+                }
+
+                if (!found)
+                {
+                    GINANJDKLAK.Add(questAchievementObj);
+
+                    var args = new object[6];
+                    args[0] = questAchievementObj.mID.ToString();
+                    args[1] = questAchievementObj.mCondition_Mode.ToString();
+                    args[2] = questAchievementObj.mCondition_Value.ToString();
+                    args[3] = questAchievementObj.mGoalValue.ToString();
+                    args[4] = questAchievementObj.mReward_ID.ToString();
+                    DateTime DVar12 = ServerTimeInfo.GetTimeStamp(questAchievementObj.mInsert_time, true);
+                    args[5] = DVar12.ToString("yyyy-MM-dd HH:mm:ss");
+
+                    var message = string.Format("[Manager Update-New] : {0} | {1} | {2}/{3} | {4} | {5}", args);
+
+                    LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_NETWORK, 0, null);
+                }
+                index = index + 1;
             }
-
-            GINANJDKLAK.Add(questAchievementObj);
-
-            var args = new object[6];
-            args[0] = questAchievementObj.mID.ToString();
-            args[1] = questAchievementObj.mCondition_Mode.ToString();
-            args[2] = questAchievementObj.mCondition_Value.ToString();
-            args[3] = questAchievementObj.mGoalValue.ToString();
-            args[4] = questAchievementObj.mReward_ID.ToString();
-            DateTime DVar12 = ServerTimeInfo.GetTimeStamp(questAchievementObj.mInsert_time, true);
-            args[5] = DVar12.ToString("yyyy-MM-dd HH:mm:ss");
-
-            var message = string.Format("[Manager Update-New] : {0} | {1} | {2}/{3} | {4} | {5}", args);
-
-            LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_NETWORK, 0, null);
-
-            return;
         }
 
         public static void UpdateLimited(Dictionary<string, object> GDCDAPAAKAG)
