@@ -300,4 +300,9 @@ public class UI_Battle_Boss_Appear : BaseSubUI
         }
         return;
     }
+
+    private void OnDisable()
+    {
+        Debug.Log("aaa");
+    }
 }

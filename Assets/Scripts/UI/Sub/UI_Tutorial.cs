@@ -1401,7 +1401,7 @@ public class UI_Tutorial : BaseSubUI
         KAGLLNMMLAM = pCVar1.mOrder;
         GOMAJNBMHGC = pCVar1.mID;
         this_03 = new(GStack_118.mUserId, GOMAJNBMHGC, KAGLLNMMLAM);
-        // this.AMHMOLPLJAG.mID
+        var tutorial_id = this.AMHMOLPLJAG.mID;
         this_01.SendPacket<HttpData_SetTutorial>(this_03, (GDCDAPAAKAG) =>
         {
             EGAME_GOODS_TYPE uVar1;
@@ -1425,23 +1425,23 @@ public class UI_Tutorial : BaseSubUI
             bVar3 = EditorGameOption.IsValid_HiveModule;
             if (bVar3)
             {
-                iVar7 = this.AMHMOLPLJAG.mID;
+                iVar7 = tutorial_id;
                 if ((iVar7) == (0x8c))
                 {
                     MarketAnalytics.SendEvent(MarketAnalytics.Event.Tutorial_Complete_1);
-                    iVar7 = this.AMHMOLPLJAG.mID;
+                    iVar7 = tutorial_id;
                 }
                 if ((iVar7) == (0xaa))
                 {
                     MarketAnalytics.SendEvent(MarketAnalytics.Event.Tutorial_Complete_2);
-                    iVar7 = this.AMHMOLPLJAG.mID;
+                    iVar7 = tutorial_id;
                 }
                 if ((iVar7) == (0xbe))
                 {
                     MarketAnalytics.SendEvent(MarketAnalytics.Event.Tutorial_Complete_3);
                 }
             }
-            if (this.AMHMOLPLJAG.mID == (99))
+            if (tutorial_id == (99))
             {
                 Flag.IsEndedOpenningBattle = true;
             }

@@ -20387,4 +20387,23 @@ Load_LocalTableData_Binary_Top:
         }
         return iVar3;
     }
+
+    public List<GuardianMissionStr> GetGurardianMissionList(int EGLHNEONNIE, int CNGBHGMMELO)
+    {
+        List<GuardianMissionStr> pLVar1;
+
+        var setID = EGLHNEONNIE;
+        var groupID = CNGBHGMMELO;
+        pLVar1 = this.CLLPIFMECPA;
+        pLVar1 = pLVar1.FindAll((LBMMGPPOFME) =>
+        {
+            if ((LBMMGPPOFME.mSetID == setID) && ((groupID == 0 || (LBMMGPPOFME.mGroupID == groupID))))
+            {
+                return true;
+            }
+            return false;
+        });
+        return pLVar1;
+    }
+
 }

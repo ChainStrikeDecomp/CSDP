@@ -2739,4 +2739,56 @@ public static class Inlined
             index = index + 1;
         } while (true);
     }
+
+    internal static bool FUN_01a26d18(GuardianMissionInfo param_1)
+    {
+        if (param_1.mCanReward != false)
+        {
+            return param_1.mRewardPoint <= param_1.mCurrentPoint;
+        }
+        return false;
+    }
+
+    public static bool FUN_01a273b4(GuardianMissionStr param_1)
+    {
+        bool bVar1;
+        bool uVar2;
+
+        uVar2 = Inlined.FUN_01a272d4(param_1);
+        if ((!uVar2) || (Inlined.FUN_01a272d4(param_1) && param_1.mRewardIdToServer != 0))
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            bVar1 = (param_1.mConditionValue) <= (param_1.mProgressValueToServer);
+        }
+        return bVar1;
+    }
+
+    public static bool FUN_01a27404(GuardianMissionStr param_1)
+    {
+        bool bVar1;
+        bool uVar2;
+
+        uVar2 = Inlined.FUN_01a272d4(param_1);
+        if (!uVar2)
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            bVar1 = (param_1.mRewardIdToServer) != (0);
+        }
+        return bVar1;
+    }
+
+    public static bool FUN_01a272d4(GuardianMissionStr param_1)
+    {
+        bool uVar1;
+
+        uVar1 = param_1.Equals(new GuardianMissionStr());
+        return !uVar1;
+    }
+
 }
