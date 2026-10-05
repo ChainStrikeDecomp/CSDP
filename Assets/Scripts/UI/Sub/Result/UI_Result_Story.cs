@@ -387,8 +387,7 @@ public class UI_Result_Story : Base_UI_Result // TypeDefIndex: 7917
             pTVar7 = TableManager.Instance;
             pGVar4 = GameInfo.Instance;
             var auStack_1b8_1 = pGVar4.CurrentChapter;
-            local_2a8 = pTVar7.GetSeasonalSchedule(4, (auStack_1b8_1.mChapter_button) + (1));
-            var local_c0 = local_2a8;
+            var local_c0 = pTVar7.GetSeasonalSchedule(4, (auStack_1b8_1.mChapter_button) + (1));
             pTVar7 = TableManager.Instance;
             var local_2e0 = local_c0;
             bVar2 = pTVar7.IsSeasonOpened_LocalTime(local_2e0);

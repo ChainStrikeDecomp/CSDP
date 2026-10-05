@@ -231,10 +231,10 @@ public class UI_Result_Sub_RepeatBattle : MonoBehaviour
         return;
     }
 
-    internal bool IsCheckedRepeatBattle()
+    public bool IsCheckedRepeatBattle()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        bVar1 = this.MOKNJOMKKFL.value;
+        return bVar1;
     }
-
-
 }

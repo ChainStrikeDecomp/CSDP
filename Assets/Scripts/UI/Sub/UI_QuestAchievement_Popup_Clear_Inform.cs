@@ -137,11 +137,59 @@ public class UI_QuestAchievement_Popup_Clear_Inform : BaseSubUI
 
     public void ConfirmQuest()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_00;
+        string NIALLLEJJJA;
+        UIManager pUVar3;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_MainQuest");
+        if (bVar1)
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+            return;
+        }
+        pUVar3 = UIManager.Instance;
+        pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_MainQuest);
+        pUVar3 = UIManager.Instance;
+        pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_QuestAchievement_Popup_Clear_Inform);
+        pUVar3 = UIManager.Instance;
+        pUVar3.DeleteSubUI(UIManager.eSUB_UI.UI_TopInfo);
+        return;
     }
 
     public void ReqReward()
     {
-        throw new NotImplementedException();
+        int DACPJPKFMAG;
+        string GKPINPJNDFO;
+
+        this.Close();
+        DACPJPKFMAG = this.POBJMKBIGHN;
+        GKPINPJNDFO = this.HFBGOCEAHLD.text;
+        Quest.Manager.ReqReward(DACPJPKFMAG, GKPINPJNDFO);
+        return;
+    }
+
+    public void Close()
+    {
+        TweenPosition this_00;
+
+        this.CMNJNAKDDFL.PlayReverse();
+        this_00 = this.CMNJNAKDDFL;
+        this_00.AddOnFinished(() =>
+        {
+            UIManager pUVar1;
+
+            pUVar1 = UIManager.Instance;
+            pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_QuestAchievement_Popup_Clear_Inform);
+            pUVar1 = UIManager.Instance;
+            pUVar1.DeleteSubUI(UIManager.eSUB_UI.UI_TopInfo);
+            return;
+        });
+        return;
     }
 }

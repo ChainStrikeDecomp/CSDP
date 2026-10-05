@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using Tutorial;
@@ -178,7 +179,400 @@ public class Base_UI_Result : BaseSubUI
 
     public void ClickReGame()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        System.DayOfWeek NDHDPAFBIAI;
+        int iVar3;
+        GameInfo pGVar4;
+        TableManager pTVar5;
+        BattleRule this_00;
+        UserInfo pUVar6;
+        string pSVar7;
+        CommonMessageBox pCVar8;
+        string pSVar9;
+        string ppSVar12;
+        List<InnerDungeonLimitTalbeStr> pLVar15;
+        DungeonLimitTalbeStr GVar17;
+        Action<UI_MessageBox.Action> pAVar14;
+
+        this.DisableButtons();
+        bVar2 = UIUtilityClass.IsEnoughTicket();
+        if (!(bVar2))
+        {
+            UIUtilityClass.ShowNotEnoughTicket(this.SetCurTicket);
+            return;
+        }
+        bVar2 = this.IsEnoughLimit();
+        if (bVar2)
+        {
+            bVar2 = UIUtilityClass.IsEnoughEquipSlot(EQUIPMENT_TYPE.EQUIP, 1);
+            if (bVar2)
+            {
+                bVar2 = UIUtilityClass.IsEnoughEquipSlot(EQUIPMENT_TYPE.RELIC, 1);
+                if (bVar2)
+                {
+                    bVar2 = UIUtilityClass.IsEnoughSlot(1);
+                    if (bVar2)
+                    {
+                        pGVar4 = GameInfo.Instance;
+                        var auStack_230 = pGVar4.CurrentChapter;
+                        if ((auStack_230.mType) != ChapterType.Event)
+                        {
+                            this_00 = BattleRule.Instance;
+                            this_00.NotifyEnd_BattleResult();
+                            Flag.EnumBattleResult = EBATTLE_RESULT_TYPE.NONE;
+                            pUVar6 = UserInfo.Instance;
+                            pUVar6.mFriendRepObj = new();
+                            pGVar4 = GameInfo.Instance;
+                            bVar2 = pGVar4.IsPlayingRepeatBattle();
+                            if (bVar2)
+                            {
+                                this.SendEquipDismantle(() =>
+                                {
+                                    this.SendEquipSell(() =>
+                                    {
+                                        this.SendFriendList(this.SendStartDungeon);
+                                        return;
+                                    });
+                                    return;
+                                });
+                                return;
+                            }
+                            this.SendStartDungeon();
+                            return;
+                        }
+                        var DStack_68 = ServerTimeInfo.GetServerCurrentTime(true);
+                        pTVar5 = TableManager.Instance;
+                        pGVar4 = GameInfo.Instance;
+                        auStack_230 = pGVar4.CurrentChapter;
+                        NDHDPAFBIAI = Inlined.FUN_013a5800(DStack_68);
+                        var auStack_e0 = pTVar5.GetSeasonalScheduleByStartDay(auStack_230.mSeasonal_schedule, NDHDPAFBIAI);
+                        if ((auStack_e0.mId) != (0))
+                        {
+                            pTVar5 = TableManager.Instance;
+                            var auStack_110 = auStack_e0;
+                            bVar2 = pTVar5.IsSeasonOpened_LocalTime(auStack_110);
+                            if (bVar2)
+                            {
+                                this_00 = BattleRule.Instance;
+                                this_00.NotifyEnd_BattleResult();
+                                Flag.EnumBattleResult = EBATTLE_RESULT_TYPE.NONE;
+                                pUVar6 = UserInfo.Instance;
+                                pUVar6.mFriendRepObj = new();
+                                pGVar4 = GameInfo.Instance;
+                                bVar2 = pGVar4.IsPlayingRepeatBattle();
+                                if (bVar2)
+                                {
+                                    this.SendEquipDismantle(() =>
+                                    {
+                                        this.SendEquipSell(() =>
+                                        {
+                                            this.SendFriendList(this.SendStartDungeon);
+                                            return;
+                                        });
+                                        return;
+                                    });
+                                    return;
+                                }
+                                this.SendStartDungeon();
+                                return;
+                            }
+                        }
+                        pCVar8 = CommonMessageBox.Instance;
+                        pTVar5 = TableManager.Instance;
+                        pSVar9 = pTVar5.GetDescription("cronous_tower_txt_20");
+                        pSVar7 = string.Empty;
+                        pAVar14 = (UI_MessageBox.Action JPJMAICOPIE) =>
+                        {
+                            bool bVar1;
+                            GameInfo pGVar2;
+
+                            pGVar2 = GameInfo.Instance;
+                            bVar1 = pGVar2.IsPlayingRepeatBattle();
+                            if (!(bVar1))
+                            {
+                                return;
+                            }
+                            pGVar2 = GameInfo.Instance;
+                            pGVar2.ShowRepeatBattleReward();
+                            pGVar2 = GameInfo.Instance;
+                            pGVar2.InitRepeatBattle();
+                            return;
+                        };
+                        pCVar8.ShowOk(pSVar9, pSVar7, pSVar7, pAVar14);
+                        return;
+                    }
+                    pTVar5 = TableManager.Instance;
+                    pSVar7 = pTVar5.GetDescription("common_msg0013");
+                    pCVar8 = CommonMessageBox.Instance;
+                    pSVar9 = String.Empty;
+                    pAVar14 = (UI_MessageBox.Action HAIGDEJKPGC) =>
+                    {
+                        if ((HAIGDEJKPGC) == (UI_MessageBox.Action.Yes))
+                        {
+                            this.GotoCharacter(0, 0);
+                            return;
+                        }
+                        return;
+                    };
+                }
+                else
+                {
+                    pTVar5 = TableManager.Instance;
+                    pSVar7 = pTVar5.GetDescription("common_msg0049");
+                    pCVar8 = CommonMessageBox.Instance;
+                    pSVar9 = String.Empty;
+                    pAVar14 = (UI_MessageBox.Action HAIGDEJKPGC) =>
+                    {
+                        if ((HAIGDEJKPGC) == (UI_MessageBox.Action.Yes))
+                        {
+                            this.GotoCharacter(2, 1);
+                            return;
+                        }
+                        return;
+                    };
+                }
+            }
+            else
+            {
+                pTVar5 = TableManager.Instance;
+                pSVar7 = pTVar5.GetDescription("common_msg0014");
+                pCVar8 = CommonMessageBox.Instance;
+                pSVar9 = String.Empty;
+                pAVar14 = (UI_MessageBox.Action HAIGDEJKPGC) =>
+                {
+                    if ((HAIGDEJKPGC) == (UI_MessageBox.Action.Yes))
+                    {
+                        this.GotoCharacter(2, 0);
+                        return;
+                    }
+                    return;
+                };
+            }
+            pCVar8.ShowYesNo(pSVar7, pSVar9, pSVar9, pAVar14);
+            return;
+        }
+        pGVar4 = GameInfo.Instance;
+        var auStack_230_00 = pGVar4.CurrentChapter;
+        if ((auStack_230_00.mType) == ChapterType.Equipment)
+        {
+            pGVar4 = GameInfo.Instance;
+            var auStack_230_01 = pGVar4.CurrentStage;
+            if ((auStack_230_01.mTicket_type) == EGAME_GOODS_TYPE.PVE_TICKET)
+            {
+                pGVar4 = GameInfo.Instance;
+                auStack_230_00 = pGVar4.CurrentChapter;
+                if ((auStack_230_00.mType) == ChapterType.Awaken_Material || (auStack_230_00.mType) == ChapterType.Evolution_Material || (auStack_230_00.mType) == ChapterType.Legend_Material)
+                {
+                    pTVar5 = TableManager.Instance;
+                    pGVar4 = GameInfo.Instance;
+                    auStack_230_00 = pGVar4.CurrentChapter;
+                    GVar17 = pTVar5.GetDungeonLimitTable(auStack_230_00.mDungeonLimitId);
+                    var dungeonLimitTable = GVar17;
+                    pUVar6 = UserInfo.Instance;
+                    var auStack_e0 = pUVar6.GetDungeonEnterLimitObj(dungeonLimitTable.id);
+                    if ((auStack_e0.mId) == (0))
+                    {
+                        return;
+                    }
+                    if ((auStack_e0.mId) == (10000))
+                    {
+                        return;
+                    }
+                    if ((0) < (auStack_e0.mLimitCount))
+                    {
+                        return;
+                    }
+                    iVar3 = dungeonLimitTable.list.Count;
+                    if ((auStack_e0.mPurchaseCount) < (iVar3))
+                    {
+                        var listIndex = auStack_e0.mPurchaseCount;
+                        pGVar4 = GameInfo.Instance;
+                        auStack_230_00 = pGVar4.CurrentChapter;
+                        if ((auStack_230_00.mType) == ChapterType.Awaken_Material)
+                        {
+                            pTVar5 = TableManager.Instance;
+                            ppSVar12 = "dungeon_popup_txt_04";
+                        }
+                        else
+                        {
+                            pTVar5 = TableManager.Instance;
+                            ppSVar12 = "dungeon_popup_txt_05";
+                        }
+                        pSVar9 = pTVar5.GetDescription(ppSVar12);
+                        pCVar8 = CommonMessageBox.Instance;
+                        pLVar15 = dungeonLimitTable.list;
+                        var auStack_230_02 = pLVar15[listIndex];
+                        var iStack_a4 = auStack_230_02.enterLimit;
+                        pLVar15 = dungeonLimitTable.list;
+                        var auStack_e0_01 = pLVar15[listIndex];
+                        var iStack_a8 = auStack_e0_01.price;
+                        pLVar15 = dungeonLimitTable.list;
+                        iVar3 = pLVar15.Count;
+                        var iStack_ac = (iVar3) - (auStack_e0_01.purchaseLimit);
+                        pSVar7 = UtilityClass.StrFormat_2(pSVar9, iStack_a4, iStack_a8, iStack_ac);
+                        pSVar9 = string.Empty;
+                        pCVar8.ShowYesNo(pSVar7, pSVar9, pSVar9, (UI_MessageBox.Action JPJMAICOPIE) =>
+                        {
+                            bool bVar2;
+                            NetworkManager this_00;
+                            GameInfo this_01;
+                            HttpData_SetDungeonEnterLimitReset this_02;
+                            List<InnerDungeonLimitTalbeStr> pLVar3;
+                            InnerDungeonLimitTalbeStr GStack_58;
+
+                            if ((JPJMAICOPIE) == (UI_MessageBox.Action.Yes))
+                            {
+                                pLVar3 = dungeonLimitTable.list;
+                                var auStack_150 = pLVar3[listIndex];
+                                var bVar1 = auStack_150.goodsType;
+                                pLVar3 = dungeonLimitTable.list;
+                                GStack_58 = pLVar3[listIndex];
+                                bVar2 = UIUtilityClass.IsEnoughGoods(bVar1, GStack_58.price);
+                                if (bVar2)
+                                {
+                                    this_00 = NetworkManager.Instance;
+                                    this_01 = GameInfo.Instance;
+                                    var auStack_150_00 = this_01.CurrentStage;
+                                    this_02 = new(auStack_150_00.mID);
+                                    this_00.SendPacket<HttpData_SetDungeonEnterLimitReset>(this_02, (Dictionary<string, object> KPKFOPLHEJN) =>
+                                    {
+                                        UserInfo this_00;
+                                        this_00 = UserInfo.Instance;
+                                        this_00.AddDungeonEnterLimit(KPKFOPLHEJN);
+                                        return;
+                                    }, true);
+                                }
+                                else
+                                {
+                                    pLVar3 = dungeonLimitTable.list;
+                                    auStack_150 = pLVar3[listIndex];
+                                    UIUtilityClass.ShowNotEnoughGoodsPopup(auStack_150.goodsType, null, null);
+                                }
+                            }
+                            return;
+                        });
+                        return;
+                    }
+                    pCVar8 = CommonMessageBox.Instance;
+                }
+                pTVar5 = TableManager.Instance;
+                ppSVar12 = "dungeon_popup_txt_03";
+            }
+            else
+            {
+                pCVar8 = CommonMessageBox.Instance;
+                pTVar5 = TableManager.Instance;
+                ppSVar12 = "advanced_dunegeon_04";
+            }
+        }
+        else
+        {
+            pGVar4 = GameInfo.Instance;
+            auStack_230_00 = pGVar4.CurrentChapter;
+            if ((auStack_230_00.mType) == ChapterType.Awaken_Material || (auStack_230_00.mType) == ChapterType.Evolution_Material || (auStack_230_00.mType) == ChapterType.Legend_Material)
+            {
+                pTVar5 = TableManager.Instance;
+                pGVar4 = GameInfo.Instance;
+                auStack_230_00 = pGVar4.CurrentChapter;
+                GVar17 = pTVar5.GetDungeonLimitTable(auStack_230_00.mDungeonLimitId);
+                var dungeonLimitTable = GVar17;
+                pUVar6 = UserInfo.Instance;
+                var auStack_e0 = pUVar6.GetDungeonEnterLimitObj(dungeonLimitTable.id);
+                if ((auStack_e0.mId) == (0))
+                {
+                    return;
+                }
+                if ((auStack_e0.mId) == (10000))
+                {
+                    return;
+                }
+                if ((0) < (auStack_e0.mLimitCount))
+                {
+                    return;
+                }
+                iVar3 = dungeonLimitTable.list.Count;
+                if ((auStack_e0.mPurchaseCount) < (iVar3))
+                {
+                    var listIndex = auStack_e0.mPurchaseCount;
+                    pGVar4 = GameInfo.Instance;
+                    auStack_230_00 = pGVar4.CurrentChapter;
+                    if ((auStack_230_00.mType) == ChapterType.Awaken_Material)
+                    {
+                        pTVar5 = TableManager.Instance;
+                        ppSVar12 = "dungeon_popup_txt_04";
+                    }
+                    else
+                    {
+                        pTVar5 = TableManager.Instance;
+                        ppSVar12 = "dungeon_popup_txt_05";
+                    }
+                    pSVar9 = pTVar5.GetDescription(ppSVar12);
+                    pCVar8 = CommonMessageBox.Instance;
+                    pLVar15 = dungeonLimitTable.list;
+                    var auStack_230_01 = pLVar15[listIndex];
+                    var iStack_a4 = auStack_230_01.enterLimit;
+                    pLVar15 = dungeonLimitTable.list;
+                    var auStack_e0_01 = pLVar15[listIndex];
+                    var iStack_a8 = auStack_e0_01.price;
+                    pLVar15 = dungeonLimitTable.list;
+                    iVar3 = pLVar15.Count;
+                    var iStack_ac = (iVar3) - (auStack_e0_01.purchaseLimit);
+                    pSVar7 = UtilityClass.StrFormat_2(pSVar9, iStack_a4, iStack_a8, iStack_ac);
+                    pSVar9 = string.Empty;
+                    pCVar8.ShowYesNo(pSVar7, pSVar9, pSVar9, (UI_MessageBox.Action JPJMAICOPIE) =>
+                    {
+                        bool bVar2;
+                        NetworkManager this_00;
+                        GameInfo this_01;
+                        HttpData_SetDungeonEnterLimitReset this_02;
+                        List<InnerDungeonLimitTalbeStr> pLVar3;
+                        InnerDungeonLimitTalbeStr auStack_150;
+                        InnerDungeonLimitTalbeStr GStack_58;
+
+                        if ((JPJMAICOPIE) == (UI_MessageBox.Action.Yes))
+                        {
+                            pLVar3 = dungeonLimitTable.list;
+                            auStack_150 = pLVar3[listIndex];
+                            var uVar1 = auStack_150.goodsType;
+                            pLVar3 = dungeonLimitTable.list;
+                            GStack_58 = pLVar3[listIndex];
+                            bVar2 = UIUtilityClass.IsEnoughGoods(uVar1, GStack_58.price);
+                            if (bVar2)
+                            {
+                                this_00 = NetworkManager.Instance;
+                                this_01 = GameInfo.Instance;
+                                var auStack_150_00 = this_01.CurrentStage;
+                                this_02 = new(auStack_150_00.mID);
+                                this_00.SendPacket<HttpData_SetDungeonEnterLimitReset>(this_02, (Dictionary<string, object> KPKFOPLHEJN) =>
+                                {
+                                    UserInfo this_00;
+                                    this_00 = UserInfo.Instance;
+                                    this_00.AddDungeonEnterLimit(KPKFOPLHEJN);
+                                    return;
+                                }, true);
+                            }
+                            else
+                            {
+                                pLVar3 = dungeonLimitTable.list;
+                                auStack_150 = pLVar3[listIndex];
+                                UIUtilityClass.ShowNotEnoughGoodsPopup(auStack_150.goodsType, null, null);
+                            }
+                        }
+                        return;
+                    });
+                    return;
+                }
+                pCVar8 = CommonMessageBox.Instance;
+            }
+            pTVar5 = TableManager.Instance;
+            ppSVar12 = "dungeon_popup_txt_03";
+        }
+        pSVar9 = pTVar5.GetDescription(ppSVar12);
+        pAVar14 = null;
+        pSVar7 = string.Empty;
+        pCVar8 = CommonMessageBox.Instance;
+        pCVar8.ShowOk(pSVar9, pSVar7, pSVar7, pAVar14);
+        return;
     }
 
     public void ClickRetry()
@@ -835,6 +1229,223 @@ public class Base_UI_Result : BaseSubUI
         }
         pGVar1 = GameInfo.Instance;
         pGVar1.SellRepeatReward_Equip(ACNMKHLKKMF);
+        return;
+    }
+
+    public bool IsEnoughLimit()
+    {
+        bool bVar1;
+        GameInfo pGVar2;
+        TableManager pTVar3;
+        UserInfo pUVar4;
+        DungeonLimitTalbeStr GVar5;
+        DungeonEnterLimitLogObj GStack_140;
+
+        pGVar2 = GameInfo.Instance;
+        var auStack_128 = pGVar2.CurrentChapter;
+        if ((auStack_128.mType) == ChapterType.Equipment)
+        {
+            pGVar2 = GameInfo.Instance;
+            var auStack_128_00 = pGVar2.CurrentStage;
+            if ((auStack_128_00.mTicket_type) != EGAME_GOODS_TYPE.PVE_TICKET)
+            {
+                pTVar3 = TableManager.Instance;
+                GVar5 = pTVar3.GetDungeonLimitTable(21000);
+                pUVar4 = UserInfo.Instance;
+                var auStack_128_01 = pUVar4.GetDungeonEnterLimitObj(GVar5.id);
+                GStack_140 = auStack_128_01;
+                if ((((GStack_140.mId) == (0)) || ((GStack_140.mId) == (10000))) || ((0) < (GStack_140.mLimitCount)))
+                {
+                    bVar1 = true;
+                }
+                else
+                {
+                    bVar1 = false;
+                }
+                return bVar1;
+            }
+        }
+        pTVar3 = TableManager.Instance;
+        pGVar2 = GameInfo.Instance;
+        auStack_128 = pGVar2.CurrentChapter;
+        GVar5 = pTVar3.GetDungeonLimitTable(auStack_128.mDungeonLimitId);
+        pUVar4 = UserInfo.Instance;
+        GStack_140 = pUVar4.GetDungeonEnterLimitObj(GVar5.id);
+        if ((((GStack_140.mId) == (0)) || ((GStack_140.mId) == (10000))) || ((0) < (GStack_140.mLimitCount)))
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            bVar1 = false;
+        }
+        return bVar1;
+    }
+
+    public void SendStartDungeon()
+    {
+        int iVar1;
+        List<int> this_00;
+        UserInfo pUVar2;
+        List<ArrangedChar> this_01;
+        NetworkManager this_02;
+        GameInfo this_03;
+        HttpData_StartDungeon this_04;
+        int index;
+        FriendRepresentativeObj GStack_388;
+        StageStr GStack_158;
+
+        this_00 = new();
+        pUVar2 = UserInfo.Instance;
+        this_01 = pUVar2.LoadArrangedChars(false);
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_01.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            var auStack_270 = this_01[index];
+            if ((auStack_270.mIsFriend) == (false))
+            {
+                auStack_270 = this_01[index];
+                if ((auStack_270.mIsNexus) == (false))
+                {
+                    auStack_270 = this_01[index];
+                    this_00.Add(auStack_270.mCharObj.mUID);
+                }
+            }
+            index = (index) + (1);
+        }
+        this_02 = NetworkManager.Instance;
+        this_03 = GameInfo.Instance;
+        GStack_158 = this_03.CurrentStage;
+        pUVar2 = UserInfo.Instance;
+        var auStack_270_00 = pUVar2.mFriendRepObj;
+        pUVar2 = UserInfo.Instance;
+        GStack_388 = pUVar2.mFriendRepObj;
+        this_04 = new(GStack_158.mID, auStack_270_00.mUser_id, GStack_388.mCharObj.mUID, this_00);
+        this_02.SendPacket<HttpData_StartDungeon>(this_04, (Dictionary<string, object> IHDIMAPMCNH) =>
+        {
+            bool bVar3;
+            GameInfo pGVar4;
+            Dictionary<string, object> HHHAAPFAKPI;
+            UIManager this_00;
+            UPSceneManager this_01;
+            UI_Result_Sub_RepeatBattle pUVar5;
+            ChapterStr GStack_b8;
+
+            bVar3 = IHDIMAPMCNH.ContainsKey("dungeon_stage_info");
+            if (bVar3)
+            {
+                pGVar4 = GameInfo.Instance;
+                HHHAAPFAKPI = IHDIMAPMCNH["dungeon_stage_info"] as Dictionary<string, object>;
+                pGVar4.UpdateClearedStage(HHHAAPFAKPI);
+            }
+            this_00 = UIManager.Instance;
+            this_00.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+            this_01 = UPSceneManager.Instance;
+            if ((this_01) != (null))
+            {
+                this_01.ChangeScene(UPSceneManager.SceneType.BattleLoading, false, null);
+                pGVar4 = GameInfo.Instance;
+                GStack_b8 = pGVar4.CurrentChapter;
+                if ((GStack_b8.mType) == ChapterType.Cronous)
+                {
+                    pGVar4 = GameInfo.Instance;
+                    bVar3 = pGVar4.IsPlayingCronusSeriesBattle();
+                    if (!(bVar3))
+                    {
+                        pUVar5 = this.HBIILPJGMLF;
+                        bVar3 = pUVar5 != null;
+                        if (bVar3)
+                        {
+                            bVar3 = this.HBIILPJGMLF.IsCheckedRepeatBattle();
+                            if (bVar3)
+                            {
+                                pGVar4 = GameInfo.Instance;
+                                pGVar4.StartCronusSeriesBattle();
+                            }
+                            else
+                            {
+                                bVar3 = UIUtilityClass.IsValidCronousSeriesBattle(0);
+                                if (bVar3)
+                                {
+                                    pGVar4 = GameInfo.Instance;
+                                    pGVar4.TurnOffCronusSeriesBattle();
+                                }
+                            }
+                        }
+                    }
+                }
+                else
+                {
+                    pGVar4 = GameInfo.Instance;
+                    GStack_b8 = pGVar4.CurrentChapter;
+                    if ((0) < (GStack_b8.mBattle_repeat))
+                    {
+                        pGVar4 = GameInfo.Instance;
+                        bVar3 = pGVar4.IsPlayingRepeatBattle();
+                        if (!(bVar3))
+                        {
+                            pUVar5 = this.HBIILPJGMLF;
+                            bVar3 = pUVar5 != null;
+                            if (bVar3)
+                            {
+                                bVar3 = this.HBIILPJGMLF.IsCheckedRepeatBattle();
+                                if (bVar3)
+                                {
+                                    pGVar4 = GameInfo.Instance;
+                                    pGVar4.StartRepeatBattle();
+                                    pGVar4 = GameInfo.Instance;
+                                    pGVar4.DiscountRepeatBattle();
+                                }
+                                else
+                                {
+                                    bVar3 = UIUtilityClass.IsValidRepeatStage();
+                                    if (bVar3)
+                                    {
+                                        pGVar4 = GameInfo.Instance;
+                                        pGVar4.TurnOffRepeatBattle();
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                return;
+            }
+        }, true);
+        return;
+    }
+
+    public void SendFriendList(Action ACNMKHLKKMF)
+    {
+        GameInfo this_01;
+        NetworkManager this_02;
+        HttpData_FriendRepresentativeList BMNGCPCMGPJ;
+        SaveData_RepeatOption GVar1;
+        
+        var onFinish = ACNMKHLKKMF;
+        this_01 = GameInfo.Instance;
+        GVar1 = this_01.LoadRepeatOption();
+        if (GVar1.mUseFriend == false)
+        {
+            if (onFinish != (null))
+            {
+                onFinish.Invoke();
+                return;
+            }
+            return;
+        }
+        this_02 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new();
+        this_02.SendPacket<HttpData_FriendRepresentativeList>(BMNGCPCMGPJ, (_) =>
+        {
+            // Base_UI_Result_c_DisplayClass27_0__SendFriendList_b__0
+            throw new NotImplementedException();
+        }, true);
         return;
     }
 
