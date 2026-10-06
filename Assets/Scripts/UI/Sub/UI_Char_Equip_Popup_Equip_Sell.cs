@@ -144,10 +144,10 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
         this.DKNHFFOAHLN = pGVar11;
         pTVar3 = pTVar3.Find("Group_Check_List/Group_List");
         this.CHBCLNIDENB.Clear();
-        iVar18 = -(0x1c);
+        iVar18 = 0;
         do
         {
-            key = (iVar18) + (0x1c);
+            key = iVar18;
             iVar2 = pTVar3.childCount;
             if ((iVar2) <= (key))
             {
@@ -159,7 +159,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                 this.Load();
                 return;
             }
-            iStack_64 = (iVar18) + (0x1d);
+            iStack_64 = iVar18 + 1;
             pSVar7 = string.Format("Toggle{0:D2}", iStack_64);
             pTVar4 = pTVar3.Find(pSVar7);
             var pOVar12 = pTVar4.GetComponent<UIToggle>();
@@ -267,7 +267,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     pTVar4 = pTVar4.Find("Background/Label_Num");
                     pUVar5 = pTVar4.GetComponent<UILabel>();
                     pTVar6 = TableManager.Instance;
-                    iStack_64 = (iVar18) + (0x11);
+                    iStack_64 = iVar18 - 11;
                     pSVar7 = string.Format("equipment_quality_{0:D4}", iStack_64);
                     pSVar7 = pTVar6.GetDescription(pSVar7);
                     pUVar5.text = pSVar7;
@@ -314,7 +314,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     pTVar4 = toggle.transform;
                     pTVar4 = pTVar4.Find("Background/Icon");
                     DECODEPLDBM = pTVar4.GetComponent<UISprite>();
-                    UIUtilityClass.SetSprite_EquipSetOption(DECODEPLDBM, (EEQUIPMENT_SET_TYPE)((iVar18) + (0xd))); // (iVar18) + (0x10d)???? -- i suspect +0xd since the inner func clamps to 0xff
+                    UIUtilityClass.SetSprite_EquipSetOption(DECODEPLDBM, (EEQUIPMENT_SET_TYPE)(iVar18 - 15));
                     var GKMEFHBPPKM = toggle.onChange;
                     EventDelegate.Set(GKMEFHBPPKM, () =>
                     {
@@ -359,7 +359,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     pTVar4 = pTVar4.Find("Background/Label_Num");
                     pUVar5 = pTVar4.GetComponent<UILabel>();
                     pTVar6 = TableManager.Instance;
-                    iStack_64 = iVar18;
+                    iStack_64 = iVar18 - 28;
                     pSVar7 = string.Format("equip_main_option_{0:D2}", iStack_64);
                     pSVar7 = pTVar6.GetDescription(pSVar7);
                     pUVar5.text = pSVar7;
@@ -518,7 +518,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     bVar1 = (BGPFPBHEKJL.mIsLock) == (0);
                 }
                 return bVar1;
-            }; ;
+            };
         }
         if ((LCGDOCKGKMG) == (2))
         {
@@ -535,7 +535,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     bVar1 = (BGPFPBHEKJL.mIsLock) == (0);
                 }
                 return bVar1;
-            }; ;
+            };
         }
         if ((LCGDOCKGKMG) == (3))
         {
@@ -552,7 +552,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     bVar1 = (BGPFPBHEKJL.mIsLock) == (0);
                 }
                 return bVar1;
-            }; ;
+            };
         }
         if ((LCGDOCKGKMG) == (4))
         {
@@ -569,7 +569,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     bVar1 = (BGPFPBHEKJL.mIsLock) == (0);
                 }
                 return bVar1;
-            }; ;
+            };
         }
         if ((LCGDOCKGKMG) == (5))
         {
@@ -586,13 +586,13 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     bVar1 = (BGPFPBHEKJL.mIsLock) == (0);
                 }
                 return bVar1;
-            }; ;
+            };
         }
-        if ((LCGDOCKGKMG) < (6) || (0xb) < (LCGDOCKGKMG))
+        if (11 < (LCGDOCKGKMG))
         {
-            if ((0xb) < (LCGDOCKGKMG))
+            if (11 < (LCGDOCKGKMG))
             {
-                if ((LCGDOCKGKMG) < (0x11))
+                if ((LCGDOCKGKMG) < 17)
                 {
                     return (BGPFPBHEKJL) =>
                     {
@@ -607,11 +607,11 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                             pIVar2 = BGPFPBHEKJL.mSub_opt_value_list;
                             if (bVar1)
                             {
-                                bVar1 = ((idx) + (-(0xc))) == (pIVar2.Length);
+                                bVar1 = (idx - 12) == (pIVar2.Length);
                             }
                             else
                             {
-                                if (((idx) + (-(0xc))) == (pIVar2.Length))
+                                if ((idx - 12) == (pIVar2.Length))
                                 {
                                     bVar1 = (BGPFPBHEKJL.mIsLock) == (0);
                                 }
@@ -626,9 +626,9 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     };
                 }
             }
-            if ((0x10) < (LCGDOCKGKMG))
+            if (16 < (LCGDOCKGKMG))
             {
-                if ((LCGDOCKGKMG) < (0x1d))
+                if ((LCGDOCKGKMG) < 29)
                 {
                     return (BGPFPBHEKJL) =>
                     {
@@ -661,7 +661,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                     };
                 }
             }
-            if ((LCGDOCKGKMG) == (0x1d))
+            if ((LCGDOCKGKMG) == 29)
             {
                 return (BGPFPBHEKJL) =>
                 {
@@ -701,7 +701,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
             }
             else
             {
-                if ((LCGDOCKGKMG) == (0x1e))
+                if ((LCGDOCKGKMG) == 30)
                 {
                     return (BGPFPBHEKJL) =>
                     {
@@ -718,7 +718,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                             {
                                 return false;
                             }
-                            uVar2_00 = new EEQUIPMENT_STAT_TYPE[] { EEQUIPMENT_STAT_TYPE.ATTACK_RATE, EEQUIPMENT_STAT_TYPE.DEFENSE_RATE, EEQUIPMENT_STAT_TYPE.HP_RATE }.Contains(uVar2);
+                            uVar2_00 = new EEQUIPMENT_STAT_TYPE[] { EEQUIPMENT_STAT_TYPE.ATTACK, EEQUIPMENT_STAT_TYPE.DEFENSE, EEQUIPMENT_STAT_TYPE.HP, EEQUIPMENT_STAT_TYPE.COOPATTACK }.Contains(uVar2);
                         }
                         else
                         {
@@ -726,7 +726,7 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
                             {
                                 return false;
                             }
-                            if (!new EEQUIPMENT_STAT_TYPE[] { EEQUIPMENT_STAT_TYPE.ATTACK_RATE, EEQUIPMENT_STAT_TYPE.DEFENSE_RATE, EEQUIPMENT_STAT_TYPE.HP_RATE, EEQUIPMENT_STAT_TYPE.COOPATTACK_RATE }.Contains(uVar2))
+                            if (!new EEQUIPMENT_STAT_TYPE[] { EEQUIPMENT_STAT_TYPE.ATTACK, EEQUIPMENT_STAT_TYPE.DEFENSE, EEQUIPMENT_STAT_TYPE.HP, EEQUIPMENT_STAT_TYPE.COOPATTACK }.Contains(uVar2))
                             {
                                 return false;
                             }
@@ -751,8 +751,8 @@ public class UI_Char_Equip_Popup_Equip_Sell : BaseSubUI
 
                 this_00 = TableManager.Instance;
                 bVar2 = this_00.IsBlockedFunctionControl("309006");
-                bVar1 = (BGPFPBHEKJL.mGrade) == ((idx) + (-(5)));
-                if (!(bVar2) && ((bVar1) || idx == 11 && BGPFPBHEKJL.mGrade == 60))
+                bVar1 = (BGPFPBHEKJL.mGrade) == (idx - 5);
+                if (!(bVar2) && ((bVar1) || (idx == 11 && BGPFPBHEKJL.mGrade == 60)))
                 {
                     bVar1 = (BGPFPBHEKJL.mIsLock) == (0);
                 }

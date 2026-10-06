@@ -582,7 +582,7 @@ public class UI_TrainingMission : BaseSubUI
             pLVar10 = this.AMMLDDNHKGJ;
             iVar3 = pLVar10[this.JFILDFFPCIM].Count;
             IDMNGAEOCBB = 0;
-            this_00.value = (iVar2) / (iVar3);
+            this_00.value = (iVar2) / ((float)iVar3);
             this.SetScrollList(IDMNGAEOCBB);
         }
         return;
