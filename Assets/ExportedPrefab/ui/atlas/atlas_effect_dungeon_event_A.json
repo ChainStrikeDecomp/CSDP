@@ -1,0 +1,99 @@
+{
+    "assetName": "atlas_effect_dungeon_event_A",
+    "pixelSize": 1,
+    "coordinates": 0,
+    "material": {
+        "materialName": "atlas_effect_dungeon_event",
+        "materialPath": "ui/atlas",
+        "materialOverrides": {
+            "_MainTex": "texture(atlas_effect_dungeon_event, 1, 1, 0, 0)",
+            "_MaskTex": "texture(atlas_effect_dungeon_event-a, 1, 1, 0, 0)"
+        }
+    },
+    "shader": {
+        "shaderName": "UP/03_UI_AlphaMask_Additive",
+        "shaderFileName": "ui_alphamask_additive",
+        "shaderPath": "shader/ui",
+        "shaderProperties": {
+            "_MainTex": "2D",
+            "_MaskTex": "2D"
+        }
+    },
+    "sprites": [
+        {
+            "name": "light-01",
+            "x": 0,
+            "y": 364,
+            "width": 202,
+            "height": 16,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "light-02",
+            "x": 316,
+            "y": 392,
+            "width": 108,
+            "height": 120,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "light-03",
+            "x": 0,
+            "y": 382,
+            "width": 184,
+            "height": 130,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "light-04",
+            "x": 316,
+            "y": 264,
+            "width": 88,
+            "height": 126,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "sunbust-06",
+            "x": 186,
+            "y": 384,
+            "width": 128,
+            "height": 128,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        }
+    ]
+}

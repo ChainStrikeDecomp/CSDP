@@ -34,10 +34,10 @@ public class UI_Ready_Arrangement_Slot_MyCharacter : MonoBehaviour
     private readonly List<int> LJOGAMDNDGB;
     private readonly List<int> AHMENNHKNGP;
     private bool BBNHMPDKGLJ;
-    private GameDefine.CharacterObj _HJFDJPOFPHH_k__BackingField;
-    private Vector2 _LDFJLLMAGKE_k__BackingField;
-    private int _AMOOPFEDGGE_k__BackingField;
-    private int _BAOMKGILABH_k__BackingField;
+    public GameDefine.CharacterObj _HJFDJPOFPHH_k__BackingField;
+    public Vector2 _LDFJLLMAGKE_k__BackingField;
+    public int _AMOOPFEDGGE_k__BackingField;
+    public int _BAOMKGILABH_k__BackingField;
 
     public int mAttackableValue { get => _AMOOPFEDGGE_k__BackingField; set => _AMOOPFEDGGE_k__BackingField = value; }
     public int mAttackedValue { get => _BAOMKGILABH_k__BackingField; set => _BAOMKGILABH_k__BackingField = value; }

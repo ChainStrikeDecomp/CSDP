@@ -106,4 +106,30 @@ public class UI_Cronous : BaseMainUI
     {
         throw new NotImplementedException();
     }
+
+    public void SetParticleObjects(bool HMJKFJGNEOP)
+    {
+        UI_CronousSlot this_00;
+        GameObject[] pGVar2;
+        int uVar3;
+
+        uVar3 = 0;
+        while (true)
+        {
+            pGVar2 = this.OKANNJAGFLH.Slots;
+            if ((pGVar2.Length) <= (uVar3))
+            {
+                return;
+            }
+            pGVar2 = this.OKANNJAGFLH.Slots;
+            this_00 = pGVar2[uVar3].GetComponent<UI_CronousSlot>();
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.SetAniActive(HMJKFJGNEOP);
+            uVar3 = (uVar3) + (1);
+        }
+    }
+
 }

@@ -172,6 +172,7 @@ public class UPCrashReport : MonoSingletonT<UPCrashReport>
         string JGFFFHHCMPB;
 
         this_03 = this.NJGHODDFHOI;
+
         value = this_03.Find(JLNHJOIDLFH => JLNHJOIDLFH.CompareTo(JHKCJFBIDOI) == 0);
         bVar1 = string.IsNullOrEmpty(value);
         if (bVar1)
@@ -181,7 +182,25 @@ public class UPCrashReport : MonoSingletonT<UPCrashReport>
             this_02 = new(JGFFFHHCMPB, KGLABNIDGKH);
             routine = this.SendToURL(this_02);
             this.StartCoroutine(routine);
-            return;
+        }
+
+        // special cases handled by CSDP.
+        if (OMFLOJFMKNO == LogType.Exception && JHKCJFBIDOI.StartsWith("NotImplementedException"))
+        {
+            // this is required, otherwise the 'current' obj becomes null if the exception was caused by a click event.
+            UIButton.ResetCurrent();
+            UIEventTrigger.ResetCurrent();
+            CommonMessageBox.Instance.ShowOk($"The requested game feature has not yet been implemented.", "", "Invalid Function", (_) => { });
+        }
+        if (OMFLOJFMKNO == LogType.Exception && JHKCJFBIDOI.StartsWith("NullReferenceException") && KGLABNIDGKH.StartsWith("UIManager.CreateMainUI"))
+        {
+            // this is required, otherwise the 'current' obj becomes null if the exception was caused by a click event.
+            UIButton.ResetCurrent();
+            UIEventTrigger.ResetCurrent();
+            CommonMessageBox.Instance.ShowOk($"The requested game feature has not yet been implemented. You will be returned to the title screen.", "", "Invalid Function", (_) => 
+            {
+                UPSceneManager.Instance.GameStart(true);
+            });
         }
         return;
     }

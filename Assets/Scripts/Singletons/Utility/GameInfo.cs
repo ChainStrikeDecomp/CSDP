@@ -2746,4 +2746,22 @@ public class GameInfo : SingletonT<GameInfo>
             return;
         }
     }
+
+    public bool IsEnableCronusSeriesBattleNext()
+    {
+        return (this.AEOIAPCHIHL) == (false);
+    }
+
+    public List<FriendCronusInfoObj> GetFriendCronusListByFloor(int NHOHPAGAILN)
+    {
+        List<FriendCronusInfoObj> pLVar1;
+        
+        var floor = NHOHPAGAILN;
+        pLVar1 = this.mFriendCronusList;
+        pLVar1 = pLVar1.FindAll((FriendCronusInfoObj LGMPNDOONNL) =>
+        {
+            return (LGMPNDOONNL.mBestFloor) == (floor);
+        });
+        return pLVar1;
+    }
 }

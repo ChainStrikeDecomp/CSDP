@@ -5759,4 +5759,17 @@ public class UIUtilityClass
         }
         return pSStack_98;
     }
+
+    public static string GetGoodsIcon_Small(EGAME_GOODS_TYPE JMPKOIFLIHL)
+    {
+        TableManager pTVar1;
+        CommonRscStr GStack_98;
+        GoodsStr GStack_78;
+
+        pTVar1 = TableManager.Instance;
+        GStack_78 = pTVar1.GetGoodsTable(JMPKOIFLIHL);
+        pTVar1 = TableManager.Instance;
+        GStack_98 = pTVar1.GetCommonRscInfo(GStack_78.mReward_ResourceId);
+        return GStack_98.mRsc1_Sprite;
+    }
 }

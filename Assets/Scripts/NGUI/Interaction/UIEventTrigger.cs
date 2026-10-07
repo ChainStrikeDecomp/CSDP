@@ -164,4 +164,8 @@ public class UIEventTrigger : MonoBehaviour
         }
     }
 
+	public static void ResetCurrent()
+	{
+		current = null;
+	}
 }

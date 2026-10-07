@@ -436,12 +436,12 @@ public class UI_WorldMap : BaseMainUI
         pSVar17 = pTVar18.GetDescription("selectstage_0003");
         pUVar35.text = pSVar17;
         pTVar29 = pTVar21.Find("Toggle_Hard");
-        pOVar52_1 = pTVar29.GetComponent<UIToggle>();
-        EventDelegate.Set(pOVar52_1.onChange, () =>
+        var pOVar52_2 = pTVar29.GetComponent<UIToggle>();
+        EventDelegate.Set(pOVar52_2.onChange, () =>
         {
             bool bVar1;
 
-            bVar1 = pOVar52_1.value;
+            bVar1 = pOVar52_2.value;
             if (bVar1)
             {
                 this.ChangeComplex(GameDefine.ComplexType.HELL, false);
@@ -449,7 +449,7 @@ public class UI_WorldMap : BaseMainUI
             }
             return;
         });
-        this.BABBEKLOLHF[ComplexType.HELL] = pOVar52_1;
+        this.BABBEKLOLHF[ComplexType.HELL] = pOVar52_2;
         pTVar29 = pTVar21.Find("Button_Story");
         pUVar24 = pTVar29.GetComponent<UIButton>();
         pTVar29 = pTVar21.Find("Button_Story/Text");

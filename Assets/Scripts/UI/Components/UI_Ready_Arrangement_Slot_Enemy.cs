@@ -9,7 +9,7 @@ using static GameDefine;
 public class UI_Ready_Arrangement_Slot_Enemy : MonoBehaviour
 {
     public GameDefine.CharacterPlacementTableStr EnemyTable;
-    private Vector2 _LDFJLLMAGKE_k__BackingField;
+    public Vector2 _LDFJLLMAGKE_k__BackingField;
     private UILabel JNOCGLGJCKH;
     private UISprite JBEBMNLOEAA;
     private List<UISprite> MCAHEPGLOOO;

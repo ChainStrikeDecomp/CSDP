@@ -281,4 +281,38 @@ public class UI_Ready_Slot : MonoBehaviour
         }
         return;
     }
+
+    public void SetBan(bool EFAKPPHOECD)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = this.BDMAMNILJCF;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.BDMAMNILJCF;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+            return;
+        }
+        return;
+    }
+
+    public void SetDie(bool EFAKPPHOECD)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = this.JHOMHHDFJND;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.JHOMHHDFJND;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+            return;
+        }
+        return;
+    }
 }

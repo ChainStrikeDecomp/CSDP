@@ -14,6 +14,8 @@ public class UI_Result_Sub_UserLv : MonoBehaviour
     private UILabel DPFHBBJNCLL; // 0x38
     public bool _IKDFODBMCFJ_k__BackingField; // 0x40
 
+    public bool mLevelUp { get => _IKDFODBMCFJ_k__BackingField; }
+
     public void Init()
     {
         Transform pTVar1;

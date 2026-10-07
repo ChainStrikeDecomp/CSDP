@@ -305,4 +305,9 @@ public class UIButton : UIButtonColor
 			if (pixelSnap) mSprite2D.MakePixelPerfect();
 		}
 	}
+
+    public static void ResetCurrent()
+    {
+        current = null;
+    }
 }

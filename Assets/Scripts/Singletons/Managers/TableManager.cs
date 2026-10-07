@@ -17763,14 +17763,51 @@ Load_LocalTableData_Binary_Top:
         return this_02.Find((LGMPNDOONNL) => LGMPNDOONNL.mId == BOPIODIANLI);
     }
 
-    internal SeasonalScheduleTable GetSeasonalSchedule(int v1, int v2)
+    public SeasonalScheduleTable GetSeasonalSchedule(int JCCKOJJLIHL, int FOHLGFFGJIJ)
     {
-        throw new NotImplementedException();
+        Dictionary<int, SeasonalScheduleTable> this_00;
+        this_00 = this.CFCCDMKONPB[JCCKOJJLIHL];
+        return this_00[FOHLGFFGJIJ];
     }
 
-    internal bool IsSeasonOpened_LocalTime(SeasonalScheduleTable local_220)
+    public bool IsSeasonOpened_LocalTime(SeasonalScheduleTable MOCHKLCKOAH)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TimeSpan TVar6;
+        TimeSpan t2;
+        string s;
+
+        if ((MOCHKLCKOAH.mSeason_schedule_type) == SEASON_SCHEDULE_TYPE.MONTH)
+        {
+            LogClass.DebugLogError("Month ë?°ì?´í?° ì??ì??í??ì??", null);
+        }
+        else if (MOCHKLCKOAH.mSeason_schedule_type == SEASON_SCHEDULE_TYPE.WEEK)
+        {
+            var local_38 = ServerTimeInfo.GetServerCurrentTime(true);
+            var uVar2 = Inlined.FUN_013a5800(local_38);
+            var uVar3 = Inlined.FUN_013a586c(local_38);
+            var uVar4 = Inlined.FUN_013a5904(local_38);
+            var uVar5 = Inlined.FUN_013a5afc(local_38);
+            Inlined.FUN_00fafb3c(out var local_40, uVar2, uVar3, uVar4, uVar5);
+            Inlined.FUN_00fafb3c(out var local_48, MOCHKLCKOAH.mSeason_start_day, 0, 0, 0);
+            s = MOCHKLCKOAH.mSeason_start_time;
+            TVar6 = TimeSpan.Parse(s);
+            local_48 = Inlined.FUN_00fafcb4(local_48, TVar6);
+            Inlined.FUN_00faf9bc(out var local_50, 0, 0, MOCHKLCKOAH.mDuringtime_sec);
+            t2 = Inlined.FUN_00fafcb4(local_48, local_50);
+            bVar1 = local_48 <= local_40;
+            TVar6 = local_40;
+            if (bVar1)
+            {
+                bVar1 = TVar6 <= t2;
+                if (bVar1)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+        return true;
     }
 
     public int GetCharacterMaxLevel(int KLNBJIGCNCJ, int MGDMOKAMCKF)

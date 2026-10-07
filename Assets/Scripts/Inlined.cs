@@ -2791,4 +2791,28 @@ public static class Inlined
         return !uVar1;
     }
 
+    internal static void FUN_00fafb3c(out TimeSpan param_1, System.DayOfWeek param_2, int param_3, int param_4, int param_5)
+    {
+        param_1 = new((int)param_2, param_3, param_4, param_5);
+    }
+
+    internal static int FUN_013a586c(DateTime param_1)
+    {
+        return param_1.Hour;
+    }
+
+    internal static int FUN_013a5904(DateTime param_1)
+    {
+        return param_1.Minute;
+    }
+
+    internal static int FUN_013a5afc(DateTime param_1)
+    {
+        return param_1.Second;
+    }
+
+    internal static TimeSpan FUN_00fafcb4(TimeSpan param_1, TimeSpan param_2)
+    {
+        return param_1.Add(param_2);
+    }
 }
