@@ -281,7 +281,71 @@ public class UI_Lobby_Chapter
 
     public void Goto_Weekly(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        UPSceneManager this_02;
+        string NIALLLEJJJA;
+        CommonMessageBox this_03;
+        ChapterStr GStack_2e8;
+        ChapterStr GStack_260;
+        ChapterStr GStack_1d8;
+        ChapterStr GStack_150;
+
+        var isReady = CAAEMJPJKCJ;
+        pTVar2 = TableManager.Instance;
+        GStack_150 = pTVar2.GetChapter(ChapterType.Week, ChapterIndex.None, ComplexType.NONE);
+        var auStack_c8 = GStack_150;
+        GStack_1d8 = GStack_150;
+        bVar1 = this.IsOpen_Condition(GStack_1d8);
+        if (bVar1)
+        {
+            GStack_260 = auStack_c8;
+            bVar1 = this.IsOpen_Level(GStack_260);
+            if (bVar1)
+            {
+                if (NEGGNPDOLKN)
+                {
+                    this_02 = UPSceneManager.Instance;
+                    this_02.BeginFade(() =>
+                    {
+                        GameInfo this_00;
+                        UIManager this_01;
+
+                        this_00 = GameInfo.Instance;
+                        this_00.NeedOpenReady = (isReady) != (false);
+                        this_01 = UIManager.Instance;
+                        this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Week);
+                        SoundHelper.Play("bg_adventure", 0.0f);
+                        return;
+                    }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+                }
+                else
+                {
+                    GameInfo this_00;
+                    UIManager this_01;
+
+                    this_00 = GameInfo.Instance;
+                    this_00.NeedOpenReady = (isReady) != (false);
+                    this_01 = UIManager.Instance;
+                    this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Week);
+                    SoundHelper.Play("bg_adventure", 0.0f);
+                    return;
+                }
+            }
+            else
+            {
+                GStack_2e8 = auStack_c8;
+                this.ShowNotEnoughLevel(GStack_2e8);
+            }
+        }
+        else
+        {
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("selectstage_0203");
+            this_03 = CommonMessageBox.Instance;
+            this_03.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        }
+        return;
     }
 
     public void Goto_WorldBoss(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
