@@ -990,6 +990,7 @@ public class BattleParty
         pTVar11 = TableManager.Instance;
         GVar18 = pTVar11.GetGameInfo(0x927c6, 0);
         this.HBCEKNIMMEA = GVar18.mValue01;
+        this.PFILMOFNBNE = BattlePawnStatStr.New();
         iVar9 = 0;
         while (true)
         {
