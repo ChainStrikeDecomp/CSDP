@@ -94,7 +94,7 @@ public class HttpData_DayDungeonEnd : HttpData
             this_01.Add("count", iStack_6c);
             pDVar3 = this.JEKEACIHKDE[index];
             iStack_70 = pDVar3.mWorkType;
-            this_01.Add("work_type", iStack_70);
+            this_01.Add("work_type", (int)iStack_70);
             pUVar2.Add(this_01);
             index = (index) + (1);
         }

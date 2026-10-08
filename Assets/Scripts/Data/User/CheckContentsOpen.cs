@@ -1,10 +1,11 @@
 using System;
+using static GameDefine;
 
 public class CheckContentsOpen : ICheckContentsOpen
 {
     public bool IsFunctionLock(GameDefine.ECONTENTS_TYPE OMFLOJFMKNO)
     {
-        throw new System.NotImplementedException();
+        return false;
     }
 
     public bool IsOpenContents(GameDefine.ECONTENTS_TYPE OMFLOJFMKNO)
@@ -42,8 +43,38 @@ public class CheckContentsOpen : ICheckContentsOpen
         return false;
     }
 
-    private bool IsOpenLegendLand()
+    public bool IsOpenLegendLand()
     {
-        throw new NotImplementedException();
+        string message;
+        int DACPJPKFMAG;
+        int iVar2;
+        QuestAchievementObj auStack_60;
+
+        iVar2 = -(1);
+        DACPJPKFMAG = 0x93030;
+        while (true)
+        {
+            var auStack_88 = Quest.Manager.Get(DACPJPKFMAG);
+            auStack_60 = auStack_88;
+            var uVar1 = Inlined.FUN_01b27ae4(auStack_60);
+            if (uVar1)
+            {
+                break;
+            }
+            var auVar3 = Inlined.FUN_01b27b14(auStack_60);
+            if (auVar3)
+            {
+                break;
+            }
+            iVar2 = (iVar2) + (1);
+            DACPJPKFMAG = (DACPJPKFMAG) + (10);
+            if ((3) < (iVar2))
+            {
+                return false;
+            }
+        }
+        message = string.Format("quest cleared: {0}", auStack_60.mID);
+        LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+        return true;
     }
 }

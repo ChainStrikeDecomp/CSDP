@@ -687,9 +687,6 @@ public class UI_Dungeon_Week : BaseMainUI
             List<InnerDungeonLimitTalbeStr> pLVar21;
             DungeonLimitTalbeStr GVar23;
             DayDungeonMissionObj GVar24;
-            string pSStack_e8;
-            string pSStack_e0;
-            string pSStack_d8;
             InnerDungeonLimitTalbeStr GStack_78;
 
             GDCDAPAAKAG = KPKFOPLHEJN["daydungeon_daily_mission_obj"] as Dictionary<string, object>;
@@ -1004,7 +1001,7 @@ public class UI_Dungeon_Week : BaseMainUI
 
         x = this.gameObject;
         bVar1 = x != null;
-        if ((!(bVar1)) || !this.CheckValidDay())
+        if ((!(bVar1)) || this.CheckValidDay())
         {
             this_00 = UserInfo.Instance;
             var GStack_148_00 = this_00.GetDungeonEnterLimitObj(this.MCMGJNIGGKO.id);

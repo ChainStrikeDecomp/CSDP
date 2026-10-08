@@ -412,6 +412,12 @@ public static class Inlined
         param_1.mEquipmentTableIDList = new();
         param_1.mEquipmentList = new();
         param_1.mAddSkillTableIDList = new();
+
+        param_1.mNormalStat = BattlePawnStatStr.New();
+        param_1.mEquipStat = BattlePawnStatStr.New();
+        param_1.mSetStat = BattlePawnStatStr.New();
+        param_1.mCostumeStat = BattlePawnStatStr.New();
+
         FUN_01a2538c(ref param_1.mCostumeInfo);
         return;
     }

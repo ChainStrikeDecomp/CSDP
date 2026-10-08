@@ -347,9 +347,46 @@ public class UserInfo : SingletonT<UserInfo>
         return (0) < (this.NGIKHDCNKGB);
     }
 
-    internal bool IsAbleToJoinUltimateEvolution()
+    public bool IsAbleToJoinUltimateEvolution()
     {
-        throw new NotImplementedException();
+        int NBFKAKBLABM;
+        bool bVar1;
+        TableManager pTVar2;
+        ChapterStr[] pGVar4;
+        UserInfo this_00;
+        ICheckContentsOpen pIVar10;
+        DungeonLimitTalbeStr GVar11;
+        DungeonEnterLimitLogObj local_48;
+
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("135_9_1");
+        if (!(bVar1))
+        {
+            pIVar10 = this.mCheckContents;
+            var uVar7 = pIVar10.IsOpenContents(ECONTENTS_TYPE.LEGEND_LAND);
+            if (uVar7)
+            {
+                pTVar2 = TableManager.Instance;
+                pGVar4 = pTVar2.GetChapters(ChapterType.Legend_Material);
+                if ((1) < (pGVar4.Length))
+                {
+                    NBFKAKBLABM = pGVar4[1].mDungeonLimitId;
+                    pTVar2 = TableManager.Instance;
+                    GVar11 = pTVar2.GetDungeonLimitTable(NBFKAKBLABM);
+                    this_00 = UserInfo.Instance;
+                    if ((this_00) != (null))
+                    {
+                        local_48 = this_00.GetDungeonEnterLimitObj(GVar11.id);
+                        if ((local_48.mId) != (0))
+                        {
+                            return (0) < (local_48.mLimitCount);
+                        }
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     public bool IsDoingVisit()
