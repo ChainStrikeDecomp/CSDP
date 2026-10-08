@@ -20577,4 +20577,19 @@ Load_LocalTableData_Binary_Top:
         }
         return null;
     }
+
+    public int GetWaveReward(int HLILPMCIGDK)
+    {
+        List<WaveRewardStr> this_02;
+        WaveRewardStr GVar1;
+        
+        var waveCount = HLILPMCIGDK;
+        this_02 = this.NIIDIDPPHGP;
+        GVar1 = this_02.Find((WaveRewardStr LGMPNDOONNL) =>
+        {
+            return (waveCount) == (LGMPNDOONNL.mWaveCount);
+        });
+        return GVar1.mReward;
+    }
+
 }

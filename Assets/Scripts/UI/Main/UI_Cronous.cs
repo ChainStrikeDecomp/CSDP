@@ -1,5 +1,6 @@
 using Goto;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -1666,5 +1667,49 @@ public class UI_Cronous : BaseMainUI
             return;
         }
         return;
+    }
+
+    public IEnumerator TimeRoutine()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        bool bVar2;
+        WaitForSeconds pWVar3;
+        UI_Cronous this_00;
+
+        while (true)
+        {
+            iVar1 = -(1);
+            if ((DKPPOLODFOJ) < (2))
+            {
+                this_00 = this;
+                DKPPOLODFOJ = -(1);
+                if ((this_00.AOLAGCODDJP) == (false))
+                {
+                    pWVar3 = null;
+                    iVar1 = 2;
+                }
+                else
+                {
+                    this_00.SetTimeCheckUI();
+                    pWVar3 = this_00.OGDDBFNNNHG;
+                    iVar1 = 1;
+                }
+                HNDLHAEMIJF = pWVar3;
+                bVar2 = true;
+            }
+            else
+            {
+                bVar2 = false;
+                if ((DKPPOLODFOJ) != (2))
+                {
+                    yield break;
+                }
+            }
+            DKPPOLODFOJ = iVar1;
+            if (bVar2) { yield return HNDLHAEMIJF; continue; } else { yield break; }
+        }
     }
 }

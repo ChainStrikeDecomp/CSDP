@@ -432,8 +432,8 @@ public class UI_CronousSlot : MonoBehaviour
         StageStr GStack_298;
         StageStr GStack_1a0;
 
-        pGVar1 = this.IDOCHKLCDJG;
         pGVar1 = NHAEODCLFJH;
+        this.IDOCHKLCDJG = pGVar1;
         pTVar8 = TableManager.Instance;
         var GStack_1a0_00 = pTVar8.GetCronustowerInfo(pGVar1.mID);
         var cronusInfo = GStack_1a0_00;

@@ -5772,4 +5772,33 @@ public class UIUtilityClass
         GStack_98 = pTVar1.GetCommonRscInfo(GStack_78.mReward_ResourceId);
         return GStack_98.mRsc1_Sprite;
     }
+
+    public static string GetSpriteName_Pattern_1(GameDefine.ESKILL_TARGET_TYPE OMFLOJFMKNO)
+    {
+        string ppSVar1;
+
+        switch ((short)OMFLOJFMKNO)
+        {
+            case 0x3e9:
+                ppSVar1 = UIUtilityClass.AEBMCOINPAL;
+                break;
+            case 0x3ea:
+                ppSVar1 = UIUtilityClass.CBGBLMNDNDH;
+                break;
+            case 0x3eb:
+                ppSVar1 = UIUtilityClass.KANNGPLLAPI;
+                break;
+            case 0x3ec:
+                ppSVar1 = UIUtilityClass.IEJFPCLIKGE;
+                break;
+            case 0x3ed:
+                ppSVar1 = UIUtilityClass.NBPBJPGNJPG;
+                break;
+            default:
+                ppSVar1 = String.Empty;
+                break;
+        }
+        return ppSVar1;
+    }
+
 }
