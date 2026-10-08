@@ -430,6 +430,7 @@ public class UI_Ready_Cronous : Base_UI_Ready
             }
             this.TurnOffRange();
             this.SetNormalState();
+            this.FNFGNLGLPEC = EANLOPNHBIE;
             pGVar1 = EANLOPNHBIE;
             GStack_440 = EANLOPNHBIE;
             this.SetArrangementState(GStack_440);
@@ -3311,6 +3312,7 @@ public class UI_Ready_Cronous : Base_UI_Ready
                     this.OKANNJAGFLH.UpdateSlotDatas(this.FKMGCHPHCGI.Length);
                     return;
                 }
+                this.FNFGNLGLPEC = EANLOPNHBIE;
                 pGVar9 = EANLOPNHBIE;
                 var uVar6 = pGVar9.Equals(new CharacterObj());
                 if (!uVar6)
