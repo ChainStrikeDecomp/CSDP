@@ -20443,4 +20443,138 @@ Load_LocalTableData_Binary_Top:
         return pLVar1;
     }
 
+    public List<StageStr> GetCronousNormalStageList(int GHNEBJKDGDI, int IHPAGGKEFLD)
+    {
+        List<StageStr> this_01;
+
+        var unaff_w22 = GHNEBJKDGDI;
+        var unaff_w20 = IHPAGGKEFLD;
+        var season = unaff_w22;
+        var grade = unaff_w20;
+
+        var pLVar3 = KGBJKFBFDKJ;
+        pLVar3 = pLVar3.FindAll((CronustowerStr LGMPNDOONNL) =>
+        {
+            if (((LGMPNDOONNL.mSeason) == (season)) && ((LGMPNDOONNL.mIsHidden) == (0)))
+            {
+                return (LGMPNDOONNL.mGrade) == (grade);
+            }
+            return false;
+        });
+        this_01 = new List<StageStr>();
+        var index = 0;
+
+        while(true)
+        {
+            var iVar1 = pLVar3.Count;
+            if (iVar1 <= index)
+            {
+                return this_01;
+            }
+
+            var stackf8 = pLVar3[index];
+            var stack00 = GetStage_1(stackf8.mId);
+            var stack128 = stack00;
+            this_01.Add(stack128);
+            index++;
+        }
+    }
+
+    public List<StageStr> GetCronousHiddenStageList(int GHNEBJKDGDI, int IHPAGGKEFLD)
+    {
+        int iVar1;
+        List<StageStr> this_02;
+        List<CronustowerStr> pLVar3;
+        int index;
+        StageStr GStack_280;
+        CronustowerStr GStack_188;
+        StageStr GStack_158;
+
+        var season = GHNEBJKDGDI;
+        var grade = IHPAGGKEFLD;
+        pLVar3 = this.KGBJKFBFDKJ;
+        pLVar3 = pLVar3.FindAll((CronustowerStr LGMPNDOONNL) =>
+        {
+            if (((LGMPNDOONNL.mSeason) == (season)) && ((LGMPNDOONNL.mIsHidden) == (1)))
+            {
+                return (LGMPNDOONNL.mGrade) == (grade);
+            }
+            return false;
+        });
+        this_02 = new();
+        index = 0;
+        while (true)
+        {
+            iVar1 = pLVar3.Count;
+            if ((iVar1) <= (index))
+            {
+                return this_02;
+            }
+            GStack_188 = pLVar3[index];
+            GStack_280 = this.GetStage_1(GStack_188.mId);
+            if ((this_02) == (null))
+            {
+                break;
+            }
+            GStack_158 = GStack_280;
+            this_02.Add(GStack_158);
+            index = (index) + (1);
+        }
+        return null;
+    }
+
+    public List<StageStr> GetCronousAllStageList(int GHNEBJKDGDI, int IHPAGGKEFLD)
+    {
+        int iVar1;
+        int iVar2;
+        List<StageStr> this_02;
+        List<CronustowerStr> pLVar4;
+        int index;
+        CronustowerStr GStack_2b0;
+        StageStr GStack_280;
+        CronustowerStr GStack_188;
+        StageStr GStack_158;
+        
+        var season = GHNEBJKDGDI;
+        var grade = IHPAGGKEFLD;
+        pLVar4 = this.KGBJKFBFDKJ;
+        pLVar4 = pLVar4.FindAll((CronustowerStr LGMPNDOONNL) =>
+        {
+            if (((LGMPNDOONNL.mSeason) == (season)) && ((LGMPNDOONNL.mIsHidden) == (0)))
+            {
+                return (LGMPNDOONNL.mGrade) == (grade);
+            }
+            return false;
+        });
+        this_02 = new();
+        index = 0;
+        while (true)
+        {
+            iVar2 = pLVar4.Count;
+            if ((iVar2) <= (index))
+            {
+                return this_02;
+            }
+            GStack_188 = pLVar4[index];
+            GStack_280 = this.GetStage_1(GStack_188.mId);
+            if ((this_02) == (null))
+            {
+                break;
+            }
+            GStack_158 = GStack_280;
+            this_02.Add(GStack_158);
+            var GStack_158_00 = pLVar4[index];
+            iVar1 = GStack_158_00.mId;
+            GStack_2b0 = pLVar4[index];
+            if ((iVar1) == (GStack_2b0.mHiddenOpenStageId))
+            {
+                GStack_188 = pLVar4[index];
+                GStack_280 = this.GetStage_1(GStack_188.mHiddenStageId);
+                GStack_158 = GStack_280;
+                this_02.Add(GStack_158);
+            }
+            index = (index) + (1);
+        }
+        return null;
+    }
 }

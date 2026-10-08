@@ -148,7 +148,7 @@ public class UI_Shop_Honor : BaseSubUI
         return;
     }
 
-    private void ClickBack()
+    public void ClickBack()
     {
         throw new NotImplementedException();
     }

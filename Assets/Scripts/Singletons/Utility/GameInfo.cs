@@ -258,6 +258,8 @@ public class GameInfo : SingletonT<GameInfo>
 
     public bool IsReceivedDailyReward { set => _PLDABEGHEIK_k__BackingField = value; }
 
+    public CronusSeasonObj mCronusSeasonInfo { get => _EEPJCODBDKB_k__BackingField; }
+
     public void RollbackScreenSleepTime()
     {
         if ((this.EEKMMINLDKK) != (false))
@@ -2763,5 +2765,144 @@ public class GameInfo : SingletonT<GameInfo>
             return (LGMPNDOONNL.mBestFloor) == (floor);
         });
         return pLVar1;
+    }
+
+    public UIAtlas GetCronusAtlas(CronustowerStr PHCIOFDAIAM)
+    {
+        UIAtlas pUVar2;
+        string ppSVar3;
+
+        if ((PHCIOFDAIAM.mUIType) == (1))
+        {
+            ppSVar3 = "UI/Atlas/atlas_cronous-02_A";
+        }
+        else
+        {
+            ppSVar3 = "UI/Atlas/atlas_cronous_A";
+        }
+        pUVar2 = UIUtilityClass.LoadAtlas(ppSVar3);
+        return pUVar2;
+    }
+
+    public void SetCronusHiddenStageList(List<object> DPNPIHGNNHN)
+    {
+        int iVar2;
+        Dictionary<string, object> GDCDAPAAKAG;
+        int index;
+        List<CronusHiddenStageObj> this_00;
+        CronusHiddenStageObj GStack_a8;
+        CronusHiddenStageObj GStack_80;
+
+        this.mCronusHiddenStageList.Clear();
+        index = 0;
+        while (true)
+        {
+            iVar2 = DPNPIHGNNHN.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            GDCDAPAAKAG = DPNPIHGNNHN[index] as Dictionary<string, object>;
+            if ((GDCDAPAAKAG) != (null))
+            {
+                this_00 = this.mCronusHiddenStageList;
+                GStack_a8 = ServerObjectParser.ParseCronusHiddenStageObj(GDCDAPAAKAG);
+                GStack_80 = GStack_a8;
+                this_00.Add(GStack_80);
+            }
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void SetCronusSeasonData(Dictionary<string, object> HHHAAPFAKPI)
+    {
+        var auStack_38 = ServerObjectParser.ParseCronusSeasonObj(HHHAAPFAKPI);
+        this._EEPJCODBDKB_k__BackingField = auStack_38;
+        return;
+    }
+
+    public void SetFriendCronusList(List<object> DPNPIHGNNHN)
+    {
+        int iVar2;
+        Dictionary<string, object> GDCDAPAAKAG;
+        int index;
+        List<FriendCronusInfoObj> this_00;
+
+        this.mFriendCronusList.Clear();
+        index = 0;
+        while (true)
+        {
+            iVar2 = DPNPIHGNNHN.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            GDCDAPAAKAG = DPNPIHGNNHN[index] as Dictionary<string, object>;
+            this_00 = this.mFriendCronusList;
+            var auStack_90 = ServerObjectParser.ParseFriendCronusInfoObj(GDCDAPAAKAG);
+            var auStack_70 = auStack_90;
+            this_00.Add(auStack_70);
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void SetCharacterRankList(List<object> DPNPIHGNNHN)
+    {
+        int iVar2;
+        Dictionary<string, object> GDCDAPAAKAG;
+        int index;
+        List<CharacterRankObj> this_00;
+        CharacterRankObj item;
+
+        this.mCharacterRankList.Clear();
+        index = 0;
+        while (true)
+        {
+            iVar2 = DPNPIHGNNHN.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            GDCDAPAAKAG = DPNPIHGNNHN[index] as Dictionary<string, object>;
+            if ((GDCDAPAAKAG) != (null))
+            {
+                this_00 = this.mCharacterRankList;
+                item = ServerObjectParser.ParseCharacterRankObj(GDCDAPAAKAG);
+                this_00.Add(item);
+            }
+            index = (index) + (1);
+        }
+        return;
+    }
+
+    public void SetCronusSeasonHiddenList(List<object> DPNPIHGNNHN)
+    {
+        int iVar2;
+        Dictionary<string, object> GDCDAPAAKAG;
+        int index;
+        List<CronusSeasonHiddenObj> this_00;
+
+        this.mCronusSeasonHiddenList.Clear();
+        index = 0;
+        while (true)
+        {
+            iVar2 = DPNPIHGNNHN.Count;
+            if ((iVar2) <= (index))
+            {
+                break;
+            }
+            GDCDAPAAKAG = DPNPIHGNNHN[index] as Dictionary<string, object>;
+            if ((GDCDAPAAKAG) != (null))
+            {
+                this_00 = this.mCronusSeasonHiddenList;
+                var auStack_88 = ServerObjectParser.ParseCronusSeasonHiddenObj(GDCDAPAAKAG);
+                var auStack_70 = auStack_88;
+                this_00.Add(auStack_70);
+            }
+            index = (index) + (1);
+        }
+        return;
     }
 }

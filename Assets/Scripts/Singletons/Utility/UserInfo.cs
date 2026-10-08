@@ -5375,4 +5375,59 @@ public class UserInfo : SingletonT<UserInfo>
         return this.CCMJGNACLFE;
     }
 
+    public void ReviveCharacterList(List<object> MELPBDKAJLA)
+    {
+        int iVar2;
+        Dictionary<string, object> DGHADNOFDPD;
+        int index;
+        CharacterObj GStack_110;
+
+        index = 0;
+        do
+        {
+            iVar2 = MELPBDKAJLA.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            DGHADNOFDPD = MELPBDKAJLA[index] as Dictionary<string, object>;
+            GStack_110 = this.UpdateCharacter(DGHADNOFDPD);
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public bool IsExistCronousDie(CRONUS_GRADE IHPAGGKEFLD)
+    {
+        int iVar1;
+        int iVar2;
+        Dictionary<int, CharacterObj>.Enumerator DStack_2f0;
+        CRONUS_GRADE GStack_64;
+
+        GStack_64 = IHPAGGKEFLD;
+        DStack_2f0 = this.LEKFEIDPLPI.GetEnumerator();
+        var auStack_148 = DStack_2f0;
+        while (true)
+        {
+            var uVar4 = auStack_148.MoveNext();
+            if (!uVar4)
+            {
+                return false;
+            }
+            var auStack_210 = auStack_148.Current;
+            var auStack_3b0 = auStack_210.Value;
+            iVar2 = auStack_3b0.mCronusHardDie;
+            iVar1 = auStack_3b0.mCronusDie;
+            var bVar3 = GStack_64 == CRONUS_GRADE.NORMAL;
+            if ((iVar1) == (1) && bVar3)
+            {
+                break;
+            }
+            bVar3 = GStack_64 == CRONUS_GRADE.HARD;
+            if ((iVar2) == (1) && bVar3)
+            {
+                return true;
+            }
+        }
+        return true;
+    }
 }
