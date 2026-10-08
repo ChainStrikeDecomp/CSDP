@@ -4253,7 +4253,7 @@ public class UI_Ready_Cronous : Base_UI_Ready
                     {
                         HNDLHAEMIJF = this_01.PIKLMHLNAIN;
                         DKPPOLODFOJ = 1;
-                        yield return HNDLHAEMIJF; continue;
+                        goto _continue;
                     }
                     pGVar5 = this_01.GJGLNHFEMCC;
                     if ((this_00) == (null))
@@ -4270,6 +4270,8 @@ public class UI_Ready_Cronous : Base_UI_Ready
                 }
             }
             yield break;
+        _continue:
+            yield return HNDLHAEMIJF; continue;
         }
     }
 
