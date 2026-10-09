@@ -2808,9 +2808,23 @@ public class UIUtilityClass
         return auStack_1c0_1.mPortraitSprite;
     }
 
-    internal static bool IsValidCronousSeriesBattle(int v)
+    public static bool IsValidCronousSeriesBattle(int DKFIDMMMPEN)
     {
-        throw new NotImplementedException();
+        GameInfo pGVar1;
+        TableManager this_00;
+        CronusRecordObj GStack_148;
+
+        if ((DKFIDMMMPEN) == (0))
+        {
+            pGVar1 = GameInfo.Instance;
+            var auStack_128 = pGVar1.CurrentStage;
+            DKFIDMMMPEN = auStack_128.mID;
+        }
+        this_00 = TableManager.Instance;
+        var auStack_128_00 = this_00.GetCronustowerInfo(DKFIDMMMPEN);
+        pGVar1 = GameInfo.Instance;
+        GStack_148 = pGVar1.GetCronusRecordData(auStack_128_00.mGrade);
+        return (auStack_128_00.mFloor) <= (GStack_148.mLastFloor);
     }
 
     public static int GetEquipEnchant(EquipmentObj DKEENLDPPDI)
