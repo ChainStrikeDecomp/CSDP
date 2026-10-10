@@ -1081,7 +1081,7 @@ public class UI_Battle_Hp : MonoBehaviour
         // this was originally just `KKFEJJCHOKI / iVar1`, which is obviously division by 0 in DestroyShield case.
         // however in ARM, division by zero returns 0 and just sets a flag for the error (not trapped by default).
         // this means this would work fine in the il2cpp-compiled ARM output, but not in x86 Windows Unity editor play.
-        this.KCKDADJIIEE.value = iVar1 == 0 ? 0 : (KKFEJJCHOKI) / (iVar1);
+        this.KCKDADJIIEE.value = iVar1 == 0 ? 0 : (KKFEJJCHOKI) / ((float)iVar1);
         return;
     }
 

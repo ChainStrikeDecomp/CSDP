@@ -7523,11 +7523,15 @@ public class BattlePawn : Pawn
         iVar1 = this.HGFMODNPJIB.mStunCount;
         this.MNAMJEADIGA.mIsStun = false;
         iVar2 = (iVar1) + (-(1));
-        if (((0) < (iVar1)) && this.HGFMODNPJIB.mStunCount < 1)
+        if ((0) < (iVar1))
         {
-            this.HGFMODNPJIB.mStunCount = 0;
-            this.NotifyDamageActionAllEnd(EDIFHAKIJBE, false, true);
-            return;
+            this.HGFMODNPJIB.mStunCount = iVar2;
+            if (iVar2 < 1)
+            {
+                this.HGFMODNPJIB.mStunCount = 0;
+                this.NotifyDamageActionAllEnd(EDIFHAKIJBE, false, true);
+                return;
+            }
         }
         return;
     }
