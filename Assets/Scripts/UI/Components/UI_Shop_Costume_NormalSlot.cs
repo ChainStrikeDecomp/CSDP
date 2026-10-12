@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static EventDelegate;
+using static GameDefine;
 
 public class UI_Shop_Costume_NormalSlot : MonoBehaviour
 {
@@ -43,7 +44,6 @@ public class UI_Shop_Costume_NormalSlot : MonoBehaviour
             Transform pTVar4;
             UILabel pUVar5;
             UIButton pUVar6;
-            Callback pEVar7;
             TableManager pTVar8;
             string pSVar9;
             List<EventDelegate> pLVar10;
@@ -129,12 +129,24 @@ public class UI_Shop_Costume_NormalSlot : MonoBehaviour
 
         public void ClickBuy()
         {
-            throw new NotImplementedException();
+            ShopStr GStack_130;
+
+            var this_00 = this.CFBEMLFHCDL;
+            var auStack_230 = this.JNNODDBMNAC;
+            GStack_130 = auStack_230;
+            this_00.Invoke(GStack_130);
+            return;
         }
 
         public void ClickInfo()
         {
-            throw new NotImplementedException();
+            ShopStr GStack_130;
+
+            var this_00 = this.IMADGLFHCCP;
+            var auStack_230 = this.JNNODDBMNAC;
+            GStack_130 = auStack_230;
+            this_00.Invoke(GStack_130);
+            return;
         }
     }
 }

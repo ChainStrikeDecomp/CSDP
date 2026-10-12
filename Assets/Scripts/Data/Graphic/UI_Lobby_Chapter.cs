@@ -339,7 +339,35 @@ public class UI_Lobby_Chapter
 
     public void Goto_Event(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
     {
-        throw new NotImplementedException();
+        UPSceneManager this_02;
+        
+        var isReady = CAAEMJPJKCJ;
+        if (!(NEGGNPDOLKN))
+        {
+            GameInfo this_00;
+            UIManager this_01;
+
+            this_00 = GameInfo.Instance;
+            this_00.NeedOpenReady = (isReady) != (false);
+            this_01 = UIManager.Instance;
+            this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Event);
+            SoundHelper.Play("bg_adventure", 0.0f);
+            return;
+        }
+        this_02 = UPSceneManager.Instance;
+        this_02.BeginFade(() =>
+        {
+            GameInfo this_00;
+            UIManager this_01;
+
+            this_00 = GameInfo.Instance;
+            this_00.NeedOpenReady = (isReady) != (false);
+            this_01 = UIManager.Instance;
+            this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Event);
+            SoundHelper.Play("bg_adventure", 0.0f);
+            return;
+        }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+        return;
     }
 
     public void Goto_Pvp(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)

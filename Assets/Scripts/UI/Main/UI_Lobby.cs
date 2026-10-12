@@ -6512,4 +6512,27 @@ public class UI_Lobby : BaseMainUI
         return this.GMEIIKOGMFO;
     }
 
+    public void SettingChatBar()
+    {
+        bool bVar2;
+        UIManager pUVar3;
+        UI_ChatBar this_00;
+        Transform pTVar4;
+
+        pUVar3 = UIManager.Instance;
+        this_00 = pUVar3.GetSubUI(UIManager.eSUB_UI.UI_ChatBar) as UI_ChatBar;
+        bVar2 = this_00 == null;
+        if (bVar2)
+        {
+            pUVar3 = UIManager.Instance;
+            this_00 = pUVar3.CreateSubUI(UIManager.eSUB_UI.UI_ChatBar) as UI_ChatBar;
+        }
+        pTVar4 = this.transform;
+        pTVar4 = pTVar4.Find("Group_Btn_Chat");
+        if ((this_00) != (null))
+        {
+            this_00.Init_1(pTVar4, UI_ChatBar.eCHAT_TYPE.TYPE_A);
+            return;
+        }
+    }
 }

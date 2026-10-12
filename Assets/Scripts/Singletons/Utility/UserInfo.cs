@@ -5430,4 +5430,44 @@ public class UserInfo : SingletonT<UserInfo>
         }
         return true;
     }
+
+    public void SetMagicShopSlotList(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        int iVar3;
+        List<object> this_00;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        int index;
+        List<MagicShopSlotObj> this_01;
+        MagicShopSlotObj GStack_120;
+        MagicShopSlotObj GStack_c0;
+
+        this.MOCPAIFOGBI.Clear();
+        bVar2 = LKOBEGMOCCD.ContainsKey("magic_shop_slot_list");
+        if (!(bVar2))
+        {
+            return;
+        }
+        this_00 = LKOBEGMOCCD["magic_shop_slot_list"] as List<object>;
+        index = 0;
+        while (true)
+        {
+            iVar3 = this_00.Count;
+            if ((iVar3) <= (index))
+            {
+                return;
+            }
+            LKOBEGMOCCD_00 = this_00[index] as Dictionary<string, object>;
+            GStack_120 = ServerObjectParser.ParseMagicShopSlotObj(LKOBEGMOCCD_00);
+            this_01 = this.MOCPAIFOGBI;
+            var auStack_180 = GStack_120;
+            if ((this_01) == (null))
+            {
+                break;
+            }
+            GStack_c0 = auStack_180;
+            this_01.Add(GStack_c0);
+            index = (index) + (1);
+        }
+    }
 }

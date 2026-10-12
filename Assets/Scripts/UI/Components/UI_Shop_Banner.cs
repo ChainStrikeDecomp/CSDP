@@ -31,7 +31,7 @@ public class UI_Shop_Banner : MonoBehaviour
     private int OEFOJNFACPL;
     private int JJLLPPBMAKL;
     private Action<int> KAFNPACJFHN;
-    private Action DBNLIMDEJFC;
+    public Action DBNLIMDEJFC;
     private bool CNFOGIHDCKP;
 
     public void Awake()
@@ -959,4 +959,24 @@ public class UI_Shop_Banner : MonoBehaviour
         }
         return false;
     }
+
+    public bool SetNaviNewTag(int IDMNGAEOCBB, bool HMJKFJGNEOP)
+    {
+        bool bVar1;
+        GameObject pDVar3;
+
+        if (((this.PNMLDGLEOKL) == (null)) || PNMLDGLEOKL.Count < IDMNGAEOCBB)
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            pDVar3 = this.PNMLDGLEOKL[IDMNGAEOCBB];
+            bVar1 = pDVar3.activeSelf;
+            pDVar3 = this.PNMLDGLEOKL[IDMNGAEOCBB];
+            UtilityClass.SetActiveSafe(pDVar3, HMJKFJGNEOP);
+        }
+        return bVar1;
+    }
+
 }

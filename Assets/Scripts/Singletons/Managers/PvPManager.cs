@@ -25,6 +25,7 @@ public class PvPManager : MonoSingletonT<PvPManager>
     public BattleListData mSelectedEnemyBattleList { get => _JGMOBEGCIAD_k__BackingField; }
     public int mPrevHonorPoint { get => _AMAPHILEEOC_k__BackingField; set => _AMAPHILEEOC_k__BackingField = value; }
     public EPVP_STATE mPvpState { get => _EJANINIIPCL_k__BackingField; set => _EJANINIIPCL_k__BackingField = value; }
+    public bool mShowRefreshList { get => _JJKCBPJAFNH_k__BackingField; set => _JJKCBPJAFNH_k__BackingField = value; }
 
     public void Awake()
     {
@@ -249,5 +250,55 @@ public class PvPManager : MonoSingletonT<PvPManager>
             return this.FECJONMKAJJ[index];
         }
         return new();
+    }
+
+    public bool IsChangedSeason()
+    {
+        bool bVar1;
+        int iVar2;
+        SeasonObj GStack_40;
+
+        iVar2 = LocalPlayerData.GetInt(LocalPlayerData.Type.LAST_PVP_SEASON);
+        GStack_40 = this.GetCurSeason();
+        if (((iVar2) < (GStack_40.mSeason)) && this.IsSeason())
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            bVar1 = false;
+        }
+        return bVar1;
+    }
+
+    public bool IsNotPlacement()
+    {
+        int iVar1;
+        int index;
+        int iVar2;
+        BattleDeckObj GStack_58;
+
+        index = 0;
+        iVar2 = 0;
+        while (true)
+        {
+            iVar1 = this.NIFECDLEBCN.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            GStack_58 = this.NIFECDLEBCN[index];
+            index = (index) + (1);
+            if ((GStack_58.mType) == (0))
+            {
+                iVar2 = (iVar2) + (1);
+            }
+        }
+        return (iVar2) == (0);
+    }
+
+    public void SaveBattleDeck()
+    {
+        throw new NotImplementedException();
     }
 }

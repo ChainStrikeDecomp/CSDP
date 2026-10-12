@@ -1061,4 +1061,11 @@ public class UIScrollView : MonoBehaviour
 		}
 	}
 #endif
+
+    public bool IsShouldMove()
+    {
+        bool bVar1;
+        bVar1 = this.shouldMove;
+        return bVar1;
+    }
 }

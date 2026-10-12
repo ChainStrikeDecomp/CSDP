@@ -5815,4 +5815,216 @@ public class UIUtilityClass
         return ppSVar1;
     }
 
+    public static void SetEventDelegate(MonoBehaviour JKGLKJNPHNO, List<EventDelegate> GKMEFHBPPKM, string PFBICBDNPFF, object LNENGBAHBKI, System.Type OMFLOJFMKNO)
+    {
+        EventDelegate this_01;
+        Parameter this_00;
+        Parameter[] pEVar1;
+
+        this_01 = new(JKGLKJNPHNO, PFBICBDNPFF);
+        this_00 = new()
+        {
+            value = LNENGBAHBKI,
+            expectedType = OMFLOJFMKNO
+        };
+        pEVar1 = this_01.parameters;
+        pEVar1[0] = this_00;
+        EventDelegate.Set(GKMEFHBPPKM, this_01);
+        return;
+    }
+
+    public static int GetPackageRscId(EGAME_GOODS_TYPE OMFLOJFMKNO, int LNENGBAHBKI)
+    {
+        int iVar1;
+        TableManager pTVar2;
+        int NBFKAKBLABM;
+        GameTableDataStr GVar4;
+        int uVar3_00;
+
+        var uVar3 = OMFLOJFMKNO;
+        uVar3_00 = (int)uVar3;
+        if ((uVar3) == EGAME_GOODS_TYPE.GOLD)
+        {
+            pTVar2 = TableManager.Instance;
+            NBFKAKBLABM = 0x496a6;
+        }
+        else
+        {
+            if ((uVar3) == EGAME_GOODS_TYPE.HIGH_SUMMON_TICKET)
+            {
+                pTVar2 = TableManager.Instance;
+                if ((pTVar2) != (null))
+                {
+                    GVar4 = pTVar2.GetGameInfo(0x496b0, 0);
+                    uVar3_00 = 1;
+                    if ((GVar4.mValue01) < (LNENGBAHBKI))
+                    {
+                        uVar3_00 = 2;
+                    }
+                    return uVar3_00 + 170000;
+                }
+            }
+            if ((uVar3) != EGAME_GOODS_TYPE.ELYON)
+            {
+                return ((uVar3_00) * (10000)) + 1;
+            }
+            pTVar2 = TableManager.Instance;
+            NBFKAKBLABM = 0x4969c;
+        }
+        GVar4 = pTVar2.GetGameInfo(NBFKAKBLABM, 0);
+        iVar1 = 0;
+        if ((GVar4.mValue01) != (0))
+        {
+            iVar1 = (LNENGBAHBKI) / (GVar4.mValue01);
+        }
+        return (iVar1) + ((uVar3_00) * (10000));
+    }
+
+    public static void SetWorldBossGrade_Boss(UISprite AFGHGGHIJIN, UILabel EPJCBLKHBGN, long OHHLEPDKMCN)
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager pTVar3;
+        List<WorldBoss_Grade> this_00;
+        string pSVar4;
+        int index;
+        WorldBoss_Grade GStack_90;
+
+        pTVar3 = TableManager.Instance;
+        this_00 = pTVar3.GetWorldBoss_Grade();
+        bVar1 = AFGHGGHIJIN != null;
+        if (bVar1)
+        {
+            iVar2 = this_00.Count;
+            GStack_90 = this_00[(iVar2) + (-(1))];
+            pSVar4 = GStack_90.mGrade_rsc;
+            UIUtilityClass.SetSprite(pSVar4, AFGHGGHIJIN);
+        }
+        bVar1 = EPJCBLKHBGN != null;
+        if (bVar1)
+        {
+            pTVar3 = TableManager.Instance;
+            iVar2 = this_00.Count;
+            GStack_90 = this_00[(iVar2) + (-(1))];
+            pSVar4 = pTVar3.GetDescription(GStack_90.mGrade_desc);
+            EPJCBLKHBGN.text = pSVar4;
+        }
+        index = 0;
+        while (true)
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            GStack_90 = this_00[index];
+            if ((GStack_90.mGrade_score) <= (OHHLEPDKMCN))
+            {
+                break;
+            }
+            index = (index) + (1);
+        }
+        bVar1 = AFGHGGHIJIN != null;
+        if (bVar1)
+        {
+            GStack_90 = this_00[index];
+            UIUtilityClass.SetSprite(GStack_90.mGrade_rsc, AFGHGGHIJIN);
+        }
+        bVar1 = EPJCBLKHBGN != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        pTVar3 = TableManager.Instance;
+        GStack_90 = this_00[index];
+        pSVar4 = pTVar3.GetDescription(GStack_90.mGrade_desc);
+        if ((EPJCBLKHBGN) != (null))
+        {
+            EPJCBLKHBGN.text = pSVar4;
+            return;
+        }
+    }
+
+    public static void SetWorldBossGrade_Season(UISprite AFGHGGHIJIN, UILabel EPJCBLKHBGN, long OHHLEPDKMCN)
+    {
+        bool bVar1;
+        int iVar2;
+        TableManager pTVar3;
+        List<WorldBoss_Grade> this_00;
+        string pSVar4;
+        int index;
+        WorldBoss_Grade GStack_90;
+
+        pTVar3 = TableManager.Instance;
+        this_00 = pTVar3.GetWorldBoss_Grade();
+        bVar1 = AFGHGGHIJIN != null;
+        if (bVar1)
+        {
+            iVar2 = this_00.Count;
+            GStack_90 = this_00[(iVar2) + (-(1))];
+            pSVar4 = GStack_90.mGrade_rsc;
+            UIUtilityClass.SetSprite(pSVar4, AFGHGGHIJIN);
+        }
+        bVar1 = EPJCBLKHBGN != null;
+        if (bVar1)
+        {
+            pTVar3 = TableManager.Instance;
+            iVar2 = this_00.Count;
+            GStack_90 = this_00[(iVar2) + (-(1))];
+            pSVar4 = pTVar3.GetDescription(GStack_90.mGrade_desc);
+            EPJCBLKHBGN.text = pSVar4;
+        }
+        index = 0;
+        while (true)
+        {
+            iVar2 = this_00.Count;
+            if ((iVar2) <= (index))
+            {
+                return;
+            }
+            GStack_90 = this_00[index];
+            if ((GStack_90.mGrade_score_season) <= (OHHLEPDKMCN))
+            {
+                break;
+            }
+            index = (index) + (1);
+        }
+        bVar1 = AFGHGGHIJIN != null;
+        if (bVar1)
+        {
+            GStack_90 = this_00[index];
+            UIUtilityClass.SetSprite(GStack_90.mGrade_rsc, AFGHGGHIJIN);
+        }
+        bVar1 = EPJCBLKHBGN != null;
+        if (!(bVar1))
+        {
+            return;
+        }
+        pTVar3 = TableManager.Instance;
+        GStack_90 = this_00[index];
+        pSVar4 = pTVar3.GetDescription(GStack_90.mGrade_desc);
+        if ((EPJCBLKHBGN) != (null))
+        {
+            EPJCBLKHBGN.text = pSVar4;
+            return;
+        }
+    }
+
+    public static string TrimSearchCostumeText(string CNHKICJNAIF, bool GCDMIILKJDJ)
+    {
+        string pSVar1;
+        string oldValue;
+
+        pSVar1 = CNHKICJNAIF.Trim();
+        oldValue = Environment.NewLine;
+        pSVar1 = pSVar1.Replace(oldValue, string.Empty);
+        pSVar1 = pSVar1.Replace("\n", string.Empty);
+        if (!(GCDMIILKJDJ))
+        {
+            return pSVar1;
+        }
+        pSVar1 = pSVar1.ToLower();
+        return pSVar1;
+    }
+
 }

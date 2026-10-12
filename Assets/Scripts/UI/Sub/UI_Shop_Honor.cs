@@ -125,7 +125,6 @@ public class UI_Shop_Honor : BaseSubUI
         return;
     }
 
-
     public void OnDisable()
     {
         bool bVar1;
@@ -150,7 +149,198 @@ public class UI_Shop_Honor : BaseSubUI
 
     public void ClickBack()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        eMAIN_UI UVar3;
+        TableManager this_00;
+        UIManager pUVar4;
+        UI_Lobby pUVar5;
+        UI_TopInfo this_01;
+        UI_WorldBoss pBVar7;
+        BaseMainUI pBVar7_00;
+        UI_Cronous this_02;
+        UI_Guild_Battle this_03;
+        UI_Pvp this_04;
+        UI_Char this_05;
+        UI_TopInfo.eGOODS[] pUVar8;
+        GameObject this_06;
+        Transform this_07;
+        int uVar9;
+        string ppSVar14;
+        Vector3 value;
+
+        if ((this.HNKKLLAIMLE) == (false))
+        {
+            return;
+        }
+        this_00 = TableManager.Instance;
+        bVar2 = this_00.IsBlockedFunctionControl("135_7_2");
+        if (!(bVar2))
+        {
+            pUVar4 = UIManager.Instance;
+            UVar3 = pUVar4.GetCurrentMainUiType();
+            if ((UVar3) == (UIManager.eMAIN_UI.UI_Lobby))
+            {
+                pUVar4 = UIManager.Instance;
+                pUVar5 = pUVar4.GetCurrentMainUI() as UI_Lobby;
+                bVar2 = pUVar5 != null;
+                if (bVar2)
+                {
+                    pUVar5.SetLobbyBackGroundActive(true);
+                }
+            }
+        }
+        pUVar4 = UIManager.Instance;
+        pUVar4.DeleteSubUI(UIManager.eSUB_UI.UI_Shop_Honor);
+        pUVar4 = UIManager.Instance;
+        this_01 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_TopInfo) as UI_TopInfo;
+        pUVar4 = UIManager.Instance;
+        UVar3 = pUVar4.GetCurrentMainUiType();
+        if ((UVar3) < UIManager.eMAIN_UI.UI_Collection)
+        {
+            switch (UVar3)
+            {
+                case UIManager.eMAIN_UI.UI_Cronous:
+                    pUVar8 = new UI_TopInfo.eGOODS[1];
+                    pUVar8[0] = UI_TopInfo.eGOODS.PVE;
+                    this_01.ShowOtherType(pUVar8);
+                    pUVar4 = UIManager.Instance;
+                    this_02 = pUVar4.GetCurrentMainUI() as UI_Cronous;
+                    bVar2 = this_02 != null;
+                    if (bVar2)
+                    {
+                        this_02.SettingChatBar();
+                    }
+                    break;
+                case UIManager.eMAIN_UI.UI_Char:
+                    pUVar4 = UIManager.Instance;
+                    this_05 = pUVar4.GetCurrentMainUI() as UI_Char;
+                    bVar2 = this_05 != null;
+                    if (bVar2)
+                    {
+                        this_05.Refresh_1();
+                        this_05.SetTopInfo();
+                    }
+                    pUVar4 = UIManager.Instance;
+                    pBVar7_00 = pUVar4.GetCurrentMainUI();
+                    this_07 = pBVar7_00.transform;
+                    value = Vector3.one;
+                    this_07.localScale = value;
+                    return;
+                case UIManager.eMAIN_UI.UI_Goodwill_Char:
+                case UIManager.eMAIN_UI.UI_Refinery:
+                    pUVar4 = UIManager.Instance;
+                    pBVar7_00 = pUVar4.GetCurrentMainUI();
+                    this_07 = pBVar7_00.transform;
+                    value = Vector3.one;
+                    this_07.localScale = value;
+                    return;
+                case UIManager.eMAIN_UI.UI_Arena:
+                    pUVar8 = new UI_TopInfo.eGOODS[1];
+                    pUVar8[0] = UI_TopInfo.eGOODS.HONOR;
+                    this_01.ShowOtherType(pUVar8);
+                    break;
+                case UIManager.eMAIN_UI.UI_Pvp:
+                    pUVar8 = new UI_TopInfo.eGOODS[2];
+                    uVar9 = pUVar8.Length;
+                    pUVar8[0] = UI_TopInfo.eGOODS.PVP;
+                    pUVar8[1] = UI_TopInfo.eGOODS.HONOR;
+                    this_01.ShowOtherType(pUVar8);
+                    pUVar4 = UIManager.Instance;
+                    this_04 = pUVar4.GetCurrentMainUI() as UI_Pvp;
+                    bVar2 = this_04 != null;
+                    if (bVar2)
+                    {
+                        this_04.SettingChatBar();
+                        this_06 = this_04.gameObject;
+                        this_06.SetActive(true);
+                    }
+                    break;
+                default:
+                    if ((UVar3) != (UIManager.eMAIN_UI.UI_Lobby))
+                    {
+                        pUVar4 = UIManager.Instance;
+                        pBVar7_00 = pUVar4.GetCurrentMainUI();
+                        this_07 = pBVar7_00.transform;
+                        value = Vector3.one;
+                        this_07.localScale = value;
+                        return;
+                    }
+                    this_01.ShowLobbyType();
+                    pUVar4 = UIManager.Instance;
+                    pUVar5 = pUVar4.GetCurrentMainUI() as UI_Lobby;
+                    pUVar5.SettingChatBar();
+                    ppSVar14 = "bg_main";
+                    SoundHelper.Play(ppSVar14, 0.0f);
+                    pUVar4 = UIManager.Instance;
+                    pBVar7_00 = pUVar4.GetCurrentMainUI();
+                    this_07 = pBVar7_00.transform;
+                    value = Vector3.one;
+                    this_07.localScale = value;
+                    return;
+            }
+            ppSVar14 = "bg_adventure";
+        }
+        else
+        {
+            if ((UVar3) != (UIManager.eMAIN_UI.UI_Guild_Battle))
+            {
+                if ((UVar3) != (UIManager.eMAIN_UI.UI_WorldBoss))
+                {
+                    pUVar4 = UIManager.Instance;
+                    pBVar7_00 = pUVar4.GetCurrentMainUI();
+                    this_07 = pBVar7_00.transform;
+                    value = Vector3.one;
+                    this_07.localScale = value;
+                    return;
+                }
+                pUVar4 = UIManager.Instance;
+                pBVar7 = pUVar4.GetCurrentMainUI() as UI_WorldBoss;
+                bVar2 = pBVar7 != null;
+                if (!(bVar2))
+                {
+                    pUVar4 = UIManager.Instance;
+                    pBVar7_00 = pUVar4.GetCurrentMainUI();
+                    this_07 = pBVar7_00.transform;
+                    value = Vector3.one;
+                    this_07.localScale = value;
+                    return;
+                }
+                pUVar8 = new UI_TopInfo.eGOODS[1];
+                pUVar8[0] = UI_TopInfo.eGOODS.DIMENSION_ENERGY;
+                this_01.ShowOtherType(pUVar8);
+                ppSVar14 = "bgm_worldboss_ready";
+                SoundHelper.Play(ppSVar14, 0.0f);
+                pUVar4 = UIManager.Instance;
+                pBVar7_00 = pUVar4.GetCurrentMainUI();
+                this_07 = pBVar7_00.transform;
+                value = Vector3.one;
+                this_07.localScale = value;
+                return;
+            }
+            pUVar4 = UIManager.Instance;
+            this_03 = pUVar4.GetCurrentMainUI() as UI_Guild_Battle;
+            bVar2 = this_03 != null;
+            if (!(bVar2))
+            {
+                pUVar4 = UIManager.Instance;
+                pBVar7_00 = pUVar4.GetCurrentMainUI();
+                this_07 = pBVar7_00.transform;
+                value = Vector3.one;
+                this_07.localScale = value;
+                return;
+            }
+            pUVar4 = UIManager.Instance;
+            pUVar4.DeleteSubUI(UIManager.eSUB_UI.UI_TopInfo);
+            this_03.SetActive_BackgroundCamera(true);
+            ppSVar14 = "bgm_guildbattle";
+        }
+        SoundHelper.Play(ppSVar14, 0.0f);
+        pUVar4 = UIManager.Instance;
+        pBVar7_00 = pUVar4.GetCurrentMainUI();
+        this_07 = pBVar7_00.transform;
+        value = Vector3.one;
+        this_07.localScale = value;
+        return;
     }
 
     public override void OnRefreshMidNight()

@@ -463,4 +463,13 @@ public class UI_ChatBar : BaseSubUI
             }
         }
     }
+
+    public void SetPanelDepth(int NEHLMGJCGGH)
+    {
+        UIPanel this_00;
+
+        this_00 = this.GetComponent<UIPanel>();
+        this_00.depth = NEHLMGJCGGH;
+        return;
+    }
 }

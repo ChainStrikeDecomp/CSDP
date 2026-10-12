@@ -143,4 +143,30 @@ public class UI_Common_MaterialTooltip : BaseSubUI
         return;
     }
 
+    public void SetData_2(RandomBoxItemInfo FPFPKMALOOM)
+    {
+        TableManager pTVar1;
+        string pSVar2;
+        UILabel pUVar3;
+        CommonRscStr GStack_80;
+        CommonRscStr GStack_60;
+
+        pUVar3 = this.LJGPIBIDCMC;
+        pTVar1 = TableManager.Instance;
+        pSVar2 = pTVar1.GetDescription(FPFPKMALOOM.mTitle);
+        pUVar3.text = pSVar2;
+        pUVar3 = this.CPJBNAHENGN;
+        pTVar1 = TableManager.Instance;
+        pSVar2 = pTVar1.GetDescription(FPFPKMALOOM.mDescription);
+        pUVar3.text = pSVar2;
+        pTVar1 = TableManager.Instance;
+        GStack_60 = pTVar1.GetCommonRscInfoByKey(FPFPKMALOOM.mCommonRscId);
+        GStack_80.mRsc1 = GStack_60.mRsc1;
+        GStack_80.mId = GStack_60.mId;
+        GStack_80.mRscInfoStr = GStack_60.mRscInfoStr;
+        GStack_80.mRsc1_Sprite = GStack_60.mRsc1_Sprite;
+        this.SetIcon(GStack_80);
+        this.SetTotalCount(0, false);
+        return;
+    }
 }

@@ -27,5 +27,19 @@ namespace hive
             dummy.errorCode = ResultAPI.ErrorCode.SUCCESS;
             param(dummy, null);
         }
+
+        // disabled intentionally for now.
+        public static OfferwallState getOfferwallState()
+        {
+            return OfferwallState.DISABLED;
+        }
+
+        public static void showOfferwall(onPromotionView EDOCOAAIJMP)
+        {
+            ResultAPI dummy = new();
+            dummy.code = ResultAPI.Code.Success;
+            dummy.errorCode = ResultAPI.ErrorCode.SUCCESS;
+            EDOCOAAIJMP(dummy, PromotionEventType.EXIT);
+        }
     }
 }

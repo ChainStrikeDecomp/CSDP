@@ -22,6 +22,7 @@ namespace Goto
             public int mValue2;
         }
 
+        public static bool IsOpenPVPShop { get => _FCJPNGBHKLG_k__BackingField; set => _FCJPNGBHKLG_k__BackingField = value; }
         public static bool IsOpenCronousShop { get => _MGABOHBFIAK_k__BackingField; set => _MGABOHBFIAK_k__BackingField = value; }
         public static bool IsRunning { get => _KJGFPCJKOAM_k__BackingField; }
         public static bool HasGotoInfo { 

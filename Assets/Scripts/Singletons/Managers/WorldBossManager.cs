@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static GameDefine;
+using static WorldBossManager.WorldBossMain.My_Info;
+using static WorldBossManager.WorldBossMain.Season_Result;
 
 public class WorldBossManager : MonoSingletonT<WorldBossManager>
 {
@@ -10,6 +12,8 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
     public int mBoss_best_damage;
     public Dictionary<string, object> mDicWorldBossMainRecv;
     public bool mVisit;
+
+    public WorldBossMain mWorldBossMain { get => _JDFAPLAJGEA_k__BackingField; }
 
     public enum eSTATE
     {
@@ -118,5 +122,203 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
     public WorldBossManager()
     {
         this.mDungeon_unique_key = "";
+    }
+
+    public void ParseWorldBossMain(Dictionary<string, object> KPKFOPLHEJN)
+    {
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int iVar9;
+        int iVar10;
+        Dictionary<string, object> pDVar11;
+        object pUVar12;
+        List<object> pLVar13;
+        List<int> this_00;
+        List<Boss_Record> this_01;
+        List<Boss_Rank> this_03;
+        Dictionary<string, object> pDVar14;
+        long iVar15;
+        List<object> pLVar16;
+        int iVar18;
+        long iStack_d0;
+        int iStack_d4;
+
+        this_03 = new();
+        pDVar11 = KPKFOPLHEJN["season_info"] as Dictionary<string, object>;
+        pUVar12 = pDVar11["season"];
+        iVar3 = Convert.ToInt32(pUVar12);
+        pUVar12 = pDVar11["start_time"];
+        iVar4 = Convert.ToInt32(pUVar12);
+        pUVar12 = pDVar11["end_time"];
+        iVar5 = Convert.ToInt32(pUVar12);
+        pLVar13 = pDVar11["boss_id"] as List<object>;
+        this_00 = new();
+        iVar18 = 0;
+        while (true)
+        {
+            iVar6 = pLVar13.Count;
+            if ((iVar6) <= (iVar18))
+            {
+                break;
+            }
+            var value = pLVar13[iVar18];
+            iVar6 = Convert.ToInt32(value);
+            this_00.Add(iVar6);
+            iVar18 = (iVar18) + (1);
+        }
+        this_00.Sort((int LGMPNDOONNL, int OAFDACCHLCL) =>
+        {
+            int iVar1;
+            int iStack_14;
+
+            iStack_14 = LGMPNDOONNL;
+            iVar1 = Inlined.FUN_024e6118(iStack_14, OAFDACCHLCL);
+            return iVar1;
+        });
+        pUVar12 = pDVar11["open_day"];
+        iVar6 = Convert.ToInt32(pUVar12);
+        pUVar12 = pDVar11["current_step"];
+        iVar7 = Convert.ToInt32(pUVar12);
+        pUVar12 = pDVar11["next_step_time"];
+        iVar8 = Convert.ToInt32(pUVar12);
+        pDVar11 = KPKFOPLHEJN["my_info"] as Dictionary<string, object>;
+        this_01 = new();
+        iStack_d0 = 0;
+        iStack_d4 = 0;
+        if ((pDVar11) != (null))
+        {
+            pDVar14 = pDVar11["season_record"] as Dictionary<string, object>;
+            pUVar12 = pDVar14["season_damage"];
+            iStack_d0 = Convert.ToInt64(pUVar12);
+            pUVar12 = pDVar14["rank"];
+            iStack_d4 = Convert.ToInt32(pUVar12);
+            pLVar13 = pDVar11["boss_record"] as List<object>;
+            iVar18 = 0;
+            while (true)
+            {
+                iVar10 = pLVar13.Count;
+                if ((iVar10) <= (iVar18))
+                {
+                    break;
+                }
+                pDVar11 = pLVar13[iVar18] as Dictionary<string, object>;
+                pUVar12 = pDVar11["boss_id"];
+                iVar10 = Convert.ToInt32(pUVar12);
+                pUVar12 = pDVar11["best_damage"];
+                iVar15 = Convert.ToInt64(pUVar12);
+                pUVar12 = pDVar11["rank"];
+                iVar9 = Convert.ToInt32(pUVar12);
+                var auStack_80 = new Boss_Record()
+                {
+                    mBest_damage = iVar15,
+                    mBoss_id = iVar10,
+                    mRank = iVar9
+                };
+                this_01.Add(auStack_80);
+                iVar18 = (iVar18) + (1);
+            }
+        }
+        pUVar12 = KPKFOPLHEJN["rank_id"];
+        iVar10 = Convert.ToInt32(pUVar12);
+        bVar2 = KPKFOPLHEJN.ContainsKey("season_result");
+        if (bVar2)
+        {
+            pUVar12 = KPKFOPLHEJN["season_result"];
+            if ((pUVar12) != (null))
+            {
+                pDVar11 = KPKFOPLHEJN["season_result"] as Dictionary<string, object>;
+                if ((pDVar11) != (null))
+                {
+                    pLVar16 = pDVar11["total_reward"] as List<object>;
+                    ServerObjectParser.ParseRewardItemObjList(pLVar16);
+                    pDVar14 = pDVar11["season_reward"] as Dictionary<string, object>;
+                    if ((pDVar14) != (null))
+                    {
+                        pLVar16 = pDVar14["rank"] as List<object>;
+                        ServerObjectParser.ParseRewardItemObjList(pLVar16);
+                        pLVar16 = pDVar14["grade"] as List<object>;
+                        ServerObjectParser.ParseRewardItemObjList(pLVar16);
+                        pDVar14 = pDVar11["season_rank"] as Dictionary<string, object>;
+                        if ((pDVar14) != (null))
+                        {
+                            pUVar12 = pDVar14["season"];
+                            Convert.ToInt32(pUVar12);
+                            pUVar12 = pDVar14["user_id"];
+                            Convert.ToInt32(pUVar12);
+                            pUVar12 = pDVar14["season_damage"];
+                            Convert.ToInt32(pUVar12);
+                            pUVar12 = pDVar14["rank"];
+                            Convert.ToInt32(pUVar12);
+                            var unaff_x20 = pDVar11["boss_rank_list"] as List<object>;
+
+                            var this_02 = new List<Boss_Rank>();
+                            var index = 0;
+                            while (true)
+                            {
+                                var iVar8_00 = unaff_x20.Count;
+                                if (iVar8_00 <= index)
+                                {
+                                    this_03 = this_02;
+                                    break;
+                                }
+                                var this_04 = unaff_x20[index] as Dictionary<string, object>;
+                                iVar8_00 = Convert.ToInt32(this_04["season"]);
+                                var iVar2 = Convert.ToInt32(this_04["boss_id"]);
+                                var iVar3_00 = Convert.ToInt32(this_04["user_id"]);
+                                var iVar4_00 = Convert.ToInt32(this_04["best_damage"]);
+                                var iVar5_00 = Convert.ToInt32(this_04["rank"]);
+                                var iVar6_00 = Convert.ToInt32(this_04["calculate_damage"]);
+                                var iVar7_00 = Convert.ToInt32(this_04["calculate_rank"]);
+
+                                this_02.Add(new()
+                                {
+                                    mSeason = iVar8_00,
+                                    mBoss_id = iVar2,
+                                    mUser_id = iVar3_00,
+                                    mBest_damage = iVar4_00,
+                                    mRank = iVar5_00,
+                                    mCalculate_damage = iVar6_00,
+                                    mCalculate_rank = iVar7_00
+                                });
+                                index = index + 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        this._JDFAPLAJGEA_k__BackingField = new();
+        this._JDFAPLAJGEA_k__BackingField.mSeason_info = new();
+        this._JDFAPLAJGEA_k__BackingField.mMy_info = new();
+        this._JDFAPLAJGEA_k__BackingField.mMy_info.mSeason_record = new();
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result = new();
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward = new();
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank = new();
+
+        this._JDFAPLAJGEA_k__BackingField.mSeason_info.mSeason = iVar3;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_info.mStart_time = iVar4;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_info.mEnd_time = iVar5;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_info.mBoss_id = this_00;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_info.mOpen_day = iVar6;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_info.mCurrent_step = (eSTATE)iVar7;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_info.mNext_step_time = iVar8;
+        this._JDFAPLAJGEA_k__BackingField.mMy_info.mSeason_record.mSeason_damage = iStack_d0;
+        this._JDFAPLAJGEA_k__BackingField.mMy_info.mSeason_record.mRank = iStack_d4;
+        this._JDFAPLAJGEA_k__BackingField.mMy_info.mBoss_record = this_01;
+        this._JDFAPLAJGEA_k__BackingField.mRank_id = iVar10;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mTotal_reward = null;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mRank = null;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mGrade = null;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mSeason = 0;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mUser_id = 0;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mSeason_damage = 0;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mRank = 0;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mBoss_rank_list = this_03;
+        return;
     }
 }

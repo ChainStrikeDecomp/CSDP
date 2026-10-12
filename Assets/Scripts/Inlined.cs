@@ -10,6 +10,7 @@ using System.Net;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
+using static Goto.ToMove;
 
 /** This class is a misnomer. It's used for anything which is exported out of a source function into an anonymous (FUN_) call.
  *  (By the time I realized the name was a mistake, it was too much effort to fix. Fix once decomp is done). */
@@ -2820,5 +2821,28 @@ public static class Inlined
     internal static TimeSpan FUN_00fafcb4(TimeSpan param_1, TimeSpan param_2)
     {
         return param_1.Add(param_2);
+    }
+
+    internal static double FUN_00fafc54(TimeSpan param_1)
+    {
+        return param_1.TotalDays;
+    }
+
+    public static bool FUN_01c25044(ActionPack param_1)
+    {
+        bool uVar2;
+
+        uVar2 = param_1.Equals(new ActionPack());
+        return !uVar2;
+    }
+
+    internal static string FUN_010493b4(double param_1)
+    {
+        return param_1.ToString(NumberFormatInfo.CurrentInfo);
+    }
+
+    internal static string FUN_024e6d34(long param_1, string param_2)
+    {
+        return param_1.ToString(param_2, NumberFormatInfo.CurrentInfo);
     }
 }
