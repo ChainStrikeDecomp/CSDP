@@ -21129,4 +21129,35 @@ Load_LocalTableData_Binary_Top:
         }
         return null;
     }
+
+    public List<ShopStr> SortShopStrListByDisplayOrder(List<ShopStr> GKMEFHBPPKM)
+    {
+        GKMEFHBPPKM.Sort((ShopStr LGMPNDOONNL, ShopStr OAFDACCHLCL) =>
+        {
+            int iVar1;
+
+            var uVar2 = Inlined.FUN_024e61bc(LGMPNDOONNL.mDisplayOrder, OAFDACCHLCL.mDisplayOrder);
+            if (uVar2)
+            {
+                return 0;
+            }
+            iVar1 = Inlined.FUN_024e6118(LGMPNDOONNL.mDisplayOrder, OAFDACCHLCL.mDisplayOrder);
+            return iVar1;
+        });
+        return GKMEFHBPPKM;
+    }
+
+    public MagicShopUnlockPriceStr GetMagicShopUnlockPrice(int OMAAIPIHBPC)
+    {
+        List<MagicShopUnlockPriceStr> this_02;
+        MagicShopUnlockPriceStr GVar1;
+
+        var slot = OMAAIPIHBPC;
+        this_02 = this.OKPNOCHPELI;
+        GVar1 = this_02.Find((MagicShopUnlockPriceStr LGMPNDOONNL) =>
+        {
+            return (slot) == (LGMPNDOONNL.mId);
+        });
+        return GVar1;
+    }
 }

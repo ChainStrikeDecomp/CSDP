@@ -1,9 +1,11 @@
+using Goto;
 using hive;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Unity.VisualScripting;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -232,6 +234,199 @@ public class UI_Shop : BaseMainUI
                 }
             }
         }
+
+        public void SetEquip_1(EquipmentMainStr OJHKLJIPLEE, EquipmentObj DKEENLDPPDI, Action LDPEOGDIKCL)
+        {
+            bool bVar2;
+            GameObject BGPFPBHEKJL;
+            string LNENGBAHBKI;
+            UISprite this_00;
+            int[] pIVar3;
+            EquipmentMainStr GStack_98;
+
+            GStack_98 = OJHKLJIPLEE;
+            this.SetEquip(GStack_98, null);
+            BGPFPBHEKJL = this.mSpEqBack.gameObject;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
+            pIVar3 = DKEENLDPPDI.mSub_opt_value_list;
+            this_00 = this.mSpEqBack;
+            LNENGBAHBKI = UIUtilityClass.GetSpriteName_EquipBackground(pIVar3.Length);
+            if ((this_00) != (null))
+            {
+                this_00.spriteName = LNENGBAHBKI;
+                var x = this.mGoEqOption;
+                bVar2 = x != null;
+                if (bVar2)
+                {
+                    var bVar1 = DKEENLDPPDI.mMain_opt_type;
+                    if ((EEQUIPMENT_STAT_TYPE.COOPATTACK < (bVar1)))
+                    {
+                        bVar2 = (bVar1) == EEQUIPMENT_STAT_TYPE.HP;
+                    }
+                    else
+                    {
+                        bVar2 = true;
+                        if (bVar1 != EEQUIPMENT_STAT_TYPE.ATTACK && bVar1 != EEQUIPMENT_STAT_TYPE.DEFENSE && bVar1 != EEQUIPMENT_STAT_TYPE.COOPATTACK)
+                        {
+                            bVar2 = (bVar1) == EEQUIPMENT_STAT_TYPE.HP;
+                        }
+                    }
+                    if ((this.mGoEqOption) != (null))
+                    {
+                        this.mGoEqOption.SetActive(bVar2);
+                        return;
+                    }
+                }
+                return;
+            }
+        }
+
+        public void SetGoods(GoodsStr EDGEOEAJJGL, Action LDPEOGDIKCL)
+        {
+            TableManager this_00;
+            UIAtlas LNENGBAHBKI;
+            GameObject BGPFPBHEKJL;
+            UISprite this_01;
+            CommonRscStr GStack_50;
+
+            BGPFPBHEKJL = this.mGoChar;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            UtilityClass.SetActiveSafe(this.mGoEquip, false);
+            UtilityClass.SetActiveSafe(this.mGoItem, true);
+            this_00 = TableManager.Instance;
+            GStack_50 = this_00.GetCommonRscInfo(EDGEOEAJJGL.mResourceID);
+            this_01 = this.mSpItemIcon;
+            LNENGBAHBKI = UIUtilityClass.LoadAtlas(GStack_50.mRsc1);
+            this_01.atlas = LNENGBAHBKI;
+            this.mSpItemIcon.spriteName = GStack_50.mRsc1_Sprite;
+            return;
+        }
+
+        public void SetChar(CharacterTableStr HPFPEOIINDC, Action LDPEOGDIKCL)
+        {
+            bool bVar2;
+            int BNIBFABJFMI;
+            ECHAR_ATTACK_RANGE_TYPE OMFLOJFMKNO;
+            TableManager pTVar3;
+            string pSVar4;
+            UIGrid pUVar6;
+            GameObject pGVar7;
+            UISprite[] pUVar8;
+            UISprite pUVar9;
+            int uVar10;
+            CharRscTableStr GStack_d8;
+
+            pGVar7 = this.mGoChar;
+            UtilityClass.SetActiveSafe(pGVar7, true);
+            UtilityClass.SetActiveSafe(this.mGoEquip, false);
+            UtilityClass.SetActiveSafe(this.mGoItem, false);
+            pTVar3 = TableManager.Instance;
+            BNIBFABJFMI = Inlined.FUN_01a25718(HPFPEOIINDC);
+            GStack_d8 = pTVar3.GetCharResourceTable(BNIBFABJFMI);
+            pUVar9 = this.mSpChPort;
+            UIUtilityClass.SetSprite(GStack_d8.mPortraitSprite, pUVar9);
+            pTVar3 = TableManager.Instance;
+            OMFLOJFMKNO = pTVar3.GetAttackRangeType(HPFPEOIINDC.mAttackRangeTableID);
+            pSVar4 = UIUtilityClass.GetSpriteName_Pattern_2(OMFLOJFMKNO, EPARTY_TYPE.USER, false);
+            pGVar7 = this.mSpChMove.gameObject;
+            bVar2 = pSVar4.Equals(String.Empty);
+            UtilityClass.SetActiveSafe(pGVar7, !bVar2);
+            this.mSpChMove.spriteName = pSVar4;
+            this.mLbChLevel.text = string.Empty;
+            uVar10 = 0;
+            while (true)
+            {
+                if ((this.mSpChGrades.Length) <= (uVar10))
+                {
+                    pUVar6 = this.mGridChGrade;
+                    pUVar6.Reposition();
+                    return;
+                }
+                pUVar8 = this.mSpChGrades;
+                if ((pUVar8.Length) <= (uVar10))
+                {
+                    break;
+                }
+                pUVar9 = pUVar8[uVar10];
+                bVar2 = HPFPEOIINDC.mIsAwaken;
+                pSVar4 = UIUtilityClass.GetSpriteName_Grade((bVar2) != (false));
+                pUVar9.spriteName = pSVar4;
+                pUVar8 = this.mSpChGrades;
+                pGVar7 = pUVar8[uVar10].gameObject;
+                var bVar1 = HPFPEOIINDC.mGrade;
+                UtilityClass.SetActiveSafe(pGVar7, (uVar10) < (bVar1));
+                uVar10 = (uVar10) + (1);
+            }
+        }
+
+        public void SetItem(ItemTableStr IEKHCBHNJPG, Action LDPEOGDIKCL)
+        {
+            TableManager pTVar2;
+            UIAtlas LNENGBAHBKI;
+            GameObject BGPFPBHEKJL;
+            UISprite this_00;
+            CommonRscStr GStack_50;
+
+            BGPFPBHEKJL = this.mGoChar;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            UtilityClass.SetActiveSafe(this.mGoEquip, false);
+            UtilityClass.SetActiveSafe(this.mGoItem, true);
+            if ((IEKHCBHNJPG.mTableID) == (800))
+            {
+                pTVar2 = TableManager.Instance;
+                GStack_50 = pTVar2.GetCommonRscInfoByKeyWithLanguage(IEKHCBHNJPG.mCommonRscTableIDStr);
+            }
+            else
+            {
+                pTVar2 = TableManager.Instance;
+                GStack_50 = pTVar2.GetCommonRscInfo(IEKHCBHNJPG.mCommonRscTableId);
+            }
+            this_00 = this.mSpItemIcon;
+            LNENGBAHBKI = UIUtilityClass.LoadAtlas(GStack_50.mRsc1);
+            this_00.atlas = LNENGBAHBKI;
+            this.mSpItemIcon.spriteName = GStack_50.mRsc1_Sprite;
+            return;
+        }
+
+        public void SetEquip(EquipmentMainStr OJHKLJIPLEE, Action LDPEOGDIKCL)
+        {
+            int JBNCBFNHGKH;
+            int iVar1;
+            GameObject pGVar4;
+            UISprite pUVar5;
+            UISprite[] pUVar6;
+            UIGrid pUVar7;
+            int uVar8;
+
+            pGVar4 = this.mGoChar;
+            UtilityClass.SetActiveSafe(pGVar4, false);
+            UtilityClass.SetActiveSafe(this.mGoEquip, true);
+            UtilityClass.SetActiveSafe(this.mGoItem, false);
+            pUVar5 = this.mSpEqIcon;
+            JBNCBFNHGKH = OJHKLJIPLEE.mResource;
+            UIUtilityClass.SetCommonRsc(pUVar5, JBNCBFNHGKH);
+            uVar8 = 0;
+            while (true)
+            {
+                if ((this.mSpEqGrades.Length) <= (uVar8))
+                {
+                    break;
+                }
+                pUVar6 = this.mSpEqGrades;
+                pGVar4 = pUVar6[uVar8].gameObject;
+                iVar1 = OJHKLJIPLEE.mGrade;
+                UtilityClass.SetActiveSafe(pGVar4, (uVar8) < (iVar1));
+                uVar8 = (uVar8) + (1);
+            }
+            pUVar7 = this.mGridEqGrade;
+            pUVar7.Reposition();
+            pUVar5 = this.mSpEqSetIcon;
+            var bVar2 = OJHKLJIPLEE.mSetType;
+            UIUtilityClass.SetSprite_EquipSetOption(pUVar5, bVar2);
+            pGVar4 = this.mSpEqBack.gameObject;
+            UtilityClass.SetActiveSafe(pGVar4, false);
+            return;
+        }
     }
 
     private class MagicalSlot : MonoBehaviour
@@ -325,6 +520,612 @@ public class UI_Shop : BaseMainUI
             this.LNNPGMEDNJF.mBtUnlock = pUVar5;
             this.LNNPGMEDNJF.mButtonScale = pUVar10;
             this.LNNPGMEDNJF.mSpBtBg = pUVar11;
+            return;
+        }
+
+        public void Set(MagicShopSlotObj IEFBJBIHLOJ, int JIGAELPKPDF)
+        {
+            UserInfo this_00;
+            MagicShopObj GVar1;
+            MagicShopSlotObj GStack_90;
+
+            this_00 = UserInfo.Instance;
+            GVar1 = this_00.GetMagicshopInfo();
+            if (((0) < (IEFBJBIHLOJ.mIndex)) && ((IEFBJBIHLOJ.mIndex) <= (GVar1.mOpenSlotCount)))
+            {
+                if ((IEFBJBIHLOJ.mType) != (0))
+                {
+                    GStack_90 = IEFBJBIHLOJ;
+                    this.SetOpen(GStack_90);
+                    return;
+                }
+                this.SetSoldout();
+                return;
+            }
+            this.SetLocked(JIGAELPKPDF, ((GVar1.mOpenSlotCount) + (1)) == (JIGAELPKPDF));
+            return;
+        }
+
+        public void SetLocked(int JIGAELPKPDF, bool HJNOGLOBANG)
+        {
+            string ppSVar1;
+            Transform pTVar2;
+            UILabel pUVar3;
+            TableManager pTVar4;
+            string pSVar5;
+            TableManager this_01;
+            UIAtlas LNENGBAHBKI;
+            List<EventDelegate> GKMEFHBPPKM;
+            GameObject pGVar6;
+            UIButton pUVar7;
+            UIButtonScale this_03;
+            UISprite pUVar8;
+            MagicShopUnlockPriceStr GVar10;
+            CommonRscStr GStack_a8;
+            GoodsStr GStack_88;
+
+            var isEnabled = HJNOGLOBANG;
+            var pOVar9 = isEnabled;
+            var slotNum = JIGAELPKPDF;
+            pGVar6 = this.LNNPGMEDNJF.mGo;
+            pTVar2 = pGVar6.transform;
+            pTVar2 = pTVar2.Find("Label_Title");
+            pUVar3 = pTVar2.GetComponent<UILabel>();
+            pTVar4 = TableManager.Instance;
+            pSVar5 = pTVar4.GetDescription("shop0038");
+            pUVar3.text = pSVar5;
+            pGVar6 = this.NFANDADNNMA.mGo;
+            UtilityClass.SetActiveSafe(pGVar6, false);
+            UtilityClass.SetActiveSafe(this.ECBJLCJKJOK.mGo, false);
+            UtilityClass.SetActiveSafe(this.LNNPGMEDNJF.mGo, true);
+            pTVar4 = TableManager.Instance;
+            GVar10 = pTVar4.GetMagicShopUnlockPrice(slotNum);
+            var unlockTb = GVar10;
+            pUVar3 = this.LNNPGMEDNJF.mLbCost;
+            pSVar5 = Inlined.FUN_024e6208(unlockTb.mPriceValue, "N0");
+            pUVar3.text = pSVar5;
+            pTVar4 = TableManager.Instance;
+            this_01 = TableManager.Instance;
+            GStack_88 = this_01.GetGoodsTable(unlockTb.mPriceType);
+            GStack_a8 = pTVar4.GetCommonRscInfo(GStack_88.mReward_ResourceId);
+            pUVar8 = this.LNNPGMEDNJF.mSpIcon;
+            LNENGBAHBKI = UIUtilityClass.LoadAtlas(GStack_a8.mRsc1);
+            pUVar8.atlas = LNENGBAHBKI;
+            pUVar8 = this.LNNPGMEDNJF.mSpIcon;
+            pUVar8.spriteName = GStack_a8.mRsc1_Sprite;
+            pUVar8 = this.LNNPGMEDNJF.mSpBtBg;
+            ppSVar1 = "ui_btn_3";
+            if ((pOVar9) == false)
+            {
+                ppSVar1 = "ui_btn_1";
+            }
+            pUVar8.spriteName = ppSVar1;
+            pUVar7 = this.LNNPGMEDNJF.mBtUnlock;
+            pUVar7.enabled = (pOVar9) != false;
+            this_03 = this.LNNPGMEDNJF.mButtonScale;
+            this_03.enabled = (pOVar9) != false;
+            pUVar7 = this.LNNPGMEDNJF.mBtUnlock;
+            GKMEFHBPPKM = pUVar7.onClick;
+            EventDelegate.Set(GKMEFHBPPKM, () =>
+            {
+                if ((isEnabled) == (false))
+                {
+                    return;
+                }
+                this.UnlockAction(slotNum, unlockTb);
+                return;
+            });
+            return;
+        }
+
+        public void SetOpen(MagicShopSlotObj IEFBJBIHLOJ)
+        {
+            string pSVar3;
+            TableManager pTVar4;
+            TableManager this_02;
+            UIAtlas LNENGBAHBKI;
+            int[] pIVar6;
+            UILabel pUVar7;
+            ShopGoodsIcon pUVar8;
+            GameObject pGVar9;
+            UIButton pUVar10;
+            List<EventDelegate> GKMEFHBPPKM;
+            UISprite pUVar11;
+
+            pGVar9 = this.NFANDADNNMA.mGo;
+            UtilityClass.SetActiveSafe(pGVar9, true);
+            UtilityClass.SetActiveSafe(this.ECBJLCJKJOK.mGo, false);
+            UtilityClass.SetActiveSafe(this.LNNPGMEDNJF.mGo, false);
+            UtilityClass.SetActiveSafe(this.NFANDADNNMA.mSpecialItemFX, false);
+            var currentSlot = IEFBJBIHLOJ;
+            pUVar10 = this.NFANDADNNMA.mBt;
+            GKMEFHBPPKM = pUVar10.onClick;
+            EventDelegate.Set(GKMEFHBPPKM, () =>
+            {
+                MagicShopSlotObj GStack_e0;
+
+                var auStack_80 = currentSlot;
+                GStack_e0 = auStack_80;
+                this.ClickOpenSlot(GStack_e0);
+                return;
+            });
+            pUVar7 = this.NFANDADNNMA.mLbCost;
+            pSVar3 = Inlined.FUN_024e6208(IEFBJBIHLOJ.mCostPrice, "N0");
+            pUVar7.text = pSVar3;
+            pTVar4 = TableManager.Instance;
+            this_02 = TableManager.Instance;
+            var auStack_118 = this_02.GetGoodsTable((EGAME_GOODS_TYPE)IEFBJBIHLOJ.mCostType);
+            var GStack_190 = pTVar4.GetCommonRscInfo(auStack_118.mReward_ResourceId);
+            pUVar11 = this.NFANDADNNMA.mSpCost;
+            LNENGBAHBKI = UIUtilityClass.LoadAtlas(GStack_190.mRsc1);
+            pUVar11.atlas = LNENGBAHBKI;
+            pUVar11 = this.NFANDADNNMA.mSpCost;
+            pUVar11.spriteName = GStack_190.mRsc1_Sprite;
+            var cVar1 = (EGAME_GOODS_TYPE)IEFBJBIHLOJ.mType;
+            if ((cVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+            {
+                pTVar4 = TableManager.Instance;
+                var auStack_118_00 = pTVar4.GetEquipmentMainTable(IEFBJBIHLOJ.mRewardId);
+                var uStack_2d0 = auStack_118_00;
+                pUVar8 = this.NFANDADNNMA.mShopGoodsIcon;
+                var GStack_190_00 = IEFBJBIHLOJ.mEquipObj;
+                var pSStack_360 = GStack_190_00;
+                var auStack_3d0 = uStack_2d0;
+                var GStack_418 = pSStack_360;
+                pUVar8.SetEquip_1(auStack_3d0, GStack_418, null);
+                pUVar7 = this.NFANDADNNMA.mLbTitle;
+                pSVar3 = UtilityClass.StrFormat("{0}", auStack_118_00.mNameDesStr);
+                pUVar7.text = pSVar3;
+                if ((IEFBJBIHLOJ.mEquipObj.mGrade) < (6))
+                {
+                    return;
+                }
+                pIVar6 = IEFBJBIHLOJ.mEquipObj.mSub_opt_value_list;
+                if ((pIVar6.Length) < (4))
+                {
+                    return;
+                }
+            }
+            else
+            {
+                if ((cVar1) == EGAME_GOODS_TYPE.ITEM)
+                {
+                    pTVar4 = TableManager.Instance;
+                    var auStack_118_00 = pTVar4.GetItemInfo(IEFBJBIHLOJ.mRewardId);
+                    pUVar8 = this.NFANDADNNMA.mShopGoodsIcon;
+                    var auStack_2a0 = auStack_118_00;
+                    pUVar8.SetItem(auStack_2a0, null);
+                    pUVar7 = this.NFANDADNNMA.mLbTitle;
+                    pSVar3 = UtilityClass.StrFormat("{0}", auStack_118_00.mNameStr);
+                    if ((pUVar7) != (null))
+                    {
+                        pUVar7.text = pSVar3;
+                        return;
+                    }
+                }
+                if ((cVar1) == EGAME_GOODS_TYPE.CHAR)
+                {
+                    pTVar4 = TableManager.Instance;
+                    var auStack_118_00 = pTVar4.GetCharacterTable(IEFBJBIHLOJ.mRewardId);
+                    pUVar8 = this.NFANDADNNMA.mShopGoodsIcon;
+                    var uStack_310 = auStack_118_00;
+                    var auStack_248 = uStack_310;
+                    pUVar8.SetChar(auStack_248, null);
+                    pUVar7 = this.NFANDADNNMA.mLbTitle;
+                    pSVar3 = UtilityClass.StrFormat("{0}", auStack_118_00.mCharNameStr);
+                    pUVar7.text = pSVar3;
+                    if ((auStack_118_00.mBorn_grade) < (5))
+                    {
+                        return;
+                    }
+                }
+                else
+                {
+                    pTVar4 = TableManager.Instance;
+                    auStack_118 = pTVar4.GetGoodsTable((EGAME_GOODS_TYPE)IEFBJBIHLOJ.mType);
+                    pUVar8 = this.NFANDADNNMA.mShopGoodsIcon;
+                    var GStack_460 = auStack_118;
+                    pUVar8.SetGoods(GStack_460, null);
+                    pUVar7 = this.NFANDADNNMA.mLbTitle;
+                    pSVar3 = UtilityClass.StrFormat("{0}", auStack_118.mNameDesStr);
+                    pUVar7.text = pSVar3;
+                    if ((IEFBJBIHLOJ.mType) != ('\x1b'))
+                    {
+                        return;
+                    }
+                }
+            }
+            pGVar9 = this.NFANDADNNMA.mSpecialItemFX;
+            UtilityClass.SetActiveSafe(pGVar9, true);
+            return;
+        }
+
+        public void SetSoldout()
+        {
+            Transform pTVar1;
+            UILabel this_00;
+            TableManager this_01;
+            string LNENGBAHBKI;
+            GameObject pGVar2;
+
+            pGVar2 = this.ECBJLCJKJOK.mGo;
+            pTVar1 = pGVar2.transform;
+            pTVar1 = pTVar1.Find("Label_Title");
+            this_00 = pTVar1.GetComponent<UILabel>();
+            this_01 = TableManager.Instance;
+            LNENGBAHBKI = this_01.GetDescription("shop0064");
+            this_00.text = LNENGBAHBKI;
+            pGVar2 = this.NFANDADNNMA.mGo;
+            UtilityClass.SetActiveSafe(pGVar2, false);
+            UtilityClass.SetActiveSafe(this.ECBJLCJKJOK.mGo, true);
+            UtilityClass.SetActiveSafe(this.LNNPGMEDNJF.mGo, false);
+            return;
+        }
+
+        public void ClickOpenSlot(MagicShopSlotObj IEFBJBIHLOJ)
+        {
+            UIManager pUVar4;
+            UI_Shop_Popup_Character this_01;
+            UI_Shop_Popup_Equip this_02;
+            UI_Shop_Popup_Item this_03;
+            MagicShopSlotObj GStack_288;
+            EquipmentObj GStack_228;
+            MagicShopSlotObj GStack_1e0;
+            MagicShopSlotObj GStack_138;
+
+            var auStack_d8 = IEFBJBIHLOJ;
+            var slotObj = IEFBJBIHLOJ;
+            var ppMVar1 = slotObj;
+            var cVar2 = (EGAME_GOODS_TYPE)slotObj.mType;
+            if ((cVar2) == EGAME_GOODS_TYPE.EQUIPMENT)
+            {
+                pUVar4 = UIManager.Instance;
+                this_02 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Shop_Popup_Equip) as UI_Shop_Popup_Equip;
+                var auStack_78 = slotObj.mEquipObj;
+                auStack_d8 = ppMVar1;
+                var auStack_180 = auStack_78;
+                GStack_1e0 = auStack_d8;
+                GStack_228 = auStack_180;
+                this_02.Set(GStack_1e0, GStack_228, (MagicShopSlotObj OMAAIPIHBPC) =>
+                {
+                    TableManager this_00;
+                    EquipmentMainStr GStack_f8;
+
+                    var auStack_90 = OMAAIPIHBPC;
+                    this_00 = TableManager.Instance;
+                    GStack_f8 = this_00.GetEquipmentMainTable(OMAAIPIHBPC.mRewardId);
+                    var GStack_158 = auStack_90;
+                    this.BuyAction(GStack_158, GStack_f8.mNameDesStr);
+                    return;
+                });
+            }
+            else if (cVar2 == EGAME_GOODS_TYPE.CHAR)
+            {
+                pUVar4 = UIManager.Instance;
+                this_01 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Shop_Popup_Character) as UI_Shop_Popup_Character;
+                auStack_d8 = ppMVar1;
+                GStack_138 = auStack_d8;
+                this_01.Set(GStack_138, (MagicShopSlotObj OMAAIPIHBPC) =>
+                {
+                    TableManager this_00;
+                    CharacterTableStr GStack_148;
+
+                    var auStack_90 = OMAAIPIHBPC;
+                    this_00 = TableManager.Instance;
+                    GStack_148 = this_00.GetCharacterTable(OMAAIPIHBPC.mRewardId);
+                    var GStack_1a8 = auStack_90;
+                    this.BuyAction(GStack_1a8, GStack_148.mCharNameStr);
+                    return;
+                });
+            }
+            else
+            {
+                pUVar4 = UIManager.Instance;
+                this_03 = pUVar4.CreateSubUI(UIManager.eSUB_UI.UI_Shop_Popup_Item) as UI_Shop_Popup_Item;
+                auStack_d8 = ppMVar1;
+                GStack_288 = auStack_d8;
+                this_03.Set(GStack_288, (MagicShopSlotObj OMAAIPIHBPC) =>
+                {
+                    TableManager pTVar2;
+                    string IBNNNEKJJJF;
+                    MagicShopSlotObj GStack_f0;
+                    ItemTableStr GStack_90;
+
+                    if ((slotObj.mType) == (2))
+                    {
+                        pTVar2 = TableManager.Instance;
+                        GStack_90 = pTVar2.GetItemInfo(OMAAIPIHBPC.mRewardId);
+                        IBNNNEKJJJF = GStack_90.mNameStr;
+                    }
+                    else
+                    {
+                        pTVar2 = TableManager.Instance;
+                        var GStack_90_00 = pTVar2.GetGoodsTable((EGAME_GOODS_TYPE)OMAAIPIHBPC.mType);
+                        IBNNNEKJJJF = GStack_90_00.mNameDesStr;
+                    }
+                    var GStack_90_01 = OMAAIPIHBPC;
+                    GStack_f0 = GStack_90_01;
+                    this.BuyAction(GStack_f0, IBNNNEKJJJF);
+                    return;
+                });
+            }
+            return;
+        }
+
+        public void UnlockAction(int JIGAELPKPDF, MagicShopUnlockPriceStr EMJDKDDOLNH)
+        {
+            string AHFAENKFOJE;
+            bool bVar1;
+            UIManager pUVar2;
+            CommonMessageBox this_00;
+            TableManager this_01;
+            string NIALLLEJJJA;
+            string AACDGMKJPIM;
+            int OIBALPNOHPD;
+            EGAME_GOODS_TYPE JMPKOIFLIHL;
+
+            OIBALPNOHPD = EMJDKDDOLNH.mPriceValue;
+            var aiStack_58 = OIBALPNOHPD;
+            pUVar2 = UIManager.Instance;
+            pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_Shop_Popup_Character);
+            pUVar2 = UIManager.Instance;
+            pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_Shop_Popup_Equip);
+            pUVar2 = UIManager.Instance;
+            pUVar2.DeleteSubUI(UIManager.eSUB_UI.UI_Shop_Popup_Item);
+            JMPKOIFLIHL = EMJDKDDOLNH.mPriceType;
+            bVar1 = UIUtilityClass.IsEnoughGoods(JMPKOIFLIHL, OIBALPNOHPD);
+            if (!(bVar1))
+            {
+                UIUtilityClass.ShowNotEnoughGoodsPopup(JMPKOIFLIHL, null, null);
+                return;
+            }
+            this_00 = CommonMessageBox.Instance;
+            this_01 = TableManager.Instance;
+            NIALLLEJJJA = this_01.GetDescription("shop0039");
+            AACDGMKJPIM = Inlined.FUN_024e6208(aiStack_58, "N0");
+            AHFAENKFOJE = string.Empty;
+            this_00.ShowYesNo_UseIcon(JMPKOIFLIHL, NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, (UI_MessageBox.Action JPJMAICOPIE) =>
+            {
+                NetworkManager this_00;
+                HttpData_MagicShopSlotExpansion BMNGCPCMGPJ;
+
+                if ((JPJMAICOPIE) != (UI_MessageBox.Action.Yes))
+                {
+                    return;
+                }
+                this_00 = NetworkManager.Instance;
+                BMNGCPCMGPJ = new();
+                this_00.SendPacket<HttpData_MagicShopSlotExpansion>(BMNGCPCMGPJ, (Dictionary<string, object> KPKFOPLHEJN) =>
+                {
+                    UserInfo pUVar2;
+                    UIManager this_00;
+                    UI_Shop this_01;
+
+                    pUVar2 = UserInfo.Instance;
+                    pUVar2.SetMagicShopObj(KPKFOPLHEJN);
+                    pUVar2 = UserInfo.Instance;
+                    pUVar2.AddMagicShopSlotList(KPKFOPLHEJN);
+                    this_00 = UIManager.Instance;
+                    this_01 = this_00.GetCurrentMainUI() as UI_Shop;
+                    this_01.ResetSlot();
+                    return;
+                }, true);
+                return;
+            });
+            return;
+        }
+
+        public void BuyAction(MagicShopSlotObj IEFBJBIHLOJ, string IBNNNEKJJJF)
+        {
+            EGAME_GOODS_TYPE OMFLOJFMKNO;
+            CommonMessageBox this_01;
+            TableManager this_02;
+            string pSVar1;
+            string AACDGMKJPIM;
+
+            var auStack_b0 = IEFBJBIHLOJ;
+            var slotObj = auStack_b0;
+            this_01 = CommonMessageBox.Instance;
+            OMFLOJFMKNO = (EGAME_GOODS_TYPE)slotObj.mCostType;
+            this_02 = TableManager.Instance;
+            pSVar1 = this_02.GetDescription("shop0042");
+            pSVar1 = UtilityClass.StrFormat_1(pSVar1, IBNNNEKJJJF, slotObj.mRewardValue);
+            AACDGMKJPIM = Inlined.FUN_024e6208(slotObj.mCostPrice, "N0");
+            this_01.ShowYesNo_UseIcon(OMFLOJFMKNO, pSVar1, AACDGMKJPIM, string.Empty, (UI_MessageBox.Action JPJMAICOPIE) =>
+            {
+                EGAME_GOODS_TYPE GVar1;
+                int iVar2;
+                int iVar3;
+                string pSVar4;
+                bool bVar5;
+                CommonMessageBox pCVar6;
+                TableManager pTVar7;
+                string pSVar8;
+                NetworkManager this_00;
+                HttpData_MagicShopBuy BMNGCPCMGPJ;
+                EquipmentMainStr GStack_a8;
+
+                if ((JPJMAICOPIE) != (UI_MessageBox.Action.Yes))
+                {
+                    return;
+                }
+                GVar1 = (EGAME_GOODS_TYPE)slotObj.mCostType;
+                iVar2 = slotObj.mCostPrice;
+                bVar5 = UIUtilityClass.IsEnoughGoods(GVar1, iVar2);
+                if (!(bVar5))
+                {
+                    GVar1 = (EGAME_GOODS_TYPE)slotObj.mCostType;
+                    UIUtilityClass.ShowNotEnoughGoodsPopup(GVar1, null, null);
+                    return;
+                }
+                iVar3 = slotObj.mType;
+                if ((iVar3) == (3))
+                {
+                    pTVar7 = TableManager.Instance;
+                    GStack_a8 = pTVar7.GetEquipmentMainTable(slotObj.mRewardId);
+                    if ((GStack_a8.mEquipmentType) == EQUIPMENT_TYPE.RELIC)
+                    {
+                        iVar2 = slotObj.mRewardValue;
+                        bVar5 = UIUtilityClass.IsEnoughEquipSlot(EQUIPMENT_TYPE.RELIC, iVar2);
+                        if (!(bVar5))
+                        {
+                            pCVar6 = CommonMessageBox.Instance;
+                            pTVar7 = TableManager.Instance;
+                            pSVar8 = pTVar7.GetDescription("letter_sys_011");
+                            pSVar4 = string.Empty;
+                            pCVar6.ShowYesNo(pSVar8, pSVar4, pSVar4, (UI_MessageBox.Action DGNFOEDPDMN) =>
+                            {
+                                bool bVar1;
+                                TableManager this_00;
+                                UIManager this_01;
+                                ToReverse pTVar2;
+
+                                if ((DGNFOEDPDMN) != (UI_MessageBox.Action.Yes))
+                                {
+                                    return;
+                                }
+                                this_00 = TableManager.Instance;
+                                bVar1 = this_00.IsBlockedFunctionControl("135_7_3");
+                                if (bVar1)
+                                {
+                                    this_01 = UIManager.Instance;
+                                    this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                                    return;
+                                }
+                                pTVar2 = ToReverse.Begin(Goto.Type.Shop_Normal);
+                                pTVar2 = pTVar2.GotoType(Goto.Type.Char, 2, 1);
+                                pTVar2.End();
+                                return;
+                            });
+                            return;
+                        }
+                    }
+                    else if (GStack_a8.mEquipmentType == EQUIPMENT_TYPE.EQUIP)
+                    {
+                        iVar2 = slotObj.mRewardValue;
+                        bVar5 = UIUtilityClass.IsEnoughEquipSlot(EQUIPMENT_TYPE.EQUIP, iVar2);
+                        if (!(bVar5))
+                        {
+                            pCVar6 = CommonMessageBox.Instance;
+                            pTVar7 = TableManager.Instance;
+                            pSVar8 = pTVar7.GetDescription("letter_sys_008");
+                            pSVar4 = string.Empty;
+                            pCVar6.ShowYesNo(pSVar8, pSVar4, pSVar4, (UI_MessageBox.Action OEDEGHHMOKA) =>
+                            {
+                                bool bVar1;
+                                TableManager this_00;
+                                UIManager this_01;
+                                ToReverse pTVar2;
+
+                                if ((OEDEGHHMOKA) != (UI_MessageBox.Action.Yes))
+                                {
+                                    return;
+                                }
+                                this_00 = TableManager.Instance;
+                                bVar1 = this_00.IsBlockedFunctionControl("135_7_3");
+                                if (bVar1)
+                                {
+                                    this_01 = UIManager.Instance;
+                                    this_01.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                                    return;
+                                }
+                                pTVar2 = ToReverse.Begin(Goto.Type.Shop_Normal);
+                                pTVar2 = pTVar2.GotoType(Goto.Type.Char, 2, 0);
+                                pTVar2.End();
+                                return;
+                            });
+                            return;
+                        }
+                    }
+                }
+                else if (iVar3 == 1)
+                {
+                    iVar2 = slotObj.mRewardValue;
+                    bVar5 = UIUtilityClass.IsEnoughSlot(iVar2);
+                    if (!(bVar5))
+                    {
+                        pCVar6 = CommonMessageBox.Instance;
+                        pTVar7 = TableManager.Instance;
+                        pSVar8 = pTVar7.GetDescription("letter_sys_009");
+                        pSVar4 = string.Empty;
+                        pCVar6.ShowYesNo(pSVar8, pSVar4, pSVar4, (UI_MessageBox.Action LABJNIFOOAE) =>
+                        {
+                            UIManager this_00;
+
+                            if ((LABJNIFOOAE) != (UI_MessageBox.Action.Yes))
+                            {
+                                return;
+                            }
+                            this_00 = UIManager.Instance;
+                            this_00.CreateMainUI(UIManager.eMAIN_UI.UI_Char);
+                            return;
+                        });
+                        return;
+                    }
+                }
+                this_00 = NetworkManager.Instance;
+                iVar2 = slotObj.mIndex;
+                BMNGCPCMGPJ = new(iVar2);
+                if ((this_00) != (null))
+                {
+                    this_00.SendPacket<HttpData_MagicShopBuy>(BMNGCPCMGPJ, (Dictionary<string, object> KPKFOPLHEJN) =>
+                    {
+                        bool bVar4;
+                        UserInfo pUVar5;
+                        Dictionary<string, object> GDCDAPAAKAG;
+                        UIManager this_00;
+                        UI_Shop this_01;
+                        List<RewardItemObj.Item> this_02;
+                        RewardItemObj GVar6;
+                        CharacterObj GStack_340;
+                        EquipmentObj GStack_1c0;
+
+                        pUVar5 = UserInfo.Instance;
+                        pUVar5.ReplaceMagicShopSlotList(KPKFOPLHEJN);
+                        bVar4 = KPKFOPLHEJN.ContainsKey("reward_item");
+                        if (bVar4)
+                        {
+                            GDCDAPAAKAG = KPKFOPLHEJN["reward_item"] as Dictionary<string, object>;
+                            GVar6 = ServerObjectParser.ParseRewardItemObj(GDCDAPAAKAG, false);
+                            this_02 = GVar6.mReward_item_obj_list;
+                            var uVar1 = GVar6.mItemType;
+                            if ((uVar1) == EGAME_GOODS_TYPE.EQUIPMENT)
+                            {
+                                pUVar5 = UserInfo.Instance;
+                                var auStack_178 = this_02[0];
+                                GStack_1c0 = auStack_178.mEquipObj;
+                                pUVar5.AddNewEquip(GStack_1c0);
+                            }
+                            else
+                            {
+                                if ((uVar1) == EGAME_GOODS_TYPE.CHAR)
+                                {
+                                    pUVar5 = UserInfo.Instance;
+                                    var auStack_178 = this_02[0];
+                                    var auStack_280 = auStack_178.mCharObj;
+                                    GStack_340 = auStack_280;
+                                    pUVar5.AddNewChar(GStack_340);
+                                }
+                                else
+                                {
+                                    pUVar5 = UserInfo.Instance;
+                                    var auStack_178 = this_02[0];
+                                    pUVar5.AddItemObj(auStack_178.mItemObj);
+                                }
+                            }
+                        }
+                        this_00 = UIManager.Instance;
+                        if ((this_00) != (null))
+                        {
+                            this_01 = this_00.GetCurrentMainUI() as UI_Shop;
+                            this_01.ResetSlot();
+                            Achievement.Clear(9);
+                            return;
+                        }
+                    }, true);
+                    return;
+                }
+            });
             return;
         }
     }
@@ -4841,7 +5642,13 @@ public class UI_Shop : BaseMainUI
             OMFLOJFMKNO = (UI_Shop_Purchase_Popup.Type)IBGOEPGMGBN.mDetailPopup;
             var uStack_1a0_00 = IBGOEPGMGBN;
             var GStack_2a0 = uStack_1a0_00;
-            this_03.Init(OMFLOJFMKNO, GStack_2a0, UI_Shop_c_DisplayClass133_0__BuyActionSpecial_b__0);
+            this_03.Init(OMFLOJFMKNO, GStack_2a0, () =>
+            {
+                UIUtilityClass.UnlockScreen();
+                this.HLMHFHACKGG = true;
+                shopUI.Refresh();
+                return;
+            });
         }
         else
         {
@@ -5172,6 +5979,62 @@ public class UI_Shop : BaseMainUI
             return;
         }
         this.EHDFAPNMNLF.ResetPosition();
+        return;
+    }
+
+    public void AddSlot(int IDMNGAEOCBB)
+    {
+        int iVar1;
+        MagicalSlot this_00;
+        GameObject pGVar2;
+        string value;
+        Transform pTVar3;
+        UserInfo this_02;
+        GameObject pUVar4;
+        Vector3 VVar5;
+        MagicShopSlotObj GStack_180;
+        MagicShopSlotObj GStack_c0;
+
+        iVar1 = this.HGDFMKGFMEA.Count;
+        if ((IDMNGAEOCBB) < (iVar1))
+        {
+            this_00 = this.HGDFMKGFMEA[IDMNGAEOCBB];
+            pGVar2 = this_00.gameObject;
+            UtilityClass.SetActiveSafe(pGVar2, true);
+        }
+        else
+        {
+            pUVar4 = this.JGDAHAAGLGB;
+            pUVar4 = GameObject.Instantiate<GameObject>(pUVar4);
+            this_00 = pUVar4.AddComponent<MagicalSlot>();
+            pGVar2 = this_00.gameObject;
+            UtilityClass.SetActiveSafe(pGVar2, true);
+            var this_01 = this_00.gameObject;
+            value = UtilityClass.StrFormat("Slot_{0}", IDMNGAEOCBB);
+            this_01.name = value;
+            pTVar3 = this_00.transform;
+            pTVar3.SetParent(this.IOKDKMOJMIB);
+            pTVar3 = this_00.transform;
+            VVar5 = Vector3.one;
+            pTVar3.localScale = VVar5;
+            pTVar3 = this_00.transform;
+            var GStack_c0_00 = new Vector3(0.0f, 0.0f, -(300.0f));
+            VVar5 = GStack_c0_00;
+            pTVar3.localPosition = VVar5;
+            this.HGDFMKGFMEA.Add(this_00);
+        }
+        this_02 = UserInfo.Instance;
+        GStack_c0 = this_02.GetMagicShopSlot((IDMNGAEOCBB) + (1));
+        var aiStack_120 = GStack_c0;
+        GStack_180 = aiStack_120;
+        this_00.Set(GStack_180, (IDMNGAEOCBB) + (1));
+        return;
+    }
+
+    public void ResetSlot()
+    {
+        this.CloseDetailPopups();
+        this.SetScroll(false);
         return;
     }
 }

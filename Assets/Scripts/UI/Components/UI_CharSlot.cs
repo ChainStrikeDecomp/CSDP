@@ -30,6 +30,7 @@ public class UI_CharSlot : MonoBehaviour
     public UI_PortraitInfo _BLCHACJAOBB_k__BackingField;
 
     public CharacterObj mCharObj { get => _HJFDJPOFPHH_k__BackingField; }
+    public UI_PortraitInfo mPortrait { get => _BLCHACJAOBB_k__BackingField; }
 
     public void Awake()
     {

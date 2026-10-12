@@ -303,7 +303,22 @@ public class UI_Shop_EaseShop_Popup : BaseSubUI
         OMFLOJFMKNO = (UI_Shop_Purchase_Popup.Type) IBGOEPGMGBN.mDetailPopup;
         var auStack_140 = IBGOEPGMGBN;
         GStack_240 = auStack_140;
-        this_01.Init(OMFLOJFMKNO, GStack_240, UI_Shop_EaseShop_Popup__BuyAction_b__10_0);
+        this_01.Init(OMFLOJFMKNO, GStack_240, () =>
+        {
+            TableManager this_00;
+
+            UIUtilityClass.UnlockScreen();
+            this_00 = TableManager.Instance;
+            var method_00 = this_00.GetShopDisplayTable(Shop_Type.Ease, Shop_Tab_Tmp.Item);
+            this.SetScroll(method_00);
+            this.SetTopGoodsUI();
+            if ((this.ILNEMNLBJMO) != (null))
+            {
+                this.ILNEMNLBJMO.Invoke();
+                return;
+            }
+            return;
+        });
         return;
     }
 }

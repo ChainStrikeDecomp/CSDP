@@ -28,7 +28,7 @@ public class UI_Shop_Banner : MonoBehaviour
     private List<GameObject> PNMLDGLEOKL;
     private IEnumerator OGCDCGMDGEO;
     private WaitForSeconds HAFOCFKDFFA;
-    private int OEFOJNFACPL;
+    public int OEFOJNFACPL;
     private int JJLLPPBMAKL;
     private Action<int> KAFNPACJFHN;
     public Action DBNLIMDEJFC;

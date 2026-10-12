@@ -5470,4 +5470,97 @@ public class UserInfo : SingletonT<UserInfo>
             index = (index) + (1);
         }
     }
+
+    public MagicShopSlotObj GetMagicShopSlot(int IDMNGAEOCBB)
+    {
+        List<MagicShopSlotObj> this_02;
+        
+        var index = IDMNGAEOCBB;
+        this_02 = this.MOCPAIFOGBI;
+        return this_02.Find((MagicShopSlotObj LGMPNDOONNL) =>
+        {
+            return (LGMPNDOONNL.mIndex) == (index);
+        });
+    }
+
+    public void AddMagicShopSlotList(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        List<MagicShopSlotObj> this_00;
+        MagicShopSlotObj GStack_f0;
+        MagicShopSlotObj GStack_90;
+
+        bVar2 = LKOBEGMOCCD.ContainsKey("magic_shop_slot");
+        if (bVar2)
+        {
+            LKOBEGMOCCD_00 = LKOBEGMOCCD["magic_shop_slot"] as Dictionary<string, object>;
+            GStack_f0 = ServerObjectParser.ParseMagicShopSlotObj(LKOBEGMOCCD_00);
+            this_00 = this.MOCPAIFOGBI;
+            var auStack_150 = GStack_f0;
+            GStack_90 = auStack_150;
+            this_00.Add(GStack_90);
+        }
+        return;
+    }
+
+    public List<ItemObj> GetItemObjs(GameDefine.EITEM_TYPE LAOGMABEEBH)
+    {
+        List<ItemObj> this_00;
+        bool uVar1;
+        ItemObj item;
+
+        var auStack_90 = this.EKHHMPLDNCC.GetEnumerator();
+        var pDStack_60 = auStack_90;
+        this_00 = new();
+        uVar1 = pDStack_60.MoveNext();
+        while (true)
+        {
+            if (!uVar1)
+            {
+                return this_00;
+            }
+            var auVar2 = pDStack_60.Current;
+            item = auVar2.Value;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            this_00.Add(item);
+            uVar1 = pDStack_60.MoveNext();
+        }
+        return null;
+    }
+
+    public void ReplaceMagicShopSlotList(Dictionary<string, object> LKOBEGMOCCD)
+    {
+        bool bVar2;
+        int index;
+        Dictionary<string, object> LKOBEGMOCCD_00;
+        List<MagicShopSlotObj> pLVar3;
+        MagicShopSlotObj GStack_a0;
+
+        bVar2 = LKOBEGMOCCD.ContainsKey("magic_shop_slot");
+        if (bVar2)
+        {
+            LKOBEGMOCCD_00 = LKOBEGMOCCD["magic_shop_slot"] as Dictionary<string, object>;
+            GStack_a0 = ServerObjectParser.ParseMagicShopSlotObj(LKOBEGMOCCD_00);
+            var obj = GStack_a0;
+            pLVar3 = this.MOCPAIFOGBI;
+            index = pLVar3.FindIndex((MagicShopSlotObj LGMPNDOONNL) =>
+            {
+                return (LGMPNDOONNL.mIndex) == (obj.mIndex);
+            });
+            if ((-(1)) < (index))
+            {
+                this.MOCPAIFOGBI.RemoveAt(index);
+            }
+            pLVar3 = this.MOCPAIFOGBI;
+            var auStack_100 = obj;
+            GStack_a0 = auStack_100;
+            pLVar3.Add(GStack_a0);
+        }
+        return;
+    }
+
 }

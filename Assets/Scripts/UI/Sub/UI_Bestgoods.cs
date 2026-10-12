@@ -1641,7 +1641,18 @@ public class UI_Bestgoods : BaseSubUI
             OMFLOJFMKNO = (UI_Shop_Purchase_Popup.Type)IBGOEPGMGBN.mDetailPopup;
             var uStack_180_00 = IBGOEPGMGBN;
             GStack_280 = uStack_180_00;
-            this_02.Init(OMFLOJFMKNO, GStack_280, UI_Bestgoods__BuyAction_b__16_0);
+            this_02.Init(OMFLOJFMKNO, GStack_280, () =>
+            {
+                GameInfo this_00;
+                DisplayProductStr GStack_60;
+
+                UIUtilityClass.UnlockScreen();
+                this_00 = GameInfo.Instance;
+                GStack_60 = this.GKNICAHDADA;
+                this_00.SaveLobbygoodsNewInfo(GStack_60);
+                this.MLGGBJFANOP.Invoke();
+                return;
+            });
         }
         else
         {
