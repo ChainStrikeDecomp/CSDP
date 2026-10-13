@@ -1,5 +1,6 @@
 using hive;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -3124,5 +3125,101 @@ public class UI_Shop_Costume : BaseMainUI
             }
         }
         return false;
+    }
+
+    public IEnumerator repositionTable()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        int iVar1;
+        bool bVar2;
+        int iVar3;
+        object pOVar4;
+        UI_Shop_Costume this_00;
+
+        while (true)
+        {
+            iVar1 = DKPPOLODFOJ;
+            bVar2 = false;
+            if ((iVar1) == (2))
+            {
+                iVar3 = -(1);
+            }
+            else
+            {
+                this_00 = this;
+                if ((iVar1) == (1))
+                {
+                    DKPPOLODFOJ = -(1);
+                    this_00.RepositionTable();
+                    pOVar4 = null;
+                    iVar3 = 2;
+                }
+                else
+                {
+                    if ((iVar1) != (0))
+                    {
+                        yield break;
+                    }
+                    DKPPOLODFOJ = -(1);
+                    pOVar4 = this_00.PAEFJHGOIFG;
+                    iVar3 = 1;
+                }
+                bVar2 = true;
+                HNDLHAEMIJF = pOVar4;
+            }
+            DKPPOLODFOJ = iVar3;
+            if (bVar2) { yield return HNDLHAEMIJF; continue; } else { yield break; }
+        }
+    }
+
+    public void RepositionTable()
+    {
+        bool bVar1;
+        int iVar2;
+        GameObject pGVar4;
+        UIGrid pUVar5;
+        BottomTab[] pUVar6;
+        UIToggle pUVar7;
+
+        pUVar5 = this.OJLGAHNIKOG;
+        pUVar5.Reposition();
+        if ((this.HLMHFHACKGG) != (false))
+        {
+            this.HLMHFHACKGG = false;
+            return;
+        }
+        this.FECHODPADKK.ResetPosition();
+        pUVar6 = this.NAFGHJGGJHE;
+        pUVar7 = pUVar6[1].mTg;
+        bVar1 = pUVar7.value;
+        if (!(bVar1))
+        {
+            pUVar6 = this.NAFGHJGGJHE;
+            pUVar7 = pUVar6[2].mTg;
+            bVar1 = pUVar7.value;
+            if (!(bVar1))
+            {
+                return;
+            }
+        }
+        pGVar4 = this.DCKPPFILHCM.gameObject;
+        UtilityClass.SetActiveSafe(pGVar4, false);
+        if ((this.BNDPEEIMPAH) != (null))
+        {
+            pGVar4 = this.BNDPEEIMPAH.gameObject;
+            iVar2 = this.HPNFGCIODAN.Count;
+            if ((iVar2) < (1))
+            {
+                bVar1 = false;
+            }
+            else
+            {
+                bVar1 = this.FECHODPADKK.IsShouldMove();
+            }
+            UtilityClass.SetActiveSafe(pGVar4, bVar1);
+            return;
+        }
     }
 }

@@ -589,7 +589,113 @@ public class UIUtilityClass
 
     public static string GetRemainTimeShortText(TimeSpan ILCBCFCLFLA)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar3;
+        TableManager pTVar5;
+        string pSVar6;
+        string pSVar10;
+        int uVar12;
+        int piVar14;
+        int iStack_6c;
+        TimeSpan TStack_68;
+
+        TStack_68 = ILCBCFCLFLA;
+        pSVar10 = string.Empty;
+        var plVar4 = new string[3];
+        pTVar5 = TableManager.Instance;
+        pSVar6 = pTVar5.GetDescription("common0043");
+        plVar4[0] = pSVar6;
+        pTVar5 = TableManager.Instance;
+        pSVar6 = pTVar5.GetDescription("common0044");
+        plVar4[1] = pSVar6;
+        pTVar5 = TableManager.Instance;
+        if ((pTVar5) != (null))
+        {
+            pSVar6 = pTVar5.GetDescription("common0045");
+            plVar4[2] = pSVar6;
+            var lVar7 = new int[3];
+            var uVar2 = Inlined.FUN_00fafb4c(TStack_68);
+            lVar7[0] = uVar2;
+            uVar2 = Inlined.FUN_00fafb78(TStack_68);
+            lVar7[1] = uVar2;
+            uVar2 = Inlined.FUN_00fafbc0(TStack_68);
+            uVar12 = lVar7.Length;
+            lVar7[2] = uVar2;
+            if ((uVar12) != (0))
+            {
+                var uVar9 = Inlined.FUN_024e61bc(lVar7[0], 0);
+                if (uVar9)
+                {
+                    uVar9 = Inlined.FUN_024e61bc(lVar7[1], 0);
+                    if (uVar9)
+                    {
+                        uVar9 = Inlined.FUN_024e61bc(lVar7[2], 0);
+                        if (uVar9)
+                        {
+                            pTVar5 = TableManager.Instance;
+                            if ((pTVar5) != (null))
+                            {
+                                pSVar10 = pTVar5.GetDescription("game_option_097");
+                                pSVar10 = UtilityClass.StrFormat(" {0}", pSVar10);
+                                return pSVar10;
+                            }
+                        }
+                    }
+                }
+                iVar3 = Inlined.FUN_00fafb4c(TStack_68);
+                if ((iVar3) < (1))
+                {
+                    if ((1) < plVar4.Length)
+                    {
+                        uVar12 = 1;
+                        do
+                        {
+                            var lVar15 = uVar12;
+                            piVar14 = lVar7[lVar15];
+                            if ((0) < (piVar14))
+                            {
+                                bVar1 = string.IsNullOrEmpty(pSVar10);
+                                iStack_6c = piVar14;
+                                if (bVar1)
+                                {
+                                    pSVar10 = UtilityClass.StrFormat_1("{0:00}{1}", iStack_6c, plVar4[lVar15]);
+                                }
+                                else
+                                {
+                                    pSVar10 = UtilityClass.StrFormat_2("{0} {1:00}{2}", pSVar10, iStack_6c, plVar4[lVar15]);
+                                }
+                            }
+                            uVar12 = (uVar12) + (1);
+                        } while ((uVar12) < plVar4.Length);
+                    }
+                }
+                else if (0 < plVar4.Length - 1)
+                {
+                    uVar12 = 0;
+                    do
+                    {
+                        var lVar15 = uVar12;
+                        piVar14 = lVar7[lVar15];
+                        if ((0) < (piVar14))
+                        {
+                            bVar1 = string.IsNullOrEmpty(pSVar10);
+                            iStack_6c = piVar14;
+                            if (bVar1)
+                            {
+                                pSVar10 = UtilityClass.StrFormat_1("{0:00}{1}", iStack_6c, plVar4[lVar15]);
+                            }
+                            else
+                            {
+                                pSVar10 = UtilityClass.StrFormat_2("{0} {1:00}{2}", pSVar10, iStack_6c, plVar4[lVar15]);
+                            }
+                        }
+                        uVar12 = (uVar12) + (1);
+                    } while ((uVar12) < (plVar4.Length + (-(1))));
+                }
+                return pSVar10;
+            }
+        }
+        return string.Empty;
     }
 
     public static void SetSprite(string BGJPPJGAGKJ, UISprite AFGHGGHIJIN)

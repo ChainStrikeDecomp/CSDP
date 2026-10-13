@@ -39,9 +39,9 @@ public class UI_Popup_Reward_Equip : BaseSubUI
 
         pTVar7 = this.transform;
         pTVar7 = pTVar7.Find("Background");
+        this.IADMJNAMAEE = DKEENLDPPDI;
         pGVar2 = this.IADMJNAMAEE;
         this.IOHKNGGGLHK = BODIMOANDDD;
-        pGVar2 = DKEENLDPPDI;
         pTVar8 = this.transform;
         pUVar9 = pTVar8.GetComponent<UIPlayTween>();
         pUVar9.Play(true);

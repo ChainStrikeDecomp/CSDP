@@ -476,8 +476,8 @@ public class UI_Costume_Char_Popup : BaseSubUI
         this.BIHIAPIOELA = DJGAFAIEFOB;
         pTVar3 = TableManager.Instance;
         var GStack_198 = pTVar3.GetEquipmentCostumeTable(IBGOEPGMGBN.mCostume);
+        this.HPEFCIDBNGL = GStack_198;
         pGVar1 = this.HPEFCIDBNGL;
-        pGVar1 = GStack_198;
         this.ClearPawn();
         pTVar3 = TableManager.Instance;
         piVar9 = this.HPEFCIDBNGL.mCharGroup;

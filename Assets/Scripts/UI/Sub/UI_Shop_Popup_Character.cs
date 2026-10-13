@@ -49,7 +49,7 @@ public class UI_Shop_Popup_Character : BaseSubUI
         int uVar17;
         int iStack_64;
 
-        this.Awake();
+        base.Awake();
         pTVar1 = this.LOOBBJGDEEF.Find("Base");
         pTVar2 = pTVar1.Find("Title/Label");
         pUVar3 = pTVar2.GetComponent<UILabel>();

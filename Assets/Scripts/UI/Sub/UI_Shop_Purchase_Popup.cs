@@ -1721,7 +1721,7 @@ public class UI_Shop_Purchase_Popup : BaseSubUI
                             this_03 = this.LAOFFODPBKL;
                             auStack_150 = IBGOEPGMGBN;
                             GStack_c50 = auStack_150;
-                            this_03.Set(OMFLOJFMKNO, new(), this.CloseAction, this.PurchaseAction);
+                            this_03.Set(OMFLOJFMKNO, GStack_c50, this.CloseAction, this.PurchaseAction);
                             return;
                         }
                 }

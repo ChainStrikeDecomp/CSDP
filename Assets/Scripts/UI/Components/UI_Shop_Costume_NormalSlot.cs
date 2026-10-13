@@ -175,8 +175,8 @@ public class UI_Shop_Costume_NormalSlot : MonoBehaviour
             BackgroundObj GVar20;
             bool uVar14;
 
+            this.JNNODDBMNAC = IBGOEPGMGBN;
             pGVar1 = this.JNNODDBMNAC;
-            pGVar1 = IBGOEPGMGBN;
             this.CFBEMLFHCDL = KECDAHMHGMD;
             this.IMADGLFHCCP = LBINFBBFDAO;
             var x = this.JNBBENINIGL;

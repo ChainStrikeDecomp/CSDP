@@ -81,8 +81,8 @@ public class UI_Shop_NormalSlot : MonoBehaviour
             {
                 pTVar5 = pTVar3.Find("Label_Description");
                 pUVar6 = pTVar5.GetComponent<UILabel>();
+                this.OKECODHKCIO = pUVar6;
                 ppUVar11 = this.OKECODHKCIO;
-                ppUVar11 = pUVar6;
             }
             else
             {
