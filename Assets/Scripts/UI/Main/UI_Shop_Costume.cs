@@ -2788,4 +2788,341 @@ public class UI_Shop_Costume : BaseMainUI
         this.SetTabNormal(pLVar2, TabType.BG);
         return;
     }
+
+    public void Init(TabType JAGNGAEKOCK)
+    {
+        bool bVar1;
+        GameInfo this_01;
+        UIManager this_02;
+        ICheckValidInAppPurchase pIVar7;
+        
+        var tabType = JAGNGAEKOCK;
+        pIVar7 = this.AMKAMJPGMGH;
+        var auVar8 = pIVar7.IsPossiblePurchase();
+        if (!auVar8)
+        {
+            this.FailConnectMarket();
+            return;
+        }
+        bVar1 = Application.isEditor;
+        if (!(bVar1))
+        {
+            HiveV4Info.TryInappRestore((bool PGCBADOMOKE) =>
+            {
+                CommonMessageBox this_00;
+                TableManager pTVar1;
+                string NIALLLEJJJA;
+                string AHFAENKFOJE;
+                GameInfo this_01;
+                UIManager this_02;
+                string AACDGMKJPIM;
+
+                if (PGCBADOMOKE)
+                {
+                    this_00 = CommonMessageBox.Instance;
+                    pTVar1 = TableManager.Instance;
+                    NIALLLEJJJA = pTVar1.GetDescription("server_msg0036");
+                    AACDGMKJPIM = String.Empty;
+                    pTVar1 = TableManager.Instance;
+                    AHFAENKFOJE = pTVar1.GetDescription("common0003");
+                    this_00.ShowOk(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, null);
+                }
+                this_01 = GameInfo.Instance;
+                this_01.LoadShopBadgeInfo();
+                this_02 = UIManager.Instance;
+                this_02.DeleteSubUI(UIManager.eSUB_UI.UI_Shop_Purchase_Popup);
+                HiveV4Info.LoadIapV4ShopInfoInHive(() =>
+                {
+                    this.SendShopInfo(() =>
+                    {
+                        UPSceneManager this_00;
+
+                        this.SetUI(tabType, false);
+                        this_00 = UPSceneManager.Instance;
+                        this_00.EndFade(null, 0.5f);
+                        return;
+                    });
+                    return;
+                }, () =>
+                {
+                    this.FailConnectMarket();
+                    return;
+                });
+                return;
+            }, false);
+            return;
+        }
+        this_01 = GameInfo.Instance;
+        this_01.LoadShopBadgeInfo();
+        this_02 = UIManager.Instance;
+        this_02.DeleteSubUI(UIManager.eSUB_UI.UI_Shop_Purchase_Popup);
+        this.SendShopInfo(() =>
+        {
+            UPSceneManager this_00;
+
+            this.SetUI(tabType, false);
+            this_00 = UPSceneManager.Instance;
+            this_00.EndFade(null, 0.5f);
+            return;
+        });
+        return;
+    }
+
+    public void SendShopInfo(Action FAAJKIOMDPE)
+    {
+        NetworkManager this_01;
+        HttpData_ShopInfo BMNGCPCMGPJ;
+        
+        var endCallback = FAAJKIOMDPE;
+        this_01 = NetworkManager.Instance;
+        BMNGCPCMGPJ = new();
+        this_01.SendPacket<HttpData_ShopInfo>(BMNGCPCMGPJ, (Dictionary<string, object> IELJKKBGMEI) =>
+        {
+            UserInfo pUVar1;
+
+            pUVar1 = UserInfo.Instance;
+            pUVar1.SetShopObjList(IELJKKBGMEI);
+            pUVar1 = UserInfo.Instance;
+            pUVar1.SetMagicShopObj(IELJKKBGMEI);
+            if ((endCallback) != (null))
+            {
+                endCallback.Invoke();
+                return;
+            }
+            return;
+        }, false);
+        return;
+    }
+
+    public void FailConnectMarket()
+    {
+        this.SendShopInfo(() =>
+        {
+            UPSceneManager this_00;
+
+            this.SetUI(UI_Shop_Costume.TabType.COSTUME, false);
+            this_00 = UPSceneManager.Instance;
+            this_00.EndFade(null, 0.5f);
+            return;
+        });
+        return;
+    }
+
+    public void SetUI(TabType FCIFNCEHKPB, bool JICCLOFAIFK)
+    {
+        GameDefine.Shop_Tab_Tmp HOIKKBKLGCF;
+        bool bVar1;
+        TableManager this_00;
+        int uVar9;
+        BottomTab[] pUVar10;
+        UIToggle pUVar11;
+        List<EventDelegate> GKMEFHBPPKM;
+        GameObject pGVar12;
+        ICheckValidInAppPurchase pIVar13;
+        BottomTab[] pUVar14;
+        GameObject this_02;
+        int GVar15;
+
+        this.MKMLMDLJNEI = JICCLOFAIFK;
+        GVar15 = 0;
+        while (true)
+        {
+            if ((this.NAFGHJGGJHE.Length) <= (GVar15))
+            {
+                break;
+            }
+            pUVar10 = this.NAFGHJGGJHE;
+            pUVar11 = pUVar10[GVar15].mTg;
+            bVar1 = pUVar11 != null;
+            if (bVar1)
+            {
+                pUVar10 = this.NAFGHJGGJHE;
+                pUVar11 = pUVar10[GVar15].mTg;
+                GKMEFHBPPKM = pUVar11.onChange;
+                UIUtilityClass.SetEventDelegate(this, GKMEFHBPPKM, "ToggleBottomTab", (TabType)GVar15, typeof(TabType));
+            }
+            if ((GVar15) == 2)
+            {
+                pUVar10 = this.NAFGHJGGJHE;
+                pGVar12 = pUVar10[GVar15].mGoHot;
+                UtilityClass.SetActiveSafe(pGVar12, false);
+                pUVar10 = this.NAFGHJGGJHE;
+                UtilityClass.SetActiveSafe(pUVar10[GVar15].mGoNew, false);
+                GVar15 = 3;
+            }
+            else
+            {
+                this_00 = TableManager.Instance;
+                HOIKKBKLGCF = (GVar15) + (Shop_Tab_Tmp.Item);
+                var this_01 = this_00.GetShopDisplayTable(Shop_Type.Normal, HOIKKBKLGCF);
+                pUVar10 = this.NAFGHJGGJHE;
+                pGVar12 = pUVar10[GVar15].mGoNew;
+                bVar1 = this.CheckListNewBadge(this_01);
+                UtilityClass.SetActiveSafe(pGVar12, bVar1);
+                pUVar10 = this.NAFGHJGGJHE;
+                pUVar14 = this.NAFGHJGGJHE;
+                pGVar12 = pUVar10[GVar15].mGoHot;
+                this_02 = pUVar14[GVar15].mGoNew;
+                bVar1 = this_02.activeSelf;
+                if (bVar1)
+                {
+                    bVar1 = false;
+                }
+                else
+                {
+                    bVar1 = this.CheckListHotBadge(this_01);
+                }
+                UtilityClass.SetActiveSafe(pGVar12, bVar1);
+                GVar15 = (int)HOIKKBKLGCF;
+            }
+        }
+        uVar9 = 0;
+        while (true)
+        {
+            if ((this.NAFGHJGGJHE.Length) <= (uVar9))
+            {
+                break;
+            }
+            pUVar10 = this.NAFGHJGGJHE;
+            pUVar11 = pUVar10[uVar9].mTg;
+            pUVar11.Set(false, false);
+            uVar9 = (uVar9) + (1);
+        }
+        if ((FCIFNCEHKPB) == (TabType.LIMIT_PACKAGE))
+        {
+            pIVar13 = this.AMKAMJPGMGH;
+            var uVar6 = pIVar13.IsPossiblePurchase();
+            if (!uVar6)
+            {
+                pUVar10 = this.NAFGHJGGJHE;
+                pUVar11 = pUVar10[1].mTg;
+                pUVar11.Set(true, true);
+                return;
+            }
+        }
+        pUVar10 = this.NAFGHJGGJHE;
+        pUVar11 = pUVar10[(int)FCIFNCEHKPB].mTg;
+        pUVar11.Set(true, true);
+        return;
+    }
+
+    public void ToggleBottomTab(TabType OMFLOJFMKNO)
+    {
+        bool bVar1;
+        BottomTab[] pUVar3;
+        UIToggle pUVar4;
+
+        pUVar3 = this.NAFGHJGGJHE;
+        pUVar4 = pUVar3[(int)OMFLOJFMKNO].mTg;
+        bVar1 = pUVar4.value;
+        if (bVar1)
+        {
+            if ((OMFLOJFMKNO) == (TabType.LIMIT_PACKAGE))
+            {
+                this.SetSpecialView();
+            }
+            else if (OMFLOJFMKNO == TabType.BG)
+            {
+                this.SetMagicShopView();
+            }
+            else if (OMFLOJFMKNO == TabType.COSTUME)
+            {
+                if (((this.MKMLMDLJNEI) == (false)) || (((this.FEFDAKDGOJF) != Shop_Tab_Tmp.Item) && ((this.FEFDAKDGOJF) < Shop_Tab_Tmp.Skin_Costume_Cat_New)))
+                {
+                    this.SetCategoryDropdown(Shop_Tab_Tmp.Skin_Costume_Cat_New);
+                }
+                this.MKMLMDLJNEI = false;
+                this.SetCashShopView(string.Empty);
+            }
+            this.AALCPIFBBLK.SetActive((OMFLOJFMKNO) == (TabType.COSTUME));
+            this.DDLJPOMLAMH.SetActive((OMFLOJFMKNO) == (TabType.COSTUME));
+            return;
+        }
+        pUVar3 = this.NAFGHJGGJHE;
+        pUVar4 = pUVar3[2].mTg;
+        return;
+    }
+
+    public bool CheckListHotBadge(List<ShopStr> GKMEFHBPPKM)
+    {
+        int iVar1;
+        int index;
+        ShopStr GStack_140;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = GKMEFHBPPKM.Count;
+            if ((iVar1) <= (index))
+            {
+                return false;
+            }
+            GStack_140 = GKMEFHBPPKM[index];
+            if ((GStack_140.mProductBadge) == Shop_Product_Badge.Hot)
+            {
+                break;
+            }
+            GStack_140 = GKMEFHBPPKM[index];
+            index = (index) + (1);
+            if ((GStack_140.mProductBadge) == Shop_Product_Badge.HotSale)
+            {
+                return true;
+            }
+        }
+        return true;
+    }
+
+    public bool CheckListNewBadge(List<ShopStr> GKMEFHBPPKM)
+    {
+        bool bVar1;
+        int iVar2;
+        int index;
+        ShopStr GStack_240;
+        ShopStr GStack_140;
+
+        index = 0;
+        do
+        {
+            iVar2 = GKMEFHBPPKM.Count;
+            if ((iVar2) <= (index))
+            {
+                return false;
+            }
+            GStack_140 = GKMEFHBPPKM[index];
+            GStack_240 = GStack_140;
+            bVar1 = UI_Shop_Costume.IsNewShop(GStack_240);
+            index = (index) + (1);
+        } while (!(bVar1));
+        return true;
+    }
+
+    public void SetSpecialView()
+    {
+        TableManager this_00;
+        List<ShopStr> CLPCNOCINAL;
+
+        this.HMEMPCEPEEK.SetSkinShop(TabType.LIMIT_PACKAGE, -(1));
+        this_00 = TableManager.Instance;
+        var this_01 = this_00.GetShopDisplayTable(Shop_Type.Skin, Shop_Tab_Tmp.Skin_Package);
+        CLPCNOCINAL = this.SortShopStrListByOrder(this_01);
+        this.SetTabNormal(CLPCNOCINAL, TabType.LIMIT_PACKAGE);
+        return;
+    }
+
+    public static bool IsNewShop(ShopStr JJCOHDJCEAH)
+    {
+        bool bVar1;
+        GameInfo this_00;
+
+        if (((JJCOHDJCEAH.mProductBadge) == Shop_Product_Badge.NewSale) || ((JJCOHDJCEAH.mProductBadge) == Shop_Product_Badge.New))
+        {
+            this_00 = GameInfo.Instance;
+            bVar1 = this_00.IsShopNewBadge(JJCOHDJCEAH.mId);
+            if (bVar1)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
 }

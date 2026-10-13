@@ -206,4 +206,91 @@ public class UI_InputNickName : BaseSubUI
         return BGJPPJGAGKJ.Length > 0;
     }
 
+    public void InitChange(Action EELLCGMECNG)
+    {
+        Vector3 value;
+        Color LNENGBAHBKI;
+        Transform pTVar1;
+        Transform pTVar2;
+        UIInput pUVar3;
+        GameObject pGVar4;
+        UIButton pUVar5;
+        TableManager pTVar7;
+        string pSVar8;
+        UILabel pUVar9;
+        List<EventDelegate> pLVar11;
+        Color CStack_60;
+
+        pTVar1 = this.transform;
+        CStack_60 = new(0.0f, 0.0f, -(1.0f));
+        value.z = CStack_60.b;
+        value.x = CStack_60.r;
+        value.y = CStack_60.g;
+        pTVar1.localPosition = value;
+        this.LJOJKBMLKHC = true;
+        this.DMGELPNKLBD = EELLCGMECNG;
+        pTVar2 = pTVar1.Find("Background/Input");
+        pUVar3 = pTVar2.GetComponent<UIInput>();
+        this.PFBJILMMGMC = pUVar3;
+        pTVar2 = pTVar1.Find("Background/Normal_Group");
+        pGVar4 = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(pGVar4, false);
+        pTVar2 = pTVar1.Find("Background/Change_Group");
+        pGVar4 = pTVar2.gameObject;
+        UtilityClass.SetActiveSafe(pGVar4, true);
+        pTVar2 = pTVar1.Find("Background/Change_Group/Button_Change/Block");
+        pGVar4 = pTVar2.gameObject;
+        this.OGHGCODMBDN = pGVar4;
+        pTVar2 = pTVar1.Find("Background/Change_Group/Button_Change");
+        pUVar5 = pTVar2.GetComponent<UIButton>();
+        pLVar11 = pUVar5.onClick;
+        EventDelegate.Set(pLVar11, () =>
+        {
+            this.ClickOk(false);
+            return;
+        });
+        pTVar2 = pTVar1.Find("Background/Change_Group/Button_No");
+        pUVar5 = pTVar2.GetComponent<UIButton>();
+        pLVar11 = pUVar5.onClick;
+        EventDelegate.Set(pLVar11, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_InputNickName);
+            return;
+        });
+        pUVar3 = this.PFBJILMMGMC;
+        pTVar7 = TableManager.Instance;
+        pSVar8 = pTVar7.GetDescription("common_msg0033");
+        pUVar3.defaultText = pSVar8;
+        pUVar3 = this.PFBJILMMGMC;
+        CStack_60 = new(0.58f, 0.58f, 0.58f);
+        LNENGBAHBKI.b = CStack_60.b;
+        LNENGBAHBKI.r = CStack_60.r;
+        LNENGBAHBKI.g = CStack_60.g;
+        LNENGBAHBKI.a = CStack_60.a;
+        pUVar3.defaultColor = LNENGBAHBKI;
+        pTVar2 = pTVar1.Find("Background/Label_Title");
+        pUVar9 = pTVar2.GetComponent<UILabel>();
+        pTVar7 = TableManager.Instance;
+        pSVar8 = pTVar7.GetDescription("shop_11006");
+        pUVar9.text = pSVar8;
+        pTVar2 = pTVar1.Find("Background/Label_Contents");
+        pUVar9 = pTVar2.GetComponent<UILabel>();
+        pTVar7 = TableManager.Instance;
+        pSVar8 = pTVar7.GetDescription("common_msg0034");
+        pUVar9.text = pSVar8;
+        pTVar2 = pTVar1.Find("Background/Change_Group/Button_Change/Label_No");
+        pUVar9 = pTVar2.GetComponent<UILabel>();
+        pTVar7 = TableManager.Instance;
+        pSVar8 = pTVar7.GetDescription("common0001");
+        pUVar9.text = pSVar8;
+        pTVar1 = pTVar1.Find("Background/Change_Group/Button_No/Label_Yes");
+        pUVar9 = pTVar1.GetComponent<UILabel>();
+        pTVar7 = TableManager.Instance;
+        pSVar8 = pTVar7.GetDescription("common0008");
+        pUVar9.text = pSVar8;
+        return;
+    }
 }

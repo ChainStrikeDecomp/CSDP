@@ -455,4 +455,128 @@ public class UI_Popup_Reward : BaseSubUI
             yield break;
         }
     }
+
+    public void SetRePurchase(Action<ShopStr> DCNKHDMHMAD, ShopStr IBGOEPGMGBN)
+    {
+        bool bVar2;
+        int JCCKOJJLIHL;
+        Transform pTVar3;
+        UIButton pUVar4;
+        GameObject pGVar5;
+        UILabel pUVar7;
+        TableManager pTVar8;
+        string pSVar9;
+        UISprite this_01;
+        UserInfo pPVar11;
+        TableManager this_02;
+        UIAtlas LNENGBAHBKI;
+        List<EventDelegate> pLVar12;
+
+        var auStack_160 = IBGOEPGMGBN;
+        var shopInfo = auStack_160;
+        this.COJMJKOKPFP = DCNKHDMHMAD;
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Background/Button_Ok");
+        var x = pTVar3.gameObject;
+        bVar2 = x != null;
+        if (bVar2)
+        {
+            UtilityClass.SetActiveSafe(x, false);
+        }
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Background/UI_Popup_Reward_Btn_Ok");
+        pUVar4 = pTVar3.GetComponent<UIButton>();
+        bVar2 = pUVar4 != null;
+        if (bVar2)
+        {
+            pGVar5 = pUVar4.gameObject;
+            UtilityClass.SetActiveSafe(pGVar5, true);
+        }
+        pLVar12 = pUVar4.onClick;
+        EventDelegate.Set(pLVar12, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Reward);
+            if ((this.CMOCBFLPEFG) != (null))
+            {
+                this.CMOCBFLPEFG.Invoke();
+                return;
+            }
+            return;
+        });
+        pTVar3 = pUVar4.transform;
+        pTVar3 = pTVar3.Find("Label_Ok");
+        pUVar7 = pTVar3.GetComponent<UILabel>();
+        pTVar8 = TableManager.Instance;
+        pSVar9 = pTVar8.GetDescription("common0001");
+        pUVar7.text = pSVar9;
+        pTVar3 = this.transform;
+        pTVar3 = pTVar3.Find("Background/UI_Popup_Reward_Btn_Sell");
+        pUVar4 = pTVar3.GetComponent<UIButton>();
+        bVar2 = pUVar4 != null;
+        if (bVar2)
+        {
+            pGVar5 = pUVar4.gameObject;
+            UtilityClass.SetActiveSafe(pGVar5, true);
+        }
+        pLVar12 = pUVar4.onClick;
+        EventDelegate.Set(pLVar12, () =>
+        {
+            UIManager this_00;
+            ShopStr GStack_130;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Reward);
+            if ((this.COJMJKOKPFP) != (null))
+            {
+                var auStack_230 = shopInfo;
+                GStack_130 = auStack_230;
+                this.COJMJKOKPFP.Invoke(GStack_130);
+                this.COJMJKOKPFP = null;
+            }
+            return;
+        });
+        pTVar3 = pUVar4.transform;
+        pTVar3 = pTVar3.Find("Label_Cost");
+        pUVar7 = pTVar3.GetComponent<UILabel>();
+        pSVar9 = string.Format("{0}", shopInfo.mPriceValue);
+        pUVar7.text = pSVar9;
+        pTVar3 = pUVar4.transform;
+        pTVar3 = pTVar3.Find("Label_Cost/Item");
+        this_01 = pTVar3.GetComponent<UISprite>();
+        string pSStack_178;
+        if ((EGAME_GOODS_TYPE)shopInfo.mPriceId == EGAME_GOODS_TYPE.EVENT_CASH)
+        {
+            pTVar8 = TableManager.Instance;
+            pPVar11 = UserInfo.Instance;
+            var uStack_180 = pPVar11.mEventGoodsType;
+            pSVar9 = string.Format("small_event_item_{0:D2}", uStack_180);
+            JCCKOJJLIHL = pTVar8.GetCommonRscUID(pSVar9);
+            pTVar8 = TableManager.Instance;
+            var auStack_160_00 = pTVar8.GetCommonRscInfo(JCCKOJJLIHL);
+            pSVar9 = auStack_160_00.mRsc1_Sprite;
+            pSStack_178 = auStack_160_00.mRsc1;
+        }
+        else
+        {
+            pTVar8 = TableManager.Instance;
+            this_02 = TableManager.Instance;
+            var auStack_160_00 = this_02.GetGoodsTable((EGAME_GOODS_TYPE)shopInfo.mPriceId);
+            var uStack_180 = pTVar8.GetCommonRscInfo(auStack_160_00.mReward_ResourceId);
+            pSVar9 = uStack_180.mRsc1_Sprite;
+            pSStack_178 = uStack_180.mRsc1;
+        }
+        LNENGBAHBKI = UIUtilityClass.LoadAtlas(pSStack_178);
+        this_01.atlas = LNENGBAHBKI;
+        this_01.spriteName = pSVar9;
+        pTVar3 = pUVar4.transform;
+        pTVar3 = pTVar3.Find("Label_Buy");
+        pUVar7 = pTVar3.GetComponent<UILabel>();
+        pTVar8 = TableManager.Instance;
+        pSVar9 = pTVar8.GetDescription("guardianmanage_0616");
+        pUVar7.text = pSVar9;
+        return;
+    }
 }

@@ -6027,4 +6027,21 @@ public class UIUtilityClass
         return pSVar1;
     }
 
+    public static void LockScreen()
+    {
+        bool bVar1;
+        UIManager pUVar2;
+        BaseSubUI x;
+
+        pUVar2 = UIManager.Instance;
+        x = pUVar2.GetSubUI(UIManager.eSUB_UI.UI_Indicator);
+        bVar1 = x == null;
+        if (bVar1)
+        {
+            pUVar2 = UIManager.Instance;
+            pUVar2.CreateSubUI(UIManager.eSUB_UI.UI_Indicator);
+            return;
+        }
+        return;
+    }
 }

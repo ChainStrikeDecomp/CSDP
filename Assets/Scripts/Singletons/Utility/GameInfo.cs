@@ -1662,9 +1662,16 @@ public class GameInfo : SingletonT<GameInfo>
         return bVar1;
     }
 
-    internal bool IsUseWithdrawOffer()
+    public bool IsUseWithdrawOffer()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        string b;
+        string a;
+
+        a = this.AHENHAPBAPI;
+        b = ELANGUAGE_TYPE.Korean.ToString();
+        bVar1 = a == b;
+        return bVar1;
     }
 
     public string GetDungeonUniqueID(int IDKBGMDNJGG)

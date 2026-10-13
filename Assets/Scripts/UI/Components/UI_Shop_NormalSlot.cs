@@ -277,7 +277,7 @@ public class UI_Shop_NormalSlot : MonoBehaviour
             UtilityClass.SetActiveSafe(pGVar24, ((iVar19) == (2)) || ((iVar19) == (5)));
             iVar19 = (int)this.JNNODDBMNAC.mProductBadge;
             pGVar24 = this.OLKFKMLMPIO;
-            UtilityClass.SetActiveSafe(pGVar24, ((iVar19) - (3U)) < (3));
+            UtilityClass.SetActiveSafe(pGVar24, iVar19 == 3 || iVar19 == 4 || iVar19 == 5);
             pOVar23 = this.HDOCALKAGMP;
             bVar5 = pOVar23 != null;
             if (bVar5)

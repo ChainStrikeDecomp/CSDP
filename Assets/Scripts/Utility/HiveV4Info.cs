@@ -191,4 +191,14 @@ public static class HiveV4Info
     internal static void UpdatePlayer()
     {
     }
+
+    internal static void PurchaseInapp(string pSVar2, Action<IAPV4.IAPV4Receipt> success, Action<ResultAPI> fail)
+    {
+        AuthV4.GenericNotSupported("In-app Purchases", () => { fail.Invoke(AuthV4.GetDummyResponse()); });
+    }
+
+    internal static string ParseIapv4Result(ResultAPI.ErrorCode gGENKBKPLEH)
+    {
+        return "In-app purchases are not supported.";
+    }
 }

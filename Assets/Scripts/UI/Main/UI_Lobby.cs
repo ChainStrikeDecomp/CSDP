@@ -11,6 +11,7 @@ using UnityEngine;
 using UnityEngine.SocialPlatforms;
 using static EventDelegate;
 using static GameDefine;
+using static Goto.ToMove;
 using static hive.ResultAPI;
 using static UIManager;
 using static UPResourceManager;
@@ -4118,9 +4119,50 @@ public class UI_Lobby : BaseMainUI
         return;
     }
 
-    public void ClickShop(UI_Cheat.eTAB OJONMFMKKMO, bool EGFCNMKDFLB = false, bool PACBHGPDICK = true)
+    public void ClickShop(UI_Cheat.eTAB OJONMFMKKMO, bool EGFCNMKDFLB, bool PACBHGPDICK)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        CommonMessageBox this_01;
+        string NIALLLEJJJA;
+        IEnumerator routine;
+        
+        var isOpenBestgoods = PACBHGPDICK;
+        pTVar2 = TableManager.Instance;
+        bVar1 = pTVar2.IsBlockedFunctionControl("lobby_shop");
+        if (!(bVar1))
+        {
+            routine = this.ClickButtomDelay(() =>
+            {
+                UIManager this_00;
+                UPSceneManager this_01;
+
+                this_00 = UIManager.Instance;
+                this_00.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+                this_01 = UPSceneManager.Instance;
+                this_01.BeginFade(() =>
+                {
+                    UIManager this_00;
+                    UI_Shop this_01;
+                    ActionPack TVar4;
+
+                    this_00 = UIManager.Instance;
+                    this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                    this_01 = this.CreateMainUI(UIManager.eMAIN_UI.UI_Shop) as UI_Shop;
+                    TVar4 = ToMove.GetData();
+                    this_01.Init((UI_Shop.TabType)TVar4.mValue1, (isOpenBestgoods) != (false));
+                    return;
+                }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+                return;
+            });
+            this.StartCoroutine(routine);
+            return;
+        }
+        this_01 = CommonMessageBox.Instance;
+        pTVar2 = TableManager.Instance;
+        NIALLLEJJJA = pTVar2.GetDescription("common_msg0052");
+        this_01.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        return;
     }
 
     public void ClickVisitExit()
@@ -5310,8 +5352,33 @@ public class UI_Lobby : BaseMainUI
 
     public void ClickCostumeShop()
     {
-        throw new NotImplementedException();
+        IEnumerator routine;
+
+        routine = this.ClickButtomDelay(() =>
+        {
+            UIManager this_00;
+            UPSceneManager this_01;
+
+            this_00 = UIManager.Instance;
+            this_00.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+            this_01 = UPSceneManager.Instance;
+            this_01.BeginFade(() =>
+            {
+                UIManager this_00;
+                UI_Shop_Costume this_01;
+
+                this_00 = UIManager.Instance;
+                this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                this_01 = this_00.CreateMainUI(UIManager.eMAIN_UI.UI_Shop_Costume) as UI_Shop_Costume;
+                this_01.Init(UI_Shop_Costume.TabType.LIMIT_PACKAGE);
+                return;
+            }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+            return;
+        });
+        this.StartCoroutine(routine);
+        return;
     }
+
 
     public void ClickExpedition()
     {
