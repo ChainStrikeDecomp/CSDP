@@ -1,0 +1,131 @@
+{
+    "assetName": "atlas_dungeon_boss_A",
+    "pixelSize": 1,
+    "coordinates": 0,
+    "material": {
+        "materialName": "atlas_dungeon_boss",
+        "materialPath": "ui/atlas",
+        "materialOverrides": {
+            "_Color": "color(0.5, 0.5, 0.5, 0.5)",
+            "_MainTex": "texture(atlas_dungeon_boss, 1, 1, 0, 0)",
+            "_MaskTex": "texture(atlas_dungeon_boss-a, 1, 1, 0, 0)"
+        }
+    },
+    "shader": {
+        "shaderName": "UP/03_UI_AlphaMask",
+        "shaderFileName": "ui_alphamask",
+        "shaderPath": "shader/ui",
+        "shaderProperties": {
+            "_MainTex": "2D",
+            "_MaskTex": "2D",
+            "_Color": "Color"
+        }
+    },
+    "sprites": [
+        {
+            "name": "ui_bg_equip",
+            "x": 0,
+            "y": 512,
+            "width": 384,
+            "height": 512,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_boss_bg121",
+            "x": 0,
+            "y": 299,
+            "width": 560,
+            "height": 212,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_boss_bg122",
+            "x": 0,
+            "y": 86,
+            "width": 560,
+            "height": 212,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_boss_bg123",
+            "x": 385,
+            "y": 812,
+            "width": 560,
+            "height": 212,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_boss_light121",
+            "x": 561,
+            "y": 395,
+            "width": 180,
+            "height": 138,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_boss_light122",
+            "x": 385,
+            "y": 673,
+            "width": 180,
+            "height": 138,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_boss_light123",
+            "x": 385,
+            "y": 534,
+            "width": 180,
+            "height": 138,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        }
+    ]
+}

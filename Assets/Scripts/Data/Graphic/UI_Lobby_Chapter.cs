@@ -246,7 +246,61 @@ public class UI_Lobby_Chapter
 
     public void Goto_Equipment(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        UPSceneManager this_00;
+        string NIALLLEJJJA;
+        CommonMessageBox this_01;
+        ChapterStr GStack_2e8;
+        ChapterStr GStack_260;
+        ChapterStr GStack_1d8;
+        ChapterStr GStack_150;
+
+        pTVar2 = TableManager.Instance;
+        GStack_150 = pTVar2.GetChapter(ChapterType.Equipment, ChapterIndex.Chapter1, ComplexType.NONE);
+        var auStack_c8 = GStack_150;
+        GStack_1d8 = GStack_150;
+        bVar1 = this.IsOpen_Condition(GStack_1d8);
+        if (bVar1)
+        {
+            GStack_260 = auStack_c8;
+            bVar1 = this.IsOpen_Level(GStack_260);
+            if (bVar1)
+            {
+                if (NEGGNPDOLKN)
+                {
+                    this_00 = UPSceneManager.Instance;
+                    this_00.BeginFade(() =>
+                    {
+                        UIManager this_00;
+
+                        this_00 = UIManager.Instance;
+                        this_00.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Equip);
+                        SoundHelper.Play("bg_adventure", 0.0f);
+                        return;
+                    }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+                }
+                else
+                {
+                    var this_02 = UIManager.Instance;
+                    this_02.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Equip);
+                    SoundHelper.Play("bg_adventure", 0.0f);
+                }
+            }
+            else
+            {
+                GStack_2e8 = auStack_c8;
+                this.ShowNotEnoughLevel(GStack_2e8);
+            }
+        }
+        else
+        {
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("selectstage_0205");
+            this_01 = CommonMessageBox.Instance;
+            this_01.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        }
+        return;
     }
 
     public void Goto_Cronous(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
@@ -326,10 +380,64 @@ public class UI_Lobby_Chapter
         return;
     }
 
-
     public void Goto_Evolution_Material(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        UPSceneManager this_00;
+        string NIALLLEJJJA;
+        CommonMessageBox this_01;
+        ChapterStr GStack_2e8;
+        ChapterStr GStack_260;
+        ChapterStr GStack_1d8;
+        ChapterStr GStack_150;
+
+        pTVar2 = TableManager.Instance;
+        GStack_150 = pTVar2.GetChapter(ChapterType.Evolution_Material, ChapterIndex.None, ComplexType.NONE);
+        var auStack_c8 = GStack_150;
+        GStack_1d8 = GStack_150;
+        bVar1 = this.IsOpen_Condition(GStack_1d8);
+        if (bVar1)
+        {
+            GStack_260 = auStack_c8;
+            bVar1 = this.IsOpen_Level(GStack_260);
+            if (bVar1)
+            {
+                if (NEGGNPDOLKN)
+                {
+                    this_00 = UPSceneManager.Instance;
+                    this_00.BeginFade(() =>
+                    {
+                        UIManager this_00;
+
+                        this_00 = UIManager.Instance;
+                        this_00.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Evolution);
+                        SoundHelper.Play("bg_adventure", 0.0f);
+                        return;
+                    }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+                }
+                else
+                {
+                    var this_02 = UIManager.Instance;
+                    this_02.CreateMainUI(UIManager.eMAIN_UI.UI_Dungeon_Evolution);
+                    SoundHelper.Play("bg_adventure", 0.0f);
+                    return;
+                }
+            }
+            else
+            {
+                GStack_2e8 = auStack_c8;
+                this.ShowNotEnoughLevel(GStack_2e8);
+            }
+        }
+        else
+        {
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("selectstage_0201");
+            this_01 = CommonMessageBox.Instance;
+            this_01.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        }
+        return;
     }
 
     public void Goto_GuildWar(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
