@@ -136,10 +136,9 @@ public class UI_Dungeon_Evolution_RewardPopup : BaseSubUI
             UISprite pUVar14;
             GameObject pGVar15;
             List<EventDelegate> pLVar16;
-            string pSStack_1a0;
             CharacterTableStr GStack_140;
             RewardTableStr GStack_88;
-            Action pEVar7;
+            Callback pEVar7;
 
             pTVar3 = TableManager.Instance;
             this_00 = pTVar3.GetRewardTable(KGLIBNHAPHA.mAdditional_reward_1);
@@ -344,7 +343,7 @@ public class UI_Dungeon_Evolution_RewardPopup : BaseSubUI
             } while (true);
         }
 
-        public Action GoodsSetting(List<RewardTableStr> FGIDDIALBHN, int HKBCDPHEEEA, int BFAHOGNLMOJ)
+        public Callback GoodsSetting(List<RewardTableStr> FGIDDIALBHN, int HKBCDPHEEEA, int BFAHOGNLMOJ)
         {
             TableManager pTVar1;
             UIAtlas LNENGBAHBKI;

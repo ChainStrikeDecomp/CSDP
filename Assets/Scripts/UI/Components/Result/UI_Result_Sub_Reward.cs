@@ -1017,4 +1017,14 @@ public class UI_Result_Sub_Reward : MonoBehaviour
         }
         return;
     }
+
+    public void ShowFirstReward()
+    {
+        if ((this.PJDOFJMDGOC) != (null))
+        {
+            this.PJDOFJMDGOC.Invoke();
+            return;
+        }
+        return;
+    }
 }

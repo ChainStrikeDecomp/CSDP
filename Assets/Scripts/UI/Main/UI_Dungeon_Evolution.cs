@@ -990,7 +990,7 @@ public class UI_Dungeon_Evolution : BaseMainUI
                 }
                 if ((this_01) != (null))
                 {
-                    this.SetDungeonType((DUNGEON_TYPE)OMFLOJFMKNO);
+                    pUVar3.SetDungeonType(OMFLOJFMKNO);
                     return;
                 }
             });

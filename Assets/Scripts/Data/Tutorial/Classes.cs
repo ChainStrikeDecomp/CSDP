@@ -3461,7 +3461,29 @@ namespace Tutorial
 
                 public override void Execute()
                 {
-                    throw new NotImplementedException();
+                    int iVar2;
+                    eMAIN_UI UVar3;
+                    string s;
+                    UIManager pUVar4;
+                    UI_Dungeon_Evolution this_00;
+                    object value;
+
+                    value = this.LNENGBAHBKI;
+                    s = Convert.ToString(value);
+                    iVar2 = int.Parse(s);
+                    if ((iVar2) == (1))
+                    {
+                        pUVar4 = UIManager.Instance;
+                        UVar3 = pUVar4.GetCurrentMainUiType();
+                        if ((UVar3) == (UIManager.eMAIN_UI.UI_Dungeon_Evolution))
+                        {
+                            pUVar4 = UIManager.Instance;
+                            this_00 = pUVar4.GetCurrentMainUI() as UI_Dungeon_Evolution;
+                            this_00.CloseAllChapter();
+                            return;
+                        }
+                    }
+                    return;
                 }
             }
         }
