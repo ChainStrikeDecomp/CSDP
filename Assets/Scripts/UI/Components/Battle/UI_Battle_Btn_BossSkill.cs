@@ -181,12 +181,8 @@ public class UI_Battle_Btn_BossSkill : MonoBehaviour
                 auStack_108 = GStack_1b0;
                 this_01 = UIManager.Instance;
                 pUVar3 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Skill_Tooltip) as UI_Popup_Skill_Tooltip;
-                if ((pUVar3) == (null))
-                {
-                    IOMKFNNJCEB = null;
-                }
+                IOMKFNNJCEB = pUVar3;
                 ppUVar7 = IOMKFNNJCEB;
-                ppUVar7 = pUVar3;
                 pUVar3.Init();
                 pUVar3 = ppUVar7;
                 auStack_258 = auStack_108;
