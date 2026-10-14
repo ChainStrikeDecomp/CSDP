@@ -177,11 +177,13 @@ public class UIScrollView : MonoBehaviour
 	protected Vector2 mDragStartOffset = Vector2.zero;
 	protected bool mDragStarted = false;
 
-	/// <summary>
-	/// Panel that's being dragged.
-	/// </summary>
+	public bool IsSpringContinue { get; set; }
 
-	public UIPanel panel { get { return mPanel; } }
+    /// <summary>
+    /// Panel that's being dragged.
+    /// </summary>
+
+    public UIPanel panel { get { return mPanel; } }
 
 	/// <summary>
 	/// Whether the scroll view is being dragged.

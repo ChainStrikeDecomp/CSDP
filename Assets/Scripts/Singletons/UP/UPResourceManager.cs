@@ -905,7 +905,7 @@ public class UPResourceManager : MonoSingletonT<UPResourceManager>
         return;
     }
 
-    private void PreLoadBattlePawnResource(int LGHLBLDKGKP)
+    public void PreLoadBattlePawnResource(int LGHLBLDKGKP)
     {
         bool bVar1;
         int BNIBFABJFMI;

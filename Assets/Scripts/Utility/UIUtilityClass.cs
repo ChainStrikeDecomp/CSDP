@@ -6150,4 +6150,43 @@ public class UIUtilityClass
         }
         return;
     }
+
+    public static void ShowMaterialPopupItem(MaterialPopupItem FPFPKMALOOM, int CLIIBHNPNHP, bool ADOCAEBNLCN)
+    {
+        TableManager pTVar1;
+        string pSVar2;
+        UserInfo this_01;
+        ItemObj GVar3;
+        UIAtlas LNENGBAHBKI;
+        UISprite this_00;
+        UILabel pUVar4;
+        CommonRscStr GStack_c8;
+        int iStack_a4;
+        ItemTableStr GStack_a0;
+
+        pTVar1 = TableManager.Instance;
+        GStack_a0 = pTVar1.GetItemInfo(CLIIBHNPNHP);
+        pUVar4 = FPFPKMALOOM.mLbMaterialText;
+        pTVar1 = TableManager.Instance;
+        pSVar2 = pTVar1.GetDescription("refinery_0018");
+        pUVar4.text = pSVar2;
+        pUVar4 = FPFPKMALOOM.mLbMaterialCount;
+        this_01 = UserInfo.Instance;
+        GVar3 = this_01.GetItemObj(CLIIBHNPNHP);
+        iStack_a4 = GVar3.mCount;
+        pSVar2 = UtilityClass.StrFormat("x{0}", iStack_a4);
+        pUVar4.text = pSVar2;
+        FPFPKMALOOM.mLbName.text = GStack_a0.mNameStr;
+        pTVar1 = TableManager.Instance;
+        GStack_c8 = pTVar1.GetCommonRscInfo(GStack_a0.mCommonRscTableId);
+        if (ADOCAEBNLCN)
+        {
+            this_00 = FPFPKMALOOM.mSpIcon;
+            LNENGBAHBKI = UIUtilityClass.LoadAtlas(GStack_c8.mRsc1);
+            this_00.atlas = LNENGBAHBKI;
+        }
+        FPFPKMALOOM.mSpIcon.spriteName = GStack_c8.mRsc1_Sprite;
+        return;
+    }
+
 }
