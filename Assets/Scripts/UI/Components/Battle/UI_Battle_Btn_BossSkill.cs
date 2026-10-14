@@ -99,10 +99,20 @@ public class UI_Battle_Btn_BossSkill : MonoBehaviour
         return;
     }
 
-    private int GetSkillIndex(BattlePawn AJJEPFPPHON)
+    public int GetSkillIndex(BattlePawn AJJEPFPPHON)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        bVar1 = AJJEPFPPHON.IsActiveWaitingCoolSkill();
+        if (bVar1)
+        {
+            iVar2 = AJJEPFPPHON.GetActiveWaitingCoolSkillIndex();
+            return iVar2;
+        }
+        iVar2 = AJJEPFPPHON.GetCurrentSkillPattern();
+        return (iVar2) + (-(1));
     }
+
 
     public void ShowSkillInfo()
     {

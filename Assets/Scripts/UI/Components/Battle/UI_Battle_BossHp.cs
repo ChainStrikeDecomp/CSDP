@@ -105,28 +105,31 @@ public class UI_Battle_BossHp : MonoBehaviour
 
     }
 
-    public void SetHp(BattlePawn IGBLBAECHJP, GameDefine.DamageStr OHHLEPDKMCN, bool FNLABJLIBFA)
+    public void SetHp(BattlePawn IGBLBAECHJP, DamageStr OHHLEPDKMCN, bool FNLABJLIBFA)
     {
         int iVar1;
         int iVar2;
         int iVar3;
         bool bVar5;
         int iVar6;
-        GameDefine.EMultiHPType GVar7;
+        EMultiHPType GVar7;
         int iVar8;
         int iVar9;
         BattlePawnStatus pBVar10;
         BattlePartyManager this_00;
         GameInfo this_01;
-        string LNENGBAHBKI = string.Empty;
+        string LNENGBAHBKI;
         WorldBossManager pAVar11;
-        Transform pTVar12;
-        GameObject pGVar13;
-        IEnumerator pIVar14;
-        Coroutine pCVar15;
-        bool cVar16;
+        WorldBossManager pAVar12;
+        Transform pTVar11;
+        GameObject pGVar12;
+        IEnumerator pIVar13;
+        Coroutine pCVar14;
         UILabel this_02;
         StageStr GStack_148;
+        int local_48;
+        int local_48_4;
+        bool cVar15;
 
         iVar6 = IGBLBAECHJP.GetUID();
         this._BMEKKHBMEKE_k__BackingField = iVar6;
@@ -136,87 +139,61 @@ public class UI_Battle_BossHp : MonoBehaviour
         iVar6 = pBVar10.GetHPValue_Current();
         if ((((iVar1) < (1)) && (!(FNLABJLIBFA))) && ((iVar2) == (iVar6)))
         {
-            iVar1 = this.IOEECAEDGCN;
-            pBVar10 = IGBLBAECHJP.GetStatus();
-            iVar6 = pBVar10.GetHPValue_Current();
-            if ((iVar1) != (iVar6))
-            {
-                pBVar10 = IGBLBAECHJP.GetStatus();
-                pBVar10.GetHPValue_Origin();
-                GVar7 = IGBLBAECHJP.GetMultiHPType();
-                if ((GVar7) < ((GameDefine.EMultiHPType.COUNT) | (GameDefine.EMultiHPType.INFINITE)))
-                {
-                    pGVar13 = this.gameObject;
-                    bVar5 = pGVar13.activeSelf;
-                    if (bVar5)
-                    {
-                        if ((this.GBCJMGHKGPM) != (null))
-                        {
-                            this.StopCoroutine(this.GBCJMGHKGPM);
-                            this.GBCJMGHKGPM = null;
-                        }
-                        pIVar14 = this.DoDamagedAni(IGBLBAECHJP);
-                        pCVar15 = this.StartCoroutine(pIVar14);
-                        this.GBCJMGHKGPM = pCVar15;
-                    }
-                    else
-                    {
-                        pIVar14 = this.DoDamagedAni(IGBLBAECHJP);
-                        this.EJCDMFMJNFM = pIVar14;
-                    }
-                }
-            }
-            return;
+            goto LAB_01aac73c;
         }
         pBVar10 = IGBLBAECHJP.GetStatus();
         iVar6 = pBVar10.GetHPValue_Origin();
         GVar7 = IGBLBAECHJP.GetMultiHPType();
-        if ((GVar7) == (GameDefine.EMultiHPType.NONE))
+        if ((GVar7) == (EMultiHPType.NONE))
         {
             this_02 = this.NANLNGMJAPP;
             pBVar10 = IGBLBAECHJP.GetStatus();
             iVar6 = pBVar10.GetHPValue_Current();
+            local_48 = iVar6;
+            LNENGBAHBKI = Inlined.FUN_024e6208(local_48, "N0");
         }
         else
         {
-            if ((GVar7) == (GameDefine.EMultiHPType.INFINITE))
+            if ((GVar7) == (EMultiHPType.INFINITE))
             {
                 this_00 = BattlePartyManager.Instance;
                 iVar6 = this_00.GetGuildBossAccrueDamage();
+                local_48 = iVar6;
                 this_01 = GameInfo.Instance;
                 GStack_148 = this_01.CurrentStage;
-                if (GStack_148.mStage_type == ESTAGE_TYPE.WORLD_BOSS)
+                if ((GStack_148.mStage_type) == ESTAGE_TYPE.WORLD_BOSS)
                 {
                     if ((this.NHDDFOFOJDD) == (false))
                     {
                         pAVar11 = WorldBossManager.Instance;
-                        if (0 < pAVar11.mBoss_best_damage)
+                        if ((0) < (pAVar11.mBoss_best_damage))
                         {
-                            iVar1 = iVar6;
-                            pAVar11 = WorldBossManager.Instance;
-                            if (pAVar11.mBoss_best_damage < iVar1)
+                            iVar1 = local_48;
+                            pAVar12 = WorldBossManager.Instance;
+                            if ((pAVar12.mBoss_best_damage) < (iVar1))
                             {
                                 this.NHDDFOFOJDD = true;
-                                pTVar12 = this.NANLNGMJAPP.transform;
-                                pTVar12 = pTVar12.parent;
-                                pGVar13 = pTVar12.gameObject;
-                                pGVar13.SetActive(false);
-                                pTVar12 = this.PDCNFBAHOHI.transform;
-                                pTVar12 = pTVar12.parent;
-                                pGVar13 = pTVar12.gameObject;
-                                pGVar13.SetActive(true);
+                                pTVar11 = this.NANLNGMJAPP.transform;
+                                pTVar11 = pTVar11.parent;
+                                pGVar12 = pTVar11.gameObject;
+                                pGVar12.SetActive(false);
+                                pTVar11 = this.PDCNFBAHOHI.transform;
+                                pTVar11 = pTVar11.parent;
+                                pGVar12 = pTVar11.gameObject;
+                                pGVar12.SetActive(true);
                                 this.IAJBPCNIJPH.Play(true);
                             }
                         }
-                        cVar16 = this.NHDDFOFOJDD;
-                    } else
+                        cVar15 = this.NHDDFOFOJDD;
+                    }
+                    else
                     {
-                        cVar16 = true;
+                        cVar15 = true;
                     }
                 }
                 else
                 {
-                    cVar16 = this.NHDDFOFOJDD;
+                    cVar15 = this.NHDDFOFOJDD;
                 }
                 iVar1 = this.HNCFEPOAJJP;
                 iVar2 = 0;
@@ -227,14 +204,16 @@ public class UI_Battle_BossHp : MonoBehaviour
                 iVar3 = 0;
                 if ((iVar1) != (0))
                 {
-                    iVar3 = (iVar6) / (iVar1);
+                    iVar3 = (local_48) / (iVar1);
                 }
-                if ((cVar16) == false)
+                iVar6 = local_48;
+                if ((cVar15) == false)
                 {
                     if ((iVar2) < (iVar3))
                     {
                         this.HALIKHCCKLE.ResetToBeginning();
                         this.HALIKHCCKLE.PlayForward();
+                        iVar6 = local_48;
                     }
                     this_02 = this.NANLNGMJAPP;
                 }
@@ -244,56 +223,29 @@ public class UI_Battle_BossHp : MonoBehaviour
                     {
                         this.AODMBDBFCGH.ResetToBeginning();
                         this.AODMBDBFCGH.PlayForward();
+                        iVar6 = local_48;
                     }
                     this_02 = this.PDCNFBAHOHI;
                 }
                 this.KPHMMMDLIIA = iVar6;
-                LNENGBAHBKI = iVar6.ToString();
-            } else
+                LNENGBAHBKI = Inlined.FUN_024e6208(local_48, "N0");
+            }
+            else
             {
-                if ((GVar7) != (GameDefine.EMultiHPType.COUNT))
+                if ((GVar7) != (EMultiHPType.COUNT))
                 {
-                    iVar1 = this.IOEECAEDGCN;
-                    pBVar10 = IGBLBAECHJP.GetStatus();
-                    iVar6 = pBVar10.GetHPValue_Current();
-                    if ((iVar1) != (iVar6))
-                    {
-                        pBVar10 = IGBLBAECHJP.GetStatus();
-                        pBVar10.GetHPValue_Origin();
-                        GVar7 = IGBLBAECHJP.GetMultiHPType();
-                        if ((GVar7) < ((GameDefine.EMultiHPType.COUNT) | (GameDefine.EMultiHPType.INFINITE)))
-                        {
-                            pGVar13 = this.gameObject;
-                            bVar5 = pGVar13.activeSelf;
-                            if (bVar5)
-                            {
-                                if ((this.GBCJMGHKGPM) != (null))
-                                {
-                                    this.StopCoroutine(this.GBCJMGHKGPM);
-                                    this.GBCJMGHKGPM = null;
-                                }
-                                pIVar14 = this.DoDamagedAni(IGBLBAECHJP);
-                                pCVar15 = this.StartCoroutine(pIVar14);
-                                this.GBCJMGHKGPM = pCVar15;
-                            }
-                            else
-                            {
-                                pIVar14 = this.DoDamagedAni(IGBLBAECHJP);
-                                this.EJCDMFMJNFM = pIVar14;
-                            }
-                        }
-                    }
-                    return;
+                    goto LAB_01aac73c;
                 }
                 this_02 = this.NANLNGMJAPP;
                 iVar8 = IGBLBAECHJP.GetMultiHPCount_Current();
                 pBVar10 = IGBLBAECHJP.GetStatus();
                 iVar9 = pBVar10.GetHPValue_Current();
-                var local_48 = (iVar9) + (((iVar8) + (-(1))) * (iVar6));
-                LNENGBAHBKI = local_48.ToString();
+                local_48_4 = (iVar9) + (((iVar8) + (-(1))) * (iVar6));
+                LNENGBAHBKI = Inlined.FUN_024e6208(local_48_4, "N0");
             }
         }
         this_02.text = LNENGBAHBKI;
+    LAB_01aac73c:
         iVar1 = this.IOEECAEDGCN;
         pBVar10 = IGBLBAECHJP.GetStatus();
         iVar6 = pBVar10.GetHPValue_Current();
@@ -302,10 +254,10 @@ public class UI_Battle_BossHp : MonoBehaviour
             pBVar10 = IGBLBAECHJP.GetStatus();
             pBVar10.GetHPValue_Origin();
             GVar7 = IGBLBAECHJP.GetMultiHPType();
-            if ((GVar7) < ((GameDefine.EMultiHPType.COUNT) | (GameDefine.EMultiHPType.INFINITE)))
+            if ((int)GVar7 < 3)
             {
-                pGVar13 = this.gameObject;
-                bVar5 = pGVar13.activeSelf;
+                pGVar12 = this.gameObject;
+                bVar5 = pGVar12.activeSelf;
                 if (bVar5)
                 {
                     if ((this.GBCJMGHKGPM) != (null))
@@ -313,14 +265,14 @@ public class UI_Battle_BossHp : MonoBehaviour
                         this.StopCoroutine(this.GBCJMGHKGPM);
                         this.GBCJMGHKGPM = null;
                     }
-                    pIVar14 = this.DoDamagedAni(IGBLBAECHJP);
-                    pCVar15 = this.StartCoroutine(pIVar14);
-                    this.GBCJMGHKGPM = pCVar15;
+                    pIVar13 = this.DoDamagedAni(IGBLBAECHJP);
+                    pCVar14 = this.StartCoroutine(pIVar13);
+                    this.GBCJMGHKGPM = pCVar14;
                 }
                 else
                 {
-                    pIVar14 = this.DoDamagedAni(IGBLBAECHJP);
-                    this.EJCDMFMJNFM = pIVar14;
+                    pIVar13 = this.DoDamagedAni(IGBLBAECHJP);
+                    this.EJCDMFMJNFM = pIVar13;
                 }
             }
         }
@@ -612,22 +564,20 @@ public class UI_Battle_BossHp : MonoBehaviour
         float fVar16;
         float fVar17;
         float fVar18;
-        float fVar20;
-        Color CVar21;
+        float fVar23;
         Color LNENGBAHBKI;
+        Color CVar24;
         Color LNENGBAHBKI_00;
         Color LNENGBAHBKI_01;
         Color CStack_80;
-        float uVar19;
-        float uVar2;
 
-        GameDefine.EMultiHPType GIMPAHDIMGB = EMultiHPType.NONE;
         int AGOEKLNLKJA = 0;
-        int FPHJIADCHDB = 0;
         int BCHMGOAPOLM = 0;
+        int JOBGKIDDKGI = 0;
+        int FPHJIADCHDB = 0;
         float INMKHNCABPI = 0;
         float HHBHMJKJNKL = 0;
-        int JOBGKIDDKGI = 0;
+        EMultiHPType GIMPAHDIMGB = EMultiHPType.NONE;
 
         while (true)
         {
@@ -640,7 +590,7 @@ public class UI_Battle_BossHp : MonoBehaviour
                 fVar18 = pUVar11[0].value;
                 if ((0.0) < (fVar18))
                 {
-                    fVar18 = (AGOEKLNLKJA) / (BCHMGOAPOLM);
+                    fVar18 = (AGOEKLNLKJA) / ((float)BCHMGOAPOLM);
                     if ((JOBGKIDDKGI) == (FPHJIADCHDB))
                     {
                         pUVar11 = pUVar13.DICKHPENJEO;
@@ -650,40 +600,9 @@ public class UI_Battle_BossHp : MonoBehaviour
                             fVar15 = pUVar13.JNLPDNHPKHJ.value;
                             if ((fVar15) <= (fVar18))
                             {
-                                iVar12 = FPHJIADCHDB;
-                                iVar4 = (JOBGKIDDKGI) + (-(1));
-                                JOBGKIDDKGI = iVar4;
-                                if ((iVar12) <= (iVar4))
-                                {
-                                    pUVar13.IIFKFICLNAN = iVar4;
-                                    HNDLHAEMIJF = null;
-                                    DKPPOLODFOJ = 1;
-                                    yield return HNDLHAEMIJF; continue;
-                                }
-                                pBVar10 = battlePawn;
-                                pBVar5 = pBVar10.GetStatus();
-                                iVar4 = pBVar5.GetHPValue_Current();
-                                pUVar13.IOEECAEDGCN = iVar4;
-                                pBVar10 = battlePawn;
-                                iVar4 = pBVar10.GetMultiHPCount_Current();
-                                pUVar13.IIFKFICLNAN = iVar4;
-                                pUVar11 = pUVar13.DICKHPENJEO;
-                                if ((pUVar11) != (null))
-                                {
-                                    fVar18 = (pUVar13.IOEECAEDGCN) / (BCHMGOAPOLM);
-                                    if ((pUVar11[0]) != (null))
-                                    {
-                                        pUVar11[0].value = fVar18;
-                                        if ((pUVar13.JNLPDNHPKHJ) != (null))
-                                        {
-                                            pUVar13.JNLPDNHPKHJ.value = fVar18;
-                                            yield break;
-                                        }
-                                    }
-                                }
+                                goto LAB_01aadd2c;
                             }
                         }
-                        continue;
                     }
                     iVar12 = FPHJIADCHDB;
                     iVar14 = JOBGKIDDKGI;
@@ -692,19 +611,19 @@ public class UI_Battle_BossHp : MonoBehaviour
                         pUVar11 = pUVar13.DICKHPENJEO;
                         pUVar9 = pUVar11[0];
                         fVar15 = pUVar9.value;
-                        fVar20 = INMKHNCABPI;
+                        fVar23 = INMKHNCABPI;
                         fVar16 = Time.deltaTime;
                         if ((iVar12) == (iVar14))
                         {
                             pUVar11 = pUVar13.DICKHPENJEO;
                             fVar17 = pUVar11[0].value;
-                            fVar20 = Mathf.Min((fVar20) * (fVar16), (fVar17) - (fVar18));
+                            fVar23 = Mathf.Min((fVar23) * (fVar16), (fVar17) - (fVar18));
                         }
                         else
                         {
-                            fVar20 = (fVar20) * (fVar16);
+                            fVar23 = (fVar23) * (fVar16);
                         }
-                        pUVar9.value = (fVar15) - (fVar20);
+                        pUVar9.value = (fVar15) - (fVar23);
                     }
                     else
                     {
@@ -717,50 +636,19 @@ public class UI_Battle_BossHp : MonoBehaviour
                             pUVar11 = pUVar13.DICKHPENJEO;
                             pUVar9 = pUVar11[0];
                             fVar15 = pUVar9.value;
-                            fVar20 = INMKHNCABPI;
+                            fVar23 = INMKHNCABPI;
                             fVar16 = Time.deltaTime;
                             if ((iVar12) == (iVar14))
                             {
                                 pUVar11 = pUVar13.DICKHPENJEO;
                                 fVar17 = pUVar11[0].value;
-                                fVar20 = Mathf.Min((fVar20) * (fVar16), (fVar17) - (fVar18));
+                                fVar23 = Mathf.Min((fVar23) * (fVar16), (fVar17) - (fVar18));
                             }
                             else
                             {
-                                fVar20 = (fVar20) * (fVar16);
+                                fVar23 = (fVar23) * (fVar16);
                             }
-                            pUVar9.value = (fVar15) - (fVar20);
-                            iVar12 = FPHJIADCHDB;
-                            iVar14 = JOBGKIDDKGI;
-                            if ((iVar14) <= (iVar12))
-                            {
-                                fVar15 = pUVar13.JNLPDNHPKHJ.value;
-                                if ((fVar15) < (fVar18))
-                                {
-                                    HNDLHAEMIJF = null;
-                                    DKPPOLODFOJ = 2;
-                                    yield return HNDLHAEMIJF; continue;
-                                }
-                                iVar12 = FPHJIADCHDB;
-                                iVar14 = JOBGKIDDKGI;
-                            }
-                            pUVar9 = pUVar13.JNLPDNHPKHJ;
-                            fVar15 = pUVar9.value;
-                            fVar20 = HHBHMJKJNKL;
-                            fVar16 = Time.deltaTime;
-                            if ((iVar12) == (iVar14))
-                            {
-                                fVar17 = pUVar13.JNLPDNHPKHJ.value;
-                                fVar20 = Mathf.Min((fVar20) * (fVar16), (fVar17) - (fVar18));
-                            }
-                            else
-                            {
-                                fVar20 = (fVar20) * (fVar16);
-                            }
-                            pUVar9.value = (fVar15) - (fVar20);
-                            HNDLHAEMIJF = null;
-                            DKPPOLODFOJ = 2;
-                            yield return HNDLHAEMIJF; continue;
+                            pUVar9.value = (fVar15) - (fVar23);
                         }
                     }
                     iVar12 = FPHJIADCHDB;
@@ -779,26 +667,26 @@ public class UI_Battle_BossHp : MonoBehaviour
                     }
                     pUVar9 = pUVar13.JNLPDNHPKHJ;
                     fVar15 = pUVar9.value;
-                    fVar20 = HHBHMJKJNKL;
+                    fVar23 = HHBHMJKJNKL;
                     fVar16 = Time.deltaTime;
                     if ((iVar12) == (iVar14))
                     {
                         fVar17 = pUVar13.JNLPDNHPKHJ.value;
-                        fVar20 = Mathf.Min((fVar20) * (fVar16), (fVar17) - (fVar18));
+                        fVar23 = Mathf.Min((fVar23) * (fVar16), (fVar17) - (fVar18));
                     }
                     else
                     {
-                        fVar20 = (fVar20) * (fVar16);
+                        fVar23 = (fVar23) * (fVar16);
                     }
-                    pUVar9.value = (fVar15) - (fVar20);
+                    pUVar9.value = (fVar15) - (fVar23);
                     HNDLHAEMIJF = null;
                     DKPPOLODFOJ = 2;
                     yield return HNDLHAEMIJF; continue;
                 }
                 fVar18 = pUVar13.JNLPDNHPKHJ.value;
-                if ((0.0) < (fVar18))
+                if ((0.0f) < (fVar18))
                 {
-                    fVar18 = (AGOEKLNLKJA) / (BCHMGOAPOLM);
+                    fVar18 = (AGOEKLNLKJA) / ((float)BCHMGOAPOLM);
                     if ((JOBGKIDDKGI) == (FPHJIADCHDB))
                     {
                         pUVar11 = pUVar13.DICKHPENJEO;
@@ -808,40 +696,9 @@ public class UI_Battle_BossHp : MonoBehaviour
                             fVar15 = pUVar13.JNLPDNHPKHJ.value;
                             if ((fVar15) <= (fVar18))
                             {
-                                iVar12 = FPHJIADCHDB;
-                                iVar4 = (JOBGKIDDKGI) + (-(1));
-                                JOBGKIDDKGI = iVar4;
-                                if ((iVar12) <= (iVar4))
-                                {
-                                    pUVar13.IIFKFICLNAN = iVar4;
-                                    HNDLHAEMIJF = null;
-                                    DKPPOLODFOJ = 1;
-                                    yield return HNDLHAEMIJF; continue;
-                                }
-                                pBVar10 = battlePawn;
-                                pBVar5 = pBVar10.GetStatus();
-                                iVar4 = pBVar5.GetHPValue_Current();
-                                pUVar13.IOEECAEDGCN = iVar4;
-                                pBVar10 = battlePawn;
-                                iVar4 = pBVar10.GetMultiHPCount_Current();
-                                pUVar13.IIFKFICLNAN = iVar4;
-                                pUVar11 = pUVar13.DICKHPENJEO;
-                                if ((pUVar11) != (null))
-                                {
-                                    fVar18 = (pUVar13.IOEECAEDGCN) / (BCHMGOAPOLM);
-                                    if ((pUVar11[0]) != (null))
-                                    {
-                                        pUVar11[0].value = fVar18;
-                                        if ((pUVar13.JNLPDNHPKHJ) != (null))
-                                        {
-                                            pUVar13.JNLPDNHPKHJ.value = fVar18;
-                                            yield break;
-                                        }
-                                    }
-                                }
+                                goto LAB_01aadd2c;
                             }
                         }
-                        continue;
                     }
                     iVar12 = FPHJIADCHDB;
                     iVar14 = JOBGKIDDKGI;
@@ -850,19 +707,19 @@ public class UI_Battle_BossHp : MonoBehaviour
                         pUVar11 = pUVar13.DICKHPENJEO;
                         pUVar9 = pUVar11[0];
                         fVar15 = pUVar9.value;
-                        fVar20 = INMKHNCABPI;
+                        fVar23 = INMKHNCABPI;
                         fVar16 = Time.deltaTime;
                         if ((iVar12) == (iVar14))
                         {
                             pUVar11 = pUVar13.DICKHPENJEO;
                             fVar17 = pUVar11[0].value;
-                            fVar20 = Mathf.Min((fVar20) * (fVar16), (fVar17) - (fVar18));
+                            fVar23 = Mathf.Min((fVar23) * (fVar16), (fVar17) - (fVar18));
                         }
                         else
                         {
-                            fVar20 = (fVar20) * (fVar16);
+                            fVar23 = (fVar23) * (fVar16);
                         }
-                        pUVar9.value = (fVar15) - (fVar20);
+                        pUVar9.value = (fVar15) - (fVar23);
                     }
                     else
                     {
@@ -875,50 +732,19 @@ public class UI_Battle_BossHp : MonoBehaviour
                             pUVar11 = pUVar13.DICKHPENJEO;
                             pUVar9 = pUVar11[0];
                             fVar15 = pUVar9.value;
-                            fVar20 = INMKHNCABPI;
+                            fVar23 = INMKHNCABPI;
                             fVar16 = Time.deltaTime;
                             if ((iVar12) == (iVar14))
                             {
                                 pUVar11 = pUVar13.DICKHPENJEO;
                                 fVar17 = pUVar11[0].value;
-                                fVar20 = Mathf.Min((fVar20) * (fVar16), (fVar17) - (fVar18));
+                                fVar23 = Mathf.Min((fVar23) * (fVar16), (fVar17) - (fVar18));
                             }
                             else
                             {
-                                fVar20 = (fVar20) * (fVar16);
+                                fVar23 = (fVar23) * (fVar16);
                             }
-                            pUVar9.value = (fVar15) - (fVar20);
-                            iVar12 = FPHJIADCHDB;
-                            iVar14 = JOBGKIDDKGI;
-                            if ((iVar14) <= (iVar12))
-                            {
-                                fVar15 = pUVar13.JNLPDNHPKHJ.value;
-                                if ((fVar15) < (fVar18))
-                                {
-                                    HNDLHAEMIJF = null;
-                                    DKPPOLODFOJ = 2;
-                                    yield return HNDLHAEMIJF; continue;
-                                }
-                                iVar12 = FPHJIADCHDB;
-                                iVar14 = JOBGKIDDKGI;
-                            }
-                            pUVar9 = pUVar13.JNLPDNHPKHJ;
-                            fVar15 = pUVar9.value;
-                            fVar20 = HHBHMJKJNKL;
-                            fVar16 = Time.deltaTime;
-                            if ((iVar12) == (iVar14))
-                            {
-                                fVar17 = pUVar13.JNLPDNHPKHJ.value;
-                                fVar20 = Mathf.Min((fVar20) * (fVar16), (fVar17) - (fVar18));
-                            }
-                            else
-                            {
-                                fVar20 = (fVar20) * (fVar16);
-                            }
-                            pUVar9.value = (fVar15) - (fVar20);
-                            HNDLHAEMIJF = null;
-                            DKPPOLODFOJ = 2;
-                            yield return HNDLHAEMIJF; continue;
+                            pUVar9.value = (fVar15) - (fVar23);
                         }
                     }
                     iVar12 = FPHJIADCHDB;
@@ -937,18 +763,18 @@ public class UI_Battle_BossHp : MonoBehaviour
                     }
                     pUVar9 = pUVar13.JNLPDNHPKHJ;
                     fVar15 = pUVar9.value;
-                    fVar20 = HHBHMJKJNKL;
+                    fVar23 = HHBHMJKJNKL;
                     fVar16 = Time.deltaTime;
                     if ((iVar12) == (iVar14))
                     {
                         fVar17 = pUVar13.JNLPDNHPKHJ.value;
-                        fVar20 = Mathf.Min((fVar20) * (fVar16), (fVar17) - (fVar18));
+                        fVar23 = Mathf.Min((fVar23) * (fVar16), (fVar17) - (fVar18));
                     }
                     else
                     {
-                        fVar20 = (fVar20) * (fVar16);
+                        fVar23 = (fVar23) * (fVar16);
                     }
-                    pUVar9.value = (fVar15) - (fVar20);
+                    pUVar9.value = (fVar15) - (fVar23);
                     HNDLHAEMIJF = null;
                     DKPPOLODFOJ = 2;
                     yield return HNDLHAEMIJF; continue;
@@ -970,6 +796,7 @@ public class UI_Battle_BossHp : MonoBehaviour
                     pUVar13.JNLPDNHPKHJ.value = 1.0f;
                     pUVar13.GPDMKIPAJPE.SetNextColor();
                 }
+            LAB_01aadd2c:
                 iVar12 = FPHJIADCHDB;
                 iVar4 = (JOBGKIDDKGI) + (-(1));
             }
@@ -980,26 +807,38 @@ public class UI_Battle_BossHp : MonoBehaviour
                     DKPPOLODFOJ = -(1);
                     pUVar11 = pUVar13.DICKHPENJEO;
                     pUVar6 = pUVar11[0].foregroundWidget;
-                    if ((GIMPAHDIMGB) == (0))
+                    if ((GIMPAHDIMGB) == EMultiHPType.NONE)
                     {
-                        CStack_80 = new(1, 0, 0);
+                        CStack_80 = new(1.0f, 0.0f, 0.0f);
+                        fVar18 = CStack_80.r;
+                        fVar15 = CStack_80.g;
+                        fVar16 = CStack_80.b;
+                        fVar23 = CStack_80.a;
                     }
                     else
                     {
-                        CStack_80 = pUVar13.GPDMKIPAJPE.GetCurColor();
+                        CVar24 = pUVar13.GPDMKIPAJPE.GetCurColor();
+                        fVar23 = CVar24.a;
+                        fVar16 = CVar24.b;
+                        fVar15 = CVar24.g;
+                        fVar18 = CVar24.r;
                     }
-                    pUVar6.color = CStack_80;
+                    CVar24.g = fVar15;
+                    CVar24.r = fVar18;
+                    CVar24.a = fVar23;
+                    CVar24.b = fVar16;
+                    pUVar6.color = CVar24;
                     pUVar11 = pUVar13.DICKHPENJEO;
                     pUVar6 = pUVar11[1].foregroundWidget;
-                    CVar21 = pUVar13.GPDMKIPAJPE.GetNextColor();
-                    LNENGBAHBKI = CVar21;
+                    CVar24 = pUVar13.GPDMKIPAJPE.GetNextColor();
+                    LNENGBAHBKI = CVar24;
                     pUVar6.color = LNENGBAHBKI;
                     pUVar11 = pUVar13.DICKHPENJEO;
                     pUVar6 = pUVar11[1].foregroundWidget;
-                    uVar2 = 0;
+                    float uVar2 = 0;
                     if ((0) < ((JOBGKIDDKGI) + (-(1))))
                     {
-                        uVar2 = 1.0f;
+                        uVar2 = 1;
                     }
                     pUVar6.alpha = uVar2;
                     HNDLHAEMIJF = null;
@@ -1042,30 +881,40 @@ public class UI_Battle_BossHp : MonoBehaviour
                 if ((iVar1) < (1))
                 {
                     pUVar11 = pUVar13.DICKHPENJEO;
-                    fVar18 = (AGOEKLNLKJA) / (iVar14);
-                    uVar19 = fVar18;
+                    fVar18 = (AGOEKLNLKJA) / ((float)iVar14);
                     pUVar11[0].value = fVar18;
                     pUVar13.JNLPDNHPKHJ.value = fVar18;
                     pUVar11 = pUVar13.DICKHPENJEO;
                     pUVar6 = pUVar11[0].foregroundWidget;
                     if ((GIMPAHDIMGB) == (0))
                     {
-                        CStack_80 = new(1, 0, 0);
+                        CStack_80 = new(1.0f, 0.0f, 0.0f);
+                        fVar18 = CStack_80.r;
+                        fVar15 = CStack_80.g;
+                        fVar16 = CStack_80.b;
+                        fVar23 = CStack_80.a;
                     }
                     else
                     {
-                        CStack_80 = pUVar13.GPDMKIPAJPE.GetCurColor();
+                        CVar24 = pUVar13.GPDMKIPAJPE.GetCurColor();
+                        fVar23 = CVar24.a;
+                        fVar16 = CVar24.b;
+                        fVar15 = CVar24.g;
+                        fVar18 = CVar24.r;
                     }
-                    LNENGBAHBKI_00 = CStack_80;
+                    LNENGBAHBKI_00.g = fVar15;
+                    LNENGBAHBKI_00.r = fVar18;
+                    LNENGBAHBKI_00.a = fVar23;
+                    LNENGBAHBKI_00.b = fVar16;
                     pUVar6.color = LNENGBAHBKI_00;
                     pUVar11 = pUVar13.DICKHPENJEO;
                     pUVar6 = pUVar11[1].foregroundWidget;
-                    CVar21 = pUVar13.GPDMKIPAJPE.GetNextColor();
-                    LNENGBAHBKI_01 = CVar21;
+                    CVar24 = pUVar13.GPDMKIPAJPE.GetNextColor();
+                    LNENGBAHBKI_01 = CVar24;
                     pUVar6.color = LNENGBAHBKI_01;
                     pUVar11 = pUVar13.DICKHPENJEO;
                     pUVar6 = pUVar11[1].foregroundWidget;
-                    uVar2 = 0;
+                    float uVar2 = 0;
                     if ((0) < ((FPHJIADCHDB) + (-(1))))
                     {
                         uVar2 = 1;
@@ -1079,22 +928,12 @@ public class UI_Battle_BossHp : MonoBehaviour
                     iVar4 = pBVar10.GetMultiHPCount_Current();
                     pUVar13.IIFKFICLNAN = iVar4;
                     pUVar11 = pUVar13.DICKHPENJEO;
-                    if ((pUVar11) != (null))
-                    {
-                        fVar18 = (pUVar13.IOEECAEDGCN) / (BCHMGOAPOLM);
-                        if ((pUVar11[0]) != (null))
-                        {
-                            pUVar11[0].value = fVar18;
-                            if ((pUVar13.JNLPDNHPKHJ) != (null))
-                            {
-                                pUVar13.JNLPDNHPKHJ.value = fVar18;
-                                yield break;
-                            }
-                        }
-                    }
-                    continue;
+                    fVar18 = (pUVar13.IOEECAEDGCN) / ((float)BCHMGOAPOLM);
+                    pUVar11[0].value = fVar18;
+                    pUVar13.JNLPDNHPKHJ.value = fVar18;
+                    yield break;
                 }
-                fVar18 = ((iVar1) / (iVar14)) * (5.5f);
+                fVar18 = ((iVar1) / ((float)iVar14)) * (5.5f);
                 INMKHNCABPI = fVar18;
                 HHBHMJKJNKL = (fVar18) / (5.5f);
                 iVar4 = pUVar13.IIFKFICLNAN;
@@ -1115,19 +954,10 @@ public class UI_Battle_BossHp : MonoBehaviour
             iVar4 = pBVar10.GetMultiHPCount_Current();
             pUVar13.IIFKFICLNAN = iVar4;
             pUVar11 = pUVar13.DICKHPENJEO;
-            if ((pUVar11) != (null))
-            {
-                fVar18 = (pUVar13.IOEECAEDGCN) / (BCHMGOAPOLM);
-                if ((pUVar11[0]) != (null))
-                {
-                    pUVar11[0].value = fVar18;
-                    if ((pUVar13.JNLPDNHPKHJ) != (null))
-                    {
-                        pUVar13.JNLPDNHPKHJ.value = fVar18;
-                        yield break;
-                    }
-                }
-            }
+            fVar18 = (pUVar13.IOEECAEDGCN) / ((float)BCHMGOAPOLM);
+            pUVar11[0].value = fVar18;
+            pUVar13.JNLPDNHPKHJ.value = fVar18;
+            yield break;
         }
     }
 
@@ -1146,7 +976,10 @@ public class UI_Battle_BossHp : MonoBehaviour
         {
             iVar1 = this.MDAIDABPPII;
         }
-        this.KCKDADJIIEE.value = (AEFDBCOBABA) / (iVar1);
+        // this was originally just `KKFEJJCHOKI / iVar1`, which is obviously division by 0 in DestroyShield case.
+        // however in ARM, division by zero returns 0 and just sets a flag for the error (not trapped by default).
+        // this means this would work fine in the il2cpp-compiled ARM output, but not in x86 Windows Unity editor play.
+        this.KCKDADJIIEE.value = iVar1 == 0 ? 0 : (AEFDBCOBABA) / ((float)iVar1);
         return;
     }
 
@@ -1355,5 +1188,10 @@ public class UI_Battle_BossHp : MonoBehaviour
             UtilityClass.SetActiveSafe(BGPFPBHEKJL, ONABENKMFJP);
         }
         return;
+    }
+
+    public UI_Battle_BossHp()
+    {
+        this.KJPKJOHFADL = new();
     }
 }

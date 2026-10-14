@@ -2951,6 +2951,26 @@ public class GameDefine
         public ObscuredInt mCriticalDamageDecreaseRate;
         public ObscuredInt mSpellHitRate;
         public ObscuredInt mSpellResistanceRate;
+
+        public static BattlePawnStatDeltaStr New()
+        {
+            var stat = new BattlePawnStatDeltaStr
+            {
+                mAttackValue = 0,
+                mDefenseValue = 0,
+                mHPValue_Current = 0,
+                mHPValue_Origin = 0,
+                mCoopAttackValue = 0,
+                mCriticalRate = 0,
+                mCriticalDamageRate = 0,
+                mCriticalDefenseRate = 0,
+                mCriticalDamageDecreaseRate = 0,
+                mSpellHitRate = 0,
+                mSpellResistanceRate = 0
+            };
+
+            return stat;
+        }
     }
 
     public struct BattlePawnSkillStr

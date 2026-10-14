@@ -1512,7 +1512,7 @@ public class BattlePawn : Pawn
                 }
                 iVar5 = (iVar5) + (1);
             }
-            if (auStack_128.mRangeTypeEnum == ESKILL_RANGE_TYPE.NONE)
+            if (auStack_128.mRangeTypeEnum == ESKILL_RANGE_TYPE.NONE || (int)auStack_128.mRangeTypeEnum > 255)
             {
                 bVar3 = this.IsExistSkillPattern();
                 if (bVar3)
@@ -20287,30 +20287,28 @@ public class BattlePawn : Pawn
         bool bVar1;
         int iVar2;
         int ENMNFECJLPN;
-        IEnumerator<KeyValuePair<int, AppliedSpellStr>> plVar4;
         List<int> this_00;
-        bool uVar9;
         IDictionary<int, AppliedSpellStr> pIVar13;
         Dictionary<int, int> this_01;
         int iVar14;
-        ESPELL_TYPE uVar15;
-        int uVar15_i;
         AppliedSpellStr local_5c0;
+        AppliedSpellStr local_408;
+        int uVar15_00;
+        ESPELL_TYPE uVar15;
 
         pIVar13 = this.JJOEMLCGIMD;
-        plVar4 = pIVar13.GetEnumerator();
+        var plVar4 = pIVar13.GetEnumerator();
         this_00 = new();
         this_01 = null;
-        iVar14 = -(1);
-    
+        iVar14 = -1;
+    LAB_016d3844:
         while(true)
         {
-        LAB_016d3844:
             do
             {
                 do
                 {
-                    uVar9 = plVar4.MoveNext();
+                    var uVar9 = plVar4.MoveNext();
                     if (!uVar9)
                     {
                         if ((this_01) != (null))
@@ -20337,8 +20335,8 @@ public class BattlePawn : Pawn
                                 break;
                             }
                             iVar2 = this_00[iVar14];
-                            var local_408_00 = this.GetAppliedSpellByUID(iVar2);
-                            if (((local_408_00.mSpellInfo.mTypeEnum) == ESPELL_TYPE.SHIELD) || ((local_408_00.mSpellInfo.mCategoryTypeEnum01) == ESPELL_CATEGORY_TYPE_01.BUFF))
+                            local_408 = this.GetAppliedSpellByUID(iVar2);
+                            if (((local_408.mSpellInfo.mTypeEnum) == ESPELL_TYPE.SHIELD) || ((local_408.mSpellInfo.mCategoryTypeEnum01) == ESPELL_CATEGORY_TYPE_01.BUFF))
                             {
                                 iVar2 = this_00[iVar14];
                                 this.RemoveAppliedSpellByUID(iVar2);
@@ -20352,8 +20350,9 @@ public class BattlePawn : Pawn
                         }
                         return;
                     }
-                    var local_408 = plVar4.Current;
-                    var auStack_220 = local_408;
+                    iVar14 = (iVar14) + (1);
+                    var local_408_01 = plVar4.Current;
+                    var auStack_220 = local_408_01;
                     local_5c0 = auStack_220.Value;
                     iVar2 = local_5c0.mUID;
                 } while ((local_5c0.mSpellInfo.mCategoryTypeEnum01) != GJLBFJPDFFF);
@@ -20364,37 +20363,34 @@ public class BattlePawn : Pawn
                 if (GJLBFJPDFFF != ESPELL_CATEGORY_TYPE_01.DEBUFF)
                 {
                     uVar15 = local_5c0.mSpellInfo.mTypeEnum;
-                    if (new[] {
-                        ESPELL_TYPE.FREEZE, ESPELL_TYPE.SWOON, ESPELL_TYPE.SLEEP, ESPELL_TYPE.SILENT, ESPELL_TYPE.DEFENSE_DOWN,
-                        ESPELL_TYPE.STONE, ESPELL_TYPE.SILENT_GUILD_BOSS, ESPELL_TYPE.WEAK_NAKEDNESS, ESPELL_TYPE.CURSE
-                    }.Contains(uVar15))
+                    if (uVar15 == ESPELL_TYPE.FREEZE || uVar15 == ESPELL_TYPE.SWOON || uVar15 == ESPELL_TYPE.SLEEP || uVar15 == ESPELL_TYPE.SILENT || uVar15 == ESPELL_TYPE.DEFENSE_DOWN || uVar15 == ESPELL_TYPE.STONE || uVar15 == ESPELL_TYPE.CURSE || uVar15 == ESPELL_TYPE.SILENT_GUILD_BOSS || uVar15 == ESPELL_TYPE.WEAK_NAKEDNESS)
                     {
                         if ((local_5c0.mSpellInfo.mChangeValue02) == (1))
                         {
                             goto LAB_016d3844;
                         }
                     }
-                    uVar15_i = local_5c0.mKeepTurn_Current;
-                    if ((99) < (uVar15_i))
+                    uVar15_00 = local_5c0.mKeepTurn_Current + ADLIDGGAGGO;
+                    if ((99) < (uVar15_00))
                     {
-                        uVar15_i = 100;
+                        uVar15_00 = 100;
                     }
-                    if ((uVar15_i) == (0))
+                    if ((uVar15_00) == (0))
                     {
                         if (((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.BOMB) || ((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.INSTANT_DESPAIR))
                         {
-                            uVar15_i = 1;
+                            uVar15_00 = 1;
                         }
                         else
                         {
-                            uVar15_i = 0;
+                            uVar15_00 = 0;
                         }
                     }
                     if ((this_01) == (null))
                     {
                         this_01 = new();
                     }
-                    if ((uVar15_i) < (1))
+                    if ((uVar15_00) < (1))
                     {
                         bVar1 = this_00.Contains(iVar2);
                         if (!(bVar1))
@@ -20404,7 +20400,7 @@ public class BattlePawn : Pawn
                     }
                     else
                     {
-                        this_01.Add(iVar14, uVar15_i);
+                        this_01.Add(iVar14, uVar15_00);
                     }
                     goto LAB_016d3844;
                 }
@@ -20413,30 +20409,29 @@ public class BattlePawn : Pawn
                 {
                     if ((uVar15) != ESPELL_TYPE.BOMB)
                     {
-                        if ((!new[] { ESPELL_TYPE.STONE, ESPELL_TYPE.SILENT_GUILD_BOSS, ESPELL_TYPE.WEAK_NAKEDNESS, ESPELL_TYPE.CURSE }.Contains(uVar15))
-                            && ((uVar15) != ESPELL_TYPE.DEFENSE_DOWN))
+                        if (((uVar15 < ESPELL_TYPE.STONE || uVar15 > ESPELL_TYPE.WEAK_NAKEDNESS) || (uVar15 != ESPELL_TYPE.STONE && uVar15 != ESPELL_TYPE.CURSE && uVar15 != ESPELL_TYPE.SILENT_GUILD_BOSS && uVar15 != ESPELL_TYPE.WEAK_NAKEDNESS)) && uVar15 != ESPELL_TYPE.DEFENSE_DOWN)
                         {
-                            uVar15_i = local_5c0.mKeepTurn_Current;
-                            if ((99) < (uVar15_i))
+                            uVar15_00 = local_5c0.mKeepTurn_Current + ADLIDGGAGGO;
+                            if ((99) < (uVar15_00))
                             {
-                                uVar15_i = 100;
+                                uVar15_00 = 100;
                             }
-                            if ((uVar15_i) == (0))
+                            if ((uVar15_00) == (0))
                             {
                                 if (((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.BOMB) || ((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.INSTANT_DESPAIR))
                                 {
-                                    uVar15_i = 1;
+                                    uVar15_00 = 1;
                                 }
                                 else
                                 {
-                                    uVar15_i = 0;
+                                    uVar15_00 = 0;
                                 }
                             }
                             if ((this_01) == (null))
                             {
                                 this_01 = new();
                             }
-                            if ((uVar15_i) < (1))
+                            if ((uVar15_00) < (1))
                             {
                                 bVar1 = this_00.Contains(iVar2);
                                 if (!(bVar1))
@@ -20446,7 +20441,7 @@ public class BattlePawn : Pawn
                             }
                             else
                             {
-                                this_01.Add(iVar14, uVar15_i);
+                                this_01.Add(iVar14, uVar15_00);
                             }
                             goto LAB_016d3844;
                         }
@@ -20454,27 +20449,27 @@ public class BattlePawn : Pawn
                         {
                             goto LAB_016d3844;
                         }
-                        uVar15_i = local_5c0.mKeepTurn_Current;
-                        if ((99) < (uVar15_i))
+                        uVar15_00 = local_5c0.mKeepTurn_Current + ADLIDGGAGGO;
+                        if ((99) < (uVar15_00))
                         {
-                            uVar15_i = 100;
+                            uVar15_00 = 100;
                         }
-                        if ((uVar15_i) == (0))
+                        if ((uVar15_00) == (0))
                         {
                             if (((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.BOMB) || ((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.INSTANT_DESPAIR))
                             {
-                                uVar15_i = 1;
+                                uVar15_00 = 1;
                             }
                             else
                             {
-                                uVar15_i = 0;
+                                uVar15_00 = 0;
                             }
                         }
                         if ((this_01) == (null))
                         {
                             this_01 = new();
                         }
-                        if ((uVar15_i) < (1))
+                        if ((uVar15_00) < (1))
                         {
                             bVar1 = this_00.Contains(iVar2);
                             if (!(bVar1))
@@ -20484,73 +20479,41 @@ public class BattlePawn : Pawn
                         }
                         else
                         {
-                            this_01.Add(iVar14, uVar15_i);
+                            this_01.Add(iVar14, uVar15_00);
                         }
                     }
                     goto LAB_016d3844;
                 }
                 if ((uVar15) != ESPELL_TYPE.INSTANT_DESPAIR)
                 {
-                    if (uVar15 == ESPELL_TYPE.FREEZE || uVar15 == ESPELL_TYPE.SWOON || uVar15 == ESPELL_TYPE.SLEEP || ((uVar15) == ESPELL_TYPE.SILENT))
+                    if (uVar15 == ESPELL_TYPE.FREEZE || uVar15 == ESPELL_TYPE.SWOON || uVar15 == ESPELL_TYPE.SLEEP || uVar15 == ESPELL_TYPE.SILENT)
                     {
                         if ((local_5c0.mSpellInfo.mChangeValue02) == (1))
                         {
                             goto LAB_016d3844;
                         }
-                        uVar15_i = local_5c0.mKeepTurn_Current;
-                        if ((99) < (uVar15_i))
-                        {
-                            uVar15_i = 100;
-                        }
-                        if ((uVar15_i) == (0))
-                        {
-                            if (((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.BOMB) || ((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.INSTANT_DESPAIR))
-                            {
-                                uVar15_i = 1;
-                            }
-                            else
-                            {
-                                uVar15_i = 0;
-                            }
-                        }
-                        if ((this_01) == (null))
-                        {
-                            this_01 = new();
-                        }
-                        if ((uVar15_i) < (1))
-                        {
-                            bVar1 = this_00.Contains(iVar2);
-                            if (!(bVar1))
-                            {
-                                this_00.Add(iVar2);
-                            }
-                        }
-                        else
-                        {
-                            this_01.Add(iVar14, uVar15_i);
-                        }
                     }
-                    uVar15_i = local_5c0.mKeepTurn_Current;
-                    if ((99) < (uVar15_i))
+                    uVar15_00 = local_5c0.mKeepTurn_Current + ADLIDGGAGGO;
+                    if ((99) < (uVar15_00))
                     {
-                        uVar15_i = 100;
+                        uVar15_00 = 100;
                     }
-                    if ((uVar15_i) == (0))
+                    if ((uVar15_00) == (0))
                     {
                         if (((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.BOMB) || ((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.INSTANT_DESPAIR))
                         {
-                            uVar15_i = 1;
+                            uVar15_00 = 1;
                         }
                         else
                         {
-                            uVar15_i = 0;
+                            uVar15_00 = 0;
                         }
                     }
                     if ((this_01) == (null))
                     {
                         this_01 = new();
                     }
-                    if ((uVar15_i) < (1))
+                    if ((uVar15_00) < (1))
                     {
                         bVar1 = this_00.Contains(iVar2);
                         if (!(bVar1))
@@ -20560,45 +20523,42 @@ public class BattlePawn : Pawn
                     }
                     else
                     {
-                        this_01.Add(iVar14, uVar15_i);
+                        this_01.Add(iVar14, uVar15_00);
                     }
                     goto LAB_016d3844;
                 }
             } while (true);
-            if (((int)local_5c0.mSpellInfo.mTypeEnum) == (HHFNFKMPFHK))
+            if ((local_5c0.mSpellInfo.mTypeEnum) == ((ESPELL_TYPE)HHFNFKMPFHK))
             {
                 uVar15 = local_5c0.mSpellInfo.mTypeEnum;
-                if (new[] {
-                ESPELL_TYPE.FREEZE, ESPELL_TYPE.SWOON, ESPELL_TYPE.SLEEP, ESPELL_TYPE.SILENT, ESPELL_TYPE.DEFENSE_DOWN,
-                ESPELL_TYPE.STONE, ESPELL_TYPE.SILENT_GUILD_BOSS, ESPELL_TYPE.WEAK_NAKEDNESS, ESPELL_TYPE.CURSE
-            }.Contains(uVar15))
+                if (uVar15 == ESPELL_TYPE.FREEZE || uVar15 == ESPELL_TYPE.SWOON || uVar15 == ESPELL_TYPE.SLEEP || uVar15 == ESPELL_TYPE.SILENT || uVar15 == ESPELL_TYPE.DEFENSE_DOWN || uVar15 == ESPELL_TYPE.STONE || uVar15 == ESPELL_TYPE.CURSE || uVar15 == ESPELL_TYPE.SILENT_GUILD_BOSS || uVar15 == ESPELL_TYPE.WEAK_NAKEDNESS)
                 {
                     if ((local_5c0.mSpellInfo.mChangeValue02) == (1))
                     {
                         goto LAB_016d3844;
                     }
                 }
-                uVar15_i = local_5c0.mKeepTurn_Current;
-                if ((99) < (uVar15_i))
+                uVar15_00 = local_5c0.mKeepTurn_Current + ADLIDGGAGGO;
+                if ((99) < (uVar15_00))
                 {
-                    uVar15_i = 100;
+                    uVar15_00 = 100;
                 }
-                if ((uVar15_i) == (0))
+                if ((uVar15_00) == (0))
                 {
                     if (((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.BOMB) || ((local_5c0.mSpellInfo.mTypeEnum) == ESPELL_TYPE.INSTANT_DESPAIR))
                     {
-                        uVar15_i = 1;
+                        uVar15_00 = 1;
                     }
                     else
                     {
-                        uVar15_i = 0;
+                        uVar15_00 = 0;
                     }
                 }
                 if ((this_01) == (null))
                 {
                     this_01 = new();
                 }
-                if ((uVar15_i) < (1))
+                if ((uVar15_00) < (1))
                 {
                     bVar1 = this_00.Contains(iVar2);
                     if (!(bVar1))
@@ -20608,11 +20568,12 @@ public class BattlePawn : Pawn
                 }
                 else
                 {
-                    this_01.Add(iVar14, uVar15_i);
+                    this_01.Add(iVar14, uVar15_00);
                 }
             }
         }
     }
+
 
     public bool CheckApplySpell_CharacterType(ref BattlePawnSpellStr JKAPBKMDFHI, bool EDIFHAKIJBE, int PGEGPHLCPMC, int OPDMOBPPOEK, int GNAKMFPEHFP)
     {
@@ -22073,7 +22034,7 @@ public class BattlePawn : Pawn
         pTVar5 = TableManager.Instance;
         GStack_480 = pTVar5.GetSpellResourceTableBySpellTableID(JKAPBKMDFHI.mTableID);
         local_3d0.mResourceTable = GStack_480;
-        local_3d0.mStat_Delta = new();
+        local_3d0.mStat_Delta = BattlePawnStatDeltaStr.New();
         local_3d0.mIsPassiveSkill = JKAPBKMDFHI.mIsPassiveSkill;
         local_3d0.mIsCoopAttack = KDODIOJICAM;
         local_3d0.mSpellInfo.mActiveRate = (byte)JKAPBKMDFHI.mActiveRate;
@@ -22174,7 +22135,7 @@ public class BattlePawn : Pawn
         pTVar2 = TableManager.Instance;
         GStack_218_rsc = pTVar2.GetSpellResourceTableBySpellTableID(JKAPBKMDFHI.mTableID);
         local_3d0.mResourceTable = GStack_218_rsc;
-        local_3d0.mStat_Delta = new();
+        local_3d0.mStat_Delta = BattlePawnStatDeltaStr.New();
         local_3d0.mIsPassiveSkill = JKAPBKMDFHI.mIsPassiveSkill;
         local_3d0.mIsCoopAttack = KDODIOJICAM;
         local_3d0.mSpellInfo.mActiveRate = (byte)JKAPBKMDFHI.mActiveRate;
@@ -29632,5 +29593,14 @@ public class BattlePawn : Pawn
         }
         this.CancelInvoke("DelayDoDamageProcessWithoutDamageAnimation");
         return;
+    }
+
+    public int GetActiveWaitingCoolSkillIndex()
+    {
+        if ((this.NMINJKNFJOH) != (false))
+        {
+            return this.ALFLBKBBMEO;
+        }
+        return -(1);
     }
 }
