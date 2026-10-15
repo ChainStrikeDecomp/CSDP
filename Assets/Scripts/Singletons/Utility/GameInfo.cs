@@ -2014,7 +2014,14 @@ public class GameInfo : SingletonT<GameInfo>
         bVar1 = string.IsNullOrEmpty(value);
         if (bVar1)
         {
-            return new();
+            return new()
+            {
+                mGrades = new(),
+                mOptions = new(),
+                mQualities = new(),
+                mSets = new(),
+                mTypes = new()
+            };
         }
         return JsonUtility.FromJson<SaveData_RepeatOption_Equip>(value);
     }
