@@ -101,7 +101,8 @@ public class UI_Tutorial_Select_Character_Popup : BaseSubUI
             pUVar4.text = pSVar6;
             pLVar9 = pUVar2.onClick;
             // i/iVar8
-            EventDelegate.Set(pLVar9, () => this.ClickTalk(i));
+            var i00 = i;
+            EventDelegate.Set(pLVar9, () => this.ClickTalk(i00));
             pTVar1 = this.transform;
             iStack_74 = iVar10;
             pSVar6 = UtilityClass.StrFormat("Base/List0{0}/UI_Tutorial_Select_Character_Popup_Btn_Get", iStack_74);
@@ -123,7 +124,8 @@ public class UI_Tutorial_Select_Character_Popup : BaseSubUI
             pUVar4.text = pSVar6;
             pLVar9 = pUVar2.onClick;
             // i/iVar8
-            EventDelegate.Set(pLVar9, () => this.ClickGet(i));
+            var i01 = i;
+            EventDelegate.Set(pLVar9, () => this.ClickGet(i01));
             pTVar1 = this.transform;
             iStack_7c = iVar10;
             pSVar6 = UtilityClass.StrFormat("Base/List0{0}/Bg/Group_Info/Label_Info", iStack_7c);
@@ -297,7 +299,7 @@ public class UI_Tutorial_Select_Character_Popup : BaseSubUI
                 this_00.CreateSubUI(UIManager.eSUB_UI.UI_Tutorial_Select_Character_Popup);
                 return;
             });
-            this_02.ClickBack();
+            this.ClickBack();
             return;
         }
     }

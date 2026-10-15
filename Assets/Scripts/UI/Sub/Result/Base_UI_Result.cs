@@ -1441,12 +1441,176 @@ public class Base_UI_Result : BaseSubUI
         }
         this_02 = NetworkManager.Instance;
         BMNGCPCMGPJ = new();
-        this_02.SendPacket<HttpData_FriendRepresentativeList>(BMNGCPCMGPJ, (_) =>
+        this_02.SendPacket<HttpData_FriendRepresentativeList>(BMNGCPCMGPJ, (Dictionary<string, object> GDCDAPAAKAG) =>
         {
-            // Base_UI_Result_c_DisplayClass27_0__SendFriendList_b__0
-            throw new NotImplementedException();
+            bool bVar4;
+            int iVar5;
+            GameDefine.ESORT_ORDER HJPNBNKHEJO;
+            List<FriendRepresentativeObj> this_00;
+            List<object> this_01;
+            Dictionary<string, object> GNBGAECDLEP;
+            UserInfo pUVar6;
+            List<ArrangedChar> this_03;
+            int iVar8;
+
+            this_00 = new();
+            bVar4 = GDCDAPAAKAG.ContainsKey("friend_representative_list");
+            if (bVar4)
+            {
+                this_01 = GDCDAPAAKAG["friend_representative_list"] as List<object>;
+                iVar8 = 0;
+                while (true)
+                {
+                    iVar5 = this_01.Count;
+                    if ((iVar5) <= (iVar8))
+                    {
+                        break;
+                    }
+                    GNBGAECDLEP = this_01[iVar8] as Dictionary<string, object>;
+                    var auStack_3b0 = ServerObjectParser.ParseFriendRepresentativeList(GNBGAECDLEP);
+                    var auStack_178_00 = auStack_3b0;
+                    this_00.Add(auStack_178_00);
+                    iVar8 = (iVar8) + (1);
+                }
+            }
+            pUVar6 = UserInfo.Instance;
+            HJPNBNKHEJO = pUVar6.LoadSortOrder(ECHARACTER_MATERIAL_TYPE.NONE);
+            var this_02 = UIUtilityClass.GetSortedFriendRepObjs(this_00, HJPNBNKHEJO, ESORT_DIRECTION.DECREASE);
+            var auStack_178 = this.GetValidStageFriendChar(this_02);
+            var lVar2 = auStack_178.mUser_id;
+            if ((lVar2) != (0))
+            {
+                pUVar6 = UserInfo.Instance;
+                bVar4 = pUVar6.IsInFriendAtSaveSlot();
+                if (bVar4)
+                {
+                    pUVar6 = UserInfo.Instance;
+                    var auStack_4c8 = auStack_178;
+                    pUVar6.mFriendRepObj = auStack_4c8;
+                    pUVar6 = UserInfo.Instance;
+                    this_03 = pUVar6.LoadArrangedChars(false);
+                    iVar8 = 0;
+                    while (true)
+                    {
+                        iVar5 = this_03.Count;
+                        if ((iVar5) <= (iVar8))
+                        {
+                            break;
+                        }
+                        var auStack_178_00 = this_03[iVar8];
+                        if ((auStack_178_00.mIsFriend) != (false))
+                        {
+                            var auStack_3b0 = this_03[iVar8];
+                            auStack_178_00 = auStack_3b0;
+                            this_03[iVar8] = auStack_178_00;
+                            break;
+                        }
+                        iVar8 = (iVar8) + (1);
+                    }
+                    pUVar6 = UserInfo.Instance;
+                    pUVar6.SaveArrangedChar(this_03);
+                }
+            }
+            if ((onFinish) != (null))
+            {
+                onFinish.Invoke();
+            }
+            return;
         }, true);
         return;
     }
 
+    public FriendRepresentativeObj GetValidStageFriendChar(List<FriendRepresentativeObj> DBMKPGFABDJ)
+    {
+        bool bVar1;
+        int iVar2;
+        ECHAR_ATTACK_RANGE_TYPE GVar3;
+        List<int> this_00;
+        UserInfo this_01;
+        List<ArrangedChar> this_02;
+        List<CharacterObj> PLMKCJHJENF;
+        GameInfo pGVar4;
+        TableManager pTVar5;
+        int iVar6;
+        int CKNCLBKBLOG;
+        CharacterObj GStack_4a8;
+        CharacterObj GStack_3e8;
+        StageStr GStack_328;
+        CharacterTableStr GStack_230;
+
+        this_00 = new();
+        this_01 = UserInfo.Instance;
+        this_02 = this_01.LoadArrangedChars(false);
+        iVar6 = 0;
+        while (true)
+        {
+            iVar2 = this_02.Count;
+            if ((iVar2) <= (iVar6))
+            {
+                break;
+            }
+            var auStack_178 = this_02[iVar6];
+            if ((auStack_178.mIsFriend) == (false))
+            {
+                auStack_178 = this_02[iVar6];
+                if ((auStack_178.mIsNexus) == (false))
+                {
+                    auStack_178 = this_02[iVar6];
+                    this_00.Add(auStack_178.mCharObj.mUID);
+                }
+            }
+            iVar6 = (iVar6) + (1);
+        }
+        PLMKCJHJENF = UIUtilityClass.GetSelectKeepChar(this_00);
+        iVar6 = 0;
+        do
+        {
+            iVar2 = DBMKPGFABDJ.Count;
+            if ((iVar2) <= (iVar6))
+            {
+                return new();
+            }
+            var auStack_178 = DBMKPGFABDJ[iVar6];
+            if ((auStack_178.mState) == EFREIND_STATE.FREE)
+            {
+                pGVar4 = GameInfo.Instance;
+                var auStack_178_00 = pGVar4.CurrentStage;
+                if ((auStack_178_00.mCompulsoryAttackRange) != (0))
+                {
+                    pTVar5 = TableManager.Instance;
+                    auStack_178 = DBMKPGFABDJ[iVar6];
+                    GStack_230 = pTVar5.GetCharacterTable(auStack_178.mCharObj.mID);
+                    CKNCLBKBLOG = GStack_230.mAttackRangeTableID;
+                    pTVar5 = TableManager.Instance;
+                    GVar3 = pTVar5.GetAttackRangeType(CKNCLBKBLOG);
+                    pGVar4 = GameInfo.Instance;
+                    GStack_328 = pGVar4.CurrentStage;
+                    if ((int)GVar3 != (GStack_328.mCompulsoryAttackRange + 156))
+                    {
+                        iVar6 = (iVar6) + (1);
+                        continue;
+                    }
+                }
+                auStack_178 = DBMKPGFABDJ[iVar6];
+                var GStack_328_00 = auStack_178.mCharObj;
+                GStack_3e8 = GStack_328_00;
+                bVar1 = UIUtilityClass.IsOverlap(GStack_3e8, PLMKCJHJENF);
+                if (!(bVar1))
+                {
+                    auStack_178 = DBMKPGFABDJ[iVar6];
+                    GStack_328_00 = auStack_178.mCharObj;
+                    GStack_4a8 = GStack_328_00;
+                    bVar1 = UIUtilityClass.IsOverlapDirection(GStack_4a8, PLMKCJHJENF);
+                    if (!(bVar1))
+                    {
+                        if ((DBMKPGFABDJ) != (null))
+                        {
+                            return DBMKPGFABDJ[iVar6];
+                        }
+                    }
+                }
+            }
+            iVar6 = (iVar6) + (1);
+        } while (true);
+    }
 }

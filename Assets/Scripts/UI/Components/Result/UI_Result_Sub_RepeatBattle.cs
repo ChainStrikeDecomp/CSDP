@@ -6,8 +6,8 @@ using static GameDefine;
 
 public class UI_Result_Sub_RepeatBattle : MonoBehaviour
 {
-    private UIToggle MOKNJOMKKFL; // 0x18
-    private GameDefine.EBATTLE_RESULT_TYPE JOEPFJACBNN; // 0x20
+    private UIToggle MOKNJOMKKFL;
+    private GameDefine.EBATTLE_RESULT_TYPE JOEPFJACBNN;
 
     public void Awake()
     {

@@ -1814,14 +1814,19 @@ public class GameInfo : SingletonT<GameInfo>
         return;
     }
 
-    internal void StartCronusSeriesBattle()
+    public void StartCronusSeriesBattle()
     {
-        throw new NotImplementedException();
+        this.InitRepeatBattle();
+        LocalPlayerData.SetData_1(LocalPlayerData.Type.CRONUS_SERIES_BATTLE, true);
+        this.KBLCNPMOKDM = true;
+        this.AEOIAPCHIHL = false;
+        return;
     }
 
-    internal void TurnOffCronusSeriesBattle()
+    public void TurnOffCronusSeriesBattle()
     {
-        throw new NotImplementedException();
+        LocalPlayerData.SetData_1(LocalPlayerData.Type.CRONUS_SERIES_BATTLE, false);
+        return;
     }
 
     public void ShowRepeatBattleReward()
@@ -1994,9 +1999,24 @@ public class GameInfo : SingletonT<GameInfo>
         return;
     }
 
-    internal SaveData_RepeatOption_Equip LoadRepeatOption_Equip(eREPEAT_EQUIP DJGCFHHJPLL)
+    public SaveData_RepeatOption_Equip LoadRepeatOption_Equip(eREPEAT_EQUIP DJGCFHHJPLL)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        string value;
+        LocalPlayerData.Type OMFLOJFMKNO;
+
+        OMFLOJFMKNO = LocalPlayerData.Type.REPEAT_BATTLE_OPTION_EQUIP_SELL;
+        if ((DJGCFHHJPLL) == (eREPEAT_EQUIP.DISMANTLE))
+        {
+            OMFLOJFMKNO = LocalPlayerData.Type.REPEAT_BATTLE_OPTION_EQUIP_DISMANTLE;
+        }
+        value = LocalPlayerData.GetString(OMFLOJFMKNO);
+        bVar1 = string.IsNullOrEmpty(value);
+        if (bVar1)
+        {
+            return new();
+        }
+        return JsonUtility.FromJson<SaveData_RepeatOption_Equip>(value);
     }
 
     public void SellRepeatReward_Equip(Action ACNMKHLKKMF)
@@ -2347,7 +2367,90 @@ public class GameInfo : SingletonT<GameInfo>
 
     public void StartRepeatBattle()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        SaveData_RepeatOption pGVar5;
+        TableManager pTVar7;
+        UserInfo pUVar8;
+        Count GVar9;
+        List<Count> pLVar11;
+        DungeonLimitTalbeStr GVar12;
+        int iVar10_00;
+
+        this.InitRepeatBattle();
+        var iVar10 = this.ENAGKEIJEAF.mType;
+        if (((iVar10) == ChapterType.Event) || ((iVar10) == ChapterType.Awaken_Material))
+        {
+            var GStack_50 = this.LoadRepeatOption();
+            var uVar4 = GStack_50.Equals(new SaveData_RepeatOption());
+            pLVar11 = GStack_50.mCount;
+            if (!uVar4 && ((pLVar11) != (null)))
+            {
+                bVar1 = pLVar11.Exists((Count LGMPNDOONNL) =>
+                {
+                    return (this.ENAGKEIJEAF.mType) == (LGMPNDOONNL.mChapterType);
+                });
+                if (bVar1)
+                {
+                    pTVar7 = TableManager.Instance;
+                    GVar12 = pTVar7.GetDungeonLimitTable(this.ENAGKEIJEAF.mDungeonLimitId);
+                    pUVar8 = UserInfo.Instance;
+                    var auStack_78 = pUVar8.GetDungeonEnterLimitObj(GVar12.id);
+                    iVar10_00 = auStack_78.mLimitCount;
+                    pLVar11 = GStack_50.mCount;
+                    GVar9 = pLVar11.Find((Count LGMPNDOONNL) =>
+                    {
+                        return (this.ENAGKEIJEAF.mType) == (LGMPNDOONNL.mChapterType);
+                    });
+                    if ((GVar9.mValue) <= (iVar10_00))
+                    {
+                        iVar10_00 = GVar9.mValue;
+                    }
+                    this.CJAOMOJNGJO = iVar10_00;
+                    this.LPLEICMMPAK = iVar10_00;
+                    LocalPlayerData.SetData_1(LocalPlayerData.Type.REPEAT_BATTLE, true);
+                    this.BHDLHGANHID = true;
+                    return;
+                }
+            }
+            pTVar7 = TableManager.Instance;
+            GVar12 = pTVar7.GetDungeonLimitTable(this.ENAGKEIJEAF.mDungeonLimitId);
+            pUVar8 = UserInfo.Instance;
+            var auStack_78_00 = pUVar8.GetDungeonEnterLimitObj(GVar12.id);
+            iVar10_00 = auStack_78_00.mLimitCount;
+        }
+        else
+        {
+            var GStack_60 = this.LoadRepeatOption();
+            var uVar4 = GStack_60.Equals(new SaveData_RepeatOption());
+            pLVar11 = GStack_60.mCount;
+            if (!uVar4 && ((pLVar11) != (null)))
+            {
+                bVar1 = pLVar11.Exists((Count LGMPNDOONNL) =>
+                {
+                    return (this.ENAGKEIJEAF.mType) == (LGMPNDOONNL.mChapterType);
+                });
+                if (bVar1)
+                {
+                    pLVar11 = GStack_60.mCount;
+                    GVar9 = pLVar11.Find((Count LGMPNDOONNL) =>
+                    {
+                        return (this.ENAGKEIJEAF.mType) == (LGMPNDOONNL.mChapterType);
+                    });
+                    iVar10_00 = GVar9.mValue;
+                    this.CJAOMOJNGJO = iVar10_00;
+                    this.LPLEICMMPAK = iVar10_00;
+                    LocalPlayerData.SetData_1(LocalPlayerData.Type.REPEAT_BATTLE, true);
+                    this.BHDLHGANHID = true;
+                    return;
+                }
+            }
+            iVar10_00 = this.ENAGKEIJEAF.mBattle_repeat;
+        }
+        this.CJAOMOJNGJO = iVar10_00;
+        this.LPLEICMMPAK = iVar10_00;
+        LocalPlayerData.SetData_1(LocalPlayerData.Type.REPEAT_BATTLE, true);
+        this.BHDLHGANHID = true;
+        return;
     }
 
     public void TurnOffRepeatBattle()
@@ -3202,4 +3305,84 @@ public class GameInfo : SingletonT<GameInfo>
         return;
     }
 
+    public void SaveRepeatOption(SaveData_RepeatOption MDDAJLPGJNB)
+    {
+        bool bVar1;
+        int iVar2;
+        List<Count> pLVar3;
+        Count item;
+        string HHHAAPFAKPI;
+        List<Count> this_04;
+        int iVar4;
+        SaveData_RepeatOption GVar6;
+
+        this_04 = MDDAJLPGJNB.mCount;
+        GVar6 = this.LoadRepeatOption();
+        var count_prev = GVar6.mCount;
+        if ((GVar6.mCount) == (null))
+        {
+            pLVar3 = new();
+            count_prev = pLVar3;
+        }
+        iVar4 = 0;
+        while (true)
+        {
+            var i = iVar4;
+            pLVar3 = count_prev;
+            iVar2 = pLVar3.Count;
+            if ((iVar2) <= (iVar4))
+            {
+                var pLStack_70_00 = MDDAJLPGJNB;
+                pLStack_70_00.mCount = this_04;
+                HHHAAPFAKPI = JsonUtility.ToJson(pLStack_70_00);
+                LocalPlayerData.SetData_2(LocalPlayerData.Type.REPEAT_BATTLE_OPTION, HHHAAPFAKPI);
+                return;
+            }
+            if ((this_04) == (null))
+            {
+                break;
+            }
+            bVar1 = this_04.Exists((Count LGMPNDOONNL) =>
+            {
+                Count GVar1;
+                List<Count> this_00;
+
+                this_00 = count_prev;
+                GVar1 = this_00[i];
+                return (LGMPNDOONNL.mChapterType) == (GVar1.mChapterType);
+            });
+            if (!(bVar1))
+            {
+                pLVar3 = count_prev;
+                item = pLVar3[i];
+                this_04.Add(item);
+            }
+            iVar4 = i + (1);
+        }
+    }
+
+    public void SaveRepeatOption_Equip(SaveData_RepeatOption_Equip MDDAJLPGJNB)
+    {
+        LocalPlayerData.Type OMFLOJFMKNO;
+        string HHHAAPFAKPI;
+
+        if ((MDDAJLPGJNB.mState) == eREPEAT_EQUIP.SELL)
+        {
+            var uStack_50 = MDDAJLPGJNB;
+            HHHAAPFAKPI = JsonUtility.ToJson(uStack_50);
+            OMFLOJFMKNO = LocalPlayerData.Type.REPEAT_BATTLE_OPTION_EQUIP_SELL;
+        }
+        else
+        {
+            if ((MDDAJLPGJNB.mState) != eREPEAT_EQUIP.DISMANTLE)
+            {
+                return;
+            }
+            var uStack_50 = MDDAJLPGJNB;
+            HHHAAPFAKPI = JsonUtility.ToJson(uStack_50);
+            OMFLOJFMKNO = LocalPlayerData.Type.REPEAT_BATTLE_OPTION_EQUIP_DISMANTLE;
+        }
+        LocalPlayerData.SetData_2(OMFLOJFMKNO, HHHAAPFAKPI);
+        return;
+    }
 }

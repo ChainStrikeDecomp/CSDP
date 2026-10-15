@@ -97,9 +97,9 @@ public class AnimationEvent : MonoBehaviour
     {
         bool bVar2;
         BattlePawn this_00;
-        Pawn x;
+        BattlePawn x;
 
-        x = this.JHGMMLLPKOE;
+        x = this.JHGMMLLPKOE as BattlePawn;
         bVar2 = x != null;
         if (bVar2)
         {

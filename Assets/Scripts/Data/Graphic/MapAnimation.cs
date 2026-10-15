@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class MapAnimation : MonoBehaviour
@@ -28,11 +29,6 @@ public class MapAnimation : MonoBehaviour
         START = 2,
         LOOP = 3,
         END = 4
-    }
-
-    public MapAnimation()
-    {
-        throw new NotImplementedException();
     }
 
     public void Init(List<Animator> BGBLDIJEEIA, List<EffectData> FPPFEBCGKKC, List<EffectData> DNEAPLDNMEM, List<EffectData> CEAHOOOPGDC, List<EffectData> COFINJJJLAO)
@@ -148,4 +144,23 @@ public class MapAnimation : MonoBehaviour
         return;
     }
 
+    public void Awake()
+    {
+        List<Animator> this_00;
+
+        this_00 = new();
+        this.AGFBKBCOHON = this_00;
+        this.AGIGKBCNFEH = 0;
+        return;
+    }
+
+    public void OnDestroy()
+    {
+        this.AGFBKBCOHON.Clear();
+        this.KGMOLOHHAEF.Clear();
+        this.GAHFPBNBBHN.Clear();
+        this.HFGPPCLLPIB.Clear();
+        this.PFCNNPOBOHE.Clear();
+        return;
+    }
 }

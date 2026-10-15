@@ -21160,4 +21160,33 @@ Load_LocalTableData_Binary_Top:
         });
         return GVar1;
     }
+
+    public ItemTableStr GetItemTableStr(string OBODOMNKPNJ)
+    {
+        bool bVar1;
+        string message;
+        string local_1c0;
+
+        if ((this.FBMBIEOKOKO) != (null))
+        {
+            var DStack_178 = this.FBMBIEOKOKO.GetEnumerator();
+            var auStack_b0 = DStack_178;
+            do
+            {
+                var uVar2 = auStack_b0.MoveNext();
+                if (!uVar2)
+                {
+                    message = string.Concat(" doesn't exist packageID : ", OBODOMNKPNJ);
+                    LogClass.DebugLog(message, LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
+                    return new();
+                }
+                var auStack_108_00 = auStack_b0.Current;
+                var auStack_1c8 = auStack_108_00.Value;
+                bVar1 = auStack_1c8.mCommonRscTableIDStr == OBODOMNKPNJ;
+            } while (!(bVar1));
+            var auStack_108 = auStack_b0.Current;
+            return auStack_108.Value;
+        }
+        return new();
+    }
 }

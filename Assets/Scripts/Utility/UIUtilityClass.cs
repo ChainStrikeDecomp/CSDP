@@ -6189,4 +6189,133 @@ public class UIUtilityClass
         return;
     }
 
+    public static List<CharacterObj> GetSelectKeepChar(List<int> EDHGAHBIAKO)
+    {
+        bool bVar1;
+        int iVar2;
+        List<CharacterObj>  this_00;
+        UserInfo pUVar3;
+        int index;
+        CharacterObj GStack_1e0;
+        CharacterObj GStack_120;
+
+        this_00 = new();
+        index = 0;
+        do
+        {
+            iVar2 = EDHGAHBIAKO.Count;
+            if ((iVar2) <= (index))
+            {
+                return this_00;
+            }
+            pUVar3 = UserInfo.Instance;
+            iVar2 = EDHGAHBIAKO[index];
+            bVar1 = pUVar3.HasChar(iVar2);
+            if (bVar1)
+            {
+                pUVar3 = UserInfo.Instance;
+                iVar2 = EDHGAHBIAKO[index];
+                GStack_1e0 = pUVar3.GetCharObj(iVar2);
+                GStack_120 = GStack_1e0;
+                this_00.Add(GStack_120);
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public static bool IsOverlap(CharacterObj PFNNHDEAADG, List<CharacterObj> PLMKCJHJENF)
+    {
+        int iVar1;
+        TableManager pTVar6;
+        int index;
+        int iVar7;
+        CharacterTableStr GStack_298;
+
+        var uVar4 = PFNNHDEAADG.Equals(new CharacterObj());
+        if (!uVar4)
+        {
+            var this_00 = GameInfo.Instance;
+            var auStack_1e0 = this_00.CurrentChapter;
+            if ((auStack_1e0.mAdmission_char) != (0))
+            {
+                pTVar6 = TableManager.Instance;
+                var auStack_1e0_00 = pTVar6.GetCharacterTable(PFNNHDEAADG.mID);
+                index = 0;
+                iVar7 = 0;
+                while (true)
+                {
+                    iVar1 = PLMKCJHJENF.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        break;
+                    }
+                    var auStack_1e0_01 = PLMKCJHJENF[index];
+                    var auStack_120 = auStack_1e0_01;
+                    uVar4 = Inlined.FUN_024e61bc(auStack_120.mUID, PFNNHDEAADG.mUID);
+                    if (!uVar4)
+                    {
+                        pTVar6 = TableManager.Instance;
+                        auStack_1e0_01 = PLMKCJHJENF[index];
+                        GStack_298 = pTVar6.GetCharacterTable(auStack_1e0_01.mID);
+                        if ((auStack_1e0_00.mCharacterGroupUID) == (GStack_298.mCharacterGroupUID))
+                        {
+                            iVar7 = (iVar7) + (1);
+                        }
+                    }
+                    index = (index) + (1);
+                }
+                return (auStack_1e0.mAdmission_char) <= (iVar7);
+            }
+        }
+        return false;
+    }
+
+    public static bool IsOverlapDirection(CharacterObj PFNNHDEAADG, List<CharacterObj> PLMKCJHJENF)
+    {
+        int iVar1;
+        TableManager pTVar6;
+        int index;
+
+        var uVar4 = PFNNHDEAADG.Equals(new CharacterObj());
+        if (!uVar4)
+        {
+            var this_00 = GameInfo.Instance;
+            var auStack_218 = this_00.CurrentStage;
+            if ((auStack_218.mRangeCharacterRestriction) != (0))
+            {
+                pTVar6 = TableManager.Instance;
+                var auStack_218_00 = pTVar6.GetCharacterTable(PFNNHDEAADG.mID);
+                index = 0;
+                var iVar7 = 0;
+                while (true)
+                {
+                    iVar1 = PLMKCJHJENF.Count;
+                    if ((iVar1) <= (index))
+                    {
+                        break;
+                    }
+                    var auStack_218_01 = PLMKCJHJENF[index];
+                    var auStack_120 = auStack_218_01;
+                    var GStack_2d8 = PFNNHDEAADG;
+                    uVar4 = auStack_120.Equals(GStack_2d8);
+                    if (!uVar4)
+                    {
+                        pTVar6 = TableManager.Instance;
+                        auStack_218_01 = PLMKCJHJENF[index];
+                        var GStack_2d8_00 = pTVar6.GetCharacterTable(auStack_218_01.mID);
+                        if (((auStack_218_00.mAttackRangeTableID) == (GStack_2d8_00.mAttackRangeTableID)))
+                        {
+                            iVar7 = iVar7 + 1;
+                            if (auStack_218.mRangeCharacterRestriction <= iVar7)
+                            {
+                                return true;
+                            }
+                        }
+                    }
+                    index = (index) + (1);
+                }
+            }
+        }
+        return false;
+    }
 }
