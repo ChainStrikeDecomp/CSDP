@@ -8,7 +8,6 @@ public class CheckUITabType : ICheckUITabType
         return;
     }
 
-
     public int GetTabType()
     {
         return this.mIType;
@@ -16,6 +15,7 @@ public class CheckUITabType : ICheckUITabType
 
     public void SetTabType(int OMFLOJFMKNO)
     {
-        throw new System.NotImplementedException();
+        this.mIType = OMFLOJFMKNO;
+        return;
     }
 }

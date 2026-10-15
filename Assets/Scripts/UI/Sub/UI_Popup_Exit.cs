@@ -1,7 +1,8 @@
 using System;
-using static EventDelegate;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using static EventDelegate;
 
 [CanBack]
 public class UI_Popup_Exit : BaseSubUI
@@ -16,7 +17,6 @@ public class UI_Popup_Exit : BaseSubUI
 
     private event Action<ClickAction> KAKOMPAAAII;
 
-    // Nested types
     public enum ClickAction
     {
         No = 0,
@@ -97,16 +97,32 @@ public class UI_Popup_Exit : BaseSubUI
 
     public void OnYes()
     {
-        throw new NotImplementedException();
+        this.Close(ClickAction.Yes);
+        return;
     }
 
     public void OnNo()
     {
-        throw new NotImplementedException();
+        this.Close(ClickAction.No);
+        return;
     }
+
 
     public void OnFunction()
     {
-        throw new NotImplementedException();
+        this.Close(ClickAction.Function);
+        return;
+    }
+
+    public void Close(ClickAction HPKAGJKGDMC)
+    {
+        UIManager this_00;
+        if ((this._callback) != (null))
+        {
+            this._callback.Invoke(HPKAGJKGDMC);
+        }
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Exit);
+        return;
     }
 }

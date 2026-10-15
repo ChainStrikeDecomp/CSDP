@@ -2991,6 +2991,9 @@ public class UI_Lobby : BaseMainUI
                         pLVar10 = LoadingTimeProfiler.Instance;
                         if ((pLVar10) != (null))
                         {
+#if CSDP_LUCK_SYSTEM
+                            this.ConfigureLuckButton();
+#endif
                             pLVar10.ProfilingLoad("UI_Lobby Awake");
                             return;
                         }
@@ -2998,6 +3001,16 @@ public class UI_Lobby : BaseMainUI
                 }
             }
         }
+    }
+
+    private void ConfigureLuckButton()
+    {
+        var button = this.transform.Find("Group_Main/UI_Top/CheckLuck/Btn_CheckLuck").GetComponent<UIButton>();
+        UtilityClass.SetActiveSafe(button.transform.parent.gameObject, true);
+        EventDelegate.Set(button.onClick, () =>
+        {
+            UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Luck);
+        });
     }
 
     public void SelectSeason()

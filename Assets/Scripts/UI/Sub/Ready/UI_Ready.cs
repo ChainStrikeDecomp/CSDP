@@ -2219,9 +2219,93 @@ public class UI_Ready : Base_UI_Ready
         return;
     }
 
-    private void InitSlot_FriendCompulsoryAttackRange(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
+    public void InitSlot_FriendCompulsoryAttackRange(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
     {
-        throw new NotImplementedException();
+        CharacterObj pGVar1;
+        bool bVar2;
+        ECHAR_ATTACK_RANGE_TYPE GVar3;
+        UI_Ready_Slot_Friend this_00;
+        TableManager pTVar8;
+        GameInfo this_03;
+        FriendRepresentativeObj GStack_398;
+
+        this_00 = KPABBBGBLAP.GetComponent<UI_Ready_Slot_Friend>();
+        var auStack_280 = this.AIEMIIJGOHN[FGNBLEPEEJI];
+        GStack_398 = auStack_280;
+        this_00.SetData(GStack_398, this.ClickListFriendSlot, this.ShowFriendCharInfo);
+        var auStack_4b0 = this_00.mFriendRepObj;
+        var auStack_168 = auStack_4b0;
+        var uVar6 = auStack_168.mCharObj.Equals(new CharacterObj());
+        if (uVar6)
+        {
+            return;
+        }
+        pTVar8 = TableManager.Instance;
+        auStack_280 = this_00.mFriendRepObj;
+        var auStack_688 = pTVar8.GetCharacterTable(auStack_280.mCharObj.mID);
+        pTVar8 = TableManager.Instance;
+        GVar3 = pTVar8.GetAttackRangeType(auStack_688.mAttackRangeTableID);
+        this_03 = GameInfo.Instance;
+        var auStack_4b0_00 = this_03.CurrentStage;
+        if (GVar3 != ((ECHAR_ATTACK_RANGE_TYPE)(auStack_4b0_00.mCompulsoryAttackRange - 100)))
+        {
+            if ((this_00) != (null))
+            {
+                this_00.SetCronusBan(true);
+                this_00.SetDimmed(false);
+                this_00.SetSelecting(false);
+                return;
+            }
+        }
+        pGVar1 = this.FNFGNLGLPEC;
+        uVar6 = pGVar1.Equals(new CharacterObj());
+        if (!uVar6)
+        {
+            auStack_280 = this_00.mFriendRepObj;
+            var auStack_4b0_01 = auStack_280.mCharObj;
+            uVar6 = pGVar1.Equals(auStack_4b0_01);
+            if (uVar6)
+            {
+                this_00.SetDimmed(false);
+                bVar2 = true;
+                goto LAB_01d433b4;
+            }
+            bVar2 = true;
+        }
+        else
+        {
+            bVar2 = this.ExistFriendChar();
+            if (bVar2)
+            {
+                bVar2 = true;
+            }
+            else
+            {
+                bVar2 = false;
+            }
+        }
+        this_00.SetDimmed(bVar2);
+        bVar2 = false;
+    LAB_01d433b4:
+        this_00.SetSelecting(bVar2);
+        this_00.SetCronusBan(false);
+        auStack_280 = this_00.mFriendRepObj;
+        var auStack_570 = auStack_280.mCharObj;
+        var auStack_4b0_02 = auStack_570;
+        var x = this.GetArrangedSlot(auStack_4b0_02);
+        bVar2 = x != null;
+        if ((this_00) != (null))
+        {
+            this_00.SetSelection(bVar2);
+            auStack_4b0 = this_00.mFriendRepObj;
+            this_00.SetPoint((auStack_4b0.mState) == EFREIND_STATE.FRIENDSHIP);
+            var auStack_688_00 = this_00.mFriendRepObj;
+            if ((auStack_688_00.mState) == EFREIND_STATE.DONT_USE)
+            {
+                this_00.SetDimmed(true);
+            }
+            return;
+        }
     }
 
     public void InitStageInfo()
@@ -3878,9 +3962,109 @@ public class UI_Ready : Base_UI_Ready
         }
     }
 
-    private void InitSlot_CompulsoryAttackRange(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
+    public void InitSlot_CompulsoryAttackRange(GameObject KPABBBGBLAP, int FGNBLEPEEJI)
     {
-        throw new NotImplementedException();
+        CharacterObj pGVar1;
+        bool bVar2;
+        ECHAR_ATTACK_RANGE_TYPE GVar3;
+        UI_Ready_Slot this_00;
+        TableManager pTVar9;
+        GameInfo this_03;
+        TableManager this_04;
+        CharacterObj[] pGVar11;
+
+        this_00 = KPABBBGBLAP.GetComponent<UI_Ready_Slot>();
+        pGVar11 = this.FKMGCHPHCGI;
+        var GStack_458 = pGVar11[FGNBLEPEEJI];
+        var GStack_1e0 = GStack_458;
+        this_00.SetData(GStack_1e0, this.ClickListSlot, this.ShowPlayerInfo);
+        var auStack_2a0 = this_00.mCharObj;
+        var auStack_120 = auStack_2a0;
+        var uVar7 = auStack_120.Equals(new CharacterObj());
+        if (uVar7)
+        {
+            return;
+        }
+        pTVar9 = TableManager.Instance;
+        auStack_2a0 = this_00.mCharObj;
+        var GStack_360 = pTVar9.GetCharacterTable(auStack_2a0.mID);
+        pTVar9 = TableManager.Instance;
+        GVar3 = pTVar9.GetAttackRangeType(GStack_360.mAttackRangeTableID);
+        this_03 = GameInfo.Instance;
+        var GStack_458_00 = this_03.CurrentStage;
+        if (GVar3 != ((ECHAR_ATTACK_RANGE_TYPE)(GStack_458_00.mCompulsoryAttackRange - 100)))
+        {
+            this_00.SetBan(true);
+            this_00.SetDimmed(false);
+            this_00.SetSelecting(false);
+            GStack_458 = this_00.mCharObj;
+            if ((GStack_458.mID) != (0))
+            {
+                pTVar9 = TableManager.Instance;
+                this_04 = TableManager.Instance;
+                GStack_458 = this_00.mCharObj;
+                var auStack_2a0_01 = this_04.GetCharacterTable(GStack_458.mID);
+                bVar2 = pTVar9.IsBlockedFunctionControlInt("char_batch_dimmed", auStack_2a0_01.mCharacterGroupUID);
+                if (bVar2)
+                {
+                    this_00.SetDimmed(true);
+                    this_00.SetSelecting(false);
+                }
+            }
+            auStack_2a0 = this_00.mCharObj;
+            var auStack_518_00 = auStack_2a0;
+            GStack_458 = auStack_518_00;
+            var x_00 = this.GetArrangedSlot(GStack_458);
+            bVar2 = x_00 != null;
+            this_00.SetSelection(bVar2);
+            return;
+        }
+        pGVar1 = this.FNFGNLGLPEC;
+        uVar7 = pGVar1.Equals(new CharacterObj());
+        if (!uVar7)
+        {
+            GStack_458 = this_00.mCharObj;
+            auStack_2a0 = GStack_458;
+            uVar7 = pGVar1.Equals(auStack_2a0);
+            if (!uVar7)
+            {
+                this_00.SetDimmed(true);
+                bVar2 = false;
+            }
+            else
+            {
+                this_00.SetDimmed(false);
+                bVar2 = true;
+            }
+        }
+        else
+        {
+            this_00.SetDimmed(false);
+            bVar2 = false;
+        }
+        this_00.SetSelecting(bVar2);
+        this_00.SetBan(false);
+        GStack_458 = this_00.mCharObj;
+        if ((GStack_458.mID) != (0))
+        {
+            pTVar9 = TableManager.Instance;
+            this_04 = TableManager.Instance;
+            GStack_458 = this_00.mCharObj;
+            var auStack_2a0_01 = this_04.GetCharacterTable(GStack_458.mID);
+            bVar2 = pTVar9.IsBlockedFunctionControlInt("char_batch_dimmed", auStack_2a0_01.mCharacterGroupUID);
+            if (bVar2)
+            {
+                this_00.SetDimmed(true);
+                this_00.SetSelecting(false);
+            }
+        }
+        auStack_2a0 = this_00.mCharObj;
+        var auStack_518 = auStack_2a0;
+        GStack_458 = auStack_518;
+        var x = this.GetArrangedSlot(GStack_458);
+        bVar2 = x != null;
+        this_00.SetSelection(bVar2);
+        return;
     }
 
     public List<UI_Ready_Arrangement_Slot_MyCharacter> GetValidCharSlots()
@@ -4215,7 +4399,7 @@ public class UI_Ready : Base_UI_Ready
             GVar3 = pTVar5.GetAttackRangeType(GStack_200.mAttackRangeTableID);
             pGVar4 = GameInfo.Instance;
             auStack_148 = pGVar4.CurrentStage;
-            if ((int)GVar3 != ((auStack_148.mCompulsoryAttackRange) + (156)))
+            if ((int)GVar3 != (auStack_148.mCompulsoryAttackRange - 100))
             {
                 this.ShowOverlapPopup_1(UI_Ready_Overlap.eMessageType.FOLLOWING_DUNGEON_DIRECTION);
                 return;

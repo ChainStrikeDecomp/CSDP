@@ -3311,7 +3311,16 @@ void LoadVideoPart2 ()
 		checkNewActions = true;
 	}
 
-#endregion
+    internal void SetSpeed(float fSpeed)
+    {
+        if (m_CurrentState != MEDIAPLAYER_STATE.NOT_READY && m_CurrentState != MEDIAPLAYER_STATE.ERROR)
+		{
+			//this.m_fSpeed = fSpeed;
+			//Call_SetSpeed(fSpeed);
+		}
+    }
+
+    #endregion
 
 
 }

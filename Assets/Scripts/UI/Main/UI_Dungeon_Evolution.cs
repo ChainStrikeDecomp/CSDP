@@ -1645,7 +1645,7 @@ public class UI_Dungeon_Evolution : BaseMainUI
                 if ((aGStack_100_00.mId) == (0))
                 {
                     aGStack_100 = pLVar6[0];
-                    HFLBOOGDAIF = aGStack_100_00.mLimitCount;
+                    HFLBOOGDAIF = aGStack_100.enterLimit;
                     pLVar6 = limitTable.list;
                     GStack_78 = pLVar6[0];
                     HNBCIIJEDDE = GStack_78.enterLimit;
@@ -1658,7 +1658,7 @@ public class UI_Dungeon_Evolution : BaseMainUI
                 else
                 {
                     aGStack_100 = pLVar6[0];
-                    HNBCIIJEDDE = aGStack_100_00.mLimitCount;
+                    HNBCIIJEDDE = aGStack_100.enterLimit;
                     this_04.Set(HFLBOOGDAIF, HNBCIIJEDDE, () =>
                     {
                         this.BuyDungeonEnterLimit(limitTable);

@@ -48,10 +48,31 @@ public class UI_InputId : BaseSubUI
         return;
     }
 
-    private bool IsCorrect(string BGJPPJGAGKJ)
+    public bool IsCorrect(string BGJPPJGAGKJ)
     {
-        throw new NotImplementedException();
+        int iVar2;
+        int index;
+        char uVar1;
+
+        iVar2 = BGJPPJGAGKJ.Length;
+        if ((iVar2) != (0))
+        {
+            index = 0;
+            do
+            {
+                iVar2 = BGJPPJGAGKJ.Length;
+                if ((iVar2) <= (index))
+                {
+                    return true;
+                }
+                uVar1 = BGJPPJGAGKJ[index];
+                index = (index) + (1);
+            } while ((uVar1) != (' '));
+            iVar2 = 0;
+        }
+        return iVar2 != 0;
     }
+
 
     public void ClickOk()
     {

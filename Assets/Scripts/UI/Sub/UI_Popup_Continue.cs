@@ -102,14 +102,27 @@ public class UI_Popup_Continue : BaseSubUI
         return;
     }
 
-    private void ClickNo()
+    public void ClickNo()
     {
-        throw new NotImplementedException();
+        UIManager this_00;
+
+        if ((this.AOJIPIEIDIH) != (null))
+        {
+            this.AOJIPIEIDIH.Invoke();
+        }
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Continue);
+        return;
     }
 
-    private void ClickYes()
+    public void ClickYes()
     {
-        throw new NotImplementedException();
+        if ((this.PBJJCCDEKAH) != (null))
+        {
+            this.PBJJCCDEKAH.Invoke();
+            return;
+        }
+        return;
     }
 
     public override void CustomBackFunction()

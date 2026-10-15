@@ -1585,7 +1585,7 @@ public class Base_UI_Result : BaseSubUI
                     GVar3 = pTVar5.GetAttackRangeType(CKNCLBKBLOG);
                     pGVar4 = GameInfo.Instance;
                     GStack_328 = pGVar4.CurrentStage;
-                    if ((int)GVar3 != (GStack_328.mCompulsoryAttackRange + 156))
+                    if ((int)GVar3 != (GStack_328.mCompulsoryAttackRange - 100))
                     {
                         iVar6 = (iVar6) + (1);
                         continue;

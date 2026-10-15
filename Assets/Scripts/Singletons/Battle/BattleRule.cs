@@ -7369,9 +7369,42 @@ public class BattleRule : MonoSingletonT<BattleRule>
         throw new NotImplementedException();
     }
 
-    private void Receive_DugoneContinue(Dictionary<string, object> dictionary)
+    public void Receive_DugoneContinue(Dictionary<string, object> GDCDAPAAKAG)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        UIManager this_00;
+        object value;
+        IEnumerator routine;
+        ReplayManager this_01;
+        TCPRealTimePVPData_BattleContinue this_02;
+
+        this_00 = UIManager.Instance;
+        this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Continue);
+        if ((GDCDAPAAKAG) != (null))
+        {
+            bVar1 = GDCDAPAAKAG.ContainsKey("dungeon_continue_count");
+            if (bVar1)
+            {
+                value = GDCDAPAAKAG["dungeon_continue_count"];
+                iVar2 = Convert.ToInt32(value);
+                this.DOHMDCDJPIH = iVar2;
+                routine = this.ContinueOK();
+                this.StartCoroutine(routine);
+                this_01 = ReplayManager.Instance;
+                this_02 = new();
+                this_01.AddReplayBuffer(this_02);
+                return;
+            }
+        }
+        LogClass.DebugLogWarning("ë??ì ? ì»¨í?°ë?´ ì??ë²?ì??ì?? ë°?ì?? ê²°ê³¼ í?¨í?· ë?°ì?´í?°ê°? ì??ì??", null);
+        if ((this.LKMMLKABHEH) <= (0.0f))
+        {
+            this.SetState(EBATTLE_RULE_STATE.StoryCheck_RoundEnd);
+            return;
+        }
+        this.MHGKEHIOKCN = EBATTLE_RULE_STATE.StoryCheck_RoundEnd;
+        return;
     }
 
     public void ActiveTargetFinalHitSkill()

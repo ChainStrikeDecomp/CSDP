@@ -8977,6 +8977,9 @@ public class BattlePawn : Pawn
         BattleRule this_00;
         CharacterDataExtend x;
 
+#if UNITY_EDITOR
+        LogClass.DebugLog($"Pawn {this.name} entered state {IKGONAGAGMB}", LogClass.EDEBUG_CATEGORY.DEBUG_PAWN, 0, null);
+#endif
         x = this.OMBLHLAIHNM;
         bVar1 = x == null;
         if (!(bVar1))
@@ -25130,18 +25133,20 @@ public class BattlePawn : Pawn
                 // SKILL{00}_END
                 BAEAFMCBAOD[(EPAWN_ANIMATION_TYPE)((index * 4) + 10)] = Animator.StringToHash(pSVar68);
 
-                if (GetNormalSkillCount(ESKILL_DIVIDE_TYPE.ACTIVE) <= index) return;
-                var auStack_108 = GetNormalSkill(index, ESKILL_DIVIDE_TYPE.ACTIVE);
-                var auVar112 = Inlined.FUN_01a249dc(auStack_108);
-
-                if (!auVar112 && (auStack_108.mReachTypeEnum == ESKILL_REACH_TYPE.NONE || auStack_108.mReachTypeEnum == ESKILL_REACH_TYPE.CLOSE || auStack_108.mReachTypeEnum == ESKILL_REACH_TYPE.FA))
+                if (GetNormalSkillCount(ESKILL_DIVIDE_TYPE.ACTIVE) > index)
                 {
-                    if (auStack_108.mPowerHitSkillReadyAnimStateTypeEnum == EPAWN_ANIMATION_TYPE.SKILL_READY01)
+                    var auStack_108 = GetNormalSkill(index, ESKILL_DIVIDE_TYPE.ACTIVE);
+                    var auVar112 = Inlined.FUN_01a249dc(auStack_108);
+
+                    if (!auVar112 && (auStack_108.mReachTypeEnum == ESKILL_REACH_TYPE.NONE || auStack_108.mReachTypeEnum == ESKILL_REACH_TYPE.CLOSE || auStack_108.mReachTypeEnum == ESKILL_REACH_TYPE.FA))
                     {
-                        if (!BAEAFMCBAOD.ContainsKey(EPAWN_ANIMATION_TYPE.SKILL_READY01))
+                        if (auStack_108.mPowerHitSkillReadyAnimStateTypeEnum == EPAWN_ANIMATION_TYPE.SKILL_READY01)
                         {
-                            rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Skill_Ready01.mId);
-                            BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.SKILL_READY01] = Animator.StringToHash(rsc.mRscInfoStr);
+                            if (!BAEAFMCBAOD.ContainsKey(EPAWN_ANIMATION_TYPE.SKILL_READY01))
+                            {
+                                rsc = pTVar65.GetCommonRscInfo(CommonRscEnumData.mStr_Animation_Skill_Ready01.mId);
+                                BAEAFMCBAOD[EPAWN_ANIMATION_TYPE.SKILL_READY01] = Animator.StringToHash(rsc.mRscInfoStr);
+                            }
                         }
                     }
                 }

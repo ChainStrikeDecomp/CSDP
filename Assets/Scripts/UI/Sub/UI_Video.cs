@@ -294,13 +294,16 @@ public class UI_Video : BaseSubUI
 
     public void SetSpeedFast()
     {
-        //EOHIOMCEHJK.SetSpeed(3);
+        EOHIOMCEHJK.SetSpeed(3);
         SoundHelper.SetMuteFx(true);
     }
 
     public void SetSpeedNormal()
     {
-        throw new NotImplementedException();
+        this.FMEDNIFHDEK = 1.0f;
+        this.EOHIOMCEHJK.SetSpeed(1.0f);
+        SoundHelper.SetMuteFx(false);
+        return;
     }
 
     public void PlayVideo(string NODFIHIECAB, string AIAGJMGMGMO, bool EINDPMKDGNN, int OEFDDLGOHAN, int BFDDPJMMLPO, VideoEnd OEBHHOOFGCO)

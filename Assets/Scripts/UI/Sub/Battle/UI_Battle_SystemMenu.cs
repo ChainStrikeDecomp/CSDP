@@ -320,13 +320,15 @@ public class UI_Battle_SystemMenu : BaseSubUI
         pTVar4 = pUVar5.transform;
         pUVar9 = pTVar4.GetComponent<UIToggle>();
         GHCINLAPGAK = (EGAME_SPEED)LocalPlayerData.GetInt(LocalPlayerData.Type.GAME_SPEED_TYPE);
+        pUVar9.value = GHCINLAPGAK != EGAME_SPEED.GAME_SPEED_NORMAL;
         this_02 = TimeController.Instance;
         this_02.NotifyChangeGameSpeedFromUI(GHCINLAPGAK);
+        var speed_toggle = pUVar9;
         EventDelegate.Set(pUVar5.onClick, () =>
         {
             bool EFAKPPHOECD;
 
-            EFAKPPHOECD = pUVar9.value;
+            EFAKPPHOECD = speed_toggle.value;
             ClickSpeed(EFAKPPHOECD);
             return;
         });

@@ -240,4 +240,21 @@ public class UI_Ready_Slot_Friend : MonoBehaviour
         this_00.text = pSVar2;
         return;
     }
+
+    public void SetCronusBan(bool EFAKPPHOECD)
+    {
+        bool bVar1;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+
+        x = this.BJLJJJKBLBE;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            BGPFPBHEKJL = this.BJLJJJKBLBE;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, EFAKPPHOECD);
+            return;
+        }
+        return;
+    }
 }
