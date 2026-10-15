@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [ExecuteAlways]
 public class PrefabLightmapData : MonoBehaviour
@@ -41,6 +42,7 @@ public class PrefabLightmapData : MonoBehaviour
                 if ((this.m_Lightmaps.Length) <= (uVar5))
                 {
                     PrefabLightmapData.ApplyRendererInfo(this.m_RendererInfo, this_00.Length);
+                    LogClass.DebugLog($"Lightmap count {value.Length}, scene name {SceneManager.GetActiveScene().name}", LogClass.EDEBUG_CATEGORY.DEBUG_NONE, 0, null);
                     LightmapSettings.lightmaps = value;
                     return;
                 }
