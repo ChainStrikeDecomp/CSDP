@@ -488,4 +488,50 @@ public class UI_Ready_Arrangement_Slot_Enemy : MonoBehaviour
             }
         }
     }
+
+    public void InitGuildWarGod(Vector2 POPOPJDMDDO)
+    {
+        bool bVar1;
+        Transform pTVar2;
+        GameObject pGVar3;
+        UISprite pUVar4;
+        UIEventTrigger pUVar5;
+        List<EventDelegate> pLVar7;
+
+        this._LDFJLLMAGKE_k__BackingField.x = POPOPJDMDDO.x;
+        this._LDFJLLMAGKE_k__BackingField.y = POPOPJDMDDO.y;
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("InAttackRange");
+        bVar1 = pTVar2 != null;
+        if (bVar1)
+        {
+            pGVar3 = pTVar2.gameObject;
+            this.PCOGMOHJNCL = pGVar3;
+        }
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Common_CharacterInfo/Portrait");
+        pUVar4 = pTVar2.GetComponent<UISprite>();
+        this.CFKLGCLNNGO = pUVar4;
+        pTVar2 = this.transform;
+        pUVar5 = pTVar2.GetComponent<UIEventTrigger>();
+        pLVar7 = pUVar5.onPress;
+        EventDelegate.Set(pLVar7, this.DoPress);
+        pLVar7 = pUVar5.onRelease;
+        EventDelegate.Set(pLVar7, this.DoRelease);
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Boss");
+        bVar1 = pTVar2 != null;
+        if (bVar1)
+        {
+            pGVar3 = pTVar2.gameObject;
+            this.KLILFDIPAHP = pGVar3;
+        }
+        pTVar2 = this.transform;
+        pTVar2 = pTVar2.Find("Common_CharacterInfo");
+        pGVar3 = pTVar2.gameObject;
+        this.FMIGHDHKNDB = pGVar3;
+        UtilityClass.SetActiveSafe(pGVar3, false);
+        this.InitChainSkill();
+        return;
+    }
 }

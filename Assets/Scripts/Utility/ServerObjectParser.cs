@@ -5106,4 +5106,61 @@ public class ServerObjectParser
         return GVar5;
     }
 
+    public static List<List<BattleDeckObj>> ParsDeckGroupListObj(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        bool bVar2;
+        int iVar3;
+        List<List<BattleDeckObj>> this_03;
+        object pUVar4;
+        List<object> this_00;
+        List<BattleDeckObj> this_01;
+        List<object> this_02;
+        Dictionary<string, object> GDCDAPAAKAG_00;
+        int index;
+        int index_00;
+        BattleDeckObj auStack_98;
+        BattleDeckObj auStack_80;
+
+        this_03 = new();
+        bVar2 = GDCDAPAAKAG.ContainsKey("deck_list");
+        if (bVar2)
+        {
+            pUVar4 = GDCDAPAAKAG["deck_list"];
+            if ((pUVar4) != (null))
+            {
+                this_00 = GDCDAPAAKAG["deck_list"] as List<object>;
+                if ((this_00) != (null))
+                {
+                    index = 0;
+                    while (true)
+                    {
+                        iVar3 = this_00.Count;
+                        if ((iVar3) <= (index))
+                        {
+                            break;
+                        }
+                        this_01 = new();
+                        this_02 = this_00[index] as List<object>;
+                        index_00 = 0;
+                        while (true)
+                        {
+                            iVar3 = this_02.Count;
+                            if ((iVar3) <= (index_00))
+                            {
+                                break;
+                            }
+                            GDCDAPAAKAG_00 = this_02[index_00] as Dictionary<string, object>;
+                            auStack_98 = ServerObjectParser.ParseBattleDeckObj(GDCDAPAAKAG_00);
+                            auStack_80 = auStack_98;
+                            this_01.Add(auStack_80);
+                            index_00 = (index_00) + (1);
+                        }
+                        this_03.Add(this_01);
+                        index = (index) + (1);
+                    }
+                }
+            }
+        }
+        return this_03;
+    }
 }

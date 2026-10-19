@@ -21189,4 +21189,351 @@ Load_LocalTableData_Binary_Top:
         }
         return new();
     }
+
+    public PvpGrade GetPvpGradeByGrade(GameDefine.PVP_GRADE_TYPE OMFLOJFMKNO, int MBIPNOLBBLM)
+    {
+        int iVar1;
+        List<PvpGrade> this_00;
+        int index;
+        PvpGrade GStack_78;
+
+        this_00 = this.GKPFLDDMJJF[(int)OMFLOJFMKNO];
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            GStack_78 = this_00[index];
+            if ((GStack_78.mPvp_grade) == (MBIPNOLBBLM))
+            {
+                return this_00[index];
+            }
+            index = (index) + (1);
+        }
+        index = 0;
+        return this_00[index];
+    }
+
+    public Dictionary<int, Dictionary<int, Pvp_Daily_Reward>> GetPvpDailyRewards()
+    {
+        return this.PCODEKCCBEB;
+    }
+
+    public ObjectBuffTable GetObjectBuffTable(int JCCKOJJLIHL, int ABHFMFJJJKM)
+    {
+        int iVar1;
+        List<ObjectBuffTable> this_00;
+        int index;
+        ObjectBuffTable GVar2;
+
+        this_00 = this.DMOMBCAOLGL[JCCKOJJLIHL];
+        index = 0;
+        while (true)
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return new();
+            }
+            GVar2 = this_00[index];
+            if ((GVar2.mLevel) == (ABHFMFJJJKM))
+            {
+                break;
+            }
+            index = (index) + (1);
+        }
+        GVar2 = this_00[index];
+        return GVar2;
+    }
+
+    public NexusLevelTable GetNexusLevelTable(int JCCKOJJLIHL, int AHMBBNFILPJ, GameDefine.ECHAR_STAT_TYPE HFGKJGGEGHD)
+    {
+        int iVar1;
+        List<NexusLevelTable> this_00;
+        int index;
+        NexusLevelTable GStack_70;
+
+        this_00 = this.HHFJOCMJEJB[JCCKOJJLIHL];
+        index = 0;
+        do
+        {
+            iVar1 = this_00.Count;
+            if ((iVar1) <= (index))
+            {
+                return new();
+            }
+            GStack_70 = this_00[index];
+            if ((GStack_70.mStat_level) == (AHMBBNFILPJ))
+            {
+                GStack_70 = this_00[index];
+                if ((GStack_70.mStat_type) == HFGKJGGEGHD)
+                {
+                    if ((this_00) != (null))
+                    {
+                        return this_00[index];
+                    }
+                }
+            }
+            index = (index) + (1);
+        } while (true);
+    }
+
+    public List<PvpReward> GetPvpReward(GameDefine.PVP_GRADE_TYPE OMFLOJFMKNO)
+    {
+        List<PvpReward> pLVar1;
+
+        pLVar1 = this.DBOJPIDIMNA[(int)OMFLOJFMKNO];
+        return pLVar1;
+    }
+
+    public void SetPlacementTableForPvP(StageStr KGLIBNHAPHA, BattleListData OHJMHFMPHOJ)
+    {
+        Vector2 pVVar1;
+        Vector2 VVar2;
+        int uVar3;
+        int iVar4;
+        int key;
+        bool bVar10;
+        bool bVar11;
+        int iVar12;
+        int iVar14;
+        int iVar15;
+        int iVar16;
+        string message;
+        List<int> pLVar17;
+        Dictionary<int, NexusBuffObj> pDVar18;
+        List<int> pLVar19;
+        List<EquipmentObj> pLVar21;
+        UserCharacterSkillStr GVar22;
+        List<int> this_00;
+        List<CharacterPlacementTableStr> this_01;
+        int iVar26;
+        int index;
+        List<PvPBattleCharacterInfoStr> this_02;
+        int uVar28;
+        float fVar29;
+        float fVar30;
+        PlacementTableStr value;
+
+        iVar12 = KGLIBNHAPHA.mRoundTableIDList[0];
+        var local_1e8 = this.COIPCJNHPKE[iVar12];
+        key = local_1e8.mPlacementTableID;
+        var GStack_6f8_00 = this.COIPCJNHPKE[iVar12];
+        bVar11 = this.MMJLINNLMFC.ContainsKey(local_1e8.mPlacementTableID);
+        if (!(bVar11))
+        {
+            message = string.Concat("Not Exist Placement Table ID ", local_1e8.mPlacementTableID);
+            LogClass.DebugLogError(message, null);
+        }
+        value = this.MMJLINNLMFC[local_1e8.mPlacementTableID];
+        this_01 = value.mCharacterPlacementList;
+        this_01.Clear();
+        var GStack_6f8_01 = this.GetMapTable(GStack_6f8_00.mMapTableID);
+        var auStack_230 = GStack_6f8_01;
+        var local_1e8_00 = OHJMHFMPHOJ;
+        var local_260 = local_1e8_00.mNexusInfo.mNexus;
+        iVar12 = OHJMHFMPHOJ.mNexusInfo.mNexus.mId;
+        pLVar17 = new();
+        pDVar18 = new();
+        pVVar1 = OHJMHFMPHOJ.mNexusInfo.mDeckLocation.mLocation;
+        fVar29 = pVVar1.x;
+        fVar30 = OHJMHFMPHOJ.mNexusInfo.mDeckLocation.mLocation.y;
+        VVar2 = pVVar1;
+        var local_810 = auStack_230;
+        var GStack_5e8 = local_810;
+        BattleUtility.GetReversePosition(VVar2, GStack_5e8);
+        var uVar13 = Inlined.FUN_01b27328(local_260);
+        pLVar19 = new();
+        pLVar19.Clear();
+        iVar14 = local_260.mAttack_level;
+        var OVar31 = iVar14;
+        var OVar32 = local_260.mDefense_level;
+        var OVar33 = local_260.mHp_level;
+        var OVar34 = local_260.mCritical_rate_level;
+        var OVar35 = local_260.mCritical_damage_rate_level;
+        var OVar36 = local_260.mSpell_resistance_rate_level;
+        var uVar27 = 0;
+        do
+        {
+            pLVar19.Add(local_260.mSkillLevels[uVar27]);
+            uVar27 = (uVar27) + (1);
+        } while ((uVar27) != (7));
+        var local_1e8_01 = local_260.mBuff_list.GetEnumerator();
+        var local_360 = local_1e8_01;
+        var uVar27_00 = local_360.MoveNext();
+        while (uVar27_00)
+        {
+            var auVar37 = local_360.Current;
+            var local_370 = auVar37;
+            iVar14 = local_370.Key;
+            auVar37 = local_360.Current;
+            local_370 = auVar37;
+            var auVar37_00 = local_370.Value;
+            pDVar18.Add(iVar14, auVar37_00);
+            uVar27_00 = local_360.MoveNext();
+        }
+        pLVar21 = new();
+        CharacterPlacementTableStr local_1e8_02 = new()
+        {
+            mTableID = 0,
+            mSlotNumber = 1,
+            mPartyTypeEnum = EPARTY_TYPE.ENEMY_FRIEND,
+            mStartRotationEnum = EDIRECTION.DIRECTION_DOWN,
+            mIsActiveLeaderSkill = false,
+            mLeaderSkillLevel = 1,
+            mChainSkillLevelList = new(),
+            mUltimate_Transcendence_Level = 0,
+            mIsNexus = true,
+            mEnchantLevel = 0,
+            mCharacterTableID = iVar12,
+            mStartPositionX = fVar29,
+            mStartPositionY = fVar30,
+            mLevel = uVar13,
+            mNormalSkillLevelList = pLVar19,
+            mNexusBuffDictionary = pDVar18,
+            mEquipmentList = pLVar21,
+            mNexusStatLevel_Attack = OVar31,
+            mNexusStatLevel_Defense = OVar32,
+            mNexusStatLevel_HP = OVar33,
+            mNexusStatLevel_CriticalRate = OVar34,
+            mNexusStatLevel_CriticalDamageRate = OVar35,
+            mNexusStatLevel_SpellResistanceRate = OVar36,
+            mAddEquipmentSkillTableIDList = pLVar17
+        };
+        this_01.Add(local_1e8_02);
+        index = 0;
+        uVar28 = 2;
+        while (true)
+        {
+            iVar12 = OHJMHFMPHOJ.mCharacterInfos.Count;
+            if ((iVar12) <= (index))
+            {
+                this.MMJLINNLMFC[key] = value;
+                return;
+            }
+            var local_1e8_03 = OHJMHFMPHOJ.mCharacterInfos[index];
+            uVar13 = local_1e8_03.mCharObj.mID;
+            var GStack_6f8 = OHJMHFMPHOJ.mCharacterInfos[index];
+            bVar11 = (GStack_6f8.mDeckLocation.mIsLeader) != (false);
+            var local_810_00 = OHJMHFMPHOJ.mCharacterInfos[index];
+            iVar12 = local_810_00.mCharObj.mSkill_leader_level;
+            var local_920 = OHJMHFMPHOJ.mCharacterInfos[index];
+            uVar3 = local_920.mCharObj.mUltimate_transcendence_level;
+            pLVar17 = new();
+            pDVar18 = new();
+            var local_a30 = OHJMHFMPHOJ.mCharacterInfos[index];
+            bVar10 = (local_a30.mCharObj.mChar_type) == EPvPCharacterType.NEXUS;
+            EPARTY_TYPE uVar24 = EPARTY_TYPE.ENEMY_FRIEND;
+            if (!(bVar10))
+            {
+                uVar24 = EPARTY_TYPE.ENEMY;
+            }
+            if ((OHJMHFMPHOJ.mCharacterInfos) == (null))
+            {
+                break;
+            }
+            local_1e8_03 = OHJMHFMPHOJ.mCharacterInfos[index];
+            fVar29 = local_1e8_03.mDeckLocation.mLocation.y;
+            var iVar14_00 = local_1e8_03.mDeckLocation.mLocation.x;
+            VVar2.y = local_1e8_03.mDeckLocation.mLocation.y;
+            VVar2.x = local_1e8_03.mDeckLocation.mLocation.x;
+            local_810 = auStack_230;
+            var GStack_a78 = local_810;
+            BattleUtility.GetReversePosition(VVar2, GStack_a78);
+            GStack_6f8 = OHJMHFMPHOJ.mCharacterInfos[index];
+            iVar4 = GStack_6f8.mCharObj.mLevel;
+            pLVar19 = new();
+            pLVar19.Clear();
+            iVar26 = 0;
+            while (true)
+            {
+                local_1e8_03 = OHJMHFMPHOJ.mCharacterInfos[index];
+                iVar15 = local_1e8_03.mCharObj.mSkillInfoList.Count;
+                if ((iVar15) <= (iVar26))
+                {
+                    break;
+                }
+                local_1e8_03 = OHJMHFMPHOJ.mCharacterInfos[index];
+                GVar22 = local_1e8_03.mCharObj.mSkillInfoList[iVar26];
+                if (GVar22.mNaturalTypeEnum == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
+                {
+                    local_1e8_03 = OHJMHFMPHOJ.mCharacterInfos[index];
+                    GVar22 = local_1e8_03.mCharObj.mSkillInfoList[iVar26];
+                    pLVar19.Add(GVar22.mLevel);
+                }
+                iVar26 = (iVar26) + (1);
+            }
+            this_00 = new();
+            this_00.Clear();
+            iVar26 = 0;
+            while (true)
+            {
+                local_1e8_03 = OHJMHFMPHOJ.mCharacterInfos[index];
+                iVar15 = local_1e8_03.mCharObj.mChain_skill_level_list.Count;
+                if ((iVar15) <= (iVar26))
+                {
+                    break;
+                }
+                local_1e8_03 = OHJMHFMPHOJ.mCharacterInfos[index];
+                iVar15 = local_1e8_03.mCharObj.mChain_skill_level_list[iVar26];
+                this_00.Add(iVar15);
+                iVar26 = (iVar26) + (1);
+            }
+            pLVar21 = new();
+            local_1e8_03 = OHJMHFMPHOJ.mCharacterInfos[index];
+            iVar15 = local_1e8_03.mCharObj.mEnchant_level;
+            iVar26 = 0;
+            while (true)
+            {
+                local_1e8_03 = OHJMHFMPHOJ.mCharacterInfos[index];
+                iVar16 = local_1e8_03.mEquipments.Count;
+                this_02 = OHJMHFMPHOJ.mCharacterInfos;
+                if ((iVar16) <= (iVar26))
+                {
+                    break;
+                }
+                local_1e8_03 = this_02[index];
+                var local_810_01 = local_1e8_03.mEquipments[iVar26];
+                var GStack_6f8_02 = local_810_01;
+                pLVar21.Add(GStack_6f8_02);
+                iVar26 = (iVar26) + (1);
+            }
+            GStack_6f8 = this_02[index];
+            var uVar5 = GStack_6f8.mCharObj.mCharacterStatType;
+            local_810_00 = OHJMHFMPHOJ.mCharacterInfos[index];
+            iVar16 = local_810_00.mCharObj.mDirectionList.Count;
+            local_920 = OHJMHFMPHOJ.mCharacterInfos[index];
+            var GStack_5a0 = local_920;
+            var local_aa0 = Inlined.FUN_01a25344(GStack_5a0.mCharObj);
+
+            var local_1e8_04 = new CharacterPlacementTableStr()
+            {
+                mCharacterTableID = uVar13,
+                mStartRotationEnum = EDIRECTION.DIRECTION_DOWN,
+                mLevel = iVar4,
+                mLeaderSkillLevel = iVar12,
+                mUltimate_Transcendence_Level = uVar3,
+                mEnchantLevel = iVar15,
+                mPartyTypeEnum = uVar24,
+                mStartPositionX = iVar14_00,
+                mStartPositionY = fVar29,
+                mIsActiveLeaderSkill = bVar11,
+                mNormalSkillLevelList = pLVar19,
+                mChainSkillLevelList = this_00,
+                mNexusBuffDictionary = pDVar18,
+                mEquipmentList = pLVar21,
+                mIsNexus = bVar10,
+                mCollectionEffectApplyStatTypeEnum = uVar5,
+                mCollectionEffectApplyCount = iVar16,
+                mAddEquipmentSkillTableIDList = pLVar17,
+                mEquipmentCostume = local_aa0
+            };
+            this_01.Add(local_1e8_04);
+            index = (index) + (1);
+            uVar28 = (uVar28) + (1);
+        }
+    }
 }

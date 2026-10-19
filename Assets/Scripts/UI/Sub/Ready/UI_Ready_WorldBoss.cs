@@ -303,6 +303,11 @@ public class UI_Ready_WorldBoss : Base_UI_Ready
         return;
     }
 
+    internal void LoadDeckSetting(List<BattleDeckObj> method_00)
+    {
+        throw new NotImplementedException();
+    }
+
     public UI_Ready_WorldBoss()
     {
         GameObject[,] pGVar1;

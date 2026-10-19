@@ -6318,4 +6318,19 @@ public class UIUtilityClass
         }
         return false;
     }
+
+    public static bool IsValidPvpSeriesBattle()
+    {
+        bool bVar1;
+        PvPManager this_00;
+
+        bVar1 = UIUtilityClass.IsEnoughTicket();
+        if (bVar1)
+        {
+            this_00 = PvPManager.Instance;
+            bVar1 = this_00.IsSeason();
+            return bVar1;
+        }
+        return false;
+    }
 }

@@ -3392,4 +3392,25 @@ public class GameInfo : SingletonT<GameInfo>
         LocalPlayerData.SetData_2(OMFLOJFMKNO, HHHAAPFAKPI);
         return;
     }
+
+    public bool IsEnablePvpSeriesBattleNext()
+    {
+        return (this.NLBALNPDNEG) == (false);
+    }
+
+    public void StartPvpSeriesBattle()
+    {
+        this.InitRepeatBattle();
+        LocalPlayerData.SetData_1(LocalPlayerData.Type.PVP_SERIES_BATTLE, true);
+        this.KLJONAEBOIA = true;
+        this.NLBALNPDNEG = false;
+        return;
+    }
+
+    public void TurnOffPvpSeriesBattle()
+    {
+        LocalPlayerData.SetData_1(LocalPlayerData.Type.PVP_SERIES_BATTLE, false);
+        return;
+    }
+
 }

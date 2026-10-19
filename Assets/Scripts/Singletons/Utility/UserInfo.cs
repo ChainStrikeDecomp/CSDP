@@ -1,14 +1,15 @@
-using static GameDefine;
-using System.Collections.Generic;
-using UnityEngine;
-using System.Linq;
-using System;
-using Newtonsoft.Json.Linq;
-using static UPResourceManager;
-using System.Collections;
-using MiniJSON;
-using static UI_Battle_Timebar;
+using Google.Protobuf.Collections;
 using Google.Protobuf.WellKnownTypes;
+using MiniJSON;
+using Newtonsoft.Json.Linq;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using static GameDefine;
+using static UI_Battle_Timebar;
+using static UPResourceManager;
 
 public class UserInfo : SingletonT<UserInfo>
 {
@@ -125,6 +126,7 @@ public class UserInfo : SingletonT<UserInfo>
     public int CollectionStoryRemainReward { get => _NPEAKMDAGME_k__BackingField; }
     public int NewMailCount { get => _ICMNGEJBDDB_k__BackingField; }
     public bool mIsGetMailBoxCharSlotOver { get => _EIDEIJACPPD_k__BackingField; set => _EIDEIJACPPD_k__BackingField = value; }
+    public List<List<BattleDeckObj>> mDeckGroupList { get => _GMBBNBDKAAA_k__BackingField; set => _GMBBNBDKAAA_k__BackingField = value; }
 
     public void Init()
     {
@@ -5563,4 +5565,214 @@ public class UserInfo : SingletonT<UserInfo>
         return;
     }
 
+    public void UpdateNexus(NexusObj MMHECMHAGNH)
+    {
+        int iVar1;
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        int iVar7;
+        int iVar8;
+        int[] pIVar9;
+
+        iVar1 = MMHECMHAGNH.mCritical_damage_rate_level;
+        iVar2 = MMHECMHAGNH.mSpell_resistance_rate_level;
+        iVar3 = MMHECMHAGNH.mHp_level;
+        iVar4 = MMHECMHAGNH.mCritical_rate_level;
+        pIVar9 = MMHECMHAGNH.mSkillLevels;
+        iVar5 = MMHECMHAGNH.mAttack_level;
+        iVar6 = MMHECMHAGNH.mDefense_level;
+        iVar7 = MMHECMHAGNH.mUid;
+        iVar8 = MMHECMHAGNH.mId;
+        this._GEJLMHPBGFE_k__BackingField.mBuff_list = MMHECMHAGNH.mBuff_list;
+        this._GEJLMHPBGFE_k__BackingField.mSkillLevels = pIVar9;
+        this._GEJLMHPBGFE_k__BackingField.mCritical_damage_rate_level = iVar1;
+        this._GEJLMHPBGFE_k__BackingField.mSpell_resistance_rate_level = iVar2;
+        this._GEJLMHPBGFE_k__BackingField.mHp_level = iVar3;
+        this._GEJLMHPBGFE_k__BackingField.mCritical_rate_level = iVar4;
+        this._GEJLMHPBGFE_k__BackingField.mAttack_level = iVar5;
+        this._GEJLMHPBGFE_k__BackingField.mDefense_level = iVar6;
+        this._GEJLMHPBGFE_k__BackingField.mUid = iVar7;
+        this._GEJLMHPBGFE_k__BackingField.mId = iVar8;
+        return;
+    }
+
+    public void DeckSetting(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        List<List<BattleDeckObj>> pLVar1;
+
+        pLVar1 = ServerObjectParser.ParsDeckGroupListObj(GDCDAPAAKAG);
+        this._GMBBNBDKAAA_k__BackingField = pLVar1;
+        return;
+    }
+
+    public bool DeckDelete(int FGNBLEPEEJI)
+    {
+        int iVar1;
+        List<List<BattleDeckObj>> this_00;
+
+        this_00 = this._GMBBNBDKAAA_k__BackingField;
+        if ((this_00) != (null))
+        {
+            iVar1 = this_00.Count;
+            if ((FGNBLEPEEJI) < (iVar1))
+            {
+                this._GMBBNBDKAAA_k__BackingField.RemoveAt(FGNBLEPEEJI);
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public bool DeckEqualCheck(int FGNBLEPEEJI, List<ArrangedChar> EIDECJEIJMO)
+    {
+        bool bVar1;
+        float fVar2;
+        float fVar3;
+        int iVar4;
+        int iVar5;
+        EPvPCharacterType iVar5_00;
+        int iVar7;
+        List<List<BattleDeckObj>> this_00;
+        List<BattleDeckObj> pLVar11;
+        int iVar12;
+        int index;
+        bool uVar13;
+        ArrangedChar GStack_5b0;
+        ArrangedChar GStack_4a8;
+        Vector2 VStack_3a0;
+        ArrangedChar GStack_398;
+        
+        this_00 = this._GMBBNBDKAAA_k__BackingField;
+        if ((this_00) != (null))
+        {
+            iVar5 = this_00.Count;
+            if ((FGNBLEPEEJI) < (iVar5))
+            {
+                index = 0;
+                do
+                {
+                    iVar5 = EIDECJEIJMO.Count;
+                    if ((iVar5) <= (index))
+                    {
+                        return true;
+                    }
+                    var GStack_188 = EIDECJEIJMO[index];
+                    iVar4 = GStack_188.mCharUid;
+                    var auStack_290 = EIDECJEIJMO[index];
+                    iVar12 = auStack_290.mX;
+                    GStack_398 = EIDECJEIJMO[index];
+                    VStack_3a0 = new(iVar12, GStack_398.mY);
+                    fVar2 = VStack_3a0.x;
+                    fVar3 = VStack_3a0.y;
+                    GStack_4a8 = EIDECJEIJMO[index];
+                    bVar1 = GStack_4a8.mIsLeader;
+                    GStack_5b0 = EIDECJEIJMO[index];
+                    iVar5_00 = GStack_5b0.mCharObj.mChar_type;
+                    iVar12 = 0;
+                    uVar13 = false;
+                    while (true)
+                    {
+                        pLVar11 = this._GMBBNBDKAAA_k__BackingField[FGNBLEPEEJI];
+                        iVar7 = pLVar11.Count;
+                        if ((iVar7) <= (iVar12))
+                        {
+                            break;
+                        }
+                        pLVar11 = this._GMBBNBDKAAA_k__BackingField[FGNBLEPEEJI];
+                        var GStack_188_0 = pLVar11[iVar12];
+                        var auStack_290_00 = new BattleDeckObj()
+                        {
+                            mCharUID = iVar4,
+                            mLocation = new(fVar2, fVar3),
+                            mIsLeader = bVar1,
+                            mType = iVar5_00
+                        };
+                        var lStack_80 = GStack_188_0;
+                        var uVar6_00 = lStack_80.Equals(auStack_290_00);
+                        uVar13 = (uVar13) || (uVar6_00);
+                        iVar12 = (iVar12) + (1);
+                    }
+                    index = (index) + (1);
+                } while (uVar13);
+            }
+        }
+        return false;
+    }
+
+    public void DeckSave(int FGNBLEPEEJI, List<ArrangedChar> EIDECJEIJMO)
+    {
+        bool bVar1;
+        bool bVar2;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        int iVar6;
+        List<List<BattleDeckObj>> this_00;
+        List<BattleDeckObj> value;
+        List<List<BattleDeckObj>> this_01;
+        int index;
+        ArrangedChar GStack_5c0;
+        ArrangedChar GStack_4b8;
+        ArrangedChar GStack_3b0;
+        ArrangedChar GStack_2a8;
+        ArrangedChar GStack_1a0;
+
+        if ((this._GMBBNBDKAAA_k__BackingField) == (null))
+        {
+            this_00 = new();
+            this._GMBBNBDKAAA_k__BackingField = this_00;
+        }
+        value = new();
+        index = 0;
+        while (true)
+        {
+            iVar6 = EIDECJEIJMO.Count;
+            if ((iVar6) <= (index))
+            {
+                iVar6 = this._GMBBNBDKAAA_k__BackingField.Count;
+                this_01 = this._GMBBNBDKAAA_k__BackingField;
+                if ((FGNBLEPEEJI) < (iVar6))
+                {
+                    this_01[FGNBLEPEEJI] = value;
+                }
+                else
+                {
+                    this_01.Add(value);
+                }
+                return;
+            }
+            GStack_1a0 = EIDECJEIJMO[index];
+            iVar6 = GStack_1a0.mCharUid;
+            GStack_2a8 = EIDECJEIJMO[index];
+            iVar4 = GStack_2a8.mX;
+            GStack_3b0 = EIDECJEIJMO[index];
+            iVar3 = GStack_3b0.mY;
+            if ((EIDECJEIJMO) == (null))
+            {
+                break;
+            }
+            GStack_4b8 = EIDECJEIJMO[index];
+            bVar2 = GStack_4b8.mIsLeader;
+            GStack_5c0 = EIDECJEIJMO[index];
+            bVar1 = GStack_5c0.mIsNexus;
+            iVar5 = Convert.ToInt32((bVar1) != (false));
+
+            var auStack_98 = new BattleDeckObj()
+            {
+                mCharUID = iVar6,
+                mIsLeader = bVar2,
+                mLocation = new(iVar4, iVar3),
+                mType = (EPvPCharacterType)iVar5
+            };
+            value.Add(auStack_98);
+            index = (index) + (1);
+        }
+    }
 }

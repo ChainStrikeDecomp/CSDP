@@ -137,13 +137,65 @@ public class UI_Pvp_Popup_StreakResult : BaseSubUI
         return;
     }
 
-    private string GetScore(int JPEEECFOAAM, int IOHGJOAFCMG)
+    public string GetScore(int JPEEECFOAAM, int IOHGJOAFCMG)
     {
-        throw new NotImplementedException();
+        int value;
+        TableManager pTVar2;
+        string pSVar3;
+        string ppSVar4;
+        int local_28;
+        int local_24;
+        string IBCMBJBAJOD;
+
+        local_24 = 0;
+        value = (IOHGJOAFCMG) - (JPEEECFOAAM);
+        if (((value) == (0)) || ((IOHGJOAFCMG) < (JPEEECFOAAM)))
+        {
+            pTVar2 = TableManager.Instance;
+            pSVar3 = pTVar2.GetDescription("arena_0121");
+            local_28 = Mathf.Abs(value);
+            IBCMBJBAJOD = local_28.ToString();
+            ppSVar4 = "{0}[ff0000]{1}[-]";
+        }
+        else
+        {
+            pTVar2 = TableManager.Instance;
+            pSVar3 = pTVar2.GetDescription("arena_0120");
+            local_24 = value;
+            IBCMBJBAJOD = Inlined.FUN_024e6208(local_24, "N0");
+            ppSVar4 = "{0}[9ff21e]{1}[-]";
+        }
+        pSVar3 = UtilityClass.StrFormat_1(ppSVar4, pSVar3, IBCMBJBAJOD);
+        return pSVar3;
     }
 
-    private string GetRankDiff(int HJBAKAMPKML, int EJHEDKNHMIC)
+    public string GetRankDiff(int HJBAKAMPKML, int EJHEDKNHMIC)
     {
-        throw new NotImplementedException();
+        int value;
+        string IPJKHGDPJFJ;
+        string pSVar1;
+        string ppSVar2;
+        int local_24;
+
+        value = (EJHEDKNHMIC) - (HJBAKAMPKML);
+        local_24 = 0;
+        if (((value) == (0)) || ((EJHEDKNHMIC) < (HJBAKAMPKML)))
+        {
+            if ((HJBAKAMPKML) <= (EJHEDKNHMIC))
+            {
+                return string.Empty;
+            }
+            local_24 = Mathf.Abs(value);
+            IPJKHGDPJFJ = Inlined.FUN_024e6208(local_24, "N0");
+            ppSVar2 = "[9ff21e]{0}[-]";
+        }
+        else
+        {
+            local_24 = value;
+            IPJKHGDPJFJ = Inlined.FUN_024e6208(local_24, "N0");
+            ppSVar2 = "[ff0000]{0}[-]";
+        }
+        pSVar1 = UtilityClass.StrFormat(ppSVar2, IPJKHGDPJFJ);
+        return pSVar1;
     }
 }

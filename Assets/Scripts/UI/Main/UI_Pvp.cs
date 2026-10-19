@@ -23,6 +23,8 @@ public class UI_Pvp : BaseMainUI
     private GameObject NELPNOHAGDB;
     private eSTATE _NKHBHBLILCE_k__BackingField;
 
+    public eSTATE mCurState { get => _NKHBHBLILCE_k__BackingField; set => _NKHBHBLILCE_k__BackingField = value; }
+
     public struct Daily
     {
         public GameObject[] mGoPoints;
@@ -741,7 +743,280 @@ public class UI_Pvp : BaseMainUI
 
     public void SetState(eSTATE DJGCFHHJPLL, bool FHMBOCNGFDA)
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        int iVar3;
+        TableManager pTVar4;
+        string pSVar6;
+        CommonMessageBox this_00;
+        PvPManager pPVar8;
+        UIManager pUVar9;
+        GameObject pDVar10;
+        UI_Pvp_Battle this_01;
+        UI_Pvp_Defense this_02;
+        Transform pTVar12;
+        List<BattleDeckObj> GHAIBEDAPGN;
+        UI_Pvp_Rank this_03;
+        UI_Pvp_Record this_04;
+        BaseSubUI pBVar16;
+        Transform pTVar17;
+        int index;
+        List<GameObject> this_05;
+        eSTATE UStack_64;
+
+        UStack_64 = DJGCFHHJPLL;
+        pTVar4 = TableManager.Instance;
+        pSVar6 = UStack_64.ToString();
+        bVar2 = pTVar4.IsBlockedFunctionControlIntString("PVPDetail", pSVar6);
+        if (bVar2)
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar4 = TableManager.Instance;
+            if ((pTVar4) != (null))
+            {
+                pSVar6 = pTVar4.GetDescription("common_msg0052");
+                if ((this_00) != (null))
+                {
+                    this_00.ShowOk(pSVar6, string.Empty, string.Empty, null);
+                    return;
+                }
+            }
+        }
+        if (((this._NKHBHBLILCE_k__BackingField) == (UStack_64)) && (!(FHMBOCNGFDA)))
+        {
+            return;
+        }
+        if ((this._NKHBHBLILCE_k__BackingField) == (eSTATE.DEFENSE))
+        {
+            pPVar8 = PvPManager.Instance;
+            bVar2 = pPVar8.IsNotPlacement();
+            if (bVar2)
+            {
+                if (FHMBOCNGFDA)
+                {
+                    return;
+                }
+                this.ShowPlacementPopup();
+                return;
+            }
+        }
+        pPVar8 = PvPManager.Instance;
+        bVar2 = pPVar8.IsSeason();
+        if ((!(bVar2)) && (((UStack_64) == (eSTATE.RECORD)) || ((UStack_64) == (eSTATE.BATTLE))))
+        {
+            pPVar8 = PvPManager.Instance;
+            if ((pPVar8) != (null))
+            {
+                pPVar8.ShowIsNotSeason(null);
+                return;
+            }
+        }
+        if ((this._NKHBHBLILCE_k__BackingField) == eSTATE.DEFENSE)
+        {
+            pPVar8 = PvPManager.Instance;
+            pPVar8.SaveBattleDeck();
+        }
+        if ((UStack_64) == (eSTATE.BATTLE))
+        {
+            pUVar9 = UIManager.Instance;
+            pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Rank);
+            if ((UStack_64) != (eSTATE.RECORD))
+            {
+                pUVar9 = UIManager.Instance;
+                pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Record);
+                if ((UStack_64) != (eSTATE.RIVAL))
+                {
+                    pUVar9 = UIManager.Instance;
+                    pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Rival);
+                    if ((UStack_64) != (eSTATE.DEFENSE))
+                    {
+                        pUVar9 = UIManager.Instance;
+                        pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Defense);
+                    }
+                }
+                else
+                {
+                    pUVar9 = UIManager.Instance;
+                    pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Defense);
+                }
+            }
+            else
+            {
+                pUVar9 = UIManager.Instance;
+                pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Rival);
+                if ((UStack_64) != (eSTATE.DEFENSE))
+                {
+                    pUVar9 = UIManager.Instance;
+                    pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Defense);
+                }
+            }
+        }
+        else
+        {
+            pUVar9 = UIManager.Instance;
+            pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Battle);
+            if ((UStack_64) != (eSTATE.RANK))
+            {
+                pUVar9 = UIManager.Instance;
+                pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Rank);
+                if ((UStack_64) != (eSTATE.RECORD))
+                {
+                    pUVar9 = UIManager.Instance;
+                    pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Record);
+                    if ((UStack_64) != (eSTATE.RIVAL))
+                    {
+                        pUVar9 = UIManager.Instance;
+                        pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Rival);
+                        if ((UStack_64) != (eSTATE.DEFENSE))
+                        {
+                            pUVar9 = UIManager.Instance;
+                            pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Defense);
+                        }
+                    }
+                    else
+                    {
+                        pUVar9 = UIManager.Instance;
+                        pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Defense);
+                    }
+                }
+                else
+                {
+                    pUVar9 = UIManager.Instance;
+                    pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Rival);
+                    if ((UStack_64) != (eSTATE.DEFENSE))
+                    {
+                        pUVar9 = UIManager.Instance;
+                        pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Defense);
+                    }
+                }
+            }
+            else
+            {
+                pUVar9 = UIManager.Instance;
+                pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Record);
+                if ((UStack_64) != (eSTATE.RIVAL))
+                {
+                    pUVar9 = UIManager.Instance;
+                    pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Rival);
+                    if ((UStack_64) != (eSTATE.DEFENSE))
+                    {
+                        pUVar9 = UIManager.Instance;
+                        pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Defense);
+                    }
+                }
+                else
+                {
+                    pUVar9 = UIManager.Instance;
+                    pUVar9.DeleteSubUI(UIManager.eSUB_UI.UI_Pvp_Defense);
+                }
+            }
+        }
+        index = 0;
+        while (true)
+        {
+            iVar3 = this.KLHJMCIJAFN.Count;
+            this_05 = this.KLHJMCIJAFN;
+            if ((iVar3) <= (index))
+            {
+                break;
+            }
+            pDVar10 = this_05[index];
+            UtilityClass.SetActiveSafe(pDVar10, false);
+            index = (index) + (1);
+        }
+        pDVar10 = this_05[(int)UStack_64];
+        UtilityClass.SetActiveSafe(pDVar10, true);
+        switch (UStack_64)
+        {
+            case eSTATE.BATTLE:
+                pUVar9 = UIManager.Instance;
+                this_01 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Pvp_Battle) as UI_Pvp_Battle;
+                bVar2 = this_01 == null;
+                if (bVar2)
+                {
+                    pUVar9 = UIManager.Instance;
+                    this_01 = pUVar9.CreateSubUI(UIManager.eSUB_UI.UI_Pvp_Battle) as UI_Pvp_Battle;
+                    pTVar17 = this_01.transform;
+                    pTVar12 = this.transform;
+                    pTVar17.parent = pTVar12;
+                }
+                var uStack_120 = this.FJAAKEKOLEL.mMyRank;
+                var GStack_90 = uStack_120;
+                this_01.SetData(GStack_90, this.FJAAKEKOLEL.mBattleListDatas);
+                break;
+            case eSTATE.RIVAL:
+                pUVar9 = UIManager.Instance;
+                pBVar16 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Pvp_Rival) as UI_Pvp_Rival;
+                bVar2 = pBVar16 == null;
+                if (bVar2)
+                {
+                    pUVar9 = UIManager.Instance;
+                    pBVar16 = pUVar9.CreateSubUI(UIManager.eSUB_UI.UI_Pvp_Rival) as UI_Pvp_Rival;
+                    pTVar17 = pBVar16.transform;
+                    pTVar12 = this.transform;
+                    pTVar17.parent = pTVar12;
+                }
+                break;
+            case eSTATE.RANK:
+                pUVar9 = UIManager.Instance;
+                this_03 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Pvp_Rank) as UI_Pvp_Rank;
+                bVar2 = this_03 == null;
+                if (bVar2)
+                {
+                    pUVar9 = UIManager.Instance;
+                    this_03 = pUVar9.CreateSubUI(UIManager.eSUB_UI.UI_Pvp_Rank) as UI_Pvp_Rank;
+                    pTVar17 = this_03.transform;
+                    pTVar12 = this.transform;
+                    pTVar17.parent = pTVar12;
+                }
+                this_03.SetData();
+                break;
+            case eSTATE.RECORD:
+                pUVar9 = UIManager.Instance;
+                this_04 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Pvp_Record) as UI_Pvp_Record;
+                bVar2 = this_04 == null;
+                if (bVar2)
+                {
+                    pUVar9 = UIManager.Instance;
+                    this_04 = pUVar9.CreateSubUI(UIManager.eSUB_UI.UI_Pvp_Record) as UI_Pvp_Record;
+                    pTVar17 = this_04.transform;
+                    pTVar12 = this.transform;
+                    pTVar17.parent = pTVar12;
+                }
+                this_04.SetData();
+                var uVar14 = this.FJAAKEKOLEL.Equals(new BattleInfo());
+                if (!uVar14)
+                {
+                    pPVar8 = PvPManager.Instance;
+                    bVar2 = pPVar8.IsChangedSeason();
+                    if (bVar2)
+                    {
+                        pUVar9 = UIManager.Instance;
+                        var _ = pUVar9.CreateSubUI(UIManager.eSUB_UI.UI_Pvp_Popup_NewSeason) as UI_Pvp_Popup_NewSeason;
+                    }
+                }
+                break;
+            case eSTATE.DEFENSE:
+                pUVar9 = UIManager.Instance;
+                this_02 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Pvp_Defense) as UI_Pvp_Defense;
+                bVar2 = this_02 == null;
+                if (bVar2)
+                {
+                    pUVar9 = UIManager.Instance;
+                    this_02 = pUVar9.CreateSubUI(UIManager.eSUB_UI.UI_Pvp_Defense) as UI_Pvp_Defense;
+                    this_02.Init();
+                    pTVar17 = this_02.transform;
+                    pTVar12 = this.transform;
+                    pTVar17.parent = pTVar12;
+                }
+                pPVar8 = PvPManager.Instance;
+                GHAIBEDAPGN = pPVar8.GetBattleDeckObjs();
+                this_02.SetData(GHAIBEDAPGN);
+                break;
+        }
+        this._NKHBHBLILCE_k__BackingField = UStack_64;
+        pTVar17 = this.transform;
+        UtilityClass.ChangeLayersRecursively(pTVar17, "UI_Pvp");
+        return;
     }
 
     public void ClickReward()
@@ -798,5 +1073,90 @@ public class UI_Pvp : BaseMainUI
             }
             yield break;
         }
+    }
+
+    public void SetData(BattleInfo OCIMCLKAHPF)
+    {
+        this.FJAAKEKOLEL = OCIMCLKAHPF;
+        this.SetState(this._NKHBHBLILCE_k__BackingField, true);
+        this.SetInfos();
+        var auStack_a8 = OCIMCLKAHPF;
+        var auStack_c0 = auStack_a8.mBattleDailMissionObj;
+        this.SetDaily(auStack_c0);
+        return;
+    }
+
+    public void SetDaily(BattleDailyMissionObj AFECKGCGAMB)
+    {
+        int iVar1;
+        bool bVar2;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+        GameObject[] pGVar4;
+        int uVar5;
+
+        uVar5 = 0;
+        while (true)
+        {
+            pGVar4 = this.MLELHAJKDOG.mGoPoints;
+            if ((pGVar4.Length) <= (uVar5))
+            {
+                return;
+            }
+            pGVar4 = this.MLELHAJKDOG.mGoPoints;
+            if ((pGVar4.Length) <= (uVar5))
+            {
+                break;
+            }
+            BGPFPBHEKJL = pGVar4[uVar5];
+            iVar1 = AFECKGCGAMB.mBattle_win_count;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, (uVar5) < (iVar1));
+            pGVar4 = this.MLELHAJKDOG.mGoCheckPoints;
+            x = pGVar4[uVar5];
+            bVar2 = x != null;
+            if (bVar2)
+            {
+                pGVar4 = this.MLELHAJKDOG.mGoCheckPoints;
+                pGVar4[uVar5].SetActive((AFECKGCGAMB.mBattle_win_count) <= (uVar5));
+            }
+            uVar5 = (uVar5) + (1);
+        }
+    }
+
+    public void SetInfos()
+    {
+        int piVar1;
+        string pSVar2;
+        GameObject pGVar3;
+        TableManager pTVar4;
+        UILabel pUVar5;
+        UISprite this_00;
+        PvpGrade GStack_68;
+
+        pUVar5 = this.OEEBKFALDBH;
+        piVar1 = this.FJAAKEKOLEL.mMyRank.mScore;
+        pSVar2 = Inlined.FUN_024e6208(piVar1, "N0");
+        pUVar5.text = pSVar2;
+        pGVar3 = this.OEEBKFALDBH.gameObject;
+        pGVar3.SetActive(true);
+        pUVar5 = this.PCEANLHIDFD;
+        pSVar2 = Inlined.FUN_024e6208(this.FJAAKEKOLEL.mMyRank.mRank, "N0");
+        pUVar5.text = pSVar2;
+        pGVar3 = this.PCEANLHIDFD.gameObject;
+        pGVar3.SetActive(true);
+        pTVar4 = TableManager.Instance;
+        GStack_68 = pTVar4.GetPvpGradeByScore(PVP_GRADE_TYPE.PVP, piVar1);
+        this_00 = this.BCOELJHJLHC;
+        pSVar2 = UIUtilityClass.GetSpriteName_PvpGrade(GStack_68.mPvp_grade);
+        this_00.spriteName = pSVar2;
+        pGVar3 = this.BCOELJHJLHC.gameObject;
+        pGVar3.SetActive(true);
+        pUVar5 = this.KHFLALBJNGK;
+        pTVar4 = TableManager.Instance;
+        pSVar2 = pTVar4.GetDescription(GStack_68.mDescription);
+        pUVar5.text = pSVar2;
+        pGVar3 = this.KHFLALBJNGK.gameObject;
+        pGVar3.SetActive(true);
+        return;
     }
 }

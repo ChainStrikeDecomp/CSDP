@@ -423,7 +423,7 @@ public static class Inlined
         return;
     }
 
-    private static void FUN_01a2538c(ref EquipmentCostumeStr mCostumeInfo)
+    public static void FUN_01a2538c(ref EquipmentCostumeStr mCostumeInfo)
     {
         mCostumeInfo.mUID = 0;
         mCostumeInfo.mTableID = 0;
@@ -2844,5 +2844,19 @@ public static class Inlined
     internal static string FUN_024e6d34(long param_1, string param_2)
     {
         return param_1.ToString(param_2, NumberFormatInfo.CurrentInfo);
+    }
+
+    internal static void FUN_01db5c10(ref UI_Sort.MenuData param_1, string param_2, Action param_3)
+    {
+        param_1 = new()
+        {
+            mName = param_2,
+            mCallback = param_3
+        };
+    }
+
+    internal static void FUN_01a25360(ref PvPBattleCharacterInfoStr param_1, EquipmentCostumeStr param_2)
+    {
+        param_1.mCharObj.mEquipmentCostume = param_2;
     }
 }

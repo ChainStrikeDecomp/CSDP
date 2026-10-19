@@ -849,4 +849,68 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
         return;
     }
 
+    public bool isBanChar(CharacterObj DMFICGMCGLO)
+    {
+        bool bVar1;
+        CharacterObj GStack_1b0;
+        CharacterObj GStack_f0;
+
+        GStack_f0 = DMFICGMCGLO;
+        bVar1 = this.isSeasonBan(GStack_f0);
+        if (bVar1)
+        {
+            bVar1 = true;
+        }
+        else
+        {
+            GStack_1b0 = DMFICGMCGLO;
+            bVar1 = this.isUseBanChar(GStack_1b0);
+        }
+        return bVar1;
+    }
+
+    public bool isSeasonBan(CharacterObj DMFICGMCGLO)
+    {
+        int iVar1;
+        TableManager this_00;
+        int index;
+        List<int> pLVar2;
+        CharacterTableStr GStack_108;
+
+        this_00 = TableManager.Instance;
+        GStack_108 = this_00.GetCharacterTable(DMFICGMCGLO.mID);
+        index = 0;
+        do
+        {
+            pLVar2 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+            iVar1 = pLVar2.Count;
+            if ((iVar1) <= (index))
+            {
+                return false;
+            }
+            pLVar2 = this._EGMLNLLINNA_k__BackingField.mBanInfoList;
+            iVar1 = pLVar2[index];
+            index = (index) + (1);
+        } while ((iVar1) != (GStack_108.mCharacterGroupUID));
+        return true;
+    }
+
+    public bool isUseBanChar(CharacterObj DMFICGMCGLO)
+    {
+        int iVar1;
+        int index;
+
+        index = 0;
+        do
+        {
+            iVar1 = this.mBanCharIDList.Count;
+            if ((iVar1) <= (index))
+            {
+                return false;
+            }
+            iVar1 = this.mBanCharIDList[index];
+            index = (index) + (1);
+        } while ((iVar1) != (DMFICGMCGLO.mID));
+        return true;
+    }
 }

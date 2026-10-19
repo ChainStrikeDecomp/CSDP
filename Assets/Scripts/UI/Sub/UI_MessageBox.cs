@@ -523,4 +523,18 @@ public class UI_MessageBox : BaseSubUI
         this.ActiveSubMonstone(false);
         return;
     }
+
+    public void SetCheckBox(bool AEILAEKADPI, string NNAHIDHNOAG)
+    {
+        this.MOKNJOMKKFL.value = AEILAEKADPI;
+        this.GPFIFJNABLJ.text = NNAHIDHNOAG;
+        return;
+    }
+
+    public bool GetToggleValue()
+    {
+        bool bVar1;
+        bVar1 = this.MOKNJOMKKFL.value;
+        return bVar1;
+    }
 }

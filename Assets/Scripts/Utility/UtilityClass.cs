@@ -1864,4 +1864,50 @@ public static class UtilityClass
         }
         return ppSVar6;
     }
+
+    public static CharacterObj ChangeToCharObj(NexusObj MMHECMHAGNH)
+    {
+        int iVar1;
+        int iVar2;
+        TableManager this_01;
+        int[] pIVar3;
+        UserInfo this_00;
+        int iVar6;
+        int[] pIVar8;
+
+        this_01 = TableManager.Instance;
+        var GStack_1b0 = this_01.GetCharacterTable(MMHECMHAGNH.mId);
+        iVar2 = Inlined.FUN_01b27328(MMHECMHAGNH);
+        iVar1 = MMHECMHAGNH.mUid;
+        pIVar3 = new int[7];
+        iVar6 = MMHECMHAGNH.mSkillLevels.Length;
+        if ((0) < (iVar6))
+        {
+            var lVar9 = 8;
+            var lVar7 = 0;
+            do
+            {
+                pIVar8 = MMHECMHAGNH.mSkillLevels;
+                var uVar10 = (lVar9) - (8);
+                pIVar3[(lVar9) + (-(8))] = pIVar8[(lVar9) + (-(8))];
+                if ((5) < (uVar10))
+                {
+                    break;
+                }
+                lVar7 = (lVar9) + (-(7));
+                lVar9 = (lVar9) + (1);
+            } while ((lVar7) < (iVar6));
+        }
+        this_00 = UserInfo.Instance;
+        var local_2c0 = new CharacterObj()
+        { 
+            mChar_type = EPvPCharacterType.NEXUS,
+            mUID = iVar1,
+            mGrade = GStack_1b0.mGrade,
+            mSkillLevels = pIVar3,
+            mLevel = iVar2
+        };
+        local_2c0.mSkillInfoList = this_00.GetSkillInfos(local_2c0);
+        return local_2c0;
+    }
 }

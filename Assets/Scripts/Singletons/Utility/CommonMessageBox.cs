@@ -379,4 +379,39 @@ public class CommonMessageBox : SingletonT<CommonMessageBox>
         }
         return this;
     }
+
+    public CommonMessageBox ShowYesNo_CheckBox(string NIALLLEJJJA, string AACDGMKJPIM, string AHFAENKFOJE, bool EODADNFFEKJ, string LGLOFOELJLN, Action<UI_MessageBox.Action, bool> CLMJEMIFADL)
+    {
+        Vector3 AOBHAHKJLNJ;
+        bool bVar1;
+        UI_MessageBox pUVar2;
+        Vector3 VStack_60;
+
+        var callback = CLMJEMIFADL;
+        this.ShowYesNo(NIALLLEJJJA, AACDGMKJPIM, AHFAENKFOJE, (UI_MessageBox.Action IHDIMAPMCNH) =>
+        {
+            bool arg2;
+            UI_MessageBox this_01;
+
+            var this_00 = callback;
+            this_01 = this.EDFGNHCDMDO;
+            arg2 = this_01.GetToggleValue();
+            this_00.Invoke(IHDIMAPMCNH, arg2);
+            return;
+        });
+        pUVar2 = this.EDFGNHCDMDO;
+        bVar1 = pUVar2 != null;
+        if (bVar1)
+        {
+            pUVar2 = this.EDFGNHCDMDO;
+            VStack_60 = new(0.0f, 72.0f, 0.0f);
+            AOBHAHKJLNJ.z = VStack_60.z;
+            AOBHAHKJLNJ.x = VStack_60.x;
+            AOBHAHKJLNJ.y = VStack_60.y;
+            pUVar2.SetBodyPos(AOBHAHKJLNJ);
+            this.EDFGNHCDMDO.SetCheckBox(EODADNFFEKJ, LGLOFOELJLN);
+            this.EDFGNHCDMDO.SetActive_CheckBox(true);
+        }
+        return this;
+    }
 }
