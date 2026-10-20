@@ -735,7 +735,7 @@ public class UI_Pvp_Defense : Base_UI_Ready
         pTVar2 = pTVar2.Find("Group_Setting/Background/Info_Arrange/MyCharacter_Original");
         pGVar3 = pTVar2.gameObject;
         original = pGVar3.AddComponent<UI_Ready_Arrangement_Slot_MyCharacter>();
-        this_00 = new UI_Ready_Arrangement_Slot_MyCharacter[5, 7];
+        this_00 = new UI_Ready_Arrangement_Slot_MyCharacter[5, 5];
         uVar7 = 0;
         do
         {
