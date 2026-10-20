@@ -67,7 +67,7 @@ public class HttpData_SetPvPBattleDeck : HttpData
             this_01.Add("uid", uStack_12c);
             var GStack_140 = this.MNGPKMKDPNM[index];
             var iStack_144 = GStack_140.mType;
-            this_01.Add("type", iStack_144);
+            this_01.Add("type", (int)iStack_144);
             var GStack_158 = this.MNGPKMKDPNM[index];
             var iStack_15c = GStack_158.mLocation.x;
             if ((this_01) == (null))

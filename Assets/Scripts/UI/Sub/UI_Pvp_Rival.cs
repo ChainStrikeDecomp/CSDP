@@ -19,7 +19,7 @@ public class UI_Pvp_Rival : BaseSubUI
         UI_UPGridReuse this_02;
         UI_UPGridReuse this_04;
 
-        this.Awake();
+        base.Awake();
         pTVar1 = this.transform;
         pTVar1 = pTVar1.Find("TitleBar/Label_TabTitle");
         this_00 = pTVar1.GetComponent<UILabel>();

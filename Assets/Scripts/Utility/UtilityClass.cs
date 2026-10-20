@@ -1903,6 +1903,7 @@ public static class UtilityClass
         { 
             mChar_type = EPvPCharacterType.NEXUS,
             mUID = iVar1,
+            mID = GStack_1b0.mID,
             mGrade = GStack_1b0.mGrade,
             mSkillLevels = pIVar3,
             mLevel = iVar2
