@@ -321,4 +321,119 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         this._JDFAPLAJGEA_k__BackingField.mSeason_result.mBoss_rank_list = this_03;
         return;
     }
+
+    public bool IsValidPos(CharacterObj EANLOPNHBIE, Vector2 POPOPJDMDDO)
+    {
+        ECHAR_ATTACK_RANGE_TYPE GVar1;
+        TableManager pTVar2;
+        CharacterAttackRangeTableStr GStack_128;
+        CharacterTableStr GStack_f8;
+
+        pTVar2 = TableManager.Instance;
+        GStack_f8 = pTVar2.GetCharacterTable(EANLOPNHBIE.mID);
+        pTVar2 = TableManager.Instance;
+        GStack_128 = pTVar2.GetAttackRangeTable(GStack_f8.mAttackRangeTableID);
+        GVar1 = this.GetRangeType(POPOPJDMDDO);
+        return GStack_128.mAttackRangeTypeEnum == GVar1;
+    }
+
+    public GameDefine.ECHAR_ATTACK_RANGE_TYPE GetRangeType(Vector2 AOBHAHKJLNJ)
+    {
+        bool bVar1;
+        ECHAR_ATTACK_RANGE_TYPE GVar2;
+        Vector2 VStack_18;
+
+        VStack_18 = new(2.0f, 0.0f);
+        bVar1 = AOBHAHKJLNJ == VStack_18;
+        if (bVar1)
+        {
+            GVar2 = ECHAR_ATTACK_RANGE_TYPE.ROOK;
+        }
+        else
+        {
+            VStack_18 = new(0.0f, 2.0f);
+            bVar1 = AOBHAHKJLNJ == VStack_18;
+            if (bVar1)
+            {
+                GVar2 = ECHAR_ATTACK_RANGE_TYPE.BISHOP;
+            }
+            else
+            {
+                VStack_18 = new(4.0f, 2.0f);
+                bVar1 = AOBHAHKJLNJ == VStack_18;
+                if (bVar1)
+                {
+                    GVar2 = ECHAR_ATTACK_RANGE_TYPE.KING;
+                }
+                else
+                {
+                    VStack_18 = new(3.0f, 1.0f);
+                    bVar1 = AOBHAHKJLNJ == VStack_18;
+                    if (bVar1)
+                    {
+                        GVar2 = ECHAR_ATTACK_RANGE_TYPE.KNIGHT;
+                    }
+                    else
+                    {
+                        VStack_18 = new(1.0f, 1.0f);
+                        bVar1 = AOBHAHKJLNJ == VStack_18;
+                        GVar2 = ECHAR_ATTACK_RANGE_TYPE.QUEEN;
+                        if (!(bVar1))
+                        {
+                            GVar2 = ECHAR_ATTACK_RANGE_TYPE.NONE;
+                        }
+                    }
+                }
+            }
+        }
+        return GVar2;
+    }
+
+    public void ShowNonvalidPos(ECHAR_ATTACK_RANGE_TYPE EODEHPPLFGM)
+    {
+        bool bVar2;
+        TableManager this_00;
+        string value;
+        UIManager this_01;
+        UI_Ready_Overlap this_02;
+        string ppSVar3;
+
+        value = string.Empty;
+        switch (EODEHPPLFGM)
+        {
+            case ECHAR_ATTACK_RANGE_TYPE.ROOK:
+                this_00 = TableManager.Instance;
+                ppSVar3 = "worldboss_notice_03";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.BISHOP:
+                this_00 = TableManager.Instance;
+                ppSVar3 = "worldboss_notice_01";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.KING:
+                this_00 = TableManager.Instance;
+                ppSVar3 = "worldboss_notice_05";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.KNIGHT:
+                this_00 = TableManager.Instance;
+                ppSVar3 = "worldboss_notice_04";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.QUEEN:
+                this_00 = TableManager.Instance;
+                ppSVar3 = "worldboss_notice_02";
+                break;
+            default:
+                goto LAB_01900cf0;
+        }
+        value = this_00.GetDescription(ppSVar3);
+    LAB_01900cf0:
+        bVar2 = string.IsNullOrEmpty(value);
+        if (bVar2)
+        {
+            return;
+        }
+        this_01 = UIManager.Instance;
+        this_02 = this_01.CreateSubUI(UIManager.eSUB_UI.UI_Ready_Overlap) as UI_Ready_Overlap;
+        this_02.Init(UI_Ready_Overlap.eMessageType.CUSTOM, value);
+        return;
+    }
 }

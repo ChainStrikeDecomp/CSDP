@@ -656,22 +656,20 @@ public class UI_Pvp : BaseMainUI
         TableManager this_02;
         string pSVar9;
         List<EventDelegate> GKMEFHBPPKM;
-        Daily pUVar10;
         int uVar11;
         int uStack_68;
         int uStack_64;
 
-        pUVar10 = this.MLELHAJKDOG;
-        pUVar10.mGoPoints = null;
+        this.MLELHAJKDOG.mGoPoints = null;
         this.MLELHAJKDOG.mGoCheckPoints = null;
         pGVar2 = new GameObject[10];
-        pUVar10.mGoPoints = pGVar2;
+        this.MLELHAJKDOG.mGoPoints = pGVar2;
         pGVar2 = new GameObject[10];
         this.MLELHAJKDOG.mGoCheckPoints = pGVar2;
         uVar11 = 0;
         while (true)
         {
-            if ((pUVar10.mGoPoints.Length) <= (uVar11))
+            if ((this.MLELHAJKDOG.mGoPoints.Length) <= (uVar11))
             {
                 pTVar7 = this.transform;
                 pTVar7 = pTVar7.Find("UI_Pvp_Profile/Data_DailyReward/UI_Pvp_Btn_Reward");
@@ -693,9 +691,9 @@ public class UI_Pvp : BaseMainUI
             pTVar7 = pTVar7.Find(pSVar9);
             pGVar4 = pTVar7.gameObject;
             pGVar2[uVar11] = pGVar4;
-            pGVar2 = pUVar10.mGoPoints;
+            pGVar2 = this.MLELHAJKDOG.mGoPoints;
             UtilityClass.SetActiveSafe(pGVar2[uVar11], false);
-            pGVar2 = pUVar10.mGoPoints;
+            pGVar2 = this.MLELHAJKDOG.mGoPoints;
             if ((pGVar2[uVar11]) == (null))
             {
                 break;

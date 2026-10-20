@@ -152,7 +152,7 @@ public class UI_Pvp_Defense : Base_UI_Ready
         PvPManager this_00;
         List<BattleDeckObj> JAAGCAMDDFL;
 
-        this.ClearSeletedChar();
+        base.ClearSeletedChar();
         this.SetNormalState();
         this_00 = PvPManager.Instance;
         JAAGCAMDDFL = this.GetBattleDeckObjs();

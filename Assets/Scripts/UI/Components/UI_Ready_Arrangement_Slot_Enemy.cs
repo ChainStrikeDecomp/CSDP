@@ -534,4 +534,44 @@ public class UI_Ready_Arrangement_Slot_Enemy : MonoBehaviour
         this.InitChainSkill();
         return;
     }
+
+    public void SetDataGuildWarBoss(CharacterPlacementTableStr PMNDNFFJJIM, Action<int, Vector2, EDIRECTION> OLILNLMFBCB, bool OAEBEAEAGNJ, bool BKDFFAGIAKH)
+    {
+        bool bVar1;
+        TableManager this_00;
+        string BGJPPJGAGKJ;
+        UISprite AFGHGGHIJIN;
+        GameObject pGVar3;
+        CharacterTableStr GStack_3f0;
+        CharacterTableStr GStack_1c0;
+        CharacterTableStr GStack_108;
+
+        pGVar3 = this.FMIGHDHKNDB;
+        UtilityClass.SetActiveSafe(pGVar3, true);
+        this.EnemyTable = PMNDNFFJJIM;
+        this.GGDKKKEJLNG = OLILNLMFBCB;
+        this.PEPKIBHAJFO = OAEBEAEAGNJ;
+        this.AEBLGJOPHCP = BKDFFAGIAKH;
+        this_00 = TableManager.Instance;
+        GStack_1c0 = this_00.GetCharacterTable(PMNDNFFJJIM.mCharacterTableID);
+        GStack_108 = GStack_1c0;
+        GStack_3f0 = GStack_1c0;
+        var auStack_338 = PMNDNFFJJIM;
+        BGJPPJGAGKJ = Helper.GetCharPortraitSprite_1(GStack_3f0, auStack_338.mEquipmentCostume);
+        AFGHGGHIJIN = this.CFKLGCLNNGO;
+        UIUtilityClass.SetSprite(BGJPPJGAGKJ, AFGHGGHIJIN);
+        pGVar3 = this.gameObject;
+        UtilityClass.SetActiveSafe(pGVar3, true);
+        var x = this.KLILFDIPAHP;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            pGVar3 = this.KLILFDIPAHP;
+            var bVar2 = Inlined.FUN_01a25b84(GStack_108);
+            UtilityClass.SetActiveSafe(pGVar3, bVar2);
+        }
+        this.SetChainEnable(false);
+        this.SetChainDisable(false);
+        return;
+    }
 }

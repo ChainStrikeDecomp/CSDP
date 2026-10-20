@@ -198,7 +198,7 @@ public class UI_Ready_Deck_List : BaseSubUI
         this_00 = UIManager.Instance;
         this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Ready_Deck_SettingPopup) as UI_Ready_Deck_SettingPopup;
         this_01.LoadDeckSetting(this.KGHHIFABKDJ, FGNBLEPEEJI, this._NMMHNBOEJIO_k__BackingField, null);
-        this_01.OnClickClose();
+        this.OnClickClose();
         return;
     }
 
@@ -247,7 +247,7 @@ public class UI_Ready_Deck_List : BaseSubUI
         KEAKEJFJFBL = this._NMMHNBOEJIO_k__BackingField;
         HFINEAOMDHN = this.ICDHCEAEDNN[FGNBLEPEEJI];
         this_01.LoadDeckSetting(EOEOFIBDCOI, FGNBLEPEEJI, KEAKEJFJFBL, HFINEAOMDHN);
-        this_01.OnClickClose();
+        this.OnClickClose();
         return;
     }
 

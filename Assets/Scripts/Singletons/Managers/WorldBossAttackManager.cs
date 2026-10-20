@@ -913,4 +913,14 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
         } while ((iVar1) != (DMFICGMCGLO.mID));
         return true;
     }
+
+    public bool IsWorldBossAttackChapter()
+    {
+        GameInfo this_00;
+        ChapterStr GStack_a8;
+
+        this_00 = GameInfo.Instance;
+        GStack_a8 = this_00.CurrentChapter;
+        return (GStack_a8.mType) == ChapterType.World_Boss_Attack;
+    }
 }
