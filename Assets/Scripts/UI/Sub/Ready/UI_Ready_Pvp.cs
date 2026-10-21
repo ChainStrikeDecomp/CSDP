@@ -1984,7 +1984,8 @@ public class UI_Ready_Pvp : Base_UI_Ready
                     this.OKANNJAGFLH.UpdateSlotDatas(this.FKMGCHPHCGI.Length);
                     return;
                 }
-                pGVar8 = EANLOPNHBIE;
+                this.FNFGNLGLPEC = EANLOPNHBIE;
+                pGVar8 = this.FNFGNLGLPEC;
                 var uVar6 = pGVar8.Equals(new CharacterObj());
                 if (!uVar6)
                 {

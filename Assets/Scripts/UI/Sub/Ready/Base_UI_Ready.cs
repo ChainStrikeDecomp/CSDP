@@ -945,25 +945,22 @@ public class Base_UI_Ready : BaseSubUI
     public bool IsOverlap(CharacterObj PFNNHDEAADG, List<CharacterObj> PLMKCJHJENF, bool MKFCAKIMCJO)
     {
         int iVar1;
-        bool uVar4;
         GameInfo this_00;
         TableManager pTVar6;
         int index;
         int iVar7;
         CharacterTableStr GStack_298;
         CharacterObj auStack_1e0;
-        CharacterObj auStack_120;
 
-        auStack_1e0 = new();
-        uVar4 = PFNNHDEAADG.Equals(auStack_1e0);
+        var uVar4 = PFNNHDEAADG.Equals(new CharacterObj());
         if (!uVar4)
         {
             this_00 = GameInfo.Instance;
-            var auStack_1e0_ch = this_00.CurrentChapter;
-            if (auStack_1e0_ch.mAdmission_char != (0))
+            var auStack_1e0_00 = this_00.CurrentChapter;
+            if ((auStack_1e0_00.mAdmission_char) != (0))
             {
                 pTVar6 = TableManager.Instance;
-                var auStack_1e0_ct = pTVar6.GetCharacterTable(PFNNHDEAADG.mID);
+                var auStack_1e0_01 = pTVar6.GetCharacterTable(PFNNHDEAADG.mID);
                 index = 0;
                 iVar7 = 0;
                 do
@@ -971,14 +968,14 @@ public class Base_UI_Ready : BaseSubUI
                     iVar1 = PLMKCJHJENF.Count;
                     if ((iVar1) <= (index))
                     {
-                        return auStack_1e0_ct.mCoopAttackSkill.mSkillMaxLevel <= (iVar7);
+                        return (auStack_1e0_00.mAdmission_char) <= (iVar7);
                     }
                     if (MKFCAKIMCJO)
                     {
                         pTVar6 = TableManager.Instance;
                         auStack_1e0 = PLMKCJHJENF[index];
                         GStack_298 = pTVar6.GetCharacterTable(auStack_1e0.mID);
-                        if ((auStack_1e0_ct.mCharacterGroupUID) == (GStack_298.mCharacterGroupUID))
+                        if ((auStack_1e0_01.mCharacterGroupUID) == (GStack_298.mCharacterGroupUID))
                         {
                             iVar7 = (iVar7) + (1);
                         }
@@ -986,14 +983,14 @@ public class Base_UI_Ready : BaseSubUI
                     else
                     {
                         auStack_1e0 = PLMKCJHJENF[index];
-                        auStack_120 = auStack_1e0;
-                        uVar4 = auStack_120.mUID == PFNNHDEAADG.mUID;
+                        var auStack_120 = auStack_1e0;
+                        uVar4 = Inlined.FUN_024e61bc(auStack_120.mUID, PFNNHDEAADG.mUID);
                         if (!uVar4)
                         {
                             pTVar6 = TableManager.Instance;
                             auStack_1e0 = PLMKCJHJENF[index];
                             GStack_298 = pTVar6.GetCharacterTable(auStack_1e0.mID);
-                            if ((auStack_1e0_ct.mCharacterGroupUID) == (GStack_298.mCharacterGroupUID))
+                            if ((auStack_1e0_01.mCharacterGroupUID) == (GStack_298.mCharacterGroupUID))
                             {
                                 iVar7 = (iVar7) + (1);
                             }

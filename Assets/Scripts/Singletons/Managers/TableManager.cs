@@ -21344,7 +21344,7 @@ Load_LocalTableData_Binary_Top:
         VVar2 = pVVar1;
         var local_810 = auStack_230;
         var GStack_5e8 = local_810;
-        BattleUtility.GetReversePosition(VVar2, GStack_5e8);
+        VVar2 = BattleUtility.GetReversePosition(VVar2, GStack_5e8);
         var uVar13 = Inlined.FUN_01b27328(local_260);
         pLVar19 = new();
         pLVar19.Clear();
@@ -21389,8 +21389,8 @@ Load_LocalTableData_Binary_Top:
             mIsNexus = true,
             mEnchantLevel = 0,
             mCharacterTableID = iVar12,
-            mStartPositionX = fVar29,
-            mStartPositionY = fVar30,
+            mStartPositionX = VVar2.x,
+            mStartPositionY = VVar2.y,
             mLevel = uVar13,
             mNormalSkillLevelList = pLVar19,
             mNexusBuffDictionary = pDVar18,
@@ -21401,7 +21401,15 @@ Load_LocalTableData_Binary_Top:
             mNexusStatLevel_CriticalRate = OVar34,
             mNexusStatLevel_CriticalDamageRate = OVar35,
             mNexusStatLevel_SpellResistanceRate = OVar36,
-            mAddEquipmentSkillTableIDList = pLVar17
+            mAddEquipmentSkillTableIDList = pLVar17,
+            mAddEquipmentStat_HP = 0,
+            mAddEquipmentStat_Attack = 0,
+            mAddEquipmentStat_CoopAttack = 0,
+            mAddEquipmentStat_CriticalDamageRate = 0,
+            mAddEquipmentStat_CriticalRate = 0,
+            mAddEquipmentStat_Defense = 0,
+            mAddEquipmentStat_SpellHitRate = 0,
+            mAddEquipmentStat_SpellResistanceRate = 0
         };
         this_01.Add(local_1e8_02);
         index = 0;
@@ -21442,7 +21450,7 @@ Load_LocalTableData_Binary_Top:
             VVar2.x = local_1e8_03.mDeckLocation.mLocation.x;
             local_810 = auStack_230;
             var GStack_a78 = local_810;
-            BattleUtility.GetReversePosition(VVar2, GStack_a78);
+            VVar2 = BattleUtility.GetReversePosition(VVar2, GStack_a78);
             GStack_6f8 = OHJMHFMPHOJ.mCharacterInfos[index];
             iVar4 = GStack_6f8.mCharObj.mLevel;
             pLVar19 = new();
@@ -21518,8 +21526,8 @@ Load_LocalTableData_Binary_Top:
                 mUltimate_Transcendence_Level = uVar3,
                 mEnchantLevel = iVar15,
                 mPartyTypeEnum = uVar24,
-                mStartPositionX = iVar14_00,
-                mStartPositionY = fVar29,
+                mStartPositionX = VVar2.x,
+                mStartPositionY = VVar2.y,
                 mIsActiveLeaderSkill = bVar11,
                 mNormalSkillLevelList = pLVar19,
                 mChainSkillLevelList = this_00,
@@ -21529,7 +21537,15 @@ Load_LocalTableData_Binary_Top:
                 mCollectionEffectApplyStatTypeEnum = uVar5,
                 mCollectionEffectApplyCount = iVar16,
                 mAddEquipmentSkillTableIDList = pLVar17,
-                mEquipmentCostume = local_aa0
+                mEquipmentCostume = local_aa0,
+                mAddEquipmentStat_HP = 0,
+                mAddEquipmentStat_Attack = 0,
+                mAddEquipmentStat_CoopAttack = 0,
+                mAddEquipmentStat_CriticalDamageRate = 0,
+                mAddEquipmentStat_CriticalRate = 0,
+                mAddEquipmentStat_Defense = 0,
+                mAddEquipmentStat_SpellHitRate = 0,
+                mAddEquipmentStat_SpellResistanceRate = 0
             };
             this_01.Add(local_1e8_04);
             index = (index) + (1);
