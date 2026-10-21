@@ -3185,7 +3185,7 @@ public class UI_Battle : BaseMainUI
                     //pBVar25 = pGVar23.mHonorPoint;
                     pPVar21.mPrevHonorPoint = pGVar23.mHonorPoint;
                     pUVar30 = NetworkManager.Instance;
-                    // TODO: this is wrong but i don't really understand why.
+                    // the behaviour of this is weird. maybe it was different before. right now both of these are set based on enemy nexus dying.
                     bVar4 = this.IsNexusDie(pBVar25);
                     IJKCPKGAIEF = this.IsNexusDie(pBVar25);
                     bVar3 = this.BECLONGMKLB;

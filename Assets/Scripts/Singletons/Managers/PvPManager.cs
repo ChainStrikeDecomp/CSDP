@@ -618,6 +618,7 @@ public class PvPManager : MonoSingletonT<PvPManager>
                         var aGStack_5e8 = auStack_2f0;
                         auStack_1b0_00.mIndex = 0;
                         auStack_1b0_00.mGuild_name = null;
+                        auStack_1b0_00.mUser_id = iVar4;
                         auStack_1b0_00.mCharacterInfos = this_03;
                         auStack_1b0_00.mNexusInfo = auStack_2f0;
                         this_01.Add(auStack_1b0_00);

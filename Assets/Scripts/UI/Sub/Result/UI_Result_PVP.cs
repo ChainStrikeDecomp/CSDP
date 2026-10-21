@@ -1449,8 +1449,8 @@ public class UI_Result_PVP : Base_UI_Result
                 UtilityClass.SetActiveSafe(pGVar14, false);
                 pUVar18 = new UISprite[6];
                 uVar22 = 0;
+                pUVar12[uVar24].mSpGrades = pUVar18;
                 ppUVar21 = pUVar12[uVar24].mSpGrades;
-                ppUVar21 = pUVar18;
                 while (true)
                 {
                     if ((ppUVar21.Length) <= (uVar22))

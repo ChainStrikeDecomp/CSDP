@@ -1962,7 +1962,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
                         pLVar31 = new();
                         local_710.mCostumeInfo = new();
                         local_710.mEquipmentList = pLVar31;
-                        local_710.mNormalStat = new();
+                        local_710.mNormalStat = BattlePawnStatStr.New();
                         pTVar45 = TableManager.Instance;
                         local_390 = this_01[iVar26];
                         iVar16 = pTVar45.GetNexusAttack(bVar8, local_390.mNexusObj.mAttack_level);
