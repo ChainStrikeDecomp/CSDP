@@ -681,8 +681,8 @@ public class PvPManager : MonoSingletonT<PvPManager>
         this_00 = UIManager.Instance;
         this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Loading_Server);
         GStack_168 = this.ParseBattleInfo(GDCDAPAAKAG);
+        this._JJICOIFNMMB_k__BackingField = GStack_168;
         pGVar1 = this._JJICOIFNMMB_k__BackingField;
-        pGVar1 = GStack_168;
         pUVar4 = UIManager.Instance;
         this_01 = pUVar4.GetCurrentMainUI() as UI_Pvp;
         var aGStack_1f0 = pGVar1;

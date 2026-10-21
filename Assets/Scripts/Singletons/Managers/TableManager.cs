@@ -7729,35 +7729,43 @@ Load_LocalTableData_Binary_Top:
                             pLVar18.Add(item);
                             iVar23 = (iVar23) + (1);
                         } while ((iVar23) != (5));
-                        auStack_1e8 = new();
-                        auStack_1e8.mPartyTypeEnum = (EPARTY_TYPE)iVar11;
-                        auStack_1e8.mNexusBuffDictionary = null;
-                        auStack_1e8.mTableID = key;
-                        auStack_1e8.mSlotNumber = iVar5;
-                        auStack_1e8.mCharacterTableID = iVar6;
-                        auStack_1e8.mStartPositionX = iVar7;
-                        auStack_1e8.mStartPositionY = iVar8;
-                        auStack_1e8.mStartRotationEnum = (EDIRECTION)iVar15;
-                        auStack_1e8.mLevel = iVar9;
-                        auStack_1e8.mIsActiveLeaderSkill = (iVar10) != (0);
-                        auStack_1e8.mLeaderSkillLevel = iVar12;
-                        auStack_1e8.mNormalSkillLevelList = pLVar17;
-                        auStack_1e8.mUltimate_Transcendence_Level = iVar14;
-                        auStack_1e8.mChainSkillLevelList = pLVar18;
-                        auStack_1e8.mEquipmentList = pLVar19;
-                        auStack_1e8.mCollectionEffectApplyStatTypeEnum = 0;
-                        auStack_1e8.mCollectionEffectApplyCount = 0;
-                        auStack_1e8.mEquipmentCostume = new();
-                        auStack_1e8.mAddEquipmentSkillTableIDList = pLVar20;
-                        auStack_1e8.mMultiHPCount = iVar13;
-                        auStack_1e8.mAddEquipmentStat_SpellResistanceRate = OVar36;
-                        auStack_1e8.mAddEquipmentStat_SpellHitRate = OVar35;
-                        auStack_1e8.mAddEquipmentStat_CriticalDamageRate = OVar34;
-                        auStack_1e8.mAddEquipmentStat_CriticalRate = OVar33;
-                        auStack_1e8.mAddEquipmentStat_CoopAttack = OVar32;
-                        auStack_1e8.mAddEquipmentStat_HP = OVar31;
-                        auStack_1e8.mAddEquipmentStat_Defense = OVar30;
-                        auStack_1e8.mAddEquipmentStat_Attack = OVar29;
+                        auStack_1e8 = new()
+                        {
+                            mPartyTypeEnum = (EPARTY_TYPE)iVar11,
+                            mNexusBuffDictionary = null,
+                            mTableID = key,
+                            mSlotNumber = iVar5,
+                            mCharacterTableID = iVar6,
+                            mStartPositionX = iVar7,
+                            mStartPositionY = iVar8,
+                            mStartRotationEnum = (EDIRECTION)iVar15,
+                            mLevel = iVar9,
+                            mIsActiveLeaderSkill = (iVar10) != (0),
+                            mLeaderSkillLevel = iVar12,
+                            mNormalSkillLevelList = pLVar17,
+                            mUltimate_Transcendence_Level = iVar14,
+                            mChainSkillLevelList = pLVar18,
+                            mEquipmentList = pLVar19,
+                            mCollectionEffectApplyStatTypeEnum = 0,
+                            mCollectionEffectApplyCount = 0,
+                            mEquipmentCostume = new(),
+                            mAddEquipmentSkillTableIDList = pLVar20,
+                            mMultiHPCount = iVar13,
+                            mAddEquipmentStat_SpellResistanceRate = OVar36,
+                            mAddEquipmentStat_SpellHitRate = OVar35,
+                            mAddEquipmentStat_CriticalDamageRate = OVar34,
+                            mAddEquipmentStat_CriticalRate = OVar33,
+                            mAddEquipmentStat_CoopAttack = OVar32,
+                            mAddEquipmentStat_HP = OVar31,
+                            mAddEquipmentStat_Defense = OVar30,
+                            mAddEquipmentStat_Attack = OVar29,
+                            mNexusStatLevel_Attack = 0,
+                            mNexusStatLevel_CriticalDamageRate = 0,
+                            mNexusStatLevel_CriticalRate = 0,
+                            mNexusStatLevel_Defense = 0,
+                            mNexusStatLevel_HP = 0,
+                            mNexusStatLevel_SpellResistanceRate = 0
+                        };
                         pLStack_438.Add(auStack_1e8);
                         this.MMJLINNLMFC[key] = GVar28;
                     }
@@ -7880,35 +7888,43 @@ Load_LocalTableData_Binary_Top:
                         } while ((iVar23) != (5));
                         GVar28 = new();
                         GVar28.mTableID = key;
-                        auStack_1e8 = new();
-                        auStack_1e8.mPartyTypeEnum = (EPARTY_TYPE)iVar11;
-                        auStack_1e8.mStartRotationEnum = (EDIRECTION)uStack_4e8;
-                        auStack_1e8.mNexusBuffDictionary = null;
-                        auStack_1e8.mTableID = key;
-                        auStack_1e8.mSlotNumber = iVar5;
-                        auStack_1e8.mCharacterTableID = iVar6;
-                        auStack_1e8.mStartPositionX = iVar7;
-                        auStack_1e8.mStartPositionY = iVar8;
-                        auStack_1e8.mLevel = iVar9;
-                        auStack_1e8.mIsActiveLeaderSkill = (iVar10) != (0);
-                        auStack_1e8.mLeaderSkillLevel = iVar15;
-                        auStack_1e8.mNormalSkillLevelList = pLVar17;
-                        auStack_1e8.mUltimate_Transcendence_Level = iVar13;
-                        auStack_1e8.mChainSkillLevelList = pLVar18;
-                        auStack_1e8.mEquipmentList = pLVar19;
-                        auStack_1e8.mCollectionEffectApplyStatTypeEnum = 0;
-                        auStack_1e8.mCollectionEffectApplyCount = 0;
-                        auStack_1e8.mEquipmentCostume = new();
-                        auStack_1e8.mAddEquipmentSkillTableIDList = pLVar20;
-                        auStack_1e8.mMultiHPCount = iVar12;
-                        auStack_1e8.mAddEquipmentStat_SpellResistanceRate = OVar37;
-                        auStack_1e8.mAddEquipmentStat_SpellHitRate = OVar35;
-                        auStack_1e8.mAddEquipmentStat_CriticalDamageRate = OVar34;
-                        auStack_1e8.mAddEquipmentStat_CriticalRate = OVar33;
-                        auStack_1e8.mAddEquipmentStat_CoopAttack = OVar32;
-                        auStack_1e8.mAddEquipmentStat_HP = OVar31;
-                        auStack_1e8.mAddEquipmentStat_Defense = OVar30;
-                        auStack_1e8.mAddEquipmentStat_Attack = OVar29;
+                        auStack_1e8 = new()
+                        {
+                            mPartyTypeEnum = (EPARTY_TYPE)iVar11,
+                            mStartRotationEnum = (EDIRECTION)uStack_4e8,
+                            mNexusBuffDictionary = null,
+                            mTableID = key,
+                            mSlotNumber = iVar5,
+                            mCharacterTableID = iVar6,
+                            mStartPositionX = iVar7,
+                            mStartPositionY = iVar8,
+                            mLevel = iVar9,
+                            mIsActiveLeaderSkill = (iVar10) != (0),
+                            mLeaderSkillLevel = iVar15,
+                            mNormalSkillLevelList = pLVar17,
+                            mUltimate_Transcendence_Level = iVar13,
+                            mChainSkillLevelList = pLVar18,
+                            mEquipmentList = pLVar19,
+                            mCollectionEffectApplyStatTypeEnum = 0,
+                            mCollectionEffectApplyCount = 0,
+                            mEquipmentCostume = new(),
+                            mAddEquipmentSkillTableIDList = pLVar20,
+                            mMultiHPCount = iVar12,
+                            mAddEquipmentStat_SpellResistanceRate = OVar37,
+                            mAddEquipmentStat_SpellHitRate = OVar35,
+                            mAddEquipmentStat_CriticalDamageRate = OVar34,
+                            mAddEquipmentStat_CriticalRate = OVar33,
+                            mAddEquipmentStat_CoopAttack = OVar32,
+                            mAddEquipmentStat_HP = OVar31,
+                            mAddEquipmentStat_Defense = OVar30,
+                            mAddEquipmentStat_Attack = OVar29,
+                            mNexusStatLevel_Attack = 0,
+                            mNexusStatLevel_CriticalDamageRate = 0,
+                            mNexusStatLevel_CriticalRate = 0,
+                            mNexusStatLevel_Defense = 0,
+                            mNexusStatLevel_HP = 0,
+                            mNexusStatLevel_SpellResistanceRate = 0
+                        };
                         this_01.Add(auStack_1e8);
                         GVar28.mCharacterPlacementList = this_01;
                         this.MMJLINNLMFC.Add(key, GVar28);

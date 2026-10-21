@@ -43,7 +43,7 @@ public class UI_Combination : BaseMainUI
     private GameObject IHOKKNJMEPH;
     private UISprite JBJPPBKHBLI;
     private GameObject EGIADEKGHIB;
-    private GameObject GDOECNAGGFK;
+    public GameObject GDOECNAGGFK;
     private GameDefine.DamageScreenFlashStr BJAIMBPKNJP;
     private UI_Screen_Flash CKNDHLGGLNC;
     private readonly int HFELBABFDEE;
@@ -1775,6 +1775,55 @@ public class UI_Combination : BaseMainUI
         BGPFPBHEKJL = this.CKNDHLGGLNC.gameObject;
         UtilityClass.SetActiveSafe(BGPFPBHEKJL, true);
         this.CKNDHLGGLNC.DoFade(FLPFOMNADLJ, MJAFHDDBMID, BEJJHEMFKDB, EBABLLOEBML, DAJPGGGHDHI);
+        return;
+    }
+
+    public void PlayVFXTutorial(bool PDDAFEAEAKA)
+    {
+        int iVar1;
+        bool bVar2;
+        string n;
+        Transform pTVar3;
+        TweenScale this_00;
+        TweenAlpha this_01;
+        GameObject BGPFPBHEKJL;
+        GameObject x;
+        int iVar4;
+        float fVar5;
+        int iStack_74;
+
+        BGPFPBHEKJL = this.GDOECNAGGFK;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, PDDAFEAEAKA);
+        x = this.GDOECNAGGFK;
+        bVar2 = x != null;
+        if ((bVar2) && (PDDAFEAEAKA))
+        {
+            iVar4 = 0;
+            do
+            {
+                iVar1 = (iVar4) + (1);
+                iStack_74 = iVar1;
+                n = UtilityClass.StrFormat("Brim_{0}", iStack_74);
+                pTVar3 = this.GDOECNAGGFK.transform;
+                pTVar3 = pTVar3.Find(n);
+                this_00 = pTVar3.GetComponent<TweenScale>();
+                pTVar3 = this.GDOECNAGGFK.transform;
+                pTVar3 = pTVar3.Find(n);
+                this_01 = pTVar3.GetComponent<TweenAlpha>();
+                fVar5 = ((iVar4) * (0.3f)) + (0.1f);
+                this_00.duration = 0.35f;
+                this_00.delay = fVar5;
+                this_00.ignoreTimeScale = true;
+                this_00.ResetToBeginning();
+                this_00.PlayForward();
+                this_01.duration = 0.35f;
+                this_01.delay = fVar5;
+                this_01.ignoreTimeScale = true;
+                this_01.ResetToBeginning();
+                this_01.PlayForward();
+                iVar4 = iVar1;
+            } while ((iVar1) != (5));
+        }
         return;
     }
 }

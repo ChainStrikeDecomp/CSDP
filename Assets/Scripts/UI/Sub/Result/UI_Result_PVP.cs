@@ -1428,8 +1428,8 @@ public class UI_Result_PVP : Base_UI_Result
                 pSVar11 = UtilityClass.StrFormat("Base/Group_Info/Group_Character/Portrait{0}", local_64);
                 pTVar2 = NFIPLOKHHHN.Find(pSVar11);
                 pGVar14 = pTVar2.gameObject;
+                pUVar12[uVar24].mGo = pGVar14;
                 ppGVar23 = pUVar12[uVar24].mGo;
-                ppGVar23 = pGVar14;
                 pTVar16 = pTVar2.Find("base/Character/Image");
                 pUVar17 = pTVar16.GetComponent<UISprite>();
                 pUVar12[uVar24].mSpChar = pUVar17;

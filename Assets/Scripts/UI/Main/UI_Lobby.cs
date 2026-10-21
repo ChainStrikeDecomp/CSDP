@@ -6615,4 +6615,77 @@ public class UI_Lobby : BaseMainUI
             return;
         }
     }
+
+    public void PlayVFXTutorial(bool PDDAFEAEAKA)
+    {
+        bool bVar1;
+        GameInfo this_00;
+        Transform pTVar2;
+        TweenScale pUVar3;
+        TweenAlpha pUVar4;
+        GameObject pGVar5;
+        GameObject x;
+
+        pGVar5 = this.FEGDKBDAPII;
+        if (PDDAFEAEAKA)
+        {
+            bVar1 = false;
+        }
+        else
+        {
+            this_00 = GameInfo.Instance;
+            bVar1 = this_00.IsClearedStage(this.NPCIEIPAICK, true);
+            bVar1 = !bVar1;
+        }
+        pGVar5.SetActive(bVar1);
+        pGVar5 = this.GDOECNAGGFK;
+        UtilityClass.SetActiveSafe(pGVar5, PDDAFEAEAKA);
+        x = this.GDOECNAGGFK;
+        bVar1 = x != null;
+        if ((!(bVar1)) || (!(PDDAFEAEAKA)))
+        {
+            return;
+        }
+        pGVar5 = this.GDOECNAGGFK;
+        UtilityClass.SetActiveSafe(pGVar5, true);
+        pTVar2 = this.GDOECNAGGFK.transform;
+        pTVar2 = pTVar2.Find("Brim_Ring_Quest");
+        pUVar3 = pTVar2.GetComponent<TweenScale>();
+        pTVar2 = this.GDOECNAGGFK.transform;
+        pTVar2 = pTVar2.Find("Brim_Ring_Quest");
+        pUVar4 = pTVar2.GetComponent<TweenAlpha>();
+        pUVar3.delay = 0.25f;
+        pUVar3.duration = 0.35f;
+        pUVar3.ignoreTimeScale = true;
+        pUVar3.ResetToBeginning();
+        pUVar3.PlayForward();
+        pUVar4.delay = 0.25f;
+        pUVar4.duration = 0.35f;
+        pUVar4.ignoreTimeScale = true;
+        pUVar4.ResetToBeginning();
+        pUVar4.PlayForward();
+        pTVar2 = this.GDOECNAGGFK.transform;
+        pTVar2 = pTVar2.Find("Brim_Ring_Challenge");
+        pUVar3 = pTVar2.GetComponent<TweenScale>();
+        pTVar2 = this.GDOECNAGGFK.transform;
+        pTVar2 = pTVar2.Find("Brim_Ring_Challenge");
+        pUVar4 = pTVar2.GetComponent<TweenAlpha>();
+        if ((pUVar3) != (null))
+        {
+            pUVar3.delay = 0.75f;
+            pUVar3.duration = 0.35f;
+            pUVar3.ignoreTimeScale = true;
+            pUVar3.ResetToBeginning();
+            pUVar3.PlayForward();
+            if ((pUVar4) != (null))
+            {
+                pUVar4.delay = 0.75f;
+                pUVar4.duration = 0.35f;
+                pUVar4.ignoreTimeScale = true;
+                pUVar4.ResetToBeginning();
+                pUVar4.PlayForward();
+                return;
+            }
+        }
+    }
 }

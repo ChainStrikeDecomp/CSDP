@@ -1761,6 +1761,7 @@ public class GameInfo : SingletonT<GameInfo>
         var s = local_a0.mDungeonUniqueID;
         iVar2 = local_a0.mBestTurnCount;
         iVar3 = local_a0.mRank;
+        var uVar1 = local_a0.mEndTime;
         bVar6 = this.EEPHANMAIAA.ContainsKey(this._IFIBMNKBJKJ_k__BackingField.mID);
         this_00 = this.EEPHANMAIAA;
         key = this._IFIBMNKBJKJ_k__BackingField.mID;
@@ -1779,6 +1780,7 @@ public class GameInfo : SingletonT<GameInfo>
             key = this._IFIBMNKBJKJ_k__BackingField.mID;
         }
         local_a0.mDungeonUniqueID = s;
+        local_a0.mEndTime = uVar1;
         this_00[key] = local_a0;
         return;
     }

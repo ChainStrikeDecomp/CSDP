@@ -3419,7 +3419,124 @@ namespace Tutorial
 
                 public override void Execute()
                 {
-                    throw new NotImplementedException();
+                    bool bVar3;
+                    int iVar4;
+                    string pSVar8;
+                    UIManager pUVar9;
+                    UI_Combination this_00;
+                    UI_Combination pBVar10;
+                    UI_Nexus_Setting this_01;
+                    UI_Lobby this_02;
+                    UI_Guild_Battle_Background this_03;
+                    UI_Guild_Battle_Ready_Defence this_04;
+                    UI_Lobby x;
+                    UI_Nexus_Setting pBVar11;
+                    object value;
+
+                    bVar3 = this.IsBattleInGame();
+                    if (bVar3)
+                    {
+                        return;
+                    }
+                    value = this.LNENGBAHBKI;
+                    pSVar8 = Convert.ToString(value);
+                    bVar3 = string.IsNullOrEmpty(pSVar8);
+                    if (!(bVar3))
+                    {
+                        iVar4 = Convert.ToInt32(pSVar8);
+                        switch (iVar4)
+                        {
+                            case 1:
+                                pUVar9 = UIManager.Instance;
+                                pBVar10 = pUVar9.GetCurrentMainUI() as UI_Combination;
+                                bVar3 = pBVar10 != null;
+                                if (!(bVar3))
+                                {
+                                    return;
+                                }
+                                pBVar10.PlayVFXTutorial(true);
+                                return;
+                            case 2:
+                                pUVar9 = UIManager.Instance;
+                                pBVar11 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Nexus_Setting) as UI_Nexus_Setting;
+                                bVar3 = pBVar11 != null;
+                                if (!(bVar3))
+                                {
+                                    return;
+                                }
+                                pBVar11.PlayVFXTutorial(true);
+                                return;
+                            case 3:
+                                pUVar9 = UIManager.Instance;
+                                x = pUVar9.GetCurrentMainUI() as UI_Lobby;
+                                bVar3 = x != null;
+                                if (!(bVar3))
+                                {
+                                    return;
+                                }
+                                x.PlayVFXTutorial(true);
+                                return;
+                            case 4:
+                                pUVar9 = UIManager.Instance;
+                                var pBVar11_00 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Guild_Battle_Background) as UI_Guild_Battle_Background;
+                                bVar3 = pBVar11_00 != null;
+                                if (!(bVar3))
+                                {
+                                    return;
+                                }
+                                pBVar11_00.PlayVFXTutorial(true);
+                                return;
+                            case 5:
+                                pUVar9 = UIManager.Instance;
+                                this_04 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Guild_Battle_Ready_Defence) as UI_Guild_Battle_Ready_Defence;
+                                bVar3 = this_04 != null;
+                                if (!(bVar3))
+                                {
+                                    return;
+                                }
+                                bVar3 = true;
+                                this_04.PlayVFXTutorial(bVar3);
+                                return;
+                        }
+                    }
+                    pUVar9 = UIManager.Instance;
+                    this_00 = pUVar9.GetCurrentMainUI() as UI_Combination;
+                    bVar3 = this_00 != null;
+                    if (bVar3)
+                    {
+                        this_00.PlayVFXTutorial(false);
+                    }
+                    pUVar9 = UIManager.Instance;
+                    this_01 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Nexus_Setting) as UI_Nexus_Setting;
+                    bVar3 = this_01 != null;
+                    if (bVar3)
+                    {
+                        this_01.PlayVFXTutorial(false);
+                    }
+                    pUVar9 = UIManager.Instance;
+                    this_02 = pUVar9.GetCurrentMainUI() as UI_Lobby;
+                    bVar3 = this_02 != null;
+                    if (bVar3)
+                    {
+                        this_02.PlayVFXTutorial(false);
+                    }
+                    pUVar9 = UIManager.Instance;
+                    this_03 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Guild_Battle_Background) as UI_Guild_Battle_Background;
+                    bVar3 = this_03 != null;
+                    if (bVar3)
+                    {
+                        this_03.PlayVFXTutorial(false);
+                    }
+                    pUVar9 = UIManager.Instance;
+                    this_04 = pUVar9.GetSubUI(UIManager.eSUB_UI.UI_Guild_Battle_Ready_Defence) as UI_Guild_Battle_Ready_Defence;
+                    bVar3 = this_04 != null;
+                    if (!(bVar3))
+                    {
+                        return;
+                    }
+                    bVar3 = false;
+                    this_04.PlayVFXTutorial(bVar3);
+                    return;
                 }
             }
             class TuAction_Select_Representative : TuAction
