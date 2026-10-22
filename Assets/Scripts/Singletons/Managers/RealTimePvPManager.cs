@@ -750,4 +750,9 @@ public class RealTimePvPManager : MonoSingletonT<RealTimePvPManager>
     {
         throw new NotImplementedException();
     }
+
+    internal void RequestFriendShipBattle(long mUserId, string mUserGlobalId, FRIENDLY_PVP_TYPE nORMAL)
+    {
+        throw new NotImplementedException();
+    }
 }

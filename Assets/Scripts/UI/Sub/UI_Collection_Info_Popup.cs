@@ -554,8 +554,8 @@ public class UI_Collection_Info_Popup : BaseSubUI
             {
                 this.JGFBBHBALBD = null;
             }
+            this.JGFBBHBALBD = this_01;
             ppUVar36 = this.JGFBBHBALBD;
-            ppUVar36 = this_01;
             this_01.Init();
             pTVar8 = this.JJMOAMBLDHO.Find("Group_Skill/ToolTipPosition");
             pTVar26 = ppUVar36.transform;

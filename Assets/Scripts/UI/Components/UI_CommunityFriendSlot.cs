@@ -981,7 +981,11 @@ public class UI_CommunityFriendSlot : MonoBehaviour
 
     public void BattleAction()
     {
-        throw new NotImplementedException();
+        RealTimePvPManager this_00;
+
+        this_00 = RealTimePvPManager.Instance;
+        this_00.RequestFriendShipBattle(this._JEOICOLDJFO_k__BackingField.mUserId, this._JEOICOLDJFO_k__BackingField.mUserGlobalId, FRIENDLY_PVP_TYPE.FRIEND);
+        return;
     }
 
     public void CancelAction()

@@ -5775,4 +5775,24 @@ public class UserInfo : SingletonT<UserInfo>
             index = (index) + (1);
         }
     }
+
+    public void AddChatBlockUser(long NCBKBOGDOJO)
+    {
+        this.IDGBDFKDMCJ.Add(NCBKBOGDOJO);
+        return;
+    }
+
+    public void RemoveChatBlockUser(long NCBKBOGDOJO)
+    {
+        bool bVar1;
+
+        bVar1 = this.IDGBDFKDMCJ.Contains(NCBKBOGDOJO);
+        if (!(bVar1))
+        {
+            return;
+        }
+        this.IDGBDFKDMCJ.Remove(NCBKBOGDOJO);
+        return;
+    }
+
 }
