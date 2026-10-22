@@ -6688,4 +6688,16 @@ public class UI_Lobby : BaseMainUI
             }
         }
     }
+
+    public void OnLeftMouseDown(Vector3 AOBHAHKJLNJ)
+    {
+        float fVar1;
+
+        this.KEIAEFOPMNP.x = AOBHAHKJLNJ.x;
+        this.KEIAEFOPMNP.y = AOBHAHKJLNJ.y;
+        this.KEIAEFOPMNP.z = AOBHAHKJLNJ.z;
+        fVar1 = Time.realtimeSinceStartup;
+        this.GPPDCAOMAPI = fVar1;
+        return;
+    }
 }

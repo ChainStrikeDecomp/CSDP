@@ -74,7 +74,7 @@ public class UI_Lobby_BackGroundCameraScroll : MonoBehaviour
             }
         }
         iVar4 = Input.touchCount;
-        if ((iVar4) < (1))
+        if ((iVar4) < (1) && !Input.GetMouseButton(0))
         {
             this.EKJHABHFJLN.z = 0.0f;
             bVar3 = this.IsAbleScroll();
@@ -486,6 +486,21 @@ public class UI_Lobby_BackGroundCameraScroll : MonoBehaviour
         HGPMCBFANHG.y = fVar3;
         HGPMCBFANHG.z = VVar5.z;
         this.UpdateGroupContents();
+        return;
+    }
+
+    public bool GetMouseButton()
+    {
+        int iVar1;
+        iVar1 = Input.touchCount;
+        return (0) < (iVar1);
+    }
+
+    public void OnLeftMouseDown(Vector3 AOBHAHKJLNJ)
+    {
+        this.EKJHABHFJLN.x = AOBHAHKJLNJ.x;
+        this.EKJHABHFJLN.y = AOBHAHKJLNJ.y;
+        this.EKJHABHFJLN.z = AOBHAHKJLNJ.z;
         return;
     }
 }
