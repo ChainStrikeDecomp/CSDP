@@ -261,7 +261,12 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         pTVar2 = TableManager.Instance;
         GVar10 = pTVar2.GetGameInfo(0x186a3, 0);
         pUVar3 = UserInfo.Instance;
-        var auStack_168 = pUVar3.GetCharObj(GVar10.mValue01);
+        // note: in the source game each player has their own character UIDs (so each player's UIDs start at 1, 2, etc)
+        // in CSPS character UIDs are GLOBALLY unique, and this check below does NOT work.
+        // so it's been replaced with an alternate way to get the character.
+        // (same process below as well)
+        //var auStack_168 = pUVar3.GetCharObj(GVar10.mValue01);
+        var auStack_168 = pUVar3.GetCharObjs().First(x => x.mID == 159044);
         var GStack_228 = auStack_168;
         uVar4 = Inlined.FUN_01a25264(GStack_228);
         iVar1 = GStack_228.mID;
@@ -285,7 +290,8 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
             }
         }
         pUVar3 = UserInfo.Instance;
-        auStack_168 = pUVar3.GetCharObj(1);
+        //auStack_168 = pUVar3.GetCharObj(1);
+        auStack_168 = pUVar3.GetCharObjs().First(x => x.mID == 158043);
         var GStack_328 = auStack_168;
         uVar4 = Inlined.FUN_01a25264(GStack_328);
         iVar1 = GStack_328.mID;
@@ -370,7 +376,11 @@ public class UPTutorialManager : MonoSingletonT<UPTutorialManager>
         pTVar2 = TableManager.Instance;
         GVar12 = pTVar2.GetGameInfo(0x186a3, 0);
         pUVar4 = UserInfo.Instance;
-        auStack_168 = pUVar4.GetCharObj(GVar12.mValue01);
+        // note: in the source game each player has their own character UIDs (so each player's UIDs start at 1, 2, etc)
+        // in CSPS character UIDs are GLOBALLY unique, and this check below does NOT work.
+        // so it's been replaced with an alternate way to get the character.
+        //auStack_168 = pUVar4.GetCharObj(GVar12.mValue01);
+        auStack_168 = pUVar4.GetCharObjs().First(x => x.mID == aiStack_458);
         iStack_228 = auStack_168;
         uVar7 = Inlined.FUN_01a25264(iStack_228);
         if (uVar7 && (((iStack_228.mID) == (LCGDOCKGKMG)) || ((iStack_228.mID) == (0x26d3a))))
