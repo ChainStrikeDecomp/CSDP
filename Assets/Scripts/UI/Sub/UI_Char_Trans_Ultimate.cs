@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -25,9 +26,10 @@ public class UI_Char_Trans_Ultimate : BaseSubUI
     private Effect MOLCDOICJMO;
     private bool APHKNKIECDM;
 
-    internal void OffSlotActivation()
+    public void OffSlotActivation()
     {
-        throw new NotImplementedException();
+        this.BIEPMBNKOLB.SetActivation(false);
+        return;
     }
 
     public struct Material
@@ -155,34 +157,266 @@ public class UI_Char_Trans_Ultimate : BaseSubUI
         }
     }
 
-    private void ShowSelectedMatList()
+    public void ShowSelectedMatList()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        bVar1 = this.OKJNIBNOIEH.Show();
+        if (bVar1)
+        {
+            this.SetNextInfo();
+            this.BIEPMBNKOLB.SetActivation(true);
+            return;
+        }
+        return;
     }
 
-    private void SetNextInfo()
+    public void SetNextInfo()
     {
-        throw new NotImplementedException();
+        this.OKJNIBNOIEH.UpdateContents();
+        this.SetButton();
+        return;
     }
 
-    private void InitMats()
+    public void InitMats()
     {
-        throw new NotImplementedException();
+        Transform pTVar1;
+        UISprite pUVar2;
+        UILabel pUVar3;
+        UIEventTrigger pUVar4;
+
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Item");
+        pUVar2 = pTVar1.GetComponent<UISprite>();
+        this.GGNOOIAMCLA.mSpIcon = pUVar2;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Label_data");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.GGNOOIAMCLA.mLbNeedNum = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Label_data/Label_data2");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.GGNOOIAMCLA.mLbCurNum_enough = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Label_data/Label_data3");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.GGNOOIAMCLA.mLbCurNum_notEnough = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Label_Name");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.GGNOOIAMCLA.mLbName = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Tooltip_Position");
+        this.GGNOOIAMCLA.mTrPos = pTVar1;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2");
+        pUVar4 = pTVar1.GetComponent<UIEventTrigger>();
+        this.GGNOOIAMCLA.mEt = pUVar4;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot3/Item");
+        pUVar2 = pTVar1.GetComponent<UISprite>();
+        this.NLPOBBCNCJI.mSpIcon = pUVar2;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot3/Label_data");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.NLPOBBCNCJI.mLbNeedNum = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot3/Label_data/Label_data2");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.NLPOBBCNCJI.mLbCurNum_enough = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot3/Label_data/Label_data3");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.NLPOBBCNCJI.mLbCurNum_notEnough = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot3/Label_Name");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.NLPOBBCNCJI.mLbName = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot3/Tooltip_Position");
+        this.NLPOBBCNCJI.mTrPos = pTVar1;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot3");
+        pUVar4 = pTVar1.GetComponent<UIEventTrigger>();
+        this.NLPOBBCNCJI.mEt = pUVar4;
+        return;
     }
 
-    private void InitUltimateBt()
+    public void InitUltimateBt()
     {
-        throw new NotImplementedException();
+        Transform pTVar1;
+        UIButton pUVar2;
+        GameObject pGVar3;
+        List<EventDelegate> GKMEFHBPPKM;
+
+        pTVar1 = this.LOOBBJGDEEF.Find("Group_Cost/Btn_Evolution");
+        pUVar2 = pTVar1.GetComponent<UIButton>();
+        this.PJHDLCGEPLD = pUVar2;
+        GKMEFHBPPKM = pUVar2.onClick;
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            bool bVar1;
+            CommonMessageBox pCVar2;
+            TableManager pTVar3;
+            string pSVar4;
+            Ultimate_Transcendence GStack_78;
+
+            GStack_78 = this.GetNextUltimateTable();
+            if (((this.FHKHNNOKAMK.mLevel) == (GStack_78.mMin_level)) && this.IsEnoughMat() && this.IsEnoughGold())
+            {
+                bVar1 = this.IsEnoughGold();
+                if (bVar1)
+                {
+                    pCVar2 = CommonMessageBox.Instance;
+                    pTVar3 = TableManager.Instance;
+                    pSVar4 = pTVar3.GetDescription("guardianmanage_0249_1");
+                    pCVar2.ShowYesNo(pSVar4, string.Empty, string.Empty, (UI_MessageBox.Action IHDIMAPMCNH) =>
+                    {
+                        int EHEHODDFFAB;
+                        List<int> this_00;
+                        NetworkManager this_01;
+                        HttpData_SetCharUltimateTranscendence this_02;
+                        CharacterObj GStack_100;
+
+                        if ((IHDIMAPMCNH) == (UI_MessageBox.Action.Yes))
+                        {
+                            this_00 = new();
+                            GStack_100 = this.BIEPMBNKOLB.mCharObj;
+                            this_00.Add(GStack_100.mUID);
+                            this_01 = NetworkManager.Instance;
+                            EHEHODDFFAB = this.FHKHNNOKAMK.mUID;
+                            this_02 = new(EHEHODDFFAB, this_00);
+                            this_01.SendPacket<HttpData_SetCharUltimateTranscendence>(this_02, (Dictionary<string, object> KPKFOPLHEJN) =>
+                            {
+                                UIManager this_01;
+
+                                var recv = KPKFOPLHEJN;
+                                this_01 = UIManager.Instance;
+                                this_01.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+                                this.OKJNIBNOIEH.Hide();
+                                SoundHelper.Play("se_ui_evolve_01", 100.0f);
+                                SoundHelper.Play("se_ui_evolve_02", 350.0f);
+                                this.APHKNKIECDM = true;
+
+                                var param_1 = this.MOLCDOICJMO;
+
+                                var pGVar1 = param_1.mPt.gameObject;
+                                UtilityClass.SetActiveSafe(pGVar1, true);
+                                param_1.mPt.Play(true);
+                                var uVar4 = 0;
+                                while (true)
+                                {
+                                    if (param_1.mPss.Length <= uVar4) break;
+                                    var pPVar3 = param_1.mPss;
+                                    pPVar3[uVar4].Play(false);
+                                    uVar4 += 1;
+                                }
+
+                                pGVar1 = param_1.mPt.gameObject;
+                                var go = pGVar1;
+                                EventDelegate.Set(param_1.mTa.onFinished, () =>
+                                {
+                                    GameObject BGPFPBHEKJL;
+
+                                    UI_Char_Trans_Ultimate_c_DisplayClass37_0__InitUltimateBt_b__3(recv);
+                                    BGPFPBHEKJL = go;
+                                    UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                                    return;
+                                });
+
+                                return;
+                            }, true);
+                        }
+                        return;
+                    });
+                }
+                else
+                {
+                    UIUtilityClass.ShowNotEnoughGoodsPopup(EGAME_GOODS_TYPE.GOLD, null, null);
+                }
+            }
+            else
+            {
+                pCVar2 = CommonMessageBox.Instance;
+                pTVar3 = TableManager.Instance;
+                pSVar4 = pTVar3.GetDescription("guardianmanage_0248_1");
+                pCVar2.ShowOk(pSVar4, string.Empty, string.Empty, null);
+            }
+            return;
+        });
+        pTVar1 = this.PJHDLCGEPLD.transform;
+        pTVar1 = pTVar1.Find("Dimd");
+        pGVar3 = pTVar1.gameObject;
+        this.HLHFFILNJLI = pGVar3;
+        return;
     }
 
-    private void InitEffect()
+    public void InitEffect()
     {
-        throw new NotImplementedException();
+        Transform pTVar1;
+        UIPlayTween pUVar2;
+        ParticleSystem[] pSVar3;
+        GameObject BGPFPBHEKJL;
+        TweenAlpha pTVar4;
+        int uVar6;
+        UIPlayTween pUVar7;
+
+        this.MOLCDOICJMO.mPt = null;
+        this.MOLCDOICJMO.mTa = null;
+        this.MOLCDOICJMO.mPss = null;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_Level/Trans_Play");
+        pUVar2 = pTVar1.GetComponent<UIPlayTween>();
+        this.MOLCDOICJMO.mPt = pUVar2;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_Level/Trans_Play");
+        pSVar3 = pTVar1.GetComponentsInChildren<ParticleSystem>(true);
+        pUVar7 = this.MOLCDOICJMO.mPt;
+        this.MOLCDOICJMO.mPss = pSVar3;
+        BGPFPBHEKJL = pUVar7.gameObject;
+        UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_Level/Trans_Play/SunBurst 4");
+        pTVar4 = pTVar1.GetComponent<TweenAlpha>();
+        pUVar7 = this.MOLCDOICJMO.mPt;
+        this.MOLCDOICJMO.mTa = pTVar4;
+        var pSVar3_00 = pUVar7.GetComponentsInChildren<UITweener>(true);
+        uVar6 = 0;
+        while (true)
+        {
+            if ((pSVar3_00.Length) <= (uVar6))
+            {
+                return;
+            }
+            var lVar8 = uVar6;
+            if ((pSVar3_00[lVar8]) == (null))
+            {
+                break;
+            }
+            uVar6 = (uVar6) + (1);
+            pSVar3_00[lVar8].ignoreTimeScale = false;
+        }
     }
 
-    private void InitHelp()
+    public void InitHelp()
     {
-        throw new NotImplementedException();
+        Transform this_00;
+        UIButton pUVar1;
+        List<EventDelegate> GKMEFHBPPKM;
+
+        this_00 = this.LOOBBJGDEEF.Find("Group_Level/Btn_guide");
+        pUVar1 = this_00.GetComponent<UIButton>();
+        GKMEFHBPPKM = pUVar1.onClick;
+        EventDelegate.Set(GKMEFHBPPKM, () =>
+        {
+            UIManager this_00;
+            UI_Settings_Help this_01;
+
+            this_00 = UIManager.Instance;
+            this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Settings_Help) as UI_Settings_Help;
+            this_01.Init(0x277a4, false, null);
+            return;
+        });
+        return;
     }
 
     public new void OnDestroy()
@@ -604,6 +838,63 @@ public class UI_Char_Trans_Ultimate : BaseSubUI
         this_00 = UIManager.Instance;
         this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip_Location) as UI_Popup_Material_Tooltip_Location;
         this_01.Set_1(OHJPMCMDAFE, IEKHCBHNJPG.mNameStr, IEKHCBHNJPG.mDrop_infoStr);
+        return;
+    }
+
+    public void UI_Char_Trans_Ultimate_c_DisplayClass37_0__InitUltimateBt_b__3(Dictionary<string, object> recv)
+    {
+        int iVar1;
+        int NBFKAKBLABM;
+        TableManager pTVar3;
+        UserInfo pUVar4;
+        ItemObj GVar5;
+        TableManager this_00;
+        Dictionary<string, object> DGHADNOFDPD;
+        UIManager pUVar6;
+        UI_Char_Trans_Finish this_01;
+        UI_Char this_02;
+        UI_Char_Enchant_MatSlot this_03;
+        
+        this.APHKNKIECDM = false;
+        Time.timeScale = 1.0f;
+        var GStack_168 = this.GetNextUltimateTable();
+        pTVar3 = TableManager.Instance;
+        var GStack_1b8 = pTVar3.GetItemInfo(GStack_168.mLegend_ult_material_1_id);
+        pUVar4 = UserInfo.Instance;
+        GVar5 = pUVar4.GetItemObj(GStack_1b8.mTableID);
+        pUVar4 = UserInfo.Instance;
+        pUVar4.UpdateItem(new() { mId = GVar5.mId, mCount = (GVar5.mCount) - (GStack_168.mLegend_ult_material_1_count) });
+        pTVar3 = TableManager.Instance;
+        iVar1 = this.FHKHNNOKAMK.mUltimate_transcendence_level;
+        this_00 = TableManager.Instance;
+        var GStack_270 = this_00.GetCharacterTable(this.FHKHNNOKAMK.mID);
+        NBFKAKBLABM = pTVar3.GetUltimateMat2Id((iVar1) + (1), GStack_270.mAttackRangeTableID);
+        pTVar3 = TableManager.Instance;
+        var GStack_2c0 = pTVar3.GetItemInfo(NBFKAKBLABM);
+        pUVar4 = UserInfo.Instance;
+        GVar5 = pUVar4.GetItemObj(GStack_2c0.mTableID);
+        pUVar4 = UserInfo.Instance;
+        pUVar4.UpdateItem(new() { mId = GVar5.mId, mCount = (GVar5.mCount) - (GStack_168.mLegend_ult_material_2_count) });
+        pUVar4 = UserInfo.Instance;
+        DGHADNOFDPD = recv["char_obj"] as Dictionary<string, object>;
+        var GStack_380 = pUVar4.UpdateCharacter(DGHADNOFDPD);
+        var auStack_120 = GStack_380;
+        pUVar6 = UIManager.Instance;
+        pUVar6.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+        pUVar6 = UIManager.Instance;
+        this_01 = pUVar6.CreateSubUI(UIManager.eSUB_UI.UI_Char_Trans_Finish) as UI_Char_Trans_Finish;
+        var auStack_440 = auStack_120;
+        var GStack_500 = auStack_440;
+        this_01.Init(GStack_500, UI_Char_Trans_Finish.eTYPE.ULTIMATE);
+        pUVar4 = UserInfo.Instance;
+        this_03 = this.BIEPMBNKOLB;
+        var GStack_5c0 = this_03.mCharObj;
+        pUVar4.RemoveChar(GStack_5c0.mUID);
+        pUVar6 = UIManager.Instance;
+        this_02 = pUVar6.GetCurrentMainUI() as UI_Char;
+        var auStack_680 = auStack_120;
+        var GStack_740 = auStack_680;
+        this_02.Refresh(GStack_740, false);
         return;
     }
 }

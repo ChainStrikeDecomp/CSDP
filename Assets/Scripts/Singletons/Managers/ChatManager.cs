@@ -1917,7 +1917,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                             }
                             pDVar17 = HHHAAPFAKPI["equipment_obj"] as Dictionary<string, object>;
                             var aGStack_4b0 = ServerObjectParser.ParseEquipmentObj(pDVar17);
-                            pGVar26 = aGStack_4b0;
+                            local_3f0.equipObj = aGStack_4b0;
                             local_3f0.label1 = this.GetChatNoticeDesc("chat_making_00");
                             local_3f0.label2 = this.GetChatNoticeDesc("chat_making_01");
                             var local_228 = local_3f0;
@@ -1936,7 +1936,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                             }
                             pDVar17 = HHHAAPFAKPI["equipment_obj"] as Dictionary<string, object>;
                             aGStack_4b0 = ServerObjectParser.ParseEquipmentObj(pDVar17);
-                            pGVar26 = aGStack_4b0;
+                            local_3f0.equipObj = aGStack_4b0;
                             local_3f0.label1 = this.GetChatNoticeDesc("chat_making_00");
                             local_3f0.label2 = this.GetChatNoticeDesc("chat_making_01");
                             local_228 = local_3f0;
@@ -1955,7 +1955,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                             }
                             pDVar17 = HHHAAPFAKPI["equipment_obj"] as Dictionary<string, object>;
                             aGStack_4b0 = ServerObjectParser.ParseEquipmentObj(pDVar17);
-                            pGVar26 = aGStack_4b0;
+                            local_3f0.equipObj = aGStack_4b0;
                             local_3f0.label1 = this.GetChatNoticeDesc("chat_equip_enchant_00");
                             pSVar10 = this.GetChatNoticeDesc("chat_equip_enchant_01");
                             var local_ab4 = local_3f0.equipObj.mEnchantLevel;
@@ -1976,7 +1976,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                             }
                             pDVar17 = HHHAAPFAKPI["equipment_obj"] as Dictionary<string, object>;
                             aGStack_4b0 = ServerObjectParser.ParseEquipmentObj(pDVar17);
-                            pGVar26 = aGStack_4b0;
+                            local_3f0.equipObj = aGStack_4b0;
                             local_3f0.label1 = this.GetChatNoticeDesc("chat_equip_awaken_00");
                             local_3f0.label2 = this.GetChatNoticeDesc("chat_equip_awaken_01");
                             local_228 = local_3f0;
@@ -1995,7 +1995,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                             }
                             pDVar17 = HHHAAPFAKPI["equipment_obj"] as Dictionary<string, object>;
                             aGStack_4b0 = ServerObjectParser.ParseEquipmentObj(pDVar17);
-                            pGVar26 = aGStack_4b0;
+                            local_3f0.equipObj = aGStack_4b0;
                             local_3f0.label1 = this.GetChatNoticeDesc("chat_relic_trans_00");
                             local_3f0.label2 = this.GetChatNoticeDesc("chat_relic_trans_01");
                             local_228 = local_3f0;
@@ -2130,7 +2130,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         pDVar17 = HHHAAPFAKPI["char_obj"] as Dictionary<string, object>;
                         pDVar22 = ServerObjectParser.CharGroupIDDirectionSetting(HHHAAPFAKPI);
                         var GStack_cc8 = ServerObjectParser.ParseCharacterObj(pDVar17, pDVar22);
-                        pGVar27 =  GStack_cc8;
+                        local_3f0.charObj = GStack_cc8;
                         local_3f0.label1 = this.GetChatNoticeDesc("chat_char_summon_00");
                         local_3f0.label2 = this.GetChatNoticeDesc("chat_char_summon_01");
                         local_3f0.charName = this.GetCharacterName(local_3f0.charObj.mID);
@@ -2149,7 +2149,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         pDVar17 = HHHAAPFAKPI["char_obj"] as Dictionary<string, object>;
                         pDVar22 = ServerObjectParser.CharGroupIDDirectionSetting(HHHAAPFAKPI);
                         GStack_cc8 = ServerObjectParser.ParseCharacterObj(pDVar17, pDVar22);
-                        pGVar27 = GStack_cc8;
+                        local_3f0.charObj = GStack_cc8;
                         local_3f0.label1 = this.GetChatNoticeDesc("chat_char_evo_00");
                         local_3f0.label2 = this.GetChatNoticeDesc("chat_char_evo_01");
                         local_3f0.charName = this.GetCharacterName(local_3f0.charObj.mID);
@@ -2168,7 +2168,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         pDVar17 = HHHAAPFAKPI["char_obj"] as Dictionary<string, object>;
                         pDVar22 = ServerObjectParser.CharGroupIDDirectionSetting(HHHAAPFAKPI);
                         GStack_cc8 = ServerObjectParser.ParseCharacterObj(pDVar17, pDVar22);
-                        pGVar27 = GStack_cc8;
+                        local_3f0.charObj = GStack_cc8;
                         local_3f0.label1 = this.GetChatNoticeDesc("chat_char_awaken_00");
                         local_3f0.label2 = this.GetChatNoticeDesc("chat_char_awaken_01");
                         local_3f0.charName = this.GetCharacterName(local_3f0.charObj.mID);
@@ -2187,7 +2187,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         pDVar17 = HHHAAPFAKPI["char_obj"] as Dictionary<string, object>;
                         pDVar22 = ServerObjectParser.CharGroupIDDirectionSetting(HHHAAPFAKPI);
                         GStack_cc8 = ServerObjectParser.ParseCharacterObj(pDVar17, pDVar22);
-                        pGVar27 = GStack_cc8;
+                        local_3f0.charObj = GStack_cc8;
                         local_3f0.label1 = this.GetChatNoticeDesc("chat_char_trans_00");
                         local_3f0.label2 = this.GetChatNoticeDesc("chat_char_trans_01");
                         local_3f0.charName = this.GetCharacterName(local_3f0.charObj.mID);
@@ -2206,7 +2206,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         pDVar17 = HHHAAPFAKPI["char_obj"] as Dictionary<string, object>;
                         pDVar22 = ServerObjectParser.CharGroupIDDirectionSetting(HHHAAPFAKPI);
                         GStack_cc8 = ServerObjectParser.ParseCharacterObj(pDVar17, pDVar22);
-                        pGVar27 = GStack_cc8;
+                        local_3f0.charObj = GStack_cc8;
                         local_3f0.label1 = this.GetChatNoticeDesc("chat_char_trans2_00");
                         local_3f0.label2 = this.GetChatNoticeDesc("chat_char_trans2_01");
                         local_3f0.charName = this.GetCharacterName(local_3f0.charObj.mID);
@@ -2225,7 +2225,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         pDVar17 = HHHAAPFAKPI["char_obj"] as Dictionary<string, object>;
                         pDVar22 = ServerObjectParser.CharGroupIDDirectionSetting(HHHAAPFAKPI);
                         GStack_cc8 = ServerObjectParser.ParseCharacterObj(pDVar17, pDVar22);
-                        pGVar27 = GStack_cc8;
+                        local_3f0.charObj = GStack_cc8;
                         local_3f0.label1 = this.GetChatNoticeDesc("chat_char_combination_00");
                         local_3f0.label2 = this.GetChatNoticeDesc("chat_char_combination_01");
                         local_3f0.charName = this.GetCharacterName(local_3f0.charObj.mID);
@@ -2244,7 +2244,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         pDVar17 = HHHAAPFAKPI["char_obj"] as Dictionary<string, object>;
                         pDVar22 = ServerObjectParser.CharGroupIDDirectionSetting(HHHAAPFAKPI);
                         GStack_cc8 = ServerObjectParser.ParseCharacterObj(pDVar17, pDVar22);
-                        pGVar27 = GStack_cc8;
+                        local_3f0.charObj = GStack_cc8;
                         local_3f0.label1 = this.GetChatNoticeDesc("chat_dimensionshift_01");
                         local_3f0.label2 = this.GetChatNoticeDesc("chat_dimensionshift_02");
                         local_3f0.charName = this.GetCharacterName(local_3f0.charObj.mID);
@@ -2263,7 +2263,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                         pDVar17 = HHHAAPFAKPI["char_obj"] as Dictionary<string, object>;
                         pDVar22 = ServerObjectParser.CharGroupIDDirectionSetting(HHHAAPFAKPI);
                         GStack_cc8 = ServerObjectParser.ParseCharacterObj(pDVar17, pDVar22);
-                        pGVar27 = GStack_cc8;
+                        local_3f0.charObj = GStack_cc8;
                         local_3f0.label1 = this.GetChatNoticeDesc("chat_ultimate_00");
                         var pOVar11_00 = Inlined.FUN_024e6208(local_3f0.charObj.mUltimate_transcendence_level, "D2");
                         var pCVar12_00 = UtilityClass.StrFormat("chat_ultimate_{0}", pOVar11_00);
@@ -2457,7 +2457,7 @@ public class ChatManager : MonoSingletonT<ChatManager>
                             else if (BPNAGFPLDCE == EGAME_GOODS_TYPE.CHAR)
                             {
                                 var GStack_cc8 = UtilityClass.ChangeToInitCharObj(MJAPFAOHEPC, 1);
-                                pGVar27 = GStack_cc8;
+                                local_3f0.charObj = GStack_cc8;
                                 pTVar15 = TableManager.Instance;
                                 var local_228_1 = pTVar15.GetCharacterTable(local_3f0.charObj.mID);
                                 local_3f0.label1 = this.GetChatNoticeDesc(local_228.mDescription_2);

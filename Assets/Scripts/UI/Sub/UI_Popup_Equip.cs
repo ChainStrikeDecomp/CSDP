@@ -180,7 +180,7 @@ public class UI_Popup_Equip : BaseSubUI
                             uVar17 = 0;
                             do
                             {
-                                if ((uVar17) < (plVar11.Length))
+                                if ((uVar17) < (plVar11_00.Length))
                                 {
                                     pUVar9 = plVar11_00[(uVar17)];
                                     pGVar7 = pUVar9.gameObject;

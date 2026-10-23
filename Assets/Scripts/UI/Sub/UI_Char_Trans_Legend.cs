@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -21,9 +22,10 @@ public class UI_Char_Trans_Legend : BaseSubUI
     private GameObject BOJEDACNLGE;
     private Material BCGEIILAKCJ;
 
-    internal void OffSlotActivation()
+    public void OffSlotActivation()
     {
-        throw new NotImplementedException();
+        this.BIEPMBNKOLB.SetActivation(false);
+        return;
     }
 
     public struct Effect
@@ -229,24 +231,139 @@ public class UI_Char_Trans_Legend : BaseSubUI
         }
     }
 
-    private void ShowSelectedMatList()
+    public void ShowSelectedMatList()
     {
-        throw new NotImplementedException();
+        bool bVar1;
+
+        bVar1 = this.OKJNIBNOIEH.Show();
+        if (bVar1)
+        {
+            this.SetNextInfo();
+            this.BIEPMBNKOLB.SetActivation(true);
+            return;
+        }
+        return;
     }
 
-    private void SetNextInfo()
+    public void SetNextInfo()
     {
-        throw new NotImplementedException();
+        this.OKJNIBNOIEH.UpdateContents();
+        return;
     }
 
-    private void InitMats()
+    public void InitMats()
     {
-        throw new NotImplementedException();
+        Transform pTVar1;
+        UISprite pUVar2;
+        UILabel pUVar3;
+        UIEventTrigger pUVar4;
+        List<EventDelegate> pLVar7;
+
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Item");
+        pUVar2 = pTVar1.GetComponent<UISprite>();
+        this.BCGEIILAKCJ.mSpIcon = pUVar2;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Label_data");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.BCGEIILAKCJ.mLbNeedNum = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Label_data/Label_data2");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.BCGEIILAKCJ.mLbCurNum_enough = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Label_data/Label_data3");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.BCGEIILAKCJ.mLbCurNum_notEnough = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Label_Name");
+        pUVar3 = pTVar1.GetComponent<UILabel>();
+        this.BCGEIILAKCJ.mLbName = pUVar3;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2/Tooltip_Position");
+        this.BCGEIILAKCJ.mTrPos = pTVar1;
+        pTVar1 = this.transform;
+        pTVar1 = pTVar1.Find("Group_material/Slot2");
+        pUVar4 = pTVar1.GetComponent<UIEventTrigger>();
+        pLVar7 = pUVar4.onPress;
+        EventDelegate.Set(pLVar7, () =>
+        {
+            TableManager pTVar1;
+            Transform OHJPMCMDAFE;
+            ItemTableStr GStack_228;
+            ItemTableStr GStack_1d8;
+            CharGradeTable GStack_188;
+            CharacterTableStr GStack_108;
+
+            pTVar1 = TableManager.Instance;
+            GStack_108 = pTVar1.GetCharacterTable(this.FHKHNNOKAMK.mID);
+            pTVar1 = TableManager.Instance;
+            GStack_188 = pTVar1.GetCharGradeTable(GStack_108.mBorn_grade, GStack_108.mGrade, GStack_108.mAttackRangeTableID, GStack_108.mLegendType);
+            pTVar1 = TableManager.Instance;
+            GStack_1d8 = pTVar1.GetItemInfo(GStack_188.mTra_material_id);
+            OHJPMCMDAFE = this.BCGEIILAKCJ.mTrPos;
+            GStack_228 = GStack_1d8;
+            this.ShowTooltip(OHJPMCMDAFE, GStack_228);
+            return;
+        });
+        pLVar7 = pUVar4.onRelease;
+        EventDelegate.Set(pLVar7, () =>
+        {
+            UIManager this_00;
+
+            this_00 = UIManager.Instance;
+            this_00.DeleteSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip_Location);
+            return;
+        });
+        return;
     }
 
-    private void ClickTrans()
+    public void ClickTrans()
     {
-        throw new NotImplementedException();
+        bool bVar2;
+        TableManager pTVar3;
+        CommonMessageBox pCVar4;
+        string pSVar5;
+
+        bVar2 = this.IsValid();
+        if (!(bVar2))
+        {
+            return;
+        }
+        pTVar3 = TableManager.Instance;
+        bVar2 = pTVar3.IsBlockedFunctionControl("CharTransLegend");
+        if (bVar2)
+        {
+            pCVar4 = CommonMessageBox.Instance;
+            pTVar3 = TableManager.Instance;
+            pSVar5 = pTVar3.GetDescription("common_msg0052");
+            pCVar4.ShowOk(pSVar5, string.Empty, string.Empty, null);
+            return;
+        }
+        pCVar4 = CommonMessageBox.Instance;
+        pTVar3 = TableManager.Instance;
+        pSVar5 = pTVar3.GetDescription("guardianmanage_0249");
+        pCVar4.ShowYesNo(pSVar5, string.Empty, string.Empty, (UI_MessageBox.Action IHDIMAPMCNH) =>
+        {
+            int GIJEBHDJGDL;
+            List<int> this_00;
+            NetworkManager this_01;
+            HttpData_SetCharTranscendence this_02;
+            CharacterObj GStack_100;
+
+            if ((IHDIMAPMCNH) == (UI_MessageBox.Action.Yes))
+            {
+                this_00 = new();
+                GStack_100 = this.BIEPMBNKOLB.mCharObj;
+                this_00.Add(GStack_100.mUID);
+                this_01 = NetworkManager.Instance;
+                GIJEBHDJGDL = this.FHKHNNOKAMK.mUID;
+                this_02 = new(GIJEBHDJGDL, this_00);
+                this_01.SendPacket<HttpData_SetCharTranscendence>(this_02, this.ReceivePacket, true);
+            }
+            return;
+        });
+        return;
     }
 
     public void SetData(CharacterObj EANLOPNHBIE)
@@ -466,5 +583,181 @@ public class UI_Char_Trans_Legend : BaseSubUI
         pTVar1 = TableManager.Instance;
         GStack_178 = pTVar1.GetCharGradeTable(GStack_f8.mBorn_grade, GStack_f8.mGrade, GStack_f8.mAttackRangeTableID, GStack_f8.mLegendType);
         return GStack_178.mLegend_tra_soul_price;
+    }
+
+    public bool IsValid()
+    {
+        bool bVar1;
+        int OIBALPNOHPD;
+        CommonMessageBox this_00;
+        TableManager pTVar6;
+        string NIALLLEJJJA;
+        UserInfo this_01;
+        ItemObj GVar7;
+        string ppSVar8;
+        CharGradeTable GStack_290;
+
+        bVar1 = this.CanTrans();
+        if (bVar1)
+        {
+            var local_1d0 = this.BIEPMBNKOLB.mCharObj;
+            var auStack_110 = local_1d0;
+            var uVar4 = auStack_110.Equals(new CharacterObj());
+            if (!uVar4)
+            {
+                OIBALPNOHPD = this.GetPrice();
+                bVar1 = UIUtilityClass.IsEnoughGoods(EGAME_GOODS_TYPE.SOUL_STONE, OIBALPNOHPD);
+                if (bVar1)
+                {
+                    pTVar6 = TableManager.Instance;
+                    var local_1d0_00 = pTVar6.GetCharacterTable(this.FHKHNNOKAMK.mID);
+                    pTVar6 = TableManager.Instance;
+                    GStack_290 = pTVar6.GetCharGradeTable(local_1d0_00.mBorn_grade, local_1d0_00.mGrade, local_1d0_00.mAttackRangeTableID, local_1d0_00.mLegendType);
+                    if ((GStack_290.mTra_material_id) != (0))
+                    {
+                        pTVar6 = TableManager.Instance;
+                        var local_1d0_01 = pTVar6.GetItemInfo(GStack_290.mTra_material_id);
+                        this_01 = UserInfo.Instance;
+                        GVar7 = this_01.GetItemObj(local_1d0_01.mTableID);
+                        if ((GVar7.mCount) < (GStack_290.mTra_material_count))
+                        {
+                            this_00 = CommonMessageBox.Instance;
+                            pTVar6 = TableManager.Instance;
+                            ppSVar8 = "guardianmanage_0292";
+                            NIALLLEJJJA = pTVar6.GetDescription(ppSVar8);
+                            this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+                            return false;
+                        }
+                    }
+                    return true;
+                }
+                this_00 = CommonMessageBox.Instance;
+                pTVar6 = TableManager.Instance;
+                ppSVar8 = "guardianmanage_0293";
+            }
+            else
+            {
+                this_00 = CommonMessageBox.Instance;
+                pTVar6 = TableManager.Instance;
+                ppSVar8 = "guardianmanage_0250";
+            }
+        }
+        else
+        {
+            this_00 = CommonMessageBox.Instance;
+            pTVar6 = TableManager.Instance;
+            ppSVar8 = "guardianmanage_0248";
+        }
+        NIALLLEJJJA = pTVar6.GetDescription(ppSVar8);
+        this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        return false;
+    }
+
+    public void ShowTooltip(Transform OHJPMCMDAFE, ItemTableStr IEKHCBHNJPG)
+    {
+        UIManager this_00;
+        UI_Popup_Material_Tooltip_Location this_01;
+
+        this_00 = UIManager.Instance;
+        this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Material_Tooltip_Location) as UI_Popup_Material_Tooltip_Location;
+        this_01.Set_1(OHJPMCMDAFE, IEKHCBHNJPG.mNameStr, IEKHCBHNJPG.mDrop_infoStr);
+        return;
+    }
+
+    public void ReceivePacket(Dictionary<string, object> GDCDAPAAKAG)
+    {
+        UIManager this_01;
+
+        var receiveData = GDCDAPAAKAG;
+        this_01 = UIManager.Instance;
+        this_01.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+        this.OKJNIBNOIEH.Hide();
+        SoundHelper.Play("se_ui_evolve_01", 100.0f);
+        SoundHelper.Play("se_ui_evolve_02", 350.0f);
+        this.APHKNKIECDM = true;
+
+        var param_1 = this.MOLCDOICJMO;
+
+        var pGVar1 = param_1.mPt.gameObject;
+        UtilityClass.SetActiveSafe(pGVar1, true);
+        param_1.mPt.Play(true);
+        var uVar4 = 0;
+        while(true)
+        {
+            if (param_1.mPss.Length <= uVar4) break;
+            var pPVar3 = param_1.mPss;
+            pPVar3[uVar4].Play(false);
+            uVar4 += 1;
+        }
+
+        pGVar1 = param_1.mPt.gameObject;
+        var go = pGVar1;
+        EventDelegate.Set(param_1.mTa.onFinished, () =>
+        {
+            GameObject BGPFPBHEKJL;
+
+            UI_Char_Trans_Legend_c_DisplayClass28_0__ReceivePacket_b__0(receiveData);
+            BGPFPBHEKJL = go;
+            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+            return;
+        });
+
+        return;
+    }
+
+    public void UI_Char_Trans_Legend_c_DisplayClass28_0__ReceivePacket_b__0(Dictionary<string, object> receiveData)
+    {
+        TableManager pTVar2;
+        UserInfo pUVar3;
+        ItemObj GVar4;
+        Dictionary<string, object> DGHADNOFDPD;
+        UIManager pUVar5;
+        UI_Char_Trans_Finish this_00;
+        UI_Char_Enchant_SkillLvUp this_01;
+        UI_Char this_02;
+        UI_Char_Enchant_MatSlot this_03;
+
+        this.APHKNKIECDM = false;
+        Time.timeScale = 1.0f;
+        pTVar2 = TableManager.Instance;
+        var auStack_1e0 = pTVar2.GetCharacterTable(this.FHKHNNOKAMK.mID);
+        pTVar2 = TableManager.Instance;
+        var GStack_2a0 = pTVar2.GetCharGradeTable(auStack_1e0.mBorn_grade, auStack_1e0.mGrade, auStack_1e0.mAttackRangeTableID, auStack_1e0.mLegendType);
+        if ((GStack_2a0.mTra_material_id) != (0))
+        {
+            pTVar2 = TableManager.Instance;
+            var auStack_1e0_00 = pTVar2.GetItemInfo(GStack_2a0.mTra_material_id);
+            pUVar3 = UserInfo.Instance;
+            GVar4 = pUVar3.GetItemObj(auStack_1e0_00.mTableID);
+            pUVar3 = UserInfo.Instance;
+            pUVar3.UpdateItem(new() { mId = GVar4.mId, mCount = (GVar4.mCount) - (GStack_2a0.mTra_material_count) });
+        }
+        pUVar3 = UserInfo.Instance;
+        DGHADNOFDPD = receiveData["char_obj"] as Dictionary<string, object>;
+        var auStack_1e0_01 = pUVar3.UpdateCharacter(DGHADNOFDPD);
+        var auStack_120 = auStack_1e0_01;
+        pUVar5 = UIManager.Instance;
+        pUVar5.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+        pUVar5 = UIManager.Instance;
+        this_00 = pUVar5.CreateSubUI(UIManager.eSUB_UI.UI_Char_Trans_Finish) as UI_Char_Trans_Finish;
+        var GStack_360 = auStack_120;
+        this_00.Init(GStack_360, UI_Char_Trans_Finish.eTYPE.TRANS_LEGEND);
+        pUVar3 = UserInfo.Instance;
+        this_03 = this.BIEPMBNKOLB;
+        var GStack_420 = this_03.mCharObj;
+        pUVar3.RemoveChar(GStack_420.mUID);
+        pUVar5 = UIManager.Instance;
+        this_01 = pUVar5.CreateSubUI(UIManager.eSUB_UI.UI_Char_Enchant_SkillLvUp) as UI_Char_Enchant_SkillLvUp;
+        var auStack_4e0 = this.FHKHNNOKAMK;
+        var auStack_5a0 = auStack_120;
+        var GStack_660 = auStack_4e0;
+        var GStack_720 = auStack_5a0;
+        this_01.SetData(GStack_660, GStack_720);
+        pUVar5 = UIManager.Instance;
+        this_02 = pUVar5.GetCurrentMainUI() as UI_Char;
+        var auStack_7e0 = auStack_120;
+        var GStack_8a0 = auStack_7e0;
+        this_02.Refresh(GStack_8a0, false);
+        return;
     }
 }
