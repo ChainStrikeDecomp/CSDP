@@ -231,6 +231,10 @@ namespace hive
             {
                 unitySignIn(unitySignInPost, callback);
             }
+            else if (NCPMFIEDBCB == ProviderType.GUEST)
+            {
+                guestSignIn(unitySignInPost, callback);
+            }
             else
             {
                 CommonMessageBox.Instance.ShowOk("The authentication method selected is not supported yet.", "", "Invalid Auth", null);
@@ -267,6 +271,36 @@ namespace hive
                 }
 
                 await PlayerAccountService.Instance.StartSignInAsync();
+            }
+            catch (PlayerAccountsException ex)
+            {
+                Debug.LogException(ex);
+                callback(GetErrorResponse(ResultAPI.ErrorCode.INVALID_SESSION), null);
+            }
+            catch (AuthenticationException ex)
+            {
+                Debug.LogException(ex);
+                callback(GetErrorResponse(ResultAPI.ErrorCode.INVALID_SESSION), null);
+            }
+            catch (RequestFailedException ex)
+            {
+                Debug.LogException(ex);
+                callback(GetErrorResponse(ResultAPI.ErrorCode.RESPONSE_FAIL), null);
+            }
+        }
+
+        private static async void guestSignIn(Action<onAuthV4SignIn> post, onAuthV4SignIn callback)
+        {
+            try
+            {
+                if (UnityServices.State != ServicesInitializationState.Initialized)
+                {
+                    await UnityServices.InitializeAsync();
+                }
+
+                await AuthenticationService.Instance.SignInAnonymouslyAsync();
+                post(callback);
+                return;
             }
             catch (PlayerAccountsException ex)
             {

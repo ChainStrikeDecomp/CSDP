@@ -1168,7 +1168,7 @@ public class UI_Settings : BaseSubUI
                         return;
                     }
                     HiveV4Info.IsShowIDPList = true;
-                    HiveV4Info.IsBlockCreateGuestUser = true;
+                    //HiveV4Info.IsBlockCreateGuestUser = true;
                     this_00 = CommonMessageBox.Instance;
                     pTVar2 = TableManager.Instance;
                     NIALLLEJJJA = pTVar2.GetDescription("title0015");
