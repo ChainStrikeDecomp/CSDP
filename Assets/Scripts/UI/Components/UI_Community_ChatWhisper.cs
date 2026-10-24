@@ -981,7 +981,7 @@ public class UI_Community_ChatWhisper : MonoBehaviour
         ChatManager this_00;
         UILabel this_01;
         
-        var mSelectedUserId = NCBKBOGDOJO;
+        mSelectedUserId = NCBKBOGDOJO;
         this_01 = this.LJGPIBIDCMC;
         LNENGBAHBKI = UtilityClass.StrFormat("{0}", IBNNNEKJJJF);
         this_01.text = LNENGBAHBKI;
