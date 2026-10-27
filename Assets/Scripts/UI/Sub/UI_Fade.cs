@@ -82,7 +82,7 @@ public class UI_Fade : BaseSubUI
             do
             {
                 VStack_a0.x = fVar18;
-                if ((0) < (uVar9))
+                if ((0) < (lStack_a8))
                 {
                     uVar10 = 0;
                     do
@@ -121,7 +121,7 @@ public class UI_Fade : BaseSubUI
                         VVar21 = pTVar3.localScale;
                         uVar10 = (uVar10) + (1);
                         VStack_a0.x = (fVar20) + ((fVar19) * (VVar21.x));
-                    } while ((uVar9) != (uVar10));
+                    } while ((lStack_a8) != (uVar10));
                 }
                 fVar20 = VStack_a0.y;
                 fVar19 = this.MGBPIPEGMPL;
@@ -132,7 +132,7 @@ public class UI_Fade : BaseSubUI
             } while ((uVar13) != (uVar11));
         }
         pTVar7 = this.MMMKBEJLINN;
-        EventDelegate.Set(pTVar7[(int)uVar11 - 1, (int)uVar9 - 1].onFinished, () =>
+        EventDelegate.Set(pTVar7[(int)uVar11 - 1, (int)lStack_a8 - 1].onFinished, () =>
         {
             UIManager this_00;
 
