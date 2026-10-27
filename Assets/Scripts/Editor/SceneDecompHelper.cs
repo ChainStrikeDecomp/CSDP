@@ -21,6 +21,15 @@ public class SceneDecompHelper
         EditorSceneManager.OpenScene($"Assets/Scenes/{sceneName}.unity");
         var scene = SceneManager.GetActiveScene();
 
+        /*
+        if (File.Exists($"{Application.dataPath}/Resources/scenes/battle/{sceneName}/Lightmap-0_comp_light.texture2d"))
+        {
+            AssetDatabase.DeleteAsset($"Assets/Resources/scenes/battle/{sceneName}/Lightmap-0_comp_light.texture2d");
+        }
+        */
+
+        AssetDatabase.Refresh();
+
         if (!AssetDatabase.CopyAsset("Assets/Resources/scenes/LightingData.asset", $"Assets/Resources/{lightmapPath}"))
         {
             Debug.LogError("Failed to copy template light data asset.");

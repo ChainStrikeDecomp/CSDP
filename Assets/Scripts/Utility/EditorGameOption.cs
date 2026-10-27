@@ -98,11 +98,7 @@ public class EditorGameOption : MonoBehaviour
     {
         get
         {
-#if UNITY_EDITOR
-            return NetworkManager.ServerType.DEV;
-#else
             return EditorGameOption._JMNGHHPFDNC_k__BackingField;
-#endif
         }
 
         set

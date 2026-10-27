@@ -1725,7 +1725,7 @@ namespace Quest
                 {
                     pTVar7 = TableManager.Instance;
                     var auStack_198 = this_02[0];
-                    var GStack_258 = pTVar7.GetCharacterTable(auStack_198.mCharObj.mUID);
+                    var GStack_258 = pTVar7.GetCharacterTable(auStack_198.mCharObj.mID);
                     if ((GStack_258.mMaterial_type) != (0))
                     {
                         pUVar6 = UIManager.Instance;

@@ -1766,4 +1766,34 @@ public class UIManager : MonoSingletonT<UIManager>
         }
         return;
     }
+
+    private const float TARGET_ASPECT = 720f / 1280f;
+
+    private int lastWidth = 720;
+    private int lastHeight = 1280;
+
+    void LateUpdate()
+    {
+#if !UNITY_EDITOR && UNITY_STANDALONE
+        // Check if the user has resized the window this frame
+        if (Screen.width != lastWidth || Screen.height != lastHeight)
+        {
+            int newWidth = Screen.width;
+            int newHeight = Screen.height;
+
+            if (newWidth != lastWidth)
+            {
+                newHeight = Mathf.RoundToInt(newWidth / TARGET_ASPECT);
+            }
+            else
+            {
+                newWidth = Mathf.RoundToInt(newHeight * TARGET_ASPECT);
+            }
+            lastWidth = newWidth;
+            lastHeight = newHeight;
+
+            Screen.SetResolution(newWidth, newHeight, FullScreenMode.Windowed);
+        }
+#endif
+    }
 }

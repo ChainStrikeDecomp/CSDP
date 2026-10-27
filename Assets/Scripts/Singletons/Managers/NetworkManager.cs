@@ -211,9 +211,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         set
         {
 #if CSDP_CUSTOM_SERVER_LIST
-            // don't write local server to localplayerdata.
-            if (value != EGAME_SERVER.GLOBAL)
-                LocalPlayerData.SetData_3(LocalPlayerData.Type.GAME_SERVER, (int)value);
+            LocalPlayerData.SetData_3(LocalPlayerData.Type.GAME_SERVER, (int)value);
 #else
             LocalPlayerData.SetData_3(LocalPlayerData.Type.GAME_SERVER, (int)value);
 #endif
@@ -483,7 +481,7 @@ public class NetworkManager : MonoSingletonT<NetworkManager>
         this.BPHENKLGELD = "https://staging-chainstrike-cn.qpyou.cn/Game/gateway.php";
         // edited for CSDP
         this.MAOBHPJMAFL = "http://localhost:8080/Game/gateway.php";
-        this.NFGMKEAPDIH = "https://cspserver.com/Game/gateway.php";
+        this.NFGMKEAPDIH = "https://api.prod.csdecomp.com/Game/gateway.php";
 
         this.ONFOKFOCACO = "https://chainstrike-jp.qpyou.cn/Game/gateway.php";
         this.DJNFECIOGAH = "https://chainstrike-kr.qpyou.cn/Game/gateway.php";

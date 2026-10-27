@@ -1,3 +1,9 @@
+#if UNITY_STANDALONE_LINUX
+[CanBack]
+public class UI_Webview : BaseSubUI
+{
+}
+#else
 using Gree.UnityWebView;
 using System;
 using System.Collections;
@@ -112,3 +118,4 @@ public class UI_Webview : BaseSubUI
         }
     }
 }
+#endif

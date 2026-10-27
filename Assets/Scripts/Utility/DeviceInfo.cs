@@ -11,7 +11,7 @@ public class DeviceInfo
     {
         get
         {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE_WIN
             if ((DeviceInfo.HLKCOFKOKAO) == (0))
             {
                 HLKCOFKOKAO = SystemInfo.systemMemorySize;
