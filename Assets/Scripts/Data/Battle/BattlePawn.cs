@@ -11376,15 +11376,24 @@ public class BattlePawn : Pawn
         local_118 = new();
         local_1c0 = new();
         local_268 = new();
-        if (((ESKILL_TIMING_TYPE.DOING_APPLY_DAMAGE) >= LKFKPBKBGJL))
+        if (((ESKILL_TIMING_TYPE.DOING_APPLY_DAMAGE) < LKFKPBKBGJL))
+        {
+            bVar1 = this.IsDead();
+            local_35c = false;
+            if (bVar1)
+            {
+                return false;
+            }
+        }
+        else
         {
             local_35c = true;
         }
         if (
-            ((ESKILL_TIMING_TYPE.DOING_APPLY_DAMAGE) < LKFKPBKBGJL) 
-            || (LKFKPBKBGJL == ESKILL_TIMING_TYPE.PRE_MISSION_CHECK) 
-            || (LKFKPBKBGJL == ESKILL_TIMING_TYPE.REFLECT) 
-            || (LKFKPBKBGJL == ESKILL_TIMING_TYPE.DOING_APPLY_DAMAGE)
+            ((ESKILL_TIMING_TYPE.DOING_APPLY_DAMAGE) >= LKFKPBKBGJL) 
+            && (LKFKPBKBGJL != ESKILL_TIMING_TYPE.PRE_MISSION_CHECK) 
+            && (LKFKPBKBGJL != ESKILL_TIMING_TYPE.REFLECT) 
+            && (LKFKPBKBGJL != ESKILL_TIMING_TYPE.DOING_APPLY_DAMAGE)
         )
         {
             bVar1 = this.IsDead();
@@ -23897,7 +23906,7 @@ public class BattlePawn : Pawn
                     iVar4 = (int)fVar7;
                     uVar6 = (uVar6) + (1);
                     pVVar2[lVar5] = VVar8;
-                    lVar5 = (lVar5) + (8);
+                    lVar5 = (lVar5) + 1;
                 } while ((uVar6) != (3));
                 pVVar2 = KEEINAKHHMI;
                 fVar7 = this_01.OHGNJPIAOCK.y;

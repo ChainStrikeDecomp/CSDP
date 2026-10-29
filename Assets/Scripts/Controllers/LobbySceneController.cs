@@ -4,14 +4,11 @@ using MiniJSON;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using Tutorial;
 using UnityEngine;
 using static GameDefine;
 using static HiveV4Info;
-using static MediaPlayerCtrl;
-using static UPResourceManager;
 
 public class LobbySceneController : MonoBehaviour
 {

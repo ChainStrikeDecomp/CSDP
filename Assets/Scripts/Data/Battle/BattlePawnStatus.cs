@@ -467,7 +467,7 @@ public class BattlePawnStatus
         ObscuredInt OVar4;
 
         OVar4 = this.GJDOHNNONPF.mHPValue;
-        LNENGBAHBKI = LEAMPJFHAOA;
+        LNENGBAHBKI = Math.Max(LEAMPJFHAOA, 0);
         if (9999998 < (LNENGBAHBKI))
         {
             LNENGBAHBKI = 9999999;

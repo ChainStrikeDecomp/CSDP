@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using static GameDefine;
-using static MediaPlayerCtrl;
 using static Story.Enum;
 
 namespace Story

@@ -131,6 +131,45 @@ namespace SimpleDiskUtils
             return Directory.GetLogicalDrives();
         }
 
+#elif UNITY_STANDALONE_LINUX
+		
+		private const long MEGA_BYTE = 1048576;
+	    private const string DEFAULT_DRIVE = "/";
+        
+	    /// <summary>
+	    /// Checks the available space.
+	    /// </summary>
+	    /// <returns>The available space in MB.</returns>
+	    public static int CheckAvailableSpace(){
+		    DriveInfo drive = new DriveInfo (DEFAULT_DRIVE);
+		    if (drive == null || !drive.IsReady)
+			    return -1;
+		    return int.Parse((drive.AvailableFreeSpace / MEGA_BYTE).ToString());
+	    }
+
+	    /// <summary>
+	    /// Checks the total space.
+	    /// </summary>
+	    /// <returns>The total space in MB.</returns>
+	    public static int CheckTotalSpace(){
+		    DriveInfo drive = new DriveInfo (DEFAULT_DRIVE);
+		    if (drive == null || !drive.IsReady)
+			    return -1;
+		    return int.Parse ((drive.TotalSize / MEGA_BYTE).ToString());
+	    }
+
+	    /// <summary>
+	    /// Checks the busy space.
+	    /// </summary>
+	    /// <returns>The busy space in MB.</returns>
+	    public static int CheckBusySpace(){
+		    DriveInfo drive = new DriveInfo (DEFAULT_DRIVE);
+		    if (drive == null || !drive.IsReady)
+			    return -1;
+
+		    return int.Parse (((drive.TotalSize - drive.AvailableFreeSpace) / MEGA_BYTE).ToString());
+	    }
+
 #else
 
         private const long MEGA_BYTE = 1048576;

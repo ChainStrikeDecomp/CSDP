@@ -298,6 +298,7 @@ public class PCore : MonoSingletonT<PCore>
             case RuntimePlatform.OSXEditor:
             case RuntimePlatform.WindowsPlayer:
             case RuntimePlatform.WindowsEditor:
+            case RuntimePlatform.LinuxPlayer:
                 pGVar5 = this.gameObject;
                 this_02 = pGVar5.GetComponent<Foregrounder_Common>();
                 bVar1 = this_02 == null;

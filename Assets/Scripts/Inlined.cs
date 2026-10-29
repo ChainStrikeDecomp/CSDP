@@ -1663,7 +1663,7 @@ public static class Inlined
         return false;
     }
 
-    public static void FUN_01f91214(int param_1, UI_Result_Sub_Reward.Reward param_2, RewardItemObj.Item param_3, GoodsStr param_4)
+    public static void FUN_01f91214(int param_1, ref UI_Result_Sub_Reward.Reward param_2, RewardItemObj.Item param_3, GoodsStr param_4)
     {
         var pTVar1 = TableManager.Instance;
         var pPVar2 = UserInfo.Instance;
@@ -1689,15 +1689,15 @@ public static class Inlined
             this_00 = UIManager.Instance;
             this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Common_MaterialTooltip) as UI_Common_MaterialTooltip;
             var goods = param_4;
-            goods.mDescriptionStr = mDescriptionStr;
-            goods.mNameDesStr = mNameDesStr;
+            goods.mDescriptionStr = TableManager.Instance.GetDescription(mDescriptionStr);
+            goods.mNameDesStr = TableManager.Instance.GetDescription(mNameDesStr);
             goods.mResourceID = mResourceID;
             this_01.SetData_1(goods);
             return;
         });
     }
 
-    public static void FUN_01fa4b2c(EGAME_GOODS_TYPE param_1, UI_Result_Sub_Reward.Reward param_2, RewardItemObj.Item param_3)
+    public static void FUN_01fa4b2c(EGAME_GOODS_TYPE param_1, ref UI_Result_Sub_Reward.Reward param_2, RewardItemObj.Item param_3)
     {
         var pTVar1 = TableManager.Instance;
         var goodsTable = pTVar1.GetGoodsTable(param_1);

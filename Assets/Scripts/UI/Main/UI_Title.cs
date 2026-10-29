@@ -687,7 +687,17 @@ public class UI_Title : BaseMainUI
                             {
                                 DJGCFHHJPLL = eSTATE.CHECK_MAINTENANCE;
                             }
-                            this.SetState(DJGCFHHJPLL);
+                            NetworkManager.Instance.SendPacket<HttpData_GetGameUrls>(new(EditorGameOption.ServerType), (response) =>
+                            {
+                                DecompDefine.Instance.AuthUrl = response["auth_url"] as string;
+                                DecompDefine.Instance.PromotionUrl = response["promotion_url"] as string;
+                                DecompDefine.Instance.ServiceUrl = response["service_url"] as string;
+                                DecompDefine.Instance.CdnUrl = response["cdn_url"] as string;
+                                DecompDefine.Instance.ReportUrl = response["report_url"] as string;
+                                DecompDefine.Instance.ChatWebUrl = response["chat_web_url"] as string;
+
+                                SetState(DJGCFHHJPLL);
+                            }, false);
                             return;
                         });
                         return;

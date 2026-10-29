@@ -785,7 +785,7 @@ public class UI_Result_Sub_Reward : MonoBehaviour
         {
             if ((uVar1) != (EGAME_GOODS_TYPE.EVENT_CASH))
             {
-                Inlined.FUN_01fa4b2c(LDINNJBBFJJ.mItemType, FGIDDIALBHN, GStack_198);
+                Inlined.FUN_01fa4b2c(LDINNJBBFJJ.mItemType, ref FGIDDIALBHN, GStack_198);
                 return;
             }
             pTVar4 = TableManager.Instance;
@@ -796,7 +796,7 @@ public class UI_Result_Sub_Reward : MonoBehaviour
             if ((pTVar4) != (null))
             {
                 var GStack_198_1 = pTVar4.GetGoodsTable(GameDefine.EGAME_GOODS_TYPE.EVENT_CASH);
-                Inlined.FUN_01f91214(rscID, FGIDDIALBHN, GStack_198, GStack_198_1);
+                Inlined.FUN_01f91214(rscID, ref FGIDDIALBHN, GStack_198, GStack_198_1);
                 return;
             }
         }

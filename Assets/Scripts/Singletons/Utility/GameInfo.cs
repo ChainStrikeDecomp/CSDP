@@ -251,8 +251,10 @@ public class GameInfo : SingletonT<GameInfo>
     {
         get
         {
-            if (!EditorGameOption.IsValid_HiveModule || Application.isEditor) return false;
-            return UPVersionInfo.GameIndexByAppID != 2828;
+            // in-app purchases will NEVER be supported.
+            return false;
+            //if (!EditorGameOption.IsValid_HiveModule || Application.isEditor) return false;
+            //return UPVersionInfo.GameIndexByAppID != 2828;
         }
     }
 

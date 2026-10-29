@@ -17392,7 +17392,10 @@ Load_LocalTableData_Binary_Top:
             iVar1 = this.KIGEACBMLHO.Count;
             if ((iVar1) <= (index))
             {
-                return new();
+                return new()
+                {
+                    mStatTableInfo = BattlePawnStatStr.New()
+                };
             }
             local_108 = this.KIGEACBMLHO[index];
             if ((local_108.mGrade) == (IHPAGGKEFLD))

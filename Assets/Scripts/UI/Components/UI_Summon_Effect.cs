@@ -792,7 +792,7 @@ public class UI_Summon_Effect : MonoBehaviour
             {
                 break;
             }
-            this_00.OnSummonVideoEnd();
+            this_00.OnSummonVideoEnd(null);
             iVar2 = (iVar2) + (1);
         }
     }
