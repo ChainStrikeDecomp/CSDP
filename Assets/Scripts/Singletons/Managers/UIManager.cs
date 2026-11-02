@@ -1199,8 +1199,7 @@ public class UIManager : MonoSingletonT<UIManager>
         UILabel ppSVar8;
         Font pMVar6;
 
-        uVar7 = ((int)this.BECNDJKBDEK + ~(int)SystemLanguage.Finnish) >> (1);
-        if ((((uVar7) | ((int)(this.BECNDJKBDEK) << (0x1f))) < (0xc)) && ((((1) << ((uVar7) & (0x1f))) & (0xc91U)) != (0)))
+        if (this.BECNDJKBDEK == SystemLanguage.French || this.BECNDJKBDEK == SystemLanguage.Japanese || this.BECNDJKBDEK == SystemLanguage.Portuguese || this.BECNDJKBDEK == SystemLanguage.Spanish || this.BECNDJKBDEK == SystemLanguage.Thai)
         {
             pSVar2 = KLNPGJJDIEB.GetComponentsInChildren<UILabel>(true);
             uVar7 = 0;
@@ -1373,12 +1372,11 @@ public class UIManager : MonoSingletonT<UIManager>
         pOVar4 = System.Enum.Parse(typeof(SystemLanguage), pSVar3);
         SVar1 = (SystemLanguage)pOVar4;
         this.BECNDJKBDEK = SVar1;
-        // TODO: this switch was weird and the cases are likely wrong.
         switch (SVar1)
         {
             case SystemLanguage.French:
-            case SystemLanguage.Italian:
-            case SystemLanguage.Latvian:
+            case SystemLanguage.Portuguese:
+            case SystemLanguage.Spanish:
                 pUVar6 = GetFont(this.mFontName_french_medium);
                 pSVar3 = this.mFontName_french_bold;
                 break;
@@ -1793,6 +1791,13 @@ public class UIManager : MonoSingletonT<UIManager>
             lastHeight = newHeight;
 
             Screen.SetResolution(newWidth, newHeight, FullScreenMode.Windowed);
+
+            var RVar7 = this.GetViewportRect();
+            this._FPLGEHBKIHN_k__BackingField.xMin = RVar7.xMin;
+            this._FPLGEHBKIHN_k__BackingField.yMin = RVar7.yMin;
+            this._FPLGEHBKIHN_k__BackingField.width = RVar7.width;
+            this._FPLGEHBKIHN_k__BackingField.height = RVar7.height;
+            this.SetUiRootHeight();
         }
 #endif
     }

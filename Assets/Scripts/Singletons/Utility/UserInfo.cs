@@ -5227,6 +5227,7 @@ public class UserInfo : SingletonT<UserInfo>
                 {
                     var auStack_170 = this.NCKKMKJBGBI[key];
                     var auStack_b0_00 = auStack_170;
+                    auStack_b0_00.mUse_char_uid = GStack_128.mUid;
                     this.NCKKMKJBGBI[key] = auStack_b0_00;
                 }
                 uVar13 = (uVar13) + (1);

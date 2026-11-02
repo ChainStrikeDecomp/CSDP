@@ -785,7 +785,7 @@ public class UI_Result_Challenge : Base_UI_Result
                     GVar2 = this.JOEPFJACBNN;
                     IBJCCAGHOBK = this.JEDGFIKJKGH;
                     bVar1 = UIUtilityClass.IsValidRepeatBattle(GVar2, IBJCCAGHOBK);
-                    if ((bVar1) && false)
+                    if ((bVar1) && this.IsEnoughLimit())
                     {
                         bVar1 = UIUtilityClass.IsEnoughTicket();
                         if (bVar1)

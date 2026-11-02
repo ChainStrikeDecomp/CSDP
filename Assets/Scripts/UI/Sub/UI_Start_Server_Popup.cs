@@ -270,6 +270,9 @@ public class UI_Start_Server_Popup : BaseSubUI
             this_00 = NetworkManager.Instance;
             BVar10 = this_00.GetGameServerTypeByAccessedIP();
         }
+#if CSDP_CUSTOM_SERVER_LIST
+        BVar10 = EGAME_SERVER.ASIA;
+#endif
         this.HEOGMEBCOEE = BVar10;
         bVar1 = this.GGELHKCFNAA.ContainsKey(BVar10);
         if (bVar1)

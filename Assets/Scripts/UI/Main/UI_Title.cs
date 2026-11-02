@@ -574,6 +574,8 @@ public class UI_Title : BaseMainUI
                 SetState(UVar17);
                 break;
             case eSTATE.SERVER_SELECTION:
+                // this needs to be reset when the selected server changes.
+                DecompDefine.Instance.ServiceUrl = string.Empty;
                 State.IsLogined = false;
                 HiveV4Info.StartSetting();
                 pSVar16 = Application.persistentDataPath;
