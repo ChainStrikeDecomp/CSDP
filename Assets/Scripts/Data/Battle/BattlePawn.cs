@@ -18031,7 +18031,7 @@ public class BattlePawn : Pawn
                     case ESPELL_TYPE.HIDE:
                         this.PlayShader_Transparent();
                         break;
-                    case ESPELL_TYPE.COUNT_SHIELD:
+                    case ESPELL_TYPE.COOL_TIME_DOWN_BY_RESET:
                         iVar8 = this.GetNormalSkillCount(ESKILL_DIVIDE_TYPE.ALL);
                         if ((0) < (iVar8))
                         {

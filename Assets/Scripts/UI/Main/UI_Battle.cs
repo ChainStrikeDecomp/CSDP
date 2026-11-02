@@ -4536,6 +4536,7 @@ public class UI_Battle : BaseMainUI
                     if ((this_00) != (null))
                     {
                         this_01 = this_00.CreateSubUI(UIManager.eSUB_UI.UI_Result_Rival) as UI_Result_Rival;
+                        this_01.Init();
                         this_01.Show(eResult, receiveData);
                         return;
                     }
