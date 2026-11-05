@@ -1,3 +1,4 @@
+using hive;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -330,15 +331,27 @@ public class UI_Settings_Server_Popup : BaseSubUI
         {
             return;
         }
-        HiveV4Info.IsChangedGameServer = true;
+        // this blocks changing login when changing server.
+        //HiveV4Info.IsChangedGameServer = true;
         this_00 = NetworkManager.Instance;
         this_00.GameServerType = this.HEOGMEBCOEE;
         this_01 = UIManager.Instance;
         this_01.DeleteSubUI(UIManager.eSUB_UI.UI_Settings);
         LocalPlayerData.ResetLocalDataByAccount();
+#if CSDP_EXTEND_URLS
+        DecompDefine.Instance.ServiceUrl = string.Empty;
+        DecompDefine.Instance.AuthUrl = string.Empty;
+        AuthV4.signOut(_ => 
+        {
+            HiveV4Info.IsShowIDPList = true;
+            this_02 = UPSceneManager.Instance;
+            this_02.GameStart(true);
+        });
+#else
         this_02 = UPSceneManager.Instance;
         this_02.GameStart(true);
         return;
+#endif
     }
 
 #if CSDP_CUSTOM_SERVER_LIST
