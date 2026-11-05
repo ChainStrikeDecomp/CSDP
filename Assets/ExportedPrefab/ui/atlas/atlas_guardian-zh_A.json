@@ -1,0 +1,116 @@
+{
+    "assetName": "atlas_guardian-zh_A",
+    "pixelSize": 1,
+    "coordinates": 0,
+    "material": {
+        "materialName": "atlas_guardian-zh",
+        "materialPath": "ui/atlas",
+        "materialOverrides": {
+            "_Color": "color(0.5, 0.5, 0.5, 0.5)",
+            "_MainTex": "texture(atlas_guardian-zh, 1, 1, 0, 0)",
+            "_MaskTex": "texture(atlas_guardian-zh-a, 1, 1, 0, 0)"
+        }
+    },
+    "shader": {
+        "shaderName": "UP/03_UI_AlphaMask",
+        "shaderFileName": "ui_alphamask",
+        "shaderPath": "shader/ui",
+        "shaderProperties": {
+            "_MainTex": "2D",
+            "_MaskTex": "2D",
+            "_Color": "Color"
+        }
+    },
+    "sprites": [
+        {
+            "name": "ui_btn_exp-rus",
+            "x": 173,
+            "y": 234,
+            "width": 56,
+            "height": 22,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_btn_exp-zhcn",
+            "x": 108,
+            "y": 235,
+            "width": 56,
+            "height": 21,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 1
+        },
+        {
+            "name": "ui_portrait_new-rus",
+            "x": 0,
+            "y": 38,
+            "width": 106,
+            "height": 108,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_portrait_new-zhcn",
+            "x": 0,
+            "y": 148,
+            "width": 106,
+            "height": 108,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_skillup-rus",
+            "x": 0,
+            "y": 8,
+            "width": 94,
+            "height": 28,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 0,
+            "paddingRight": 0,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        },
+        {
+            "name": "ui_skillup-zhcn",
+            "x": 96,
+            "y": 16,
+            "width": 75,
+            "height": 20,
+            "borderLeft": 0,
+            "borderRight": 0,
+            "borderTop": 0,
+            "borderBottom": 0,
+            "paddingLeft": 4,
+            "paddingRight": 3,
+            "paddingTop": 0,
+            "paddingBottom": 0
+        }
+    ]
+}
