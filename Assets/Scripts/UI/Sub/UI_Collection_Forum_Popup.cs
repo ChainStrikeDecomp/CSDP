@@ -1,6 +1,7 @@
 using Kino;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Unity.VisualScripting;
@@ -942,7 +943,7 @@ public class UI_Collection_Forum_Popup : BaseSubUI
                 {
                     pUVar5 = KPKFOPLHEJN["avg_grade"];
                     pSVar7 = Convert.ToString(pUVar5);
-                    fVar12 = float.Parse(pSVar7);
+                    fVar12 = float.Parse(pSVar7, NumberStyles.Any, CultureInfo.InvariantCulture);
                     pUVar11 = this.NCONCLBDIOA;
                     pSVar7 = "0";
                     if ((fVar12) != (0.0))
@@ -1306,7 +1307,7 @@ public class UI_Collection_Forum_Popup : BaseSubUI
             {
                 pUVar5 = KPKFOPLHEJN["avg_grade"];
                 pSVar7 = Convert.ToString(pUVar5);
-                fVar14 = float.Parse(pSVar7);
+                fVar14 = float.Parse(pSVar7, NumberStyles.Any, CultureInfo.InvariantCulture);
                 pUVar13 = this.NCONCLBDIOA;
                 pSVar7 = "0";
                 if ((fVar14) != (0.0))
@@ -1402,7 +1403,7 @@ public class UI_Collection_Forum_Popup : BaseSubUI
         {
             pUVar5 = KPKFOPLHEJN["avg_grade"];
             pSVar7 = Convert.ToString(pUVar5);
-            fVar11 = float.Parse(pSVar7);
+            fVar11 = float.Parse(pSVar7, NumberStyles.Any, CultureInfo.InvariantCulture);
             pUVar10 = this.NCONCLBDIOA;
             pSVar7 = "0";
             if ((fVar11) != (0.0))

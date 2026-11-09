@@ -2,6 +2,7 @@ using Quest.Enum;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.Serialization.Formatters.Binary;
@@ -2789,7 +2790,7 @@ Load_LocalTableData_Binary_Top:
 
         dStack_28 = 0.0;
         pSVar2 = this.UnSafeToString(BGPFPBHEKJL);
-        bVar1 = double.TryParse(pSVar2, out dStack_28);
+        bVar1 = double.TryParse(pSVar2, NumberStyles.Any, CultureInfo.InvariantCulture, out dStack_28);
         if (!(bVar1))
         {
             pSVar2 = string.Concat("[SafeToDouble] failed convert to double : ", pSVar2);
@@ -4691,7 +4692,7 @@ Load_LocalTableData_Binary_Top:
                 lVar11 = this_00.GetLength(1);
                 iVar3 = int.Parse(this_00[uVar14, 2]);
                 lVar11 = this_00.GetLength(1);
-                fVar16 = float.Parse(this_00[uVar14, 3]);
+                fVar16 = float.Parse(this_00[uVar14, 3], NumberStyles.Any, CultureInfo.InvariantCulture);
                 lVar11 = this_00.GetLength(1);
                 pSVar7 = this.SafeToString(this_00[uVar14, 4]);
                 lVar11 = this_00.GetLength(1);
@@ -12587,7 +12588,7 @@ Load_LocalTableData_Binary_Top:
                         }
                     }
                     lVar18 = this_00.GetLength(1);
-                    fVar21 = float.Parse(this_00[uVar20, 4]);
+                    fVar21 = float.Parse(this_00[uVar20, 4], NumberStyles.Any, CultureInfo.InvariantCulture);
                     lVar18 = this_00.GetLength(1);
                     iVar4 = int.Parse(this_00[uVar20, 5]);
                     lVar18 = this_00.GetLength(1);
@@ -12599,7 +12600,7 @@ Load_LocalTableData_Binary_Top:
                     lVar18 = this_00.GetLength(1);
                     iVar8 = int.Parse(this_00[uVar20, 9]);
                     lVar18 = this_00.GetLength(1);
-                    fVar22 = float.Parse(this_00[uVar20, 10]);
+                    fVar22 = float.Parse(this_00[uVar20, 10], NumberStyles.Any, CultureInfo.InvariantCulture);
                     pSStack_a0 = new();
                     pSStack_a0.mTextID = pSVar10;
                     pSStack_a0.mType = (UPSoundManager.Type)iVar3;

@@ -1,6 +1,7 @@
 using Kino;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 using static EventDelegate;
 using static GameDefine;
@@ -788,19 +789,19 @@ public class BattleCamera : MonoSingletonT<BattleCamera>
         pSVar5 = pSVar7[0];
         if ((1) < (iVar17))
         {
-            float.TryParse(pSVar7[1], out local_74);
+            float.TryParse(pSVar7[1], NumberStyles.Any, CultureInfo.InvariantCulture, out local_74);
             iVar17 = pSVar7.Length;
         }
         iVar16 = iVar17;
         if ((2) < (iVar16))
         {
-            float.TryParse(pSVar7[2], out local_78);
+            float.TryParse(pSVar7[2], NumberStyles.Any, CultureInfo.InvariantCulture, out local_78);
             iVar16 = pSVar7.Length;
         }
         local_7c = 3.0f;
         if ((3) < (iVar16))
         {
-            float.TryParse(pSVar7[3], out local_7c);
+            float.TryParse(pSVar7[3], NumberStyles.Any, CultureInfo.InvariantCulture, out local_7c);
         }
 
         if (pSVar5 == "zoomstartcenter")

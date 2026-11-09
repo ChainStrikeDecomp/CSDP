@@ -1,10 +1,11 @@
-using static GameDefine;
-using static UPResourceManager;
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using static GameDefine;
+using static UPResourceManager;
 
 public class ServerObjectParser
 {
@@ -2388,7 +2389,7 @@ public class ServerObjectParser
         GVar5.mId = Convert.ToInt32(pUVar3);
         pUVar3 = GDCDAPAAKAG["percent"];
         s = Convert.ToString(pUVar3);
-        fVar4 = float.Parse(s);
+        fVar4 = float.Parse(s, NumberStyles.Any, CultureInfo.InvariantCulture);
         bVar1 = GDCDAPAAKAG.ContainsKey("stage_id");
         if (bVar1)
         {

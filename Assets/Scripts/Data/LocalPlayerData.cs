@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 public class LocalPlayerData
@@ -487,7 +488,7 @@ public class LocalPlayerData
 
         local_24 = 0.0f;
         s = LocalPlayerData.GetString(OMFLOJFMKNO);
-        float.TryParse(s, out local_24);
+        float.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out local_24);
         return local_24;
     }
 
