@@ -172,7 +172,7 @@ Shader "UP/01_BG_StageBase"
                                 u_xlat0.w = 1.0;
                                 u_xlat16_0 = u_xlat0 * u_xlat16_1;
                                 #if defined(SHADOWS_SCREEN)
-                                    u_xlat4 = tex2D(_ShadowMapTexture, i.vs_TEXCOORD5.xyz).x;
+                                    u_xlat4 = tex2D(_ShadowMapTexture, i.vs_TEXCOORD5.xy).x;
 					                u_xlatb4 = i.vs_TEXCOORD5.z<u_xlat4;
 					                u_xlat4 = u_xlatb4 ? 1.0 : float(0.0);
 					                u_xlat4 = max(u_xlat4, _LightShadowData.x);

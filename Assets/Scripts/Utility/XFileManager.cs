@@ -15,6 +15,10 @@ public static class XFileManager
         string pSVar2;
 
         pSVar2 = XFileManager.GetStreamingAssetsPath(NKHOBNCEKHD);
+#if UNITY_ANDROID
+        // Android StreamingAssets work differently, we can't easily check for existence.
+        if (pSVar2.StartsWith("jar:")) return true;
+#endif
         bVar1 = File.Exists(pSVar2);
         if (bVar1)
         {

@@ -299,6 +299,7 @@ public class PCore : MonoSingletonT<PCore>
             case RuntimePlatform.WindowsPlayer:
             case RuntimePlatform.WindowsEditor:
             case RuntimePlatform.LinuxPlayer:
+            case RuntimePlatform.Android:
                 pGVar5 = this.gameObject;
                 this_02 = pGVar5.GetComponent<Foregrounder_Common>();
                 bVar1 = this_02 == null;
@@ -327,6 +328,7 @@ public class PCore : MonoSingletonT<PCore>
                 pGVar5 = this.gameObject;
                 this_02 = pGVar5.AddComponent<Backgrounder_iOS>();
                 break;
+            /*
             case RuntimePlatform.Android:
                 pGVar5 = this.gameObject;
                 this_02 = pGVar5.GetComponent<Backgrounder_Android>();
@@ -338,6 +340,7 @@ public class PCore : MonoSingletonT<PCore>
                 pGVar5 = this.gameObject;
                 this_02 = pGVar5.AddComponent<Backgrounder_Android>();
                 break;
+            */
         }
         bVar1 = this_02 == null;
         if (bVar1)

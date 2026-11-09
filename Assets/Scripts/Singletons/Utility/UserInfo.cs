@@ -189,7 +189,7 @@ public class UserInfo : SingletonT<UserInfo>
         this.mGuardianMissionInfo.mRewardPoint = 0;
         this.mGuardianMissionInfo.mMaxPoint = 0;
         this.mCombinationRewardList = null;
-#if UNITY_ANDROID
+#if UNITY_ANDROID && !UNITY_EDITOR
         if ((UserInfo.AODHIAJEIAP) == (null))
         {
             this_01 = new("com.unity3d.player.UnityPlayer");

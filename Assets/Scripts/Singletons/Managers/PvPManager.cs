@@ -276,7 +276,7 @@ public class PvPManager : MonoSingletonT<PvPManager>
     public bool IsSeason()
     {
         bool bVar1;
-        double dVar2;
+        long dVar2;
         SeasonObj GStack_50;
         TimeSpan local_30;
         TimeSpan local_28;
@@ -285,14 +285,14 @@ public class PvPManager : MonoSingletonT<PvPManager>
         local_28 = ServerTimeInfo.TempGetRemainTimeSpan(GStack_50.mStart_time);
         local_30 = ServerTimeInfo.TempGetRemainTimeSpan(GStack_50.mEnd_time);
         dVar2 = local_28.Ticks;
-        if ((0.0) <= (dVar2))
+        if ((0) <= (dVar2))
         {
             bVar1 = false;
         }
         else
         {
             dVar2 = local_30.Ticks;
-            bVar1 = (0.0) < (dVar2);
+            bVar1 = (0) < (dVar2);
         }
         return bVar1;
     }

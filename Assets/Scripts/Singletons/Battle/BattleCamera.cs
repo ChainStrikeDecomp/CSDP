@@ -1,11 +1,7 @@
 using Kino;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.TerrainUtils;
-using UnityEngine.Windows.WebCam;
 using static EventDelegate;
 using static GameDefine;
 

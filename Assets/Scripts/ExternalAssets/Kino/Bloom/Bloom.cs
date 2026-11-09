@@ -148,6 +148,14 @@ namespace Kino
 
         #region MonoBehaviour Functions
 
+#if UNITY_ANDROID
+        private void Awake()
+        {
+            // disable immediately; bloom produces broken artifacts for Android targets
+            this.enabled = false;
+        }
+#endif
+
         void OnEnable()
         {
             var shader = _shader ? _shader : Shader.Find("Hidden/Kino/Bloom");
