@@ -21693,11 +21693,12 @@ Load_LocalTableData_Binary_Top:
                 {
                     eventID = eventID,
                     claimID = SafeToInt32(content[row, 1]),
-                    questList = content[row, 2].Split(";").Select(x => SafeToInt32(x)).ToList(),
-                    pointID = SafeToInt32(content[row, 3]),
-                    pointReward = SafeToInt32(content[row, 4]),
-                    packageReward = SafeToInt32(content[row, 5]),
-                    claimLimit = SafeToInt32(content[row, 6])
+                    claimType = SafeToInt32(content[row, 2]),
+                    questList = content[row, 3].Split(";").Select(x => SafeToInt32(x)).ToList(),
+                    pointID = SafeToInt32(content[row, 4]),
+                    pointReward = SafeToInt32(content[row, 5]),
+                    packageReward = SafeToInt32(content[row, 6]),
+                    claimLimit = SafeToInt32(content[row, 7])
                 });
             }
         }

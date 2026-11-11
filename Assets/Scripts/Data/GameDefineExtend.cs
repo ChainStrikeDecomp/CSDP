@@ -36,6 +36,7 @@ public class GameDefineExtend
     {
         public int eventID;
         public int claimID;
+        public int claimType;
         public List<int> questList;
         public int pointID;
         public int pointReward;

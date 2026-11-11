@@ -18,6 +18,8 @@ public class UI_EventView : BaseSubUI
         DESCRIPTION = 2,
         SUBTITLE = 3,
         COMPLETION_REWARD = 4,
+        POINT_TRACKER = 5,
+        PROGRESS_REWARD_LARGE = 6
     }
 
     private Dictionary<SectionType, GameObject> sourceObjects;
@@ -26,6 +28,7 @@ public class UI_EventView : BaseSubUI
     private UITable table;
     private UIScrollView view;
 
+    private EventBannerObj banner;
     private List<EventPointsData> eventPoints;
     private List<EventQuestData> eventProgress;
     private List<EventRewardData> eventRewards;
@@ -46,11 +49,23 @@ public class UI_EventView : BaseSubUI
             { SectionType.DESCRIPTION, transform.Find("Sections/Section_Text").gameObject },
             { SectionType.SUBTITLE, transform.Find("Sections/Section_Subtitle").gameObject },
             { SectionType.COMPLETION_REWARD, transform.Find("Sections/Section_CompletionReward").gameObject },
+            { SectionType.POINT_TRACKER, transform.Find("Sections/Section_PointTracker").gameObject },
+            { SectionType.PROGRESS_REWARD_LARGE, transform.Find("Sections/Section_ProgressReward_Large").gameObject },
         };
     }
 
     public void SetData(EventBannerObj banner)
     {
+        this.banner = banner;
+
+        // clear existing data
+        for (int i = table.transform.childCount - 1; i >= 0; i--)
+        {
+            GameObject child = table.transform.GetChild(i).gameObject;
+            child.transform.parent = null;
+            Destroy(child);
+        }
+
         this.title.text = TableManager.Instance.GetDescription(banner.titleStr);
 
         NetworkManager.Instance.SendPacket<HttpData_GetEventQuestProgress>(new(banner.eventID), (result) =>
@@ -76,6 +91,10 @@ public class UI_EventView : BaseSubUI
                         this.SetData_SubtitleSection(section, sectionObject); break;
                     case SectionType.COMPLETION_REWARD:
                         this.SetData_CompletionRewardSection(section, sectionObject); break;
+                    case SectionType.POINT_TRACKER:
+                        this.SetData_PointTrackerSection(section, sectionObject); break;
+                    case SectionType.PROGRESS_REWARD_LARGE:
+                        this.SetData_ProgressRewardSection(section, sectionObject); break;
                     default:
                         LogClass.DebugLogWarning($"Don't know how to configure a section with type {section.sectionType}.", null);
                         break;
@@ -234,11 +253,111 @@ public class UI_EventView : BaseSubUI
         {
             this.ClaimCompletionReward(questProgress, claimData, (success) =>
             {
-                if (success)
-                {
-                    reward.claimCount += 1;
-                    this.SetClaimButton(claimData, questProgress, reward, progress, progressText, button);
-                }
+                this.SetData(banner);
+            });
+        });
+
+        var package = TableManager.Instance.GetPackageTable(claimData.packageReward);
+        var rewardTable = TableManager.Instance.GetRewardTable(package.mRewards[0].mRewardTableID);
+
+        if (rewardTable[0].mType == GameDefine.EGAME_GOODS_TYPE.ITEM)
+        {
+            EventDelegate.Set(bg.onLongTouch, () => this.DisplayTooltip(TableManager.Instance.GetItemInfo(rewardTable[0].mRewardID)));
+        }
+        else if (rewardTable[0].mType == GameDefine.EGAME_GOODS_TYPE.CHAR)
+        {
+            EventDelegate.Set(bg.onLongTouch, () => this.DisplayTooltip(button.transform, TableManager.Instance.GetCharacterTable(rewardTable[0].mRewardID)));
+        }
+        else if (rewardTable[0].mType == GameDefine.EGAME_GOODS_TYPE.EQUIPMENT)
+        {
+            EventDelegate.Set(bg.onLongTouch, () => this.DisplayTooltip(button.transform, TableManager.Instance.GetEquipmentMainTable(rewardTable[0].mRewardID)));
+        }
+        else
+        {
+            EventDelegate.Set(bg.onLongTouch, () => this.DisplayTooltip(TableManager.Instance.GetGoodsTable(rewardTable[0].mType)));
+        }
+
+        var count = button.transform.Find("Icon/Count").GetComponent<UILabel>();
+        count.text = $"x {package.mRewards[0].mQuantity * rewardTable[0].mReward_value}";
+    }
+
+    private void SetData_PointTrackerSection(EventSectionObj section, GameObject sectionObject)
+    {
+        if (section.sectionParameters.Length != 6)
+        {
+            LogClass.DebugLogWarning($"Incorrect parameter count for event section (expected 6, got {section.sectionParameters.Length})", null);
+            return;
+        }
+
+        // parameters:
+        // 0. point ID to track
+        // 1. title for point tracker (str)
+        // 2~4. colors for point count and title
+        // 5. tracking mode (0 = current, 1 = total)
+
+        var color = new Color32(SafeToByte(section.sectionParameters[2]), SafeToByte(section.sectionParameters[3]), SafeToByte(section.sectionParameters[4]), 255);
+
+        var description = sectionObject.transform.Find("Description").GetComponent<UILabel>();
+        description.text = TableManager.Instance.GetDescription(section.sectionParameters[1]);
+        description.gradientTop = color;
+        description.applyGradient = true;
+
+        var pointLabel = sectionObject.transform.Find("PointCount").GetComponent<UILabel>();
+        var pointID = SafeToInt(section.sectionParameters[0]);
+        var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == section.eventID && x.pointID == pointID);
+
+        pointLabel.text = SafeToInt(section.sectionParameters[5]) switch
+        {
+            0 => pointData.ownedPoints.ToString(),
+            1 => pointData.totalPoints.ToString(),
+            _ => "0"
+        };
+        pointLabel.color = color;
+    }
+
+    private void SetData_ProgressRewardSection(EventSectionObj section, GameObject sectionObject)
+    {
+        if (section.sectionParameters.Length != 4)
+        {
+            LogClass.DebugLogWarning($"Incorrect parameter count for event section (expected 4, got {section.sectionParameters.Length})", null);
+            return;
+        }
+
+        var icon = sectionObject.transform.Find("Icon").GetComponent<UISprite>();
+        var content = sectionObject.transform.Find("Description").GetComponent<UILabel>();
+
+        var button = sectionObject.transform.Find("Button").GetComponent<UIButton>();
+        var progress = sectionObject.transform.Find("Button").GetComponent<UISprite>();
+        var progressText = sectionObject.transform.Find("Button/Text").GetComponent<UILabel>();
+
+        var bg = sectionObject.transform.Find("Background").GetComponent<UIEventTrigger>();
+
+        // description data stored in the parameters:
+        // 0. icon image resource
+        // 1. point ID
+        // 2. point requirement
+        // 3. claim ID (view into event_rewards)
+
+        var claimID = SafeToInt(section.sectionParameters[3]);
+        var claimData = TableManager.Instance.GetEventClaim(section.eventID, claimID);
+        var reward = this.eventRewards.FirstOrDefault(x => x.eventID == section.eventID && x.claimID == claimID);
+
+        var pointID = SafeToInt(section.sectionParameters[1]);
+        var pointRequirement = SafeToInt(section.sectionParameters[2]);
+        var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+
+        var rewardIcon = section.sectionParameters[0];
+        UIUtilityClass.SetSprite(rewardIcon, icon);
+
+        content.text = $"Available at {pointRequirement} points";
+
+        this.SetClaimButton_Progress(claimData, reward, pointData, pointRequirement, progress, progressText, button);
+
+        EventDelegate.Set(button.onClick, () =>
+        {
+            this.ClaimProgressReward(claimData, pointData, pointRequirement, (success) =>
+            {
+                this.SetData(banner);
             });
         });
 
@@ -289,6 +408,30 @@ public class UI_EventView : BaseSubUI
             button.hover = button.defaultColor;
         }
         else if (this.AreQuestsCompleted(claim, progress) && reward.claimCount < claim.claimLimit)
+        {
+            sprite.spriteName = "ui_event_tap01";
+            text.text = "Claim";
+        }
+        else
+        {
+            sprite.spriteName = "ui_event_tap02";
+            text.text = "Claimed";
+            button.hover = button.defaultColor;
+        }
+    }
+
+    private void SetClaimButton_Progress(EventRewardObj claim, EventRewardData reward, EventPointsData points, int requirement, UISprite sprite, UILabel text, UIButton button)
+    {
+        var icon = button.transform.Find("Icon").GetComponent<UISprite>();
+        UIUtilityClass.SetCommonRsc(icon, this.GetRewardResource(claim.packageReward));
+
+        if (points.totalPoints < requirement)
+        {
+            sprite.spriteName = "ui_event_reward_item";
+            text.text = "In progress";
+            button.hover = button.defaultColor;
+        }
+        else if (points.totalPoints >= requirement && reward.claimCount < claim.claimLimit)
         {
             sprite.spriteName = "ui_event_tap01";
             text.text = "Claim";
@@ -366,6 +509,25 @@ public class UI_EventView : BaseSubUI
     private void ClaimCompletionReward(List<EventQuestData> progress, EventRewardObj claim, Action<bool> callback)
     {
         if (!AreQuestsCompleted(claim, progress))
+        {
+            callback(false);
+            return;
+        }
+
+        NetworkManager.Instance.SendPacket<HttpData_GetEventReward>(new(claim.eventID, claim.claimID), (result) =>
+        {
+            if (result.TryGetValue("reward_item_obj_list", out var rewards))
+            {
+                var rewardList = ServerObjectParser.ParseRewardItemObjList(rewards as List<object>);
+                this.ShowEachRewardItem(rewardList);
+            }
+            callback(true);
+        }, true);
+    }
+
+    private void ClaimProgressReward(EventRewardObj claim, EventPointsData points, int requirement, Action<bool> callback)
+    {
+        if (points.totalPoints < requirement)
         {
             callback(false);
             return;
