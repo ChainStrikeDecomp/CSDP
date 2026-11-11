@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using static GameDefine;
 using static GameDefineExtend;
+using static UI_Cronous_RewardPopupSlot;
 
 [CanBack]
 public class UI_EventView : BaseSubUI
@@ -260,6 +261,9 @@ public class UI_EventView : BaseSubUI
         {
             EventDelegate.Set(bg.onLongTouch, () => this.DisplayTooltip(TableManager.Instance.GetGoodsTable(rewardTable[0].mType)));
         }
+
+        var count = button.transform.Find("Icon/Count").GetComponent<UILabel>();
+        count.text = $"x {package.mRewards[0].mQuantity * rewardTable[0].mReward_value}";
     }
 
     private bool AreQuestsCompleted(EventRewardObj claimData, List<EventQuestData> questProgress)
@@ -275,29 +279,52 @@ public class UI_EventView : BaseSubUI
 
     private void SetClaimButton(EventRewardObj claim, List<EventQuestData> progress, EventRewardData reward, UISprite sprite, UILabel text, UIButton button)
     {
+        var icon = button.transform.Find("Icon").GetComponent<UISprite>();
+        UIUtilityClass.SetCommonRsc(icon, this.GetRewardResource(claim.packageReward));
+
         if (!this.AreQuestsCompleted(claim, progress))
         {
             sprite.spriteName = "ui_event_reward_item";
-            text.bottomAnchor.absolute = 20;
-            text.topAnchor.absolute = -20;
             text.text = "In progress";
             button.hover = button.defaultColor;
         }
         else if (this.AreQuestsCompleted(claim, progress) && reward.claimCount < claim.claimLimit)
         {
             sprite.spriteName = "ui_event_tap01";
-            text.bottomAnchor.absolute = 20;
-            text.topAnchor.absolute = -20;
             text.text = "Claim";
         }
         else
         {
-            sprite.spriteName = "ui_event_get_check";
-            text.bottomAnchor.absolute = 0;
-            text.topAnchor.absolute = -60;
+            sprite.spriteName = "ui_event_tap02";
             text.text = "Claimed";
             button.hover = button.defaultColor;
         }
+    }
+
+    private int GetRewardResource(int packageID)
+    {
+        var package = TableManager.Instance.GetPackageTable(packageID);
+        var rewardTable = TableManager.Instance.GetRewardTable(package.mRewards[0].mRewardTableID);
+
+        var resourceID = 0;
+        if (rewardTable[0].mType == GameDefine.EGAME_GOODS_TYPE.ITEM)
+        {
+            resourceID = TableManager.Instance.GetItemInfo(rewardTable[0].mRewardID).mCommonRscTableId;
+        }
+        else if (rewardTable[0].mType == GameDefine.EGAME_GOODS_TYPE.CHAR)
+        {
+            resourceID = TableManager.Instance.GetCharacterTable(rewardTable[0].mRewardID)._mResourceTableID_k__BackingField;
+        }
+        else if (rewardTable[0].mType == GameDefine.EGAME_GOODS_TYPE.EQUIPMENT)
+        {
+            resourceID = TableManager.Instance.GetEquipmentMainTable(rewardTable[0].mRewardID).mResource;
+        }
+        else
+        {
+            resourceID = TableManager.Instance.GetGoodsTable(rewardTable[0].mType).mResourceID;
+        }
+
+        return resourceID;
     }
 
     private void DisplayTooltip(ItemTableStr table)
