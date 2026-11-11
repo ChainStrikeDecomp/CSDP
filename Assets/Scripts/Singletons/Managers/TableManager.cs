@@ -164,6 +164,11 @@ public class TableManager : MonoSingletonT<TableManager>
     private Dictionary<int, GameDefine.WorldBoss_Rank> AKHDGCCEAHF;
     private static bool _KMMPCPIKHCJ_k__BackingField;
 
+    private Dictionary<int, GameDefineExtend.EventBannerObj> eventBannerList;
+    private Dictionary<int, List<GameDefineExtend.EventSectionObj>> eventSectionList;
+    private Dictionary<int, List<GameDefineExtend.EventQuestObj>> eventQuestList;
+    private Dictionary<int, List<GameDefineExtend.EventRewardObj>> eventRewardList;
+
     private enum EConnectDataTableFileName // TypeDefIndex: 6193
     {
         CHAR = 0,
@@ -322,7 +327,11 @@ public class TableManager : MonoSingletonT<TableManager>
         WORLDBOSS_ATTACK = 119,
         RANDOM_BOX = 120,
         NOTICE_REWARD = 121,
-        MAX_COUNT = 122
+        EVENTS_LIST = 122,
+        EVENTS_SECTIONS = 123,
+        EVENTS_QUESTS = 124,
+        EVENT_REWARDS = 125,
+        MAX_COUNT = 126
     }
 
     public enum ELocalTableFileName // TypeDefIndex: 6195
@@ -781,6 +790,11 @@ public class TableManager : MonoSingletonT<TableManager>
         this.AIIJKALEINJ = this_x00123;
         this_x00124 = new();
         this.AKHDGCCEAHF = this_x00124;
+
+        this.eventBannerList = new();
+        this.eventSectionList = new();
+        this.eventQuestList = new();
+        this.eventRewardList = new();
 
         return;
     }
@@ -14743,7 +14757,7 @@ Load_LocalTableData_Binary_Top:
             MIHOOCHPFGO = 0;
             CDLNJBKJEBL = 0;
         TopOfLoop:
-            while ((int)MBPNNAOKPEG < 122)
+            while (MBPNNAOKPEG < ETableFileName.MAX_COUNT)
             {
                 piVar18 = CDLNJBKJEBL;
                 bVar5 = this_02.IsNeedLoadClient(MBPNNAOKPEG);
@@ -21571,5 +21585,149 @@ Load_LocalTableData_Binary_Top:
             index = (index) + (1);
             uVar28 = (uVar28) + (1);
         }
+    }
+
+    public void LoadData_CSV_EVENTS_LIST(string NKHOBNCEKHD)
+    {
+        eventBannerList.Clear();
+        var content = LoadCsvData(NKHOBNCEKHD, false);
+        if ((content) == (null))
+        {
+            LogClass.DebugLogError(string.Concat("Table Load Error : ", NKHOBNCEKHD), null);
+        }
+        else
+        {
+            for (var row = 0; row < content.GetLength(0); row++)
+            {
+                // event_id,starts_at,ends_at,title_str,subtitle_str,background_res,icon_res
+                var eventID = SafeToInt32(content[row, 0]);
+                var topColor = content[row, 7].Split(";");
+                var bottomColor = content[row, 8].Split(";");
+                eventBannerList[eventID] = new()
+                {
+                    eventID = eventID,
+                    startsAt = SafeToInt64(content[row, 1]),
+                    endsAt = SafeToInt64(content[row, 2]),
+                    titleStr = content[row, 3],
+                    descriptionStr = content[row, 4],
+                    backgroundRes = content[row, 5],
+                    iconRes = content[row, 6],
+                    titleGradientTop = new Color32(SafeToByte(topColor[0]), SafeToByte(topColor[1]), SafeToByte(topColor[2]), 255),
+                    titleGradientBottom = new Color32(SafeToByte(bottomColor[0]), SafeToByte(bottomColor[1]), SafeToByte(bottomColor[2]), 255)
+                };
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EVENTS_SECTIONS(string NKHOBNCEKHD)
+    {
+        eventSectionList.Clear();
+        var content = LoadCsvData(NKHOBNCEKHD, false);
+        if ((content) == (null))
+        {
+            LogClass.DebugLogError(string.Concat("Table Load Error : ", NKHOBNCEKHD), null);
+        }
+        else
+        {
+            for (var row = 0; row < content.GetLength(0); row++)
+            {
+                // event_id,section_type,section_extra_data (semicolon separated)
+                var eventID = SafeToInt32(content[row, 0]);
+                eventSectionList.TryAdd(eventID, new());
+                eventSectionList[eventID].Add(new()
+                {
+                    eventID = eventID,
+                    sectionType = (UI_EventView.SectionType)SafeToInt32(content[row, 1]),
+                    sectionParameters = content[row, 2].Split(";")
+                });
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EVENTS_QUESTS(string NKHOBNCEKHD)
+    {
+        eventQuestList.Clear();
+        var content = LoadCsvData(NKHOBNCEKHD, false);
+        if ((content) == (null))
+        {
+            LogClass.DebugLogError(string.Concat("Table Load Error : ", NKHOBNCEKHD), null);
+        }
+        else
+        {
+            for (var row = 0; row < content.GetLength(0); row++)
+            {
+                // event_id,quest_id,condition_mode,condition_type,required_progress
+                var eventID = SafeToInt32(content[row, 0]);
+                eventQuestList.TryAdd(eventID, new());
+                eventQuestList[eventID].Add(new()
+                {
+                    eventID = eventID,
+                    questID = SafeToInt32(content[row, 1]),
+                    conditionMode = SafeToInt32(content[row, 2]),
+                    conditionType = SafeToInt32(content[row, 3]),
+                    requirement = SafeToInt32(content[row, 4])
+                });
+            }
+        }
+        return;
+    }
+
+    public void LoadData_CSV_EVENT_REWARDS(string NKHOBNCEKHD)
+    {
+        eventRewardList.Clear();
+        var content = LoadCsvData(NKHOBNCEKHD, false);
+        if ((content) == (null))
+        {
+            LogClass.DebugLogError(string.Concat("Table Load Error : ", NKHOBNCEKHD), null);
+        }
+        else
+        {
+            for (var row = 0; row < content.GetLength(0); row++)
+            {
+                // event_id,claim_id,quest_list,point_id,point_count,reward_package
+                var eventID = SafeToInt32(content[row, 0]);
+                eventRewardList.TryAdd(eventID, new());
+                eventRewardList[eventID].Add(new()
+                {
+                    eventID = eventID,
+                    claimID = SafeToInt32(content[row, 1]),
+                    questList = content[row, 2].Split(";").Select(x => SafeToInt32(x)).ToList(),
+                    pointID = SafeToInt32(content[row, 3]),
+                    pointReward = SafeToInt32(content[row, 4]),
+                    packageReward = SafeToInt32(content[row, 5]),
+                    claimLimit = SafeToInt32(content[row, 6])
+                });
+            }
+        }
+        return;
+    }
+
+    public List<GameDefineExtend.EventBannerObj> GetActiveEventBanners()
+    {
+        var timestamp = ServerTimeInfo.TempGetUnixTimeStamp();
+        return eventBannerList.Values.Where(x => x.startsAt <= timestamp).ToList();
+    }
+
+    public List<GameDefineExtend.EventSectionObj> GetEventSections(int eventID)
+    {
+        if (!eventSectionList.TryGetValue(eventID, out var result)) return new();
+        return result;
+    }
+
+    public GameDefineExtend.EventQuestObj GetEventQuestDetail(int eventID, int questID)
+    {
+        if (eventQuestList.TryGetValue(eventID, out var questList))
+        {
+            return questList.FirstOrDefault(x => x.questID == questID);
+        }
+        return new();
+    }
+
+    public GameDefineExtend.EventRewardObj GetEventClaim(int eventID, int claimID)
+    {
+        if (!eventRewardList.TryGetValue(eventID, out var result)) return new();
+        return result.FirstOrDefault(x => x.claimID == claimID);
     }
 }

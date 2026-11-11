@@ -15,7 +15,11 @@ public class UI_Popup_Event : BaseSubUI
     private const int KLGHDNBNLEO = 2;
     private Transform JJMOAMBLDHO;
     private UI_UPGridReuse OKANNJAGFLH;
+#if CSDP_BUNDLES_AS_TEXT
+    private List<GameDefineExtend.EventBannerObj> IOMABNNEMMN;
+#else
     private List<HiveV4Info.BandBanner> IOMABNNEMMN;
+#endif
     private int MFLECCKFAAK;
 
     public override void Awake()
@@ -37,8 +41,13 @@ public class UI_Popup_Event : BaseSubUI
         var pUVar2_1 = pTVar1.GetComponent<UI_UPGridReuse>();
         this.OKANNJAGFLH = pUVar2_1;
         pUVar2_1.InitSlots<Component>(this.InitSlots);
+#if CSDP_BUNDLES_AS_TEXT
+        this.IOMABNNEMMN = TableManager.Instance.GetActiveEventBanners();
+        pUVar2_1.UpdateSlotDatas(this.IOMABNNEMMN.Count);
+#else
         routine = this.LoadBannerInfo();
         this.StartCoroutine(routine);
+#endif
         pTVar1 = this.JJMOAMBLDHO.Find("Top_Info/Btn_Attend");
         pUVar2 = pTVar1.GetComponent<UIButton>();
         pLVar7 = pUVar2.onClick;
@@ -123,6 +132,86 @@ public class UI_Popup_Event : BaseSubUI
         return;
     }
 
+#if CSDP_BUNDLES_AS_TEXT
+
+    public void InitSlots(GameObject KPABBBGBLAP, int IDMNGAEOCBB)
+    {
+        var banner = this.IOMABNNEMMN[IDMNGAEOCBB];
+        var button = KPABBBGBLAP.GetComponent<UIButton>();
+        EventDelegate.Set(button.onClick, () =>
+        {
+            this.ClickBanner(banner);
+            return;
+        });
+
+        var background = KPABBBGBLAP.transform.Find("Background").GetComponent<UISprite>();
+        var icon = KPABBBGBLAP.transform.Find("Icon").GetComponent<UISprite>();
+        var title = KPABBBGBLAP.transform.Find("Title").GetComponent<UILabel>();
+        var subtitle = KPABBBGBLAP.transform.Find("Subtitle").GetComponent<UILabel>();
+        var remain = KPABBBGBLAP.transform.Find("Remain").GetComponent<UILabel>();
+
+        title.text = TableManager.Instance.GetDescription(banner.titleStr);
+        title.gradientTop = banner.titleGradientTop;
+        title.gradientBottom = banner.titleGradientBottom;
+        title.effectStyle = UILabel.Effect.Outline;
+        title.effectDistance = new(2, 2);
+
+        UIUtilityClass.SetSprite(banner.backgroundRes, background);
+
+        if (banner.descriptionStr == "0")
+        {
+            subtitle.gameObject.SetActive(false);
+            title.bottomAnchor.absolute = -120;
+        }
+        else
+        {
+            subtitle.text = TableManager.Instance.GetDescription(banner.descriptionStr);
+        }
+
+        if (banner.iconRes == "0")
+        {
+            icon.gameObject.SetActive(false);
+        }
+        else
+        {
+            UIUtilityClass.SetSprite(banner.iconRes, icon);
+        }
+
+        SetRemainTime(remain, banner.endsAt);
+
+        return;
+    }
+
+    private void SetRemainTime(UILabel label, long time)
+    {
+        var d1 = DateTimeOffset.FromUnixTimeSeconds(time).UtcDateTime;
+        var d2 = DateTimeOffset.FromUnixTimeSeconds(ServerTimeInfo.TempGetUnixTimeStamp()).UtcDateTime;
+        var diff = d1 - d2;
+        var ticks = diff.Ticks;
+        if ((ticks) <= 0)
+        {
+            label.text = "Ended - claim rewards";
+        }
+        else if (diff.Days > 0)
+        {
+            label.text = $"{diff.Days} day(s) remaining";
+        }
+        else
+        {
+            var uStack_4c = Inlined.FUN_00fafb78(diff);
+            var uStack_50 = Inlined.FUN_00fafbc0(diff);
+            var uStack_54 = Inlined.FUN_00fafc08(diff);
+            label.text = UtilityClass.StrFormat("{0:D2}:{1:D2}:{2:D2}", uStack_4c, uStack_50, uStack_54);
+        }
+    }
+
+    public void ClickBanner(GameDefineExtend.EventBannerObj banner)
+    {
+        var view = UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_EventView) as UI_EventView;
+        view.SetData(banner);
+    }
+
+#else
     public void InitSlots(GameObject KPABBBGBLAP, int IDMNGAEOCBB)
     {
         UIButton pUVar1;
@@ -148,6 +237,7 @@ public class UI_Popup_Event : BaseSubUI
 
     public IEnumerator LoadBannerInfo()
     {
+
         int DKPPOLODFOJ = 0;
         object HNDLHAEMIJF = null;
 
@@ -458,4 +548,7 @@ public class UI_Popup_Event : BaseSubUI
         this_01.UpdateSlotDatas(iVar2);
         return;
     }
+#endif
+
+
 }
