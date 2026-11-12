@@ -1,12 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
+using System.Security.Claims;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using static GameDefine;
 using static GameDefineExtend;
+using static System.Net.Mime.MediaTypeNames;
 using static UI_Cronous_RewardPopupSlot;
 
 [CanBack]
@@ -22,9 +25,19 @@ public class UI_EventView : BaseSubUI
         POINT_TRACKER = 5,
         PROGRESS_REWARD_LARGE = 6,
         CHARACTER_SUMMON = 7,
+        CHARACTER_SKILLUP = 8
+    }
+
+    private struct SectionObject
+    {
+        public SectionType type;
+        public EventSectionObj sectionData;
+        public GameObject obj;
     }
 
     private Dictionary<SectionType, GameObject> sourceObjects;
+    private GameObject lockPrefab;
+    private List<SectionObject> displayedSections;
 
     private UILabel title;
     private UITable table;
@@ -59,20 +72,17 @@ public class UI_EventView : BaseSubUI
             { SectionType.POINT_TRACKER, transform.Find("Sections/Section_PointTracker").gameObject },
             { SectionType.PROGRESS_REWARD_LARGE, transform.Find("Sections/Section_ProgressReward_Large").gameObject },
             { SectionType.CHARACTER_SUMMON, transform.Find("Sections/Section_CharSummon").gameObject },
+            { SectionType.CHARACTER_SKILLUP, transform.Find("Sections/Section_CharSkillUp").gameObject },
         };
+        lockPrefab = transform.Find("Sections/Section_Lock").gameObject;
+
+        displayedSections = new();
     }
 
     public void SetData(EventBannerObj banner)
     {
         this.banner = banner;
-
-        // clear existing data
-        for (int i = table.transform.childCount - 1; i >= 0; i--)
-        {
-            GameObject child = table.transform.GetChild(i).gameObject;
-            child.transform.parent = null;
-            Destroy(child);
-        }
+        this.displayedSections.Clear();
 
         this.title.text = TableManager.Instance.GetDescription(banner.titleStr);
 
@@ -106,15 +116,97 @@ public class UI_EventView : BaseSubUI
                         this.SetData_ProgressRewardSection(section, sectionObject); break;
                     case SectionType.CHARACTER_SUMMON:
                         this.SetData_CharacterSummonSection(section, sectionObject); break;
+                    case SectionType.CHARACTER_SKILLUP:
+                        this.SetData_CharacterSkillUpSection(section, sectionObject); break;
                     default:
                         LogClass.DebugLogWarning($"Don't know how to configure a section with type {section.sectionType}.", null);
                         break;
                 }
+
+                this.displayedSections.Add(new() { type = section.sectionType, sectionData = section, obj = sectionObject });
             }
+
+            this.SetLocks();
 
             table.Reposition();
             view.ResetPosition();
         }, true);
+    }
+
+    private void ReloadData()
+    {
+        NetworkManager.Instance.SendPacket<HttpData_GetEventQuestProgress>(new(banner.eventID), (result) =>
+        {
+            this.ParseEventPoints(result);
+            this.ParseEventProgress(result);
+            this.ParseEventRewards(result);
+            this.ParseEventExtraData(result);
+
+            foreach (var section in this.displayedSections)
+            {
+                switch (section.type)
+                {
+                    case SectionType.COMPLETION_REWARD:
+                        this.RefreshData_CompletionReward(section);
+                        break;
+                    case SectionType.POINT_TRACKER:
+                        this.RefreshData_PointTracker(section);
+                        break;
+                    case SectionType.PROGRESS_REWARD_LARGE:
+                        this.RefreshData_ProgressReward(section);
+                        break;
+                    case SectionType.CHARACTER_SUMMON:
+                        this.RefreshData_CharacterSummon(section);
+                        break;
+                    case SectionType.CHARACTER_SKILLUP:
+                        this.RefreshData_CharacterSkillUp(section);
+                        break;
+                }
+            }
+
+            this.SetLocks();
+        }, true);
+    }
+
+    private void SetLocks()
+    {
+        foreach (var section in this.displayedSections)
+        {
+            if (section.obj.transform.Find("Section_Lock") != null)
+            {
+                Destroy(section.obj.transform.Find("Section_Lock").gameObject);
+            }
+
+            if (section.sectionData.lockTrackingID == 0 || section.sectionData.lockTrackingKey == "0")
+                continue;
+
+            this.eventData.TryGetValue(section.sectionData.lockTrackingID, out var extraData);
+            extraData ??= new();
+            if (extraData.TryGetValue(section.sectionData.lockTrackingKey, out var trackingData) && (section.sectionData.lockTrackingValue == "0" || section.sectionData.lockTrackingValue == trackingData))
+                continue;
+
+            switch (section.type)
+            {
+                case SectionType.CHARACTER_SKILLUP:
+                    {
+                        var newLock = Instantiate(lockPrefab);
+                        newLock.transform.SetParent(section.obj.transform, false);
+                        newLock.transform.localScale = Vector3.one;
+                        newLock.name = "Section_Lock";
+                        newLock.SetActive(true);
+
+                        var anchor = section.obj.transform.Find("Background");
+                        var background = newLock.transform.Find("Dimmer").GetComponent<UISprite>();
+
+                        background.SetAnchor(anchor);
+                        background.leftAnchor.absolute = 0;
+                        background.rightAnchor.absolute = 0;
+                        background.topAnchor.absolute = 0;
+                        background.bottomAnchor.absolute = 0;
+                    }
+                    break;
+            }
+        }
     }
 
     public override void CustomBackFunction()
@@ -234,11 +326,7 @@ public class UI_EventView : BaseSubUI
 
         var icon = sectionObject.transform.Find("Icon").GetComponent<UISprite>();
         var content = sectionObject.transform.Find("Description").GetComponent<UILabel>();
-
         var button = sectionObject.transform.Find("Button").GetComponent<UIButton>();
-        var progress = sectionObject.transform.Find("Button").GetComponent<UISprite>();
-        var progressText = sectionObject.transform.Find("Button/Text").GetComponent<UILabel>();
-
         var bg = sectionObject.transform.Find("Background").GetComponent<UIEventTrigger>();
 
         // description data stored in the parameters:
@@ -248,17 +336,15 @@ public class UI_EventView : BaseSubUI
 
         var claimID = SafeToInt(section.sectionParameters[2]);
         var claimData = TableManager.Instance.GetEventClaim(section.eventID, claimID);
-        var reward = this.eventRewards.FirstOrDefault(x => x.eventID == section.eventID && x.claimID == claimID);
         var questProgress = this.eventProgress.Where(x => x.eventID == section.eventID && claimData.questList.Contains(x.questID)).ToList();
 
         var rewardIcon = section.sectionParameters[0];
-
         UIUtilityClass.SetSprite(rewardIcon, icon);
 
         var descriptionStr = section.sectionParameters[1];
         content.text = TableManager.Instance.GetDescription(descriptionStr);
 
-        this.SetClaimButton(claimData, questProgress, reward, progress, progressText, button);
+        this.RefreshData_CompletionReward(new() { sectionData = section, obj = sectionObject });
 
         EventDelegate.Set(button.onClick, () => 
         {
@@ -269,7 +355,7 @@ public class UI_EventView : BaseSubUI
 
             this.ClaimCompletionReward(questProgress, claimData, (success) =>
             {
-                this.SetData(banner);
+                this.ReloadData();
             });
         });
 
@@ -295,6 +381,40 @@ public class UI_EventView : BaseSubUI
 
         var count = button.transform.Find("Icon/Count").GetComponent<UILabel>();
         count.text = $"x {package.mRewards[0].mQuantity * rewardTable[0].mReward_value}";
+    }
+
+    private void RefreshData_CompletionReward(SectionObject section)
+    {
+        var claimID = SafeToInt(section.sectionData.sectionParameters[2]);
+        var claimData = TableManager.Instance.GetEventClaim(banner.eventID, claimID);
+        var reward = this.eventRewards.FirstOrDefault(x => x.eventID == banner.eventID && x.claimID == claimID);
+        var questProgress = this.eventProgress.Where(x => x.eventID == banner.eventID && claimData.questList.Contains(x.questID)).ToList();
+
+        var button = section.obj.transform.Find("Button").GetComponent<UIButton>();
+        var progress = section.obj.transform.Find("Button").GetComponent<UISprite>();
+        var progressText = section.obj.transform.Find("Button/Text").GetComponent<UILabel>();
+
+        var icon = button.transform.Find("Icon").GetComponent<UISprite>();
+        UIUtilityClass.SetCommonRsc(icon, this.GetRewardResource(claimData.packageReward));
+
+        if (!this.AreQuestsCompleted(claimData, questProgress))
+        {
+            progress.spriteName = "ui_event_reward_item";
+            progressText.text = "In progress";
+            button.isEnabled = false;
+        }
+        else if (this.AreQuestsCompleted(claimData, questProgress) && reward.claimCount < claimData.claimLimit)
+        {
+            progress.spriteName = "ui_event_tap01";
+            progressText.text = "Claim";
+            button.isEnabled = true;
+        }
+        else
+        {
+            progress.spriteName = "ui_event_tap02";
+            progressText.text = "Claimed";
+            button.isEnabled = false;
+        }
     }
 
     private void SetData_PointTrackerSection(EventSectionObj section, GameObject sectionObject)
@@ -331,6 +451,9 @@ public class UI_EventView : BaseSubUI
         pointLabel.color = color;
     }
 
+    private void RefreshData_PointTracker(SectionObject section)
+        => SetData_PointTrackerSection(section.sectionData, section.obj);
+
     private void SetData_ProgressRewardSection(EventSectionObj section, GameObject sectionObject)
     {
         if (section.sectionParameters.Length != 4)
@@ -341,11 +464,7 @@ public class UI_EventView : BaseSubUI
 
         var icon = sectionObject.transform.Find("Icon").GetComponent<UISprite>();
         var content = sectionObject.transform.Find("Description").GetComponent<UILabel>();
-
         var button = sectionObject.transform.Find("Button").GetComponent<UIButton>();
-        var progress = sectionObject.transform.Find("Button").GetComponent<UISprite>();
-        var progressText = sectionObject.transform.Find("Button/Text").GetComponent<UILabel>();
-
         var bg = sectionObject.transform.Find("Background").GetComponent<UIEventTrigger>();
 
         // description data stored in the parameters:
@@ -356,7 +475,6 @@ public class UI_EventView : BaseSubUI
 
         var claimID = SafeToInt(section.sectionParameters[3]);
         var claimData = TableManager.Instance.GetEventClaim(section.eventID, claimID);
-        var reward = this.eventRewards.FirstOrDefault(x => x.eventID == section.eventID && x.claimID == claimID);
 
         var pointID = SafeToInt(section.sectionParameters[1]);
         var pointRequirement = SafeToInt(section.sectionParameters[2]);
@@ -367,7 +485,7 @@ public class UI_EventView : BaseSubUI
 
         content.text = $"Available at {pointRequirement} points";
 
-        this.SetClaimButton_Progress(claimData, reward, pointData, pointRequirement, progress, progressText, button);
+        this.RefreshData_ProgressReward(new() { sectionData = section, obj = sectionObject });
 
         EventDelegate.Set(button.onClick, () =>
         {
@@ -378,7 +496,7 @@ public class UI_EventView : BaseSubUI
 
             this.ClaimProgressReward(claimData, pointData, pointRequirement, (success) =>
             {
-                this.SetData(banner);
+                this.ReloadData();
             });
         });
 
@@ -404,6 +522,43 @@ public class UI_EventView : BaseSubUI
 
         var count = button.transform.Find("Icon/Count").GetComponent<UILabel>();
         count.text = $"x {package.mRewards[0].mQuantity * rewardTable[0].mReward_value}";
+    }
+
+    private void RefreshData_ProgressReward(SectionObject section)
+    {
+        var claimID = SafeToInt(section.sectionData.sectionParameters[3]);
+        var claimData = TableManager.Instance.GetEventClaim(banner.eventID, claimID);
+        var reward = this.eventRewards.FirstOrDefault(x => x.eventID == banner.eventID && x.claimID == claimID);
+
+        var pointID = SafeToInt(section.sectionData.sectionParameters[1]);
+        var pointRequirement = SafeToInt(section.sectionData.sectionParameters[2]);
+        var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+
+        var button = section.obj.transform.Find("Button").GetComponent<UIButton>();
+        var progress = section.obj.transform.Find("Button").GetComponent<UISprite>();
+        var progressText = section.obj.transform.Find("Button/Text").GetComponent<UILabel>();
+
+        var icon = button.transform.Find("Icon").GetComponent<UISprite>();
+        UIUtilityClass.SetCommonRsc(icon, this.GetRewardResource(claimData.packageReward));
+
+        if (pointData.totalPoints < pointRequirement)
+        {
+            progress.spriteName = "ui_event_reward_item";
+            progressText.text = "In progress";
+            button.isEnabled = false;
+        }
+        else if (pointData.totalPoints >= pointRequirement && reward.claimCount < claimData.claimLimit)
+        {
+            progress.spriteName = "ui_event_tap01";
+            progressText.text = "Claim";
+            button.isEnabled = true;
+        }
+        else
+        {
+            progress.spriteName = "ui_event_tap02";
+            progressText.text = "Claimed";
+            button.isEnabled = false;
+        }
     }
 
     private void SetData_CharacterSummonSection(EventSectionObj section, GameObject sectionObject)
@@ -444,6 +599,11 @@ public class UI_EventView : BaseSubUI
         extraData ??= new();
 
         var selectedIndex = -1;
+        if (extraData.TryGetValue($"summon_claimed_slot", out var claimedSlot))
+        {
+            selectedIndex = int.Parse(claimedSlot);
+        }
+
         var allSummonSlots = new List<GameObject>();
         for(var slotIndex = 0; slotIndex < slotCount; slotIndex++)
         {
@@ -466,15 +626,24 @@ public class UI_EventView : BaseSubUI
                 this.CreateSummonSlot(summonText, gridIcon, gridDirection, nextPrefab);
             }
 
-            EventDelegate.Set(nextPrefab.GetComponent<UIEventTrigger>().onClick, () =>
+            var targetSlotIndex = slotIndex;
+
+            if (selectedIndex == -1)
             {
-                foreach (var pf in allSummonSlots)
+                EventDelegate.Set(nextPrefab.GetComponent<UIEventTrigger>().onClick, () =>
                 {
-                    pf.transform.Find("Grid_Selection").gameObject.SetActive(false);
-                }
+                    foreach (var pf in allSummonSlots)
+                    {
+                        pf.transform.Find("Grid_Selection").gameObject.SetActive(false);
+                    }
+                    gridSelection.gameObject.SetActive(true);
+                    selectedIndex = targetSlotIndex;
+                });
+            }
+            else if (selectedIndex == targetSlotIndex)
+            {
                 gridSelection.gameObject.SetActive(true);
-                selectedIndex = slotIndex;
-            });
+            }
         }
 
         grid.gameObject.GetComponent<UIWidget>().topAnchor.absolute = -20 - Mathf.FloorToInt(extra);
@@ -540,6 +709,7 @@ public class UI_EventView : BaseSubUI
                     EventDelegate.Set(finishFx.onFinished, () =>
                     {
                         UIManager.Instance.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                        ReloadData();
                     });
                 });
                 sunburstFx.Play(true);
@@ -551,16 +721,179 @@ public class UI_EventView : BaseSubUI
             if (selectedIndex == -1) return;
 
             var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
-            if (pointData.ownedPoints < summonCost)
+            if (pointData.ownedPoints < claimCost)
             {
                 CommonMessageBox.Instance.ShowOk("You don't have enough points to claim a Guardian.", "", "Not Enough Points", null);
                 return;
             }
 
-            CommonMessageBox.Instance.ShowYesNo("Are you sure you want to claim this Guardian? You can't summon again after claiming.", "", "Claim Guardian", (result) => { });
+            CommonMessageBox.Instance.ShowYesNo("Are you sure you want to claim this Guardian? You can't summon again after claiming.", "", "Claim Guardian", (result) => 
+            {
+                if (result != UI_MessageBox.Action.Yes) return;
+                NetworkManager.Instance.SendPacket<HttpData_GetEventSummonClaim>(new(banner.eventID, extraDataID, selectedIndex), (result) =>
+                {
+                    var characterData = result["character"] as Dictionary<string, object>;
+                    var rangeData = ServerObjectParser.CharGroupIDDirectionSetting(result);
+                    var newCharacter = ServerObjectParser.ParseCharacterObj(characterData, rangeData);
+                    UserInfo.Instance.AddNewChar(newCharacter);
+
+                    foreach (var pf in allSummonSlots)
+                    {
+                        pf.GetComponent<UIEventTrigger>().onClick = null;
+                    }
+
+                    var popup = UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+                    popup.Init(
+                        TableManager.Instance.GetDescription("event_reward_03"),
+                        TableManager.Instance.GetDescription("event_reward_04"),
+                        new()
+                        {
+                            mItemType = EGAME_GOODS_TYPE.CHAR,
+                            mReward_item_obj_list = new()
+                            {
+                                new() { mCharObj = newCharacter }
+                            }
+                        },
+                        this.ReloadData,
+                        0,
+                        string.Empty
+                    );
+                }, true);
+            });
         });
 
+        this.RefreshData_CharacterSummon(new() { sectionData = section, obj = sectionObject });
         grid.Reposition();
+    }
+
+    private void RefreshData_CharacterSummon(SectionObject section)
+    {
+        var summonButton = section.obj.transform.Find("Button_Summon").GetComponent<UIButton>();
+        var claimButton = section.obj.transform.Find("Button_Claim").GetComponent<UIButton>();
+
+        var slotCount = SafeToInt(section.sectionData.sectionParameters[1]);
+        var pointID = SafeToInt(section.sectionData.sectionParameters[2]);
+        var summonCost = SafeToInt(section.sectionData.sectionParameters[3]);
+        var claimCost = SafeToInt(section.sectionData.sectionParameters[4]);
+
+        var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+
+        var extraDataID = SafeToInt(section.sectionData.sectionParameters[5]);
+        this.eventData.TryGetValue(extraDataID, out var extraData);
+        extraData ??= new();
+
+        summonButton.transform.GetComponent<UISprite>().spriteName = "ui_event_tap01";
+        summonButton.isEnabled = true;
+
+        claimButton.transform.GetComponent<UISprite>().spriteName = "ui_event_tap01";
+        claimButton.isEnabled = true;
+
+        if (extraData.TryGetValue($"summon_slot_next", out var summonText) && SafeToInt(summonText) == slotCount)
+        {
+            // disable summon button
+            summonButton.transform.GetComponent<UISprite>().spriteName = "ui_event_tap02";
+            summonButton.isEnabled = false;
+        }
+
+        if (extraData.TryGetValue($"summon_claimed_id", out _))
+        {
+            // disable claim AND summon buttons
+            summonButton.transform.GetComponent<UISprite>().spriteName = "ui_event_tap02";
+            summonButton.isEnabled = false;
+
+            claimButton.transform.GetComponent<UISprite>().spriteName = "ui_event_tap02";
+            claimButton.isEnabled = false;
+        }
+    }
+
+    private void SetData_CharacterSkillUpSection(EventSectionObj section, GameObject sectionObject)
+    {
+        if (section.sectionParameters.Length != 4)
+        {
+            LogClass.DebugLogWarning($"Incorrect parameter count for event section (expected 4, got {section.sectionParameters.Length})", null);
+            return;
+        }
+
+        // description data stored in the parameters:
+        // 0. max skillup count (0 for unlimited)
+        // 1. extra data tracking ID
+        // 2. point ID
+        // 3. cost per skillup
+
+        // a bunch needs to be handled here, since the section may be locked.
+        this.RefreshData_CharacterSkillUp(new() { obj = sectionObject, sectionData = section });
+    }
+
+    private void RefreshData_CharacterSkillUp(SectionObject section)
+    {
+        var portrait = section.obj.transform.Find("Portrait").GetComponent<UISprite>();
+        var name = section.obj.transform.Find("Name").GetComponent<UILabel>();
+        var button = section.obj.transform.Find("Button").GetComponent<UIButton>();
+
+        var skills = new List<Transform>()
+        {
+            section.obj.transform.Find("Skill1"),
+            section.obj.transform.Find("Skill2"),
+            section.obj.transform.Find("Skill3"),
+            section.obj.transform.Find("Skill4")
+        };
+
+        var extraDataID = SafeToInt(section.sectionData.sectionParameters[1]);
+        this.eventData.TryGetValue(extraDataID, out var extraData);
+        extraData ??= new();
+
+        if (!extraData.TryGetValue("summon_claimed_id", out var characterUIDStr))
+        {
+            portrait.gameObject.SetActive(false);
+            name.gameObject.SetActive(false);
+            button.gameObject.SetActive(false);
+            foreach(var skill in skills)
+            {
+                skill.gameObject.SetActive(false);
+            }
+            return;
+        }
+
+        portrait.gameObject.SetActive(true);
+        name.gameObject.SetActive(true);
+        button.gameObject.SetActive(true);
+        foreach (var skill in skills)
+        {
+            skill.gameObject.SetActive(true);
+        }
+
+        var characterUID = SafeToInt(characterUIDStr);
+        var characterData = UserInfo.Instance.GetCharObj(characterUID);
+        var characterTable = TableManager.Instance.GetCharacterTable(characterData.mID);
+        var characterRsc = TableManager.Instance.GetCharRscTable(characterData.mID);
+
+        UIUtilityClass.SetSprite(characterRsc.mPortraitIngame, portrait);
+        name.text = $"{characterTable.mCharNameStr} ({characterTable.mGrade}★)";
+
+        var skillIndex = 0;
+        var sourceSkillIndex = 0;
+        foreach (var skill in characterTable.mSkillInfoList)
+        {
+            if (skillIndex > skills.Count)
+            {
+                LogClass.DebugLogWarning("Too many skills in CharacterSkillUp section!", null);
+                break;
+            }
+            if (skill.mSkillTableID != 0 && skill.mNaturalTypeEnum == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
+            {
+                var skillIcon = skills[skillIndex++];
+                var skillDetail = TableManager.Instance.GetSkillTable(skill.mSkillTableID);
+
+                UIUtilityClass.SetSprite(skillDetail._mIconSprite_k__BackingField, skillIcon.GetComponent<UISprite>());
+                skillIcon.transform.Find("Level").GetComponent<UILabel>().text = $"Lv. {characterData.mSkillLevels[sourceSkillIndex]}";
+            }
+            sourceSkillIndex++;
+        }
+
+        while (skillIndex < skills.Count)
+        {
+            skills[skillIndex++].gameObject.SetActive(false);
+        }
     }
 
     private void CreateSummonSlot(string summonText, UISprite gridIcon, UISprite gridDirection, GameObject prefab)
@@ -589,54 +922,6 @@ public class UI_EventView : BaseSubUI
             if (quest.progress < questDetail.requirement || quest.progress == 0) return false;
         }
         return true;
-    }
-
-    private void SetClaimButton(EventRewardObj claim, List<EventQuestData> progress, EventRewardData reward, UISprite sprite, UILabel text, UIButton button)
-    {
-        var icon = button.transform.Find("Icon").GetComponent<UISprite>();
-        UIUtilityClass.SetCommonRsc(icon, this.GetRewardResource(claim.packageReward));
-
-        if (!this.AreQuestsCompleted(claim, progress))
-        {
-            sprite.spriteName = "ui_event_reward_item";
-            text.text = "In progress";
-            button.hover = button.defaultColor;
-        }
-        else if (this.AreQuestsCompleted(claim, progress) && reward.claimCount < claim.claimLimit)
-        {
-            sprite.spriteName = "ui_event_tap01";
-            text.text = "Claim";
-        }
-        else
-        {
-            sprite.spriteName = "ui_event_tap02";
-            text.text = "Claimed";
-            button.hover = button.defaultColor;
-        }
-    }
-
-    private void SetClaimButton_Progress(EventRewardObj claim, EventRewardData reward, EventPointsData points, int requirement, UISprite sprite, UILabel text, UIButton button)
-    {
-        var icon = button.transform.Find("Icon").GetComponent<UISprite>();
-        UIUtilityClass.SetCommonRsc(icon, this.GetRewardResource(claim.packageReward));
-
-        if (points.totalPoints < requirement)
-        {
-            sprite.spriteName = "ui_event_reward_item";
-            text.text = "In progress";
-            button.hover = button.defaultColor;
-        }
-        else if (points.totalPoints >= requirement && reward.claimCount < claim.claimLimit)
-        {
-            sprite.spriteName = "ui_event_tap01";
-            text.text = "Claim";
-        }
-        else
-        {
-            sprite.spriteName = "ui_event_tap02";
-            text.text = "Claimed";
-            button.hover = button.defaultColor;
-        }
     }
 
     private int GetRewardResource(int packageID)

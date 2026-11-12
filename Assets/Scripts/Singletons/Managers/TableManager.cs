@@ -21639,7 +21639,10 @@ Load_LocalTableData_Binary_Top:
                 {
                     eventID = eventID,
                     sectionType = (UI_EventView.SectionType)SafeToInt32(content[row, 1]),
-                    sectionParameters = content[row, 2].Split(";")
+                    sectionParameters = content[row, 2].Split(";"),
+                    lockTrackingID = SafeToInt32(content[row, 3]),
+                    lockTrackingKey = content[row, 4],
+                    lockTrackingValue = content[row, 5]
                 });
             }
         }

@@ -21,6 +21,9 @@ public class GameDefineExtend
         public int eventID;
         public UI_EventView.SectionType sectionType;
         public string[] sectionParameters;
+        public int lockTrackingID;
+        public string lockTrackingKey;
+        public string lockTrackingValue;
     }
 
     public struct EventQuestObj
