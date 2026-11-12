@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.UI;
 using static GameDefine;
 using static GameDefineExtend;
 using static UI_Cronous_RewardPopupSlot;
@@ -19,7 +20,8 @@ public class UI_EventView : BaseSubUI
         SUBTITLE = 3,
         COMPLETION_REWARD = 4,
         POINT_TRACKER = 5,
-        PROGRESS_REWARD_LARGE = 6
+        PROGRESS_REWARD_LARGE = 6,
+        CHARACTER_SUMMON = 7,
     }
 
     private Dictionary<SectionType, GameObject> sourceObjects;
@@ -32,6 +34,9 @@ public class UI_EventView : BaseSubUI
     private List<EventPointsData> eventPoints;
     private List<EventQuestData> eventProgress;
     private List<EventRewardData> eventRewards;
+    private Dictionary<int, Dictionary<string, string>> eventData;
+
+    private UIPlayTween sunburstFx;
 
     public override void Awake()
     {
@@ -43,6 +48,8 @@ public class UI_EventView : BaseSubUI
         view = transform.Find("Base/ScrollView").GetComponent<UIScrollView>();
         table = transform.Find("Base/ScrollView/Table").GetComponent<UITable>();
 
+        sunburstFx = transform.Find("Fx/Fx_Sunburst 1").GetComponent<UIPlayTween>();
+
         sourceObjects = new()
         {
             { SectionType.TITLE, transform.Find("Sections/Section_Header").gameObject },
@@ -51,6 +58,7 @@ public class UI_EventView : BaseSubUI
             { SectionType.COMPLETION_REWARD, transform.Find("Sections/Section_CompletionReward").gameObject },
             { SectionType.POINT_TRACKER, transform.Find("Sections/Section_PointTracker").gameObject },
             { SectionType.PROGRESS_REWARD_LARGE, transform.Find("Sections/Section_ProgressReward_Large").gameObject },
+            { SectionType.CHARACTER_SUMMON, transform.Find("Sections/Section_CharSummon").gameObject },
         };
     }
 
@@ -73,6 +81,7 @@ public class UI_EventView : BaseSubUI
             this.ParseEventPoints(result);
             this.ParseEventProgress(result);
             this.ParseEventRewards(result);
+            this.ParseEventExtraData(result);
 
             var sections = TableManager.Instance.GetEventSections(banner.eventID);
             foreach (var section in sections)
@@ -95,6 +104,8 @@ public class UI_EventView : BaseSubUI
                         this.SetData_PointTrackerSection(section, sectionObject); break;
                     case SectionType.PROGRESS_REWARD_LARGE:
                         this.SetData_ProgressRewardSection(section, sectionObject); break;
+                    case SectionType.CHARACTER_SUMMON:
+                        this.SetData_CharacterSummonSection(section, sectionObject); break;
                     default:
                         LogClass.DebugLogWarning($"Don't know how to configure a section with type {section.sectionType}.", null);
                         break;
@@ -251,6 +262,11 @@ public class UI_EventView : BaseSubUI
 
         EventDelegate.Set(button.onClick, () => 
         {
+            if (!AreQuestsCompleted(claimData, questProgress))
+            {
+                return;
+            }
+
             this.ClaimCompletionReward(questProgress, claimData, (success) =>
             {
                 this.SetData(banner);
@@ -355,6 +371,11 @@ public class UI_EventView : BaseSubUI
 
         EventDelegate.Set(button.onClick, () =>
         {
+            if (pointData.ownedPoints < pointRequirement)
+            {
+                return;
+            }
+
             this.ClaimProgressReward(claimData, pointData, pointRequirement, (success) =>
             {
                 this.SetData(banner);
@@ -383,6 +404,180 @@ public class UI_EventView : BaseSubUI
 
         var count = button.transform.Find("Icon/Count").GetComponent<UILabel>();
         count.text = $"x {package.mRewards[0].mQuantity * rewardTable[0].mReward_value}";
+    }
+
+    private void SetData_CharacterSummonSection(EventSectionObj section, GameObject sectionObject)
+    {
+        if (section.sectionParameters.Length != 7)
+        {
+            LogClass.DebugLogWarning($"Incorrect parameter count for event section (expected 7, got {section.sectionParameters.Length})", null);
+            return;
+        }
+
+        var grid = sectionObject.transform.Find("Grid_Summon").GetComponent<UIGrid>();
+        var slotPrefab = sectionObject.transform.Find("Grid_Slot").gameObject;
+
+        var summonButton = sectionObject.transform.Find("Button_Summon").GetComponent<UIButton>();
+        var claimButton = sectionObject.transform.Find("Button_Claim").GetComponent<UIButton>();
+
+        // description data stored in the parameters:
+        // 0. column count for grid
+        // 1. slot count in total
+        // 2. point ID to use
+        // 3. cost to summon
+        // 4. cost to claim
+        // 5. extra data tracking ID
+        // 6. summon ID
+        // there's information stored in eventExtraData which encodes the characters already summoned.
+        // this is then linked across to other sections (e.g. CharacterPowerup) via tracking ID.
+        var slotCount = SafeToInt(section.sectionParameters[1]);
+        grid.maxPerLine = SafeToInt(section.sectionParameters[0]);
+        grid.cellWidth = (640 / grid.maxPerLine) - 10;
+
+        var extra = grid.cellWidth - 100;
+        if (extra > 0) grid.cellHeight = 100 + extra;
+
+        var rowCount = Mathf.CeilToInt(slotCount / grid.maxPerLine);
+
+        var extraDataID = SafeToInt(section.sectionParameters[5]);
+        this.eventData.TryGetValue(extraDataID, out var extraData);
+        extraData ??= new();
+
+        var selectedIndex = -1;
+        var allSummonSlots = new List<GameObject>();
+        for(var slotIndex = 0; slotIndex < slotCount; slotIndex++)
+        {
+            var nextPrefab = Instantiate(slotPrefab);
+            nextPrefab.transform.SetParent(grid.transform, false);
+            allSummonSlots.Add(nextPrefab);
+
+            var gridIcon = nextPrefab.transform.Find("Grid_Icon").GetComponent<UISprite>();
+            var gridDirection = nextPrefab.transform.Find("Grid_Direction").GetComponent<UISprite>();
+            var gridSelection = nextPrefab.transform.Find("Grid_Selection").GetComponent<UISprite>();
+
+            gridIcon.gameObject.SetActive(false);
+            gridDirection.gameObject.SetActive(false);
+            gridSelection.gameObject.SetActive(false);
+
+            nextPrefab.SetActive(true);
+
+            if (extraData.TryGetValue($"summon_slot_{slotIndex}", out var summonText))
+            {
+                this.CreateSummonSlot(summonText, gridIcon, gridDirection, nextPrefab);
+            }
+
+            EventDelegate.Set(nextPrefab.GetComponent<UIEventTrigger>().onClick, () =>
+            {
+                foreach (var pf in allSummonSlots)
+                {
+                    pf.transform.Find("Grid_Selection").gameObject.SetActive(false);
+                }
+                gridSelection.gameObject.SetActive(true);
+                selectedIndex = slotIndex;
+            });
+        }
+
+        grid.gameObject.GetComponent<UIWidget>().topAnchor.absolute = -20 - Mathf.FloorToInt(extra);
+        sectionObject.transform.Find("Background").GetComponent<UISprite>().height = (100 * rowCount) + 200 + Mathf.FloorToInt(extra);
+
+        var pointID = SafeToInt(section.sectionParameters[2]);
+        var summonCost = SafeToInt(section.sectionParameters[3]);
+        var claimCost = SafeToInt(section.sectionParameters[4]);
+
+        summonButton.transform.Find("Text").GetComponent<UILabel>().text = $"Summon (-{summonCost})";
+        claimButton.transform.Find("Text").GetComponent<UILabel>().text = $"Claim (-{claimCost})";
+
+        EventDelegate.Set(summonButton.onClick, () =>
+        {
+            var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+            if (pointData.ownedPoints < summonCost)
+            {
+                CommonMessageBox.Instance.ShowOk("You don't have enough points to summon a new Guardian.", "", "Not Enough Points", null);
+                return;
+            }
+
+            // unfortunately, these sorts of event UIs are always going to need custom endpoints so they can set custom data.
+            NetworkManager.Instance.SendPacket<HttpData_GetEventSummon>(new(banner.eventID, extraDataID), (result) =>
+            {
+                UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+
+                var nextAvailableSlot = Convert.ToInt32(result["summon_slot"]);
+                var characterID = Convert.ToInt32(result["character_id"]);
+
+                var targetSlot = allSummonSlots[nextAvailableSlot];
+                var finishFx = targetSlot.transform.Find("Fx_Finish").GetComponent<UIPlayTween>();
+                var finishParticles = targetSlot.transform.Find("Fx_Finish/Parti1").GetComponent<ParticleSystem>();
+                finishFx.gameObject.SetActive(false);
+                finishParticles.gameObject.SetActive(false);
+
+                var startFx = targetSlot.transform.Find("Fx_Start").GetComponent<UIPlayTween>();
+                var startParticles = targetSlot.transform.Find("Fx_Start/Particle_Energy").GetComponent<ParticleSystem>();
+                startFx.gameObject.SetActive(true);
+                startFx.Play(true);
+                startParticles.gameObject.SetActive(true);
+                startParticles.Play();
+                SoundHelper.Play("se_ui_evolve_01", 60.0f);
+
+                sunburstFx.gameObject.SetActive(true);
+                EventDelegate.Set(sunburstFx.onFinished, () =>
+                {
+                    sunburstFx.gameObject.SetActive(false);
+                    startParticles.gameObject.SetActive(false);
+                    startFx.gameObject.SetActive(false);
+
+                    this.CreateSummonSlot(
+                        characterID.ToString(),
+                        targetSlot.transform.Find("Grid_Icon").GetComponent<UISprite>(),
+                        targetSlot.transform.Find("Grid_Direction").GetComponent<UISprite>(),
+                        targetSlot
+                    );
+
+                    finishFx.gameObject.SetActive(true);
+                    finishFx.Play(true);
+                    finishParticles.gameObject.SetActive(true);
+                    finishParticles.Play();
+
+                    EventDelegate.Set(finishFx.onFinished, () =>
+                    {
+                        UIManager.Instance.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                    });
+                });
+                sunburstFx.Play(true);
+            }, true);
+        });
+
+        EventDelegate.Set(claimButton.onClick, () =>
+        {
+            if (selectedIndex == -1) return;
+
+            var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+            if (pointData.ownedPoints < summonCost)
+            {
+                CommonMessageBox.Instance.ShowOk("You don't have enough points to claim a Guardian.", "", "Not Enough Points", null);
+                return;
+            }
+
+            CommonMessageBox.Instance.ShowYesNo("Are you sure you want to claim this Guardian? You can't summon again after claiming.", "", "Claim Guardian", (result) => { });
+        });
+
+        grid.Reposition();
+    }
+
+    private void CreateSummonSlot(string summonText, UISprite gridIcon, UISprite gridDirection, GameObject prefab)
+    {
+        var summonID = SafeToInt(summonText);
+        var resourceTable = TableManager.Instance.GetCharRscTable(summonID);
+        var characterTable = TableManager.Instance.GetCharacterTable(summonID);
+        UIUtilityClass.SetSprite(resourceTable.mPortraitSprite, gridIcon);
+        gridDirection.spriteName = $"ui_common_mark-p{(int)TableManager.Instance.GetAttackRangeTable(characterTable.mAttackRangeTableID).mAttackRangeTypeEnum}";
+        gridIcon.gameObject.SetActive(true);
+        gridDirection.gameObject.SetActive(true);
+
+        EventDelegate.Set(prefab.GetComponent<UIEventTrigger>().onLongTouch, () =>
+        {
+            var popup = UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Popup_PlayerInfo) as UI_Popup_PlayerInfo;
+            popup.Init(summonID, 1, false, new());
+        });
     }
 
     private bool AreQuestsCompleted(EventRewardObj claimData, List<EventQuestData> questProgress)
@@ -623,6 +818,24 @@ public class UI_EventView : BaseSubUI
                 claimID = Convert.ToInt32(progressObj["claim_id"]),
                 claimCount = Convert.ToInt32(progressObj["claim_count"])
             });
+        }
+    }
+
+    private void ParseEventExtraData(Dictionary<string, object> result)
+    {
+        this.eventData = new();
+        if (!result.TryGetValue("event_extra_data", out var dict))
+        {
+            return;
+        }
+
+        var progressList = dict as List<object>;
+        foreach (var item in progressList)
+        {
+            var progressObj = item as Dictionary<string, object>;
+            var trackingID = Convert.ToInt32(progressObj["tracking_id"]);
+            this.eventData.TryAdd(trackingID, new());
+            this.eventData[trackingID][progressObj["data_key"] as string] = progressObj["data_value"] as string;
         }
     }
 }

@@ -44,6 +44,14 @@ public class GameDefineExtend
         public int claimLimit;
     }
 
+    public struct EventDataObj
+    {
+        public int eventID;
+        public int trackingID;
+        public string key;
+        public string value;
+    }
+
     public struct EventQuestData
     {
         public int eventID;
