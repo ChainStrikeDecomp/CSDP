@@ -314,6 +314,7 @@ public class PCore : MonoSingletonT<PCore>
                 RStack_38 = Application.platform;
                 pOVar3 = RStack_38.ToString();
                 pSVar4 = UtilityClass.StrFormat("[error] Unknown runtime platform : {0}", pOVar3);
+                CommonMessageBox.Instance.ShowOk(pSVar4, "", "Error", null);
                 LogClass.DebugLog(pSVar4, LogClass.EDEBUG_CATEGORY.DEBUG_PATCH, 0, null);
                 this_02 = null;
                 break;
