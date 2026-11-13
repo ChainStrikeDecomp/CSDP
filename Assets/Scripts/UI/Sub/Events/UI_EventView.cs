@@ -862,6 +862,10 @@ public class UI_EventView : BaseSubUI
             skill.gameObject.SetActive(true);
         }
 
+        var maxLevels = SafeToInt(section.sectionData.sectionParameters[0]);
+        var pointID = SafeToInt(section.sectionData.sectionParameters[2]);
+        var levelCost = SafeToInt(section.sectionData.sectionParameters[3]);
+
         var characterUID = SafeToInt(characterUIDStr);
         var characterData = UserInfo.Instance.GetCharObj(characterUID);
         var characterTable = TableManager.Instance.GetCharacterTable(characterData.mID);
@@ -870,7 +874,7 @@ public class UI_EventView : BaseSubUI
         UIUtilityClass.SetSprite(characterRsc.mPortraitIngame, portrait);
         name.text = $"{characterTable.mCharNameStr} ({characterTable.mGrade}★)";
 
-        var skillIndex = 0;
+        var skillIndex = skills.Count - 1;
         var sourceSkillIndex = 0;
         foreach (var skill in characterTable.mSkillInfoList)
         {
@@ -881,19 +885,39 @@ public class UI_EventView : BaseSubUI
             }
             if (skill.mSkillTableID != 0 && skill.mNaturalTypeEnum == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
             {
-                var skillIcon = skills[skillIndex++];
+                var skillIcon = skills[skillIndex--];
                 var skillDetail = TableManager.Instance.GetSkillTable(skill.mSkillTableID);
 
                 UIUtilityClass.SetSprite(skillDetail._mIconSprite_k__BackingField, skillIcon.GetComponent<UISprite>());
-                skillIcon.transform.Find("Level").GetComponent<UILabel>().text = $"Lv. {characterData.mSkillLevels[sourceSkillIndex]}";
+                skillIcon.GetComponent<UISprite>().color = Color.white;
+                skillIcon.transform.Find("Level").GetComponent<UILabel>().text = $"Lv. {characterData.mSkillLevels[sourceSkillIndex]} / {skill.mSkillMaxLevel}";
+
+                EventDelegate.Set(skillIcon.GetComponent<UIButton>().onClick, () =>
+                {
+                    var tooltip = UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Skill_Tooltip) as UI_Popup_Skill_Tooltip;
+                    tooltip.Init();
+                    tooltip.transform.SetParent(skillIcon, false);
+                    tooltip.transform.localPosition = new(0, 300, 0);
+                    tooltip.transform.GetComponent<UIPanel>().depth = 190;
+                    tooltip.SetData_1(characterTable, characterTable.mAttackRangeTableID, skillDetail, characterData.mSkillLevels[sourceSkillIndex]);
+                    StartCoroutine(this.FadeSkillTooltip(tooltip));
+                });
             }
             sourceSkillIndex++;
         }
 
-        while (skillIndex < skills.Count)
+        while (skillIndex >= 0)
         {
-            skills[skillIndex++].gameObject.SetActive(false);
+            skills[skillIndex--].gameObject.SetActive(false);
         }
+
+        button.transform.Find("Text").GetComponent<UILabel>().text = $"Level Up (-{levelCost})";
+    }
+
+    private IEnumerator FadeSkillTooltip(UI_Popup_Skill_Tooltip tooltip)
+    {
+        yield return new WaitForSeconds(0.7f);
+        tooltip.FadeOut();
     }
 
     private void CreateSummonSlot(string summonText, UISprite gridIcon, UISprite gridDirection, GameObject prefab)
