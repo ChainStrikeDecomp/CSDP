@@ -21734,4 +21734,9 @@ Load_LocalTableData_Binary_Top:
         if (!eventRewardList.TryGetValue(eventID, out var result)) return new();
         return result.FirstOrDefault(x => x.claimID == claimID);
     }
+
+    public Dictionary<int, EquipmentMainStr> GetEquipmentTable()
+    {
+        return EGNLNNPMLDC;
+    }
 }

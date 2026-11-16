@@ -5,12 +5,16 @@ using System.Diagnostics;
 using System.Linq;
 using System.Security.Claims;
 using UnityEditor;
+using UnityEditor.PackageManager.Requests;
 using UnityEngine;
+using UnityEngine.TextCore.Text;
 using UnityEngine.UI;
 using static GameDefine;
 using static GameDefineExtend;
 using static System.Net.Mime.MediaTypeNames;
+using static UI_Char_Evolution;
 using static UI_Cronous_RewardPopupSlot;
+using static UnityEditor.LightingExplorerTableColumn;
 
 [CanBack]
 public class UI_EventView : BaseSubUI
@@ -25,7 +29,8 @@ public class UI_EventView : BaseSubUI
         POINT_TRACKER = 5,
         PROGRESS_REWARD_LARGE = 6,
         CHARACTER_SUMMON = 7,
-        CHARACTER_SKILLUP = 8
+        CHARACTER_SKILLUP = 8,
+        CRAFT_GEAR = 9,
     }
 
     private struct SectionObject
@@ -73,6 +78,7 @@ public class UI_EventView : BaseSubUI
             { SectionType.PROGRESS_REWARD_LARGE, transform.Find("Sections/Section_ProgressReward_Large").gameObject },
             { SectionType.CHARACTER_SUMMON, transform.Find("Sections/Section_CharSummon").gameObject },
             { SectionType.CHARACTER_SKILLUP, transform.Find("Sections/Section_CharSkillUp").gameObject },
+            { SectionType.CRAFT_GEAR, transform.Find("Sections/Section_CraftGear").gameObject },
         };
         lockPrefab = transform.Find("Sections/Section_Lock").gameObject;
 
@@ -118,6 +124,8 @@ public class UI_EventView : BaseSubUI
                         this.SetData_CharacterSummonSection(section, sectionObject); break;
                     case SectionType.CHARACTER_SKILLUP:
                         this.SetData_CharacterSkillUpSection(section, sectionObject); break;
+                    case SectionType.CRAFT_GEAR:
+                        this.SetData_CraftGearSection(section, sectionObject); break;
                     default:
                         LogClass.DebugLogWarning($"Don't know how to configure a section with type {section.sectionType}.", null);
                         break;
@@ -160,6 +168,9 @@ public class UI_EventView : BaseSubUI
                         break;
                     case SectionType.CHARACTER_SKILLUP:
                         this.RefreshData_CharacterSkillUp(section);
+                        break;
+                    case SectionType.CRAFT_GEAR:
+                        this.RefreshData_CraftGear(section);
                         break;
                 }
             }
@@ -820,15 +831,55 @@ public class UI_EventView : BaseSubUI
         // 2. point ID
         // 3. cost per skillup
 
+        var button = sectionObject.transform.Find("Button").GetComponent<UIButton>();
+        var extraDataID = SafeToInt(section.sectionParameters[1]);
+        var pointID = SafeToInt(section.sectionParameters[2]);
+        var levelCost = SafeToInt(section.sectionParameters[3]);
+
+        this.eventData.TryGetValue(extraDataID, out var extraData);
+        extraData ??= new();
+
         // a bunch needs to be handled here, since the section may be locked.
         this.RefreshData_CharacterSkillUp(new() { obj = sectionObject, sectionData = section });
+
+        EventDelegate.Set(button.onClick, () =>
+        {
+            var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+            if (pointData.ownedPoints < levelCost)
+            {
+                CommonMessageBox.Instance.ShowOk("You do not have enough points.", "", "OK", null);
+                return;
+            }
+
+            if (!extraData.TryGetValue("summon_claimed_id", out var characterUIDStr))
+            {
+                CommonMessageBox.Instance.ShowOk("You need to select a Guardian first.", "", "OK", null);
+                return;
+            }
+
+            var characterUID = SafeToInt(characterUIDStr);
+
+            NetworkManager.Instance.SendPacket<HttpData_GetEventSkillUp>(new(banner.eventID, extraDataID), (result) =>
+            {
+                var oldCharacter = UserInfo.Instance.GetCharObj(characterUID);
+                var newCharacter = UserInfo.Instance.UpdateCharacter(result["char"] as Dictionary<string, object>);
+                var levelUI = UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Char_Enchant_SkillLvUp) as UI_Char_Enchant_SkillLvUp;
+                levelUI.GetComponent<UIPanel>().depth = 200;
+                levelUI.SetData(oldCharacter, newCharacter);
+
+                this.ReloadData();
+            }, true);
+        });
     }
 
     private void RefreshData_CharacterSkillUp(SectionObject section)
     {
+        var background = section.obj.transform.Find("Background").GetComponent<UISprite>();
         var portrait = section.obj.transform.Find("Portrait").GetComponent<UISprite>();
         var name = section.obj.transform.Find("Name").GetComponent<UILabel>();
         var button = section.obj.transform.Find("Button").GetComponent<UIButton>();
+
+        background.height = 760;
 
         var skills = new List<Transform>()
         {
@@ -874,7 +925,7 @@ public class UI_EventView : BaseSubUI
         UIUtilityClass.SetSprite(characterRsc.mPortraitIngame, portrait);
         name.text = $"{characterTable.mCharNameStr} ({characterTable.mGrade}★)";
 
-        var skillIndex = skills.Count - 1;
+        var skillIndex = 0;
         var sourceSkillIndex = 0;
         foreach (var skill in characterTable.mSkillInfoList)
         {
@@ -885,7 +936,7 @@ public class UI_EventView : BaseSubUI
             }
             if (skill.mSkillTableID != 0 && skill.mNaturalTypeEnum == ESKILL_NATURAL_TYPE.NORMAL_SKILL)
             {
-                var skillIcon = skills[skillIndex--];
+                var skillIcon = skills[skillIndex++];
                 var skillDetail = TableManager.Instance.GetSkillTable(skill.mSkillTableID);
 
                 UIUtilityClass.SetSprite(skillDetail._mIconSprite_k__BackingField, skillIcon.GetComponent<UISprite>());
@@ -897,7 +948,7 @@ public class UI_EventView : BaseSubUI
                     var tooltip = UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Skill_Tooltip) as UI_Popup_Skill_Tooltip;
                     tooltip.Init();
                     tooltip.transform.SetParent(skillIcon, false);
-                    tooltip.transform.localPosition = new(0, 300, 0);
+                    tooltip.transform.localPosition = new(-120, 160, 0);
                     tooltip.transform.GetComponent<UIPanel>().depth = 190;
                     tooltip.SetData_1(characterTable, characterTable.mAttackRangeTableID, skillDetail, characterData.mSkillLevels[sourceSkillIndex]);
                     StartCoroutine(this.FadeSkillTooltip(tooltip));
@@ -906,12 +957,296 @@ public class UI_EventView : BaseSubUI
             sourceSkillIndex++;
         }
 
-        while (skillIndex >= 0)
+        while (skillIndex < skills.Count)
         {
-            skills[skillIndex--].gameObject.SetActive(false);
+            skills[skillIndex++].gameObject.SetActive(false);
+            background.height -= 140;
         }
 
         button.transform.Find("Text").GetComponent<UILabel>().text = $"Level Up (-{levelCost})";
+    }
+
+    private void SetData_CraftGearSection(EventSectionObj section, GameObject sectionObject)
+    {
+        var selectedGear = -1;
+        var selectedSet = -1;
+        var selectedStat = -1;
+        var lockedStats = new List<int>();
+
+        // description data stored in the parameters:
+        // 0. extra data tracking ID
+        // 1. point ID
+        // 2. build cost
+        // 3. roll cost
+        // 4. claim cost
+        // 5. lock count
+        var extraDataID = SafeToInt(section.sectionParameters[0]);
+        var pointID = SafeToInt(section.sectionParameters[1]);
+        var buildCost = SafeToInt(section.sectionParameters[2]);
+        var rollCost = SafeToInt(section.sectionParameters[3]);
+        var claimCost = SafeToInt(section.sectionParameters[4]);
+        var lockCount = SafeToInt(section.sectionParameters[5]);
+
+        var buildPanel = sectionObject.transform.Find("Panel_StartSelect");
+        var craftPanel = sectionObject.transform.Find("Panel_Craft");
+
+        this.eventData.TryGetValue(extraDataID, out var extraData);
+        extraData ??= new();
+        var isClaimed = extraData.ContainsKey("craft_gear_claimed");
+
+        // refresh for craft vs build, this just swaps the active panel.
+        this.RefreshData_CraftGear(new() { obj = sectionObject, sectionData = section });
+
+        // setup build buttons
+        var craftSlots = new Dictionary<int, Transform>();
+        var craftSets = new Dictionary<int, Transform>();
+        var craftStats = new Dictionary<int, Transform>();
+
+        for (var slot = 2; slot < 8; slot++)
+        {
+            var slotIndex = slot;
+            var nextSlot = buildPanel.Find($"Grid_Slots/Slot_Slot0{slot}");
+            craftSlots[slotIndex] = nextSlot;
+            EventDelegate.Set(nextSlot.GetComponent<UIButton>().onClick, () =>
+            {
+                selectedGear = slotIndex;
+                foreach (var slot in craftSlots.Values)
+                {
+                    slot.Find("Selected").gameObject.SetActive(false);
+                }
+                craftSlots[selectedGear].Find("Selected").gameObject.SetActive(true);
+
+                // update valid main stat selections
+                selectedStat = -1;
+                var possibleStats = TableManager.Instance.GetEquipmentTable().Values.Where(x => x.mSlot == (EEQUIPMENT_SLOT)selectedGear && x.mGrade == 6).Select(x => x.mMainOptionType).Distinct().ToList();
+                foreach(var statSlot in craftStats)
+                {
+                    statSlot.Value.Find("Selected").gameObject.SetActive(false);
+                    if (possibleStats.Contains((EEQUIPMENT_STAT_TYPE)statSlot.Key))
+                    {
+                        statSlot.Value.gameObject.SetActive(true);
+                    }
+                    else
+                    {
+                        statSlot.Value.gameObject.SetActive(false);
+                    }
+                }
+            });
+        }
+
+        for (var set = 1; set < 13; set++)
+        {
+            var setIndex = set;
+            var nextSet = buildPanel.Find($"Grid_Sets/Slot_Set{setIndex:D2}");
+            craftSets[setIndex] = nextSet;
+            EventDelegate.Set(nextSet.GetComponent<UIButton>().onClick, () =>
+            {
+                selectedSet = setIndex;
+                foreach (var slot in craftSets.Values)
+                {
+                    slot.Find("Selected").gameObject.SetActive(false);
+                }
+                craftSets[selectedSet].Find("Selected").gameObject.SetActive(true);
+            });
+        }
+
+        for(var stat = 1; stat < 13; stat++)
+        {
+            var statIndex = stat;
+            var nextStat = buildPanel.Find($"Grid_Stats/Slot_Stat{statIndex:D2}");
+            craftStats[statIndex] = nextStat;
+            EventDelegate.Set(nextStat.GetComponent<UIButton>().onClick, () =>
+            {
+                selectedStat = statIndex;
+                foreach (var slot in craftStats.Values)
+                {
+                    slot.Find("Selected").gameObject.SetActive(false);
+                }
+                craftStats[selectedStat].Find("Selected").gameObject.SetActive(true);
+            });
+        }
+
+        for(var locked = 1; locked < 5; locked++)
+        {
+            var lockIndex = locked;
+            var nextLock = craftPanel.Find($"Stat_Label{lockIndex}/Lock").GetComponent<UIButton>();
+            nextLock.gameObject.SetActive(!isClaimed);
+            EventDelegate.Set(nextLock.onClick, () =>
+            {
+                var isLocked = lockedStats.Contains(lockIndex);
+                if (!isLocked && lockedStats.Count >= lockCount)
+                {
+                    CommonMessageBox.Instance.ShowOk($"You can only lock up to {lockCount} stats.", "", "OK", null);
+                    return;
+                }
+
+                if (isLocked)
+                {
+                    lockedStats.Remove(lockIndex);
+                    nextLock.transform.GetComponent<UISprite>().color = new Color32(100, 100, 100, 255);
+                }
+                else
+                {
+                    lockedStats.Add(lockIndex);
+                    nextLock.transform.GetComponent<UISprite>().color = new Color32(255, 255, 255, 255);
+                }
+            });
+        }
+
+        var buildButton = buildPanel.Find("Button_Build").GetComponent<UIButton>();
+        buildButton.transform.Find("Text").GetComponent<UILabel>().text = $"Start Crafting (-{buildCost})";
+        EventDelegate.Set(buildButton.onClick, () =>
+        {
+            var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+            if (pointData.ownedPoints < buildCost)
+            {
+                CommonMessageBox.Instance.ShowOk("You do not have enough points.", "", "OK", null);
+                return;
+            }
+
+            if (selectedSet == -1 || selectedGear == -1)
+            {
+                CommonMessageBox.Instance.ShowOk("You must select a slot and a set first.", "", "OK", null);
+                return;
+            }
+
+            // selectedSet + 1 is because set type 1 is for AWAKEN.
+            NetworkManager.Instance.SendPacket<HttpData_GetEventCraftingRoll>(new(banner.eventID, extraDataID, selectedSet + 1, selectedGear, selectedStat), (result) =>
+            {
+                UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+                sunburstFx.transform.GetComponent<TweenAlpha>().delay = 0;
+                sunburstFx.gameObject.SetActive(true);
+                EventDelegate.Set(sunburstFx.onFinished, () =>
+                {
+                    sunburstFx.transform.GetComponent<TweenAlpha>().delay = 2.2f;
+                    sunburstFx.gameObject.SetActive(false);
+                    UIManager.Instance.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                    ReloadData();
+                });
+                sunburstFx.Play(true);
+            }, true);
+        });
+
+        var rerollButton = craftPanel.Find("Button_Reroll").GetComponent<UIButton>();
+        rerollButton.transform.Find("Text").GetComponent<UILabel>().text = $"Reroll (-{rollCost})";
+        rerollButton.gameObject.SetActive(!isClaimed);
+        EventDelegate.Set(rerollButton.onClick, () =>
+        {
+            var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+            if (pointData.ownedPoints < rollCost)
+            {
+                CommonMessageBox.Instance.ShowOk("You do not have enough points.", "", "OK", null);
+                return;
+            }
+
+            // set and gear and stat don't really matter here.
+            NetworkManager.Instance.SendPacket<HttpData_GetEventCraftingRoll>(new(banner.eventID, extraDataID, selectedSet + 1, selectedGear, selectedStat, lockedStats), (result) =>
+            {
+                UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Block);
+                sunburstFx.transform.GetComponent<TweenAlpha>().delay = 0;
+                sunburstFx.transform.GetComponent<TweenScale>().delay = 0;
+                sunburstFx.gameObject.SetActive(true);
+                EventDelegate.Set(sunburstFx.onFinished, () =>
+                {
+                    sunburstFx.transform.GetComponent<TweenAlpha>().delay = 2.2f;
+                    sunburstFx.transform.GetComponent<TweenScale>().delay = 2.2f;
+                    sunburstFx.gameObject.SetActive(false);
+                    UIManager.Instance.DeleteSubUI(UIManager.eSUB_UI.UI_Block);
+                    ReloadData();
+                });
+                sunburstFx.Play(true);
+            }, true);
+        });
+
+        var claimButton = craftPanel.Find("Button_Claim").GetComponent<UIButton>();
+        claimButton.transform.Find("Text").GetComponent<UILabel>().text = $"Claim (-{claimCost})";
+        claimButton.gameObject.SetActive(!isClaimed);
+        EventDelegate.Set(claimButton.onClick, () =>
+        {
+            var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+            if (pointData.ownedPoints < claimCost)
+            {
+                CommonMessageBox.Instance.ShowOk("You do not have enough points.", "", "OK", null);
+                return;
+            }
+
+            CommonMessageBox.Instance.ShowYesNo("Are you sure you want to claim this Equipment? You can't craft again after claiming.", "", "Claim Equipment", (result) =>
+            {
+                if (result != UI_MessageBox.Action.Yes) return;
+                NetworkManager.Instance.SendPacket<HttpData_GetEventCraftingClaim>(new(banner.eventID, extraDataID), (result) =>
+                {
+                    var equipmentData = result["equipment"] as Dictionary<string, object>;
+                    var newEquipment = ServerObjectParser.ParseEquipmentObj(equipmentData);
+                    UserInfo.Instance.AddNewEquip(newEquipment);
+
+                    var popup = UIManager.Instance.CreateSubUI(UIManager.eSUB_UI.UI_Popup_Reward) as UI_Popup_Reward;
+                    popup.Init(
+                        TableManager.Instance.GetDescription("event_reward_03"),
+                        TableManager.Instance.GetDescription("event_reward_04"),
+                        new()
+                        {
+                            mItemType = EGAME_GOODS_TYPE.EQUIPMENT,
+                            mReward_item_obj_list = new()
+                            {
+                                new() { mEquipObj = newEquipment }
+                            }
+                        },
+                        this.ReloadData,
+                        0,
+                        string.Empty
+                    );
+                }, true);
+            });
+        });
+    }
+
+    private void RefreshData_CraftGear(SectionObject section)
+    {
+        var buildPanel = section.obj.transform.Find("Panel_StartSelect");
+        var craftPanel = section.obj.transform.Find("Panel_Craft");
+
+        var extraDataID = SafeToInt(section.sectionData.sectionParameters[0]);
+        this.eventData.TryGetValue(extraDataID, out var extraData);
+        extraData ??= new();
+
+        if (extraData.TryGetValue("craft_gear_id", out var craftGearIDStr))
+        {
+            buildPanel.gameObject.SetActive(false);
+            craftPanel.gameObject.SetActive(true);
+
+            var craftGearID = SafeToInt(craftGearIDStr);
+            var equipmentTable = TableManager.Instance.GetEquipmentMainTable(craftGearID);
+            var equipObj = new EquipmentObj() { mID = craftGearID };
+
+            var mainStatText = UIUtilityClass.GetDescription_StatName(equipmentTable.mMainOptionType);
+
+            // update stats
+            if (extraData.TryGetValue("craft_gear_prefix", out var craftGearPrefix))
+            {
+                craftPanel.Find("Stat_Prefix").gameObject.SetActive(true);
+                craftPanel.Find("Stat_Prefix").GetComponent<UILabel>().text = $"{mainStatText} ({this.GetEquipmentStatString(craftGearPrefix)})";
+                equipObj.mPrefix_opt_type = (EEQUIPMENT_STAT_TYPE)SafeToInt(craftGearPrefix.Split(";")[0]);
+            }
+            else
+            {
+                craftPanel.Find("Stat_Prefix").gameObject.SetActive(true);
+                craftPanel.Find("Stat_Prefix").GetComponent<UILabel>().text = mainStatText;
+            }
+
+            craftPanel.Find("Stat_Label1").GetComponent<UILabel>().text = this.GetEquipmentStatString(extraData["craft_gear_stat1"]);
+            craftPanel.Find("Stat_Label2").GetComponent<UILabel>().text = this.GetEquipmentStatString(extraData["craft_gear_stat2"]);
+            craftPanel.Find("Stat_Label3").GetComponent<UILabel>().text = this.GetEquipmentStatString(extraData["craft_gear_stat3"]);
+            craftPanel.Find("Stat_Label4").GetComponent<UILabel>().text = this.GetEquipmentStatString(extraData["craft_gear_stat4"]);
+
+            UIUtilityClass.SetCommonRsc(craftPanel.Find("Icon").GetComponent<UISprite>(), equipmentTable.mResource);
+            craftPanel.Find("Icon_Set").GetComponent<UISprite>().spriteName = $"ui_common_set_icon_{((int)equipmentTable.mSetType - 1):D2}";
+            craftPanel.Find("Title").GetComponent<UILabel>().text = UIUtilityClass.GetEquipName(equipObj);
+        }
+        else
+        {
+            buildPanel.gameObject.SetActive(true);
+            craftPanel.gameObject.SetActive(false);
+        }
     }
 
     private IEnumerator FadeSkillTooltip(UI_Popup_Skill_Tooltip tooltip)
@@ -1064,6 +1399,14 @@ public class UI_EventView : BaseSubUI
             string.Empty
         );
         popup.Show(true, null);
+    }
+
+    private string GetEquipmentStatString(string data)
+    {
+        var dataType = (EEQUIPMENT_STAT_TYPE)SafeToInt(data.Split(";")[0]);
+        var dataValue = SafeToInt(data.Split(";")[1]);
+
+        return $"{UIUtilityClass.GetDescription_StatName(dataType)} {UIUtilityClass.GetDescription_StatValue_1(dataType, dataValue)}";
     }
 
     private void ParseEventPoints(Dictionary<string, object> result)
