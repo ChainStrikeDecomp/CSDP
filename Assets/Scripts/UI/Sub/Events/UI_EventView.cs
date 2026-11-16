@@ -1,20 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
-using System.Security.Claims;
-using UnityEditor;
-using UnityEditor.PackageManager.Requests;
 using UnityEngine;
-using UnityEngine.TextCore.Text;
-using UnityEngine.UI;
 using static GameDefine;
 using static GameDefineExtend;
-using static System.Net.Mime.MediaTypeNames;
-using static UI_Char_Evolution;
-using static UI_Cronous_RewardPopupSlot;
-using static UnityEditor.LightingExplorerTableColumn;
 
 [CanBack]
 public class UI_EventView : BaseSubUI

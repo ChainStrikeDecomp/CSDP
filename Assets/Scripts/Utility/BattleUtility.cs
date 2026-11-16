@@ -2013,7 +2013,7 @@ public static class BattleUtility
                                 {
                                     iVar3 = ((iStack_47c) * (GVar33.mValue01)) / (iVar1);
                                 }
-                                iVar13 = Mathf.FloorToInt(((iVar31) / ((iVar3) + (iVar31))) * (1000.0f));
+                                iVar13 = Mathf.FloorToInt(((iVar31) / (float)((iVar3) + (iVar31))) * (1000.0f));
                                 OVar32 = OStack_a0;
                                 iVar14 = OVar32;
                                 iVar19 = Mathf.FloorToInt(((((iVar20) + ((iVar21) * (iVar26))) - ((iVar12) * (iVar29))) * (iVar19)) * (0.001f));
@@ -2176,7 +2176,7 @@ public static class BattleUtility
                                 {
                                     iVar3 = ((iStack_47c) * (GVar33.mValue01)) / (iVar1);
                                 }
-                                iVar13 = Mathf.FloorToInt(((iVar31) / ((iVar3) + (iVar31))) * (1000.0f));
+                                iVar13 = Mathf.FloorToInt(((iVar31) / (float)((iVar3) + (iVar31))) * (1000.0f));
                                 OVar32 = OStack_a0;
                                 iVar14 = OVar32;
                                 iVar19 = Mathf.FloorToInt(((((iVar20) + ((iVar21) * (iVar26))) - ((iVar12) * (iVar29))) * (iVar19)) * (0.001f));
