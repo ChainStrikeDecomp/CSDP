@@ -12,6 +12,7 @@ using static Goto.ToMove;
 using static Story.Enum;
 using static UI_Battle_Timebar;
 using static UPResourceManager;
+using static WorldBossAttackManager;
 
 public class UI_Battle : BaseMainUI
 {
@@ -2869,12 +2870,120 @@ public class UI_Battle : BaseMainUI
 
     public void SendTurnWorldBossAttack()
     {
-        throw new NotImplementedException();
+        int PACMNEKBPAP;
+        int iVar1;
+        BattleRule this_00;
+        NetworkManager this_01;
+        WorldBossAttackManager pWVar2;
+        GameInfo this_02;
+        WorldBossAttackManager pAVar3;
+        BattlePartyManager this_03;
+        HttpData_TurnWorldBossAttack this_04;
+        string BDEKMHNDDFF;
+        StageStr GStack_1a8;
+        WorldBossAttackSeasonObj WStack_b0;
+
+        this_00 = BattleRule.Instance;
+        PACMNEKBPAP = this_00.GetUserCurrentSpendTurnCount();
+        this_01 = NetworkManager.Instance;
+        pWVar2 = WorldBossAttackManager.Instance;
+        WStack_b0 = pWVar2.mWorldBossAttackSeasonObj;
+        this_02 = GameInfo.Instance;
+        GStack_1a8 = this_02.CurrentStage;
+        pAVar3 = WorldBossAttackManager.Instance;
+        BDEKMHNDDFF = pAVar3.mDungeon_unique_key;
+        this_03 = BattlePartyManager.Instance;
+        iVar1 = this_03.GetGuildBossAccrueDamage();
+        pAVar3 = WorldBossAttackManager.Instance;
+        var FLMGGMCJHHP = pAVar3.mTurnDamage;
+        this_04 = new(WStack_b0.mSeason, GStack_1a8.mID, BDEKMHNDDFF, PACMNEKBPAP, iVar1, FLMGGMCJHHP);
+        this_01.SendPacket<HttpData_TurnWorldBossAttack>(this_04, (Dictionary<string, object> KPKFOPLHEJN) =>
+        {
+            WorldBossAttackManager pWVar1;
+
+            pWVar1 = WorldBossAttackManager.Instance;
+            pWVar1.ParseTurnWorldBossAttack(KPKFOPLHEJN);
+            this.UpdateWorldBossAttackHP();
+            pWVar1 = WorldBossAttackManager.Instance;
+            pWVar1.CheckSuccess();
+            return;
+        }, true);
+        pWVar2 = WorldBossAttackManager.Instance;
+        pWVar2.InitTurnDamage();
+        return;
     }
 
     public void SendTurnWorldBoss()
     {
-        throw new NotImplementedException();
+        int iVar1;
+        int iVar2;
+        int PACMNEKBPAP;
+        int iVar3;
+        int iVar4;
+        int iVar5;
+        BattleRule this_00;
+        List<Deck_Info> this_01;
+        BattleChartManager this_02;
+        Dictionary<int, BattleChartStr> this_03;
+        bool uVar6;
+        BattlePartyManager pBVar7;
+        BattlePawn this_04;
+        NetworkManager this_05;
+        GameInfo this_06;
+        WorldBossManager pAVar8;
+        HttpData_TurnWorldBoss this_07;
+        string BDEKMHNDDFF;
+
+        this_00 = BattleRule.Instance;
+        PACMNEKBPAP = this_00.GetUserCurrentSpendTurnCount();
+        this_01 = new();
+        this_02 = BattleChartManager.Instance;
+        this_03 = this_02.GetBattleCharDictionary();
+        var GStack_358 = this_03.GetEnumerator();
+        var auStack_c0 = GStack_358;
+        uVar6 = auStack_c0.MoveNext();
+        while (uVar6)
+        {
+            pBVar7 = BattlePartyManager.Instance;
+            var GStack_358_00 = auStack_c0.Current;
+            var uStack_100 = GStack_358_00;
+            iVar3 = uStack_100.Key;
+            this_04 = pBVar7.GetPawnByUID(iVar3, true);
+            iVar4 = this_04.GetCharacterTableID();
+            var uStack_138 = auStack_c0.Current;
+            uStack_100 = uStack_138;
+            var auStack_168 = uStack_100.Value;
+            iVar2 = auStack_168.mTotalAttackValue;
+            var uStack_1a0 = auStack_c0.Current;
+            uStack_100 = uStack_1a0;
+            var auStack_1d0 = uStack_100.Value;
+            iVar1 = auStack_1d0.mTotalAssistValue;
+            var uStack_208 = auStack_c0.Current;
+            uStack_100 = uStack_208;
+            var auStack_238 = uStack_100.Value;
+            iVar3 = auStack_238.mTotalGiveHealValue;
+            iVar5 = this_04.GetCurrentLevel();
+            var GStack_260 = this_04.GetCostume();
+            var GStack_78 = new Deck_Info();
+            GStack_78.to_damage = iVar2;
+            GStack_78.assist = iVar1;
+            GStack_78.heal = iVar3;
+            GStack_78.costume_id = GStack_260.mTableID;
+            GStack_78.char_id = iVar4;
+            GStack_78.level = iVar5;
+            this_01.Add(GStack_78);
+            uVar6 = auStack_c0.MoveNext();
+        }
+        this_05 = NetworkManager.Instance;
+        this_06 = GameInfo.Instance;
+        var GStack_358_01 = this_06.CurrentStage;
+        pAVar8 = WorldBossManager.Instance;
+        BDEKMHNDDFF = pAVar8.mDungeon_unique_key;
+        pBVar7 = BattlePartyManager.Instance;
+        iVar3 = pBVar7.GetGuildBossAccrueDamage();
+        this_07 = new(GStack_358_01.mID, BDEKMHNDDFF, PACMNEKBPAP, iVar3, this_01);
+        this_05.SendPacket<HttpData_TurnWorldBoss>(this_07, null, true);
+        return;
     }
 
     public void SetTrun()

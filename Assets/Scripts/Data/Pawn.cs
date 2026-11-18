@@ -2191,6 +2191,10 @@ public class Pawn : MonoBehaviour
         GameObject context;
         Animator this_00;
 
+#if UNITY_EDITOR
+        LogClass.DebugLog($"Pawn {this.name} playing animation {JCNKPBENKJK} ({MDDBAJEJDCF}, {NLMDKEGPCAH}, {GAFCMCNAFPO})", LogClass.EDEBUG_CATEGORY.DEBUG_PAWN, 0, null);
+#endif
+
         if ((this.GMEKPJMJDBJ) != EPAWN_ANIMATION_TYPE.FAIL)
         {
             bVar3 = this.BAEAFMCBAOD.ContainsKey(JCNKPBENKJK);

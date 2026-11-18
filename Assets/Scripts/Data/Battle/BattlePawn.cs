@@ -12272,7 +12272,7 @@ public class BattlePawn : Pawn
                 {
                     fVar10 = ALLFHANJNEG;
                     IIPMGNBFIEK.z = Time.deltaTime;
-                    ALLFHANJNEG = (fVar10) - ((IIPMGNBFIEK.z) * (damageDirection.mVelocity_Down));
+                    ALLFHANJNEG = Mathf.Clamp((fVar10) - ((IIPMGNBFIEK.z) * (damageDirection.mVelocity_Down)), 0, 1);
                     VVar12 = this_02.GetCurrentPosition();
                     uVar7 = VVar12.x;
                     pAVar4 = damageDirection.mMoveCurve;

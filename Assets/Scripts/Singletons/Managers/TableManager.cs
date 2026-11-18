@@ -21739,4 +21739,13 @@ Load_LocalTableData_Binary_Top:
     {
         return EGNLNNPMLDC;
     }
+
+    public WorldBossAttack GetWorldBossAttack(int DACPJPKFMAG)
+    {
+        if ((0) < (DACPJPKFMAG))
+        {
+            return this.HCPPFOKCELC[DACPJPKFMAG];
+        }
+        return new();
+    }
 }

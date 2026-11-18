@@ -32,10 +32,17 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
     private WorldBossAttackGoodsBuyInfoObj _FGBEPPCPKFH_k__BackingField;
 
     private WorldBossAttackSeasonObj _EGMLNLLINNA_k__BackingField;
-    public WorldBossAttackManager.WorldBossAttackSeasonObj mWorldBossAttackSeasonObj
+    public WorldBossAttackSeasonObj mWorldBossAttackSeasonObj
     {
         get => _EGMLNLLINNA_k__BackingField;
         set => _EGMLNLLINNA_k__BackingField = value;
+    }
+
+    private WorldBossAttackMain _JCFHOJODBFI_k__BackingField;
+    public WorldBossAttackMain mWorldBossAttackMain
+    {
+        get => _JCFHOJODBFI_k__BackingField;
+        set => _JCFHOJODBFI_k__BackingField = value;
     }
 
     public enum eSTATE
@@ -922,5 +929,212 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
         this_00 = GameInfo.Instance;
         GStack_a8 = this_00.CurrentChapter;
         return (GStack_a8.mType) == ChapterType.World_Boss_Attack;
+    }
+
+    public void ShowSeasonBanOverlap()
+    {
+        var this_00 = UIManager.Instance.CreateSubUI(eSUB_UI.UI_Ready_Overlap) as UI_Ready_Overlap;
+        var AHBJNFOEKMG = GetSeasonBanText();
+        this_00.Init(UI_Ready_Overlap.eMessageType.CUSTOM, AHBJNFOEKMG);
+    }
+
+    public bool IsEnoughGoods()
+    {
+        int iVar1;
+        UserInfo this_00;
+        UserGoodsObj pGVar2;
+
+        iVar1 = UIUtilityClass.GetNeedTicket();
+        this_00 = UserInfo.Instance;
+        pGVar2 = this_00.Goods;
+        return (iVar1) <= (pGVar2.mEnergyOfDimensionAttack);
+    }
+
+    public void SetWorldBossAttackMain(Dictionary<string, object> KPKFOPLHEJN)
+    {
+        int iVar2;
+        int iVar3;
+        int iVar4;
+        Dictionary<string, object> pDVar5;
+        Dictionary<string, object> pDVar6;
+        object pUVar7;
+        long iVar8;
+        long iVar9;
+        long iVar10;
+        List<object> KPKFOPLHEJN_00;
+        WorldBossAttackSeasonObj WStack_b0;
+
+        pDVar5 = KPKFOPLHEJN["season_info"] as Dictionary<string, object>;
+        WStack_b0 = this.ParseWorldBossAttackSeasonObj(pDVar5);
+        pDVar6 = KPKFOPLHEJN["world_boss_attack_damage_rank"] as Dictionary<string, object>;
+        pUVar7 = pDVar6["user_id"];
+        iVar8 = Convert.ToInt64(pUVar7);
+        pUVar7 = pDVar6["index"];
+        iVar2 = Convert.ToInt32(pUVar7);
+        pUVar7 = pDVar6["score"];
+        iVar9 = Convert.ToInt64(pUVar7);
+        pDVar6 = KPKFOPLHEJN["world_boss_attack_join_rank"] as Dictionary<string, object>;
+        pUVar7 = pDVar6["user_id"];
+        iVar10 = Convert.ToInt64(pUVar7);
+        pUVar7 = pDVar6["index"];
+        iVar3 = Convert.ToInt32(pUVar7);
+        pUVar7 = pDVar6["score"];
+        iVar4 = Convert.ToInt32(pUVar7);
+        this._JCFHOJODBFI_k__BackingField.mWorldBossAttackDamageRank.mRank = iVar2;
+        this._JCFHOJODBFI_k__BackingField.mWorldBossAttackDamageRank.mDamage = iVar9;
+        this._JCFHOJODBFI_k__BackingField.mWorldBossAttackJoinRank.mUserID = iVar10;
+        this._JCFHOJODBFI_k__BackingField.mWorldBossAttackDamageRank.mUserID = iVar8;
+        this._JCFHOJODBFI_k__BackingField.mWorldBossAttackJoinRank.mRank = iVar3;
+        this._JCFHOJODBFI_k__BackingField.mWorldBossAttackJoinRank.mCount = iVar4;
+        KPKFOPLHEJN_00 = KPKFOPLHEJN["ban_info_list"] as List<object>;
+        this.SetBanCharIDList(KPKFOPLHEJN_00);
+        pDVar5 = KPKFOPLHEJN["goods_buy_info"] as Dictionary<string, object>;
+        this.SetWorldBossAttackGoodsBuyInfoObj(pDVar5);
+        this.HJDLIFGABHI = this._EGMLNLLINNA_k__BackingField.mMaxHP;
+        pUVar7 = KPKFOPLHEJN["from_damage"];
+        iVar8 = Convert.ToInt64(pUVar7);
+        this.FMEOKHNJBKH = iVar8;
+        var uVar12 = (this.HJDLIFGABHI) - (iVar8);
+        uVar12 = Math.Abs(uVar12);
+        this.mCurrentHP = uVar12;
+        this.mProgressBarValue = (uVar12) / (this.HJDLIFGABHI);
+        return;
+    }
+
+    public void SetWorldBossAttackTable(int IFBHGDMGBEM)
+    {
+        TableManager this_00;
+
+        this_00 = TableManager.Instance;
+        var auStack_68 = this_00.GetWorldBossAttack(IFBHGDMGBEM);
+        this.mWorldBossAttackTable = auStack_68;
+        return;
+    }
+
+    public void ShowNonSeason()
+    {
+        bool bVar2;
+        CommonMessageBox this_00;
+        TableManager this_01;
+        string NIALLLEJJJA;
+        string ppSVar3;
+
+        bVar2 = this.mLastUserNickName.Equals(string.Empty);
+        if (bVar2)
+        {
+            this_00 = CommonMessageBox.Instance;
+            this_01 = TableManager.Instance;
+            ppSVar3 = "worldboss_attack_0018_1";
+        }
+        else
+        {
+            this_00 = CommonMessageBox.Instance;
+            this_01 = TableManager.Instance;
+            ppSVar3 = "worldboss_attack_0018";
+        }
+        NIALLLEJJJA = this_01.GetDescription(ppSVar3);
+        this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        return;
+    }
+
+    public void ShowNotEnoughPopup(Action NFGONMCHGAM)
+    {
+        TableManager pTVar1;
+        string pSVar2;
+        CommonMessageBox this_01;
+        int iStack_7c;
+        GoodsStr GStack_78;
+        
+        var callback_ok = NFGONMCHGAM;
+        pTVar1 = TableManager.Instance;
+        GStack_78 = pTVar1.GetGoodsTable(EGAME_GOODS_TYPE.DIMENSION_ENERGY_ATTACK);
+        var price = this._FGBEPPCPKFH_k__BackingField.mPrice;
+        pTVar1 = TableManager.Instance;
+        pSVar2 = pTVar1.GetDescription("dungeon_popup_txt_32");
+        iStack_7c = GStack_78.mLimit;
+        pSVar2 = UtilityClass.StrFormat_1(pSVar2, iStack_7c, price);
+        this_01 = CommonMessageBox.Instance;
+        this_01.ShowYesNo(pSVar2, string.Empty, string.Empty, (UI_MessageBox.Action IHDIMAPMCNH) =>
+        {
+            int iVar1;
+            UserInfo this_00;
+            UserGoodsObj pGVar2;
+
+            if ((IHDIMAPMCNH) != (UI_MessageBox.Action.Yes))
+            {
+                return;
+            }
+            iVar1 = price;
+            this_00 = UserInfo.Instance;
+            pGVar2 = this_00.Goods;
+            if ((pGVar2.mElyonTotal) < (iVar1))
+            {
+                UIUtilityClass.ShowNotEnoughGoodsPopup(EGAME_GOODS_TYPE.ELYON, null, null);
+                return;
+            }
+            this.SendBuyDimensionEnergyAttack(callback_ok);
+            return;
+        });
+        return;
+    }
+
+    public void InitIngame()
+    {
+        this.mChatFail = false;
+        this.mFailOK = false;
+        this.mEndPacket = false;
+        this.mSynchronizationMessage = false;
+        this.mErrorPacket = false;
+        this.mOtherUserOK = false;
+        return;
+    }
+
+    public void SendBuyDimensionEnergyAttack(Action CLMJEMIFADL)
+    {
+        int COEHGPCFLLE;
+        NetworkManager this_01;
+        HttpData_BuyWorldBossAttackGoods this_02;
+        
+        var callback = CLMJEMIFADL;
+        this_01 = NetworkManager.Instance;
+        COEHGPCFLLE = this._EGMLNLLINNA_k__BackingField.mSeason;
+        this_02 = new(COEHGPCFLLE);
+        this_01.SendPacket<HttpData_BuyWorldBossAttackGoods>(this_02, (Dictionary<string, object> KPKFOPLHEJN) =>
+        {
+            List<object> KPKFOPLHEJN_00;
+
+            KPKFOPLHEJN_00 = KPKFOPLHEJN["ban_info_list"] as List<object>;
+            this.SetBanCharIDList(KPKFOPLHEJN_00);
+            if ((callback) == (null))
+            {
+                return;
+            }
+            callback.Invoke();
+            return;
+        }, true);
+        return;
+    }
+
+    public void ParseTurnWorldBossAttack(Dictionary<string, object> KPKFOPLHEJN)
+    {
+        object pUVar1;
+        long iVar2;
+        string pSVar3;
+        long uVar4;
+
+        pUVar1 = KPKFOPLHEJN["max_hp"];
+        iVar2 = Convert.ToInt64(pUVar1);
+        this.HJDLIFGABHI = iVar2;
+        pUVar1 = KPKFOPLHEJN["from_damage"];
+        iVar2 = Convert.ToInt64(pUVar1);
+        this.FMEOKHNJBKH = iVar2;
+        pUVar1 = KPKFOPLHEJN["last_nickname"];
+        pSVar3 = Convert.ToString(pUVar1);
+        this.mLastUserNickName = pSVar3;
+        uVar4 = (this.HJDLIFGABHI) - (this.FMEOKHNJBKH);
+        uVar4 = Math.Abs(uVar4);
+        this.mCurrentHP = uVar4;
+        this.mProgressBarValue = (uVar4) / (this.HJDLIFGABHI);
+        return;
     }
 }

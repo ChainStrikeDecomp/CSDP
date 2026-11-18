@@ -37,14 +37,51 @@ public class UI_WorldBoss_BossObject : MonoBehaviour
         }
     }
 
-    private void SetActiveCamera(int IDMNGAEOCBB)
+    public void SetActiveCamera(int IDMNGAEOCBB)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        Camera pDVar2;
+        GameObject pGVar3;
+        int index;
+        List<Camera> this_00;
+
+        index = 0;
+        while (true)
+        {
+            iVar1 = this.GGPFOLKPGPE.Count;
+            this_00 = this.GGPFOLKPGPE;
+            if ((iVar1) <= (index))
+            {
+                break;
+            }
+            pDVar2 = this_00[index];
+            pGVar3 = pDVar2.gameObject;
+            pGVar3.SetActive(false);
+            index = (index) + (1);
+        }
+        iVar1 = this_00.Count;
+        if ((iVar1) <= (IDMNGAEOCBB))
+        {
+            return;
+        }
+        pDVar2 = this.GGPFOLKPGPE[IDMNGAEOCBB];
+        pGVar3 = pDVar2.gameObject;
+        pGVar3.SetActive(true);
+        return;
     }
 
-    private int GetRandom(int IDMNGAEOCBB)
+    public int GetRandom(int IDMNGAEOCBB)
     {
-        throw new NotImplementedException();
+        int iVar1;
+        RandomClass this_00;
+
+        do
+        {
+            this_00 = RandomClass.Instance;
+            iVar1 = this.GGPFOLKPGPE.Count;
+            iVar1 = this_00.Random_BaseInt(0, iVar1, false);
+        } while ((iVar1) == (IDMNGAEOCBB));
+        return iVar1;
     }
 
     public List<Camera> GetCameras()
@@ -79,4 +116,51 @@ public class UI_WorldBoss_BossObject : MonoBehaviour
         return this_00;
     }
 
+    public void Show()
+    {
+        bool bVar1;
+        GameDefine.ESTAGE_TYPE GVar2;
+        GameInfo this_00;
+        Transform pTVar3;
+        GameObject pGVar4;
+
+        this.LAKCHBIFDOA = 0;
+        this.SetActiveCamera(0);
+        this.MDBHEJDOKFK.Rewind();
+        this_00 = GameInfo.Instance;
+        GVar2 = this_00.GetStageType();
+        if (GVar2 == GameDefine.ESTAGE_TYPE.WORLD_BOSS_ATTACK)
+        {
+            pTVar3 = this.transform;
+            pTVar3 = pTVar3.Find("3dmesh/Point light");
+            bVar1 = pTVar3 != null;
+            if (bVar1)
+            {
+                pTVar3 = this.transform;
+                pTVar3 = pTVar3.Find("3dmesh/Point light");
+                pGVar4 = pTVar3.gameObject;
+                pGVar4.SetActive(false);
+                pTVar3 = this.transform;
+                pTVar3 = pTVar3.Find("3dmesh/Point light02");
+                pGVar4 = pTVar3.gameObject;
+                pGVar4.SetActive(true);
+                pTVar3 = this.transform;
+                pTVar3 = pTVar3.Find("3dmesh/Point light_a");
+                bVar1 = pTVar3 != null;
+                if (bVar1)
+                {
+                    pTVar3 = this.transform;
+                    pTVar3 = pTVar3.Find("3dmesh/Point light_a");
+                    pGVar4 = pTVar3.gameObject;
+                    pGVar4.SetActive(false);
+                    pTVar3 = this.transform;
+                    pTVar3 = pTVar3.Find("3dmesh/Point light_a02");
+                    pGVar4 = pTVar3.gameObject;
+                    pGVar4.SetActive(true);
+                    return;
+                }
+            }
+        }
+        return;
+    }
 }
