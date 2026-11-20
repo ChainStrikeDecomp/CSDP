@@ -194,7 +194,7 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         long iStack_d0;
         int iStack_d4;
 
-        this_03 = new();
+        this_03 = null;
         pDVar11 = KPKFOPLHEJN["season_info"] as Dictionary<string, object>;
         pUVar12 = pDVar11["season"];
         iVar3 = Convert.ToInt32(pUVar12);
@@ -504,7 +504,7 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         if ((bVar2) && ((this._JDFAPLAJGEA_k__BackingField.mSeason_info.mCurrent_step) == eSTATE.SEASON))
         {
             iVar1 = this._JDFAPLAJGEA_k__BackingField.mSeason_info.mNext_step_time;
-            d1 = ServerTimeInfo.GetTimeStamp(iVar1, true);
+            d1 = ServerTimeInfo.TempTimestampToDateTime(iVar1);
             d2 = ServerTimeInfo.GetServerCurrentTime(true);
             local_38 = d1 - d2;
             dVar3 = local_38.Ticks;

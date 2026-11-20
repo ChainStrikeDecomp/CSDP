@@ -834,7 +834,7 @@ public class UI_WorldBoss : BaseMainUI
             {
                 pWVar2 = WorldBossManager.Instance;
                 WStack_e8 = pWVar2.mWorldBossMain;
-                DVar3 = ServerTimeInfo.GetTimeStamp(WStack_e8.mSeason_info.mNext_step_time, true);
+                DVar3 = ServerTimeInfo.TempTimestampToDateTime(WStack_e8.mSeason_info.mNext_step_time);
                 DVar4 = ServerTimeInfo.GetServerCurrentTime(true);
                 TStack_68 = DVar3 - DVar4;
                 pTVar5 = TableManager.Instance;
@@ -871,7 +871,7 @@ public class UI_WorldBoss : BaseMainUI
                     }
                     pWVar2 = WorldBossManager.Instance;
                     WStack_e8 = pWVar2.mWorldBossMain;
-                    DVar3 = ServerTimeInfo.GetTimeStamp(WStack_e8.mSeason_info.mNext_step_time, true);
+                    DVar3 = ServerTimeInfo.TempTimestampToDateTime(WStack_e8.mSeason_info.mNext_step_time);
                     DVar4 = ServerTimeInfo.GetServerCurrentTime(true);
                     TStack_68 = DVar3 - DVar4;
                     pTVar5 = TableManager.Instance;
@@ -899,7 +899,7 @@ public class UI_WorldBoss : BaseMainUI
                 {
                     pWVar2 = WorldBossManager.Instance;
                     WStack_e8 = pWVar2.mWorldBossMain;
-                    DVar3 = ServerTimeInfo.GetTimeStamp(WStack_e8.mSeason_info.mNext_step_time, true);
+                    DVar3 = ServerTimeInfo.TempTimestampToDateTime(WStack_e8.mSeason_info.mNext_step_time);
                     DVar4 = ServerTimeInfo.GetServerCurrentTime(true);
                     TStack_58 = DVar3 - DVar4;
                     pTVar5 = TableManager.Instance;
