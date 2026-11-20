@@ -149,7 +149,7 @@ public class UI_Popup_EnemyInfo : BaseSubUI
         var charTable_upgrade = aGStack_290_00;
         var lVar13 = tg1;
         pLVar14 = lVar13.onChange;
-        EventDelegate.Set(pLVar14, () =>
+        EventDelegate.Set(tg1.onChange, () =>
         {
             bool bVar1;
             CharacterPlacementTableStr GStack_490;
@@ -169,7 +169,7 @@ public class UI_Popup_EnemyInfo : BaseSubUI
         });
         lVar13 = tg2;
         pLVar14 = lVar13.onChange;
-        EventDelegate.Set(pLVar14, () =>
+        EventDelegate.Set(tg2.onChange, () =>
         {
             bool bVar1;
             UIToggle this_00;

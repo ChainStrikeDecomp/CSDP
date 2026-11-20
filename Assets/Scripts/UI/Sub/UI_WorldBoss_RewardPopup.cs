@@ -11,7 +11,7 @@ public class UI_WorldBoss_RewardPopup : BaseSubUI
         UILabel this_01;
         TableManager this_02;
 
-        this.Awake();
+        base.Awake();
         this_00 = this.LOOBBJGDEEF.Find("Title");
         this_01 = this_00.GetComponent<UILabel>();
         this_02 = TableManager.Instance;
