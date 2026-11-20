@@ -6333,4 +6333,102 @@ public class UIUtilityClass
         }
         return false;
     }
+
+    public static List<RewardItemObj> GetRewardItemObjList(int MJAPFAOHEPC)
+    {
+        int iVar8;
+        List<RewardItemObj> this_03;
+        TableManager this_00;
+        List<RewardTableStr> this_01;
+        List<RewardItemObj.Item> this_02;
+        int[] pIVar9 = null;
+        int uStack_3cc = 0;
+        int uVar11;
+        int uVar12 = 0;
+        int index;
+        int uVar13 = 0;
+        RewardItemObj item;
+
+        this_03 = new();
+        this_00 = TableManager.Instance;
+        this_01 = this_00.GetRewardTable(MJAPFAOHEPC);
+        index = 0;
+        do
+        {
+            iVar8 = this_01.Count;
+            if ((iVar8) <= (index))
+            {
+                return this_03;
+            }
+            var auStack_198 = this_01[index];
+            item.mItemType = auStack_198.mType;
+            this_02 = new();
+            if (item.mItemType == EGAME_GOODS_TYPE.COSTUME)
+            {
+                auStack_198 = this_01[index];
+                uVar12 = auStack_198.mRewardID;
+            }
+            else
+            {
+                if (item.mItemType == EGAME_GOODS_TYPE.EQUIPMENT)
+                {
+                    auStack_198 = this_01[index];
+                    uVar13 = auStack_198.mRewardID;
+                }
+                else
+                {
+                    if ((item.mItemType) == EGAME_GOODS_TYPE.CHAR)
+                    {
+                        auStack_198 = this_01[index];
+                        uStack_3cc = auStack_198.mRewardID;
+                        pIVar9 = new int[7];
+                        uVar11 = 0;
+                        int lVar14 = 0;
+                        while (true)
+                        {
+                            if ((pIVar9.Length) <= (uVar11))
+                            {
+                                break;
+                            }
+                            lVar14 = uVar11;
+                            uVar11 = (uVar11) + (1);
+                            pIVar9[lVar14] = 1;
+                        }
+                        goto LAB_019d1f90;
+                    }
+                    auStack_198 = this_01[index];
+                    uVar11 = auStack_198.mRewardID;
+                    var aGStack_350 = this_01[index];
+                    iVar8 = aGStack_350.mReward_value;
+                }
+            }
+        LAB_019d1f90:
+            var auStack_198_00 = new RewardItemObj.Item()
+            {
+                mCharObj = new()
+                {
+                    mID = uStack_3cc,
+                    mLevel = 1,
+                    mSkillLevels = pIVar9
+                },
+                mCostumeObj = new()
+                {
+                    mTableID = uVar12
+                },
+                mEquipObj = new()
+                {
+                    mID = uVar13
+                },
+                mItemObj = new()
+                {
+                    mId = (int)auStack_198.mType,
+                    mCount = iVar8
+                }
+            };
+            this_02.Add(auStack_198_00);
+            item.mReward_item_obj_list = this_02;
+            this_03.Add(item);
+            index = (index) + (1);
+        } while (true);
+    }
 }

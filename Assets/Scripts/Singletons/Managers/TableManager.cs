@@ -21748,4 +21748,33 @@ Load_LocalTableData_Binary_Top:
         }
         return new();
     }
+
+    public List<WorldBoss_Rank> GetWorldBoss_Rank()
+    {
+        List<WorldBoss_Rank> this_00;
+        bool uVar1;
+
+        this_00 = new();
+        var auStack_130 = this.AKHDGCCEAHF.GetEnumerator();
+        var pDStack_c0 = auStack_130;
+        uVar1 = pDStack_c0.MoveNext();
+        while (true)
+        {
+            if (!uVar1)
+            {
+                return this_00;
+            }
+            var auStack_130_00 = pDStack_c0.Current;
+            var pDStack_f0 = auStack_130_00;
+            var uStack_158 = pDStack_f0.Value;
+            if ((this_00) == (null))
+            {
+                break;
+            }
+            var GStack_80 = uStack_158;
+            this_00.Add(GStack_80);
+            uVar1 = pDStack_c0.MoveNext();
+        }
+        return this_00;
+    }
 }
