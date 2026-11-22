@@ -132,7 +132,7 @@ public class UserInfo : SingletonT<UserInfo>
     {
         TableManager pTVar1;
         List<ObjectBuffObj> this_00;
-        AndroidJavaObject this_01;
+        AndroidJavaClass this_01;
         AndroidJavaObject pAVar2;
         GameDefine.GameTableDataStr GVar9;
 

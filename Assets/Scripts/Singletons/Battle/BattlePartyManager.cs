@@ -4561,6 +4561,9 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
             bVar1 = pOVar4_rac != null;
             if (bVar1)
             {
+#if UNITY_EDITOR
+                LogClass.DebugLog($"Start playing animation {DENMFNIADPJ} for {AJJEPFPPHON.name}", LogClass.EDEBUG_CATEGORY.DEBUG_PAWN, 0, null);
+#endif
                 this.FKKBIEBNFME.Play(stateNameHash, 0, 0.0f);
                 return;
             }
