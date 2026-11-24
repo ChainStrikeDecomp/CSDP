@@ -3038,6 +3038,7 @@ public class BattlePartyManager : MonoSingletonT<BattlePartyManager>
         local_390.mIsNexus = GStack_11c0.mIsNexus;
         auStack_1338 = this_01[CACHONLFJEH];
         local_390.mCostumeInfo = auStack_1338.mEquipmentCostume;
+        local_390.mMultiHPCount = this_01[CACHONLFJEH].mMultiHPCount;
         GStack_14b0 = this_01[CACHONLFJEH];
         bVar5 = EditorGameOption.IsBattleToolMode;
         if (bVar5)

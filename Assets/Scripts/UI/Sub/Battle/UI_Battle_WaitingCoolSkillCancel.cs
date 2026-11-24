@@ -65,7 +65,7 @@ public class UI_Battle_WaitingCoolSkillCancel : BaseSubUI
             this.StopCoroutine(this.KFIGENJOEEC);
             this.KFIGENJOEEC = null;
         }
-        LNENGBAHBKI_00 = (EJMHNPHBIGB) / (CGMAMCAKCKG);
+        LNENGBAHBKI_00 = (EJMHNPHBIGB) / ((float)CGMAMCAKCKG);
         if (ALCIFLKIKBP)
         {
             pGVar2 = this.gameObject;

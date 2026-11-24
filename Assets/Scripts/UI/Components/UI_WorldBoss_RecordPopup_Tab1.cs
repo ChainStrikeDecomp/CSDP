@@ -50,19 +50,19 @@ public class UI_WorldBoss_RecordPopup_Tab1 : MonoBehaviour
 
             pUVar1 = param_1.GetComponent<UILabel>();
             this.PCEANLHIDFD = pUVar1;
-            pTVar2 = unaff_x20.Find("League_Grade/Icon_Rank");
+            pTVar2 = this.transform.Find("League_Grade/Icon_Rank");
             pUVar3 = pTVar2.GetComponent<UISprite>();
             this.BCOELJHJLHC = pUVar3;
-            pTVar2 = unaff_x20.Find("League_Grade/Label_Class");
+            pTVar2 = this.transform.Find("League_Grade/Label_Class");
             pUVar1 = pTVar2.GetComponent<UILabel>();
             this.KHFLALBJNGK = pUVar1;
-            pTVar2 = unaff_x20.Find("Label_Score");
+            pTVar2 = this.transform.Find("Label_Score");
             pUVar1 = pTVar2.GetComponent<UILabel>();
             this.JDPIFFCIGMI = pUVar1;
-            pTVar2 = unaff_x20.Find("Label_Num");
+            pTVar2 = this.transform.Find("Label_Num");
             pUVar1 = pTVar2.GetComponent<UILabel>();
             this.MGAMMOBCNBC = pUVar1;
-            pTVar2 = unaff_x20.Find("Line/Label_Title");
+            pTVar2 = this.transform.Find("Line/Label_Title");
             pUVar1 = pTVar2.GetComponent<UILabel>();
             this_01 = TableManager.Instance;
             LNENGBAHBKI = this_01.GetDescription("worldboss018");

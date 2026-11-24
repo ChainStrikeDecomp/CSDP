@@ -194,6 +194,11 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         long iStack_d0;
         int iStack_d4;
 
+        List<RewardItemObj> grade = null;
+        List<RewardItemObj> rank = null;
+        List<RewardItemObj> total = null;
+        Season_Rank seasonRank = new();
+
         this_03 = null;
         pDVar11 = KPKFOPLHEJN["season_info"] as Dictionary<string, object>;
         pUVar12 = pDVar11["season"];
@@ -281,25 +286,25 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
                 if ((pDVar11) != (null))
                 {
                     pLVar16 = pDVar11["total_reward"] as List<object>;
-                    ServerObjectParser.ParseRewardItemObjList(pLVar16);
+                    total = ServerObjectParser.ParseRewardItemObjList(pLVar16);
                     pDVar14 = pDVar11["season_reward"] as Dictionary<string, object>;
                     if ((pDVar14) != (null))
                     {
                         pLVar16 = pDVar14["rank"] as List<object>;
-                        ServerObjectParser.ParseRewardItemObjList(pLVar16);
+                        rank = ServerObjectParser.ParseRewardItemObjList(pLVar16);
                         pLVar16 = pDVar14["grade"] as List<object>;
-                        ServerObjectParser.ParseRewardItemObjList(pLVar16);
+                        grade = ServerObjectParser.ParseRewardItemObjList(pLVar16);
                         pDVar14 = pDVar11["season_rank"] as Dictionary<string, object>;
                         if ((pDVar14) != (null))
                         {
                             pUVar12 = pDVar14["season"];
-                            Convert.ToInt32(pUVar12);
+                            seasonRank.mSeason = Convert.ToInt32(pUVar12);
                             pUVar12 = pDVar14["user_id"];
-                            Convert.ToInt32(pUVar12);
+                            seasonRank.mUser_id = Convert.ToInt32(pUVar12);
                             pUVar12 = pDVar14["season_damage"];
-                            Convert.ToInt32(pUVar12);
+                            seasonRank.mSeason_damage = Convert.ToInt32(pUVar12);
                             pUVar12 = pDVar14["rank"];
-                            Convert.ToInt32(pUVar12);
+                            seasonRank.mRank = Convert.ToInt32(pUVar12);
                             var unaff_x20 = pDVar11["boss_rank_list"] as List<object>;
 
                             var this_02 = new List<Boss_Rank>();
@@ -357,13 +362,10 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         this._JDFAPLAJGEA_k__BackingField.mMy_info.mSeason_record.mRank = iStack_d4;
         this._JDFAPLAJGEA_k__BackingField.mMy_info.mBoss_record = this_01;
         this._JDFAPLAJGEA_k__BackingField.mRank_id = iVar10;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mTotal_reward = null;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mRank = null;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mGrade = null;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mSeason = 0;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mUser_id = 0;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mSeason_damage = 0;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mRank = 0;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mTotal_reward = total;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mRank = rank;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mGrade = grade;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank = seasonRank;
         this._JDFAPLAJGEA_k__BackingField.mSeason_result.mBoss_rank_list = this_03;
         return;
     }

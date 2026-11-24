@@ -1048,7 +1048,7 @@ public class UI_Result_WorldBoss : Base_UI_Result
                 uVar5 = 0;
                 while (true)
                 {
-                    if ((pSVar1.Length) <= (uVar5))
+                    if ((pSVar1_00.Length) <= (uVar5))
                     {
                         break;
                     }
