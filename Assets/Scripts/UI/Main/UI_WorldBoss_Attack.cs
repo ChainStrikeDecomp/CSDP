@@ -244,6 +244,44 @@ public class UI_WorldBoss_Attack : BaseMainUI
         return;
     }
 
+    public IEnumerator HPPlay()
+    {
+        int DKPPOLODFOJ = 0;
+        object HNDLHAEMIJF = null;
+
+        WaitForSeconds this_00;
+        Transform this_01;
+        UI_WorldBoss_Attack this_02;
+        Vector3 value;
+
+        while (true)
+        {
+            this_02 = this;
+            if ((DKPPOLODFOJ) == (1))
+            {
+                DKPPOLODFOJ = -(1);
+                this_02.NFACMGHAAKB.enabled = false;
+                this_01 = this_02.NFACMGHAAKB.transform;
+                value = Vector3.zero;
+                this_01.localPosition = value;
+            }
+            else if (DKPPOLODFOJ == 0)
+            {
+                DKPPOLODFOJ = -(1);
+                if ((this_02.NFACMGHAAKB) != (null))
+                {
+                    this_02.NFACMGHAAKB.enabled = true;
+                    this_02.ShowBossHP(false);
+                    this_00 = new(0.25f);
+                    HNDLHAEMIJF = this_00;
+                    DKPPOLODFOJ = 1;
+                    yield return HNDLHAEMIJF; continue;
+                }
+            }
+            yield break;
+        }
+    }
+
     public void Init(Dictionary<string, object> KPKFOPLHEJN)
     {
         bool bVar2;
@@ -898,7 +936,7 @@ public class UI_WorldBoss_Attack : BaseMainUI
             }
             pWVar2 = WorldBossAttackManager.Instance;
             auStack_b0 = pWVar2.mWorldBossAttackSeasonObj;
-            d1 = ServerTimeInfo.GetTimeStamp(auStack_b0.mEndTime, true);
+            d1 = ServerTimeInfo.TempTimestampToDateTime(auStack_b0.mEndTime);
             d2 = ServerTimeInfo.GetServerCurrentTime(true);
             TStack_58 = d1 - d2;
             pTVar3 = TableManager.Instance;

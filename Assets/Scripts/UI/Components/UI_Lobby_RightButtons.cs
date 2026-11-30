@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using static GameDefine;
+using static UPResourceManager;
 
 public class UI_Lobby_RightButtons : MonoBehaviour
 {
@@ -2373,7 +2374,7 @@ public class UI_Lobby_RightButtons : MonoBehaviour
             }
             this_03 = WorldBossAttackManager.Instance;
             WStack_88 = this_03.mWorldBossAttackSeasonObj;
-            d1 = ServerTimeInfo.GetTimeStamp(WStack_88.mEndTime, true);
+            d1 = ServerTimeInfo.TempTimestampToDateTime(WStack_88.mEndTime);
             d2 = ServerTimeInfo.GetServerCurrentTime(true);
             TStack_38 = d1 - d2;
             dVar5 = TStack_38.Ticks;
@@ -2452,6 +2453,114 @@ public class UI_Lobby_RightButtons : MonoBehaviour
             }
             this.RefreshBadge();
             return;
+        }
+
+        public IEnumerator UpdateRemainTime()
+        {
+            int DKPPOLODFOJ = 0;
+            object HNDLHAEMIJF = null;
+
+            int iVar2;
+            WorldBossAttackManager pWVar3;
+            DateTime d1;
+            DateTime d2;
+            string LNENGBAHBKI;
+            NetworkManager this_00;
+            HttpData_SetRefreshServerInfo BMNGCPCMGPJ;
+            WaitForSeconds pWVar4;
+            WorldBossAttack object_00;
+            UILabel this_02;
+            double dVar5;
+            TimeSpan TStack_48;
+
+            bool BLOJAADLLBK = false;
+
+            while (true)
+            {
+                object_00 = this;
+                if ((DKPPOLODFOJ) == (1))
+                {
+                    DKPPOLODFOJ = -(1);
+                    if ((BLOJAADLLBK) != (false))
+                    {
+                        yield break;
+                    }
+                }
+                else
+                {
+                    if ((DKPPOLODFOJ) != (0))
+                    {
+                        yield break;
+                    }
+                    BLOJAADLLBK = false;
+                    DKPPOLODFOJ = -(1);
+                }
+                pWVar3 = WorldBossAttackManager.Instance;
+                var WStack_98 = pWVar3.mWorldBossAttackSeasonObj;
+                if ((WStack_98.mCurrentStep) == WorldBossAttackManager.eSTATE.SEASON_POST)
+                {
+                    pWVar3 = WorldBossAttackManager.Instance;
+                    WStack_98 = pWVar3.mWorldBossAttackSeasonObj;
+                    WStack_98.mEndTime = WStack_98.mIconTime;
+                }
+                else
+                {
+                    pWVar3 = WorldBossAttackManager.Instance;
+                    WStack_98 = pWVar3.mWorldBossAttackSeasonObj;
+                }
+                d1 = ServerTimeInfo.TempTimestampToDateTime(WStack_98.mEndTime);
+                d2 = ServerTimeInfo.GetServerCurrentTime(true);
+                TStack_48 = d1 - d2;
+                dVar5 = TStack_48.Ticks;
+                if ((dVar5) <= (0.0))
+                {
+                    BLOJAADLLBK = true;
+                    object_00.INEJCLDLMMF.text = String.Empty;
+                    this_00 = NetworkManager.Instance;
+                    BMNGCPCMGPJ = new();
+                    this_00.SendPacket<HttpData_SetRefreshServerInfo>(BMNGCPCMGPJ, (Dictionary<string, object> KPKFOPLHEJN) =>
+                    {
+                        bool bVar2;
+                        object pUVar3;
+                        GameObject BGPFPBHEKJL;
+                        WorldBossAttackManager this_00;
+                        Dictionary<string, object> KPKFOPLHEJN_00;
+                        WorldBossAttackManager.WorldBossAttackSeasonObj WStack_90;
+
+                        bVar2 = KPKFOPLHEJN.ContainsKey("world_boss_attack_info");
+                        if (!(bVar2))
+                        {
+                            return;
+                        }
+                        pUVar3 = KPKFOPLHEJN["world_boss_attack_info"];
+                        var uVar5 = pUVar3.Equals(null);
+                        if (uVar5)
+                        {
+                            BGPFPBHEKJL = this.gameObject;
+                            UtilityClass.SetActiveSafe(BGPFPBHEKJL, false);
+                            return;
+                        }
+                        this_00 = WorldBossAttackManager.Instance;
+                        KPKFOPLHEJN_00 = KPKFOPLHEJN["world_boss_attack_info"] as Dictionary<string, object>;
+                        WStack_90 = this_00.ParseWorldBossAttackSeasonObj(KPKFOPLHEJN_00);
+                        return;
+                    }, false);
+                }
+                else
+                {
+                    this_02 = object_00.INEJCLDLMMF;
+                    iVar2 = Inlined.FUN_00fafb4c(TStack_48);
+                    var WStack_98_00 = Inlined.FUN_00fafb78(TStack_48) + ((iVar2) * 24);
+                    var uStack_9c = Inlined.FUN_00fafbc0(TStack_48);
+                    var uStack_a0 = Inlined.FUN_00fafc08(TStack_48);
+                    LNENGBAHBKI = UtilityClass.StrFormat_2("{0:D2}:{1:D2}:{2:D2}", WStack_98_00, uStack_9c, uStack_a0);
+                    this_02.text = LNENGBAHBKI;
+                }
+                pWVar4 = object_00.MGKEPHIOJBG;
+                DKPPOLODFOJ = 1;
+                HNDLHAEMIJF = pWVar4;
+                yield return HNDLHAEMIJF; continue;
+            }
         }
     }
 

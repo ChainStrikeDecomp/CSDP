@@ -114,10 +114,10 @@ public class UI_Battle_BossShield : MonoBehaviour
             this.StopCoroutine(this.CMBPEPCNGFK);
             this.CMBPEPCNGFK = null;
         }
-        LNENGBAHBKI_00 = (ICNECDJINOA) / (EFFGJKGHEBI);
+        LNENGBAHBKI_00 = (ICNECDJINOA) / ((float)EFFGJKGHEBI);
         if (ALCIFLKIKBP)
         {
-            MMIECIEEAOJ = (iVar1) / (EFFGJKGHEBI);
+            MMIECIEEAOJ = (iVar1) / ((float)EFFGJKGHEBI);
             pGVar3 = this.gameObject;
             bVar2 = pGVar3.activeSelf;
             if (((LNENGBAHBKI_00) < (MMIECIEEAOJ)) && (bVar2))

@@ -566,6 +566,7 @@ public class UI_Result_WorldBoss : Base_UI_Result
                                 separator = new Char[1];
                                 separator[0] = '#';
                                 pSVar15 = pSVar12.Split(separator);
+                                this_02.atlas = UIUtilityClass.LoadAtlas(pSVar15[0]);
                                 this_02.spriteName = pSVar15[1];
                                 uStack_68_0 = 1;
                                 pTVar9 = this_02.transform;
@@ -587,6 +588,7 @@ public class UI_Result_WorldBoss : Base_UI_Result
                                 iVar7 = auStack_4f8.mResourceID;
                                 pTVar11 = TableManager.Instance;
                                 var aGStack_5b8 = pTVar11.GetCommonRscInfo(iVar7);
+                                this_02.atlas = UIUtilityClass.LoadAtlas(aGStack_5b8.mRsc1);
                                 this_02.spriteName = aGStack_5b8.mRsc1_Sprite;
                                 GVar18 = this_01[iVar17];
                                 GStack_258 = GVar18.mReward_item_obj_list[0];

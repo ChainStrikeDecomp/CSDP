@@ -6421,7 +6421,7 @@ public class UIUtilityClass
                 },
                 mItemObj = new()
                 {
-                    mId = (int)auStack_198.mType,
+                    mId = auStack_198.mRewardID,
                     mCount = iVar8
                 }
             };

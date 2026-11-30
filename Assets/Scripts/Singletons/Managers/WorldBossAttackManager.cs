@@ -488,7 +488,7 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
         this.FMEOKHNJBKH = iVar2;
         uVar3 = (this.HJDLIFGABHI) - (iVar2);
         this.mCurrentHP = uVar3;
-        this.mProgressBarValue = (uVar3) / (this.HJDLIFGABHI);
+        this.mProgressBarValue = (uVar3) / ((float) this.HJDLIFGABHI);
         return;
     }
 
@@ -507,7 +507,7 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
             if (bVar1)
             {
                 POLJIIDCPPP = this._EGMLNLLINNA_k__BackingField.mEndTime;
-                d1 = ServerTimeInfo.GetTimeStamp(POLJIIDCPPP, true);
+                d1 = ServerTimeInfo.TempTimestampToDateTime(POLJIIDCPPP);
                 d2 = ServerTimeInfo.GetServerCurrentTime(true);
                 local_28 = d1 - d2;
                 dVar2 = local_28.Ticks;
@@ -997,7 +997,7 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
         var uVar12 = (this.HJDLIFGABHI) - (iVar8);
         uVar12 = Math.Abs(uVar12);
         this.mCurrentHP = uVar12;
-        this.mProgressBarValue = (uVar12) / (this.HJDLIFGABHI);
+        this.mProgressBarValue = (uVar12) / ((float) this.HJDLIFGABHI);
         return;
     }
 
@@ -1134,7 +1134,7 @@ public class WorldBossAttackManager : MonoSingletonT<WorldBossAttackManager>
         uVar4 = (this.HJDLIFGABHI) - (this.FMEOKHNJBKH);
         uVar4 = Math.Abs(uVar4);
         this.mCurrentHP = uVar4;
-        this.mProgressBarValue = (uVar4) / (this.HJDLIFGABHI);
+        this.mProgressBarValue = (uVar4) / ((float) this.HJDLIFGABHI);
         return;
     }
 }
