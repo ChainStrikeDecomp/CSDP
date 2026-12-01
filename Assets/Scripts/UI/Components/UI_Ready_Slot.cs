@@ -7,7 +7,7 @@ using static GameDefine;
 
 public class UI_Ready_Slot : MonoBehaviour
 {
-    private GameDefine.CharacterObj _HJFDJPOFPHH_k__BackingField;
+    public GameDefine.CharacterObj _HJFDJPOFPHH_k__BackingField;
     private GameObject LHJJKAPOCFC;
     private GameObject FGONILJPICI;
     private GameObject LPMAADBCPKP;

@@ -6150,6 +6150,7 @@ public class GameDefine
         public int mRank_reward_season_2;
     }
 
+    [Serializable]
     public struct Deck_Info
     {
         public int char_id;

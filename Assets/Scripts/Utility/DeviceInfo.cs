@@ -68,7 +68,7 @@ public class DeviceInfo
 
     public static AndroidJavaObject GetMemoryInfo_AOS()
     {
-        AndroidJavaObject ajo;
+        AndroidJavaClass ajo;
         AndroidJavaObject pAVar1;
         object[] pOVar2;
         AndroidJavaObject this_00;

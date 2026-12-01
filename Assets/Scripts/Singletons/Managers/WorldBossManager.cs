@@ -114,10 +114,56 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
     }
 
 
-    internal void SetSlotImage(Vector2 AOBHAHKJLNJ, UISprite DPFHDENNANA, UISprite LANCPEDDNNO, UISprite LHJCGIFPEEC)
+    public void SetSlotImage(Vector2 AOBHAHKJLNJ, UISprite DPFHDENNANA, UISprite LANCPEDDNNO, UISprite LHJCGIFPEEC)
     {
-        throw new NotImplementedException();
+        ECHAR_ATTACK_RANGE_TYPE GVar2;
+        UPResourceManager pUVar3;
+        UIAtlas pUVar4;
+        UISprite this_00;
+        string ppSVar6;
+
+        pUVar3 = UPResourceManager.Instance;
+        pUVar4 = pUVar3.LoadComponentLimit<UIAtlas>("UI/Atlas/atlas_battleready_02_A", 1, null);
+        DPFHDENNANA.atlas = pUVar4;
+        pUVar3 = UPResourceManager.Instance;
+        pUVar4 = pUVar3.LoadComponentLimit<UIAtlas>("UI/Atlas/atlas_battleready_02_A", 1, null);
+        this_00 = LANCPEDDNNO;
+        LANCPEDDNNO.atlas = pUVar4;
+        GVar2 = this.GetRangeType(AOBHAHKJLNJ);
+        switch (GVar2)
+        {
+            case ECHAR_ATTACK_RANGE_TYPE.ROOK:
+                DPFHDENNANA.spriteName = "ui_re_portrait_empty_rook";
+                LANCPEDDNNO.spriteName = "ui_re_portrait_empty_rook";
+                ppSVar6 = "ui_re_settingpoint_rook";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.BISHOP:
+                DPFHDENNANA.spriteName = "ui_re_portrait_empty_bishop";
+                LANCPEDDNNO.spriteName = "ui_re_portrait_empty_bishop";
+                ppSVar6 = "ui_re_settingpoint_bishop";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.KING:
+                DPFHDENNANA.spriteName = "ui_re_portrait_empty_king";
+                LANCPEDDNNO.spriteName = "ui_re_portrait_empty_king";
+                ppSVar6 = "ui_re_settingpoint_king";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.KNIGHT:
+                DPFHDENNANA.spriteName = "ui_re_portrait_empty_knight";
+                LANCPEDDNNO.spriteName = "ui_re_portrait_empty_knight";
+                ppSVar6 = "ui_re_settingpoint_knight";
+                break;
+            case ECHAR_ATTACK_RANGE_TYPE.QUEEN:
+                DPFHDENNANA.spriteName = "ui_re_portrait_empty_queen";
+                LANCPEDDNNO.spriteName = "ui_re_portrait_empty_queen";
+                ppSVar6 = "ui_re_settingpoint_queen";
+                break;
+            default:
+                return;
+        }
+        LHJCGIFPEEC.spriteName = ppSVar6;
+        return;
     }
+
 
     public WorldBossManager()
     {
@@ -148,7 +194,12 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         long iStack_d0;
         int iStack_d4;
 
-        this_03 = new();
+        List<RewardItemObj> grade = null;
+        List<RewardItemObj> rank = null;
+        List<RewardItemObj> total = null;
+        Season_Rank seasonRank = new();
+
+        this_03 = null;
         pDVar11 = KPKFOPLHEJN["season_info"] as Dictionary<string, object>;
         pUVar12 = pDVar11["season"];
         iVar3 = Convert.ToInt32(pUVar12);
@@ -235,25 +286,25 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
                 if ((pDVar11) != (null))
                 {
                     pLVar16 = pDVar11["total_reward"] as List<object>;
-                    ServerObjectParser.ParseRewardItemObjList(pLVar16);
+                    total = ServerObjectParser.ParseRewardItemObjList(pLVar16);
                     pDVar14 = pDVar11["season_reward"] as Dictionary<string, object>;
                     if ((pDVar14) != (null))
                     {
                         pLVar16 = pDVar14["rank"] as List<object>;
-                        ServerObjectParser.ParseRewardItemObjList(pLVar16);
+                        rank = ServerObjectParser.ParseRewardItemObjList(pLVar16);
                         pLVar16 = pDVar14["grade"] as List<object>;
-                        ServerObjectParser.ParseRewardItemObjList(pLVar16);
+                        grade = ServerObjectParser.ParseRewardItemObjList(pLVar16);
                         pDVar14 = pDVar11["season_rank"] as Dictionary<string, object>;
                         if ((pDVar14) != (null))
                         {
                             pUVar12 = pDVar14["season"];
-                            Convert.ToInt32(pUVar12);
+                            seasonRank.mSeason = Convert.ToInt32(pUVar12);
                             pUVar12 = pDVar14["user_id"];
-                            Convert.ToInt32(pUVar12);
+                            seasonRank.mUser_id = Convert.ToInt32(pUVar12);
                             pUVar12 = pDVar14["season_damage"];
-                            Convert.ToInt32(pUVar12);
+                            seasonRank.mSeason_damage = Convert.ToInt32(pUVar12);
                             pUVar12 = pDVar14["rank"];
-                            Convert.ToInt32(pUVar12);
+                            seasonRank.mRank = Convert.ToInt32(pUVar12);
                             var unaff_x20 = pDVar11["boss_rank_list"] as List<object>;
 
                             var this_02 = new List<Boss_Rank>();
@@ -311,13 +362,10 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         this._JDFAPLAJGEA_k__BackingField.mMy_info.mSeason_record.mRank = iStack_d4;
         this._JDFAPLAJGEA_k__BackingField.mMy_info.mBoss_record = this_01;
         this._JDFAPLAJGEA_k__BackingField.mRank_id = iVar10;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mTotal_reward = null;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mRank = null;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mGrade = null;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mSeason = 0;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mUser_id = 0;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mSeason_damage = 0;
-        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank.mRank = 0;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mTotal_reward = total;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mRank = rank;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_reward.mGrade = grade;
+        this._JDFAPLAJGEA_k__BackingField.mSeason_result.mSeason_rank = seasonRank;
         this._JDFAPLAJGEA_k__BackingField.mSeason_result.mBoss_rank_list = this_03;
         return;
     }
@@ -436,4 +484,134 @@ public class WorldBossManager : MonoSingletonT<WorldBossManager>
         this_02.Init(UI_Ready_Overlap.eMessageType.CUSTOM, value);
         return;
     }
+
+    public bool IsOpened(int DAJBKOMHOFE)
+    {
+        int iVar1;
+        bool bVar2;
+        TableManager this_00;
+        List<StageStr> this_01;
+        DateTime d1;
+        DateTime d2;
+        List<int> this_02;
+        double dVar3;
+        StageStr local_138;
+        TimeSpan local_38;
+
+        this_02 = this._JDFAPLAJGEA_k__BackingField.mSeason_info.mBoss_id;
+        this_00 = TableManager.Instance;
+        this_01 = this_00.GetStageList(DAJBKOMHOFE);
+        local_138 = this_01[0];
+        bVar2 = this_02.Contains(local_138.mID);
+        if ((bVar2) && ((this._JDFAPLAJGEA_k__BackingField.mSeason_info.mCurrent_step) == eSTATE.SEASON))
+        {
+            iVar1 = this._JDFAPLAJGEA_k__BackingField.mSeason_info.mNext_step_time;
+            d1 = ServerTimeInfo.TempTimestampToDateTime(iVar1);
+            d2 = ServerTimeInfo.GetServerCurrentTime(true);
+            local_38 = d1 - d2;
+            dVar3 = local_38.Ticks;
+            bVar2 = (0.0) < (dVar3);
+        }
+        else
+        {
+            bVar2 = false;
+        }
+        return bVar2;
+    }
+
+    public bool IsEnoughGoods()
+    {
+        int iVar1;
+        UserInfo this_00;
+        UserGoodsObj pGVar2;
+
+        iVar1 = UIUtilityClass.GetNeedTicket();
+        this_00 = UserInfo.Instance;
+        pGVar2 = this_00.Goods;
+        return (iVar1) <= (pGVar2.mEnergyOfDimensionTotal);
+    }
+
+    public void ShowNonSeason()
+    {
+        CommonMessageBox this_00;
+        TableManager this_01;
+        string NIALLLEJJJA;
+
+        this_00 = CommonMessageBox.Instance;
+        this_01 = TableManager.Instance;
+        NIALLLEJJJA = this_01.GetDescription("worldboss040");
+        this_00.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        return;
+    }
+
+    public void ShowNotEnoughPopup(Action NFGONMCHGAM)
+    {
+        TableManager pTVar1;
+        string pSVar2;
+        CommonMessageBox this_01;
+        DungeonLimitTalbeStr GVar3;
+        int iStack_94;
+        InnerDungeonLimitTalbeStr GStack_90;
+        GoodsStr GStack_78;
+        
+        var callback_ok = NFGONMCHGAM;
+        pTVar1 = TableManager.Instance;
+        GStack_78 = pTVar1.GetGoodsTable(EGAME_GOODS_TYPE.DIMENSION_ENERGY);
+        pTVar1 = TableManager.Instance;
+        GVar3 = pTVar1.GetDungeonLimitTable(140000);
+        GStack_90 = GVar3.list[0];
+        var price = GStack_90.price;
+        pTVar1 = TableManager.Instance;
+        pSVar2 = pTVar1.GetDescription("dungeon_popup_txt_32");
+        iStack_94 = GStack_78.mLimit;
+        pSVar2 = UtilityClass.StrFormat_1(pSVar2, iStack_94, price);
+        this_01 = CommonMessageBox.Instance;
+        this_01.ShowYesNo(pSVar2, string.Empty, string.Empty, (UI_MessageBox.Action IHDIMAPMCNH) =>
+        {
+            int iVar1;
+            UserInfo this_00;
+            UserGoodsObj this_01;
+
+            if ((IHDIMAPMCNH) != (UI_MessageBox.Action.Yes))
+            {
+                return;
+            }
+            iVar1 = price;
+            this_00 = UserInfo.Instance;
+            this_01 = this_00.Goods;
+            if ((this_01.mElyonTotal) < (iVar1))
+            {
+                UIUtilityClass.ShowNotEnoughGoodsPopup(EGAME_GOODS_TYPE.ELYON, null, null);
+                return;
+            }
+            this.SendBuyEnergyOfDimension(callback_ok);
+            return;
+        });
+        return;
+    }
+
+    public void SendBuyEnergyOfDimension(Action CLMJEMIFADL)
+    {
+        NetworkManager this_01;
+        GameInfo this_02;
+        HttpData_BuyEnergyOfDimension this_03;
+        StageStr GStack_138;
+        
+        var callback = CLMJEMIFADL;
+        this_01 = NetworkManager.Instance;
+        this_02 = GameInfo.Instance;
+        GStack_138 = this_02.CurrentStage;
+        this_03 = new(GStack_138.mID);
+        this_01.SendPacket<HttpData_BuyEnergyOfDimension>(this_03, (Dictionary<string, object> KPKFOPLHEJN) =>
+        {
+            if ((callback) != (null))
+            {
+                callback.Invoke();
+                return;
+            }
+            return;
+        }, true);
+        return;
+    }
+
 }

@@ -58,6 +58,10 @@ public class BattlePawnState
         BattleRule pBVar4;
         string message;
 
+#if UNITY_EDITOR
+        LogClass.DebugLog($"Pawn {this.PODKGCPKEGF.name} exited state {MBAEJBLKIEF}", LogClass.EDEBUG_CATEGORY.DEBUG_PAWN, 0, null);
+#endif
+
         if (MBAEJBLKIEF == EBATTLE_PAWN_STATE.PATTERN_ATTACK)
         {
             bVar1 = this.PODKGCPKEGF.GetIsBoss();

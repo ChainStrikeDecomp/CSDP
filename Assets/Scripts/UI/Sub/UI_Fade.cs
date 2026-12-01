@@ -129,10 +129,10 @@ public class UI_Fade : BaseSubUI
                 VVar21 = pTVar3.localScale;
                 uVar13 = (uVar13) + (1);
                 VStack_a0.y = (fVar20) - ((fVar19) * (VVar21.y));
-            } while ((uVar13) != (uVar11));
+            } while ((uVar13) != (lStack_b0));
         }
         pTVar7 = this.MMMKBEJLINN;
-        EventDelegate.Set(pTVar7[(int)uVar11 - 1, (int)lStack_a8 - 1].onFinished, () =>
+        EventDelegate.Set(pTVar7[(int)lStack_b0 - 1, (int)lStack_a8 - 1].onFinished, () =>
         {
             UIManager this_00;
 

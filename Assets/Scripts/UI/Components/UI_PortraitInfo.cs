@@ -264,4 +264,29 @@ public class UI_PortraitInfo : MonoBehaviour
         return;
     }
 
+    public void SetEnabledLevel(bool IPLGELEFECC)
+    {
+        bool bVar1;
+        UILabel x;
+
+        x = this.JNOCGLGJCKH;
+        bVar1 = x != null;
+        if (bVar1)
+        {
+            this.JNOCGLGJCKH.enabled = IPLGELEFECC;
+            return;
+        }
+        return;
+    }
+
+    public void SetData_2(CharacterTableStr DMKNENCCNBM, EPARTY_TYPE KEKGGPKAPND, int ABHFMFJJJKM, int CMMCNGCOKCP)
+    {
+        EquipmentCostumeStr uStack_78 = new();
+        Inlined.FUN_01a2538c(ref uStack_78);
+        uStack_78.mTableID = CMMCNGCOKCP;
+        var GStack_130 = DMKNENCCNBM;
+        var auStack_160 = uStack_78;
+        this.SetData_1(GStack_130, KEKGGPKAPND, ABHFMFJJJKM, auStack_160);
+        return;
+    }
 }

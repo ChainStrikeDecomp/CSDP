@@ -582,7 +582,7 @@ public class BattleParty
             {
                 IDMNGAEOCBB = this_00.GetCurrentActiveSkillIndex();
                 local_f8 = this_00.GetNormalSkill(IDMNGAEOCBB, GameDefine.ESKILL_DIVIDE_TYPE.ACTIVE);
-                if (local_f8.mTypeEnum == GameDefine.ESKILL_TYPE.REVIVAL)
+                if (local_f8.mTypeEnum == GameDefine.ESKILL_TYPE.REVIVAL || local_f8.mTypeEnum == GameDefine.ESKILL_TYPE.REVIVAL_ALL)
                 {
                     if ((this.OLLHKJLKODJ.DPCAGCLAIDP) == GameDefine.EBATTLE_CONTROLLER_SELECT_TYPE.SKILL)
                     {

@@ -31,7 +31,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using System.Linq;
+using System.Reflection;
 using System.Text;
+using static UPResourceManager;
 
 namespace MiniJSON
 {
@@ -598,6 +601,38 @@ namespace MiniJSON
                 builder.Append('\"');
             }
 
+            void SerializeObject2(object obj)
+            {
+                Dictionary<string, object> this_00;
+                Type this_01;
+                FieldInfo[] pFVar1;
+                string key;
+                FieldInfo pFVar3;
+                uint uVar4;
+
+                this_00 = new();
+                this_01 = obj.GetType();
+                pFVar1 = this_01.GetFields();
+                uVar4 = 0;
+                while (true)
+                {
+                    if ((pFVar1.Length) <= (uVar4))
+                    {
+                        this.SerializeValue(this_00);
+                        return;
+                    }
+                    pFVar3 = pFVar1[uVar4];
+                    if ((pFVar3) == (null))
+                    {
+                        break;
+                    }
+                    key = pFVar3.Name;
+                    var method = pFVar3.GetValue(obj);
+                    this_00.Add(key, method);
+                    uVar4 = (uVar4) + (1);
+                }
+            }
+
             void SerializeOther(object value)
             {
                 // NOTE: decimals lose precision during serialization.
@@ -623,9 +658,13 @@ namespace MiniJSON
                 {
                     builder.Append(Convert.ToDouble(value).ToString("R"));
                 }
-                else
+                else if (value.GetType().IsEnum)
                 {
                     SerializeString(value.ToString());
+                }
+                else
+                {
+                    SerializeObject2(value);
                 }
             }
         }

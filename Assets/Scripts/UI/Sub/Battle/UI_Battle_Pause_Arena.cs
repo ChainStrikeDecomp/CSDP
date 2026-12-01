@@ -85,9 +85,138 @@ public class UI_Battle_Pause_Arena : BaseSubUI
         return;
     }
 
-    private void ClickStop(Action INKMIGFKDBA)
+    public void ClickStop(Action INKMIGFKDBA)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        int iVar2;
+        GameInfo pGVar3;
+        BattlePartyManager this_01;
+        CommonMessageBox pCVar4;
+        TableManager pTVar5;
+        string pSVar6;
+        string AHFAENKFOJE;
+        RealTimePvPManager this_02;
+        BattleRule this_03;
+        GuildWarManager pAVar8;
+        string ppSVar10;
+        StageStr GStack_148;
+        
+        var callback_stop = INKMIGFKDBA;
+        pGVar3 = GameInfo.Instance;
+        GStack_148 = pGVar3.CurrentStage;
+        if ((GStack_148.mStage_type) == ESTAGE_TYPE.WORLD_BOSS)
+        {
+            this_01 = BattlePartyManager.Instance;
+            iVar2 = this_01.GetGuildBossAccrueDamage();
+            if ((iVar2) < (1))
+            {
+                pCVar4 = CommonMessageBox.Instance;
+                pTVar5 = TableManager.Instance;
+                pSVar6 = pTVar5.GetDescription("worldboss041");
+                pTVar5 = TableManager.Instance;
+                AHFAENKFOJE = pTVar5.GetDescription("common0003");
+                pCVar4.ShowYesNo_1(pSVar6, string.Empty, AHFAENKFOJE, "common0011", "common0012", (UI_MessageBox.Action HPKAGJKGDMC) =>
+                {
+                    this.InGameStop(HPKAGJKGDMC, callback_stop);
+                    return;
+                });
+                return;
+            }
+        }
+        pGVar3 = GameInfo.Instance;
+        GStack_148 = pGVar3.CurrentStage;
+        if ((GStack_148.mStage_type) == ESTAGE_TYPE.WORLD_BOSS_ATTACK)
+        {
+            pCVar4 = CommonMessageBox.Instance;
+            pTVar5 = TableManager.Instance;
+            pSVar6 = pTVar5.GetDescription("worldboss_attack_0030");
+            pTVar5 = TableManager.Instance;
+            AHFAENKFOJE = pTVar5.GetDescription("common0003");
+            pCVar4.ShowYesNo_1(pSVar6, string.Empty, AHFAENKFOJE, "common0011", "common0012", (UI_MessageBox.Action HPKAGJKGDMC) =>
+            {
+                this.InGameStop(HPKAGJKGDMC, callback_stop);
+                return;
+            });
+            return;
+        }
+        pGVar3 = GameInfo.Instance;
+        GStack_148 = pGVar3.CurrentStage;
+        if ((GStack_148.mStage_type) == ESTAGE_TYPE.REALTIME_PVP_STAGE)
+        {
+            this_02 = RealTimePvPManager.Instance;
+            bVar1 = this_02.GetFriendShipBattle();
+            if (!(bVar1))
+            {
+                this_03 = BattleRule.Instance;
+                iVar2 = this_03.GetUserCurrentSpendTurnCount();
+                if ((iVar2) < (5))
+                {
+                    pTVar5 = TableManager.Instance;
+                    pSVar6 = pTVar5.GetDescription("arena_0203");
+                    pSVar6 = UtilityClass.StrFormat(pSVar6, 5);
+                    pCVar4 = CommonMessageBox.Instance;
+                    if ((pCVar4) != (null))
+                    {
+                        pCVar4.ShowOk(pSVar6, string.Empty, string.Empty, null);
+                        return;
+                    }
+                }
+            }
+        }
+        pTVar5 = TableManager.Instance;
+        pTVar5.GetDescription("battle0004");
+        pAVar8 = GuildWarManager.Instance;
+        if (pAVar8.mPractice == false)
+        {
+            pGVar3 = GameInfo.Instance;
+            GStack_148 = pGVar3.CurrentStage;
+            if ((GStack_148.mStage_type) == ESTAGE_TYPE.GUILD_WAR_BOSS)
+            {
+                pTVar5 = TableManager.Instance;
+                ppSVar10 = "guild_default_106";
+                pSVar6 = pTVar5.GetDescription(ppSVar10);
+                pCVar4 = CommonMessageBox.Instance;
+                pCVar4.ShowYesNo(pSVar6, string.Empty, string.Empty, (UI_MessageBox.Action HPKAGJKGDMC) =>
+                {
+                    this.InGameStop(HPKAGJKGDMC, callback_stop);
+                    return;
+                });
+                return;
+            }
+        }
+        pTVar5 = TableManager.Instance;
+        ppSVar10 = "battle0004";
+        pSVar6 = pTVar5.GetDescription(ppSVar10);
+        pCVar4 = CommonMessageBox.Instance;
+        pCVar4.ShowYesNo(pSVar6, string.Empty, string.Empty, (UI_MessageBox.Action HPKAGJKGDMC) =>
+        {
+            this.InGameStop(HPKAGJKGDMC, callback_stop);
+            return;
+        });
+        return;
+    }
+
+    public void InGameStop(UI_MessageBox.Action HPKAGJKGDMC, Action INKMIGFKDBA)
+    {
+        GameDefine.ESTAGE_TYPE GVar1;
+        GameInfo pGVar2;
+        UI_Battle this_00;
+
+        if ((HPKAGJKGDMC) == (UI_MessageBox.Action.Yes))
+        {
+            INKMIGFKDBA.Invoke();
+            pGVar2 = GameInfo.Instance;
+            GVar1 = pGVar2.GetStageType();
+            if (GVar1 == ESTAGE_TYPE.PVP_STAGE)
+            {
+                pGVar2 = GameInfo.Instance;
+                pGVar2.SetStopPvpSeriesBattle();
+                this_00 = UI_Battle.Instance;
+                this_00.SetActive_RepeatBattle(false);
+                return;
+            }
+        }
+        return;
     }
 
     public void ClickResume()
@@ -388,10 +517,18 @@ public class UI_Battle_Pause_Arena : BaseSubUI
         return;
     }
 
-    private void ChangeSaveMode(bool DEHMJKJNEFK)
+    public void ChangeSaveMode(bool DEHMJKJNEFK)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager this_00;
+        GameInfo this_01;
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("option_SaveMode");
+        this_01 = GameInfo.Instance;
+        this_01.IsSavingMode = (!(bVar1)) && (DEHMJKJNEFK);
+        return;
     }
+
 
     public void InitSkillDirection()
     {
@@ -517,10 +654,19 @@ public class UI_Battle_Pause_Arena : BaseSubUI
         return;
     }
 
-    private void ChangeVibration(bool KCNMMMDJOCG)
+    public void ChangeVibration(bool KCNMMMDJOCG)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager this_00;
+        GameInfo this_01;
+
+        this_00 = TableManager.Instance;
+        bVar1 = this_00.IsBlockedFunctionControl("option_Vibration");
+        this_01 = GameInfo.Instance;
+        this_01.IsVibration = (!(bVar1)) && (KCNMMMDJOCG);
+        return;
     }
+
 
     public void ClickGraphicOption()
     {

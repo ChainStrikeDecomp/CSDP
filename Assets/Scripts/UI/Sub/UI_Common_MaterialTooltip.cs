@@ -169,4 +169,12 @@ public class UI_Common_MaterialTooltip : BaseSubUI
         this.SetTotalCount(0, false);
         return;
     }
+
+    public void SetActiveTotalCount(bool ALFACNADOGJ)
+    {
+        GameObject this_00;
+        this_00 = this.HOGJIPHFPNN.gameObject;
+        this_00.SetActive(ALFACNADOGJ);
+        return;
+    }
 }

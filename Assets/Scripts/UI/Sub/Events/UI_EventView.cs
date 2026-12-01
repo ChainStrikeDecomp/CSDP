@@ -21,6 +21,7 @@ public class UI_EventView : BaseSubUI
         CHARACTER_SUMMON = 7,
         CHARACTER_SKILLUP = 8,
         CRAFT_GEAR = 9,
+        PROGRESS_PURCHASE = 10,
     }
 
     private struct SectionObject
@@ -69,6 +70,7 @@ public class UI_EventView : BaseSubUI
             { SectionType.CHARACTER_SUMMON, transform.Find("Sections/Section_CharSummon").gameObject },
             { SectionType.CHARACTER_SKILLUP, transform.Find("Sections/Section_CharSkillUp").gameObject },
             { SectionType.CRAFT_GEAR, transform.Find("Sections/Section_CraftGear").gameObject },
+            { SectionType.PROGRESS_PURCHASE, transform.Find("Sections/Section_CompletionReward").gameObject },
         };
         lockPrefab = transform.Find("Sections/Section_Lock").gameObject;
 
@@ -116,6 +118,8 @@ public class UI_EventView : BaseSubUI
                         this.SetData_CharacterSkillUpSection(section, sectionObject); break;
                     case SectionType.CRAFT_GEAR:
                         this.SetData_CraftGearSection(section, sectionObject); break;
+                    case SectionType.PROGRESS_PURCHASE:
+                        this.SetData_ProgressPurchaseSection(section, sectionObject); break;
                     default:
                         LogClass.DebugLogWarning($"Don't know how to configure a section with type {section.sectionType}.", null);
                         break;
@@ -1236,6 +1240,108 @@ public class UI_EventView : BaseSubUI
         {
             buildPanel.gameObject.SetActive(true);
             craftPanel.gameObject.SetActive(false);
+        }
+    }
+
+    private void SetData_ProgressPurchaseSection(EventSectionObj section, GameObject sectionObject)
+    {
+        if (section.sectionParameters.Length != 5)
+        {
+            LogClass.DebugLogWarning($"Incorrect parameter count for event section (expected 5, got {section.sectionParameters.Length})", null);
+            return;
+        }
+
+        var icon = sectionObject.transform.Find("Icon").GetComponent<UISprite>();
+        var content = sectionObject.transform.Find("Description").GetComponent<UILabel>();
+        var button = sectionObject.transform.Find("Button").GetComponent<UIButton>();
+        var bg = sectionObject.transform.Find("Background").GetComponent<UIEventTrigger>();
+
+        // description data stored in the parameters:
+        // 0. icon image resource
+        // 1. description content (str)
+        // 2. claim ID (view into event_rewards)
+        // 3. claim cost
+        // 4. point ID
+
+        var claimID = SafeToInt(section.sectionParameters[2]);
+        var claimData = TableManager.Instance.GetEventClaim(section.eventID, claimID);
+
+        var claimCost = SafeToInt(section.sectionParameters[3]);
+        var pointID = SafeToInt(section.sectionParameters[4]);
+
+        var rewardIcon = section.sectionParameters[0];
+        UIUtilityClass.SetSprite(rewardIcon, icon);
+
+        var descriptionStr = section.sectionParameters[1];
+        content.text = TableManager.Instance.GetDescription(descriptionStr);
+
+        this.RefreshData_ProgressPurchase(new() { sectionData = section, obj = sectionObject });
+
+        EventDelegate.Set(button.onClick, () =>
+        {
+            var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+            if (pointData.ownedPoints < claimCost)
+            {
+                CommonMessageBox.Instance.ShowOk("You do not have enough points.", "", "OK", null);
+                return;
+            }
+
+            this.ClaimProgressReward(claimData, pointData, claimCost, (success) =>
+            {
+                this.ReloadData();
+            });
+        });
+
+        var package = TableManager.Instance.GetPackageTable(claimData.packageReward);
+        var rewardTable = TableManager.Instance.GetRewardTable(package.mRewards[0].mRewardTableID);
+
+        if (rewardTable[0].mType == GameDefine.EGAME_GOODS_TYPE.ITEM)
+        {
+            EventDelegate.Set(bg.onLongTouch, () => this.DisplayTooltip(TableManager.Instance.GetItemInfo(rewardTable[0].mRewardID)));
+        }
+        else if (rewardTable[0].mType == GameDefine.EGAME_GOODS_TYPE.CHAR)
+        {
+            EventDelegate.Set(bg.onLongTouch, () => this.DisplayTooltip(button.transform, TableManager.Instance.GetCharacterTable(rewardTable[0].mRewardID)));
+        }
+        else if (rewardTable[0].mType == GameDefine.EGAME_GOODS_TYPE.EQUIPMENT)
+        {
+            EventDelegate.Set(bg.onLongTouch, () => this.DisplayTooltip(button.transform, TableManager.Instance.GetEquipmentMainTable(rewardTable[0].mRewardID)));
+        }
+        else
+        {
+            EventDelegate.Set(bg.onLongTouch, () => this.DisplayTooltip(TableManager.Instance.GetGoodsTable(rewardTable[0].mType)));
+        }
+
+        var count = button.transform.Find("Icon/Count").GetComponent<UILabel>();
+        count.text = $"x {package.mRewards[0].mQuantity * rewardTable[0].mReward_value}";
+    }
+
+    private void RefreshData_ProgressPurchase(SectionObject section)
+    {
+        var claimID = SafeToInt(section.sectionData.sectionParameters[2]);
+        var claimData = TableManager.Instance.GetEventClaim(banner.eventID, claimID);
+        var claimCost = SafeToInt(section.sectionData.sectionParameters[3]);
+        var pointID = SafeToInt(section.sectionData.sectionParameters[4]);
+        var pointData = this.eventPoints.FirstOrDefault(x => x.eventID == banner.eventID && x.pointID == pointID);
+
+        var button = section.obj.transform.Find("Button").GetComponent<UIButton>();
+        var progress = section.obj.transform.Find("Button").GetComponent<UISprite>();
+        var progressText = section.obj.transform.Find("Button/Text").GetComponent<UILabel>();
+
+        var icon = button.transform.Find("Icon").GetComponent<UISprite>();
+        UIUtilityClass.SetCommonRsc(icon, this.GetRewardResource(claimData.packageReward));
+
+        if (pointData.ownedPoints >= claimCost)
+        {
+            progress.spriteName = "ui_event_tap01";
+            progressText.text = $"Claim (-{claimCost})";
+            button.isEnabled = true;
+        }
+        else
+        {
+            progress.spriteName = "ui_event_tap02";
+            progressText.text = "Not Enough Points";
+            button.isEnabled = false;
         }
     }
 

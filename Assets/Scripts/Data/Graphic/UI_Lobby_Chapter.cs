@@ -615,12 +615,126 @@ public class UI_Lobby_Chapter
 
     public void Goto_WorldBoss(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        UPSceneManager this_03;
+        string NIALLLEJJJA;
+        CommonMessageBox this_04;
+        ChapterStr GStack_150;
+        ChapterStr GStack_c8;
+
+        var isReady = CAAEMJPJKCJ;
+        pTVar2 = TableManager.Instance;
+        GStack_c8 = pTVar2.GetChapter(ChapterType.World_Boss, ChapterIndex.None, ComplexType.NONE);
+        GStack_150 = GStack_c8;
+        bVar1 = this.IsOpen_Condition(GStack_150);
+        if (bVar1)
+        {
+            if (NEGGNPDOLKN)
+            {
+                this_03 = UPSceneManager.Instance;
+                this_03.BeginFade(() =>
+                {
+                    GameInfo this_00;
+                    UIManager this_01;
+                    UI_WorldBoss this_02;
+                    WorldBossManager pAVar2;
+
+                    this_00 = GameInfo.Instance;
+                    this_00.NeedOpenReady = (isReady) != (false);
+                    this_01 = UIManager.Instance;
+                    this_02 = this_01.CreateMainUI(UIManager.eMAIN_UI.UI_WorldBoss) as UI_WorldBoss;
+                    pAVar2 = WorldBossManager.Instance;
+                    this_02.Init(pAVar2.mDicWorldBossMainRecv);
+                    return;
+                }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+            }
+            else
+            {
+                GameInfo this_00;
+                UIManager this_01;
+                UI_WorldBoss this_02;
+                WorldBossManager pAVar2;
+
+                this_00 = GameInfo.Instance;
+                this_00.NeedOpenReady = (isReady) != (false);
+                this_01 = UIManager.Instance;
+                this_02 = this_01.CreateMainUI(UIManager.eMAIN_UI.UI_WorldBoss) as UI_WorldBoss;
+                pAVar2 = WorldBossManager.Instance;
+                this_02.Init(pAVar2.mDicWorldBossMainRecv);
+                return;
+            }
+        }
+        else
+        {
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("selectstage_0211");
+            this_04 = CommonMessageBox.Instance;
+            this_04.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        }
+        return;
     }
 
     public void Goto_WorldBossAttack(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
     {
-        throw new NotImplementedException();
+        bool bVar1;
+        TableManager pTVar2;
+        UPSceneManager this_03;
+        string NIALLLEJJJA;
+        CommonMessageBox this_04;
+        ChapterStr GStack_150;
+        ChapterStr GStack_c8;
+        
+        var isReady = CAAEMJPJKCJ;
+        pTVar2 = TableManager.Instance;
+        GStack_c8 = pTVar2.GetChapter(ChapterType.World_Boss, ChapterIndex.None, ComplexType.NONE);
+        GStack_150 = GStack_c8;
+        bVar1 = this.IsOpen_Condition(GStack_150);
+        if (bVar1)
+        {
+            if (NEGGNPDOLKN)
+            {
+                this_03 = UPSceneManager.Instance;
+                this_03.BeginFade(() =>
+                {
+                    GameInfo this_00;
+                    UIManager this_01;
+                    UI_WorldBoss_Attack this_02;
+                    WorldBossAttackManager pAVar2;
+
+                    this_00 = GameInfo.Instance;
+                    this_00.NeedOpenReady = (isReady) != (false);
+                    this_01 = UIManager.Instance;
+                    this_02 = this_01.CreateMainUI(UIManager.eMAIN_UI.UI_WorldBoss_Attack) as UI_WorldBoss_Attack;
+                    pAVar2 = WorldBossAttackManager.Instance;
+                    this_02.Init(pAVar2.mDicWorldBossAttackMainRecv);
+                    return;
+                }, 0.1f, false, ELOADING_DESCRIPTION_TYPE.NONE);
+            }
+            else
+            {
+                GameInfo this_00;
+                UIManager this_01;
+                UI_WorldBoss_Attack this_02;
+                WorldBossAttackManager pAVar2;
+
+                this_00 = GameInfo.Instance;
+                this_00.NeedOpenReady = (isReady) != (false);
+                this_01 = UIManager.Instance;
+                this_02 = this_01.CreateMainUI(UIManager.eMAIN_UI.UI_WorldBoss_Attack) as UI_WorldBoss_Attack;
+                pAVar2 = WorldBossAttackManager.Instance;
+                this_02.Init(pAVar2.mDicWorldBossAttackMainRecv);
+                return;
+            }
+        }
+        else
+        {
+            pTVar2 = TableManager.Instance;
+            NIALLLEJJJA = pTVar2.GetDescription("selectstage_0211");
+            this_04 = CommonMessageBox.Instance;
+            this_04.ShowOk(NIALLLEJJJA, string.Empty, string.Empty, null);
+        }
+        return;
     }
 
     public void Goto_NormalBattle(bool CAAEMJPJKCJ, bool NEGGNPDOLKN)
