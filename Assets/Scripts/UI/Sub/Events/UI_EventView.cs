@@ -494,7 +494,7 @@ public class UI_EventView : BaseSubUI
 
         EventDelegate.Set(button.onClick, () =>
         {
-            if (pointData.ownedPoints < pointRequirement)
+            if (pointData.totalPoints < pointRequirement)
             {
                 return;
             }

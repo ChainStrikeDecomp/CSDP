@@ -121,7 +121,6 @@ Shader "UP/02_Char_CubeRefraction_realtime"
 			float u_xlat18;
 			float u_xlat10_19;
 			float u_xlat16_22;
-			sampler2D _ShadowMapTexture;
 
 			v2f vert(appdata i)
 			{
@@ -288,7 +287,7 @@ Shader "UP/02_Char_CubeRefraction_realtime"
 				u_xlat16_2.xyz = u_xlat0.xyz * u_xlat16_4.xyz;
 				#if defined(SHADOWS_SCREEN)
 					u_xlat0.x = tex2D(_ShadowMapTexture, i.vs_TEXCOORD10.xy).x;
-					u_xlatb0 = i.vs_TEXCOORD10.z<u_xlat0.x;
+					bool u_xlatb0 = i.vs_TEXCOORD10.z<u_xlat0.x;
 					u_xlat0.x = u_xlatb0 ? 1.0 : float(0.0);
 					u_xlat0.x = max(u_xlat0.x, _LightShadowData.x);
 					u_xlat16_2 = u_xlat0.xxxx * u_xlat16_2;
@@ -454,6 +453,7 @@ Shader "UP/02_Char_CubeRefraction_realtime"
 				o.vs_TEXCOORD3.xyz = u_xlat1.xyz;
 
 				#if defined(SHADOWS_SCREEN)
+					float4x4 unity_WorldToShadow_t = transpose(unity_WorldToShadow[0]);
 					float4 u_xlat0_00 = i.in_POSITION0.yyyy * unity_ObjectToWorld_t[1];
 					u_xlat0_00 = unity_ObjectToWorld_t[0] * i.in_POSITION0.xxxx + u_xlat0_00;
 					u_xlat0_00 = unity_ObjectToWorld_t[2] * i.in_POSITION0.zzzz + u_xlat0_00;
@@ -516,11 +516,11 @@ Shader "UP/02_Char_CubeRefraction_realtime"
 				u_xlat16_3.xyz = u_xlat10_5.xyz * _RimColor.xyz + u_xlat2.xyz;
 				u_xlat16_1.xyz = u_xlat0.xyz * u_xlat16_3.xyz;
 				#if defined(SHADOWS_SCREEN)
-					u_xlat0.x = tex2D(_ShadowMapTexture, i.vs_TEXCOORD10.xy).x;
-					u_xlatb0 = i.vs_TEXCOORD10.z<u_xlat0.x;
+					u_xlat0.x = tex2D(_ShadowMapTexture, i.vs_TEXCOORD7.xy).x;
+					bool u_xlatb0 = i.vs_TEXCOORD7.z<u_xlat0.x;
 					u_xlat0.x = u_xlatb0 ? 1.0 : float(0.0);
 					u_xlat0.x = max(u_xlat0.x, _LightShadowData.x);
-					u_xlat16_1 = u_xlat0.xxxx * u_xlat16_2;
+					u_xlat16_1 = u_xlat0.xxxx * u_xlat16_1;
 				#endif
 				result = u_xlat16_1 * float4(_Dimmed, _Dimmed, _Dimmed, _Dimmed);
 				return result;
